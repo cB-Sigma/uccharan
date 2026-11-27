@@ -570,6 +570,10 @@ pub struct Numbers {
     written_replace: Vec<(String, String)>,
     /// Ordinal words, where the language has an ordinal rule file.
     pub ordinal_words: Option<Ordinals>,
+    /// `currency-rules ₴ spellout-cardinal-feminine`: the amount before this
+    /// currency's word is spelled by this rule set of the CLDR rule file
+    /// (gender agreement: Russian двадцать одна гривна, две гривны).
+    pub currency_sets: Vec<(char, String)>,
     /// `ordinal-before SET w…`: a number written with digits before one
     /// of these words is an ordinal of the rule set SET (improved and
     /// normalise-only mode; Russian "5 мая" пятое, "2024 года"
@@ -813,6 +817,13 @@ impl Numbers {
                             o.suffixes.push((suf.clone(), set.clone(), compat))
                         }
                         _ => {}
+                    }
+                }
+                "currency-rules" => {
+                    if let [sign, set] = words.as_slice() {
+                        if let Some(c) = sign.chars().next() {
+                            n.currency_sets.push((c, set.clone()));
+                        }
                     }
                 }
                 "ordinal-before" => {
@@ -1130,6 +1141,13 @@ impl Numbers {
             return Some(format!("{w} {rest}"));
         }
         Some(w)
+    }
+
+    /// The words of the amount `n` before the word of the currency `sign`,
+    /// where `currency-rules` gives a rule set for it.
+    pub fn currency_amount_words(&self, sign: char, n: u64) -> Option<String> {
+        let (_, set) = self.currency_sets.iter().find(|(c, _)| *c == sign)?;
+        self.speller.as_ref()?.spell_in(&format!("%{set}"), n)
     }
 
     /// The ordinal words of a number written with digits before the word

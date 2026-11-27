@@ -1,0 +1,30 @@
+{
+ "lang": "uk",
+ "split": "heldout",
+ "systems": {
+  "espeak-ng uk": {
+   "word_accuracy": 0.03333333333333333,
+   "word_accuracy_without_stress": 0.03333333333333333,
+   "sentence_per": 0.4307116104868914,
+   "sentence_exact": 0.0
+  },
+  "uccharan compatible": {
+   "word_accuracy": 0.03333333333333333,
+   "word_accuracy_without_stress": 0.03333333333333333,
+   "sentence_per": 0.45318352059925093,
+   "sentence_exact": 0.0
+  },
+  "uccharan improved": {
+   "word_accuracy": 0.8,
+   "word_accuracy_without_stress": 0.8333333333333334,
+   "sentence_per": 0.0149812734082397,
+   "sentence_exact": 0.8571428571428571
+  },
+  "uccharan improved + pack": {
+   "word_accuracy": 0.9666666666666667,
+   "word_accuracy_without_stress": 0.9666666666666667,
+   "sentence_per": 0.00749063670411985,
+   "sentence_exact": 0.8571428571428571
+  }
+ }
+}

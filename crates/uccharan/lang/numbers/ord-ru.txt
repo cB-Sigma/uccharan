@@ -117,27 +117,6 @@ plural: east-slavic
 1000000000: <%spellout-cardinal-masculine-genitive< $(cardinal,one{миллиарда}other{миллиардов})$[ >>];
 1000000000000: <%spellout-cardinal-masculine-genitive< $(cardinal,one{триллиона}other{триллионов})$[ >>];
 1000000000000000: <%spellout-cardinal-masculine-genitive< $(cardinal,one{квадриллиона}other{квадриллионов})$[ >>];
-%spellout-cardinal-neuter:
-0: ноль;
-1: одно;
-2: =%spellout-cardinal-masculine=;
-20: двадцать[ >>];
-30: тридцать[ >>];
-40: сорок[ >>];
-50: пятьдесят[ >>];
-60: шестьдесят[ >>];
-70: семьдесят[ >>];
-80: восемьдесят[ >>];
-90: девяносто[ >>];
-100: сто[ >>];
-200: <%spellout-cardinal-feminine<сти[ >>];
-300: <%spellout-cardinal-feminine<ста[ >>];
-500: <%spellout-cardinal-feminine<сот[ >>];
-1000: <%spellout-cardinal-feminine< $(cardinal,one{тысяча}few{тысячи}other{тысяч})$[ >>];
-1000000: <%spellout-cardinal-masculine< $(cardinal,one{миллион}few{миллиона}other{миллионов})$[ >>];
-1000000000: <%spellout-cardinal-masculine< $(cardinal,one{миллиард}few{миллиарда}other{миллиардов})$[ >>];
-1000000000000: <%spellout-cardinal-masculine< $(cardinal,one{триллион}few{триллиона}other{триллионов})$[ >>];
-1000000000000000: <%spellout-cardinal-masculine< $(cardinal,one{квадриллион}few{квадриллиона}other{квадриллионов})$[ >>];
 %spellout-numbering:
 0: =%spellout-cardinal-masculine=;
 %spellout-ordinal-feminine:

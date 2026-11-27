@@ -38,7 +38,12 @@ They are used by the improved mode for words outside uccharan's own lexicon.
 The transliteration packs ``xlit-hi``, ``xlit-mr``, ``xlit-bn``, ``xlit-ta``,
 ``xlit-te``, ``xlit-gu``, ``xlit-pa``, ``xlit-kn`` and ``xlit-ml`` (romanised
 text into native script, see :mod:`uccharan.translit`) are **CC BY-SA 4.0** as
-well and are loaded the same way: ``uccharan.load_pack("xlit-hi")``.
+well and are loaded the same way: ``uccharan.load_pack("xlit-hi")``. The
+stress packs ``stress-ru`` and ``stress-uk`` (the stressed syllable of 929 k
+Russian and 361 k Ukrainian word forms from Wiktionary's inflection tables,
+via kaikki.org) are **CC BY-SA 4.0** too: ``uccharan.load_pack("stress-ru")``;
+without them Russian and Ukrainian are read with uccharan's own lists of
+frequent words and stress rules.
 ``uccharan.load_pack(path)`` loads any ``.ucd`` file directly, unchecked.
 """
 
@@ -84,6 +89,7 @@ PACKS: dict[str, tuple[str, int]] = {
     "ur": ("acd79fd0c91e2feb76d64115ae24f5e68fc841866381185bc6dfeb36af9f7936", 542615),
     "diac-ar": ("fcc04c41db0b1c766d301c6e97198e412a11544eb8a7fe7e2fbdbfbfcf9637a2", 2328424),
     "stress-ru": ("20eb24d983ce75ffe6bef09a872d777ae74a4f3ec5987ae241e750e512530daa", 5523390),
+    "stress-uk": ("53d85a232af9da0391529742a3648e15175e043f8285dfd4f9cc4f64d1607b89", 2139316),
     "wikipron-en-gb": ("04683c84c64aa3daefe99ab66582e541995cc3cfa2d2e58193c36bf0fdaefb61", 728103),
     "wikipron-en-us": ("8bd3db37d343c862a93b8350d9b6525a3989ed8e679be79ceb761ebcb612dacf", 741599),
     "wikipron-hi": ("8f5d330038f296d4e712d3a17a0837268bd2a91033d7b029d8fad0952b10a889", 321723),

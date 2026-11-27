@@ -9,7 +9,7 @@
 <h3 align="center">Phonemiser, text normaliser, transliterator and pronunciation engine.</h3>
 
 <p align="center">
-  The text side of text-to-speech and speech recognition in one library: 52 languages,
+  The text side of text-to-speech and speech recognition in one library: 53 languages,
   in Rust, Python, JavaScript and C. Apache-2.0.
 </p>
 
@@ -33,7 +33,7 @@
 and behind a speech recogniser:
 
 - **Phonemiser**: text into the phonemes that Piper, Kokoro, Kitten TTS, Matcha-TTS and
-  sherpa-onnx voices were trained on, in 52 languages, measured against espeak-ng's output.
+  sherpa-onnx voices were trained on, in 53 languages, measured against espeak-ng's output.
 - **Text normaliser**: the spoken form of numbers, money, dates, times and URLs for voices that
   read plain text, with every change aligned to the input.
 - **Transliterator**: romanised Hindi, Marathi, Bengali, Tamil, Telugu, Gujarati, Punjabi,
@@ -368,7 +368,7 @@ improved mode uses each language's own number words.
 
 | | What it does | Guide |
 | --- | --- | --- |
-| [Phonemiser](#languages) | text to phonemes in 52 languages, in the shape each voice family expects | [profiles](docs/profiles.md), [languages](docs/languages.md) |
+| [Phonemiser](#languages) | text to phonemes in 53 languages, in the shape each voice family expects | [profiles](docs/profiles.md), [languages](docs/languages.md) |
 | [Normalise-only mode](#normalise-only-mode) | the spoken form of a text, with typed spans, for voices that read text | [normalize](docs/normalize.md) |
 | [Pronunciation word lists](#pronunciation-word-lists) | your pronunciations as TSV, PLS or JSON, applied to phoneme and text voices alike | [word lists](docs/wordlists.md) |
 | [Sound-alike matching](#sound-alike-matching) | corrects a recogniser's transcript against your vocabulary by sound | [soundalike](docs/soundalike.md) |
@@ -392,7 +392,7 @@ espeak-ng's text-to-phoneme front end; the neural voice still does the speaking.
 | Other South Asian | Bengali `bn`, Marathi `mr`, Gujarati `gu`, Punjabi (Gurmukhi) `pa`, Odia `or`, Assamese `as`, Nepali `ne`, Konkani `kok`, Sinhala `si`, Urdu `ur`, Sindhi `sd`, Kashmiri `ks` (Perso-Arabic, Devanagari), Bodo `brx`, Santali `sat` (Ol Chiki), Manipuri `mni` (Meetei Mayek, Bengali script) |
 | South Indian | Tamil `ta`, Telugu `te`, Kannada `kn`, Malayalam `ml` |
 | West Asian | Persian `fa` (Iran), Modern Standard Arabic `ar` (with or without its short-vowel marks; an optional model pack, `diac-ar`, restores them) |
-| European | Spanish `es`, German `de`, Dutch `nl`, French `fr` (also `fr-be`, `fr-ch`), Italian `it`, Portuguese `pt-br` and `pt`, Polish `pl`, Turkish `tr`, Czech `cs`, Swedish `sv`, Catalan `ca`, Romanian `ro`, Hungarian `hu`, Finnish `fi`, Norwegian Bokmål `nb`, Danish `da`, Greek `el`, Russian `ru` |
+| European | Spanish `es`, German `de`, Dutch `nl`, French `fr` (also `fr-be`, `fr-ch`), Italian `it`, Portuguese `pt-br` and `pt`, Polish `pl`, Turkish `tr`, Czech `cs`, Swedish `sv`, Catalan `ca`, Romanian `ro`, Hungarian `hu`, Finnish `fi`, Norwegian Bokmål `nb`, Danish `da`, Greek `el`, Russian `ru`, Ukrainian `uk` |
 | Southeast Asian | Indonesian `id`, Malay `ms`, Vietnamese `vi` (Northern; also `vi-vn-x-south`, Southern) |
 | African | Swahili `sw` |
 
@@ -415,6 +415,7 @@ to write rules or build tables) and **speed** (one thread, both called as librar
 | Swahili | 0.79 % (FLORES-200, 1,012 sentences; espeak-ng 1.51) | 2.0× |
 | Arabic | 0.49 % on fully marked text (1,000 sentences); unmarked text: see [languages](docs/languages.md#arabic) | 2.6× |
 | Vietnamese, Northern and Southern (espeak-ng 1.51) | 1.39 %, 1.48 % | 3.1×, 2.8× |
+| Ukrainian | 5.14 % (2,000 sentences; mostly the voice's own stresses) | 1.1× |
 
 In absolute terms American English takes 11.8 µs per sentence against espeak-ng's 62.1 µs (p50),
 580 k words per second on one thread against 114 k, and starts in 0.65 ms against 4.0 ms. Where

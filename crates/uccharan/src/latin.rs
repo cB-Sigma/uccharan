@@ -207,6 +207,8 @@ pub struct Latin {
     /// `[clause.improved]`: clause rules of improved mode only, after
     /// `[clause]`.
     clause_improved: RuleSet,
+    /// `[clause.compat]`: clause rules of compatible mode only.
+    clause_compat: RuleSet,
     /// A suffix read with its own stress after the stem's (`-mente`).
     suffix: Option<(String, String)>,
     /// Letter names for spelled words (`[spell]`).
@@ -219,6 +221,10 @@ pub struct Latin {
     /// `reader = ru`: words are read by [`crate::cyr`] (stress, then
     /// letters) instead of the letter rules and the stress rule.
     reader: Option<crate::cyr::Kind>,
+    /// `compat-stress = penult` (a reader language): compatible mode
+    /// stresses every word of several syllables on its second vowel from the
+    /// end, as the reference voice does (Ukrainian).
+    compat_penult: bool,
     /// `[abbreviations]`: written abbreviations (lower case, with their
     /// full stops) and the words said for them (improved and normalise-only
     /// mode).
@@ -280,6 +286,7 @@ impl Latin {
         let post_improved = mode_passes("post.improved")?;
         let clause = f.rules("clause", &mut classes)?;
         let clause_improved = f.rules("clause.improved", &mut classes)?;
+        let clause_compat = f.rules("clause.compat", &mut classes)?;
         let stress = match meta.get("stress").map(String::as_str) {
             Some("spanish") => Stress::Spanish,
             Some("initial") => Stress::Initial,
@@ -466,6 +473,7 @@ impl Latin {
             unstressed_improved: langdef::unstressed_in(&f, "unstressed.improved"),
             unstressed_compat: langdef::unstressed_in(&f, "unstressed.compat"),
             clause_improved,
+            clause_compat,
             suffix: meta.get("suffix").and_then(|v| {
                 let (a, b) = v.split_once(char::is_whitespace)?;
                 Some((a.to_string(), b.trim().to_string()))
@@ -479,6 +487,7 @@ impl Latin {
             spell: spell_names(&f, reader, false),
             spell_compat: spell_names(&f, reader, true),
             reader,
+            compat_penult: meta.get("compat-stress").is_some_and(|v| v == "penult"),
             abbreviations: f
                 .lines("abbreviations")
                 .iter()
@@ -1433,7 +1442,11 @@ impl Latin {
             let mut cs = w.chars();
             let capital =
                 cs.next().is_some_and(char::is_uppercase) && cs.all(|c| !c.is_uppercase());
-            let marked = crate::cyr::mark_name(kind, lower, capital, &self.stress_list, table);
+            let marked = if compat && self.compat_penult {
+                crate::cyr::mark_penult(kind, lower)
+            } else {
+                crate::cyr::mark_name(kind, lower, capital, &self.stress_list, table)
+            };
             return self.word(&marked, compat);
         }
         if let Some(s) = self.listed_as(w, lower, own, table) {
@@ -1793,9 +1806,12 @@ impl Latin {
             fuse_at = fuses.then_some(out.len() + 1);
             out.push(crate::WordOut::new(shown, ipa, lang, it.glue));
         }
-        if !(self.clause.is_empty() && (compat || self.clause_improved.is_empty()))
-            && !out.is_empty()
-        {
+        let mode_clause = if compat {
+            &self.clause_compat
+        } else {
+            &self.clause_improved
+        };
+        if !(self.clause.is_empty() && mode_clause.is_empty()) && !out.is_empty() {
             let mut joined = String::new();
             for (k, w) in out.iter().enumerate() {
                 if k > 0 {
@@ -1806,6 +1822,9 @@ impl Latin {
             let mut done = self.clause.apply(&joined, &self.classes);
             if !compat && !self.clause_improved.is_empty() {
                 done = self.clause_improved.apply(&done, &self.classes);
+            }
+            if compat && !self.clause_compat.is_empty() {
+                done = self.clause_compat.apply(&done, &self.classes);
             }
             let parts: Vec<&str> = done.split(JOIN).collect();
             if parts.len() == out.len() {

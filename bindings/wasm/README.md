@@ -1,8 +1,8 @@
 # uccharan (JavaScript / WebAssembly)
 
 **Phonemiser, text normaliser, transliterator and pronunciation engine** for text-to-speech and
-speech recognition: 52 languages (English, Hindi, twenty-four more South Asian languages,
-nineteen European ones, Persian, Arabic, Indonesian, Malay, Swahili and
+speech recognition: 53 languages (English, Hindi, twenty-four more South Asian languages,
+twenty European ones, Persian, Arabic, Indonesian, Malay, Swahili and
 Vietnamese), in Rust, Python, JavaScript and C. Apache-2.0.
 ([what it does](https://github.com/cB-Sigma/uccharan#readme) ·
 [measurements](https://github.com/cB-Sigma/uccharan/blob/main/docs/evaluation.md))
@@ -53,7 +53,7 @@ sums the package was built with; point `init({ dataBaseUrl })` elsewhere to host
 After `await init()` and `await loadLanguage(...)`, `phonemizeSync` runs without awaiting.
 
 The transliteration packs (`xlit-hi.ucd`, …) and the Wiktionary packs (`wikipron-*.ucd`, and the
-Russian stress pack `stress-ru.ucd`) are CC BY-SA 4.0 and are not in this package: download them
+Russian and Ukrainian stress packs `stress-ru.ucd`, `stress-uk.ucd`) are CC BY-SA 4.0 and are not in this package: download them
 from the [release page](https://github.com/cB-Sigma/uccharan/releases) and pass the bytes to
 `loadTranslit` / `loadWikipron` / `loadStress`, or place the files in your data directory.
 

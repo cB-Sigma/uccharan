@@ -73,6 +73,7 @@ const GROUPS = [
     ["nb", "Norwegian Bokmål · Norsk", ["Jeg har bodd i Oslo i 10 år."]],
     ["da", "Danish · Dansk", ["Jeg har boet i København i 7 år."]],
     ["el", "Greek · Ελληνικά", ["Καλημέρα, τι κάνεις; Πλήρωσα 12,50 € στις 10:30."]],
+    ["uk", "Ukrainian · Українська", ["Добрий день! Зустріч 5 травня о 10:30, і т. д.", "Я живу в Києві вже п'ять років."]],
     ["ru", "Russian · Русский", ["Здравствуйте! Встреча 5 мая в 12:30, т. е. через неделю.", "Я пять лет жил в Москве."]],
     ["fi", "Finnish · Suomi", ["Hyvää huomenta, mitä kuuluu?"]],
     ["ca", "Catalan · Català", ["Bon dia, com estàs?"]],

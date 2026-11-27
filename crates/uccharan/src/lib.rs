@@ -225,6 +225,8 @@ languages! {
     /// Vietnamese, Southern (Saigon) variety (espeak voice `vi-vn-x-south`;
     /// read with the Vietnamese rules and its own).
     ViSouth "vi-vn-x-south" ["vi-south", "vi-x-south"] Latin, Some(include_str!("../lang/vi-vn-x-south.lang"));
+    /// Ukrainian (espeak voice `uk`).
+    Uk "uk" ["uk-ua", "ukr", "ukrainian"] Cyrillic, Some(include_str!("../lang/uk.lang"));
 }
 
 impl Lang {

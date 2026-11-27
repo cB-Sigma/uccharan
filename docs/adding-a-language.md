@@ -176,6 +176,9 @@ native-codas = c ch m …     ; that is not one is read by English (Vietnamese v
 number-rules = yes          ; improved and normalise-only mode spell numbers with the rule
                             ; file lang/numbers/<tag>.txt; [numbers] is the voice's
 number-join = keep          ; number words joined with + keep every part's stress
+compat-stress = penult      ; a reader language's compatible mode stresses every word on
+                            ; its second vowel from the end, as the reference voice does
+                            ; (Ukrainian); the lists and the pack serve improved mode
 
 [letters.compat]            ; letters to letters or phonemes, one mode only, before [pre]
 [letters.improved]          ; (Indonesian: e is ɛ/ə by stress in compatible mode, ə in
@@ -194,6 +197,7 @@ number-join = keep          ; number words joined with + keep every part's stres
                             ; does to its neighbour (liaison, voicing, final s before a vowel)
 [clause.improved]           ; more clause rules, improved mode only (a reader language
                             ; marks its clitics with ⁜ for them)
+[clause.compat]             ; more clause rules, compatible mode only
 [unstressed.compat]         ; words without stress in compatible mode only; `k` as the
 [unstressed.improved]       ; level keeps the vowels of a reader language's clitic
 [abbreviations]             ; `т.е. то есть`: written abbreviations (one to three chunks)
@@ -319,6 +323,8 @@ cardinal-rules yes          ; cardinals by the CLDR rules of lang/numbers/ord-<t
 ordinal-before SET max=31 мая ; a number before one of these words is an ordinal of SET
                             ; (improved and normalise-only mode; min=/max= limit it)
 plural east-slavic          ; currency nouns: one for 1, 21, 31…, plural for 2-4, 22-24…
+currency-rules ₴ spellout-cardinal-feminine ; the amount before this currency's word by
+                            ; this CLDR rule set (двадцять одна гривня)
 [dates]                     ; dates written with digits (improved and normalise-only mode;
                             ; compatible mode keeps the voice's piece-by-piece reading):
                             ; month1 … month12 (CLDR common/main, format context, wide),

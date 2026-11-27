@@ -1,6 +1,6 @@
 # Languages
 
-uccharan phonemises 52 language tags. English (US and British) and Hindi have hand-built front
+uccharan phonemises 53 language tags. English (US and British) and Hindi have hand-built front
 ends with their own lexicons, and Arabic has its own reader; the others run on two shared engines, one for Brahmic and
 Perso-Arabic scripts and one for alphabets (Latin-script languages, Greek, and Russian in
 Cyrillic), each driven by a short language file of letters, rewrite rules, exceptions and number
@@ -81,6 +81,7 @@ Runs on that machine differ by about ±10 %.
 | Arabic, text as written (mostly unmarked) | `ar` | `ar` ✧ | Tatoeba, 2,000 sentences | 31.0 % ✧ | 31.1 % | 2.6× ✧ | |
 | Vietnamese (Northern) | `vi` | `vi` | FLORES-200, 1,012 sentences | 1.39 % ‖ | 1.17 % | 3.1× ‖ | Piper `vi_VN` (3) |
 | Vietnamese (Southern) | `vi-vn-x-south` | `vi-vn-x-south` | FLORES-200, 1,012 sentences ✦ | 1.48 % ‖ | 1.24 % | 2.8× ‖ | none |
+| Ukrainian ⁂ | `uk` | `uk` | Tatoeba, 2,000 sentences | 5.14 % | 5.07 % | 1.1× | Piper `uk_UA` (lada, mykyta, oleksa, tetiana; `ukrainian_tts` reads letters, not phonemes) |
 
 ‖ Greek and Vietnamese were measured against espeak-ng **1.51** (the system library of a shared
 4-vCPU Linux container), not 1.52.0 as the other rows, with letter rules alone (neither has a word
@@ -144,7 +145,8 @@ average about 5), 500 held-out Tatoeba sentences, p50 of one call per sentence, 
 FLORES text, against 4.0× in the table.
 
 ⁂ Russian: the first figure is the library as shipped, the one in brackets with the optional stress
-pack `stress-ru` (CC BY-SA 4.0, Wiktionary). Speed measured on a shared 4-vCPU Linux VM
+pack `stress-ru` (CC BY-SA 4.0, Wiktionary). Ukrainian's compatible mode stresses as the reference voice does
+and does not use its pack (`stress-uk`, improved mode only). Speed measured on a shared 4-vCPU Linux VM
 ([`compare_ru_linux.json`](../tools/bench/results/compare_ru_linux.json)), throughput on one
 thread; see the notes below and [evaluation.md](evaluation.md#russian).
 
@@ -834,7 +836,7 @@ the reference 17 of 30). Normalise-only mode: 15 of 15 held-out rows of `tools/e
 **Russian** (`ru`, also `rus`, `ru-ru`; espeak voice `ru`) is read by the alphabetic engine with a
 reader of its own (`crates/uccharan/src/cyr.rs`, option `reader = ru`), because the stress is not
 written and decides the vowels. The stress comes, in order, from a stress mark in the text
-(`моло́ко`) or a ё, the language file's list of 1.4 k frequent words (`[stress]`; written for this
+(`моло́ко`) or a ё, the language file's list of 1.4 k frequent words (`[stress]`, which writes out the 0.7 k the later steps would stress otherwise; written for this
 project, with respellings such as что = што, конечно = конешно, and names written with a capital:
 `Тому` the dative of Tom, against `тому` in `тому назад`), the optional stress pack, endings that
 fix the stress (`-ация`, `-ение`, `-ировать`; inflectional endings leave it on the stem), and a
@@ -937,6 +939,24 @@ with secondary stress). Voices trained on espeak-ng `vi` output: Piper `vi_VN-va
 map, which has none of the digits 1-7: those voices were trained without the tone symbols other than
 sắc's ɜ, and Piper drops them for them as it did in training); no voice was trained on
 `vi-vn-x-south`.
+
+**Ukrainian** (`uk`, also `ukr`, `uk-ua`; espeak voice `uk`) uses the same reader (`reader = uk`)
+with the phonology of Ukrainian: no аканье (unstressed а [ɐ], е [e], и [ɪ]), г [ɦ] and ґ [ɡ], и
+[ɪ] against і [i], ї [ji], є [je], the apostrophe before a j-vowel (п'ять, м'ясо), в as [ʋ] before a
+vowel and [u̯] before a consonant or at the end (вовк, вчора), soft consonants before і є ю я and ь,
+long soft consonants (життя, знання, зілля), regressive voicing without final devoicing (боротьба
+[dʲb], дуб [b]), г before к т as [x] (легко, нігті), дц тц as [ts], and -ться as [tsʲːɐ]. The stress
+comes from a stress mark in the text, the 0.8 k frequent words of `[stress]` (0.3 k written out, the rest left to the rules), the optional pack `stress-uk`
+(361 k forms from Wiktionary, CC BY-SA 4.0, 2.1 MB) and endings. **Compatible mode** follows the
+espeak-ng 1.52 voice the Piper `uk_UA` voices were trained on: its default stress on the second
+syllable from the end (`compat-stress = penult`; its own word list is not copied), dental t̪, β for
+в, iː for і, ɲ ʎ and j before я ю є, no vowel reduction but е before the stress. Numbers follow
+CLDR's Ukrainian rules (`lang/numbers/ord-uk.txt`; двадцять одна тисяча, двадцять одна гривня),
+with ordinals written with a hyphen (`1-й`, `21-го`, `3-тя`), dates (`5 травня 2024 року`
+п'яте травня дві тисячі двадцять четвертого року), clock times, `₴ $ € £ ¥ ₽ ₹ ¢` and abbreviations
+(`і т. д.`, `т. п.`, `грн`, `тис.`, `млн`) in improved and normalise-only mode. Known gaps: stress of
+words outside the list without the pack, loanwords, and the words that espeak-ng's own list
+stresses otherwise in compatible mode.
 
 **Spanish** (`es`) is the first language on the Latin-script engine (`crates/uccharan/src/latin.rs`):
 letter rules, the Spanish stress rule with written accents, secondary stress on alternate syllables,

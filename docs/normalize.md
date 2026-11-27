@@ -205,6 +205,12 @@ Number spans carry `value` (the digits read).
   tám năm hai nghìn không trăm hai mươi lăm* (*ngày* left out when the text has it before the
   date); clock times *10:30*, *10h30* as *mười giờ ba mươi phút*. Gold set:
   `tools/eval/gold/norm/vi.tsv`.
+- **Ukrainian** (uk): the same machinery with CLDR's Ukrainian rules (дві тисячі, двадцять одна
+  тисяча), ordinals with a hyphen (`1-й` перший, `3-тя` третя, `21-го` двадцять першого), a number
+  before a month name or before року/році/рік read as an ordinal (`5 травня 2024 року` → п'яте
+  травня дві тисячі двадцять четвертого року), decimals with a comma (три кома п'ять), `₴` and the
+  other signs agreeing with the amount (двадцять одна гривня, дві гривні, п'ять гривень), `грн`, and
+  the abbreviations of its language file (`і т. д.` і так далі, `т. п.`, `тис.`, `млн`, `напр.`).
 - **Other Indian languages** (bn, mr, ne, gu, pa, or, te, kn, ta, ml, as, kok, si, sd, ur): numbers in
   any of the Indic digit blocks or ASCII, with the language's number words, `%` and `₹`. Dates,
   times and phone numbers are read part by part. For bn, gu, kn, ml, mr, ne, or, pa, ta, te and ur the number words are the standard written

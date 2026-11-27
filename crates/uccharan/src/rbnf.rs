@@ -55,6 +55,7 @@ pub fn ordinal_rules_for(tag: &str) -> Option<&'static str> {
         "nl" => include_str!("../lang/numbers/ord-nl.txt"),
         "pl" => include_str!("../lang/numbers/ord-pl.txt"),
         "ru" => include_str!("../lang/numbers/ord-ru.txt"),
+        "uk" => include_str!("../lang/numbers/ord-uk.txt"),
         "pt" | "pt-br" => include_str!("../lang/numbers/ord-pt.txt"),
         "ro" => include_str!("../lang/numbers/ord-ro.txt"),
         "sv" => include_str!("../lang/numbers/ord-sv.txt"),

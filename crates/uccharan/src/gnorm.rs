@@ -295,6 +295,16 @@ fn currency_words(nums: &Numbers, sign: char, words: &[String], n: Option<u64>) 
 /// The items of the amount `n` (from `at` on) replaced by the language's
 /// words for it before the currency `sign` (`currency-count`: "un euro").
 fn count_words(out: &mut Vec<Item>, at: usize, nums: &Numbers, sign: char, n: Option<u64>) {
+    // A rule set for the currency's gender (Russian, Ukrainian).
+    if let Some(words) = n.and_then(|n| nums.currency_amount_words(sign, n)) {
+        out.truncate(at);
+        out.extend(words.split_whitespace().map(|x| {
+            let mut it = Item::word(x);
+            it.generated = false;
+            it
+        }));
+        return;
+    }
     let Some(w) = n.and_then(|n| nums.money.count_words(sign, n)) else {
         return;
     };

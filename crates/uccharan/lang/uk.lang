@@ -1,0 +1,286 @@
+# Ukrainian. espeak-ng voice "uk". Words are read by uccharan::cyr (reader = uk):
+# the stress is marked first (a stress mark in the text, the [stress] list
+# below, the optional stress pack, the [stress.suffix] endings, a default),
+# then the letters are read: г ɦ, ґ ɡ, и ɪ, і i, ї ji, є je, the apostrophe,
+# в as u̯ before a consonant and at the end of a word, soft consonants
+# before і є ю я and ь, long soft consonants, no final devoicing. Rules
+# written from descriptions of standard Ukrainian pronunciation (see
+# src/cyr.rs); the stress list was written for this project.
+[meta]
+tag = uk
+reader = uk
+vowels = a e i o u ɐ ɪ ɛ ɔ
+spell-vowels = аеєиіїоуюя
+secondary = none
+compat-stress = penult
+caps-words = *
+
+[stress]
+# Frequent words with their stress (written for this project, Apache-2.0):
+# a spelling with U+0301 after the stressed vowel, or word=respelling;
+# ^word=… is used for the word written with a capital (names).
+# Words that the endings and the default rule already stress right are
+# left out.
+^мері=ме́рі купи́ мені́ ^тома=то́ма мене́ вона́ тому́ чому́ тобі́ його́ тебе́ вони́ було́ коли́
+хоті́в її́ ^томом=то́мом подоба́ється була́ хіба́ ду́маю йому́ моя́ завжди́ якщо́ нічо́го але́
+допомогти́ ніхто́ були́ свою́ ^томе=то́ме ба́чив бо́стоні піти́ австра́лії таки́й люблю́ додо́му
+тобо́ю лю́бить самі́ бо́стона того́ чого́ себе́ твоя́ хо́чете життя́ ду́мав мо́жете гроше́й
+сподіва́юся яка́ яки́й гово́рить оди́н цьому́ мої́ така́ живе́ ба́чила усі́ які́ мо́жемо свої́
+зна́єте дя́кую пої́хати ду́маєш собі́ туди́ моє́ вве́чері ма́ємо знайти́ ім'я́ якби́ діте́й
+сюди́ люде́й ро́бить тепе́р таке́ куди́ мого́ за́йнятий зро́бить ма́єте подоба́ються одного́
+поме́р взагалі́ гара́зд мою́ до́сить кого́ усе́ воно́ яку́ тра́пилося твої́ скажи́ пої́хав
+ді́вчина нови́й чолові́к зазвича́й перепро́шую ста́лося такі́ ду́мала допомі́г хло́пець зроблю́
+прийти́ поба́чити свої́х своє́ могли́ одне́ займа́тися батьки́ сестра́ коли́-не́будь ду́маєте
+пла́вати ві́дповідь твою́ розпові́в добра́ наба́гато свої́м могла́ телефо́н знахо́диться сама́
+рі́шення до́ларів дава́й пішла́ води́ піду́ зрозумі́в одна́ собо́ю листа́ зна́ємо тако́ж футбо́л
+ду́має ви́глядає таки́м яке́ хвили́н приї́хав ти́ждень ба́чили хо́чемо твоє́ ніко́го поки́
+ї́хати ба́чити вино́ спро́бував ре́чення пода́рунок повідо́млення нову́ наро́дження впе́внений
+зайнята́ велосипе́д свої́й поба́чив нама́гався живу́ ненави́дить прийшла́ ані́ слова́ Різдво́
+обі́д одну́ ко́штує сподоба́ється перемогти́ зайня́тися му́зику отри́мав пові́рити япо́нії
+ніко́му або́ яко́го обо́жнюю кому́ бу́демо я́блуко котрі́й нема́ мі́сяць вода́ аби́ тако́го
+кота́ ви́грати вікно́ улю́блений дозво́лити нале́жить стари́й ву́лиці уже́ роблю́ хо́лодно кіно́
+спро́бувати книжо́к ста́неться знайшли́ столі́ задово́лений поверну́тися ключі́ тоді́ ви́вчити
+займа́ється пози́чити іти́ нама́гаюся мої́х давно́ усі́х словни́к вина́ ва́жливо відбува́ється
+соба́к сподо́балося молоко́ ви́пив ко́гось зустрі́в сестри́ пішли́ говорю́ втра́тив взуття́
+полі́ція почува́юся очі́кував мої́м почуття́ ви́йшов вре́шті-ре́шт капелю́х пра́вило ра́діо
+немо́жливо зроби́ гово́рите дя́куємо по́милку учи́тель таксі́ пої́хала ви́грав приві́т ви́пити
+припини́ говоря́ть коті́в авто́бусі прові́в знайшла́ молока́ живу́ть прошу́ ві́дповіді ме́шкає
+ви́грає нова́ уяви́ літа́к що=що́ щоб=що́б ще=ще́ п'ятдеся́т шістдеся́т сімдеся́т вісімдеся́т
+чоти́риста п'ятсо́т шістсо́т сімсо́т вісімсо́т дев'ятсо́т ти́сяча ти́сячі мільйо́н мілья́рд
+трильйо́н одно́ кома́ другий=дру́гий восьми́й восьма́ восьме́ восьмо́го ти́сячний ти́сячного
+двохти́сячний двохти́сячного гри́вень до́лари ру́пія ру́пії іє́н рубль=ру́бль рублі́ рублі́в
+бе́резня ве́ресня годи́н ^києві=Ки́єві Ки́їв Ки́єва
+
+[stress.suffix]
+# Endings that fix the stress of words neither list has. A mark-less
+# ending leaves it on the last vowel before it.
+а́ція а́ції а́цію а́цією ува́ти ува́в ува́ла ува́ли у́є у́ють
+і́ст і́ста і́сти і́стів і́зм
+'ість 'ості 'істю
+'ськи́й 'ська 'ське 'ські 'ського 'ській 'ських
+'ться 'ся 'сь
+'ами 'ями 'ого 'ому 'ими 'ими 'ою 'ею 'ий 'ій 'ої 'ій 'их 'им 'ом 'ем 'ам 'ям 'ах 'ях 'ів 'ей
+'ла 'ли 'ло 'ти 'ть 'є 'ють 'ять 'уть 'ать
+'а 'я 'о 'е 'и 'і 'у 'ю 'ь 'в
+[stress.prefix]
+
+[unstressed]
+# Words with no stress of their own inside a clause in both modes (the
+# reference voice stresses the one-syllable function words).
+в 0 0
+з 0 0
+
+[unstressed.improved]
+# More clitics, without stress in improved mode only.
+і 0 0
+й 0 0
+та 0 0
+а 0 0
+не 0 0
+ні 0 0
+у 0 0
+із 0 0
+зі 0 0
+на 0 0
+до 0 0
+по 0 0
+за 0 0
+від 0 0
+без 0 0
+для 0 0
+під 0 0
+над 0 0
+при 0 0
+про 0 0
+чи 0 0
+о 0 0
+об 0 0
+же 0 0
+ж 0 0
+б 0 0
+би 0 0
+що k k
+
+[abbreviations]
+# Written abbreviations and what is said for them (improved mode and
+# normalise-only mode); a key is matched with or without its final full
+# stop, so none of them may be a word.
+т.д. так далі
+т.п. тому подібне
+т.ч. тому числі
+т.зв. так званий
+тис. тисяч
+млн. мільйонів
+млн мільйонів
+млрд. мільярдів
+млрд мільярдів
+грн. гривень
+грн гривень
+коп. копійок
+напр. наприклад
+вул. вулиця
+див. дивись
+стор. сторінка
+проф. професор
+акад. академік
+
+[spell]
+а а́
+б бе́
+в ве́
+г ге́
+ґ ґе́
+д де́
+е е́
+є є́
+ж же́
+з зе́
+и и́
+і і́
+ї ї́
+й йо́т
+к ка́
+л е́л
+м е́м
+н е́н
+о о́
+п пе́
+р е́р
+с е́с
+т те́
+у у́
+ф е́ф
+х ха́
+ц це́
+ч че́
+ш ша́
+щ ща́
+ю ю́
+я я́
+
+[classes]
+VL = p t k f s ʃ x tʃ
+VO = b d ɡ z ʒ ɦ h β
+J = ‿
+
+[clause]
+# The preposition в before a voiceless consonant (the reference voice).
+β -> f / ‿ _ ‿ {VL} | # _ ‿ {VL} | ⁜ _ ‿ {VL}
+
+[clause.compat]
+# The reference voice: a word-final obstruent takes the voicing of an
+# obstruent that begins the next word (як би [ɡ], зараз пізно [s]).
+p -> b / _ ‿ {VO}
+b -> p / _ ‿ {VL}
+t̪ -> d̪ / _ ‿ {VO}
+d̪ -> t̪ / _ ‿ {VL}
+d -> t / _ ‿ {VL}
+k -> ɡ / _ ‿ {VO}
+ɡ -> k / _ ‿ {VL}
+s -> z / _ ‿ {VO}
+z -> s / _ ‿ {VL}
+ʃ -> ʒ / _ ‿ {VO}
+ʒ -> ʃ / _ ‿ {VL}
+x -> ɣ / _ ‿ {VO}
+β -> f / _ ‿ {VL}
+f -> β / _ ‿ {VO}
+tʃ -> dʒ / _ ‿ {VO}
+
+[clause.improved]
+# The preposition з before a voiceless consonant (з тобою [s]). `⁜` marks a
+# clitic.
+z -> s / ⁜ _ ‿ {VL}
+
+[numbers]
+# Cardinals by the CLDR rules of lang/numbers/ord-uk.txt (gender and case
+# of тисяча, мільйон).
+cardinal-rules yes
+0 нуль
+1 один
+2 два
+3 три
+4 чотири
+5 пʼять
+6 шість
+7 сім
+8 вісім
+9 девʼять
+decimal comma
+group space
+point кома
+minus мінус
+fraction two
+percent відсотків
+roman off
+ordinal-suffix -й spellout-ordinal-masculine
+ordinal-suffix -го spellout-ordinal-masculine-genitive
+ordinal-suffix -му spellout-ordinal-masculine-dative
+ordinal-suffix -а spellout-ordinal-feminine
+ordinal-suffix -га spellout-ordinal-feminine
+ordinal-suffix -ша spellout-ordinal-feminine
+ordinal-suffix -тя spellout-ordinal-feminine
+ordinal-suffix -та spellout-ordinal-feminine
+ordinal-suffix -ма spellout-ordinal-feminine
+ordinal-suffix -е spellout-ordinal-neuter
+ordinal-suffix -ге spellout-ordinal-neuter
+ordinal-suffix -ше spellout-ordinal-neuter
+ordinal-suffix -тє spellout-ordinal-neuter
+ordinal-suffix -те spellout-ordinal-neuter
+ordinal-suffix -ме spellout-ordinal-neuter
+ordinal-suffix -х spellout-ordinal-plural-genitive
+# "5 травня", "2024 року": ordinals before a month name and a year word.
+ordinal-before spellout-ordinal-neuter max=31 січня лютого березня квітня травня червня липня серпня вересня жовтня листопада грудня
+ordinal-before spellout-ordinal-masculine-genitive min=1000 року
+ordinal-before spellout-ordinal-masculine-locative min=1000 році
+ordinal-before spellout-ordinal-masculine min=1000 рік
+currency $ долар
+currency € євро
+currency £ фунт
+currency ¥ єна
+currency ₴ гривня
+currency ₽ рубль
+currency ₹ рупія
+currency ¢ цент
+plural east-slavic
+# Amounts before a feminine currency word take the feminine forms.
+currency-rules ¥ spellout-cardinal-feminine
+currency-rules ₴ spellout-cardinal-feminine
+currency-rules ₹ spellout-cardinal-feminine
+currency-plural $ долари
+currency-many $ доларів
+currency-plural € євро
+currency-many € євро
+currency-plural £ фунти
+currency-many £ фунтів
+currency-plural ¥ єни
+currency-many ¥ єн
+currency-plural ₴ гривні
+currency-many ₴ гривень
+currency-plural ₽ рублі
+currency-many ₽ рублів
+currency-plural ₹ рупії
+currency-many ₹ рупій
+currency-plural ¢ центи
+currency-many ¢ центів
+time colon dot-context
+time-context о об на
+time-after година години годин
+
+[dates]
+# Dates written with digits (improved mode, normalise-only mode). Month
+# names: Unicode CLDR common/main/uk.xml (format, wide).
+pattern D M Y року
+day ordinal spellout-ordinal-neuter
+year ordinal spellout-ordinal-masculine-genitive
+month1 січня
+month2 лютого
+month3 березня
+month4 квітня
+month5 травня
+month6 червня
+month7 липня
+month8 серпня
+month9 вересня
+month10 жовтня
+month11 листопада
+month12 грудня

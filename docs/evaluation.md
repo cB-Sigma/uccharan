@@ -1159,6 +1159,40 @@ in 10.7 s on one core); loading the pack takes about 10 ms.
 
 No Arabic voice or speech recogniser has been run end to end.
 
+### Ukrainian
+
+Ukrainian is read by the same reader (`src/cyr.rs`, `lang/uk.lang`, `reader = uk`) with its own
+phonology and a hand-written list of 0.8 k frequent words with their stress; the optional pack
+`stress-uk` (361 k word forms from English Wiktionary's inflection tables, CC BY-SA 4.0, 2.1 MB)
+serves improved mode. espeak-ng 1.52's Ukrainian voice, which the Piper `uk_UA` voices were trained
+on, stresses the words its own list does not have on the second syllable from the end (мені
+[mˈɛɲiː], сказав [skˈazaβ]); compatible mode does the same (`compat-stress = penult`), which took
+the development PER from 8.2 % (the real stress) to 6.3 %; the stresses of espeak-ng's own list are
+not copied. The symbols follow that voice: dental t̪, β for в (f before a voiceless consonant), long
+iː for і, ɲ ʎ the only soft consonants written (with sʲ tsʲ before ь and a vowel), j between a
+consonant and я ю є, е as ɪ right before the stress, and voicing assimilation across words.
+
+| Tatoeba, 2,000 held-out sentences (espeak-ng 1.52.0) | PER | without stress | identical sentences |
+| --- | ---: | ---: | ---: |
+| compatible mode (with or without the pack) | **5.14 %** | 1.50 % | 46.8 % |
+
+Development set 5.40 % (1.52 % without stress), scored on the held-out set once. Nearly three
+quarters of the difference is stress: the words of espeak-ng's list (була [bˈula], тобі) and words
+where its default and uccharan's reading part. Improved mode against the hand-written gold set
+(`tools/eval/gold/uk`, 60 words and 14 sentences, alternate items held out):
+
+| Held-out (30 words, 7 sentences) | espeak-ng `uk` | improved, no pack | improved + pack |
+| --- | ---: | ---: | ---: |
+| words exact | 3.3 % | 80.0 % | **96.7 %** |
+| sentences PER | 43.1 % | 1.50 % | **0.75 %** |
+
+Development half: 86.7 % and 100 % of the words, sentence PER 1.19 % both. **Speed**
+([`compare_uk_linux.json`](../tools/bench/results/compare_uk_linux.json), same machine and method as
+Russian): 14.2 µs per sentence at the median against 16.0 µs (1.1×), 312 k words per second against
+279 k (1.1×). espeak-ng's Ukrainian voice is about twice as fast as its Russian one on these short
+sentences, so the margin is small. No voice or speech recogniser for Ukrainian has been tried end to
+end.
+
 ## 5. Speed, start-up, memory and size
 
 ```sh
@@ -1298,7 +1332,7 @@ espeak-ng WebAssembly build published in the npm package `phonemizer` was **not 
 | Lexicon path > 100 k words/s | 0.58 M words/s through ctypes | yes |
 | WebAssembly within 2–3× of native | 14.6 µs vs 11.8 µs p50 for en-US (1.2×) | yes |
 | Per-language data < 5 MB | en 0.73 MB (+ 1.9 MB for Kokoro English), hi 3 KB | yes |
-| WebAssembly core < 2.5 MB (2 MB until 44 languages) | 2.42 MiB with 52 languages (2,537,027 bytes; 2.33 MiB with 49, 439 KiB with two; the French and Vietnamese accents keep one copy of their base language file) | yes |
+| WebAssembly core < 2.5 MB (2 MB until 44 languages) | 2.45 MiB with 53 languages (2,565,895 bytes; 2.42 MiB with 52, 2.33 MiB with 49, 439 KiB with two; the French and Vietnamese accents keep one copy of their base language file) | yes |
 | en-US sentence PER ≤ 5 % vs reference | 1.16 % | yes |
 | Hindi PER ≤ 5 % vs reference | 0.09 % | yes |
 | End-to-end WER within +0.5 (en) / +1.0 (hi) on two Piper voices per language | en-US: amy-low +0.02 (0.2.0; earlier 0.2.0 builds +0.21 and +0.30), lessac −0.09 (0.1.0); en-GB: one voice, +0.11 (interval up to +0.77); hi: one voice, −0.12 | en-US yes; en-GB and Hindi on one voice only |

@@ -272,6 +272,44 @@ fn russian_stress_pack() {
 }
 
 #[test]
+fn ukrainian() {
+    // Compatible mode: the reference voice's symbols (t̪, β, iː, ɲ ʎ) and
+    // its default stress on the second syllable from the end.
+    check(
+        Lang::Uk,
+        &[
+            ("молоко", "molˈoko"),
+            ("в Києві", "f kɪjˈɛβiː"),
+            ("життя", "ʒˈɪt̪t̪ja"),
+            ("сміється", "smiːjˈɛtsja"),
+            ("п'ять", "pjˈat"),
+        ],
+    );
+    let p = Phonemizer::new();
+    let mut opt = Options::new(Lang::Uk);
+    opt.mode = uccharan::Mode::Improved;
+    for (text, want) in [
+        ("молоко", "mɔlɔkˈɔ"),
+        ("в Києві", "u̯ kˈɪjeʋʲi"),
+        ("життя", "ʒɪtʲːˈa"),
+        ("з тобою", "s tɔbˈɔju"),
+        ("сміється", "smʲijˈɛtsʲːɐ"),
+        ("легко", "lˈɛxkɔ"),
+    ] {
+        let got = uccharan::profile::nfd(&p.phonemize(text, &opt));
+        assert_eq!(got, uccharan::profile::nfd(want), "{text}");
+    }
+    // The optional stress pack (CC BY-SA, data/packs): skipped when absent.
+    let path =
+        std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../data/packs/stress-uk.ucd");
+    if let Ok(bytes) = std::fs::read(path) {
+        assert_eq!(p.phonemize("боротьба", &opt), "bɔrˈɔdʲbɐ");
+        assert_eq!(p.load_pack(bytes).unwrap(), "stress-uk");
+        assert_eq!(p.phonemize("боротьба", &opt), "bɔrɔdʲbˈa");
+    }
+}
+
+#[test]
 fn turkish() {
     check(
         Lang::Tr,

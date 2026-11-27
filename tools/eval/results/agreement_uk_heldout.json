@@ -1,0 +1,248 @@
+{
+ "language": "uk",
+ "reference": "espeak-ng 1.52.0 voice uk (library API)",
+ "set": "heldout",
+ "sentence_level": {
+  "sentences": 2000,
+  "reference_symbols": 71820,
+  "per": 0.05140629351155667,
+  "per_without_stress": 0.015033353743031162,
+  "exact_sentence": 0.4675,
+  "exact_sentence_without_stress": 0.8595,
+  "piper_shape_per": 0.050251459000080684,
+  "piper_shape_exact_sentence": 0.4565,
+  "word_count_mismatch_sentences": 25,
+  "errors_by_class": {
+   "stress": {
+    "count": 2757,
+    "share": 0.7467497291440953,
+    "per_contribution": 0.03838763575605681
+   },
+   "consonant": {
+    "count": 407,
+    "share": 0.11023835319609968,
+    "per_contribution": 0.0056669451406293515
+   },
+   "vowel": {
+    "count": 349,
+    "share": 0.09452871072589382,
+    "per_contribution": 0.004859370648844333
+   },
+   "word-boundary": {
+    "count": 70,
+    "share": 0.01895991332611051,
+    "per_contribution": 0.0009746588693957114
+   },
+   "other": {
+    "count": 66,
+    "share": 0.017876489707475622,
+    "per_contribution": 0.0009189640768588137
+   },
+   "length": {
+    "count": 39,
+    "share": 0.01056338028169014,
+    "per_contribution": 0.0005430242272347535
+   },
+   "diacritic": {
+    "count": 4,
+    "share": 0.0010834236186348862,
+    "per_contribution": 5.56947925368978e-05
+   }
+  },
+  "top_confusions": [
+   {
+    "edit": "ˈ→∅",
+    "count": 1357
+   },
+   {
+    "edit": "∅→ˈ",
+    "count": 1252
+   },
+   {
+    "edit": "a→∅",
+    "count": 100
+   },
+   {
+    "edit": "ɪ→ɛ",
+    "count": 77
+   },
+   {
+    "edit": " →∅",
+    "count": 67
+   },
+   {
+    "edit": "p→∅",
+    "count": 62
+   },
+   {
+    "edit": "k→∅",
+    "count": 52
+   },
+   {
+    "edit": "ˈ→ɪ",
+    "count": 46
+   },
+   {
+    "edit": "ɛ→ɪ",
+    "count": 42
+   },
+   {
+    "edit": "i→∅",
+    "count": 39
+   },
+   {
+    "edit": "ː→∅",
+    "count": 39
+   },
+   {
+    "edit": "l→∅",
+    "count": 33
+   },
+   {
+    "edit": "j→∅",
+    "count": 32
+   },
+   {
+    "edit": "n→∅",
+    "count": 30
+   },
+   {
+    "edit": "ˌ→ˈ",
+    "count": 27
+   },
+   {
+    "edit": "d→∅",
+    "count": 27
+   },
+   {
+    "edit": "o→∅",
+    "count": 26
+   },
+   {
+    "edit": "s→z",
+    "count": 25
+   },
+   {
+    "edit": "v→∅",
+    "count": 25
+   },
+   {
+    "edit": "ɪ→∅",
+    "count": 22
+   },
+   {
+    "edit": "f→β",
+    "count": 21
+   },
+   {
+    "edit": "ɛ→∅",
+    "count": 20
+   },
+   {
+    "edit": "t→∅",
+    "count": 14
+   },
+   {
+    "edit": "ʲ→∅",
+    "count": 13
+   },
+   {
+    "edit": "r→∅",
+    "count": 11
+   }
+  ],
+  "word_error_by_class": {
+   "lexicon": {
+    "words": 9616,
+    "wrong": 1396,
+    "rate": 0.14517470881863562
+   }
+  },
+  "by_subset": {
+   "with-digits": {
+    "sentences": 6,
+    "per": 0.17525773195876287,
+    "exact_sentence": 0.16666666666666666
+   },
+   "no-digits": {
+    "sentences": 1994,
+    "per": 0.050733564788890136,
+    "exact_sentence": 0.4684052156469408
+   }
+  },
+  "examples_of_disagreement": [
+   {
+    "id": "8832667",
+    "text": "День народження Тома двадцятого жовтня.",
+    "reference": "dˈɛɲ narˈodʒɛnɲa t̪ˈoma dβattsjˈat̪oho ʒˈoft̪ɲa",
+    "uccharan": "dˈɛɲ narodʒˈɛnɲa t̪ˈoma dβattsjat̪ˈoho ʒˈoft̪ɲa"
+   },
+   {
+    "id": "8139028",
+    "text": "Том сказав, що ти мені зателефонуєш.",
+    "reference": "t̪ˈom skˈazaβ ʃtʃˈo t̪ˈɪ mˈɛɲiː zat̪ɪlɪfˈonujɛʃ",
+    "uccharan": "t̪ˈom skˈazaβ ʃtʃˈo t̪ˈɪ mˈɛɲiː zat̪ɛlɛfonˈujɛʃ"
+   },
+   {
+    "id": "7763446",
+    "text": "Усі знають, що Мері подобається Тому.",
+    "reference": "ˈusiː znˈajut ʃtʃˈo mˈɛriː podobˈajɛtsja t̪omˈu",
+    "uccharan": "ˈusiː znˈajut ʃtʃˈo mˈɛriː podobajˈɛtsja t̪ˈomu"
+   },
+   {
+    "id": "7432805",
+    "text": "Я прочитала лише перші чотири глави.",
+    "reference": "jˈa protʃˈɪt̪ala lɪʃˈɛ pˈɛrʃiː tʃot̪ˈɪrɪ hlˈaβɪ",
+    "uccharan": "jˈa protʃɪt̪ˈala lˈɪʃɛ pˈɛrʃiː tʃot̪ˈɪrɪ hlˈaβɪ"
+   },
+   {
+    "id": "6629715",
+    "text": "Ми маємо зателефонувати до поліції.",
+    "reference": "mˈɪ majˈɛmo zat̪ɪlɪfˈonuβat̪ɪ dˈo poʎiːtsˈiːjiː",
+    "uccharan": "mˈɪ majˈɛmo zat̪ɛlɛfonuβˈat̪ɪ dˈo poʎiːtsˈiːjiː"
+   },
+   {
+    "id": "6283768",
+    "text": "Хіба ти не збираєшся співпрацювати?",
+    "reference": "xˈiːba t̪ˈɪ nˈɛ zbɪrˈajɛʃsja spiːfpratsjˈuβat̪ɪ",
+    "uccharan": "xˈiːba t̪ˈɪ nˈɛ zbɪrajˈɛʃsja spiːfpratsjuβˈat̪ɪ"
+   },
+   {
+    "id": "5739947",
+    "text": "Ми миттєво направили його до лікарні.",
+    "reference": "mˈɪ mɪt̪t̪jˈɛβo naprˈaβɪlɪ johˈo dˈo ʎiːkˈarɲiː",
+    "uccharan": "mˈɪ mɪt̪t̪jˈɛβo napraβˈɪlɪ jˈoho dˈo ʎiːkˈarɲiː"
+   },
+   {
+    "id": "9771779",
+    "text": "Кохання вимагає болю.",
+    "reference": "koxˈanɲa βɪmˈahajɛ bˈoʎu",
+    "uccharan": "koxˈanɲa βɪmahˈajɛ bˈoʎu"
+   },
+   {
+    "id": "8904954",
+    "text": "У Тома були гості?",
+    "reference": "ˈu t̪ˈoma bulˈɪ hˈost̪iː",
+    "uccharan": "ˈu t̪ˈoma bˈulɪ hˈost̪iː"
+   },
+   {
+    "id": "8375701",
+    "text": "Ви занадто швидко розмовляєте.",
+    "reference": "βˈɪ zanˈatt̪o ɬβˈɪtko rozmoβʎˈajɛt̪ɛ",
+    "uccharan": "βˈɪ zanˈatt̪o ʒβˈɪtko rozmoβʎajˈɛt̪ɛ"
+   },
+   {
+    "id": "7960850",
+    "text": "Я бачу ваш будинок.",
+    "reference": "jˈa bˈatʃu βˈaʒ budɪnˈok",
+    "uccharan": "jˈa bˈatʃu βˈaʒ budˈɪnok"
+   },
+   {
+    "id": "7813109",
+    "text": "Він знає все про Німеччину.",
+    "reference": "βˈiːn znˈajɛ fsˈɛ prˈo ɲiːmˈɛtʃtʃɪnu",
+    "uccharan": "βˈiːn znˈajɛ fsˈɛ prˈo ɲiːmɪtʃtʃˈɪnu"
+   }
+  ]
+ }
+}

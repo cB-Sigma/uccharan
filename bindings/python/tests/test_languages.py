@@ -152,3 +152,14 @@ def test_vietnamese():
     assert uccharan.phonemize("người", lang="vietnamese", improved=True) == "ŋˈɨə˨˩j"
     assert uccharan.normalize("Tôi có 21 cuốn sách.", "vi").text == "Tôi có hai mươi mốt cuốn sách."
     assert uccharan.normalize("105", "vi-vn-x-south").text == "một trăm lẻ năm"
+
+
+def test_ukrainian():
+    # Compatible mode in the reference voice's symbols and its default
+    # stress; improved mode with the stress list and Ukrainian phonology.
+    assert "uk" in uccharan.LANGUAGES
+    assert uccharan.phonemize("молоко", lang="uk") == "molˈoko"
+    assert uccharan.phonemize("молоко", lang="ukrainian", improved=True) == "mɔlɔkˈɔ"
+    assert uccharan.phonemize("життя", lang="uk-UA", improved=True) == "ʒɪtʲːˈa"
+    assert uccharan.normalize("21 ₴", "uk").text == "двадцять одна гривня"
+    assert uccharan.normalize("5 травня 2024 року", "uk").text == "пʼяте травня дві тисячі двадцять четвертого року"

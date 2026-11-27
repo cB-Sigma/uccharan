@@ -192,3 +192,10 @@ test("Vietnamese: tones, Northern and Southern number words", async () => {
   assert.equal((await uccharan.normalize("Tôi có 21 cuốn sách.", { lang: "vi" })).text, "Tôi có hai mươi mốt cuốn sách.");
   assert.equal((await uccharan.normalize("105", { lang: "vi-vn-x-south" })).text, "một trăm lẻ năm");
 });
+
+test("Ukrainian: both modes and the normaliser", async () => {
+  assert.ok(uccharan.LANGUAGES.includes("uk"));
+  assert.equal(await uccharan.phonemize("молоко", { lang: "uk" }), "molˈoko");
+  assert.equal(await uccharan.phonemize("молоко", { lang: "ukrainian", improved: true }), "mɔlɔkˈɔ");
+  assert.equal((await uccharan.normalize("21 ₴", { lang: "uk" })).text, "двадцять одна гривня");
+});

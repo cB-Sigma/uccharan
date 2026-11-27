@@ -490,6 +490,11 @@ fn currency_words_agree_with_the_amount() {
         (Lang::Ru, "5 ₽", "пять рублей"),
         (Lang::Ru, "2 ₴", "две гривны"),
         (Lang::Ru, "11 $", "одиннадцать долларов"),
+        (Lang::Ru, "21 ₴", "двадцать одна гривна"),
+        (Lang::Uk, "21 ₴", "двадцять одна гривня"),
+        (Lang::Uk, "2 ₴", "дві гривні"),
+        (Lang::Uk, "5 ₴", "пʼять гривень"),
+        (Lang::Uk, "3 $", "три долари"),
     ];
     for (l, t, want) in cases {
         assert_eq!(norm(*l, t), *want, "{l:?} {t}");
@@ -614,6 +619,24 @@ fn russian_dates_ordinals_and_abbreviations() {
         compat.starts_with(&uccharan::profile::nfd("pʲˈɑtʲ")),
         "{compat}"
     );
+}
+
+#[test]
+fn ukrainian_dates_ordinals_and_abbreviations() {
+    for (t, want) in [
+        (
+            "5 травня 2024 року",
+            "пʼяте травня дві тисячі двадцять четвертого року",
+        ),
+        ("у 2024 році", "у дві тисячі двадцять четвертому році"),
+        ("1-й поверх", "перший поверх"),
+        ("21 000", "двадцять одна тисяча"),
+        ("3,5", "три кома пʼять"),
+        ("і т. д.", "і так далі."),
+        ("100 грн", "сто гривень"),
+    ] {
+        assert_eq!(norm(Lang::Uk, t), want, "{t}");
+    }
 }
 
 #[test]

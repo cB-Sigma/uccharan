@@ -1,0 +1,81 @@
+# Ukrainian gold set for improved mode, written by hand on 2026-11-27 from the descriptions of standard
+# Ukrainian pronunciation (Wikipedia "Ukrainian phonology" and "Help:IPA/Ukrainian": г ɦ, ґ ɡ, и ɪ, і i,
+# ї ji, є je, the apostrophe, в as ʋ before a vowel and u̯ elsewhere, soft consonants before і є ю я
+# and ь, long soft consonants, regressive voicing without final devoicing, г before к т as x, -ться as
+# [tsʲːɐ]) in uccharan's improved-mode symbols (stress mark before the vowel; unstressed а ɐ, е e).
+# Format: id, kind, text, pronunciation(s), category, source, split, date. Items alternate between
+# dev and held-out; the held-out half was not used to change the rules. Apache-2.0.
+w-молоко	word	молоко	mɔlɔkˈɔ	word	written by hand	dev	2026-11-27
+w-голова	word	голова	ɦɔlɔʋˈa	word	written by hand	heldout	2026-11-27
+w-хата	word	хата	xˈatɐ	word	written by hand	dev	2026-11-27
+w-ґанок	word	ґанок	ɡˈanɔk	word	written by hand	heldout	2026-11-27
+w-гарний	word	гарний	ɦˈarnɪj	word	written by hand	dev	2026-11-27
+w-вовк	word	вовк	ʋˈɔu̯k	word	written by hand	heldout	2026-11-27
+w-вчора	word	вчора	u̯tʃˈɔrɐ	word	written by hand	dev	2026-11-27
+w-хліб	word	хліб	xlʲˈib	word	written by hand	heldout	2026-11-27
+w-дуб	word	дуб	dˈub	word	written by hand	dev	2026-11-27
+w-сніг	word	сніг	snʲˈiɦ	word	written by hand	heldout	2026-11-27
+w-життя	word	життя	ʒɪtʲːˈa	word	written by hand	dev	2026-11-27
+w-знання	word	знання	znɐnʲːˈa	word	written by hand	heldout	2026-11-27
+w-зілля	word	зілля	zʲˈilʲːɐ	word	written by hand	dev	2026-11-27
+w-п'ять	word	п'ять	pjˈatʲ	word	written by hand	heldout	2026-11-27
+w-м'ясо	word	м'ясо	mjˈasɔ	word	written by hand	dev	2026-11-27
+w-сім'я	word	сім'я	sʲimjˈa	word	written by hand	heldout	2026-11-27
+w-їжак	word	їжак	jiʒˈak	word	written by hand	dev	2026-11-27
+w-їсти	word	їсти	jˈistɪ	word	written by hand	heldout	2026-11-27
+w-яблуко	word	яблуко	jˈablukɔ	word	written by hand	dev	2026-11-27
+w-єдиний	word	єдиний	jedˈɪnɪj	word	written by hand	heldout	2026-11-27
+w-день	word	день	dˈɛnʲ	word	written by hand	dev	2026-11-27
+w-сіль	word	сіль	sʲˈilʲ	word	written by hand	heldout	2026-11-27
+w-кінь	word	кінь	kʲˈinʲ	word	written by hand	dev	2026-11-27
+w-тінь	word	тінь	tʲˈinʲ	word	written by hand	heldout	2026-11-27
+w-Київ	word	Київ	kˈɪjiu̯	word	written by hand	dev	2026-11-27
+w-Україна	word	Україна	ukrɐjˈinɐ	word	written by hand	heldout	2026-11-27
+w-український	word	український	ukrɐjˈinsʲkɪj	word	written by hand	dev	2026-11-27
+w-дзвін	word	дзвін	dzʋʲˈin	word	written by hand	heldout	2026-11-27
+w-джерело	word	джерело	dʒerelˈɔ	word	written by hand	dev	2026-11-27
+w-щастя	word	щастя	ʃtʃˈastʲɐ	word	written by hand	heldout	2026-11-27
+w-борщ	word	борщ	bˈɔrʃtʃ	word	written by hand	dev	2026-11-27
+w-легко	word	легко	lˈɛxkɔ	word	written by hand	heldout	2026-11-27
+w-нігті	word	нігті	nʲˈixtʲi	word	written by hand	dev	2026-11-27
+w-боротьба	word	боротьба	bɔrɔdʲbˈa	word	written by hand	heldout	2026-11-27
+w-просьба	word	просьба	prˈɔzʲbɐ	word	written by hand	dev	2026-11-27
+w-сміється	word	сміється	smʲijˈɛtsʲːɐ	word	written by hand	heldout	2026-11-27
+w-вчиться	word	вчиться	u̯tʃˈɪtsʲːɐ	word	written by hand	dev	2026-11-27
+w-двадцять	word	двадцять	dʋˈatsʲɐtʲ	word	written by hand	heldout	2026-11-27
+w-сьогодні	word	сьогодні	sʲɔɦˈɔdnʲi	word	written by hand	dev	2026-11-27
+w-вулиця	word	вулиця	ʋˈulɪtsʲɐ	word	written by hand	heldout	2026-11-27
+w-мова	word	мова	mˈɔʋɐ	word	written by hand	dev	2026-11-27
+w-любов	word	любов	lʲubˈɔu̯	word	written by hand	heldout	2026-11-27
+w-дівчина	word	дівчина	dʲˈiu̯tʃɪnɐ	word	written by hand	dev	2026-11-27
+w-вікно	word	вікно	ʋʲiknˈɔ	word	written by hand	heldout	2026-11-27
+w-книжка	word	книжка	knˈɪʒkɐ	word	written by hand	dev	2026-11-27
+w-брат	word	брат	brˈat	word	written by hand	heldout	2026-11-27
+w-весна	word	весна	ʋesnˈa	word	written by hand	dev	2026-11-27
+w-учитель	word	учитель	utʃˈɪtelʲ	word	written by hand	heldout	2026-11-27
+w-людина	word	людина	lʲudˈɪnɐ	word	written by hand	dev	2026-11-27
+w-добрий	word	добрий	dˈɔbrɪj	word	written by hand	heldout	2026-11-27
+w-синій	word	синій	sˈɪnʲij	word	written by hand	dev	2026-11-27
+w-п'ятниця	word	п'ятниця	pjˈatnɪtsʲɐ	word	written by hand	heldout	2026-11-27
+w-подвір'я	word	подвір'я	pɔdʋʲˈirjɐ	word	written by hand	dev	2026-11-27
+w-кров	word	кров	krˈɔu̯	word	written by hand	heldout	2026-11-27
+w-будинок	word	будинок	budˈɪnɔk	word	written by hand	dev	2026-11-27
+w-гриб	word	гриб	ɦrˈɪb	word	written by hand	heldout	2026-11-27
+w-ніч	word	ніч	nʲˈitʃ	word	written by hand	dev	2026-11-27
+w-ще	word	ще	ʃtʃˈɛ	word	written by hand	heldout	2026-11-27
+w-дякую	word	дякую	dʲˈakuju	word	written by hand	dev	2026-11-27
+w-місто	word	місто	mʲˈistɔ	word	written by hand	heldout	2026-11-27
+s-1	sentence	Я живу в Україні.	jˈa ʒɪʋˈu u̯ ukrɐjˈinʲi	sentence	written by hand	dev	2026-11-27
+s-2	sentence	Він сказав, що не прийде.	ʋʲˈin skɐzˈau̯ ʃtʃɔ ne prˈɪjde	sentence	written by hand	heldout	2026-11-27
+s-3	sentence	Ми були у Львові.	mˈɪ bulˈɪ u lʲʋˈɔʋʲi	sentence	written by hand	dev	2026-11-27
+s-4	sentence	Це мій брат, а це моя сестра.	tsˈɛ mʲˈij brˈat ɐ tsˈɛ mɔjˈa sestrˈa	sentence	written by hand	heldout	2026-11-27
+s-5	sentence	Дякую, будь ласка.	dʲˈakuju bˈudʲ lˈaskɐ	sentence	written by hand	dev	2026-11-27
+s-6	sentence	З тобою.	s tɔbˈɔju	sentence	written by hand	heldout	2026-11-27
+s-7	sentence	Купи 2 ₴.	kupˈɪ dʋʲˈi ɦrˈɪu̯nʲi	sentence	written by hand	dev	2026-11-27
+s-8	sentence	Це коштує 21 ₴.	tsˈɛ kˈɔʃtuje dʋˈatsʲɐtʲ ɔdnˈa ɦrˈɪu̯nʲɐ	sentence	written by hand	heldout	2026-11-27
+s-9	sentence	Мені потрібно 100 грн.	menʲˈi pɔtrʲˈibnɔ stˈɔ ɦrˈɪʋenʲ	sentence	written by hand	dev	2026-11-27
+s-10	sentence	Це було 5 травня 2024 року.	tsˈɛ bulˈɔ pjˈate trˈau̯nʲɐ dʋʲˈi tˈɪsʲɐtʃi dʋˈatsʲɐtʲ tʃetʋˈɛrtɔɦɔ rˈɔku	sentence	written by hand	heldout	2026-11-27
+s-11	sentence	Зустріч о 10:30.	zˈustrʲitʃ ɔ dˈɛsʲɐtʲ trˈɪtsʲɐtʲ	sentence	written by hand	dev	2026-11-27
+s-12	sentence	Книжки, зошити і т. д.	knɪʒkˈɪ zˈɔʃɪtɪ i tˈak dˈalʲi	sentence	written by hand	heldout	2026-11-27
+s-13	sentence	Це 1-й поверх.	tsˈɛ pˈɛrʃɪj pˈɔʋerx	sentence	written by hand	dev	2026-11-27
+s-14	sentence	У 2024 році.	u dʋʲˈi tˈɪsʲɐtʃi dʋˈatsʲɐtʲ tʃetʋˈɛrtɔmu rˈɔtsʲi	sentence	written by hand	heldout	2026-11-27

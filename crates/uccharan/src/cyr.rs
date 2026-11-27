@@ -195,6 +195,27 @@ pub fn mark_name(
     fallback(kind, &w, n, list)
 }
 
+/// `w` with its second vowel from the end marked (the first of a word of
+/// two), as the reference's Ukrainian voice stresses the words it does not
+/// list (`compat-stress = penult`).
+pub fn mark_penult(kind: Kind, word: &str) -> String {
+    let w = word.to_lowercase().replace(['’', 'ʼ'], "'");
+    if w.contains(ACUTE) {
+        return w;
+    }
+    w.split('-')
+        .map(|p| {
+            let n = p.chars().filter(|&c| kind.is_vowel(c)).count();
+            if n <= 1 {
+                p.to_string()
+            } else {
+                apply_code(kind, p, n - 1, &[])
+            }
+        })
+        .collect::<Vec<_>>()
+        .join("-")
+}
+
 /// The pack's reading of `w`, if the pack lists it.
 fn from_pack(kind: Kind, w: &str, pack: Option<&Data>) -> Option<String> {
     let pack = pack?;
@@ -312,6 +333,10 @@ enum Cons {
     X,
     /// The voiced partner of х.
     Gh,
+    /// Ukrainian т in compatible mode (the reference writes it dental).
+    Tt,
+    /// The voiced partner of [`Cons::Tt`].
+    Dd,
     M,
     N,
     L,
@@ -337,6 +362,7 @@ impl Cons {
                 | Cons::Dzh
                 | Cons::Dz
                 | Cons::Gh
+                | Cons::Dd
         )
     }
     fn voiced(self) -> Cons {
@@ -351,6 +377,7 @@ impl Cons {
             Cons::Ch => Cons::Dzh,
             Cons::Ts => Cons::Dz,
             Cons::X => Cons::Gh,
+            Cons::Tt => Cons::Dd,
             c => c,
         }
     }
@@ -366,6 +393,7 @@ impl Cons {
             Cons::Dzh => Cons::Ch,
             Cons::Dz => Cons::Ts,
             Cons::Gh | Cons::H => Cons::X,
+            Cons::Dd => Cons::Tt,
             c => c,
         }
     }
@@ -605,15 +633,31 @@ fn ru_clusters(ls: &mut Vec<Letter>, compat: bool) {
 }
 
 /// Ukrainian spellings read as one sound: -ться, -шся, -чся.
-fn uk_clusters(ls: &mut Vec<Letter>) {
+fn uk_clusters(ls: &mut Vec<Letter>, compat: bool) {
+    // д т before ц merge with it (двадцять, тридцять).
+    if !compat {
+        let mut i = 0;
+        while i + 1 < ls.len() {
+            if matches!(ls[i].c, 'д' | 'т') && ls[i + 1].c == 'ц' {
+                ls.remove(i);
+            }
+            i += 1;
+        }
+    }
     let n = ls.len();
     let s = word_of(ls);
-    for (end, to) in [
-        ("ться", "цьця"),
-        ("шся", "сься"),
-        ("чся", "цься"),
-        ("жся", "зься"),
-    ] {
+    // The reference voice says -ться, -тся as [tsja].
+    let endings: &[(&str, &str)] = if compat {
+        &[("ться", "ця"), ("тся", "ця")]
+    } else {
+        &[
+            ("ться", "цця"),
+            ("шся", "сся"),
+            ("чся", "цся"),
+            ("жся", "зся"),
+        ]
+    };
+    for &(end, to) in endings {
         if s.ends_with(end) {
             let k = end.chars().count();
             let stressed = ls[n - 1].stressed;
@@ -813,7 +857,35 @@ fn vowel(kind: Kind, c: char) -> (Vow, bool, bool) {
 /// of a word that has a vowel (not the prepositions в, к, с, whose voicing
 /// the next word decides). Ukrainian keeps voiced obstruents voiced, and
 /// devoices only г before к т (легко, нігті).
-fn voicing(kind: Kind, segs: &mut [Seg]) {
+fn voicing(kind: Kind, segs: &mut [Seg], compat: bool) {
+    if kind == Kind::Uk && compat {
+        // The reference voice: т is dental; an obstruent takes the voicing
+        // of the obstruent after it, в included (свято zβ, книжку ʃk,
+        // розповіла sp); г and a consonant softened by ь stay as they are;
+        // no final devoicing.
+        for s in segs.iter_mut() {
+            if let Seg::C { c: c @ Cons::T, .. } = s {
+                *c = Cons::Tt;
+            }
+        }
+        let mut next: Option<bool> = None;
+        for i in (0..segs.len()).rev() {
+            match segs[i] {
+                Seg::C { c, soft, long } if c.obstruent() => {
+                    let new = match next {
+                        _ if soft || c == Cons::H => c,
+                        Some(true) => c.voiced(),
+                        Some(false) => c.voiceless(),
+                        None => c,
+                    };
+                    segs[i] = Seg::C { c: new, soft, long };
+                    next = Some(new.is_voiced() || new == Cons::H);
+                }
+                Seg::C { .. } | Seg::V { .. } | Seg::Break => next = None,
+            }
+        }
+        return;
+    }
     #[derive(Clone, Copy, PartialEq)]
     enum Next {
         Free,
@@ -977,6 +1049,8 @@ fn cons_str(kind: Kind, c: Cons, soft: bool, style: Style) -> &'static str {
         (Cons::R, false) => "r",
         (Cons::R, true) => "rʲ",
         (Cons::J, _) => "j",
+        (Cons::Tt, _) => "t̪",
+        (Cons::Dd, _) => "d̪",
     }
 }
 
@@ -989,10 +1063,10 @@ pub fn read(kind: Kind, marked: &str, style: Style) -> String {
     let tsya = compat && kind == Kind::Ru && word_of(&ls).ends_with("ться");
     match kind {
         Kind::Ru => ru_clusters(&mut ls, compat),
-        Kind::Uk => uk_clusters(&mut ls),
+        Kind::Uk => uk_clusters(&mut ls, compat),
     }
     let mut segs = segments(kind, &ls);
-    voicing(kind, &mut segs);
+    voicing(kind, &mut segs, compat);
     if kind == Kind::Ru {
         ru_soft_clusters(&mut segs, compat);
     }
@@ -1064,12 +1138,16 @@ fn render(kind: Kind, segs: &[Seg], style: Style, clitic: bool) -> String {
                 }
                 // Ukrainian в after a vowel and before a consonant or the
                 // end: [u̯].
-                if kind == Kind::Uk && c == Cons::V && !soft {
+                if kind == Kind::Uk && c == Cons::V && !soft && !compat {
                     let next_vowel = matches!(next, Some(Seg::V { .. }));
                     if !next_vowel {
-                        out.push_str(if compat { "v" } else { "u̯" });
+                        out.push_str("u̯");
                         continue;
                     }
+                }
+                if kind == Kind::Uk && compat {
+                    out.push_str(&uk_compat_cons(segs, i, c, soft, long));
+                    continue;
                 }
                 // The reference voice: н, л lose their softness before a
                 // consonant, н also at the end of a word.
@@ -1133,6 +1211,26 @@ fn render(kind: Kind, segs: &[Seg], style: Style, clitic: bool) -> String {
                     out.push('ˈ');
                 }
                 let after_j = iot || (i > 0 && matches!(segs[i - 1], Seg::C { c: Cons::J, .. }));
+                // The reference voice: я ю є after a consonant other than
+                // н л are j and the vowel (дядько djˈadko, м'ята).
+                if kind == Kind::Uk
+                    && compat
+                    && matches!(letter, 'я' | 'ю' | 'є')
+                    && !iot
+                    && matches!(
+                        segs.get(i.wrapping_sub(1)),
+                        Some(Seg::C { c, .. }) if !matches!(c, Cons::N | Cons::L | Cons::J)
+                    )
+                    && i > 0
+                {
+                    // The stress mark stands before the j.
+                    if out.ends_with('ˈ') {
+                        out.pop();
+                        out.push_str("jˈ");
+                    } else {
+                        out.push('j');
+                    }
+                }
                 let q: &str = match (kind, compat) {
                     (Kind::Ru, false) => {
                         ru_improved(v, letter, stressed, after_soft, after_j, place)
@@ -1140,7 +1238,7 @@ fn render(kind: Kind, segs: &[Seg], style: Style, clitic: bool) -> String {
                     (Kind::Ru, true) => {
                         ru_compat(letter, stressed, after_soft, after_j, clitic, place)
                     }
-                    (Kind::Uk, _) => uk_vowel(v, stressed, style),
+                    (Kind::Uk, _) => uk_vowel(v, stressed, place.pretonic, k == 0, style),
                 };
                 out.push_str(q);
             }
@@ -1241,23 +1339,77 @@ fn ru_compat(
     }
 }
 
-fn uk_vowel(v: Vow, stressed: bool, style: Style) -> &'static str {
-    let compat = style == Style::Compat;
+/// A Ukrainian consonant in the symbols of the reference voice (espeak-ng
+/// 1.52 `uk`): т is dental t̪; only н л (ɲ ʎ), and с ц before ь and a vowel,
+/// are written soft; в is β, f before a voiceless consonant; a long soft
+/// consonant is the plain one and the soft one (зілля lʎ).
+fn uk_compat_cons(segs: &[Seg], i: usize, c: Cons, soft: bool, long: bool) -> String {
+    let next = segs.get(i + 1);
+    let sign_vowel = matches!(
+        next,
+        Some(Seg::V {
+            after_sign: true,
+            ..
+        })
+    );
+    let shown_soft = match c {
+        Cons::N | Cons::L => soft,
+        Cons::S | Cons::Ts => soft && sign_vowel,
+        _ => false,
+    };
+    // Soft before a consonant or at the end: softened by ь (батько, мабуть).
+    let soft_sign = soft && !matches!(next, Some(Seg::V { .. }));
+    let one = |soft: bool| -> String {
+        match (c, soft) {
+            // т is dental unless ь softens it; a devoiced д is plain t.
+            (Cons::Tt, _) if soft_sign => "t".to_string(),
+            (Cons::Tt, _) => "t̪".to_string(),
+            (Cons::T, _) => "t".to_string(),
+            (Cons::Dd, _) => "d̪".to_string(),
+            (Cons::V, _) => {
+                let voiceless_next = matches!(
+                    next,
+                    Some(Seg::C { c: n, .. }) if n.obstruent() && !n.is_voiced() && *n != Cons::V
+                );
+                if voiceless_next { "f" } else { "β" }.to_string()
+            }
+            (Cons::H, _) => "h".to_string(),
+            (Cons::Ch, _) => "tʃ".to_string(),
+            (Cons::N, true) => "ɲ".to_string(),
+            (Cons::L, true) => "ʎ".to_string(),
+            (Cons::L, false) => "l".to_string(),
+            (c, s) => cons_str(Kind::Uk, c, s, Style::Compat).to_string(),
+        }
+    };
+    if long {
+        format!("{}{}", one(false), one(shown_soft))
+    } else {
+        one(shown_soft)
+    }
+}
+
+fn uk_vowel(v: Vow, stressed: bool, pretonic: bool, first: bool, style: Style) -> &'static str {
+    if style == Style::Compat {
+        // The reference voice: no reduction but е right before the stress
+        // ([ɪ]), і long.
+        return match v {
+            Vow::A => "a",
+            Vow::O => "o",
+            Vow::U => "u",
+            Vow::E if pretonic && !stressed && !first => "ɪ",
+            Vow::E | Vow::Eh => "ɛ",
+            Vow::I => "iː",
+            Vow::Y => "ɪ",
+        };
+    }
     match v {
-        Vow::A if stressed && compat => "ɑ",
         Vow::A if stressed => "a",
-        Vow::A if compat => "a",
         Vow::A => "ɐ",
-        Vow::O if compat && stressed => "o",
-        Vow::O if compat => "ʌ",
         Vow::O => "ɔ",
         Vow::U => "u",
-        Vow::E if compat && stressed => "e",
-        Vow::E if compat => "i",
         Vow::E if stressed => "ɛ",
         Vow::E => "e",
         Vow::I => "i",
-        Vow::Y if compat => "i",
         Vow::Y => "ɪ",
         Vow::Eh => "ɛ",
     }

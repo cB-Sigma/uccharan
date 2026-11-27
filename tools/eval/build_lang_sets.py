@@ -123,6 +123,7 @@ LANGS: dict[str, tuple[str, str, str]] = {
     "nl": ("nld", "nl", r"[a-z]"),
     "pl": ("pol", "pl", r"[a-ząćęłńóśźż]"),
     "ru": ("rus", "ru", r"[а-яё]"),
+    "uk": ("ukr", "uk", r"[а-щьюяєіїґ]"),
     "tr": ("tur", "tr", r"[a-zçğıöşü]"),
     "sa": ("san", "sa", r"[ऀ-ॿ]"),
     "mag": ("mag", "mag", r"[ऀ-ॿ]"),

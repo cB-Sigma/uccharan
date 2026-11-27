@@ -126,6 +126,17 @@ All notable changes are listed here. The format follows
   5.69 % as shipped, 1.59 % with the stress pack; hand-written gold set (held-out half, improved
   mode): 82 % of the words without the pack, 94 % with it. 2.1× espeak-ng's speed (1.7× with the
   pack) on a shared Linux VM.
+- **Ukrainian** (`uk`, also `ukr`, `uk-ua`, `ukrainian`; espeak voice `uk`, as used by the Piper
+  `uk_UA` voices lada, mykyta, oleksa and tetiana) on the same reader: г [ɦ], ґ, и [ɪ] against і, ї,
+  є, the apostrophe, в as [ʋ] and [u̯], soft and long soft consonants, regressive voicing without
+  final devoicing, -ться, a hand-written list of 0.8 k frequent words with their stress and an
+  optional stress pack `stress-uk` (CC BY-SA 4.0, 361 k forms, 2.1 MB, improved mode). Compatible
+  mode follows espeak-ng 1.52's voice, including its default stress on the second syllable from
+  the end (`compat-stress = penult`): PER 5.14 % on 2,000 held-out Tatoeba sentences (1.50 %
+  without stress); gold set (held-out half, improved mode) 80 % of the words without the pack,
+  96.7 % with it; 1.1× espeak-ng's speed. Numbers, dates, ordinals, `₴` and abbreviations as for
+  Russian; amounts before a feminine currency word in the feminine (`currency-rules`), and
+  `[clause.compat]` rules.
 - **Stress pack `stress-ru`** (optional, CC BY-SA 4.0, 5.5 MB): the stressed vowel and ё of 929 k
   Russian word forms from English Wiktionary's inflection tables (via kaikki.org), built by
   `uccharan-lexgen stress` from a list written by `tools/stress/kaikki_stress.py`. Loaded with
