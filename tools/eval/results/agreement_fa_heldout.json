@@ -1,0 +1,243 @@
+{
+ "language": "fa",
+ "reference": "espeak-ng 1.52.0 voice fa (library API)",
+ "set": "heldout",
+ "sentence_level": {
+  "sentences": 2000,
+  "reference_symbols": 95067,
+  "per": 0.010350594843636592,
+  "per_without_stress": 0.005799796884750449,
+  "exact_sentence": 0.8705,
+  "exact_sentence_without_stress": 0.9175,
+  "piper_shape_per": 0.01012941430022886,
+  "piper_shape_exact_sentence": 0.8695,
+  "word_count_mismatch_sentences": 24,
+  "errors_by_class": {
+   "stress": {
+    "count": 523,
+    "share": 0.5315040650406504,
+    "per_contribution": 0.005501383234981645
+   },
+   "vowel": {
+    "count": 199,
+    "share": 0.20223577235772358,
+    "per_contribution": 0.0020932605425647175
+   },
+   "other": {
+    "count": 121,
+    "share": 0.12296747967479675,
+    "per_contribution": 0.001272786561056939
+   },
+   "consonant": {
+    "count": 103,
+    "share": 0.10467479674796748,
+    "per_contribution": 0.0010834464114782207
+   },
+   "length": {
+    "count": 23,
+    "share": 0.023373983739837397,
+    "per_contribution": 0.00024193463557280653
+   },
+   "word-boundary": {
+    "count": 15,
+    "share": 0.01524390243902439,
+    "per_contribution": 0.00015778345798226514
+   }
+  },
+  "top_confusions": [
+   {
+    "edit": "ˈ→∅",
+    "count": 146
+   },
+   {
+    "edit": "∅→ˈ",
+    "count": 103
+   },
+   {
+    "edit": "∅→ˌ",
+    "count": 72
+   },
+   {
+    "edit": "ˈ→ˌ",
+    "count": 57
+   },
+   {
+    "edit": "a→∅",
+    "count": 47
+   },
+   {
+    "edit": "∅→a",
+    "count": 26
+   },
+   {
+    "edit": "ˌ→ˈ",
+    "count": 26
+   },
+   {
+    "edit": "ˌ→∅",
+    "count": 25
+   },
+   {
+    "edit": "e→∅",
+    "count": 20
+   },
+   {
+    "edit": "l→∅",
+    "count": 16
+   },
+   {
+    "edit": "∅→e",
+    "count": 16
+   },
+   {
+    "edit": " →∅",
+    "count": 14
+   },
+   {
+    "edit": "ʃ→∅",
+    "count": 14
+   },
+   {
+    "edit": "ː→∅",
+    "count": 14
+   },
+   {
+    "edit": "s→∅",
+    "count": 13
+   },
+   {
+    "edit": "j→∅",
+    "count": 12
+   },
+   {
+    "edit": "o→a",
+    "count": 11
+   },
+   {
+    "edit": "a→ɑ",
+    "count": 11
+   },
+   {
+    "edit": "e→a",
+    "count": 10
+   },
+   {
+    "edit": "∅→ː",
+    "count": 9
+   },
+   {
+    "edit": "a→e",
+    "count": 9
+   },
+   {
+    "edit": "ː→i",
+    "count": 8
+   },
+   {
+    "edit": "ː→e",
+    "count": 7
+   },
+   {
+    "edit": "ˈ→a",
+    "count": 7
+   },
+   {
+    "edit": "e→ˌ",
+    "count": 5
+   }
+  ],
+  "word_error_by_class": {
+   "lexicon": {
+    "words": 13795,
+    "wrong": 273,
+    "rate": 0.01978977890540051
+   }
+  },
+  "by_subset": {
+   "with-digits": {
+    "sentences": 10,
+    "per": 0.0171606864274571,
+    "exact_sentence": 0.6
+   },
+   "no-digits": {
+    "sentences": 1990,
+    "per": 0.01030436532311016,
+    "exact_sentence": 0.871859296482412
+   }
+  },
+  "examples_of_disagreement": [
+   {
+    "id": "12018786",
+    "text": "او چاقترین شهروند آمریکایی است که دیده ام.",
+    "reference": "ˈuː tʃˈɑq1tarˌin ʃˈahrvand ˌɑmrikˈɑiː ˈast kˈeː dˈideː ˈam",
+    "uccharan": "ˈuː tʃˌɑq1atrˈin ʃˈahrvand ˌɑmrikˈɑiː ˈast kˈeː dˈideː am"
+   },
+   {
+    "id": "4541563",
+    "text": "تعطیلاتت را چطور گذراندی؟",
+    "reference": "tˌaʔtilˈɑtat rɑ tʃˈetor ɡˌozarˈɑndi",
+    "uccharan": "tˌaʔtˌilɑtˈat rɑ tʃˈetor ɡˌozarˈɑndi"
+   },
+   {
+    "id": "1267382",
+    "text": "آن ها می توتنند همان اجناس را با قیمت پایین تری تولید کنند",
+    "reference": "ɑn hɑ mi tˌavattˈonand hamˈɑn ˈaːdʒnˈɑs rɑ bɑ q1ejmˈat pˈɑjin tˌari tolˈid kˈonand",
+    "uccharan": "ɑn hɑ mi toːtnˈand hamˈɑn ˈaːdʒnˈɑs rɑ bɑ q1ejmˈat pˈɑjin tˌari tolˈid kˈonand"
+   },
+   {
+    "id": "8167485",
+    "text": "یک تاچرهیچ علاجی ضد سردرد نیست.",
+    "reference": "jˈek tˈɑtʃrahˌitʃ aːlˈɑdʒi zˈedde sardˈard nˈist",
+    "uccharan": "jˈek tˌɑtʃarhˈitʃ aːlˈɑdʒi zˈedde sardˈard nˈist"
+   },
+   {
+    "id": "737941",
+    "text": "آنها آن مشکل را حل‌نشده رها کپردند.",
+    "reference": "ˌɑnhɑ ɑn mˈoʃkel rɑ hˈalnaʃˈodeː rahˈɑ kapˈardand",
+    "uccharan": "ˌɑnhɑ ɑn mˈoʃkel rɑ hˈalnaʃˈodeː rahˈɑ kˈapordˌand"
+   },
+   {
+    "id": "13063261",
+    "text": "جنگ، جنگ آدمهاست؛ صلح، جنگ ایده‌هاست.",
+    "reference": "dʒˈanɡ dʒˈanɡ ˌɑdamhˈɑst sˈolh dʒˈanɡ ˌiːdeːhˈɑst",
+    "uccharan": "dʒˈanɡ dʒˈanɡ ˌɑdamˈeːˈast sˈolh dʒˈanɡ ˌiːdeːhˈɑst"
+   },
+   {
+    "id": "9024363",
+    "text": "گروه خونیش به من نمیخوره.",
+    "reference": "ɡˈoruːh xuːnˈijaʃ beː man nˈemixˌoreː",
+    "uccharan": "ɡˈoruːh xˈuːnijˌaʃ beː man nˈemixˌoreː"
+   },
+   {
+    "id": "698083",
+    "text": "نبودنت را خیلی حس می کنم.",
+    "reference": "nˈabuːdˌanat rɑ xˈejli hˈes mi kˈonam",
+    "uccharan": "nˌabuːdanˈat rɑ xˈejli hˈes mi kˈonam"
+   },
+   {
+    "id": "694657",
+    "text": "مع الوصف شما اشتباه می کنید.",
+    "reference": "mˈaʔ alvˈasf ʃˈomɑ eʃtˈebɑh mi kˈonid",
+    "uccharan": "mˈaʔ alvasˈef ʃˈomɑ eʃtˈebɑh mi kˈonid"
+   },
+   {
+    "id": "9945707",
+    "text": "هیچ شادی نیست اندر این جهان / برتر از دیدار روی دوستان.",
+    "reference": "hˈitʃ ʃˈɑdi nˈist ˈaːndar iːn dʒˈahɑn slˈaʃ bˈartar az dˈidɑr rˈuje dˈustɑn",
+    "uccharan": "hˈitʃ ʃˈɑdi nˈist ˈaːndar iːn dʒˈahɑn bˈartar az dˈidɑr rˈuje dˈustɑn"
+   },
+   {
+    "id": "12879068",
+    "text": "تمام هر آن چیزی که می‌خواستم را نخریدم.",
+    "reference": "tˈamɑm har ɑn tʃˈizi kˈeː mixˈɑstam rɑ nˈaxarˌidam",
+    "uccharan": "tˈamɑm har ɑn tʃˈizi kˈeː mixˈɑstam rɑ nˌaxridˈam"
+   },
+   {
+    "id": "11761437",
+    "text": "تا زمانی که زنده هستم نمیبخشمتون.",
+    "reference": "tɑː zamˈɑni kˈeː zˈendeː hˈastam nˈemibˌaxaʃmˌetun",
+    "uccharan": "tɑː zamˈɑni kˈeː zˈendeː hˈastam nˌemibˈaxʃamˌetun"
+   }
+  ]
+ }
+}

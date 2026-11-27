@@ -1,0 +1,19 @@
+{
+ "lang": "fa",
+ "set": "HomoRich held-out",
+ "sentences": 2000,
+ "systems": {
+  "uccharan improved": {
+   "per": 0.027910761254186615,
+   "word_accuracy": 0.8846614568478695,
+   "ezafe_words_accuracy": 0.7910401963792575,
+   "ezafe_words": 3259
+  },
+  "espeak-ng fa (reference)": {
+   "per": 0.05701364315855205,
+   "word_accuracy": 0.7508864234244539,
+   "ezafe_words_accuracy": 0.2093951489100399,
+   "ezafe_words": 3257
+  }
+ }
+}

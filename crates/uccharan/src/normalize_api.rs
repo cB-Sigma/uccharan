@@ -843,6 +843,19 @@ impl Cx<'_> {
         let g = l.indic().expect("checked above");
         // Written number words where the language has them.
         let nums = g.numbers_text.as_ref().unwrap_or(&g.numbers);
+        // Persian dates, clock times, ordinals, decimals and money.
+        if l == Lang::Fa {
+            if let Some(ws) = crate::fa::expand_chunk(&c.text, nums) {
+                return ws
+                    .iter()
+                    .map(|w| {
+                        let mut it = Item::word(w);
+                        it.generated = false;
+                        it
+                    })
+                    .collect();
+            }
+        }
         let mut items = crate::gnorm::expand(c, nums, false, false, true, prev);
         // Languages whose number table holds keys of the word table rather
         // than words (si, sd) write them by `[numbers.written]`.

@@ -14,7 +14,9 @@ reading of espeak-ng's Bengali voice, a different language, as a measure of
 how far it is). Kashmiri has no fallback row either (espeak-ng has no
 Kashmiri voice); ``--other-voice`` adds espeak-ng's Urdu voice on the
 Perso-Arabic items and its Hindi voice on the Devanagari ones, other
-languages' voices, as a measure of how far they are. Manipuri and Kashmiri
+languages' voices, as a measure of how far they are. Persian compares
+uccharan with espeak-ng's own Persian voice (`fa`), the reference of its
+compatible mode. Manipuri and Kashmiri
 sentences are also scored per script.
 
     python tools/eval/bho_eval.py --lang bho --split dev --show improved
@@ -52,6 +54,22 @@ def norm(s: str, lang: str = "bho") -> str:
         s = s.replace("x", "kʰ").replace("q", "k").replace("f", "pʰ").replace("ɣ", "ɡ")
         s = re.sub("[̪͡]", "", s).replace("ɾ", "r").replace("w", "ʋ").replace("v", "ʋ").replace("ɑ", "a")
         s = re.sub(r"([bdɡkpqtʈɖmnlrsʃzxfɣhʋʰ])j", r"\1ʲ", s)
+    if lang == "fa":
+        # Persian: the reference's q1 is ɢ (ق and غ), its long marks go; a
+        # word-initial glottal stop before a vowel is not compared.
+        # Wiktionary's Iranian transcriptions are phonetic where uccharan's
+        # list is phonemic, so these differences are not compared: a final h
+        # after a vowel (often silent: دانشگاه dɑneʃɡɑ), ow and o before a
+        # consonant (دولت dovlat, dolat), n and m before a labial (دنبال
+        # dombɑl), a double consonant (حد hadd, had), and ق before a voiceless
+        # consonant (اقتصاد extesɑd).
+        s = s.replace("q1", "ɢ").replace("ː", "").replace("g", "ɡ")
+        s = re.sub(r"(^|\s)([ˈˌ]?)ʔ(?=[ˈˌ]?[aeiouɑ])", r"\1\2", s)
+        s = re.sub(r"(?<=[aeiouɑ])h(?=\s|$)", "", s)
+        s = re.sub(r"ov(?=[^aeiouɑˈˌ]|$)", "o", s)
+        s = re.sub(r"m(?=[bpfv])", "n", s).replace("dʒdʒ", "dʒ").replace("tʃtʃ", "tʃ")
+        s = re.sub(r"x(?=[tskpfʃ])", "ɢ", s)
+        s = re.sub(r"([bdfɡhjklmnprstvxzʃʒɢʔ])\1", r"\1", s)
     if lang == "mni":
         # Manipuri (Wiktionary notation): tone marks, syllable dots and the
         # unreleased mark go, the tie bar too; r = ɾ, ə = ɐ; ɐj ɐw are said
@@ -88,7 +106,9 @@ def main() -> int:
     oracle = load_oracle()
     systems = {}
     texts = [r[2] for r in rows]
-    if oracle is not None and args.lang not in ("sat", "mni", "ks"):
+    if oracle is not None and args.lang == "fa":
+        systems["espeak-ng fa (reference)"] = [oracle.phonemize(t, "fa") for t in texts]
+    elif oracle is not None and args.lang not in ("sat", "mni", "ks"):
         systems["espeak-ng hi (fallback)"] = [oracle.phonemize(t, "hi") for t in texts]
     if oracle is not None and args.lang == "mni" and args.bengali_voice:
         # Bengali-script items only: the Meetei Mayek ones are skipped (empty).
@@ -98,7 +118,10 @@ def main() -> int:
         deva = [any("\u0900" <= c <= "\u097f" for c in t) for t in texts]
         systems["espeak-ng ur/hi (other voices)"] = [oracle.phonemize(t, "hi" if d else "ur") for t, d in zip(texts, deva)]
     systems["uccharan compatible"] = run_uccharan(texts, args.lang)
-    systems["uccharan improved"] = run_uccharan(texts, args.lang, extra=("--improved",))
+    # Persian improved mode is scored with its own reading of digits (dates,
+    # ordinals, decimals, money), as normalize() writes them.
+    natural = "natural" if args.lang == "fa" else "espeak"
+    systems["uccharan improved"] = run_uccharan(texts, args.lang, normalize=natural, extra=("--improved",))
     res = {"lang": args.lang, "split": args.split, "systems": {}}
     print(f"{args.lang} gold ({args.split}): words {sum(r[1] == 'word' for r in rows)}, sentences {sum(r[1] == 'sentence' for r in rows)}")
     for name, outs in systems.items():

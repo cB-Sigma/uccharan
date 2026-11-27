@@ -77,3 +77,17 @@ def test_greek():
     assert uccharan.phonemize("γυναίκα και παιδιά", lang="el", improved=True) == "ʝinˈeka ce peðʝˈa"
     assert uccharan.normalize("3.500 €", "el").text == "τρεις χιλιάδες πεντακόσια ευρώ"
     assert uccharan.normalize("π.χ. 15/08/2025", "el").text == "για παράδειγμα δεκαπέντε Αυγούστου δύο χιλιάδες είκοσι πέντε"
+
+
+def test_persian():
+    # Compatible mode follows the reference voice (espeak-ng fa, which the
+    # Piper fa_IR voices were trained with); improved mode reads short
+    # vowels from the vowelled word list, adds the ezafe and puts the stress
+    # where Persian has it.
+    assert "fa" in uccharan.LANGUAGES
+    assert uccharan.phonemize("سلام", lang="fa") == "salˈɑm"
+    assert uccharan.phonemize("كتاب", lang="farsi") == uccharan.phonemize("کتاب", lang="fa")
+    assert uccharan.phonemize("کتاب من", lang="fa", improved=True) == "ketˈɑbe mˈan"
+    assert uccharan.phonemize("می‌روم", lang="fa", improved=True) == "mˈiravam"
+    assert uccharan.normalize("۲۵", "fa").text == "بیست و پنج"
+    assert uccharan.normalize("۱۴۰۲/۰۵/۱۲", "fa").text == "دوازدهم مرداد هزار و چهارصد و دو"

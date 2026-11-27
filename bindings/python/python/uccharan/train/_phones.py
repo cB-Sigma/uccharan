@@ -94,7 +94,7 @@ _SCRIPT = {
     "GURMUKHI": ("pa",),
     "ORIYA": ("or",),
     "SINHALA": ("si",),
-    "ARABIC": ("ur", "sd", "ks"),
+    "ARABIC": ("ur", "sd", "ks", "fa"),
     "OL": ("sat",),
     "MEETEI": ("mni",),
     "GREEK": ("el",),

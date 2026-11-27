@@ -18,7 +18,9 @@ its ``devtest`` split (ids ``flores-devtest-``), never used for tuning; a
 language in ``FLORES_DEV`` (Manipuri, whose IndicGenBench text is in Bengali
 script while its IndicCorp text is in Meetei Mayek) also gets
 ``<lang>_flores_dev.tsv`` from the ``dev`` split, which rules may be tuned on.
-A language in ``WIKISET`` (Santali, Manipuri, Kashmiri) takes its dev and held-out sets from
+A language in ``FLORES_SECOND`` (Persian) has enough Tatoeba
+sentences and also gets ``<lang>_flores.tsv`` from the FLORES-200 ``devtest``
+split, a second held-out set of news text. A language in ``WIKISET`` (Santali, Manipuri, Kashmiri) takes its dev and held-out sets from
 IndicCorp v2 even where Tatoeba has enough sentences, and gets two more
 held-out sets, never used for tuning: ``<lang>_wiki.tsv``, sentences from
 random articles of its Wikipedia (CC BY-SA 4.0, ids ``wp-``) that are not
@@ -57,7 +59,13 @@ FLORES = {"bn": "ben_Beng", "mr": "mar_Deva", "ne": "npi_Deva", "gu": "guj_Gujr"
           "as": "asm_Beng", "ta": "tam_Taml", "te": "tel_Telu", "kn": "kan_Knda", "ml": "mal_Mlym", "ur": "urd_Arab",
           "sd": "snd_Arab", "si": "sin_Sinh", "es": "spa_Latn", "fr": "fra_Latn", "de": "deu_Latn", "it": "ita_Latn",
           "pt": "por_Latn", "nl": "nld_Latn", "pl": "pol_Latn", "ru": "rus_Cyrl", "tr": "tur_Latn", "sa": "san_Deva",
-          "mai": "mai_Deva", "bho": "bho_Deva", "mag": "mag_Deva", "el": "ell_Grek"}
+          "mai": "mai_Deva", "bho": "bho_Deva", "mag": "mag_Deva", "el": "ell_Grek", "fa": "pes_Arab"}
+
+# Languages with enough Tatoeba sentences that also get a second held-out set
+# of news text with numbers and names, ``<lang>_flores.tsv``, from the
+# FLORES-200 ``devtest`` split (CC BY-SA 4.0; evaluation only, ids
+# ``flores-devtest-``), never used for tuning.
+FLORES_SECOND = {"fa"}
 
 # IndicCorp v2 (AI4Bharat, CC0): uccharan tag -> file name, and a pattern
 # of Hindi function words that marks a line as Hindi rather than the language.
@@ -126,6 +134,8 @@ LANGS: dict[str, tuple[str, str, str]] = {
     "ks": ("kas", "ks", r"[؀-ۿ]"),
     # Greek (monotonic, with the polytonic block for older text).
     "el": ("ell", "el", r"[ά-ώἀ-ῼ]"),
+    # Persian (Iran) in Perso-Arabic script; Tatoeba's code is pes.
+    "fa": ("pes", "fa", r"[؀-ۿ]"),
 }
 
 
@@ -284,6 +294,11 @@ def main() -> None:
         if len(rows) < args.min:
             rows += wikipedia(args.work, wcode, args.min - len(rows), letters)
             source += " + Wikipedia extracts (CC BY-SA 4.0; evaluation only)"
+        if lang in FLORES_SECOND and args.flores:
+            lines = (args.flores / "devtest" / f"{FLORES[lang]}.devtest").read_text(encoding="utf-8").splitlines()
+            path = HERE / "data" / f"{lang}_flores.tsv"
+            path.write_text("".join(f"flores-devtest-{k}\t{t}\n" for k, t in enumerate(lines)), encoding="utf-8")
+            print(f"{path.name}: {len(lines)} sentences (FLORES-200 devtest, CC BY-SA 4.0; evaluation only)")
         rng = random.Random(20261114)
         dev = [r for r in rows if bucket(r[0]) < 500]
         held = [r for r in rows if bucket(r[0]) >= 500]

@@ -463,6 +463,11 @@ fn main() {
             let tables = [
                 ("ur.ucd", "ur", "Sangraha Urdu word lists"),
                 ("sd.ucd", "sd", "Sangraha Sindhi word lists"),
+                (
+                    "fa.ucd",
+                    "fa",
+                    "Leipzig pes_wikipedia_2021_300K and HomoRich word lists; improved-mode readings from HomoRich (CC0)",
+                ),
             ]
             .into_iter()
             .chain(LATIN_TABLES);
@@ -496,6 +501,7 @@ fn main() {
                 for p in [
                     root.join("data/sources").join(lang).join("words.tsv"),
                     root.join("data/sources").join(lang).join("train.tsv"),
+                    root.join("data/sources").join(lang).join("lexicon.tsv"),
                     root.join("crates/uccharan/lang")
                         .join(format!("{lang}.lang")),
                     out_path(name),

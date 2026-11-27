@@ -31,6 +31,11 @@
         size: 727189,
     },
     Pack {
+        name: "fa",
+        sha256: "fb9ec449eb8d5106aad8e1ce93058e1a0d72cc309f75d66e509b2d32825355d2",
+        size: 1151366,
+    },
+    Pack {
         name: "fi",
         sha256: "68b0f8d7f6454db01a4874344e853dac5b5f54e0b9acbabc39d838a9bade2255",
         size: 136680,

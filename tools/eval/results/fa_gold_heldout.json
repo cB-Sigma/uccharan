@@ -1,0 +1,33 @@
+{
+ "lang": "fa",
+ "split": "heldout",
+ "systems": {
+  "espeak-ng fa (reference)": {
+   "word_accuracy": 0.9345238095238095,
+   "sentence_per": 0.044407894736842105,
+   "sentence_exact": 0.4,
+   "by_category": {
+    "word": 0.9427710843373494,
+    "num": 0.25
+   }
+  },
+  "uccharan compatible": {
+   "word_accuracy": 0.9345238095238095,
+   "sentence_per": 0.04276315789473684,
+   "sentence_exact": 0.4,
+   "by_category": {
+    "word": 0.9427710843373494,
+    "num": 0.25
+   }
+  },
+  "uccharan improved": {
+   "word_accuracy": 0.9270833333333334,
+   "sentence_per": 0.011513157894736841,
+   "sentence_exact": 0.75,
+   "by_category": {
+    "word": 0.9262048192771084,
+    "num": 1.0
+   }
+  }
+ }
+}

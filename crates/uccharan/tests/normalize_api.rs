@@ -886,6 +886,7 @@ fn indic_numbers_in_their_own_script() {
         (Lang::Sat, "ᱵᱟᱨ ᱜᱮᱞ ᱢᱚᱬᱮ"),
         (Lang::Mni, "ꯀꯨꯟꯃꯉꯥ"),
         (Lang::Ks, "پٕنٛژٕہ"),
+        (Lang::Fa, "بیست و پنج"),
     ];
     for (l, want) in twenty_five {
         assert_eq!(norm("25", *l).text, *want, "{l:?}");
@@ -1020,6 +1021,30 @@ fn indic_numbers_in_their_own_script() {
         check(t, &n);
         assert_eq!(n.text, want, "ks {t}");
     }
+    // Persian: CLDR number words with و, ordinals with -م, -ام and -مین,
+    // decimals with ٫ or the slash, clock times, rial and dollar amounts,
+    // and dates with Solar Hijri or Gregorian month names, in both modes.
+    for mode in [Mode::Compatible, Mode::Improved] {
+        let no = NormOptions {
+            mode,
+            ..NormOptions::default()
+        };
+        for (t, want) in [
+            ("25 ۱۲۳۴", "بیست و پنج هزار و دویست و سی و چهار"),
+            ("۱۰۰۰ ۲۰۰۰", "هزار دو هزار"),
+            ("۳م ۵ام ۳۰ام ۲۱مین", "سوم پنجم سی\u{200c}ام بیست و یکمین"),
+            ("۳٫۵ ۲/۵", "سه ممیز پنج دو ممیز پنج"),
+            ("۱۰:۳۰ ۶:۰۰", "ده و سی دقیقه شش"),
+            ("۵۰۰﷼ $20", "پانصد ریال بیست دلار"),
+            ("۱۴۰۲/۰۵/۱۲", "دوازدهم مرداد هزار و چهارصد و دو"),
+            ("12/05/2024", "دوازدهم مه دو هزار و بیست و چهار"),
+            ("50%", "پنجاه درصد"),
+        ] {
+            let n = normalize(p(), t, Lang::Fa, &no);
+            check(t, &n);
+            assert_eq!(n.text, want, "fa {mode:?} {t}");
+        }
+    }
     let mut nums: Vec<String> = (0..=110).map(|n| n.to_string()).collect();
     for n in [
         150, 200, 222, 345, 999, 1000, 1234, 2024, 12345, 99999, 123456,
@@ -1032,7 +1057,7 @@ fn indic_numbers_in_their_own_script() {
     // Largest share of differing phonemes allowed, in per cent, in
     // compatible and improved mode. The words are read by the letter
     // rules, the digits by the reference's number words: Perso-Arabic
-    // script without vowel marks (ur, sd) and the Odia reference differ
+    // script without vowel marks (ur, sd, fa) and the Odia reference differ
     // most. Compatible Nepali reads digits in English and compatible
     // Konkani names its vowel signs, as the reference does: not checked.
     let bounds: &[(Lang, Option<f64>, f64)] = &[
@@ -1061,6 +1086,7 @@ fn indic_numbers_in_their_own_script() {
         (Lang::Sat, Some(1.0), 1.0),
         (Lang::Mni, Some(1.0), 1.0),
         (Lang::Ks, Some(1.0), 1.0),
+        (Lang::Fa, Some(23.0), 4.0),
     ];
     for &(l, compat_bound, improved_bound) in bounds {
         for (mode, bound) in [

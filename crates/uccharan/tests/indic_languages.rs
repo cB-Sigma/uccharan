@@ -540,3 +540,54 @@ fn kashmiri() {
         p.phonemize("کٲشُر چھُ اَکھ زَبان", &o)
     );
 }
+
+#[test]
+fn persian() {
+    // Compatible mode: the reference voice's readings (word table and
+    // letter rules); Arabic ي and ك read as Persian ی and ک; punctuation
+    // written straight before a letter is said, as the reference says it.
+    let p = Phonemizer::new();
+    let o = Options::new(Lang::Fa);
+    let mut i = o.clone();
+    i.mode = Mode::Improved;
+    let c = |s: &str| uccharan::profile::nfd(&p.phonemize(s, &o));
+    let m = |s: &str| uccharan::profile::nfd(&p.phonemize(s, &i));
+    let n = uccharan::profile::nfd;
+    assert_eq!(c("سلام"), n("salˈɑm"));
+    assert_eq!(c("كتاب"), c("کتاب"));
+    assert_eq!(c("علي"), c("علی"));
+    assert_eq!(c("سلام.چطوری"), n("salˈɑm nˈoqteː tʃetˈori"));
+    assert_eq!(c("سلام. چطوری"), n("salˈɑm. tʃetˈori"));
+    assert_eq!(c("25"), n("bistˈopandʒ"));
+    // Improved mode: the vowelled word list, final stress, unstressed
+    // clitics and endings, stressed verbal prefixes, and the ezafe.
+    for (t, want) in [
+        ("کتاب", "ketˈɑb"),
+        ("کتاب من", "ketˈɑbe mˈan"),
+        ("خانهٔ بزرگ", "xɑnˈeje bozˈorɡ"),
+        ("می‌روم", "mˈiravam"),
+        ("نمی‌دانم", "nˈemidɑnam"),
+        ("کردند", "kˈardand"),
+        ("رفتم", "rˈaftam"),
+        ("نیامدند", "nˈajɑmadand"),
+        ("کتابم", "ketˈɑbam"),
+        ("کتاب‌ها", "ketɑbhˈɑ"),
+        ("بیست و پنج", "bˈist o pˈandʒ"),
+        ("۲۵", "bˈist o pˈandʒ"),
+        ("۳م", "sevˈom"),
+        ("۲۱مین", "bˈist o jekomˈin"),
+        ("۱۰:۳۰", "dˈah o sˈi daɢiɢˈe"),
+        ("۳٫۵", "sˈe momajjˈez pˈandʒ"),
+        ("۵۰۰﷼", "pɑnsˈad rijˈɑl"),
+        (
+            "۱۴۰۲/۰۵/۱۲",
+            "davɑzdahˈome mordˈɑde hezˈɑr o tʃɑhɑrsˈad o dˈo",
+        ),
+    ] {
+        assert_eq!(m(t), n(want), "{t}");
+    }
+    assert_eq!(m("كتاب"), m("کتاب"));
+    // A word outside the list is read from its stem and affixes, or with
+    // the compatible reading's vowels.
+    assert!(!m("کتابخانه‌هایشان").is_empty());
+}

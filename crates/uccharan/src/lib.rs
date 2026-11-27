@@ -28,6 +28,7 @@ pub mod compose;
 pub mod data;
 pub mod doi;
 pub mod en;
+pub mod fa;
 pub mod gnorm;
 pub mod hi;
 pub mod indic;
@@ -163,6 +164,8 @@ languages! {
     /// Kashmiri in Perso-Arabic script or Devanagari (no espeak voice: both
     /// modes give the improved reading).
     Ks "ks" ["ks-in", "ks-arab", "ks-deva", "kas", "kashmiri", "koshur"] Brahmic(0x0600), Some(include_str!("../lang/ks.lang"));
+    /// Persian (Iran) in Perso-Arabic script (espeak voice `fa`).
+    Fa "fa" ["fa-ir", "fas", "per", "pes", "persian", "farsi"] Brahmic(0x0600), Some(include_str!("../lang/fa.lang"));
     /// Spanish (espeak voice `es`).
     Es "es" ["es-es", "spa", "spanish"] Latin, Some(include_str!("../lang/es.lang"));
     /// German (espeak voice `de`).
@@ -750,6 +753,19 @@ impl Phonemizer {
             }
             None => text,
         };
+        // Persian: Arabic letter forms as Persian ones; compatible mode says
+        // the punctuation written straight before a letter, as the reference.
+        let owned_persian;
+        let text = match (opt.lang == Lang::Fa)
+            .then(|| fa::prepare(text, compat))
+            .flatten()
+        {
+            Some(t) => {
+                owned_persian = t;
+                owned_persian.as_str()
+            }
+            None => text,
+        };
         // The reference's Urdu voice drops the Extended Arabic-Indic digits.
         let owned_digits;
         let text = if compat
@@ -870,6 +886,16 @@ impl Phonemizer {
                 } else {
                     self.generic_for_chunk(&chunk.text, opt.lang)
                 };
+                // Persian dates, clock times, ordinals, decimals and money.
+                if !compat && natural && opt.lang == Lang::Fa {
+                    let nums = generic
+                        .and_then(|g| g.numbers_text.as_ref())
+                        .unwrap_or(&Lang::Fa.indic().expect("fa.lang").numbers);
+                    if let Some(ws) = fa::expand_chunk(&chunk.text, nums) {
+                        items.extend(ws.iter().map(|w| norm::Item::word(w)));
+                        continue;
+                    }
+                }
                 if let Some(l) = opt.lang.latin() {
                     let prev = ci.checked_sub(1).map(|k| chunks[k].text.as_str());
                     items.extend(gnorm::expand(
@@ -890,9 +916,10 @@ impl Phonemizer {
                         !compat,
                         None,
                     ));
-                    if written && g.numbers_text.is_some() {
+                    if written && g.numbers_text.is_some() && opt.lang != Lang::Fa {
                         // Written number words are read as words, not as
-                        // the keys of the number table.
+                        // the keys of the number table (Persian reads them
+                        // in src/fa.rs, which knows them as number words).
                         for it in &mut items[start..] {
                             it.generated = false;
                         }
@@ -1073,6 +1100,11 @@ impl Phonemizer {
                     self.want(l, false);
                     let t = self.data[Self::data_lang(l).index()].get();
                     out.extend(l.latin().unwrap().span(span, last, compat, l, t));
+                }
+                Lang::Fa if !compat => {
+                    self.want(Lang::Fa, false);
+                    let g = Lang::Fa.indic().expect("fa.lang");
+                    out.extend(fa::span(g, span, last, self.data[Lang::Fa.index()].get()));
                 }
                 l if l.indic().is_some() => {
                     let g = l.indic().unwrap();

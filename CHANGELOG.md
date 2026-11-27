@@ -29,6 +29,30 @@ All notable changes are listed here. The format follows
 - Language files: `[pre.improved]` letter passes, `[abbreviations]`, and the options
   `spell-caps`, `number-join`, `sandhi-block-numbers`, `polytonic`, `count-form`, `cents-and`,
   `cents-word` and `fraction-improved` (see `docs/adding-a-language.md`).
+- Persian (Iran): `fa` (also `fa-ir`, `fas`, `per`, `pes`, `persian`, `farsi`), read in the
+  Perso-Arabic script with Arabic ي and ك taken as Persian ی and ک and the ZWNJ (half-space)
+  kept inside the word. Compatible mode follows espeak-ng's Persian voice `fa`, which every
+  Piper `fa_IR` voice was trained with: letter rules (`lang/fa.lang`), a word table `fa.ucd`
+  (a model that corrects the rules, trained on the reference's readings of 73 k corpus words,
+  and the 45 k words both still read differently), the reference's number words and its habit
+  of saying punctuation written straight before a letter (سلام.چطوری). Held-out PER 1.04 %
+  (Tatoeba, 2,000 sentences) and 1.44 % (FLORES-200 devtest, 1,012; 1.14 % without digits),
+  16× faster than espeak-ng (p50, one thread).
+- Persian improved mode (`src/fa.rs`): short vowels from a vowelled list of 36.8 k words made
+  from the HomoRich G2P dataset (CC0), words outside it split into a listed stem and its
+  affixes (plural ها, می and نمی, personal endings, pronoun clitics), stress on the last
+  syllable with unstressed endings and clitics and stressed verbal prefixes, and the ezafe
+  (ـِ, ـیِ) added from how often each word takes it and the next word receives it (95 % of
+  decisions right on held-out HomoRich sentences). Gold set: held-out sentences PER 1.15 %
+  against 4.44 % for espeak-ng, numbers 8 of 8; Wiktionary words 92.7 % against 93.5 %.
+- Persian numbers in improved and normalise-only mode from ASCII, Persian (۰–۹) or
+  Arabic-Indic digits: CLDR number words with و (هزار و دویست و سی و چهار), ordinals with
+  -م, -ام and -مین (سوم, سی‌ام, بیست و یکمین), decimals with ٫ or / (سه ممیز پنج), clock times
+  (ده و سی دقیقه), amounts with ﷼, $ and €, dates year/month/day with the Solar Hijri months
+  (۱۴۰۲/۰۵/۱۲ دوازدهم مرداد هزار و چهارصد و دو) or day/month/year and Gregorian years with the
+  Gregorian ones.
+- Python, WASM, C and demo; Tatoeba dev and held-out sets and a FLORES-200 held-out set,
+  gold set, `tools/fa_lexicon.py`, `tools/eval/fa_homorich.py`, docs, DATA_LICENSES.
 
 ## [1.0.0] - 2026-11-19
 

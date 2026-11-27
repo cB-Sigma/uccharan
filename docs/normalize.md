@@ -196,7 +196,17 @@ Number spans carry `value` (the digits read).
   ساس اَکہٕ وُہ, 1,50,000 اَکھ لَچھ پَنٛژاہ ساس, ₹25 پٕنٛژٕہ رۄپَے, 25% پٕنٛژٕہ فیصَد, 15/08/2024 پَنٛداہ اَگَست
   زٕ ساس ژۆوُہ; in text written in Devanagari the same words come in Devanagari (कॉशुर 25 → कॉशुर
   पॖंच़ॖह); no ordinals or clock times.
-  Every one of these languages is checked for words in its own script that read back to the
+- **Persian** (`fa`): numbers from ASCII, Persian (۰–۹) or Arabic-Indic digits with the
+  thousands sign ٬ or a comma, in CLDR's words with و between the parts (۱۲۳۴ هزار و دویست و سی و
+  چهار, 1000 هزار), in both modes (the phonemiser's compatible mode keeps the reference voice's
+  number words); ordinals written with -م, -ام or -مین (۳م سوم, ۳۰ام سی‌ام, ۲۱مین بیست و یکمین);
+  decimals with ٫ or a slash between two numbers (۳٫۵ and ۳/۵ سه ممیز پنج); `%` درصد; clock
+  times (۱۰:۳۰ ده و سی دقیقه, ۶:۰۰ شش); amounts with ﷼ (ریال), $ (دلار) and € (یورو); dates
+  year/month/day or day/month/year with / - or ., the day as an ordinal and the month by name:
+  the Solar Hijri months of Iran's calendar for years below 1700 (۱۴۰۲/۰۵/۱۲ دوازدهم مرداد هزار و
+  چهارصد و دو), the Gregorian ones (CLDR) from 1700 (12/05/2024 دوازدهم مه دو هزار و بیست و چهار).
+  Arabic ي and ك in the text are kept as written.
+ that read back to the
   phonemes of the digits (`indic_numbers_in_their_own_script` in
   `crates/uccharan/tests/normalize_api.rs`).
 

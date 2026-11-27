@@ -1,6 +1,6 @@
 # Languages
 
-uccharan phonemises 45 language tags. English (US and British) and Hindi have hand-built front
+uccharan phonemises 46 language tags. English (US and British) and Hindi have hand-built front
 ends with their own lexicons; the others run on two shared engines, one for Brahmic and
 Perso-Arabic scripts and one for alphabets (Latin-script languages and Greek), each driven by a
 short language file of letters, rewrite rules, exceptions and number words
@@ -52,6 +52,7 @@ Runs on that machine differ by about ±10 %.
 | Santali (Ol Chiki) | `sat` | none ¶ | IndicCorp v2, 2,000 sentences | — ¶ | — | — ¶ | none |
 | Manipuri (Meetei Mayek, Bengali script) | `mni` | none ◊ | IndicCorp v2, 2,000 sentences | — ◊ | — | — ◊ | none |
 | Kashmiri (Perso-Arabic, Devanagari) | `ks` | none ※ | IndicCorp v2, 1,678 sentences | — ※ | — | — ※ | none |
+| Persian (Iran) | `fa` | `fa` | Tatoeba, 2,000 sentences; FLORES-200, 1,012 sentences | 1.04 %; 1.44 % | 1.03 %; 1.14 % | 16× ⁑ | Piper `fa_IR` (6) |
 | Spanish | `es` | `es` | FLORES-200, 1,012 sentences | 0.54 % | 0.32 % | 2.3× † | Piper `es_ES` (5), Kokoro `ef_dora`, `em_alex`, `em_santa` |
 | German | `de` | `de` | FLORES-200, 1,012 sentences | 0.95 % | 0.77 % | 5.8× † | Piper `de_DE` (11) |
 | Dutch | `nl` | `nl` | FLORES-200, 1,012 sentences | 1.69 % | 1.32 % | 3.2× † | Piper `nl_NL`, `nl_BE` (11) |
@@ -115,6 +116,12 @@ of the Perso-Arabic words). Speed, same laptop and method as §: 15.0 µs per se
 0.68 million words per second, one thread
 ([`compare_ks_windows.json`](../tools/bench/results/compare_ks_windows.json)); in that run Bodo
 took 20.1 µs (2.4× espeak-ng) and Hindi 10.9 µs (1.8×).
+
+⁑ Persian: measured on a shared 4-vCPU Linux virtual machine that was busy with other builds (load
+average about 5), 500 held-out Tatoeba sentences, p50 of one call per sentence, best of 5 rounds
+([`compare_fa.json`](../tools/bench/results/compare_fa.json)): 14.3 µs against espeak-ng's 227 µs,
+0.45 million words per second against 26.5 thousand; in the same run Urdu gave 4.8× on its
+FLORES text, against 4.0× in the table.
 
 How to read it:
 
@@ -751,6 +758,44 @@ outside the list went from 45.7 % wrong to 49.6 %: they are mostly foreign names
 rules already read as the voice's own rules do), so Urdu does not use one. Improved mode uses the same table,
 reads ص and ظ as s and z, and reads the Urdu digits ۰–۹, which the espeak-ng voices skip. In the
 browser the tables load with the language (`loadLanguage("ur")`).
+
+**Persian** (`fa`, Iranian Persian) is written without most short vowels, like Urdu, but has
+its own reference voice: espeak-ng's `fa`, the voice every Piper `fa_IR` voice was trained with
+(amir, ganji, ganji_adabi, gyro, magnoliasis and reza_ibrahim; their configs name espeak voice `fa`,
+and the symbols the voice writes, including its `q1` for ق and غ and its long marks, are all in
+their phoneme tables). bolo-speech lists two of them, `fa_IR-amir-medium` and
+`fa_IR-gyro-medium`, as sherpa-onnx voices that take uccharan's phonemes, and two Persian Pocket
+TTS models (Cilla Mini and Lite) that read text. Compatible mode reads a word in two layers, as
+for Sindhi: letter rules (`lang/fa.lang`: a consonant carries a short a unless a vowel letter or
+mark follows, و and ی are vowels between consonants, a final ه after a consonant is eː,
+penultimate stress) and a word table `fa.ucd` made from the 73,000 words that occur at least
+twice in a Persian Wikipedia sample of the Leipzig Corpora Collection and in the HomoRich
+sentences, as espeak-ng 1.52.0 reads them in running text: a model that corrects the rules'
+reading sound by sound, and the 45,000 words that rules and model still read differently. Arabic
+ي ك ى are read as Persian ی ک ی, the ZWNJ stays inside the word (کتاب‌ها is one word), numbers are
+said with the reference's number words (bistˈopandʒ), and a full stop, comma, colon, semicolon,
+question or exclamation mark written straight before a letter is said by its name, as the voice
+says it (سلام.چطوری "salˈɑm nˈoqteː tʃetˈori"). On the held-out sentences the remaining
+differences are mostly stress (53 % of the differing symbols) in words outside the list.
+
+Improved mode (`src/fa.rs`) reads short vowels from a vowelled list of 36,765 words made from the
+HomoRich G2P dataset (CC0), whose sentences come with a transcription that writes the ezafe; a
+word not in the list is split into a listed stem and its affixes (the plural ها and های, the
+comparative تر, ترین, the verbal prefixes می, نمی, ن, ب, the personal endings, the pronoun clitics
+and the indefinite ی), and what is still unknown takes its vowels from the compatible reading.
+Stress is put where Persian grammars put it: on the last syllable, the plural and comparative
+included; not on personal endings, clitics, the copula or the ezafe (کتابم ketˈɑbam, کردند
+kˈardand); on the verbal prefixes (می‌روم mˈiravam, نمی‌دانم nˈemidɑnam, نیامدند nˈajɑmadand);
+prepositions and conjunctions unstressed. The ezafe (ketˈɑbe man, xɑnˈeje bozˈorɡ, ruje miz) is
+added from two rates the list keeps for each word, how often it takes the ezafe before another
+word of its clause and how often the word before it does, combined against the base rate; a written
+ezafe (ۀ, هٔ) is always read, a word never seen with it (این, آن) never takes it, nor does a verb
+or a word before a verb, preposition or conjunction; dates and the nouns that name a number take
+it (دوازدهمِ مردادِ هزار و چهارصد و دو, ساعتِ ده). Numbers are said with CLDR's words, و between
+them o. ق and غ are one sound, ɢ; long marks go. Not handled: homographs (کرد kard/kord, مرد
+mard/mord), which need the sentence; Dari (`prs`) and Tajik (Cyrillic), which would need their own
+vowel systems and word lists; a model that writes the short vowels (a diacritiser) would help the
+words outside the list and could be added as an optional pack later.
 
 **Bhojpuri and Maithili** have no espeak-ng voice; text in them given to espeak-ng is read with the
 Hindi voice, so compatible mode reproduces that Hindi reading (the rows above measure it against

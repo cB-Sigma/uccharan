@@ -224,6 +224,28 @@ and not in others), consonants 21 %, word boundaries 7 % (English words, ό,τι
 joins). Speed: throughput on one thread against the same voice, `compare.py --rounds 15 --threads
 1`, 294 k words/s against 96 k (p50 per sentence 75 µs against 236 µs); in the same run Spanish
 gave 2.0× ([`compare_el_linux.json`](../tools/bench/results/compare_el_linux.json)).
+**Persian** (`python tools/eval/run_eval.py --lang fa --set heldout`, and `--set flores`; the
+reference is espeak-ng 1.52.0's `fa` voice through its library API, as installed by the
+`espeakng-loader` wheel; the system espeak-ng of the measuring machine was 1.51, and was not used).
+Two held-out sets, each scored once: 2,000 Tatoeba sentences (the held-out half of the hash; the
+1,000 development sentences of the other half were the only ones the rules were tuned on), and the
+1,012 sentences of FLORES-200 `devtest` (`fa_flores.tsv`, news text with numbers and names, never
+used for tuning). The word table is built from corpus word lists (Leipzig `pes_wikipedia_2021_300K`
+and the HomoRich sentences, 73 k words seen at least twice), from which the evaluation sentences
+were removed, but many held-out words are in it.
+
+| Set | PER | without stress | without digits | identical sentences | words differing (aligned sentences) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Tatoeba held-out (2,000) | **1.04 %** | 0.58 % | 1.03 % | 87.1 % | 1.98 % of 13,795 |
+| FLORES-200 devtest (1,012) | **1.44 %** | 0.85 % | 1.14 % | 53.4 % | 2.40 % of 19,247 |
+| Tatoeba development (1,000) | 0.85 % | 0.46 % | — | 87.2 % | — |
+
+Stress makes about half of the remaining differences (53 % and 50 % of the differing symbols), then
+vowels (20 %, 21 %): words outside the list whose stress and short vowels the rules and the model
+guess differently from the voice. Numbers follow the voice's number words (bistˈopandʒ, dˌivistˌo,
+hezˌɑro), with some differences of secondary stress; dates and times are read piece by piece, as
+the voice reads them, except that the voice says "slash" in English for `/`, which uccharan leaves
+out (as for Urdu).
 
 ### Breakdown
 
@@ -836,6 +858,48 @@ with a vowel, made of Kashmiri phonemes):
 There is no Devanagari sentence set (FLORES+ `kas_Deva` is gated). No voice or speech recogniser for
 Kashmiri has been tried.
 
+**Persian** (`python tools/eval/bho_eval.py --lang fa --split heldout`; improved mode reads digits
+as `normalize()` does). The gold set (`tools/eval/gold/fa/gold.tsv`): the 1,400 Persian headwords
+of English Wiktionary with an Iranian (formal) pronunciation that are most frequent in the corpus
+word list, with every such pronunciation of the entry (via kaikki.org), 16 numbers, ordinals,
+times, decimals and amounts, and 40 sentences, both written for this set with hand-written
+pronunciations before improved mode was run on them; split by a hash of the word or alternately.
+The comparison is broad: no stress, the reference's q1 = ɢ and its long marks dropped, a
+word-initial ʔ before a vowel not compared, and four phonetic details of Wiktionary's Iranian
+transcriptions not compared (a final h after a vowel, ow and o before a consonant, n and m before a
+labial, a double consonant).
+
+| Held-out | espeak-ng `fa` | uccharan compatible | uccharan improved |
+| --- | ---: | ---: | ---: |
+| Wiktionary words (664), exact | **94.3 %** | 94.3 % | 92.6 % |
+| Numbers (8), exact | 25.0 % | 25.0 % | **100.0 %** |
+| Sentences (20): PER | 4.44 % | 4.28 % | **1.15 %** |
+| Sentences (20): identical | 40.0 % | 40.0 % | **75.0 %** |
+
+Improved mode does **not** read the held-out Wiktionary words better than the reference: its word
+list comes from HomoRich's transcriptions, which follow everyday Tehran speech more than Wiktionary's
+formal entries, and from that list's errors; on the development half it read 95.2 % of 736 words
+against the reference's 92.8 %. Where it gains is in running text: the ezafe, which espeak-ng does
+not add (and the gold sentences have in nearly every noun phrase), stress on verbal prefixes and the
+spoken form of numbers, dates and times. Development half: words 95.3 % (espeak-ng 92.1 %), numbers 8
+of 8, sentences PER 0.43 % (10.43 %).
+
+A larger check of the ezafe and of the word list is `tools/eval/fa_homorich.py`: 2,000 sentences of
+HomoRich's held-out tenth (no digits), whose transcriptions write the ezafe, scored in the same
+broad comparison. The ezafe threshold was chosen on word pairs of that same tenth (95.1 % of
+decisions right, precision 88 %, recall 89 %), so this is a tuning set for the ezafe, not a clean
+held-out score, and its words share frames with the 90 % the list was built from:
+
+| HomoRich held-out tenth (2,000 sentences) | espeak-ng `fa` | uccharan improved |
+| --- | ---: | ---: |
+| PER | 5.70 % | **2.79 %** |
+| words read as transcribed | 75.1 % | **88.5 %** |
+| of them, words with an ezafe | 20.9 % of 3,257 | **79.1 %** of 3,259 |
+
+Every symbol uccharan writes for Persian in either mode, on all held-out sentences, is in the
+phoneme table of the Piper `fa_IR` voices (157 symbols). No voice or speech recogniser for Persian
+has been tried.
+
 ## 5. Speed, start-up, memory and size
 
 ```sh
@@ -975,7 +1039,7 @@ espeak-ng WebAssembly build published in the npm package `phonemizer` was **not 
 | Lexicon path > 100 k words/s | 0.58 M words/s through ctypes | yes |
 | WebAssembly within 2–3× of native | 14.6 µs vs 11.8 µs p50 for en-US (1.2×) | yes |
 | Per-language data < 5 MB | en 0.73 MB (+ 1.9 MB for Kokoro English), hi 3 KB | yes |
-| WebAssembly core < 2.5 MB (2 MB until 44 languages) | 2.10 MiB with 45 languages (439 KiB with two) | yes |
+| WebAssembly core < 2.5 MB (2 MB until 44 languages) | 2.16 MiB with 46 languages (439 KiB with two) | yes |
 | en-US sentence PER ≤ 5 % vs reference | 1.16 % | yes |
 | Hindi PER ≤ 5 % vs reference | 0.09 % | yes |
 | End-to-end WER within +0.5 (en) / +1.0 (hi) on two Piper voices per language | en-US: amy-low +0.02 (0.2.0; earlier 0.2.0 builds +0.21 and +0.30), lessac −0.09 (0.1.0); en-GB: one voice, +0.11 (interval up to +0.77); hi: one voice, −0.12 | en-US yes; en-GB and Hindi on one voice only |

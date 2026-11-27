@@ -1,0 +1,450 @@
+# Persian (Iran) in the Perso-Arabic script. espeak-ng voice "fa", which the
+# Piper fa_IR voices were trained with. Written for uccharan.
+#
+# Compatible mode: this file's letter rules give a first reading of a word,
+# which the word table `data/fa.ucd` corrects (a model trained on espeak-ng
+# 1.52.0's readings of the words of a corpus, run as a black box, plus the
+# words that rules and model still read differently), as for Sindhi.
+#
+# Improved mode does not use these letter rules: src/fa.rs reads a word from
+# the vowelled lexicon in the same table, or by splitting off affixes and
+# clitics, or by its own rules, and adds ezafe and stress (see that file).
+#
+# The letter values follow the descriptions of Persian orthography and
+# phonology in
+#   Wikipedia, "Persian alphabet" and "Persian phonology" (CC BY-SA 4.0);
+#   Unicode's Arabic block chart and the Unicode Standard, ch. 9.2 (the
+#     Persian forms of ye and kaf, ZWNJ, the Extended Arabic-Indic digits);
+#   G. Windfuhr, "Persian Grammar: History and State of its Study" (1979)
+#     and A. K. S. Lambton, "Persian Grammar" (1953), for stress and ezafe.
+# A word is decoded like an Indic script: a consonant letter carries the
+# short vowel a unless a vowel letter, a vowel mark or sukun follows.
+
+[meta]
+tag = fa
+block = 0600
+stress = penult
+deletion = medial
+inherent = a a
+anusvara = split
+visarga = h
+geminate = b p t d k ɡ q s ʃ z r l m n
+improved-numbers = written
+
+[letters]
+ب b consonant
+پ p consonant
+ت t consonant
+ث s consonant
+ج dʒ consonant
+چ tʃ consonant
+ح h consonant
+خ x consonant
+د d consonant
+ذ z consonant
+ر r consonant
+ز z consonant
+ژ ʒ consonant
+س s consonant
+ش ʃ consonant
+ص s consonant
+ض z consonant
+ط t consonant
+ظ z consonant
+غ q1 consonant
+ف f consonant
+ق q1 consonant
+ک k consonant
+ك k consonant
+گ ɡ consonant
+ل l consonant
+م m consonant
+ن n consonant
+ه h consonant
+ۀ h consonant
+ة t consonant
+و v consonant
+ی j consonant
+ي j consonant
+ى j consonant
+ع ʔ consonant
+ء ʔ consonant
+ئ ʔ consonant
+ؤ ʔ consonant
+ا ɑ vowel
+آ ɑ vowel
+أ ɑ vowel
+إ e vowel
+َ a sign
+ِ e sign
+ُ o sign
+ٰ ɑ sign
+ْ virama
+ً ignore
+ٍ ignore
+ٌ ignore
+ٔ ignore
+ـ ignore
+# Markers written by the [pre] rules (never in real text).
+Ā ɑ sign
+Ă a vowel
+Ĕ e vowel
+Ŏ o vowel
+Ī iː vowel
+Ū uː vowel
+Ē eː sign
+Ǐ i sign
+Ȗ uː sign
+Ô o sign
+Ṉ n dead
+
+[classes]
+CC = ب پ ت ث ج چ ح خ د ذ ر ز ژ س ش ص ض ط ظ غ ف ق ک ك گ ل م ن ه ۀ ة و ی ي ى ع ء ئ ؤ
+VL = ا آ ی و
+S = ˈ ˌ
+
+[pre]
+# Shadda doubles the consonant.
+بّ -> بْب
+پّ -> پْپ
+تّ -> تْت
+جّ -> جْج
+دّ -> دْد
+رّ -> رْر
+زّ -> زْز
+سّ -> سْس
+شّ -> شْش
+فّ -> فْف
+قّ -> قْق
+کّ -> کْک
+لّ -> لْل
+مّ -> مْم
+نّ -> نْن
+وّ -> وْو
+یّ -> یْی
+# Alif: long ɑ after a consonant; at the start of a word it carries the
+# short vowel the word starts with (a by default, i and u with ye and vav).
+آ -> Ā / {CC} _
+ا -> Ā / {CC} _
+ای -> Ī / # _
+او -> Ū / # _
+ا -> Ă / # _ {CC}
+ا -> 0 / # _ ُ | # _ ِ | # _ َ
+# Tanvin on alif: an.
+اً -> ĂṈ
+# Vav: u after a consonant before a consonant or at the end, else v; the
+# "xw" spelling خوا is xɑ.
+خوا -> خĀ
+و -> Ȗ / {CC} _ {CC} | {CC} _ #
+# Ye: i after a consonant, a glide before a vowel letter.
+ی -> ْی / {CC} _ ا | {CC} _ و
+ی -> Ǐ / {CC} _ {CC} | {CC} _ #
+# Final he after a consonant is the vowel e; the written ezafe ۀ is e too.
+ه -> Ē / {CC} _ #
+ۀ -> Ē
+# Hamza on ye after a vowel letter: a glottal stop before i.
+ئ -> ʔǏ / {VL} _
+
+[post]
+# Long marks outside the stressed syllable are kept as the reference keeps
+# them; the corrector model in the word table does the rest.
+
+[post.improved]
+q1 -> ɢ
+eː -> e
+iː -> i
+uː -> u
+
+[words]
+# The names of punctuation marks the reference says when one is written
+# straight before a letter (src/fa.rs, `prepare`).
+ـنقطه nˈoqteː
+ـویرگول vˈirɡul
+ـدونقطه dˈonoqtˌeː
+ـنقطه‌ویرگول nˌoqtevˈirɡul
+ـعلامت‌تعجب ˌalɑmˌatetˈaʔadʒdʒˌob
+ـعلامت‌سوال ˌalɑmˌatesˈoɑl
+# Number words as the reference reads digits (derived from running espeak-ng
+# 1.52.0 on the numbers 0-99, the hundreds and the scale words, black-box).
+@صفر sˈefr
+@یک jˈek
+@دو dˈo
+@سه sˈe
+@چهار tʃˈɑhɑr
+@پنج pˈandʒ
+@شش ʃˈeʃ
+@هفت hˈaft
+@هشت hˈaʃt
+@نه nˈoh
+@ده dˈah
+@یازده jˈɑzdah
+@دوازده davˈɑzdah
+@سیزده sˈizdah
+@چهارده tʃɑhˈɑrdah
+@پانزده pˈɑnzdah
+@شانزده ʃˈɑnzdah
+@هفده hˈivdah
+@هجده hˈidʒdah
+@نوزده nˈuzdah
+@بیست bˈist
+@بیستویک bistˈojek
+@بیستودو bistˈodo
+@بیستوسه bistˈose
+@بیستوچهار bˌistotʃˈɑhɑr
+@بیستوپنج bistˈopandʒ
+@بیستوشش bistˈoʃeʃ
+@بیستوهفت bistˈohaft
+@بیستوهشت bistˈohaʃt
+@بیستونه bistˈonoh
+@سی sˈi
+@سیویک siˈojek
+@سیودو siˈodo
+@سیوسه siˈose
+@سیوچهار sˌiotʃˈɑhɑr
+@سیوپنج siˈopandʒ
+@سیوشش siˈoʃeʃ
+@سیوهفت siˈohaft
+@سیوهشت siˈohaʃt
+@سیونه siˈonoh
+@چهل tʃˈehel
+@چهلویک tʃˌehelˈojek
+@چهلودو tʃˌehelˈodo
+@چهلوسه tʃˌehelˈose
+@چهلوچهار tʃˌehelotʃˈɑhɑr
+@چهلوپنج tʃˌehelˈopandʒ
+@چهلوشش tʃˌehelˈoʃeʃ
+@چهلوهفت tʃˌehelˈohaft
+@چهلوهشت tʃˌehelˈohaʃt
+@چهلونه tʃˌehelˈonoh
+@پنجاه pˈandʒɑh
+@پنجاهویک pˌandʒɑhˈojek
+@پنجاهودو pˌandʒɑhˈodo
+@پنجاهوسه pˌandʒɑhˈose
+@پنجاهوچهار pˌandʒɑhotʃˈɑhɑr
+@پنجاهوپنج pˌandʒɑhˈopandʒ
+@پنجاهوشش pˌandʒɑhˈoʃeʃ
+@پنجاهوهفت pˌandʒɑhˈohaft
+@پنجاهوهشت pˌandʒɑhˈohaʃt
+@پنجاهونه pˌandʒɑhˈonoh
+@شصت ʃˈast
+@شصتویک ʃastˈojek
+@شصتودو ʃastˈodo
+@شصتوسه ʃastˈose
+@شصتوچهار ʃˌastotʃˈɑhɑr
+@شصتوپنج ʃastˈopandʒ
+@شصتوشش ʃastˈoʃeʃ
+@شصتوهفت ʃastˈohaft
+@شصتوهشت ʃastˈohaʃt
+@شصتونه ʃastˈonoh
+@هفتاد hˈaftɑd
+@هفتادویک hˌaftɑdˈojek
+@هفتادودو hˌaftɑdˈodo
+@هفتادوسه hˌaftɑdˈose
+@هفتادوچهار hˌaftɑdotʃˈɑhɑr
+@هفتادوپنج hˌaftɑdˈopandʒ
+@هفتادوشش hˌaftɑdˈoʃeʃ
+@هفتادوهفت hˌaftɑdˈohaft
+@هفتادوهشت hˌaftɑdˈohaʃt
+@هفتادونه hˌaftɑdˈonoh
+@هشتاد hˈaʃtɑd
+@هشتادویک hˌaʃtɑdˈojek
+@هشتادودو hˌaʃtɑdˈodo
+@هشتادوسه hˌaʃtɑdˈose
+@هشتادوچهار hˌaʃtɑdotʃˈɑhɑr
+@هشتادوپنج hˌaʃtɑdˈopandʒ
+@هشتادوشش hˌaʃtɑdˈoʃeʃ
+@هشتادوهفت hˌaʃtɑdˈohaft
+@هشتادوهشت hˌaʃtɑdˈohaʃt
+@هشتادونه hˌaʃtɑdˈonoh
+@نود nˈavad
+@نودویک nˌavadˈojek
+@نودودو nˌavadˈodo
+@نودوسه nˌavadˈose
+@نودوچهار nˌavadotʃˈɑhɑr
+@نودوپنج nˌavadˈopandʒ
+@نودوشش nˌavadˈoʃeʃ
+@نودوهفت nˌavadˈohaft
+@نودوهشت nˌavadˈohaʃt
+@نودونه nˌavadˈonoh
+@صد sˈaːd
+@صدو sˌaːdo
+@دویست dˈivist
+@دویستو dˌivistˌo
+@سیصد sˈisad
+@سیصدو sˌisadˌo
+@چهارصد tʃɑhˈɑrsaːd
+@چهارصدو tʃˌɑhɑrsˌaːdo
+@پانصد pˈɑnsad
+@پانصدو pˌɑnsadˌo
+@ششصد ʃˈeʃsaːd
+@ششصدو ʃˌeʃsaːdˌo
+@هفتصد hˈaftsaːd
+@هفتصدو hˌaftsaːdˌo
+@هشتصد hˈaʃtsaːd
+@هشتصدو hˌaʃtsaːdˌo
+@نهصد nˈohsaːd
+@نهصدو nˌohsaːdˌo
+@هزارو hezˌɑro
+@هزار hˈezɑr
+@میلیونو miljˈuno
+@میلیون mˈiljun
+@میلیارد mˈiljɑrd
+@نقطه noqtˈeː
+@درصد darsˈad
+
+[unstressed]
+
+[numbers]
+# Number words from Unicode CLDR common/rbnf/fa.xml (Unicode License v3).
+# This table is compatible mode's: the reference voice says tens and units,
+# and a hundred and the و after it, as one word each (بیست‌و‌پنج
+# "bistˈopandʒ"), so they are listed as single keys, read by the @ entries
+# above. Improved mode and normalise-only mode write the CLDR words
+# (lang/numbers/fa.txt).
+0 صفر
+1 یک
+2 دو
+3 سه
+4 چهار
+5 پنج
+6 شش
+7 هفت
+8 هشت
+9 نه
+10 ده
+11 یازده
+12 دوازده
+13 سیزده
+14 چهارده
+15 پانزده
+16 شانزده
+17 هفده
+18 هجده
+19 نوزده
+20 بیست
+21 بیستویک
+22 بیستودو
+23 بیستوسه
+24 بیستوچهار
+25 بیستوپنج
+26 بیستوشش
+27 بیستوهفت
+28 بیستوهشت
+29 بیستونه
+30 سی
+31 سیویک
+32 سیودو
+33 سیوسه
+34 سیوچهار
+35 سیوپنج
+36 سیوشش
+37 سیوهفت
+38 سیوهشت
+39 سیونه
+40 چهل
+41 چهلویک
+42 چهلودو
+43 چهلوسه
+44 چهلوچهار
+45 چهلوپنج
+46 چهلوشش
+47 چهلوهفت
+48 چهلوهشت
+49 چهلونه
+50 پنجاه
+51 پنجاهویک
+52 پنجاهودو
+53 پنجاهوسه
+54 پنجاهوچهار
+55 پنجاهوپنج
+56 پنجاهوشش
+57 پنجاهوهفت
+58 پنجاهوهشت
+59 پنجاهونه
+60 شصت
+61 شصتویک
+62 شصتودو
+63 شصتوسه
+64 شصتوچهار
+65 شصتوپنج
+66 شصتوشش
+67 شصتوهفت
+68 شصتوهشت
+69 شصتونه
+70 هفتاد
+71 هفتادویک
+72 هفتادودو
+73 هفتادوسه
+74 هفتادوچهار
+75 هفتادوپنج
+76 هفتادوشش
+77 هفتادوهفت
+78 هفتادوهشت
+79 هفتادونه
+80 هشتاد
+81 هشتادویک
+82 هشتادودو
+83 هشتادوسه
+84 هشتادوچهار
+85 هشتادوپنج
+86 هشتادوشش
+87 هشتادوهفت
+88 هشتادوهشت
+89 هشتادونه
+90 نود
+91 نودویک
+92 نودودو
+93 نودوسه
+94 نودوچهار
+95 نودوپنج
+96 نودوشش
+97 نودوهفت
+98 نودوهشت
+99 نودونه
+100 صد
+100+ صدو
+200 دویست
+200+ دویستو
+300 سیصد
+300+ سیصدو
+400 چهارصد
+400+ چهارصدو
+500 پانصد
+500+ پانصدو
+600 ششصد
+600+ ششصدو
+700 هفتصد
+700+ هفتصدو
+800 هشتصد
+800+ هشتصدو
+900 نهصد
+900+ نهصدو
+scale100 صد
+scale100+ صدو
+scale1000 هزار
+scale1000+ هزارو
+scale1000000 میلیون
+scale1000000+ میلیونو
+scale1000000000 میلیارد
+point نقطه
+minus منفی
+minus-compat no
+percent درصد
+
+[dates]
+# Dates written with digits (improved mode, normalise-only mode): src/fa.rs
+# reads year/month/day with Solar Hijri month names for years below 1700
+# and Gregorian month names (Unicode CLDR common/main/fa.xml, format,
+# wide) from 1700 on.
+month1 ژانویه
+month2 فوریه
+month3 مارس
+month4 آوریل
+month5 مه
+month6 ژوئن
+month7 ژوئیه
+month8 اوت
+month9 سپتامبر
+month10 اکتبر
+month11 نوامبر
+month12 دسامبر

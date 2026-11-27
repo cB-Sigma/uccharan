@@ -9,7 +9,7 @@
 <h3 align="center">Phonemiser, text normaliser, transliterator and pronunciation engine.</h3>
 
 <p align="center">
-  The text side of text-to-speech and speech recognition in one library: 45 languages,
+  The text side of text-to-speech and speech recognition in one library: 46 languages,
   in Rust, Python, JavaScript and C. Apache-2.0.
 </p>
 
@@ -33,7 +33,7 @@
 and behind a speech recogniser:
 
 - **Phonemiser**: text into the phonemes that Piper, Kokoro, Kitten TTS, Matcha-TTS and
-  sherpa-onnx voices were trained on, in 45 languages, measured against espeak-ng's output.
+  sherpa-onnx voices were trained on, in 46 languages, measured against espeak-ng's output.
 - **Text normaliser**: the spoken form of numbers, money, dates, times and URLs for voices that
   read plain text, with every change aligned to the input.
 - **Transliterator**: romanised Hindi, Marathi, Bengali, Tamil, Telugu, Gujarati, Punjabi,
@@ -137,8 +137,8 @@ system libraries a static link needs are printed by
 
 **Language data.** English and Hindi are built in, and so is every language read by rules alone:
 the other Indian languages, Bhojpuri, Maithili and Magahi (which use Hindi's data), Dogri, Bodo,
-Santali, Manipuri and Kashmiri. The word tables of the European languages, Urdu and Sindhi are
-small packs (46 KB to 0.66 MB) that the Python and npm packages download the first time the
+Santali, Manipuri and Kashmiri. The word tables of the European languages, Urdu, Sindhi and Persian
+are small packs (46 KB to 1.2 MB) that the Python and npm packages download the first time the
 language is used, check against a SHA-256 sum and cache. For offline machines:
 
 ```sh
@@ -288,6 +288,7 @@ What a listener hears in each mode:
 | Romanised Hindi (with `hinglish=True`) | *main kal office jaunga* | read as English: "mane kal office jawn-ga" | read as Hindi: मैं कल ऑफ़िस जाऊँगा |
 | Bhojpuri, Maithili, Magahi, Dogri, Bodo, Sanskrit | | read as Hindi (espeak-ng has no voice for them) | read by each language's own rules |
 | Tamil, Kannada, Telugu and Malayalam money | ₹1,250 (Tamil) | ஒன்று ஆயிரம் இரண்டு நூறு ஐம்பது, "one thousand two hundred fifty", and no "rupees" | ஆயிரத்து இருநூற்று ஐம்பது ரூபாய், "one thousand two hundred and fifty rupees", as Tamil says it |
+| Persian ezafe and stress | کتاب من ("my book") | "KE-taab man": no link between the words | "ke-TAA-be man", with the ezafe that links them |
 | The rupee sign in Marathi, Bengali, Urdu and the other languages with their own script rules | ₹500 | left out | said: रुपये, টাকা, روپے |
 
 Santali, Manipuri and Kashmiri read the same in both modes: espeak-ng cannot read them, so there is
@@ -367,7 +368,7 @@ improved mode uses each language's own number words.
 
 | | What it does | Guide |
 | --- | --- | --- |
-| [Phonemiser](#languages) | text to phonemes in 45 languages, in the shape each voice family expects | [profiles](docs/profiles.md), [languages](docs/languages.md) |
+| [Phonemiser](#languages) | text to phonemes in 46 languages, in the shape each voice family expects | [profiles](docs/profiles.md), [languages](docs/languages.md) |
 | [Normalise-only mode](#normalise-only-mode) | the spoken form of a text, with typed spans, for voices that read text | [normalize](docs/normalize.md) |
 | [Pronunciation word lists](#pronunciation-word-lists) | your pronunciations as TSV, PLS or JSON, applied to phoneme and text voices alike | [word lists](docs/wordlists.md) |
 | [Sound-alike matching](#sound-alike-matching) | corrects a recogniser's transcript against your vocabulary by sound | [soundalike](docs/soundalike.md) |
@@ -390,6 +391,7 @@ espeak-ng's text-to-phoneme front end; the neural voice still does the speaking.
 | Hindi and its neighbours | Hindi `hi` (with English mixed in), Bhojpuri `bho`, Maithili `mai`, Magahi `mag`, Sanskrit `sa`, Dogri `doi` |
 | Other South Asian | Bengali `bn`, Marathi `mr`, Gujarati `gu`, Punjabi (Gurmukhi) `pa`, Odia `or`, Assamese `as`, Nepali `ne`, Konkani `kok`, Sinhala `si`, Urdu `ur`, Sindhi `sd`, Kashmiri `ks` (Perso-Arabic, Devanagari), Bodo `brx`, Santali `sat` (Ol Chiki), Manipuri `mni` (Meetei Mayek, Bengali script) |
 | South Indian | Tamil `ta`, Telugu `te`, Kannada `kn`, Malayalam `ml` |
+| West Asian | Persian `fa` (Iran) |
 | European | Spanish `es`, German `de`, Dutch `nl`, French `fr` (also `fr-be`, `fr-ch`), Italian `it`, Portuguese `pt-br` and `pt`, Polish `pl`, Turkish `tr`, Czech `cs`, Swedish `sv`, Catalan `ca`, Romanian `ro`, Hungarian `hu`, Finnish `fi`, Norwegian Bokmål `nb`, Danish `da`, Greek `el` |
 
 Text in another script inside a sentence is read by that script's language, so Hindi with English
@@ -403,6 +405,7 @@ to write rules or build tables) and **speed** (one thread, both called as librar
 | English (US, British) | 1.16 %, 1.39 % (3,000 sentences) | 5.3×, 5.2× |
 | Hindi | 0.09 % (3,000 sentences) | 2.8× |
 | 21 other South Asian languages | 0.20 % (Konkani) to 7.21 % (Assamese); 12 of them under 1 % | 1.9× to 37× |
+| Persian | 1.04 % (Tatoeba, 2,000 sentences), 1.44 % (FLORES-200, 1,012) | 16× |
 | 20 European languages and accents (Greek: espeak-ng 1.51) | 0.53 % (Italian) to 1.95 % (Danish) | 1.7× to 27.1× |
 
 In absolute terms American English takes 11.8 µs per sentence against espeak-ng's 62.1 µs (p50),
@@ -547,7 +550,7 @@ and nothing downloads it unless you ask.
 | Pack | What it is | Size | Licence | In the packages? |
 | --- | --- | ---: | --- | --- |
 | `en-us`, `en-gb`, `hi` | English lexicons and letter-to-sound models, Hindi exceptions | 0.7 MB, 0.7 MB, 3 KB | Apache-2.0 (includes CMUdict, BSD-2-Clause) | yes (the wheel fetches `en-gb` on first use) |
-| `de`, `nl`, `fr`, `it`, `pt-br`, `pt`, `pl`, `tr`, `cs`, `sv`, `ca`, `ro`, `hu`, `fi`, `nb`, `da`, `ur`, `sd` | word table of the language: a letter-to-sound model and its exceptions | 46 KB to 0.66 MB each, 4.2 MB together | Apache-2.0 | **fetched the first time the language is used** (wheel, npm package; crate with the `download` feature), or compiled in with the crate's `bundle` feature |
+| `de`, `nl`, `fr`, `it`, `pt-br`, `pt`, `pl`, `tr`, `cs`, `sv`, `ca`, `ro`, `hu`, `fi`, `nb`, `da`, `ur`, `sd`, `fa` | word table of the language: a letter-to-sound model and its exceptions (Persian: also the vowelled list of improved mode) | 46 KB to 1.2 MB each, 5.4 MB together | Apache-2.0 | **fetched the first time the language is used** (wheel, npm package; crate with the `download` feature), or compiled in with the crate's `bundle` feature |
 | `kokoro-en-us`, `kokoro-en-gb` | misaki 0.9.4's English dictionaries, for the `kokoro` profile | 1.9 and 2.1 MB | Apache-2.0 | crate and C library yes; wheel and npm fetch them on first use |
 | `wikipron-en-us`, `wikipron-en-gb`, `wikipron-hi` | Wiktionary pronunciations (80.8 k, 81.3 k and 30.4 k words) for improved mode's words outside the built-in lexicon | 0.3 to 0.7 MB | **CC BY-SA 4.0** (Wiktionary contributors, via WikiPron) | **no**: on request only |
 | `xlit-hi`, `xlit-mr`, `xlit-bn`, `xlit-ta`, `xlit-te`, `xlit-gu`, `xlit-pa`, `xlit-kn`, `xlit-ml` | transliteration model, spelling lexicon and word counts per language | 3.1 to 8.7 MB, 60 MB together | **CC BY-SA 4.0** (trained on the Dakshina and Aksharantar word pairs; counts from corpora that include Wikipedia text) | **no**: on request only |

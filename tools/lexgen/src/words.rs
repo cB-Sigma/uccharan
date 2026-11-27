@@ -1,5 +1,7 @@
 //! Word tables of the data-driven languages (`data/sources/<lang>/words.tsv`:
-//! word, then its phonemes in compatible mode).
+//! word, then its phonemes in compatible mode). A language may also have
+//! `data/sources/<lang>/lexicon.tsv`, readings for improved mode (Persian:
+//! word, vowelled reading, ezafe counts), stored as entries `~word`.
 
 use std::path::Path;
 use uccharan::data::{Builder, Data};
@@ -14,6 +16,7 @@ pub fn build(root: &Path, lang: &str, source: &str) -> Vec<u8> {
         .map(|(k, v)| (k.to_string(), v.to_string()))
         .collect();
     let mut b = Builder::new();
+    add_lexicon(root, lang, &mut b);
     b.meta("lang", lang);
     b.meta("format", "1");
     b.meta("source", source);
@@ -89,6 +92,32 @@ pub fn build(root: &Path, lang: &str, source: &str) -> Vec<u8> {
     eprintln!("{lang}: {} words, {kept} table entries", rows.len());
     dump_entries(lang, &rows, &mut b);
     b.build().expect("build")
+}
+
+/// The improved-mode readings of `lexicon.tsv` as entries `~word`
+/// (`reading;ezafe;before`), when the language has that file.
+fn add_lexicon(root: &Path, lang: &str, b: &mut Builder) {
+    let Ok(text) =
+        std::fs::read_to_string(root.join("data/sources").join(lang).join("lexicon.tsv"))
+    else {
+        return;
+    };
+    let mut n = 0usize;
+    for l in text
+        .lines()
+        .filter(|l| !l.is_empty() && !l.starts_with('#'))
+    {
+        let f: Vec<&str> = l.split('\t').collect();
+        if f.len() < 4 {
+            continue;
+        }
+        b.entry(
+            &format!("~{}", f[0]),
+            &format!("{};{};{}", f[1], f[2], f[3]),
+        );
+        n += 1;
+    }
+    b.meta("improved", &n.to_string());
 }
 
 /// A reading without the marks of a latent liaison consonant.

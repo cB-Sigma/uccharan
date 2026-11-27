@@ -137,3 +137,12 @@ test("Greek: letter rules and Greek number words", async () => {
   assert.equal(await uccharan.phonemize("γυναίκα και παιδιά", { lang: "el", improved: true }), "ʝinˈeka ce peðʝˈa");
   assert.equal((await uccharan.normalize("3.500 €", { lang: "el" })).text, "τρεις χιλιάδες πεντακόσια ευρώ");
 });
+
+test("Persian: the reference's reading, and short vowels, ezafe and stress in improved mode", async () => {
+  assert.ok(uccharan.LANGUAGES.includes("fa"));
+  assert.equal(await uccharan.phonemize("سلام", { lang: "fa" }), "salˈɑm");
+  assert.equal(await uccharan.phonemize("كتاب", { lang: "farsi" }), await uccharan.phonemize("کتاب", { lang: "fa" }));
+  assert.equal(await uccharan.phonemize("کتاب من", { lang: "fa", improved: true }), "ketˈɑbe mˈan");
+  assert.equal((await uccharan.normalize("۲۵", { lang: "fa" })).text, "بیست و پنج");
+  assert.equal((await uccharan.normalize("۱۴۰۲/۰۵/۱۲", { lang: "fa" })).text, "دوازدهم مرداد هزار و چهارصد و دو");
+});

@@ -62,6 +62,7 @@ pub fn ordinal_rules_for(tag: &str) -> Option<&'static str> {
 pub fn rules_for(tag: &str) -> Option<&'static str> {
     Some(match tag {
         "bn" => include_str!("../lang/numbers/bn.txt"),
+        "fa" => include_str!("../lang/numbers/fa.txt"),
         "gu" => include_str!("../lang/numbers/gu.txt"),
         "kn" => include_str!("../lang/numbers/kn.txt"),
         "kok" => include_str!("../lang/numbers/kok.txt"),

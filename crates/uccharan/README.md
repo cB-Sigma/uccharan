@@ -1,8 +1,8 @@
 # uccharan
 
 **Phonemiser, text normaliser, transliterator and pronunciation engine** for text-to-speech and
-speech recognition: 45 languages (English, Hindi, twenty-four more South Asian languages and
-eighteen European ones), in Rust, Python, JavaScript and C. Apache-2.0.
+speech recognition: 46 languages (English, Hindi, twenty-four more South Asian languages,
+eighteen European ones and Persian), in Rust, Python, JavaScript and C. Apache-2.0.
 ([what it does](https://github.com/cB-Sigma/uccharan#readme) ·
 [measurements](https://github.com/cB-Sigma/uccharan/blob/main/docs/evaluation.md))
 
@@ -55,8 +55,8 @@ it to train new voices, and always drive a voice with the mode it was trained wi
 English (0.7 MB per accent), Hindi (3 KB) and misaki's dictionaries for the Kokoro profile (2 MB
 per accent) are compiled in through the default features. The languages read by rules alone
 (Spanish, the Indic scripts) need no data. The other languages have a **word table** (46 KB to
-0.66 MB each: `de`, `nl`, `fr`, `it`, `pt-br`, `pt`, `pl`, `tr`, `cs`, `sv`, `ca`, `ro`, `hu`, `fi`,
-`nb`, `da`, `ur`, `sd`), which is not in this crate. Choose how your program gets them:
+1.2 MB each: `de`, `nl`, `fr`, `it`, `pt-br`, `pt`, `pl`, `tr`, `cs`, `sv`, `ca`, `ro`, `hu`, `fi`,
+`nb`, `da`, `ur`, `sd`, `fa`), which is not in this crate. Choose how your program gets them:
 
 | | |
 | --- | --- |

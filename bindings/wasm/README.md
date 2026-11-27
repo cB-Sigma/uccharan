@@ -1,8 +1,8 @@
 # uccharan (JavaScript / WebAssembly)
 
 **Phonemiser, text normaliser, transliterator and pronunciation engine** for text-to-speech and
-speech recognition: 45 languages (English, Hindi, twenty-four more South Asian languages and
-eighteen European ones), in Rust, Python, JavaScript and C. Apache-2.0.
+speech recognition: 46 languages (English, Hindi, twenty-four more South Asian languages,
+eighteen European ones and Persian), in Rust, Python, JavaScript and C. Apache-2.0.
 ([what it does](https://github.com/cB-Sigma/uccharan#readme) ·
 [measurements](https://github.com/cB-Sigma/uccharan/blob/main/docs/evaluation.md))
 
@@ -46,7 +46,7 @@ it to train new voices, and always drive a voice with the mode it was trained wi
 
 The WebAssembly core is about 1.5 MiB (about 560 KiB gzipped). Language data is fetched the first
 time a language is used (`data/en-us.ucd` and `data/en-gb.ucd` about 0.7 MB each, `data/hi.ucd`
-3 KB, the Urdu, Sindhi and European word tables 46 KB to 0.66 MB each; `data/kokoro-en-*.ucd`,
+3 KB, the Urdu, Sindhi, Persian and European word tables 46 KB to 1.2 MB each; `data/kokoro-en-*.ucd`,
 misaki's dictionaries for the Kokoro profile, about 2 MB each) and checked against the SHA-256
 sums the package was built with; point `init({ dataBaseUrl })` elsewhere to host it yourself.
 After `await init()` and `await loadLanguage(...)`, `phonemizeSync` runs without awaiting.

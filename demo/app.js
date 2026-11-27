@@ -50,6 +50,9 @@ const GROUPS = [
     ["mni", "Manipuri · ꯃꯤꯇꯩꯂꯣꯟ", ["ꯃꯤꯇꯩꯂꯣꯟ ꯑꯁꯤ ꯃꯅꯤꯄꯨꯔꯒꯤ ꯂꯣꯟꯅꯤ꯫", "মৈতৈলোন অসি মণিপুরগী লোননি।"], ["eina nangbu nungsi"]],
     ["ks", "Kashmiri · کٲشُر", ["کٲشُر چھُ کٔشیٖر ہٕنٛز زَبان۔", "कॉशुर छु कऺशीर हॖंज़ ज़बान।"], ["koshur chhu akh zabaan"]],
   ]],
+  ["West Asian", [
+    ["fa", "Persian · فارسی", ["کتاب من روی میز است.", "امروز ۱۴۰۲/۰۵/۱۲ است و جلسه ساعت ۱۰:۳۰ شروع می‌شود."]],
+  ]],
   ["European", [
     ["es", "Spanish · Español", ["Hola, ¿cómo estás? Tengo 21 años."]],
     ["de", "German · Deutsch", ["Ich wohne seit 2019 in Berlin.", "Guten Morgen, wie geht es dir?"]],

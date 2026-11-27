@@ -28,6 +28,17 @@ naturally in **both** modes unless you ask for the reference's readings (`normal
 | English words in Hindi text | British English phonemes, including ones a Hindi voice never saw (`ɒ`, `əʊ`, `ɹ`, `w`) | mapped into the Hindi phone set (retroflex stops, `eː` `oː`, `ʋ`, `ɾ`) |
 | Romanised Hindi | read as English | with `hinglish`: detected and read as Hindi (experimental) |
 
+## Persian
+
+| What | Compatible | Improved |
+| --- | --- | --- |
+| Short vowels | the reference's readings and guesses (`کتاب` → `kˈetɑb`) | a vowelled word list (HomoRich, CC0) and the affixes of a listed stem (`ketˈɑb`, `کتاب‌هایشان`) |
+| Ezafe | not said (`کتاب من` → `kˈetɑb man`) | added where the word list says it is likely (`ketˈɑbe mˈan`, `xɑnˈeje bozˈorɡ`) |
+| Stress | the reference's, mostly on the second-last syllable | last syllable; endings, clitics and the copula unstressed; verbal prefixes stressed (`mˈiravam`, `kˈardand`) |
+| ق and غ, long marks | `q1`, `eː` `uː` `iː` `aː` | `ɢ`, no long marks |
+| Punctuation before a letter (`سلام.چطوری`) | said: `nˈoqteː` | not said |
+| Numbers, ordinals, dates, times | the reference's number words; dates and times piece by piece | CLDR words with و read o; ordinals; Solar Hijri and Gregorian dates; clock times; ﷼ $ € |
+
 ## Caveats
 
 - Existing espeak-trained Hindi voices have never seen `ɽ` or a homorganic nasal after a matra.

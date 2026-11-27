@@ -1,0 +1,243 @@
+{
+ "language": "fa",
+ "reference": "espeak-ng 1.52.0 voice fa (library API)",
+ "set": "flores",
+ "sentence_level": {
+  "sentences": 1012,
+  "reference_symbols": 178175,
+  "per": 0.01435105935176091,
+  "per_without_stress": 0.008471368341360901,
+  "exact_sentence": 0.5335968379446641,
+  "exact_sentence_without_stress": 0.6877470355731226,
+  "piper_shape_per": 0.014247763561441747,
+  "piper_shape_exact_sentence": 0.5286561264822134,
+  "word_count_mismatch_sentences": 177,
+  "errors_by_class": {
+   "stress": {
+    "count": 1274,
+    "share": 0.4982401251466562,
+    "per_contribution": 0.007150273607408447
+   },
+   "vowel": {
+    "count": 546,
+    "share": 0.2135314822057098,
+    "per_contribution": 0.00306440297460362
+   },
+   "consonant": {
+    "count": 287,
+    "share": 0.11224090731325773,
+    "per_contribution": 0.0016107759225480567
+   },
+   "other": {
+    "count": 268,
+    "share": 0.10481032459913962,
+    "per_contribution": 0.001504139188999579
+   },
+   "word-boundary": {
+    "count": 121,
+    "share": 0.04732107938991005,
+    "per_contribution": 0.000679107618913989
+   },
+   "length": {
+    "count": 61,
+    "share": 0.023856081345326553,
+    "per_contribution": 0.0003423600392872176
+   }
+  },
+  "top_confusions": [
+   {
+    "edit": "ˈ→∅",
+    "count": 359
+   },
+   {
+    "edit": "∅→ˈ",
+    "count": 272
+   },
+   {
+    "edit": "ˌ→ˈ",
+    "count": 141
+   },
+   {
+    "edit": "∅→ˌ",
+    "count": 135
+   },
+   {
+    "edit": " →∅",
+    "count": 118
+   },
+   {
+    "edit": "ˈ→ˌ",
+    "count": 117
+   },
+   {
+    "edit": "ˌ→∅",
+    "count": 94
+   },
+   {
+    "edit": "a→∅",
+    "count": 70
+   },
+   {
+    "edit": "o→∅",
+    "count": 68
+   },
+   {
+    "edit": "e→∅",
+    "count": 45
+   },
+   {
+    "edit": "ː→∅",
+    "count": 45
+   },
+   {
+    "edit": "i→∅",
+    "count": 43
+   },
+   {
+    "edit": "u→∅",
+    "count": 35
+   },
+   {
+    "edit": "l→∅",
+    "count": 33
+   },
+   {
+    "edit": "∅→a",
+    "count": 31
+   },
+   {
+    "edit": "v→∅",
+    "count": 28
+   },
+   {
+    "edit": "ɡ→∅",
+    "count": 27
+   },
+   {
+    "edit": "e→a",
+    "count": 27
+   },
+   {
+    "edit": "a→æ",
+    "count": 26
+   },
+   {
+    "edit": "r→∅",
+    "count": 25
+   },
+   {
+    "edit": "ə→ɐ",
+    "count": 20
+   },
+   {
+    "edit": "n→∅",
+    "count": 18
+   },
+   {
+    "edit": "d→∅",
+    "count": 16
+   },
+   {
+    "edit": "o→a",
+    "count": 16
+   },
+   {
+    "edit": "t→∅",
+    "count": 16
+   }
+  ],
+  "word_error_by_class": {
+   "lexicon": {
+    "words": 19247,
+    "wrong": 462,
+    "rate": 0.024003740842728737
+   }
+  },
+  "by_subset": {
+   "with-digits": {
+    "sentences": 190,
+    "per": 0.025,
+    "exact_sentence": 0.25263157894736843
+   },
+   "no-digits": {
+    "sentences": 822,
+    "per": 0.011448773345712959,
+    "exact_sentence": 0.5985401459854015
+   }
+  },
+  "examples_of_disagreement": [
+   {
+    "id": "flores-devtest-449",
+    "text": "وی با 4 سنت به نام خود، یک کتاب شعر و یک توصیه نامه از طرف چارلز بچلر (مدیر وی در شغل قبلی‌اش) به توماس ادیسون، وارد آمریکا شد.",
+    "reference": "vˈej bɑ tʃˈɑhɑr sˈonnat beː nˈɑm xˈod jˈek kˈetɑb ʃˈeʔr vˈa jˈek tˈoːsijˌeː nˈɑmeː az tˈaraf tʃˈɑrlz betʃˈalr mˈodir vˈej dˈar ʃˈoq1l q1ˈabliaʃ beː tuːmˈɑs edˈison vˈɑred ɑmrˈikɑ ʃˈod",
+    "uccharan": "vˈej bɑ tʃˈɑhɑr sˈonnat beː nˈɑm xod jˈek kˈetɑb ʃˈeʔr vˈa jˈek tˈoːsijˌeː nˈɑmeː az tˈaraf tʃˈɑrlz bˌatʃalˈar mˈodir vˈej dˈar ʃˈoq1l q1ˈabliaʃ beː tuːmˈɑs edˈison vˈɑred ɑmrˈikɑ ʃˈod"
+   },
+   {
+    "id": "flores-devtest-776",
+    "text": "سواحل تاماکی درایو در بندر وایتماتا، در حومه شهرهای معروف میشن بی و سنت هلییرز در اوکلند مرکزی قرار دارند.",
+    "reference": "savˈɑhel tˈɑmˈɑki dˈerɑjv dˈar bˈandar vˈɑjtamˈɑtˈɑ dˈar hˈuːmeː ʃahrhˈɑje mˈaʔruf mˈiʃan bi vˈa sˈonnat halˈiːraz dˈar ˈuːkland markˈazi q1arˈɑr dˈɑrand",
+    "uccharan": "savˈɑhel tɑmˈɑki dˈerɑjv dˈar bˈandar vˈɑjtemˈɑtˈɑ dˈar hˈuːmeː ʃahrhˈɑje mˈaʔruf mˈiʃan bi vˈa sˈonnat hˈaliːrˌaz dˈar ˈuːkland markˈazi q1arˈɑr dˈɑrand"
+   },
+   {
+    "id": "flores-devtest-794",
+    "text": "اگر می‌خواهید به صحنه نزدیک باشید، باید اول وقت برسید تا بتوانید محل کمپینگی نزدیک به سن اجرای موسیقی بگیرید.",
+    "reference": "ˌaɡˈar mixˈɑhid beː sˈahneː nˈazdik bˈɑʃid bˈɑjad ˈavval vˈaq1t berˈesid tɑː bˌetavˈɑnid mˈahal kˌampejnˈeɡi nˈazdik beː sˈen eːdʒrˈɑje muːsˈiq1i beɡˈirid",
+    "uccharan": "ˌaɡˈar mixˈɑhid beː sˈahneː nˈazdik bˈɑʃid bˈɑjad ˈavval vˈaq1t berˈesid tɑː bˌetavˈɑnid mˈahal kampˈineɡˌi nˈazdik beː sˈen eːdʒrˈɑje muːsˈiq1i beɡˈirid"
+   },
+   {
+    "id": "flores-devtest-630",
+    "text": "پادشاهی جدید مصریان باستان از دیدن بناهای تاریخی پیشنیانشان شگفت زده شد، بناهایی که قدمتی بیش از هزار سال داشتند.",
+    "reference": "pˈɑdʃɑhˌi dʒˈadid mesrˈiɑn bˌɑstɑn az dˈidan bˌanɑhˈɑje tˈɑrixˌi pˈiʃniˈɑneʃˌɑn ʃˈeɡeft zˈadeː ʃˈod bˌanɑhˈɑiː kˈeː q1edmˈati bˈiʃ az hˈezɑr sˈɑl dˈɑʃtand",
+    "uccharan": "pˈɑdʃɑhˌi dʒˈadid mesrˈiɑn bˌɑstɑn az dˈidan bˌanɑhˈɑje tˈɑrixˌi pˈiʃnˈajɑnˌeʃɑn ʃˈeɡeft zˈadeː ʃˈod bˌanɑhˈɑiː kˈeː q1edmˈati bˈiʃ az hˈezɑr sˈɑl dˈɑʃtand"
+   },
+   {
+    "id": "flores-devtest-161",
+    "text": "به گفته «گلن کوشینگ» از ارزیابی جغرافیایی ایالات متحده (USGS) تیم نجوم دانشگاه آریزونای شمالی واقع در فلگستف آریزونا: «رفتار دمایی آنها به پایداری غارهای بزرگ روی کره زمین نیست که در آنها اغلب دمای نسبتاً ثابت حفظ می‌شود، ولی شبیه به چاله‌های عمیق در زمین می‌باشد،»",
+    "reference": "beː ɡˈofteː ɡˈaln kˈuːʃinɡ az ˈaːrzjɑbˌi dʒˌoq1rɑfijˈɑiː ejˈɑlɑt mˌottahˈedeː ˈʌsɡz tˈim nodʒˈum dˈɑneʃɡˈɑh ˈɑrizuːnˈɑje ʃomˈɑli vˈɑq1eʔ dˈar fˌalaɡsˈataf ˈɑrizuːnˈɑ raftˈɑr damˈɑiː ˌɑnhɑ beː pˈɑjdɑrˌi q1ˈɑrhˈɑje bozˈorɡ rˈuje kˈoreː zˈamin nˈist kˈeː dˈar ˌɑnhɑ ˈaːq1lab damˈɑje nesbˈatan sˈɑbet hˈefz miʃavˈad vˈali ʃˈabih beː tʃˈɑleːhˈɑje ˈaːmiq1 dˈar zˈamin mibˈɑʃad",
+    "uccharan": "beː ɡˈofteː ɡˈaln kuːʃˈinɡ az ˈaːrzjɑbˌi dʒˌoq1rɑfijˈɑiː ejˈɑlɑt mˌottahˈedeː jˈuːsz tˈim nodʒˈum dˈɑneʃɡˈɑh ˈɑrizuːnˈɑje ʃomˈɑli vˈɑq1eʔ dˈar falɡˈestf ˈɑrizuːnˈɑ raftˈɑr damˈɑiː ˌɑnhɑ beː pˈɑjdɑrˌi q1ˈɑrhˈɑje bozˈorɡ rˈuje kˈoreː zˈamin nˈist kˈeː dˈar ˌɑnhɑ ˈaːq1lab damˈɑje nesbˈatan sˈɑbet hˈefz miʃavˈad vˈali ʃˈabih beː tʃˈɑleːhˈɑje ˈaːmiq1 dˈar zˈamin mibˈɑʃad"
+   },
+   {
+    "id": "flores-devtest-928",
+    "text": "برای برخی،‌ فهم چگونگی کار کردن هواپیما و اتفاقاتی که طی پرواز رخ می‌دهد شاید بتواند به غلبه بر ترسی کمک کند که ناشی از دنیای ناشناخته‌ها و عدم داشتن کنترل است.",
+    "reference": "barˈɑje bˈarxi vˈirɡul fˈahm tʃˌeɡunˈeɡi kˈɑr kˈardan hˈavɑpˌejmɑ vˈa ˌettefɑq1ˈɑti kˈeː tˈejje pˈarvɑz rˈox midˈahad ʃˈɑjad betavˈɑnad beː q1alˈabeː bar tˈarsi kˈomak kˈonad kˈeː nˈɑʃi az donjˈɑje nɑʃˈenɑxtˌeːhɑ vˈa ˈaːdam dˈɑʃtan kˈontorˌol ˈast",
+    "uccharan": "barˈɑje bˈarxi fˈahm tʃˌeɡunˈeɡi kˈɑr kˈardan hˈavɑpˌejmɑ vˈa ˌettefɑq1ˈɑti kˈeː tˈejje pˈarvɑz rˈox midˈahad ʃˈɑjad betavˈɑnad beː q1alˈabeː bar tˈarsi kˈomak kˈonad kˈeː nˈɑʃi az donjˈɑje nɑʃˈenɑxtˌeːhɑ vˈa ˈaːdam dˈɑʃtan kˈontorˌol ˈast"
+   },
+   {
+    "id": "flores-devtest-426",
+    "text": "در سال 1895، دولت چینگ پس از شکست در اولین جنگ چین و ژاپن (1894 تا 1895) قرارداد شیمونوسکی را امضا کرد که طبق آن حاکمیت تایوان به ژاپن واگذار شد و ژاپن تا سال 1945 این جزیره را تحت سلطه خود داشت.",
+    "reference": "dˈar sˈɑl jˌek hezˌɑro hˌaʃtsaːdˌo navadˈopandʒ dˈolat tʃˈinɡ pˈas az ʃˈekast dˈar avvˈalin dʒˈanɡ tʃˈin vˈa ʒˈɑpon jˌek hezˌɑro hˌaʃtsaːdˌo navˌadotʃˈɑhɑr tɑː jˌek hezˌɑro hˌaʃtsaːdˌo navadˈopandʒ q1arˈɑrdɑd ʃˌimuːnuːsˈaki rɑ ˈemzɑ kˈard kˈeː tˈebq1eː ɑn hˌɑkemˈiːjat tˈɑjvɑn beː ʒˈɑpon vˈɑɡozˈɑr ʃˈod vˈa ʒˈɑpon tɑː sˈɑl jˌek hezˌɑro nˌohsaːdˌo tʃehelˈopandʒ iːn dʒazˈireː rɑ tˈahte sˈolteː xod dˈɑʃt",
+    "uccharan": "dˈar sˈɑl jˈek hezˌɑro hˌaʃtsaːdˌo nˌavadˈopandʒ dˈolat tʃˈinɡ pˈas az ʃˈekast dˈar avvˈalin dʒˈanɡ tʃˈin vˈa ʒˈɑpon jˈek hezˌɑro hˌaʃtsaːdˌo nˌavadotʃˈɑhɑr tɑː jˈek hezˌɑro hˌaʃtsaːdˌo nˌavadˈopandʒ q1arˈɑrdɑd ʃimˈunuːsˌaki rɑ ˈemzɑ kˈard kˈeː tˈebq1eː ɑn hˌɑkemˈiːjat tˈɑjvɑn beː ʒˈɑpon vˈɑɡozˈɑr ʃˈod vˈa ʒˈɑpon tɑː sˈɑl jˈek hezˌɑro nˌohsaːdˌo tʃˌehelˈopandʒ iːn dʒazˈireː rɑ tˈahte sˈolteː xod dˈɑʃt"
+   },
+   {
+    "id": "flores-devtest-23",
+    "text": "دو ترانه از این فیلم با نام‌های «شنوایی» (احمق‌هایی که رویا می‌بینند) و «شهر ستارگان»، نامزد دریافت بهترین آهنگ اصلی شدند. نامزدههای استودیوی Lionsgate 26 بیشتر از هر استودیوی دیگری بود.",
+    "reference": "dˈo tarˈɑneː az iːn fˈilm bɑ nˈɑmhˈɑje ʃˌenavˈɑiː ˈaːhmaq1hˈɑiː kˈeː rˈojɑ mibˈinand vˈa ʃˈahr sˌeːtɑreːɡˈɑn nˈɑmzad dˈarjɑft behtˈarin ˈɑhanɡ ˈaːsli ʃˈodand nˌɑmzadeːhˈɑje ˌestedijˈoi lˈaɪənsɡeɪt bistˈoʃeʃ bˈiʃtar az har ˌestedijˈoi dˈiɡarˌi bˈuːd",
+    "uccharan": "dˈo tarˈɑneː az iːn fˈilm bɑ nˈɑmhˈɑje ʃˌenavˈɑiː ˌahamˌaq1hˈɑji kˈeː rˈojɑ mibˈinand vˈa ʃˈahr sˌeːtɑreːɡˈɑn nˈɑmzad dˈarjɑft behtˈarin ˈɑhanɡ ˈaːsli ʃˈodand nˌɑmzdeːhˈɑje ˌestedijˈoi lˈaɪənzɡeɪt bistˈoʃeʃ bˈiʃtar az har ˌestedijˈoi dˈiɡarˌi bˈuːd"
+   },
+   {
+    "id": "flores-devtest-422",
+    "text": "با توجه به دسته/ گروهی از جزایری که ژاپن دارد، از لحاظ موقعیت جغرافیایی از ژاپن اغلب به عنوان یک «مجمع الجزایر» یاد می شود.",
+    "reference": "bɑ tˈavadʒdʒˌoh beː dˈasteː slˈaʃ ɡorˈuːhi az dʒˌazɑjˈeri kˈeː ʒˈɑpon dˈɑrad az lahˈɑz mˌoq1eʔˈiːjat dʒˌoq1rɑfijˈɑiː az ʒˈɑpon ˈaːq1lab beː ˈonvɑn jˈek mˈadʒmaʔ aldʒazˈɑjer jˈɑd mi ʃavˈad",
+    "uccharan": "bɑ tˈavadʒdʒˌoh beː dˈasteː ɡorˈuːhi az dʒˌazɑjˈeri kˈeː ʒˈɑpon dˈɑrad az lahˈɑz mˌoq1eʔˈiːjat dʒˌoq1rɑfijˈɑiː az ʒˈɑpon ˈaːq1lab beː ˈonvɑn jˈek mˈadʒmaʔ aldʒazˈɑjer jˈɑd mi ʃavˈad"
+   },
+   {
+    "id": "flores-devtest-17",
+    "text": "در طی دهه 1960، برژینسکی برای جان اف کندی به عنوان مشاور و سپس دولت لیندون بی جانسون کار می‌کرد.",
+    "reference": "dˈar tˈejje dˈaheː jˌek hezˌɑro nˌohsaːdˈo ʃast barʒinsˈaki barˈɑje dʒˈɑn ˈef kˈondi beː ˈonvɑn moʃˈɑver vˈa sˈepas dˈolat lˈinduːn bi dʒˈɑnsuːn kˈɑr mikˈard",
+    "uccharan": "dˈar tˈejje dˈaheː jˈek hezˌɑro nˌohsaːdˌo ʃˈast barʒinsˈaki barˈɑje dʒˈɑn ˈef kˈondi beː ˈonvɑn moʃˈɑver vˈa sˈepas dˈolat lˌindˈuːn bi dʒˈɑnsuːn kˈɑr mikˈard"
+   },
+   {
+    "id": "flores-devtest-904",
+    "text": "این مجمع‌الجزایر در 120 کیلومتری شمال شبه‌جزیره قرار دارد. بزرگترین جزیره آن کینگ جرج می‌باشد و منطقه مسکونی آن Villa Las Estrellas (روستای ستاره‌ها) نام دارد.",
+    "reference": "iːn mˈadʒmaʔaldʒazˈɑjer dˈar saːdˈo bist kˌilumˈetri ʃˈomɑl ʃˈebhdʒazˈireː q1arˈɑr dˈɑrad bozˈorɡtarˌin dʒazˈireː ɑn kˈinɡ dʒˈordʒ mibˈɑʃad vˈa mantˈaq1eː maskˈuːni ɑn vˈɪlə lˌas ɛstɹˈɛləz ruːstˈɑje setˈɑrehɑ nˈɑm dˈɑrad",
+    "uccharan": "iːn mˈadʒmaʔaldʒazˈɑjer dˈar sˌaːdo bˈist kˌilumˈetri ʃˈomɑl ʃˈebhdʒazˈireː q1arˈɑr dˈɑrad bozˈorɡtarˌin dʒazˈireː ɑn kˈinɡ dʒˈordʒ mibˈɑʃad vˈa mantˈaq1eː maskˈuːni ɑn vˈɪlɐ lˈɑːs ɛstɹˈɛləz ruːstˈɑje setˈɑrehɑ nˈɑm dˈɑrad"
+   },
+   {
+    "id": "flores-devtest-563",
+    "text": "پیشینیان آنها، جنوبی‌کپی بودند که بر حسب عادت به‌طور عادی قدم نمی‌زدند.",
+    "reference": "pˌiʃinˈijɑn ˈɑnhɑ dʒonˈuːbikˈopi bˈuːdand kˈeː bar hˈasb ˈɑdat beːtˈor ˈɑdi q1ˈadam nˌemizˈadand",
+    "uccharan": "pˌiʃinˈijɑn ˌɑnhɑ dʒonˈuːbikˈopi bˈuːdand kˈeː bar hˈasb ˈɑdat beːtˈor ˈɑdi q1ˈadam nˌemizadˈand"
+   }
+  ]
+ }
+}
