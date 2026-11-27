@@ -5,6 +5,31 @@ All notable changes are listed here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- **Greek** (`el`, also `el-gr`, `ell`, `gre`, `greek`; Modern Greek in the Greek alphabet;
+  espeak-ng voice `el`). Read by the Latin-script engine with the new script `Greek`, from letter
+  rules written from Greek grammars and phonetic descriptions (`lang/el.lang`): stress from the
+  tonos, the vowel and consonant digraphs (αι ει οι υι ου, αυ ευ ηυ voiced or not by the next
+  sound, μπ ντ γκ τσ τζ), the diaeresis, final ς, palatal κ γ χ before front vowels, synizesis
+  where it is regular, and what happens between words (voiced s, a final n before a stop,
+  elision of a repeated a). PER 0.99 % (0.78 % without digits) on the 1,012 held-out FLORES-200
+  sentences against espeak-ng 1.51, 3.1× espeak-ng's speed (one thread, a shared Linux
+  container). Improved mode (ʝ, ɟ, z before voiced consonants inside a word, synizesis of the
+  spoken language, capitals read as words): 95.0 % of a hand-written test set of 40 words,
+  against 85.0 % for the reference. Numbers with the voice's own number words, feminine counts
+  before χιλιάδες, ordinals (1ος 1η 1ο), the decimal comma, € $ £ with cents, dates with the
+  month in the genitive, clock times with feminine hours, and abbreviations in full (κ.λπ., π.χ.,
+  δηλ.) in improved and normalise-only mode. Polytonic letters are read as monotonic ones. Greek
+  words in text of another language are read by the Greek rules. Python, WebAssembly, C and the
+  demo take the new tag; evaluation sets in `tools/eval/data/el_*.tsv`, gold sets in
+  `tools/eval/gold/improved/el_*.tsv` and `tools/eval/gold/norm/el.tsv`.
+- Letters typed as a base letter and combining marks (Vietnamese tone marks, a Greek tonos) are
+  read as the precomposed letters, in every language.
+- Language files: `[pre.improved]` letter passes, `[abbreviations]`, and the options
+  `spell-caps`, `number-join`, `sandhi-block-numbers`, `polytonic`, `count-form`, `cents-and`,
+  `cents-word` and `fraction-improved` (see `docs/adding-a-language.md`).
+
 ## [1.0.0] - 2026-11-19
 
 The first stable release. From here on versions follow semantic versioning strictly: compatible

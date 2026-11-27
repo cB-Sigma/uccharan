@@ -24,6 +24,7 @@
 pub mod african;
 pub mod bho;
 pub mod brx;
+pub mod compose;
 pub mod data;
 pub mod doi;
 pub mod en;
@@ -101,7 +102,7 @@ macro_rules! languages {
     };
 }
 
-use text::Script::{Brahmic, Devanagari, Latin};
+use text::Script::{Brahmic, Devanagari, Greek, Latin};
 
 languages! {
     /// General American English (espeak voice `en-us`).
@@ -200,6 +201,8 @@ languages! {
     FrBe "fr-be" ["fr-be-x-be"] Latin, Some(concat!(include_str!("../lang/fr.lang"), "\n", include_str!("../lang/fr-be.lang")));
     /// French as spoken in Switzerland (espeak voice `fr-ch`; read with the French word table).
     FrCh "fr-ch" ["fr-ch-x-ch"] Latin, Some(concat!(include_str!("../lang/fr.lang"), "\n", include_str!("../lang/fr-ch.lang")));
+    /// Modern Greek in the Greek alphabet (espeak voice `el`).
+    El "el" ["el-gr", "ell", "gre", "greek"] Greek, Some(include_str!("../lang/el.lang"));
 }
 
 impl Lang {
@@ -272,7 +275,7 @@ impl Lang {
     pub fn indic(self) -> Option<&'static indic::Indic> {
         use std::sync::OnceLock;
         static CELLS: [OnceLock<indic::Indic>; LANGS] = [const { OnceLock::new() }; LANGS];
-        if self.script() == text::Script::Latin {
+        if self.alphabetic() {
             return None;
         }
         let text = self.file()?;
@@ -282,11 +285,17 @@ impl Lang {
         }))
     }
 
-    /// The Latin-script front end of a data-driven language (Spanish, ...).
+    /// True for languages written in an alphabet (Latin or Greek letters),
+    /// read by the [`latin`] engine when they have a language file.
+    pub fn alphabetic(self) -> bool {
+        matches!(self.script(), text::Script::Latin | text::Script::Greek)
+    }
+
+    /// The alphabetic front end of a data-driven language (Spanish, Greek, ...).
     pub fn latin(self) -> Option<&'static latin::Latin> {
         use std::sync::OnceLock;
         static CELLS: [OnceLock<latin::Latin>; LANGS] = [const { OnceLock::new() }; LANGS];
-        if self.script() != text::Script::Latin {
+        if !self.alphabetic() {
             return None;
         }
         let text = self.file()?;
@@ -628,6 +637,16 @@ impl Phonemizer {
     pub fn analyze(&self, text: &str, opt: &Options) -> Vec<Sentence> {
         let compat = opt.mode == Mode::Compatible && !opt.lang.no_reference();
         self.want(opt.lang, true);
+        // Decomposed Latin and Greek letters (Vietnamese tone marks typed
+        // as combining marks) are read as the precomposed letters.
+        let owned_composed;
+        let text = match compose::compose(text) {
+            Some(t) => {
+                owned_composed = t;
+                owned_composed.as_str()
+            }
+            None => text,
+        };
         // Kaithi is read as the Devanagari it transliterates to.
         let owned_kaithi;
         let text = if kaithi::has_kaithi(text) {

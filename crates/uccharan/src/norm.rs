@@ -939,8 +939,8 @@ pub fn expand_opts(
                     }
                 }
             },
-            // Other Indic scripts are read by their own languages (see `gnorm`).
-            Script::Brahmic(_) => cx.out.push(Item::raw(r)),
+            // Other Indic scripts and Greek are read by their own languages (see `gnorm`).
+            Script::Brahmic(_) | Script::Greek => cx.out.push(Item::raw(r)),
             Script::Other => {
                 let c = r.chars().next().unwrap_or(' ');
                 match c {

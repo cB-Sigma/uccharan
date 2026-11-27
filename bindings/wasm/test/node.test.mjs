@@ -130,3 +130,10 @@ test("Kashmiri: Perso-Arabic and Devanagari, one reading in both modes", async (
   assert.equal((await uccharan.normalize("कॉशुर 25", { lang: "ks" })).text, "कॉशुर पॖंच़ॖह");
   assert.equal((await uccharan.transliterate("koshur chhu akh zabaan", { lang: "ks" })).text, "کٲشُر چھُ اَکھ زَبان");
 });
+
+test("Greek: letter rules and Greek number words", async () => {
+  assert.ok(uccharan.LANGUAGES.includes("el"));
+  assert.equal(await uccharan.phonemize("Η Αθήνα είναι η πρωτεύουσα της Ελλάδας.", { lang: "el" }), "i aθˈina ˌine i protˈevusˌa tis elˈaðas.");
+  assert.equal(await uccharan.phonemize("γυναίκα και παιδιά", { lang: "el", improved: true }), "ʝinˈeka ce peðʝˈa");
+  assert.equal((await uccharan.normalize("3.500 €", { lang: "el" })).text, "τρεις χιλιάδες πεντακόσια ευρώ");
+});

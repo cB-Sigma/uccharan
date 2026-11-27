@@ -1,0 +1,566 @@
+# Modern Greek (Standard Modern Greek, monotonic spelling). espeak-ng voice "el".
+# Written for uccharan from descriptions of the language, not from any
+# other phonemiser's rules: Arvaniti, "Greek phonetics: the state of the
+# art" (Journal of Greek Linguistics 8, 2007); Holton, Mackridge,
+# Philippaki-Warburton and Spyropoulos, "Greek: A Comprehensive Grammar"
+# (2nd ed., 2012), ch. 1 (sounds and spelling, stress, synizesis); the
+# Wikipedia pages "Help:IPA/Greek" and "Modern Greek phonology". The
+# numbers follow the grammar's ch. 4 and Unicode CLDR (common/rbnf/el.xml).
+#
+# Stress is where the tonos is written; a word written without one (in
+# capitals) is stressed on its second-last syllable. Digraphs: αι ε,
+# ει οι υι ι, ου u, αυ ευ ηυ with v before a voiced sound and f before a
+# voiceless one or at the end; μπ ντ γκ are b d ɡ (ŋɡ inside a word), τσ τζ
+# ts dz. A diaeresis (ϊ ϋ) or a tonos on the first letter keeps two
+# vowels apart. κ γ χ are palatal before a front vowel (c j ç); γι κι χι
+# before a vowel are one palatal sound. Synizesis (an unstressed ι, ει,
+# οι before a vowel said as a glide) is lexical in Greek; the rules make it
+# where the grammar describes it as regular: after γ κ χ, in -εια, and in
+# μια, πιο, where the accent of the word falls on the vowel after ι.
+
+[meta]
+tag = el
+vowels = a e i o u ı
+stress = penult
+secondary = auto
+letter-names = yes
+# Improved mode reads capitals with a vowel as a word (ΗΠΑ, ΟΗΕ), as
+# Greek speakers do; ΔΝΤ is spelled. The reference spells them all.
+spell-caps = no-vowel
+# The reference voice says a number from 21 to 99 as one word.
+number-join = whole-compat
+# No clause rule reaches into a number written in digits (ς never starts
+# a word).
+sandhi-block = ς
+sandhi-block-numbers = yes
+# Polytonic letters (older and church texts) are read as the monotonic ones.
+polytonic = fold
+spell-vowels = αεηιουωάέήίόύώϊϋΐΰ
+
+[classes]
+# Letters.
+LV = α ε η ι ο υ ω ά έ ή ί ό ύ ώ ϊ ϋ ΐ ΰ
+ACV = ά έ ή ί ό ύ ώ
+UNV = θ κ ξ π σ ς τ φ χ ψ
+LC = β γ δ ζ θ κ λ μ ν ξ π ρ σ ς τ φ χ ψ
+# Phonemes.
+FV = e i
+ST = ˈ ˌ
+VO = a e i o u
+VC = b d ɡ v ð ɣ z m n ŋ l r ʎ ɲ ɟ ʝ
+PV = a e i o u ˈ ˌ
+CO = b d ɡ v ð ɣ z m n l r p t k f θ x s c ç ʝ ɟ ʎ ɲ
+VLS = p t k f θ x s c ç
+VCD = b d ɡ v ð ɣ z r ʝ ɟ
+# Consonants after which an unstressed i before a vowel is a glide.
+SYNC = l n s ð
+SYNP = l n s p
+
+[pre]
+# Synizesis: γι κι χι before a vowel are one palatal consonant.
+γι -> ɣj / _ {LV}
+κι -> kj / _ {LV}
+χι -> xj / _ {LV}
+γκι -> ɡj / _ {LV}
+# ει before a vowel after a consonant is a glide (-εια, -ειο, -ειες).
+ει -> j / {LC} _ {LV}
+# οι before a vowel stays a vowel (κάποια): marked so that the glide
+# rule below leaves it.
+οι -> ı / _ {LV}
+# η, ϊ and ϋ after α ο ε make a falling diphthong with them (Χαβάη,
+# βοηθώ, ευρωπαϊκός); ɪ does not count as a syllable.
+η -> ɪ / α _ | ο _ | ε _
+ϊ -> ɪ / α _ | ο _ | ε _
+ϋ -> ɪ / α _ | ο _ | ε _
+# μια, πιο: one syllable.
+ι -> j / # μ _ α # | # π _ ο # | # π _ ό # | # π _ α #
+# The mark of number words.
+\# -> 0
+# Vowel digraphs. A tonos or a diaeresis on the second letter, or a tonos
+# on the first, keeps the letters apart; an unstressed ι after the vowel
+# is then the second half of a falling diphthong (τσάι, ευρωπαϊκή), ɪ,
+# which is not a syllable of its own (improved mode writes it i).
+αι -> e
+αί -> ˈe
+άι -> ˈaɪ
+αϊ -> aɪ
+αΐ -> aˈi
+ει -> i
+εί -> ˈi
+έι -> ˈeɪ
+εϊ -> eɪ
+οι -> i
+οί -> ˈi
+όι -> ˈoɪ
+οϊ -> oɪ
+υι -> i
+υί -> ˈi
+ου -> u
+ού -> ˈu
+όυ -> ˈoɪ
+# αυ ευ ηυ: f before a voiceless consonant and at the end, else v.
+αυ -> af / _ {UNV} | _ #
+αυ -> av
+αύ -> ˈaf / _ {UNV} | _ #
+αύ -> ˈav
+ευ -> ef / _ {UNV} | _ #
+ευ -> ev
+εύ -> ˈef / _ {UNV} | _ #
+εύ -> ˈev
+ηυ -> if / _ {UNV} | _ #
+ηυ -> iv
+ηύ -> ˈif / _ {UNV} | _ #
+ηύ -> ˈiv
+# Single vowels.
+α -> a
+ά -> ˈa
+ε -> e
+έ -> ˈe
+η -> i
+ή -> ˈi
+ι -> i
+ί -> ˈi
+ϊ -> i
+ΐ -> ˈi
+ο -> o
+ό -> ˈo
+υ -> i
+ύ -> ˈi
+ϋ -> i
+ΰ -> ˈi
+ω -> o
+ώ -> ˈo
+# Consonant digraphs.
+μπ -> b
+ντ -> d
+γκ -> ɡ / # _ | {LC} _
+γκ -> ŋɡ
+γγ -> ŋɡ
+γχ -> ŋx
+γξ -> ŋks
+τζ -> dz
+τσ -> ts
+# Double letters are said once.
+λλ -> l
+ρρ -> r
+μμ -> m
+νν -> n
+ππ -> p
+ττ -> t
+κκ -> k
+ββ -> v
+φφ -> f
+σσ -> ss
+# Single consonants.
+β -> v
+γ -> ɣ
+δ -> ð
+ζ -> z
+θ -> θ
+κ -> k
+λ -> l
+μ -> m
+ν -> n
+ξ -> ks
+π -> p
+ρ -> r
+σ -> s
+ς -> s
+τ -> t
+φ -> f
+χ -> x
+ψ -> ps
+
+[pre.2]
+# Palatal consonants before a front vowel and before the glide.
+kj -> c
+xj -> ç
+ɣj -> ʝ
+ɡj -> ɟ
+mj -> mɲ
+pj -> pç
+k -> c / _ {FV} | _ {ST} {FV}
+x -> ç / _ {FV} | _ {ST} {FV}
+ɣ -> ʝ / _ {FV} | _ {ST} {FV}
+# After the stressed syllable, an unstressed i between l n s ð and a
+# vowel is a glide (χρόνια, χίλια, σημάδια); before a stressed vowel
+# after l n s p too (χιλιάδες, νησιά, σκοπιά). Elsewhere, and after
+# other consonants, the two vowels stay apart (μόρια, παιδιά, διάφορα).
+i -> i / ts _ | ks _ | ps _
+i -> j / ˈ .* {SYNC} _ {VO} | {SYNP} _ ˈ {VO}
+ı -> i
+
+[pre.3]
+# A glide after l and n makes them palatal; after a voiceless consonant
+# it is voiceless.
+lj -> ʎ
+nj -> ɲ
+tj -> tç
+fj -> fç
+θj -> θç
+rj -> rç
+pj -> pç
+
+[pre.improved]
+# Improved mode: an unstressed i before the stressed vowel of the last
+# syllable is a glide after any consonant (παιδιά, καρδιά, φωτιά), and
+# after the stress also after t and p (σπίτια, μάτια, κουνούπια): the
+# common pattern of the spoken language (Holton et al. 1.4.3).
+i -> j / {CO} _ ˈ {VO} {!VO}* #
+i -> j / ˈ .* t _ {VO} | ˈ .* p _ {VO}
+
+[pre.improved.2]
+kj -> c
+xj -> ç
+ɣj -> ʝ
+lj -> ʎ
+nj -> ɲ
+mj -> mɲ
+
+[clause]
+# An unstressed final vowel is not said before the same vowel at the
+# start of the next word (να αλλάξει, τα άτομα).
+a -> 0 / {!ST} _ ‿ a | {!ST} _ ‿ {ST} a
+ˌa -> 0 / _ ‿ a | _ ‿ {ST} a
+# s is voiced before a voiced consonant of the next word.
+s -> z / _ ‿ {VC} | _ ‿ {ST} {VC}
+# A final n takes the place of a stop at the start of the next word, and
+# the stop is voiced.
+# Not before και (said apart).
+n‿ke -> n‿ke / _ ‿ | _ #
+n‿p -> m‿b
+n‿t -> n‿d
+n‿k -> ŋ‿ɡ
+n‿c -> ŋ‿ɡ
+n‿ts -> n‿dz
+n‿ps -> m‿bz
+n‿ks -> ŋ‿ɡz
+
+[post.compat]
+# The reference writes the palatal fricative ʝ as j.
+ʝ -> j
+
+[post.improved]
+# The glide after a voiceless consonant is ç, after a voiced one ʝ.
+j -> ç / {VLS} _
+j -> ʝ / {VCD} _
+# The voiced palatal fricative is ʝ (Arvaniti 2007); γκ before a front
+# vowel is ɟ; s is voiced before a voiced consonant inside the word
+# (κόσμος ˈkozmos); a double σ is one s.
+ɪ -> i
+ŋɡ -> ŋɟ / _ {FV} | _ {ST} {FV}
+s -> z / _ {VC} | _ {ST} {VC}
+ss -> s
+
+[words]
+και ke | ce
+μία mˌia | mˈia
+# Elided forms (σ' αγαπώ, απ' το, θ' αρχίσει, τ' όνομα).
+σ s
+τ t
+θ θ
+μ m
+ν n
+απ ap
+αφ af
+κι ci
+γι j
+# Number words: the reference voice says ντ in them as nd, and -κόσια
+# with ʂ; improved mode says -κόσια with sç (Holton et al. 1.4).
+έντεκα# ˈenðekˌa | ˈendekˌa
+πέντε# pˈente | pˈende
+δεκαπέντε# ðˌekapˈente | ðˌekapˈende
+τέσσερα# tˈeserˌa
+τέσσερις# tˈeserˌis
+δεκατέσσερα# ðˌekatˈeserˌa
+δεκατέσσερις# ðˌekatˈeserˌis
+τριάντα# triˈanda | triˈanda
+σαράντα# sarˈanda | sarˈanda
+πενήντα# penˈinda | penˈinda
+εξήντα# eksˈinda | eksˈinda
+εβδομήντα# ˌebdomˈinda | ˌevðomˈinda
+ογδόντα# oɡdˈonda | oɣðˈonda
+ενενήντα# ˌenenˈinda | ˌenenˈinda
+διακόσια# ðʲakˈoʂa | ðʝakˈosça
+τριακόσια# trˌiakˈoʂa | trˌiakˈosça
+τετρακόσια# tˌetrakˈoʂa | tˌetrakˈosça
+πεντακόσια# pˌendakˈoʂa | pˌendakˈosça
+εξακόσια# ˌeksakˈoʂa | ˌeksakˈosça
+επτακόσια# ˌeptakˈoʂa | ˌeptakˈosça
+οκτακόσια# ˌoktakˈoʂa | ˌoktakˈosça
+εννιακόσια# ˌeɲakˈoʂa | ˌeɲakˈosça
+διακόσιες# ðʲakˈoʂes | ðʝakˈosçes
+τριακόσιες# trˌiakˈoʂes | trˌiakˈosçes
+τετρακόσιες# tˌetrakˈoʂes | tˌetrakˈosçes
+πεντακόσιες# pˌendakˈoʂes | pˌendakˈosçes
+εξακόσιες# ˌeksakˈoʂes | ˌeksakˈosçes
+επτακόσιες# ˌeptakˈoʂes | ˌeptakˈosçes
+οκτακόσιες# ˌoktakˈoʂes | ˌoktakˈosçes
+εννιακόσιες# ˌeɲakˈoʂes | ˌeɲakˈosçes
+¤ευρώ# evrˈo
+¤δολάρια# ðolˈaria
+¤λίρες# lˈires
+
+[unstressed]
+# Articles, clitic pronouns, particles and prepositions without stress.
+ο 0 0
+η 0 0
+το 0 0
+οι 0 0
+τα 0 0
+του 0 0
+της 0 0
+των 0 0
+τον 0 0
+την 0 0
+τη 0 0
+τους 0 0
+τις 0 0
+μου 0 0
+σου 0 0
+μας 0 0
+σας 0 0
+με 0 0
+σε 0 0
+να 0 0
+θα 0 0
+ας 0 0
+και 0 0
+κι 0 0
+που 0 0
+αν 0 0
+ή 0 0
+μια 0 0
+στο 0 0
+στη 0 0
+στην 0 0
+στον 0 0
+στα 0 0
+στις 0 0
+στους 0 0
+στου 0 0
+στης 0 0
+στων 0 0
+εκ 0 0
+# Words with weak stress in the clause.
+από s s
+ενός s s
+είναι s s
+ένα s s
+ένας s s
+έχει s s
+έχουν s s
+ήταν s s
+είχε s s
+εάν s s
+μιας s s
+είχαν s s
+έναν s s
+μέσα s s
+αλλά s s
+μαζί s s
+έχετε s s
+είστε s s
+επί s s
+παρά s s
+
+[spell]
+α ˈalfa
+β vˈita
+γ ɣˈama
+δ ðˈelta
+ε ˈepsilon
+ζ zˈita
+η ˈita
+θ θˈita
+ι jˈota
+κ kˈapa
+λ lˈamða
+μ mˈi
+ν nˈi
+ξ ksˈi
+ο ˈomikron
+π pˈi
+ρ rˈo
+σ sˈiɣma
+ς sˈiɣma
+τ tˈaf
+υ ˈipsilon
+φ fˈi
+χ çˈi
+ψ psˈi
+ω omˈeɣa
+ά ˈalfa
+έ ˈepsilon
+ή ˈita
+ί jˈota
+ό ˈomikron
+ύ ˈipsilon
+ώ omˈeɣa
+
+[numbers]
+# Number words: Holton et al. ch. 4 and Unicode CLDR common/rbnf/el.xml.
+# Ordinals written with digits (lang/numbers/ord-el.txt, from CLDR): 1ος
+# πρώτος, 1η πρώτη, 1ο πρώτο; the reference reads them so too.
+ordinal-suffix ος spellout-ordinal-masculine compat
+ordinal-suffix η spellout-ordinal-feminine compat
+ordinal-suffix ο spellout-ordinal-neuter compat
+# The comma is the decimal sign and the full stop groups thousands. The
+# reference voice reads the decimals digit by digit; improved mode reads up
+# to two as a number (2,50 δύο κόμμα πενήντα).
+decimal comma
+fraction digits
+fraction-improved two
+point κόμμα
+minus μείον
+percent τοιςεκατό#
+join-tens yes
+one-before-scale no
+# Counts before χιλιάδες are feminine (τρεις χιλιάδες, διακόσιες χιλιάδες,
+# είκοσι μία χιλιάδες); before εκατομμύρια neuter.
+count-form 1000 ένα# μία#
+count-form 1000 τρία# τρεις#
+count-form 1000 τέσσερα# τέσσερις#
+count-form 1000 δεκατρία# δεκατρείς#
+count-form 1000 δεκατέσσερα# δεκατέσσερις#
+count-form 1000 *+ένα# +μία#
+count-form 1000 *+τρία# +τρεις#
+count-form 1000 *+τέσσερα# +τέσσερις#
+count-form 1000 *κόσια# κόσιες#
+0 μηδέν#
+1 ένα#
+2 δύο#
+3 τρία#
+4 τέσσερα#
+5 πέντε#
+6 έξι#
+7 επτά#
+8 οκτώ#
+9 εννέα#
+10 δέκα#
+11 έντεκα#
+12 δώδεκα#
+13 δεκατρία#
+14 δεκατέσσερα#
+15 δεκαπέντε#
+16 δεκαέξι#
+17 δεκαεπτά#
+18 δεκαοκτώ#
+19 δεκαεννέα#
+20 είκοσι#
+20+ είκοσι#+
+30 τριάντα#
+30+ τριάντα#+
+40 σαράντα#
+40+ σαράντα#+
+50 πενήντα#
+50+ πενήντα#+
+60 εξήντα#
+60+ εξήντα#+
+70 εβδομήντα#
+70+ εβδομήντα#+
+80 ογδόντα#
+80+ ογδόντα#+
+90 ενενήντα#
+90+ ενενήντα#+
+100 εκατό#
+100+ εκατόν#
+200 διακόσια#
+300 τριακόσια#
+400 τετρακόσια#
+500 πεντακόσια#
+600 εξακόσια#
+700 επτακόσια#
+800 οκτακόσια#
+900 εννιακόσια#
+1000 χίλια#
+1000+ χίλια#
+1000000 ένα# εκατομμύριο#
+1000000+ ένα# εκατομμύριο#
+1000000000 ένα# δισεκατομμύριο#
+1000000000+ ένα# δισεκατομμύριο#
+scale1000000000 δισεκατομμύρια
+scale1000000 εκατομμύρια
+scale1000 χιλιάδες
+scale100 εκατό
+scale100+ εκατόν
+# Currency signs: the reference says the word where the sign stands;
+# improved mode after the amount, with the cents ("δώδεκα ευρώ και
+# πενήντα λεπτά").
+currency € ¤ευρώ#
+currency $ ¤δολάρια#
+currency £ ¤λίρες#
+currency-singular $ δολάριο
+currency-plural $ δολάρια
+currency-singular £ λίρα
+currency-plural £ λίρες
+currency-count £ 1 μία
+currency-count £ 3 τρεις
+currency-count £ 4 τέσσερις
+cents-and και
+cents-word € λεπτό λεπτά
+cents-word $ σεντ σεντ
+cents-word £ πένα πένες
+# Clock times (improved and normalise-only mode): "10:30", and "10.30"
+# after στις; hours are feminine (η ώρα): μία, τρεις, τέσσερις.
+time colon dot-context
+time-context στις ώρα
+time-and και
+time-hours1 μία
+time-hours3 τρεις
+time-hours4 τέσσερις
+time-hours13 δεκατρείς
+time-hours14 δεκατέσσερις
+time-hours21 είκοσι μία
+time-hours23 είκοσι τρεις
+
+[numbers.written]
+τοιςεκατό# τοις εκατό
+# Number words joined with + are written apart (είκοσι ένα).
+*+ _
+
+[dates]
+# Dates written with digits: the day, the month in the genitive (Unicode
+# CLDR common/main/el.xml, format, wide), the year: 15/08/2025 δεκαπέντε
+# Αυγούστου δύο χιλιάδες είκοσι πέντε; the first day is πρώτη.
+pattern D M Y
+day1 πρώτη
+month1 Ιανουαρίου
+month2 Φεβρουαρίου
+month3 Μαρτίου
+month4 Απριλίου
+month5 Μαΐου
+month6 Ιουνίου
+month7 Ιουλίου
+month8 Αυγούστου
+month9 Σεπτεμβρίου
+month10 Οκτωβρίου
+month11 Νοεμβρίου
+month12 Δεκεμβρίου
+
+[abbreviations]
+# Read in full in improved and normalise-only mode.
+κ.λπ. και λοιπά
+κ.λ.π. και λοιπά
+κλπ και λοιπά
+κ.ά. και άλλα
+κ.ο.κ. και ούτω καθεξής
+π.χ. για παράδειγμα
+λ.χ. λόγου χάρη
+δηλ. δηλαδή
+βλ. βλέπε
+σελ. σελίδα
+αρ. αριθμός
+τηλ. τηλέφωνο
+οδ. οδός
+περ. περίπου
+π.Χ. προ Χριστού
+μ.Χ. μετά Χριστόν
+π.μ. προ μεσημβρίας
+μ.μ. μετά μεσημβρίας
+χλμ. χιλιόμετρα
+εκατ. εκατομμύρια
+δισ. δισεκατομμύρια
+τ.μ. τετραγωνικά μέτρα
+κ. κύριος
+κα κυρία

@@ -94,7 +94,9 @@ Unicode CLDR
 The cardinal number words of the data-driven languages (crates/uccharan/lang/*.lang),
 the spell-out and ordinal rule sets in crates/uccharan/lang/numbers/ (common/rbnf) and
 the month names of the [dates] sections of the language files (common/main, format
-wide month names) are taken from Unicode CLDR. Copyright © 1991-2026 Unicode, Inc.
+wide month names) are taken from Unicode CLDR, and the composition tables of
+crates/uccharan/src/compose.rs are generated from the Unicode Character Database.
+Copyright © 1991-2026 Unicode, Inc.
 Distributed under the Unicode License v3, reproduced here:
 
 COPYRIGHT AND PERMISSION NOTICE

@@ -9,7 +9,7 @@
 <h3 align="center">Phonemiser, text normaliser, transliterator and pronunciation engine.</h3>
 
 <p align="center">
-  The text side of text-to-speech and speech recognition in one library: 44 languages,
+  The text side of text-to-speech and speech recognition in one library: 45 languages,
   in Rust, Python, JavaScript and C. Apache-2.0.
 </p>
 
@@ -33,7 +33,7 @@
 and behind a speech recogniser:
 
 - **Phonemiser**: text into the phonemes that Piper, Kokoro, Kitten TTS, Matcha-TTS and
-  sherpa-onnx voices were trained on, in 44 languages, measured against espeak-ng's output.
+  sherpa-onnx voices were trained on, in 45 languages, measured against espeak-ng's output.
 - **Text normaliser**: the spoken form of numbers, money, dates, times and URLs for voices that
   read plain text, with every change aligned to the input.
 - **Transliterator**: romanised Hindi, Marathi, Bengali, Tamil, Telugu, Gujarati, Punjabi,
@@ -367,7 +367,7 @@ improved mode uses each language's own number words.
 
 | | What it does | Guide |
 | --- | --- | --- |
-| [Phonemiser](#languages) | text to phonemes in 44 languages, in the shape each voice family expects | [profiles](docs/profiles.md), [languages](docs/languages.md) |
+| [Phonemiser](#languages) | text to phonemes in 45 languages, in the shape each voice family expects | [profiles](docs/profiles.md), [languages](docs/languages.md) |
 | [Normalise-only mode](#normalise-only-mode) | the spoken form of a text, with typed spans, for voices that read text | [normalize](docs/normalize.md) |
 | [Pronunciation word lists](#pronunciation-word-lists) | your pronunciations as TSV, PLS or JSON, applied to phoneme and text voices alike | [word lists](docs/wordlists.md) |
 | [Sound-alike matching](#sound-alike-matching) | corrects a recogniser's transcript against your vocabulary by sound | [soundalike](docs/soundalike.md) |
@@ -390,7 +390,7 @@ espeak-ng's text-to-phoneme front end; the neural voice still does the speaking.
 | Hindi and its neighbours | Hindi `hi` (with English mixed in), Bhojpuri `bho`, Maithili `mai`, Magahi `mag`, Sanskrit `sa`, Dogri `doi` |
 | Other South Asian | Bengali `bn`, Marathi `mr`, Gujarati `gu`, Punjabi (Gurmukhi) `pa`, Odia `or`, Assamese `as`, Nepali `ne`, Konkani `kok`, Sinhala `si`, Urdu `ur`, Sindhi `sd`, Kashmiri `ks` (Perso-Arabic, Devanagari), Bodo `brx`, Santali `sat` (Ol Chiki), Manipuri `mni` (Meetei Mayek, Bengali script) |
 | South Indian | Tamil `ta`, Telugu `te`, Kannada `kn`, Malayalam `ml` |
-| European | Spanish `es`, German `de`, Dutch `nl`, French `fr` (also `fr-be`, `fr-ch`), Italian `it`, Portuguese `pt-br` and `pt`, Polish `pl`, Turkish `tr`, Czech `cs`, Swedish `sv`, Catalan `ca`, Romanian `ro`, Hungarian `hu`, Finnish `fi`, Norwegian Bokmål `nb`, Danish `da` |
+| European | Spanish `es`, German `de`, Dutch `nl`, French `fr` (also `fr-be`, `fr-ch`), Italian `it`, Portuguese `pt-br` and `pt`, Polish `pl`, Turkish `tr`, Czech `cs`, Swedish `sv`, Catalan `ca`, Romanian `ro`, Hungarian `hu`, Finnish `fi`, Norwegian Bokmål `nb`, Danish `da`, Greek `el` |
 
 Text in another script inside a sentence is read by that script's language, so Hindi with English
 words, or Bengali inside Hindi, needs no splitting.
@@ -403,7 +403,7 @@ to write rules or build tables) and **speed** (one thread, both called as librar
 | English (US, British) | 1.16 %, 1.39 % (3,000 sentences) | 5.3×, 5.2× |
 | Hindi | 0.09 % (3,000 sentences) | 2.8× |
 | 21 other South Asian languages | 0.20 % (Konkani) to 7.21 % (Assamese); 12 of them under 1 % | 1.9× to 37× |
-| 19 European languages and accents | 0.53 % (Italian) to 1.95 % (Danish) | 1.7× to 27.1× |
+| 20 European languages and accents (Greek: espeak-ng 1.51) | 0.53 % (Italian) to 1.95 % (Danish) | 1.7× to 27.1× |
 
 In absolute terms American English takes 11.8 µs per sentence against espeak-ng's 62.1 µs (p50),
 580 k words per second on one thread against 114 k, and starts in 0.65 ms against 4.0 ms. Where

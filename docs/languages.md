@@ -1,10 +1,10 @@
 # Languages
 
-uccharan phonemises 44 language tags. English (US and British) and Hindi have hand-built front
+uccharan phonemises 45 language tags. English (US and British) and Hindi have hand-built front
 ends with their own lexicons; the others run on two shared engines, one for Brahmic and
-Perso-Arabic scripts and one for Latin-script languages, each driven by a short language file of
-letters, rewrite rules, exceptions and number words (`crates/uccharan/lang/*.lang`; see
-[adding-a-language.md](adding-a-language.md)).
+Perso-Arabic scripts and one for alphabets (Latin-script languages and Greek), each driven by a
+short language file of letters, rewrite rules, exceptions and number words
+(`crates/uccharan/lang/*.lang`; see [adding-a-language.md](adding-a-language.md)).
 
 ## Agreement and speed
 
@@ -71,6 +71,13 @@ Runs on that machine differ by about ±10 %.
 | Finnish | `fi` | `fi` | FLORES-200, 1,012 sentences | 1.36 % | 1.08 % | 1.7× † | Piper `fi_FI` (2) |
 | Norwegian Bokmål | `nb` | `nb` | FLORES-200, 1,012 sentences | 0.96 % | 0.46 % | 2.3× † | Piper `no_NO` (2) |
 | Danish | `da` | `da` | FLORES-200, 1,012 sentences | 1.95 % | 1.49 % | 27.1× † | Piper `da_DK` (1) |
+| Greek | `el` | `el` | FLORES-200, 1,012 sentences | 0.99 % ‖ | 0.78 % | 3.1× ‖ | Piper `el_GR` (3) |
+
+‖ Greek was measured against espeak-ng **1.51** (the system library of a shared 4-vCPU Linux
+container), not 1.52.0 as the other rows, with the letter rules alone (Greek has no word table).
+Speed: throughput on one thread, `tools/bench/compare.py --rounds 15 --threads 1`, on that
+container while other builds were running; Spanish in the same run gave 2.0× (2.3× in its row)
+([`compare_el_linux.json`](../tools/bench/results/compare_el_linux.json)).
 
 ✦ The Belgian and Swiss French voices are scored on the French sentences; they differ from the
 French reading only in the numbers 70–99 (septante, huitante, nonante). Their speed is the French
@@ -679,6 +686,47 @@ Danish, and letters in Dutch, Polish, Turkish, Swedish, Hungarian, Finnish and N
 mode reads the numeral as a number in every language (an ordinal in Italian and Danish). Capitals
 of two or three letters are spelled, longer ones with a vowel are read as a word. Known gaps:
 Danish stress of unlisted words, Roman numerals above 49 outside Portuguese.
+
+**Greek** (`el`, also `el-gr`, `ell`, `gre`; Modern Greek in the monotonic Greek alphabet) runs on
+the Latin-script engine with the new script `Greek`, from letter rules alone, written from Arvaniti
+(2007, "Greek phonetics: the state of the art"), Holton, Mackridge, Philippaki-Warburton and
+Spyropoulos (2012, *Greek: A Comprehensive Grammar*, ch. 1 and 4) and the Wikipedia pages
+"Help:IPA/Greek" and "Modern Greek phonology"; espeak-ng was only run on the development sentences
+to compare. Stress is where the tonos is written (a word in capitals without one: the
+penultimate), with the voice's secondary stresses on alternate syllables; digraphs αι ει οι υι ου,
+αυ ευ ηυ as av/af, ev/ef, iv/if by the next sound, μπ ντ γκ as b d ɡ (ŋɡ inside a word), τσ τζ, a
+diaeresis or a tonos on the first vowel keeping two vowels apart (ευρωπαϊκή, τσάι), final ς; κ γ χ
+are palatal (c j ç) before a front vowel and γι κι χι before a vowel are one palatal sound.
+Synizesis is lexical in Greek; the rules make it where it is regular: after γ κ χ, in -εια and
+-ειο (διάρκεια ðiˈarca), in μια, πιο, πια, after λ ν σ δ after the stress (χρόνια xrˈoɲa) and
+after λ ν σ π before a stressed vowel (χιλιάδες çiʎˈaðes); improved mode also makes it before the
+stressed vowel of the last syllable after any consonant (παιδιά peðʝˈa, καρδιά) and after t and p
+after the stress (σπίτια spˈitça). Across words inside a clause: s is voiced before a voiced
+consonant (της μητέρας), a final n takes the place of a following p t k and voices it (στην Πάτρα
+stim bˈatra), an unstressed final a is dropped before another a (να αλλάξει n alˈaksi), as the
+voice does. Improved mode writes the palatal fricative ʝ (the voice writes j), ɟ for γκ before a
+front vowel, z for s before a voiced consonant inside a word (κόσμος kˈozmos), one s for σσ, και
+as ce, and reads capitals with a vowel as a word (ΗΠΑ ˈipa; the voice spells them). Numbers follow
+the voice's own number words (σαράντα πέντε as one word sarˌandapˈente, -κόσια with ʂ, έντεκα
+ˈenðeka), with the counts before χιλιάδες in the feminine (τρεις χιλιάδες, διακόσιες χιλιάδες,
+είκοσι μία χιλιάδες) and neuter elsewhere; ordinals 1ος 1η 1ο, the decimal comma, € $ £, dates
+with the month in the genitive and clock times in improved and normalise-only mode, and common
+abbreviations in full (κ.λπ., π.χ., δηλ.; see [normalize.md](normalize.md)). Polytonic letters are
+read as their monotonic forms, and letters typed as a base letter with a combining accent are
+composed first (this also helps Vietnamese and every Latin-script language). Latin-script words in
+Greek text are read by English, as the voice switches to English for them.
+
+Held-out text: the 1,012 FLORES-200 devtest sentences; PER 0.99 % (0.83 % without stress, 0.78 %
+on the 808 sentences without digits, 58.8 % identical sentences; development set 1.09 %). What is
+left: the voice's lexical synizesis (it says ίδια ˈiðja but ίδιο ˈiðiˌo, νησιά nisjˈa but παιδιά
+pˌeðiˈa), its diphthongs in προηγούμενη and βοηθώ, English words, ό,τι read letter by letter, and
+the voice's dictionary readings of a few words. Improved mode on a hand-written gold set
+([tools/eval/gold/improved/el_test.tsv](../tools/eval/gold/improved/el_test.tsv), 40 words, scored
+once): 95.0 % against 85.0 % for the reference (failures: ποιος with synizesis of οι, γυμνάσιο
+without it). Voices trained on espeak-ng `el` output: Piper `el_GR-rapunzelina-low` (the 130-symbol
+map), `el_GR-rapunzelina-medium` and `el_GR-joy-medium`; every symbol uccharan writes for Greek is
+in their maps (the cedilla of ç after NFD decomposition only in the two medium voices', as with
+espeak-ng's own output).
 
 **Spanish** (`es`) is the first language on the Latin-script engine (`crates/uccharan/src/latin.rs`):
 letter rules, the Spanish stress rule with written accents, secondary stress on alternate syllables,

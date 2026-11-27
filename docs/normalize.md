@@ -157,6 +157,17 @@ Number spans carry `value` (the digits read).
   places where a voice reads a number word differently from the same word in letters (Danish,
   Turkish and Swedish most: `crates/uccharan/tests/normalize_api.rs`,
   `latin_numbers_round_trip`).
+- **Greek** (el): numbers in Greek words with the counts before *χιλιάδες* in the feminine
+  (*τρεις χιλιάδες πεντακόσια*, *διακόσιες χιλιάδες*, *είκοσι μία χιλιάδες*) and neuter
+  elsewhere (*είκοσι τρία βιβλία*, the default where the noun's gender is not known); ordinals
+  with their ending (*1ος* πρώτος, *2η* δεύτερη, *15ο* δέκατο πέμπτο); the decimal comma and
+  the full stop between groups of three digits (*3.500*, *2,5* δύο κόμμα πέντε); `%` τοις
+  εκατό; `€ $ £` after the amount with the cents (*12,50 €* δώδεκα ευρώ και πενήντα λεπτά);
+  dates with the month in the genitive (*15/08/2025* δεκαπέντε Αυγούστου δύο χιλιάδες είκοσι
+  πέντε, the first day πρώτη); clock times with feminine hours (*13:45* δεκατρείς σαράντα
+  πέντε; *10.30* after *στις*); common abbreviations in full (*κ.λπ.* και λοιπά, *π.χ.* για
+  παράδειγμα, *δηλ.* δηλαδή, *μ.Χ.*, *π.μ.*, *τηλ.*, *κ.* κύριος). Gold set:
+  `tools/eval/gold/norm/el.tsv`.
 - **Other Indian languages** (bn, mr, ne, gu, pa, or, te, kn, ta, ml, as, kok, si, sd, ur): numbers in
   any of the Indic digit blocks or ASCII, with the language's number words, `%` and `₹`. Dates,
   times and phone numbers are read part by part. For bn, gu, kn, ml, mr, ne, or, pa, ta, te and ur the number words are the standard written

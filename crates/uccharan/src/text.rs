@@ -65,6 +65,8 @@ impl Terminator {
 pub enum Script {
     /// Basic Latin and Latin letters with diacritics.
     Latin,
+    /// Greek letters, monotonic and polytonic (U+0370–U+03FF, U+1F00–U+1FFF).
+    Greek,
     /// Devanagari (U+0900–U+097F).
     Devanagari,
     /// Another Brahmic script block (Bengali U+0980, Gurmukhi U+0A00, …),
@@ -81,6 +83,9 @@ pub fn script_of(c: char) -> Script {
     match c {
         'a'..='z' | 'A'..='Z' | '\u{00c0}'..='\u{024f}' | '\u{1e00}'..='\u{1eff}' => Script::Latin,
         '0'..='9' => Script::Digit,
+        // Greek letters; the numeral signs, the question mark and the ano
+        // teleia of the block, and spacing accents, are punctuation.
+        '\u{0370}'..='\u{03ff}' | '\u{1f00}'..='\u{1fff}' if c.is_alphabetic() => Script::Greek,
         '\u{0900}'..='\u{0dff}' if indic_digit(c).is_some() => Script::Digit,
         '\u{0900}'..='\u{097f}' | '\u{200c}' | '\u{200d}' => Script::Devanagari,
         '\u{0980}'..='\u{0dff}' => Script::Brahmic(c as u32 & !0x7f),
@@ -209,6 +214,22 @@ const TITLES: &[&str] = &[
     "नं",
     "प्रो",
     "rs",
+    // Greek: κύριος, κυρία, και λοιπά, για παράδειγμα, δηλαδή, βλέπε,
+    // σελίδα, αριθμός, τηλέφωνο, οδός, περίπου, και άλλα.
+    "κ",
+    "κα",
+    "κ.λπ",
+    "κ.λ.π",
+    "π.χ",
+    "δηλ",
+    "βλ",
+    "σελ",
+    "αρ",
+    "τηλ",
+    "οδ",
+    "περ",
+    "κ.ά",
+    "λ.χ",
 ];
 
 fn is_abbreviation(word: &str, next_starts_lower: bool) -> bool {
@@ -437,6 +458,12 @@ pub fn runs_with(chunk: &str, indic_apostrophe: bool) -> Vec<(Script, &str)> {
         {
             sc = cur.unwrap();
         }
+        // A combining mark that did not compose stays with its letter.
+        if ('\u{0300}'..='\u{036f}').contains(&c)
+            && matches!(cur, Some(Script::Latin | Script::Greek))
+        {
+            sc = cur.unwrap_or(sc);
+        }
         if sc == Script::Other {
             let between = |f: fn(char) -> bool| prev.is_some_and(f) && next.is_some_and(f);
             if matches!(c, '\'' | '’')
@@ -445,6 +472,12 @@ pub fn runs_with(chunk: &str, indic_apostrophe: bool) -> Vec<(Script, &str)> {
                     || prev.is_some_and(|p| p == 's' || p == 'S'))
             {
                 sc = Script::Latin;
+            } else if matches!(c, '\'' | '’')
+                && cur == Some(Script::Greek)
+                && next.is_some_and(|n| script_of(n) == Script::Greek)
+            {
+                // Greek elision inside a word (σ'αγαπώ).
+                sc = Script::Greek;
             } else if indic_apostrophe
                 && matches!(c, '\'' | '’' | 'ʼ')
                 && matches!(cur, Some(Script::Devanagari | Script::Brahmic(_)))

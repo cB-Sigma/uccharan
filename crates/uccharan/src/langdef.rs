@@ -304,6 +304,12 @@ pub struct MoneyWords {
     pub of: Vec<String>,
     /// `plural …`: which amounts take the plural.
     pub rule: Plural,
+    /// `cents-and και`: the word(s) between the whole amount with its
+    /// currency word and the cents (Greek "και πενήντα λεπτά").
+    pub cents_and: Vec<String>,
+    /// `cents-word € λεπτό λεπτά`: the word for one cent and for more,
+    /// said after the cents.
+    pub cents_word: Vec<(char, String, String)>,
 }
 
 impl MoneyWords {
@@ -439,6 +445,18 @@ pub struct Numbers {
     pub fraction: Fraction,
     /// `fraction-suffix3 millesimi`: see `fraction`.
     pub fraction_suffix: HashMap<usize, String>,
+    /// `fraction-improved two`: how improved and normalise-only mode read
+    /// the digits after the decimal sign, where it differs from `fraction`
+    /// (which then describes the reference voice).
+    pub fraction_improved: Option<Fraction>,
+    /// `count-form 1000 τρία τρεις`: the form of a word of the count before
+    /// a scale word (gender agreement: Greek "τρεις χιλιάδες"); a FROM
+    /// written `*ending` replaces the end of a word.
+    count_forms: Vec<(u64, String, String)>,
+    /// `[abbreviations]` lines `κ.λπ. και λοιπά`: abbreviations read in
+    /// full in improved and normalise-only mode (keys in lower case,
+    /// without a final full stop).
+    pub abbreviations: Vec<(String, Vec<String>)>,
     /// `dot-word punkt`: the word said for a full stop between digits that
     /// does not separate groups of three digits ("2.5", compatible mode).
     pub dot_word: Vec<String>,
@@ -590,14 +608,34 @@ impl Numbers {
                 "percent" => n.percent = words,
                 "percent-before" => n.percent_before = words,
                 "grouping" => n.indian = v.trim() == "indian",
-                "fraction" => {
-                    n.fraction = match v.trim() {
+                "fraction" | "fraction-improved" => {
+                    let fr = match v.trim() {
                         "number" => Fraction::Number(5),
                         "two" => Fraction::Number(2),
                         "romanian" => Fraction::Romanian,
                         "suffix" => Fraction::Suffix(false),
                         "suffix-zero" => Fraction::Suffix(true),
                         _ => Fraction::Digits,
+                    };
+                    if k == "fraction" {
+                        n.fraction = fr;
+                    } else {
+                        n.fraction_improved = Some(fr);
+                    }
+                }
+                "count-form" => {
+                    if let [scale, from, to] = words.as_slice() {
+                        if let Ok(val) = scale.parse::<u64>() {
+                            n.count_forms.push((val, from.clone(), to.clone()));
+                        }
+                    }
+                }
+                "cents-and" => n.money.cents_and = words,
+                "cents-word" => {
+                    if let [sign, one, more] = words.as_slice() {
+                        if let Some(c) = sign.chars().next() {
+                            n.money.cents_word.push((c, one.clone(), more.clone()));
+                        }
                     }
                 }
                 k if k.starts_with("fraction-suffix") => {
@@ -710,6 +748,16 @@ impl Numbers {
             }
         }
         n.scales.sort_by_key(|s| std::cmp::Reverse(s.0));
+        n.abbreviations = f
+            .lines("abbreviations")
+            .iter()
+            .filter_map(|l| {
+                let mut p = l.split_whitespace();
+                let key = p.next()?.trim_end_matches('.').to_lowercase();
+                let words: Vec<String> = p.map(str::to_string).collect();
+                (!words.is_empty()).then_some((key, words))
+            })
+            .collect();
         let date_lines = f.lines("dates");
         if !date_lines.is_empty() {
             let mut d = Dates {
@@ -843,6 +891,16 @@ impl Numbers {
     pub fn written(&self, word: &str) -> String {
         if let Some(w) = self.written.get(word) {
             return w.clone();
+        }
+        // Number words joined with `+` whose first parts carry marks
+        // (`σαράντα#+πέντε#`): each part is written by itself.
+        if word.contains('+') && word.split('+').rev().skip(1).any(|p| p.contains('#')) {
+            let parts: Vec<String> = word
+                .split('+')
+                .filter(|p| !p.is_empty())
+                .map(|p| self.written(p))
+                .collect();
+            return parts.join(" ");
         }
         let marked = word.contains(['#', '¤']) || word.ends_with("num");
         // `¤` marks the word of a currency sign.
@@ -980,6 +1038,53 @@ impl Numbers {
         }
     }
 
+    /// The words of a count before the scale word of `scale` in the form
+    /// that agrees with it (`count-form`).
+    fn agree(&self, scale: u64, words: &mut [(String, bool)]) {
+        if self.count_forms.is_empty() {
+            return;
+        }
+        for (w, _) in words.iter_mut() {
+            for (val, from, to) in &self.count_forms {
+                if *val != scale {
+                    continue;
+                }
+                let new = match from.strip_prefix('*') {
+                    Some(end) => w
+                        .strip_suffix(end)
+                        .map(|stem| format!("{stem}{}", to.trim_start_matches('*'))),
+                    None => (w == from).then(|| to.clone()),
+                };
+                if let Some(n) = new {
+                    *w = n;
+                    break;
+                }
+            }
+        }
+    }
+
+    /// The digits after the decimal sign are read as `fraction` says, or
+    /// as `fraction-improved` says outside compatible mode.
+    pub fn fraction_for(&self, compat: bool) -> Fraction {
+        match self.fraction_improved {
+            Some(f) if !compat => f,
+            _ => self.fraction,
+        }
+    }
+
+    /// The full reading of an abbreviation (`[abbreviations]`), given the
+    /// chunk without its final full stop.
+    pub fn abbreviation(&self, text: &str) -> Option<&[String]> {
+        if self.abbreviations.is_empty() {
+            return None;
+        }
+        let key = text.trim_end_matches('.').to_lowercase();
+        self.abbreviations
+            .iter()
+            .find(|(k, _)| *k == key)
+            .map(|(_, w)| w.as_slice())
+    }
+
     /// True when the language has number words.
     pub fn is_empty(&self) -> bool {
         self.table.is_empty()
@@ -1048,11 +1153,13 @@ impl Numbers {
                     }
                 } else {
                     if q > 1 || self.one_before_scale {
+                        let start = out.len();
                         // A combining form before a scale word ("2x" in the file).
                         match self.table.get(&format!("{q}x")) {
                             Some(w) => out.extend(w.iter().map(|x| (x.clone(), false))),
                             None => self.cardinal(q, out),
                         }
+                        self.agree(*val, &mut out[start..]);
                     }
                     let glue = *val == 100 && self.glue_hundred && (q > 1 || self.one_before_scale);
                     let few = (2..=4).contains(&(q % 10)) && !(12..=14).contains(&(q % 100));

@@ -1,8 +1,8 @@
 # uccharan (Python)
 
 **Phonemiser, text normaliser, transliterator and pronunciation engine** for text-to-speech and
-speech recognition: 44 languages (English, Hindi, twenty-four more South Asian languages and
-seventeen European ones), in Rust, Python, JavaScript and C. Apache-2.0.
+speech recognition: 45 languages (English, Hindi, twenty-four more South Asian languages and
+eighteen European ones), in Rust, Python, JavaScript and C. Apache-2.0.
 ([what it does](https://github.com/cB-Sigma/uccharan#readme) ·
 [measurements](https://github.com/cB-Sigma/uccharan/blob/main/docs/evaluation.md))
 

@@ -85,6 +85,7 @@ const SAMPLES: &[(&str, Lang)] = &[
     ("Il a 71 ans et 12 500,50 € — 1 280 hiboux.", Lang::FrBe),
     ("Tengo 1 500 libros y 12,50 €.", Lang::Es),
     ("Jeg har 95 kroner. Łódź!", Lang::Da),
+    ("Πληρώνω 12,50 € στις 10:30, π.χ. 3.000 φορές.", Lang::El),
     ("", Lang::EnUs),
     ("   ", Lang::Hi),
     ("...!?", Lang::EnUs),
@@ -627,6 +628,7 @@ fn latin_languages_read_their_own_numbers() {
             "Ik heb drieëntwintig boeken.",
         ),
         (Lang::It, "Ho 21 anni.", "Ho ventuno anni."),
+        (Lang::El, "Έχω 23 βιβλία.", "Έχω είκοσι τρία βιβλία."),
         (Lang::PtBr, "Tenho 23 anos.", "Tenho vinte e três anos."),
         (Lang::Pt, "Custa 101 euros.", "Custa cento e um euros."),
         (Lang::Pl, "Mam 25 lat.", "Mam dwadzieścia pięć lat."),
@@ -735,12 +737,22 @@ fn latin_number_forms() {
     assert_eq!(w("1000", Lang::Sv), "ett tusen");
     assert_eq!(w("101", Lang::Da), "et hundrede og et");
     assert_eq!(w("123", Lang::Nl), "honderddrieëntwintig");
+    assert_eq!(w("3.500", Lang::El), "τρεις χιλιάδες πεντακόσια");
+    assert_eq!(w("200.000", Lang::El), "διακόσιες χιλιάδες");
+    assert_eq!(
+        w("15/08/2025", Lang::El),
+        "δεκαπέντε Αυγούστου δύο χιλιάδες είκοσι πέντε"
+    );
+    assert_eq!(w("12,50 €", Lang::El), "δώδεκα ευρώ και πενήντα λεπτά");
+    assert_eq!(w("2η", Lang::El), "δεύτερη");
+    assert_eq!(w("κ.λπ. και", Lang::El), "και λοιπά και");
 }
 
 /// Phonemising the normalised text says what phonemising the digits says.
 /// The voices read some number words differently from the same word
 /// written in letters (Danish "6" sεɡs, "seks" sʔeks; Turkish "12" onici,
-/// "on iki" ɔn ikɪ; German "14" fɪɾtseːn, "vierzehn" fiːɾtseːn), so the
+/// "on iki" ɔn ikɪ; German "14" fɪɾtseːn, "vierzehn" fiːɾtseːn; Greek "45"
+/// sarˌandapˈente, "σαράντα πέντε" sarˈada pˈede), so the
 /// readings are compared with stress, length and the glottal stop left out,
 /// and each language has its own bound on the share of phonemes that
 /// differ (measured, with a margin).
@@ -795,6 +807,7 @@ fn latin_numbers_round_trip() {
         (Lang::Fi, 5.5),
         (Lang::Nb, 12.0),
         (Lang::Da, 32.0),
+        (Lang::El, 14.0),
     ];
     for &(l, bound) in bounds {
         for mode in [Mode::Compatible, Mode::Improved] {

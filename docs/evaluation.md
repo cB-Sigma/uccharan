@@ -207,6 +207,24 @@ identical sentences 54.9 %, sentences without digits 0.70 %; words in the table 
 (4,257), other listed words 0.5 % (15,028), words outside the list 21.9 % (895; was 29.8 %: 100
 words fixed, 29 broken). Development half 1.45 → 1.23 %. `sd.ucd` 209 → 120 KB.
 
+**Greek** (`el`; FLORES-200 devtest, 1,012 sentences, scored once; the rules were written on FLORES
+dev). Reference: espeak-ng **1.51**, voice `el`, through its library (the system espeak-ng of the
+measuring machine, a shared 4-vCPU Linux container; the other rows used 1.52.0). Greek has no word
+table: letter rules only, written from grammars and phonetic descriptions (see
+[languages.md](languages.md)). Development set while the rules were written: 5.69 % (first
+version, no number words) → 1.09 %.
+
+| set | PER | without stress | without digits | identical sentences | Piper-shape PER | speed |
+|---|---|---|---|---|---|---|
+| held-out | **0.99 %** | 0.83 % | 0.78 % (808) | 58.8 % | 0.98 % | 3.1× |
+| development | 1.09 % | 0.95 % | 0.86 % (777) | 59.3 % | 1.09 % | |
+
+Errors on the held-out set: stress 31 %, vowels 29 % (mostly synizesis the voice makes in some words
+and not in others), consonants 21 %, word boundaries 7 % (English words, ό,τι, numbers the voice
+joins). Speed: throughput on one thread against the same voice, `compare.py --rounds 15 --threads
+1`, 294 k words/s against 96 k (p50 per sentence 75 µs against 236 µs); in the same run Spanish
+gave 2.0× ([`compare_el_linux.json`](../tools/bench/results/compare_el_linux.json)).
+
 ### Breakdown
 
 **By kind of edit** (share of all edit operations, held-out):
@@ -558,6 +576,15 @@ as ɐ after a long vowel, ɔʏ, *-dchen* with t, vowel length only under stress;
 | Italian | 84 % | 84 % | **92 %** | 88 % | **92 %** |
 | Portuguese (Portugal) | 52 % | 52 % | **92 %** | 36 % | **72 %** |
 | all | 61.6 % | 72.0 % | **94.4 %** | 64.0 % | **88.8 %** |
+
+**Greek** (`el_{dev,test}.tsv`, 40 words each, written by hand from Arvaniti 2007, Holton et al.
+2012 and Help:IPA/Greek before the improved rules were scored on them): development set 90 % → 100 %
+(synizesis before the stressed last syllable and after t and p after the stress; μία stressed), the
+reference 65 %; test set, scored once: improved **95.0 %**, the reference 85.0 %, compatible mode
+82.5 %. The two test failures are lexical synizesis: ποιος (pços) read with two syllables, γυμνάσιο
+read with one too few. Normalise-only mode on `tools/eval/gold/norm/el.tsv` (34 rows): held-out
+17 of 17, development 16 of 17 (€5 is said "ευρώ πέντε" in the default compatible mode, as the
+voice reads it; "πέντε ευρώ" in improved mode).
 
 What is still wrong on the test words: lexical vowel quality (French *soleil* sɔlɛj, Portuguese
 *irmão*, *barco* read with an extra ə), French ɥ before a nasal vowel and before e (*juin*, *tuer*),
@@ -948,7 +975,7 @@ espeak-ng WebAssembly build published in the npm package `phonemizer` was **not 
 | Lexicon path > 100 k words/s | 0.58 M words/s through ctypes | yes |
 | WebAssembly within 2–3× of native | 14.6 µs vs 11.8 µs p50 for en-US (1.2×) | yes |
 | Per-language data < 5 MB | en 0.73 MB (+ 1.9 MB for Kokoro English), hi 3 KB | yes |
-| WebAssembly core < 2.5 MB (2 MB until 44 languages) | 2.05 MiB with 44 languages (439 KiB with two) | yes |
+| WebAssembly core < 2.5 MB (2 MB until 44 languages) | 2.10 MiB with 45 languages (439 KiB with two) | yes |
 | en-US sentence PER ≤ 5 % vs reference | 1.16 % | yes |
 | Hindi PER ≤ 5 % vs reference | 0.09 % | yes |
 | End-to-end WER within +0.5 (en) / +1.0 (hi) on two Piper voices per language | en-US: amy-low +0.02 (0.2.0; earlier 0.2.0 builds +0.21 and +0.30), lessac −0.09 (0.1.0); en-GB: one voice, +0.11 (interval up to +0.77); hi: one voice, −0.12 | en-US yes; en-GB and Hindi on one voice only |

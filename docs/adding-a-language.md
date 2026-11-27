@@ -105,10 +105,12 @@ every letter 0x80 code points), read a description of the language, compare a fe
 words with the reference, then iterate on the dev set with
 `python tools/eval/run_eval.py --lang <tag> --set dev --show 20`.
 
-### Latin-script languages
+### Latin-script languages and Greek
 
 A Latin-script language (Spanish, German, Czech, …) is registered with the script `Latin` and read
-by `latin.rs`. Its file has the same sections, with letter rules instead of a letter table, and
+by `latin.rs`; so is Greek, registered with the script `Greek` (Greek words inside text of another
+language are then read by the Greek rules, as Latin-script words inside Greek text are read by
+English). Its file has the same sections, with letter rules instead of a letter table, and
 these `[meta]` options:
 
 ```text
@@ -142,8 +144,16 @@ vowel-mark-except = u       ; a word written with one of these letters first is 
                             ; instead of `⁑` (Catalan: no glide before u)
 clitic-verbs = ont sont     ; inside a clause these verbs lose their stress after one of the
 clitic-subjects = ils elles ; … these words (French)
+spell-caps = no-vowel       ; improved mode spells capitals of two or three letters only when
+                            ; they have no vowel (Greek ΗΠΑ read as a word, ΔΝΤ spelled)
+number-join = whole-compat  ; compatible mode: number words joined with + are one word, with
+                            ; no secondary stress right before the main one (Greek 22)
+sandhi-block-numbers = yes  ; no [clause] rule links a number word to the word after it
+polytonic = fold            ; polytonic Greek letters are read as the monotonic ones
 
 [pre]                       ; letters to phonemes; rules may write ˈ ˌ ° before a vowel
+[pre.improved]              ; more letter passes, after [pre]…[pre.6], in improved mode only
+                            ; (Greek synizesis of the spoken language)
 [post]                      ; on phonemes, after the stress rule
 [clause]                    ; on the words of a clause joined by a boundary sign: what a word
                             ; does to its neighbour (liaison, voicing, final s before a vowel)
@@ -217,6 +227,12 @@ currency-count * 1 un       ; … the words for this amount before a currency wo
                             ; every currency; `currency-count £ 1 une`)
 currency-of de              ; … a word between amounts ending in 00 or 20-99 and the
                             ; currency word (Romanian "douăzeci de euro")
+cents-and και               ; … a word before the cents of an amount, and the word for
+cents-word € λεπτό λεπτά    ; one cent and for more after them (Greek "και πενήντα λεπτά")
+count-form 1000 τρία τρεις  ; the form of a word of the count before this scale word
+                            ; (gender agreement; `*ending` replaces the end of a word)
+fraction-improved two       ; how improved and normalise-only mode read the decimals, where
+                            ; `fraction` describes the reference voice
 time h colon dot            ; improved and normalise-only mode: written forms read as clock
                             ; times: h "10h30" "10 h 30" "10h", colon "10:30", dot "10.30",
                             ; dot-context "10.30" after a `time-context` word or before a
@@ -244,6 +260,8 @@ written-plural million millions ; … the plural of a scale word after a count o
                             ; pattern D de M de Y, day cardinal | ordinal SET |
                             ; possessive SET (Hungarian), day1 premier, year cardinal |
                             ; hundreds | ordinal SET (Polish)
+[abbreviations]             ; `κ.λπ. και λοιπά`: abbreviations read in full in improved and
+                            ; normalise-only mode
 [numbers.written]           ; the written form of a number word for normalise-only mode,
                             ; where it is not the word without its marks (`#`, `num`, and
                             ; the variant suffixes `v2`, `2`, `x`, `-h`): `tusen# ett`;

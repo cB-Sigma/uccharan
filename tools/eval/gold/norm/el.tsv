@@ -1,0 +1,36 @@
+# split	class	input	expected	options
+# Greek, written by hand (Holton et al., Greek: A Comprehensive Grammar, ch. 4; CLDR) before the first run.
+dev	cardinal	3	τρία
+heldout	cardinal	25	είκοσι πέντε
+dev	cardinal	100	εκατό
+heldout	cardinal	1.000	χίλια
+dev	cardinal	2.000	δύο χιλιάδες
+heldout	cardinal	3.500	τρεις χιλιάδες πεντακόσια
+dev	cardinal	21	είκοσι ένα
+heldout	cardinal	1.000.000	ένα εκατομμύριο
+dev	scale	200.000	διακόσιες χιλιάδες
+heldout	cardinal	13	δεκατρία
+dev	decimal	2,5	δύο κόμμα πέντε
+heldout	decimal	0,75	μηδέν κόμμα εβδομήντα πέντε || μηδέν κόμμα επτά πέντε
+dev	percent	15%	δεκαπέντε τοις εκατό
+heldout	percent	3,5%	τρία κόμμα πέντε τοις εκατό
+dev	money	10 €	δέκα ευρώ
+heldout	money	12,50 €	δώδεκα ευρώ και πενήντα λεπτά || δώδεκα κόμμα πενήντα ευρώ
+dev	money	€5	πέντε ευρώ
+heldout	money	1 €	ένα ευρώ
+dev	ordinal	1ος	πρώτος
+heldout	ordinal	2η	δεύτερη
+dev	ordinal	15ο	δέκατο πέμπτο
+heldout	ordinal	3ος	τρίτος
+dev	time	10:30	δέκα και τριάντα || δέκα και μισή || δέκα τριάντα
+heldout	time	13:45	δεκατρείς και σαράντα πέντε || δεκατρείς σαράντα πέντε || μία και σαράντα πέντε
+dev	date	15/08/2025	δεκαπέντε Αυγούστου δύο χιλιάδες είκοσι πέντε
+heldout	date	1/5/2024	πρώτη Μαΐου δύο χιλιάδες είκοσι τέσσερα
+dev	abbreviation	κ.λπ.	και λοιπά
+heldout	abbreviation	π.χ.	για παράδειγμα
+dev	abbreviation	δηλ.	δηλαδή
+heldout	abbreviation	μ.Χ.	μετά Χριστόν
+dev	year	1821	χίλια οκτακόσια είκοσι ένα
+heldout	year	1453	χίλια τετρακόσια πενήντα τρία
+dev	plain	Καλημέρα σας!	Καλημέρα σας
+heldout	cardinal	21.000	είκοσι μία χιλιάδες

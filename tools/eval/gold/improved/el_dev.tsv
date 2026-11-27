@@ -1,0 +1,56 @@
+# Greek (Standard Modern Greek): improved-mode gold set, dev split.
+# Written by hand before any improved-mode work on the language was measured on
+# it; the dev/test split was fixed when the file was written. Test rows are
+# scored once per change of the language and never used to adjust rules.
+# Sources (standard descriptions; no phonemizer): Arvaniti (2007), "Greek phonetics:
+#   the state of the art", Journal of Greek Linguistics 8; Holton, Mackridge,
+#   Philippaki-Warburton & Spyropoulos, Greek: A Comprehensive Grammar (2012), ch. 1;
+#   Wikipedia, Help:IPA/Greek.
+# Notation: c ɟ ç ʝ for κ γκ χ γ before front vowels; ʎ ɲ for λ ν before the glide;
+# b d ɡ for μπ ντ γκ (mb nd ŋɡ accepted inside a word); s voiced before a voiced
+# consonant; synizesis where the standard pronunciation has it.
+# check=ipa: segments must equal one expected form after notational
+# normalisation (stress marks, tie bars, non-syllabic and syllabic marks
+# removed; a long consonant written with ː counts as double); the primary
+# stress must fall on the same vowel. Alternatives are separated by |.
+# id	word	expected
+el-d01	καλημέρα	kalimˈera
+el-d02	ευχαριστώ	efxaristˈo
+el-d03	παιδιά	peðʝˈa
+el-d04	γιατρός	ʝatrˈos
+el-d05	χέρι	çˈeri
+el-d06	κερί	cerˈi
+el-d07	γυναίκα	ʝinˈeka
+el-d08	αυτοκίνητο	aftocˈinito
+el-d09	ευρώ	evrˈo
+el-d10	μπαμπάς	babˈas|mbabˈas
+el-d11	ντομάτα	domˈata
+el-d12	γκρίζος	ɡrˈizos
+el-d13	άγγελος	ˈaŋɟelos
+el-d14	τσάι	tsˈai
+el-d15	τζάκι	dzˈaci
+el-d16	κόσμος	kˈozmos
+el-d17	Ελλάδα	elˈaða
+el-d18	θάλασσα	θˈalasa
+el-d19	δρόμος	ðrˈomos
+el-d20	ψωμί	psomˈi
+el-d21	ξένος	ksˈenos
+el-d22	χρόνια	xrˈoɲa
+el-d23	ήλιος	ˈiʎos
+el-d24	καλοκαίρι	kalocˈeri
+el-d25	ευκαιρία	efcerˈia
+el-d26	προϊόν	proiˈon
+el-d27	κοροϊδεύω	koroiðˈevo
+el-d28	μία	mˈia
+el-d29	εννιά	eɲˈa
+el-d30	σπίτια	spˈitça
+el-d31	αγκαλιά	aŋɡaʎˈa|aɡaʎˈa
+el-d32	πού	pˈu
+el-d33	νερό	nerˈo
+el-d34	φεύγω	fˈevɣo
+el-d35	αύριο	ˈavrio
+el-d36	ηύρα	ˈivra
+el-d37	εύκολος	ˈefkolos
+el-d38	μάτια	mˈatça
+el-d39	έγκυρος	ˈeɟiros|ˈeŋɟiros
+el-d40	σχεδόν	sçeðˈon

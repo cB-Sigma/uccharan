@@ -55,6 +55,9 @@ pub struct Latin {
     classes: Classes,
     /// Letter passes (`[pre]`, `[pre.2]`, ...), applied in order.
     pre: Vec<RuleSet>,
+    /// Letter passes of improved mode only, after the others
+    /// (`[pre.improved]`, `[pre.improved.2]`).
+    pre_improved: Vec<RuleSet>,
     /// Phoneme passes after stress (`[post]`, `[post.2]`, ...).
     post: Vec<RuleSet>,
     post_compat: RuleSet,
@@ -86,6 +89,15 @@ pub struct Latin {
     /// (`caps-words = de het`; `*` stands for the `[unstressed]` list).
     /// Other capitals of two or three letters are spelled.
     caps_words: Vec<String>,
+    /// `spell-caps = no-vowel`: outside compatible mode, capitals of two or
+    /// three letters are spelled only when they have no vowel letter (Greek
+    /// ΗΠΑ is read as a word, ΔΝΤ spelled).
+    spell_caps_no_vowel: bool,
+    /// `number-join = whole-compat`: in compatible mode, number words
+    /// joined with `+` are stressed as one word, with the primary stress of
+    /// the last part and the secondary stresses of the language's rule
+    /// (the Greek voice's "ˌikosˌieptˈa").
+    join_whole_compat: bool,
     stress: Stress,
     secondary: bool,
     /// `elision = yes`: `l'`, `qu'` and the like are read with the next word.
@@ -94,6 +106,12 @@ pub struct Latin {
     /// numbers written in digits, take no part in the `[clause]` rules
     /// with the word before them.
     sandhi_block: Option<String>,
+    /// `sandhi-block-numbers = yes`: no clause rule links a number word
+    /// to the word after it either (Greek "χιλιάδες μέτρα", no z).
+    sandhi_block_after_numbers: bool,
+    /// `polytonic = fold`: polytonic Greek letters are read as their
+    /// monotonic forms (breathings dropped, every accent the tonos).
+    polytonic: bool,
     /// `[aspirated]`: words (or, with a final `*`, beginnings of words)
     /// that no clause rule reaches into.
     aspirated: Vec<(String, bool)>,
@@ -182,6 +200,7 @@ impl Latin {
             Ok(v)
         };
         let pre = passes("pre")?;
+        let pre_improved = passes("pre.improved")?;
         let post = passes("post")?;
         let post_compat = f.rules("post.compat", &mut classes)?;
         let post_improved = f.rules("post.improved", &mut classes)?;
@@ -203,6 +222,7 @@ impl Latin {
         Ok(Latin {
             tag: meta.get("tag").cloned().unwrap_or_default(),
             pre,
+            pre_improved,
             post,
             post_compat,
             post_improved,
@@ -236,10 +256,16 @@ impl Latin {
                 .get("caps-words")
                 .map(|v| v.split_whitespace().map(str::to_string).collect())
                 .unwrap_or_default(),
+            spell_caps_no_vowel: meta.get("spell-caps").is_some_and(|v| v == "no-vowel"),
+            join_whole_compat: meta.get("number-join").is_some_and(|v| v == "whole-compat"),
             stress,
             secondary: meta.get("secondary").is_some_and(|v| v == "alternate"),
             elision: meta.get("elision").is_some_and(|v| v == "yes"),
             sandhi_block: meta.get("sandhi-block").cloned(),
+            polytonic: meta.get("polytonic").is_some_and(|v| v == "fold"),
+            sandhi_block_after_numbers: meta
+                .get("sandhi-block-numbers")
+                .is_some_and(|v| v == "yes"),
             aspirated: word_patterns(&f.lines("aspirated")),
             h_muet: word_patterns(&f.lines("h-muet.compat")),
             fuse: meta
@@ -529,7 +555,13 @@ impl Latin {
     }
 
     fn word_uncached(&self, word: &str, compat: bool) -> String {
-        let lower = word.to_lowercase();
+        let mut lower = word.to_lowercase();
+        // Polytonic Greek is read in its monotonic spelling.
+        if self.polytonic {
+            if let Some(m) = crate::compose::monotonic(&lower) {
+                lower = m;
+            }
+        }
         // Number words joined with `+` keep the stress of each part, all but
         // the last demoted to secondary.
         if lower.contains('+') {
@@ -550,6 +582,9 @@ impl Latin {
                     out.push_str(&w);
                 }
             }
+            if compat && self.join_whole_compat {
+                return self.drop_clash(&out);
+            }
             return out;
         }
         if let Some((c, i)) = self.words.get(&lower) {
@@ -566,11 +601,37 @@ impl Latin {
         for pass in &self.pre {
             ph = pass.apply(&ph, &self.classes);
         }
+        if !compat {
+            for pass in &self.pre_improved {
+                ph = pass.apply(&ph, &self.classes);
+            }
+        }
         let mut s = self.stress(&ph, &lower);
         for pass in &self.post {
             s = pass.apply(&s, &self.classes);
         }
         s
+    }
+
+    /// `ph` without a secondary stress on the syllable right before the
+    /// primary one (`number-join = whole-compat`: "ˌikosiðˈio").
+    fn drop_clash(&self, ph: &str) -> String {
+        let cs: Vec<char> = ph.chars().collect();
+        let nuclei: Vec<usize> = (0..cs.len()).filter(|&i| self.is_vowel(cs[i])).collect();
+        let Some(p) = nuclei
+            .iter()
+            .position(|&i| i > 0 && cs[i - 1] == 'ˈ')
+            .filter(|&p| p > 0)
+        else {
+            return ph.to_string();
+        };
+        let before = nuclei[p - 1];
+        if before > 0 && cs[before - 1] == 'ˌ' {
+            let mut out: String = cs[..before - 1].iter().collect();
+            out.extend(&cs[before..]);
+            return out;
+        }
+        ph.to_string()
     }
 
     /// One word read by the rules alone, as it would stand by itself (the
@@ -864,7 +925,7 @@ impl Latin {
 
     /// A word read letter by letter: an acronym in capitals, or a word
     /// without vowels. `lower` is `w` in lower case.
-    fn spelled(&self, w: &str, lower: &str, own: bool) -> Option<String> {
+    fn spelled(&self, w: &str, lower: &str, own: bool, compat: bool) -> Option<String> {
         if self.spell.is_empty() {
             return None;
         }
@@ -876,7 +937,9 @@ impl Latin {
             && w.chars().all(char::is_alphabetic)
             && !lower.chars().any(|c| self.spell_vowels.contains(c));
         // A word of the language file is spelled only as a short abbreviation.
-        let abbreviation = caps && !self.caps_word(lower);
+        let has_vowel = || lower.chars().any(|c| self.spell_vowels.contains(c));
+        let abbreviation =
+            caps && !self.caps_word(lower) && !(!compat && self.spell_caps_no_vowel && has_vowel());
         if !(abbreviation || (no_vowel && !own)) {
             return None;
         }
@@ -970,7 +1033,7 @@ impl Latin {
         if let Some(s) = self.listed_as(w, lower, own, table) {
             return s;
         }
-        if let Some(s) = self.spelled(w, lower, own) {
+        if let Some(s) = self.spelled(w, lower, own, compat) {
             return s;
         }
         if own {
@@ -1272,7 +1335,11 @@ impl Latin {
                     .chars()
                     .next()
                     .map(|c| c.to_lowercase().next().unwrap_or(c));
+                let after_number = self.sandhi_block_after_numbers
+                    && i > 0
+                    && (items[i - 1].text.contains('#') || items[i - 1].generated);
                 if (it.text.contains('#') && !it.number_tail)
+                    || after_number
                     || first.is_some_and(|c| block.contains(c))
                 {
                     ipa.insert(0, BLOCK);

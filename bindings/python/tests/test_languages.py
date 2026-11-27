@@ -67,3 +67,13 @@ def test_kashmiri():
     assert uccharan.normalize("25", "ks").text == "پٕنٛژٕہ"
     assert uccharan.normalize("कॉशुर 25", "ks").text == "कॉशुर पॖंच़ॖह"
     assert uccharan.transliterate("koshur chhu akh zabaan", "ks").text == "کٲشُر چھُ اَکھ زَبان"
+
+
+def test_greek():
+    # Greek: letter rules (espeak-ng voice "el"), Greek number words.
+    assert "el" in uccharan.LANGUAGES
+    assert uccharan.phonemize("Η Αθήνα είναι η πρωτεύουσα της Ελλάδας.", lang="el") == "i aθˈina ˌine i protˈevusˌa tis elˈaðas."
+    assert uccharan.phonemize("γυναίκα", lang="greek") == "jinˈeka"
+    assert uccharan.phonemize("γυναίκα και παιδιά", lang="el", improved=True) == "ʝinˈeka ce peðʝˈa"
+    assert uccharan.normalize("3.500 €", "el").text == "τρεις χιλιάδες πεντακόσια ευρώ"
+    assert uccharan.normalize("π.χ. 15/08/2025", "el").text == "για παράδειγμα δεκαπέντε Αυγούστου δύο χιλιάδες είκοσι πέντε"

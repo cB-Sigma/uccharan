@@ -521,9 +521,13 @@ fn money(text: &str, nums: &Numbers) -> Option<Vec<Item>> {
     out.extend(currency_words(nums, sign, words, Some(n)));
     let c: u64 = cents.parse().ok()?;
     if c > 0 {
+        out.extend(nums.money.cents_and.iter().map(|x| Item::word(x)));
         let mut w = Vec::new();
         nums.cardinal(c, &mut w);
         out.extend(w.iter().map(item));
+        if let Some((_, one, more)) = nums.money.cents_word.iter().find(|x| x.0 == sign) {
+            out.push(Item::word(if c == 1 { one } else { more }));
+        }
     }
     Some(out)
 }
@@ -551,7 +555,7 @@ fn fraction(nums: &Numbers, f: &str, words: &mut Vec<(String, bool)>, compat: bo
     let value = f.parse::<u64>().ok();
     // Words of leading zeros, and whether the rest became one number.
     let (mut zeros, mut number) = (0, false);
-    match (nums.fraction, value) {
+    match (nums.fraction_for(compat), value) {
         (Fraction::Number(max), Some(_)) => {
             let rest = f.trim_start_matches('0');
             nums.digits(&f[..f.len() - rest.len()], words);
@@ -609,6 +613,10 @@ pub fn expand(
     prev: Option<&str>,
 ) -> Vec<Item> {
     if natural {
+        // Abbreviations of the language file ("κ.λπ.", "π.χ.").
+        if let Some(words) = nums.abbreviation(&chunk.text) {
+            return words.iter().map(|w| Item::word(w)).collect();
+        }
         if let Some(items) = date(&chunk.text, nums, prev)
             .or_else(|| money(&chunk.text, nums))
             .or_else(|| time(&chunk.text, nums, prev).filter(|_| !chunk.dot))
@@ -720,7 +728,7 @@ pub fn expand(
             out.append(&mut after_amount);
         }
         match sc {
-            Script::Latin | Script::Devanagari | Script::Brahmic(_) => {
+            Script::Latin | Script::Greek | Script::Devanagari | Script::Brahmic(_) => {
                 // ZWJ stays inside Brahmic words (the reader decides).
                 let owned_run;
                 let t: &str = if matches!(sc, Script::Brahmic(_)) || !r.contains('\u{200d}') {

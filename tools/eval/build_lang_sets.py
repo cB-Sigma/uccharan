@@ -57,7 +57,7 @@ FLORES = {"bn": "ben_Beng", "mr": "mar_Deva", "ne": "npi_Deva", "gu": "guj_Gujr"
           "as": "asm_Beng", "ta": "tam_Taml", "te": "tel_Telu", "kn": "kan_Knda", "ml": "mal_Mlym", "ur": "urd_Arab",
           "sd": "snd_Arab", "si": "sin_Sinh", "es": "spa_Latn", "fr": "fra_Latn", "de": "deu_Latn", "it": "ita_Latn",
           "pt": "por_Latn", "nl": "nld_Latn", "pl": "pol_Latn", "ru": "rus_Cyrl", "tr": "tur_Latn", "sa": "san_Deva",
-          "mai": "mai_Deva", "bho": "bho_Deva", "mag": "mag_Deva"}
+          "mai": "mai_Deva", "bho": "bho_Deva", "mag": "mag_Deva", "el": "ell_Grek"}
 
 # IndicCorp v2 (AI4Bharat, CC0): uccharan tag -> file name, and a pattern
 # of Hindi function words that marks a line as Hindi rather than the language.
@@ -124,6 +124,8 @@ LANGS: dict[str, tuple[str, str, str]] = {
     "mni": ("mni", "mni", r"[ꯀ-꯭ꫠ-꫶]"),
     # Kashmiri in Perso-Arabic script (with the Kashmiri vowel signs).
     "ks": ("kas", "ks", r"[؀-ۿ]"),
+    # Greek (monotonic, with the polytonic block for older text).
+    "el": ("ell", "el", r"[ά-ώἀ-ῼ]"),
 }
 
 

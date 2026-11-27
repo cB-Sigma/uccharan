@@ -383,6 +383,57 @@ fn danish() {
 /// French), ordinals (Italian, Danish), or letters (Swedish, Dutch, Finnish
 /// with the main stress first, Turkish with its dotless I).
 #[test]
+fn greek() {
+    check(
+        Lang::El,
+        &[
+            // Stress from the tonos; κ γ χ palatal before front vowels.
+            ("καλημέρα", "kˌalimˈera"),
+            ("γυναίκα", "jinˈeka"),
+            ("χέρι", "çˈeri"),
+            // Digraphs: ευ before a voiceless sound, μπ ντ γκ, τσ.
+            ("ευχαριστώ", "ˌefxaristˈo"),
+            ("ευρώ", "evrˈo"),
+            ("μπορούν", "borˈun"),
+            ("κοντά", "kodˈa"),
+            ("συγκεκριμένο", "sˌiŋɡekrimˈeno"),
+            ("τσέπη", "tsˈepi"),
+            // Synizesis after λ ν, a diaeresis, final ς.
+            ("τα χρόνια", "ta xrˈoɲa"),
+            ("χιλιάδες", "çiʎˈaðes"),
+            ("ευρωπαϊκή", "ˌevropaɪcˈi"),
+            // Clause: elision, final ν before a stop, s before a voiced sound.
+            ("να αλλάξει", "n alˈaksi"),
+            ("στην Πάτρα", "stim bˈatra"),
+            ("της μητέρας", "tiz mitˈeras"),
+            (
+                "Η Αθήνα είναι η πρωτεύουσα της Ελλάδας.",
+                "i aθˈina ˌine i protˈevusˌa tis elˈaðas.",
+            ),
+            // Numbers: tens and units as one word, feminine thousands.
+            ("1945", "çˈiʎa ˌeɲakˈoʂa sarˌandapˈente"),
+            ("27", "ˌikosˌieptˈa"),
+            ("3.500", "trˈis çiʎˈaðes pˌendakˈoʂa"),
+            // Polytonic and decomposed letters.
+            ("ἐστὶ", "estˈi"),
+            ("Αθη\u{301}να", "aθˈina"),
+        ],
+    );
+    let p = Phonemizer::new();
+    let mut o = Options::new(Lang::El);
+    o.mode = uccharan::Mode::Improved;
+    for (text, want) in [
+        ("γυναίκα και παιδιά", "ʝinˈeka ce peðʝˈa"),
+        ("κόσμος", "kˈozmos"),
+        ("12,50 €", "ðˈoðekˌa evrˈo ce penˈinda leptˈa"),
+        ("21.000", "ˌikosˌimˈia çiʎˈaðes"),
+        ("ΗΠΑ", "ˈipa"),
+    ] {
+        assert_eq!(p.phonemize(text, &o), want, "{text}");
+    }
+}
+
+#[test]
 fn roman_numerals_and_capitals() {
     check(
         Lang::Es,

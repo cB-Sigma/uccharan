@@ -1,0 +1,243 @@
+{
+ "language": "el",
+ "reference": "espeak-ng 1.51 voice el (library API)",
+ "set": "dev",
+ "sentence_level": {
+  "sentences": 997,
+  "reference_symbols": 169485,
+  "per": 0.010880018880726908,
+  "per_without_stress": 0.00945138738839208,
+  "exact_sentence": 0.5927783350050151,
+  "exact_sentence_without_stress": 0.5997993981945837,
+  "piper_shape_per": 0.010900087387124963,
+  "piper_shape_exact_sentence": 0.5817452357071213,
+  "word_count_mismatch_sentences": 262,
+  "errors_by_class": {
+   "vowel": {
+    "count": 525,
+    "share": 0.28470715835141,
+    "per_contribution": 0.003097619258341446
+   },
+   "stress": {
+    "count": 523,
+    "share": 0.28362255965292843,
+    "per_contribution": 0.0030858188040239548
+   },
+   "consonant": {
+    "count": 426,
+    "share": 0.23101952277657267,
+    "per_contribution": 0.0025134967696256306
+   },
+   "other": {
+    "count": 203,
+    "share": 0.11008676789587853,
+    "per_contribution": 0.0011977461132253592
+   },
+   "word-boundary": {
+    "count": 142,
+    "share": 0.0770065075921909,
+    "per_contribution": 0.0008378322565418769
+   },
+   "length": {
+    "count": 25,
+    "share": 0.013557483731019523,
+    "per_contribution": 0.0001475056789686403
+   }
+  },
+  "top_confusions": [
+   {
+    "edit": "ˈ→∅",
+    "count": 117
+   },
+   {
+    "edit": " →∅",
+    "count": 108
+   },
+   {
+    "edit": "i→∅",
+    "count": 85
+   },
+   {
+    "edit": "ˌ→∅",
+    "count": 80
+   },
+   {
+    "edit": "∅→ˈ",
+    "count": 68
+   },
+   {
+    "edit": "i→ɪ",
+    "count": 64
+   },
+   {
+    "edit": "o→∅",
+    "count": 53
+   },
+   {
+    "edit": "n→∅",
+    "count": 44
+   },
+   {
+    "edit": "n→ ",
+    "count": 44
+   },
+   {
+    "edit": "ˌ→n",
+    "count": 44
+   },
+   {
+    "edit": "a→∅",
+    "count": 42
+   },
+   {
+    "edit": "∅→ˌ",
+    "count": 42
+   },
+   {
+    "edit": "m→∅",
+    "count": 41
+   },
+   {
+    "edit": "t→∅",
+    "count": 38
+   },
+   {
+    "edit": "ˌ→ˈ",
+    "count": 37
+   },
+   {
+    "edit": "ə→ɐ",
+    "count": 36
+   },
+   {
+    "edit": "s→∅",
+    "count": 35
+   },
+   {
+    "edit": "a→æ",
+    "count": 35
+   },
+   {
+    "edit": "c→∅",
+    "count": 35
+   },
+   {
+    "edit": "∅→ ",
+    "count": 34
+   },
+   {
+    "edit": "l→∅",
+    "count": 32
+   },
+   {
+    "edit": "ˈ→ˌ",
+    "count": 31
+   },
+   {
+    "edit": "∅→i",
+    "count": 26
+   },
+   {
+    "edit": "ː→∅",
+    "count": 25
+   },
+   {
+    "edit": "e→∅",
+    "count": 21
+   }
+  ],
+  "word_error_by_class": {
+   "lexicon": {
+    "words": 16221,
+    "wrong": 280,
+    "rate": 0.01726157450218852
+   }
+  },
+  "by_subset": {
+   "with-digits": {
+    "sentences": 220,
+    "per": 0.017721579047257543,
+    "exact_sentence": 0.39545454545454545
+   },
+   "no-digits": {
+    "sentences": 777,
+    "per": 0.008615205798968061,
+    "exact_sentence": 0.6486486486486487
+   }
+  },
+  "examples_of_disagreement": [
+   {
+    "id": "flores-dev-400",
+    "text": "Όσον αφορά την Ιαπωνία, ήταν μια νησιωτική χώρα, σαν τη Βρετανία.",
+    "reference": "ˈoson ˌaforˈa tin ˌiaponˈia ˌitan mɲa nˌisjoticˈi xˈora sˈan di vrˌetanˈia",
+    "uccharan": "ˈoson ˌaforˈa tin ˌiaponˈia ˌitan mɲa nˌisiˌoticˈi xˈora sˈan di vrˌetanˈia"
+   },
+   {
+    "id": "flores-dev-96",
+    "text": "Το Il-76 αποτέλεσε σπουδαίο στοιχείο των στρατευμάτων της Ρωσίας και της Σοβιετικής Ένωσης από το 1970, και υπέστη ένα μεγάλο ατύχημα στη Ρωσία τον προηγούμενο μήνα.",
+    "reference": "to ˈɪl mˈion ˌebdomˌindaˈeksi ˌapotˈelesˌe spuðˈeo stiçˈio ton strˌatevmˈaton diz rosˈias ke tis sˌoviˌeticˈis ˈenosˌis apˌo to çˈiʎa ˌeɲakˈoʂa ˌebdomˈinda ke ipˈesti ˌena meɣˈalo atˈiçimˌa sti rosˈia tom broɪɣˈumenˌo mˈina",
+    "uccharan": "to ˈɪl ˌebdomˌindaˈeksi ˌapotˈelesˌe spuðˈeo stiçˈio ton strˌatevmˈaton diz rosˈias ke tis sˌoviˌeticˈis ˈenosˌis apˌo to çˈiʎa ˌeɲakˈoʂa ˌebdomˈinda ke ipˈesti ˌena meɣˈalo atˈiçimˌa sti rosˈia tom broɪɣˈumenˌo mˈina"
+   },
+   {
+    "id": "flores-dev-15",
+    "text": "Το «Panama Papers» είναι ένας περιεκτικός όρος για περίπου δέκα εκατομμύρια έγγραφα από τη δικηγορική εταιρεία του Παναμά, Mossack Fonseca, που διέρρευσαν στις εφημερίδες την άνοιξη του 2016.",
+    "reference": "to pˈanəmˌɑː pˈeɪpəz ˌine ˌenas pˌeriˌektikˈos ˈoroz jˈa perˈipu ðˈeka ˌekatomˈiriˌa ˈeŋɡraf apˌo ti ðˌiciɣˌoricˈi ˌeterˈia tu pˌanamˈa mˈɒsak fˈɒnsɛkə pu ðiˈerefsˌan stis ˌefimerˈiðes tin ˈaniksˌi tu ðˈio çiʎˈaðes ðˌekaˈeksi",
+    "uccharan": "to pˈænəmˌɑː pˈeɪpəz ˌine ˌenas pˌeriˌektikˈos ˈoroz jˈa perˈipu ðˈeka ˌekatomˈiriˌa ˈeŋɡraf apˌo ti ðˌiciɣˌoricˈi ˌeterˈia tu pˌanamˈa mˈɒsæk fəʊnsˈɛkɐ pu ðiˈerefsˌan stis ˌefimerˈiðes tin ˈaniksˌi tu ðˈio çiʎˈaðes ðˌekaˈeksi"
+   },
+   {
+    "id": "flores-dev-467",
+    "text": "Χαρακτηριστικό της περιόδου είναι το ότι το Kirby Muxloe Castle αποτελεί περισσότερο ένα οχυρωμένο σπίτι απ' ότι ένα αληθινό κάστρο. ",
+    "reference": "xˌaraktˌiristikˈo tis pˌeriˈoðu ˌine to ˈoti to kˈɜːbi mˈʌksləʊ kˈasəl ˌapotelˈi pˌerissˈoterˌo ˌena ˌoçiromˈeno spˈiti ˈap ˈoti ˌen ˌaliθinˈo kˈastro",
+    "uccharan": "xˌaraktˌiristikˈo tis pˌeriˈoðu ˌine to ˈoti to kˈɜːbɪ mˈʌksləʊ kˈɑːsəl ˌapotelˈi pˌerissˈoterˌo ˌena ˌoçiromˈeno spˈiti ap ˈoti ˌen ˌaliθinˈo kˈastro"
+   },
+   {
+    "id": "flores-dev-665",
+    "text": "Η «συνηθισμένη» επίσκεψη περιλαμβάνει την πτήση στο Διεθνές Αεροδρόμιο του Ορλάντο, λεωφορείο προς κάποιο ξενοδοχείο εντός της Disneyland, μια εβδομάδα εντός της ιδιοκτησίας της Disney, και επιστροφή στο σπίτι.",
+    "reference": "i sˌiniθismˈeni epˈiscepsˌi pˌerilamvˈani tim btˈisi sto ðˌieθnˈes ˌaeroðrˈomiˌo tu orlˈado lˌeoforˈio prˈos kˈapiˌo ksˌenoðoçˈio edˈos tis dɪsnˈɪland mɲa ˌevðomˈaða edˈos tis ˌiðiˌoktisˈias tis dˈɪzni ke ˌepistrofˈi sto spˈiti",
+    "uccharan": "i sˌiniθismˈeni epˈiscepsˌi pˌerilamvˈani tim btˈisi sto ðˌieθnˈes ˌaeroðrˈomiˌo tu orlˈado lˌeoforˈio prˈos kˈapiˌo ksˌenoðoçˈio edˈos tis dˈɪznɪlˌænd mɲa ˌevðomˈaða edˈos tis ˌiðiˌoktisˈias tis dˈɪznɪ ke ˌepistrofˈi sto spˈiti"
+   },
+   {
+    "id": "flores-dev-540",
+    "text": "Τα στρατεύματα που ενίσχυαν την εμπροσθοφυλακή περιελάμβαναν το 1ο και 3ο σύνταγμα του Νιου Χάμσαϊρ με 200 άντρες, υπό τους συνταγματάρχες Τζον Σταρκ και Τζέιμς Ρηντ (και οι δύο αργότερα έγιναν στρατηγοί). ",
+    "reference": "ta stratˈevmatˌa pu enˈisçan din ˌebrosθˌofilacˈi pˌerielˈamvanˌan do prˈoto ke trˈito sˈidaɣmˌa tu ɲˈu xˈamsaɪr me ðʲakˈoʂa ˈadres ipˈo tus sˌidaɣmatˈarçes dzˈon stˈark ke dzˈeimz rˈid ke i ðˈio arɣˈoterˌa ˈejinˌan strˌatijˈi",
+    "uccharan": "ta stratˈevmatˌa pu enˈisçiˌan din ˌebrosθˌofilacˈi pˌerielˈamvanˌan do prˈoto ke trˈito sˈidaɣmˌa tu nˈiu xˈamsaɪr me ðʲakˈoʂa ˈadres ipˈo tus sˌidaɣmatˈarçez dzˈon stˈark ke dzˈeɪmz rˈid ke i ðˈio arɣˈoterˌa ˈejinˌan strˌatijˈi"
+   },
+   {
+    "id": "flores-dev-230",
+    "text": "Ο άντρας φέρεται να οδηγούσε ένα τρίκυκλο όχημα οπλισμένο με εκρηκτικά το οποίο κατηύθυνε στο πλήθος.",
+    "reference": "o ˈadras fˈeretˌe na ˌoðiɣˈuse ˌena trˈiciklˌo ˈoçimˌa ˌoplismˈeno me ˌekriktikˈa to opˈio kˌatiˈiθinˌe sto plˈiθos",
+    "uccharan": "o ˈadras fˈeretˌe na ˌoðiɣˈuse ˌena trˈiciklˌo ˈoçimˌa ˌoplismˈeno me ˌekriktikˈa to opˈio katˈifθinˌe sto plˈiθos"
+   },
+   {
+    "id": "flores-dev-263",
+    "text": "Ο επίτροπος είπε: «Δεν έχουμε συμφωνήσει ακόμη τους κανόνες καταγωγής και τις δασμολογικές παραχωρήσεις, όμως το πλαίσιο που διαθέτουμε είναι αρκετό για να ξεκινήσουν οι συναλλαγές την 1η Ιουλίου 2020».",
+    "reference": "o epˈitropˌos ˈipe ðˈen ˌexumˌe sˌimfonˈisi akˈomi tus kanˈones kˌataɣojˈis ke tiz ðˌasmolˌojicˈes pˌaraxorˈisis ˈomos to plˈesjo pu ðˌiaθˈetumˌe ˌine ˌarcetˈo janˌa ksˌecinˈisun i sˌinalajˈes tin prˈoti ˌiulˈiu ðˈio çiʎˈaðes ˈikosˌi",
+    "uccharan": "o epˈitropˌos ˈipe ðˈen ˈexumˌe sˌimfonˈisi akˈomi tus kanˈones kˌataɣojˈis ke tiz ðˌasmolˌojicˈes pˌaraxorˈisis ˈomos to plˈesjo pu ðˌiaθˈetumˌe ˌine ˌarcetˈo jˈa na ksˌecinˈisun i sˌinalajˈes tim brˈoti ˌiulˈiu ðˈio çiʎˈaðes ˈikosˌi"
+   },
+   {
+    "id": "flores-dev-692",
+    "text": "Το Angkor Pass απαιτείται για την είσοδο στον ναό, επομένως θυμηθείτε να φέρετε μαζί σας το διαβατήριό σας ενώ κατευθύνεστε προς την Τόνλε Σαπ.",
+    "reference": "to ˈaŋkə pˈas ˌapetˈite jˈa tin ˈisoðˌo ston naˈo ˌepomˈenos θˌimiθˈite na fˈeretˌe mazˌi sas to ðˌiavatˈiriˈo sas enˈo kˌatefθˈinestˌe prˈos tin dˈonle sˈap",
+    "uccharan": "to ˈæŋkɐ pˈɑːs ˌapetˈite jˈa tin ˈisoðˌo ston naˈo ˌepomˈenos θˌimiθˈite na fˈeretˌe mazˌi sas to ðˌiavatˈiriˈo sas enˈo kˌatefθˈinestˌe prˈos tin dˈonle sˈap"
+   },
+   {
+    "id": "flores-dev-953",
+    "text": "Οι αερογραμμές μεταξύ άλλων η Emirates, η Etihad Airways, η Qatar Airways και η Turkish Airlines έχουν διευρύνει σε μεγάλο βαθμό τη λειτουργία τους στην αφρικανική ήπειρο και παρέχουν διασύνδεση με διάφορες πόλεις εκεί σε ανταγωνιστικό κόστος συγκριτικά με τις υπόλοιπες εταιρείες της Ευρώπης. ",
+    "reference": "i ˌaerˌoɣramˈez mˌetaksˈi ˈalon i ˈɛmɪɹˌeɪts i ˈɛtɪhˌad ˈeəweɪz i kˈatɑːɹ ˈeəweɪz ke i tˈɜːkɪʃ ˈeəlaɪnz ˌexun ðˌievrˈini se meɣˈalo vaθmˈo ti lˌiturjˈia tus stin ˌafrikˌanicˈi ˈipirˌo ke parˈexun ðˌiasˈinðesˌi me ðiˈaforˌes pˈolis ecˈi se ˌadaɣˌonistikˈo kˈostos sˌiŋɡritikˈa me tis ipˈolipˌes ˌeterˈies tis evrˈopis",
+    "uccharan": "i ˌaerˌoɣramˈez mˌetaksˈi ˈalon i ˈɛməɹəts i ˈɛtɪhˌæd ˈeəweɪz i kʌtˈɑːɹ ˈeəweɪz ke i tˈɜːkɪʃ ˈeəlaɪnz ˌexun ðˌievrˈini se meɣˈalo vaθmˈo ti lˌiturjˈia tus stin ˌafrikˌanicˈi ˈipirˌo ke parˈexun ðˌiasˈinðesˌi me ðiˈaforˌes pˈolis ecˈi se ˌadaɣˌonistikˈo kˈostos sˌiŋɡritikˈa me tis ipˈolipˌes ˌeterˈies tis evrˈopis"
+   },
+   {
+    "id": "flores-dev-49",
+    "text": "Η αστυνομία της Νέας Ζηλανδίας δυσκολεύονταν κατά τη χρήση του κινητού ραντάρ ανίχνευσης ταχύτητας για τον εντοπισμό της ταχύτητας του κ. Ρέιντ, επειδή η Μαύρη Καλλονή ήταν πολύ χαμηλή, και η μόνη φορά που η αστυνομία κατόρθωσε να καταγράψει τον κ. Ρέιντ ήταν όταν επιβράδυνε στα 160km/h.",
+    "reference": "i ˌastinomˈia tiz nˈeaz zˌilanðˈiaz ðˌiskolˈevodˌaŋ ɡatˈa ti xrˈisi tu cˌinitˈu radˈar anˈixnefsˌis taçˈititˌaz jˈa ton ˌedopismˈo tis taçˈititˌas tu kˈapa rˈeid ˌepiðˈi i mˈavri kˌalonˈi ˌitam bolˈi xˌamilˈi ke i mˈoni forˈa pu i ˌastinomˈia katˈorθosˌe na kˌataɣrˈapsi toŋ kˈapa rˈeid ˌitan ˈotan ˌepivrˈaðinˌe sta ˌekatˈon eksˈinda kˌeɪˈɛm slˈaʃ ˈeɪtʃ",
+    "uccharan": "i ˌastinomˈia tiz nˈeaz zˌilanðˈiaz ðˌiskolˈevodˌaŋ ɡatˈa ti xrˈisi tu cˌinitˈu radˈar anˈixnefsˌis taçˈititˌaz jˈa ton ˌedopismˈo tis taçˈititˌas tu kˈapa rˈeɪd ˌepiðˈi i mˈavri kˌalonˈi ˌitam bolˈi xˌamilˈi ke i mˈoni forˈa pu i ˌastinomˈia katˈorθosˌe na kˌataɣrˈapsi toŋ ɡˈapa rˈeɪd ˌitan ˈotan ˌepivrˈaðinˌe sta ˌekatˈon eksˈinda kˌeɪˈɛm ˈeɪtʃ"
+   },
+   {
+    "id": "flores-dev-988",
+    "text": "Στο Ρόγκαλαντ και το Αγντέρ συνήθως αποκαλούνται «hei» εννοώντας μια άδενδρη έκταση γης συνήθως καλυμένη με ρείκια. ",
+    "reference": "sto rˈoŋɡalˌad ke to aɣdˈer sinˈiθos ˌapokalˈude hˈaɪ ˌenoˈodaz mɲ ˈaðenðrˌi ˈektasˌi jˈis sinˈiθos kˌalimˈeni me rˈica",
+    "uccharan": "sto rˈoŋɡalˌad ke to aɣdˈer sinˈiθos ˌapokalˈude h ˌenoˈodaz mɲ ˈaðenðrˌi ˈektasˌi jˈis sinˈiθos kˌalimˈeni me rˈica"
+   }
+  ]
+ }
+}

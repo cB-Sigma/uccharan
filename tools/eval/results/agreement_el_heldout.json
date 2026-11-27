@@ -1,0 +1,243 @@
+{
+ "language": "el",
+ "reference": "espeak-ng 1.51 voice el (library API)",
+ "set": "heldout",
+ "sentence_level": {
+  "sentences": 1012,
+  "reference_symbols": 176640,
+  "per": 0.009861865942028985,
+  "per_without_stress": 0.00833199593430696,
+  "exact_sentence": 0.5879446640316206,
+  "exact_sentence_without_stress": 0.6047430830039525,
+  "piper_shape_per": 0.009827639187641422,
+  "piper_shape_exact_sentence": 0.58399209486166,
+  "word_count_mismatch_sentences": 223,
+  "errors_by_class": {
+   "stress": {
+    "count": 536,
+    "share": 0.3076923076923077,
+    "per_contribution": 0.0030344202898550726
+   },
+   "vowel": {
+    "count": 513,
+    "share": 0.2944890929965557,
+    "per_contribution": 0.0029042119565217393
+   },
+   "consonant": {
+    "count": 361,
+    "share": 0.20723306544202066,
+    "per_contribution": 0.0020437047101449276
+   },
+   "other": {
+    "count": 201,
+    "share": 0.11538461538461539,
+    "per_contribution": 0.0011379076086956521
+   },
+   "word-boundary": {
+    "count": 121,
+    "share": 0.06946039035591274,
+    "per_contribution": 0.0006850090579710145
+   },
+   "length": {
+    "count": 10,
+    "share": 0.0057405281285878304,
+    "per_contribution": 5.661231884057971e-05
+   }
+  },
+  "top_confusions": [
+   {
+    "edit": "i→∅",
+    "count": 103
+   },
+   {
+    "edit": "ˈ→∅",
+    "count": 96
+   },
+   {
+    "edit": " →∅",
+    "count": 93
+   },
+   {
+    "edit": "ˌ→∅",
+    "count": 69
+   },
+   {
+    "edit": "∅→ˈ",
+    "count": 69
+   },
+   {
+    "edit": "∅→ˌ",
+    "count": 68
+   },
+   {
+    "edit": "i→ɪ",
+    "count": 58
+   },
+   {
+    "edit": "o→∅",
+    "count": 53
+   },
+   {
+    "edit": "ˌ→j",
+    "count": 48
+   },
+   {
+    "edit": "a→∅",
+    "count": 48
+   },
+   {
+    "edit": "n→ ",
+    "count": 46
+   },
+   {
+    "edit": "ˌ→n",
+    "count": 46
+   },
+   {
+    "edit": "n→∅",
+    "count": 37
+   },
+   {
+    "edit": "a→æ",
+    "count": 34
+   },
+   {
+    "edit": "t→∅",
+    "count": 34
+   },
+   {
+    "edit": "s→∅",
+    "count": 33
+   },
+   {
+    "edit": "ˈ→ˌ",
+    "count": 32
+   },
+   {
+    "edit": "l→∅",
+    "count": 31
+   },
+   {
+    "edit": "∅→e",
+    "count": 31
+   },
+   {
+    "edit": "m→∅",
+    "count": 30
+   },
+   {
+    "edit": "j→i",
+    "count": 29
+   },
+   {
+    "edit": "ˌ→ˈ",
+    "count": 28
+   },
+   {
+    "edit": "∅→ ",
+    "count": 28
+   },
+   {
+    "edit": "ə→ɐ",
+    "count": 27
+   },
+   {
+    "edit": "∅→i",
+    "count": 24
+   }
+  ],
+  "word_error_by_class": {
+   "lexicon": {
+    "words": 18062,
+    "wrong": 334,
+    "rate": 0.018491861366404606
+   }
+  },
+  "by_subset": {
+   "with-digits": {
+    "sentences": 204,
+    "per": 0.016637287808176176,
+    "exact_sentence": 0.4019607843137255
+   },
+   "no-digits": {
+    "sentences": 808,
+    "per": 0.0077869064609878205,
+    "exact_sentence": 0.6349009900990099
+   }
+  },
+  "examples_of_disagreement": [
+   {
+    "id": "flores-devtest-718",
+    "text": "Σήμερα, το Τιμπουκτού είναι μια εξαθλιωμένη πόλη, παρά τη φήμη της που την καθιστά τουριστικό αξιοθέατο, ενώ διαθέτει και αεροδρόμιο. ",
+    "reference": "sˈimerˌa to tˌibuktˈu ˌine mɲa ˌeksaθʎomˈeni pˈoli parˌa ti fˈimi tis pu tiŋ ɡˌaθistˈa tˌuristikˈo ˌaksioθˈeatˌo enˈo ðˌiaθˈeti ke ˌaeroðrˈomiˌo",
+    "uccharan": "sˈimerˌa to tˌibuktˈu ˌine mɲa ˌeksaθlˌiomˈeni pˈoli parˌa ti fˈimi tis pu tiŋ ɡˌaθistˈa tˌuristikˈo ˌaksioθˈeatˌo enˈo ðˌiaθˈeti ke ˌaeroðrˈomiˌo"
+   },
+   {
+    "id": "flores-devtest-55",
+    "text": "Χθες το απόγευμα η Κριστίνα Φερνάντες ντε Κίρχνερ, νυν γερουσιαστής και Πρώτη Κυρία της Αργεντινής, ανακοίνωσε ότι θα θέσει υποψηφιότητα για την προεδρία στη Λα Πλάτα, μια πόλη που βρίσκεται σε απόσταση 50 χιλιομέτρων (31 μιλίων) από το Μπουένος Άιρες.",
+    "reference": "xθˈes to apˈojimˌa i kristˈina fernˈadez dˈe cˈirxner nˈin jˌerusjastˈis ke prˈoti cirˈia tis ˌarjedinˈis ˌanacˈinosˌe ˈoti θa θˈesi ˌipopsˌifiˈotitˌa jˈa tim brˌoeðrˈia sti lˈa plˈata mɲa pˈoli pu vrˈiscetˌe se apˈostasˌi penˈinda çˌiʎomˈetron triˌandaˈena milˈion apˌo to buˈenos ˈaɪres",
+    "uccharan": "xθˈes to apˈojevmˌa i kristˈina fernˈadez dˈe cˈirxner nˈin jˌerusˌiastˈis ke prˈoti cirˈia tis ˌarjedinˈis ˌanacˈinosˌe ˈoti θa θˈesi ˌipopsˌifiˈotitˌa jˈa tim brˌoeðrˈia sti lˈa plˈata mɲa pˈoli pu vrˈiscetˌe se apˈostasˌi penˈinda çˌiliomˈetron triˌandaˈena milˈion apˌo to buˈenos ˈaɪres"
+   },
+   {
+    "id": "flores-devtest-167",
+    "text": "Ο υπολογιστής ASUS Eee, ο οποίος κυκλοφόρησε πιο νωρίς σε όλο τον κόσμο για λόγους εξοικονόμησης εξόδων και λειτουργικότητας, έγινε φλέγον ζήτημα το 2007 στον Μήνα Τεχνολογίας Πληροφοριών της Ταϊπέι.",
+    "reference": "o ˌipolˌojistˈis ˈeɪsəs ˈiː o opˈios cˌiklofˈorisˌe pçˈo norˈis se ˈolo toŋ ɡˈosmo jˈa lˈoɣus ˌeksikonˈomisˌis eksˈoðon ke lˌiturjikˈotitˌas ˈejinˌe flˈeɣon zˈitimˌa to ðˈio çiʎˈaðes eptˈa ston mˈina tˌexnolojˈias plˌirofˌoriˈon dis taɪpˈei",
+    "uccharan": "o ˌipolˌojistˈis ˈeɪsəs plˈɪ o opˈios cˌiklofˈorisˌe pçˈo norˈis se ˈolo toŋ ɡˈosmo jˈa lˈoɣus ˌeksikonˈomisˌis eksˈoðon ke lˌiturjikˈotitˌas ˈejinˌe flˈeɣon zˈitimˌa to ðˈio çiʎˈaðes eptˈa ston mˈina tˌexnolojˈias plˌirofˌoriˈon dis taɪpˈeɪ"
+   },
+   {
+    "id": "flores-devtest-166",
+    "text": "Οι υποψήφιοι μπορούν να στείλουν εκπροσώπους για να παρατηρούν κάθε τμήμα της διαδικασίας. Αργά το απόγευμα, γίνεται καταμέτρηση των ψήφων από εθελοντές, υπό αυστηρή επίβλεψη, οι οποίοι ακολουθούν συγκεκριμένες διαδικασίες.",
+    "reference": "i ˌipopsˈifiˌi borˈun na stˈilun ˌekprosˈopuz janˌa pˌaratirˈuŋ ɡˈaθe tmˈima tiz ðˌiaðˌikasˈias arɣˈa to apˈojimˌa jˈinetˌe kˌatamˈetrisˌi tom bzˈifon apˌo ˌeθelodˈes ipˈo ˌafstirˈi epˈivlepsˌi i opˈii ˌakoluθˈun sˌiŋɡekrimˈenez ðˌiaðˌikasˈies",
+    "uccharan": "i ˌipopsˈifiˌi borˈun na stˈilun ˌekprosˈopuz jˈa na pˌaratirˈuŋ ɡˈaθe tmˈima tiz ðˌiaðˌikasˈias arɣˈa to apˈojevmˌa jˈinetˌe kˌatamˈetrisˌi tom bzˈifon apˌo ˌeθelodˈes ipˈo ˌafstirˈi epˈivlepsˌi i opˈii ˌakoluθˈun sˌiŋɡekrimˈenez ðˌiaðˌikasˈies"
+   },
+   {
+    "id": "flores-devtest-693",
+    "text": "Νοτιότερα βρίσκονται οι καταρράκτες του Νιαγάρα και στον Βορρά βρίσκεται η ανεκμετάλλευτη φυσική ομορφιά της Μουσκόκα και ακόμη πιο πέρα.",
+    "reference": "nˌotiˈoterˌa vrˈiskodˌe i kˌatarˈaktes tu ɲaɣˈara ke ston vorˈa vrˈiscetˌe i ˌanekmetˈaleftˌi fˌisicˈi ˌomorfiˈa tiz muskˈoka ke akˈomi pçˈo pˈera",
+    "uccharan": "nˌotiˈoterˌa vrˈiskodˌe i kˌatarˈaktes tu nˌiaɣˈara ke ston vorˈa vrˈiscetˌe i ˌanekmetˈaleftˌi fˌisicˈi ˌomorfiˈa tiz muskˈoka ke akˈomi pçˈo pˈera"
+   },
+   {
+    "id": "flores-devtest-37",
+    "text": "Η φωτεινότητα και η περιστροφή υπολογίζονται μαζί για να ορίσουν τον αριθμό Ρόσμπι ενός αστεριού, που έχει σχέση με τη ροή του πλάσματος. ",
+    "reference": "i fˌotinˈotitˌa ke i pˌeristrofˈi ˌipolojˈizodˌe mazˌi janˌa orˈisun don ˌariθmˈo rˈosbi enˌos ˌasteriˈu pu ˌeçi sçˈesi me ti roˈi tu plˈasmatˌos",
+    "uccharan": "i fˌotinˈotitˌa ke i pˌeristrofˈi ˌipolojˈizodˌe mazˌi jˈa na orˈisun don ˌariθmˈo rˈosbi enˌos ˌasteriˈu pu ˌeçi sçˈesi me ti roˈi tu plˈasmatˌos"
+   },
+   {
+    "id": "flores-devtest-227",
+    "text": "Ο Μάρεϊ έχασε το πρώτο σετ σε tie break αφότου και οι δύο κέρδισαν κάθε σερβίς στο σετ.",
+    "reference": "o mˈareˌi ˈexasˌe to prˈoto sˈet se tˈaɪ bɹˈeɪk afˈotu ke i ðˈio cˈerðisˌaŋ ɡˈaθe servˈis sto sˈet",
+    "uccharan": "o mˈareɪ ˈexasˌe to prˈoto sˈet se tˈaɪ bɹˈeɪk afˈotu ke i ðˈio cˈerðisˌaŋ ɡˈaθe servˈis sto sˈet"
+   },
+   {
+    "id": "flores-devtest-974",
+    "text": "Θα μπορούσε να ισχυριστεί κανείς ότι κάνει το διάβασμα ευκολότερο, παρόλο που το γράψιμο είναι σχετικά περίπλοκο λόγω της ανάγκης να ανακαλύψει κανείς εάν ένα ρήμα ή ένα επίθετο χρησιμοποιείται σε ουσιαστικοποιημένη μορφή.",
+    "reference": "θa borˈuse na ˌisçiristˈi kanˈis ˈoti kˈani to ðiˈavasmˌa ˌefkolˈoterˌo parˈolo pu to ɣrˈapsimˌo ˌine sçˌetikˈa perˈiplokˌo lˈoɣo tis anˈaŋɡiz n ˌanakalˈipsi kanˈis eˌan ˌena rˈima i ˌena epˈiθetˌo xrˌisimˌopiˈite se ˌusjastˌikopˌiimˈeni morfˈi",
+    "uccharan": "θa borˈuse na ˌisçiristˈi kanˈis ˈoti kˈani to ðiˈavasmˌa ˌefkolˈoterˌo parˈolo pu to ɣrˈapsimˌo ˌine sçˌetikˈa perˈiplokˌo lˈoɣo tis anˈaŋɡiz n ˌanakalˈipsi kanˈis eˌan ˌena rˈima i ˌena epˈiθetˌo xrˌisimˌopiˈite se ˌusiˌastikˌopiimˈeni morfˈi"
+   },
+   {
+    "id": "flores-devtest-709",
+    "text": "Ο Μαροκινός σουλτάνος έχτισε ξανά την πόλη και της έδωσε το όνομα Νταρού Ι-Μπατίγια, ενώ το όνομα Καζαμπλάνκα δόθηκε από Ισπανούς εμπόρους που εγκατέστησαν εμπορικές βάσεις εκεί. ",
+    "reference": "o mˌarocinˈos sultˈanos ˈextisˌe ksanˈa tim bˈoli ke tis ˈeðosˌe to ˈonomˌa darˈu iˈotabatˈija enˈo to ˈonomˌa kˌazablˈanka ðˈoθicˌe apˌo ˌispanˈus ebˈorus pu ˌeŋɡatˈestisˌan ˌeboricˈez vˈasis ecˈi",
+    "uccharan": "o mˌarocinˈos sultˈanos ˈextisˌe ksanˈa tim bˈoli ke tis ˈeðosˌe to ˈonomˌa darˈu ˈibatˈija enˈo to ˈonomˌa kˌazablˈanka ðˈoθicˌe apˌo ˌispanˈus ebˈorus pu ˌeŋɡatˈestisˌan ˌeboricˈez vˈasis ecˈi"
+   },
+   {
+    "id": "flores-devtest-146",
+    "text": "Η πολιτική ομάδα που έχει την εξουσία, ο Οργανισμός του Λαού Νοτιοδυτικής Αφρικής (South West Africa People's Organisation), είχε πλειοψηφήσει κατά την ψηφοφορία για τους βουλευτές.",
+    "reference": "i pˌoliticˈi omˈaða pu ˌeçi tin ˌeksusˈia o ˌorɣanismˈos tu laˈu nˌotiˌoðiticˈis ˌafricˈis sˈaʊθ wˈɛst ˈafɹɪkə pˈiːpəlz ˌɔːɡɐnaɪzˈeɪʃən ˌiçe pʎˌopsifˈisi katˈa tim bzˌifoforˈia jˈa tuz vˌuleftˈes",
+    "uccharan": "i pˌoliticˈi omˈaða pu ˌeçi tin ˌeksusˈia o ˌorɣanismˈos tu laˈu nˌotiˌoðiticˈis ˌafricˈis sˈaʊθ wˈɛst ˈæfɹɪkɐ pˈiːpəlz ˌɔːɡənɪzˈeɪʃən ˌiçe pʎˌopsifˈisi katˈa tim bzˌifoforˈia jˈa tuz vˌuleftˈes"
+   },
+   {
+    "id": "flores-devtest-498",
+    "text": "Παραδοσιακά, οι αγρότες στην πλειονότητά τους ασχολούνταν με τη γεωργία αυτοσυντήρησης και αυτό συμβαίνει ακόμη σε πολλές αναπτυσσόμενες χώρες.",
+    "reference": "pˌaraðˌosjakˈa i aɣrˈotes stim bʎonˈotitˈa tus ˌasxolˈudan me ti jorjˈi ˌaftosidˈirisˌis ke aftˈo simvˈeni akˈomi se polˈes ˌanaptissˈomenˌes xˈores",
+    "uccharan": "pˌaraðˌosiakˈa i aɣrˈotes stim bʎonˈotitˈa tus ˌasxolˈudan me ti jˌeorjˈi ˌaftosidˈirisˌis ke aftˈo simvˈeni akˈomi se polˈes ˌanaptissˈomenˌes xˈores"
+   },
+   {
+    "id": "flores-devtest-622",
+    "text": "Πολλά έτη πίσω, ο Αρίσταρχος ανέφερε πως το Ηλιακό Σύστημα γύριζε περιμετρικού του Ήλιου.",
+    "reference": "polˈa ˈeti pˈiso o arˈistarxˌos anˈeferˌe pˈos to ˌiʎakˈo sˈistimˌa jˈirizˌe pˌerimˌetrikˈu tu ˈiʎu",
+    "uccharan": "polˈa ˈeti pˈiso o arˈistarxˌos anˈeferˌe pˈos to ˌiliakˈo sˈistimˌa jˈirizˌe pˌerimˌetrikˈu tu ˈiʎu"
+   }
+  ]
+ }
+}

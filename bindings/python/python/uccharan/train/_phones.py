@@ -97,6 +97,7 @@ _SCRIPT = {
     "ARABIC": ("ur", "sd", "ks"),
     "OL": ("sat",),
     "MEETEI": ("mni",),
+    "GREEK": ("el",),
     "LATIN": ("en", "en-us", "en-gb", "es", "de", "nl", "fr", "it", "pt", "pt-br", "pl", "tr", "cs", "sv", "ca", "ro", "hu", "fi", "nb", "da", "fr-be", "fr-ch"),
 }
 _LANG_SCRIPT = {lang: script for script, langs in _SCRIPT.items() for lang in langs}
