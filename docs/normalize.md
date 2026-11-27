@@ -168,6 +168,12 @@ Number spans carry `value` (the digits read).
   πέντε; *10.30* after *στις*); common abbreviations in full (*κ.λπ.* και λοιπά, *π.χ.* για
   παράδειγμα, *δηλ.* δηλαδή, *μ.Χ.*, *π.μ.*, *τηλ.*, *κ.* κύριος). Gold set:
   `tools/eval/gold/norm/el.tsv`.
+- **Swahili** (sw): counting numbers with the scale word first and *na* before the units
+  (*2,500* elfu mbili mia tano, *101* mia moja na moja, *1,000,000* milioni moja), *nukta* for
+  the decimal point, *asilimia* before the number for `%`, the shilling (`KSh`, `TSh`, `USh`,
+  `Sh`) and units (*5 km* kilomita tano) before the amount, clock times in Swahili time (*9:30*
+  saa tatu na nusu, *14:00* saa nane; *saa* is not said twice after "saa"), dates as *tarehe …*
+  with Swahili month names, and *n.k.*, *k.m.*, *Bw.*, *Bi.*, *Dkt.*, *Prof.*, *Mhe.*
 - **Malay** (ms): as Indonesian with Malaysian conventions: the full stop is the decimal sign
   and the comma groups thousands (*2,400* dua ribu empat ratus, *3.5* tiga perpuluhan lima),
   *lapan*, *kosong*, *bilion*, `%` *peratus*, `RM` or `MYR` before an amount said as *ringgit*

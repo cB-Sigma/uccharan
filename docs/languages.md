@@ -1,6 +1,6 @@
 # Languages
 
-uccharan phonemises 49 language tags. English (US and British) and Hindi have hand-built front
+uccharan phonemises 50 language tags. English (US and British) and Hindi have hand-built front
 ends with their own lexicons; the others run on two shared engines, one for Brahmic and
 Perso-Arabic scripts and one for alphabets (Latin-script languages, Greek, and Russian in
 Cyrillic), each driven by a short language file of letters, rewrite rules, exceptions and number
@@ -73,9 +73,10 @@ Runs on that machine differ by about ±10 %.
 | Norwegian Bokmål | `nb` | `nb` | FLORES-200, 1,012 sentences | 0.96 % | 0.46 % | 2.3× † | Piper `no_NO` (2) |
 | Danish | `da` | `da` | FLORES-200, 1,012 sentences | 1.95 % | 1.49 % | 27.1× † | Piper `da_DK` (1) |
 | Greek | `el` | `el` | FLORES-200, 1,012 sentences | 0.99 % ‖ | 0.78 % | 3.1× ‖ | Piper `el_GR` (3) |
-| Indonesian | `id` | `id` ⁂ | FLORES-200, 1,012 sentences | 0.83 % | 0.55 % | 2.0× ⁂ | Piper `id_ID` (1) |
-| Malay | `ms` | `ms` ⁂ | FLORES-200, 1,012 sentences | 2.97 % | 2.09 % | 1.8× ⁂ | none |
+| Indonesian | `id` | `id` ♢ | FLORES-200, 1,012 sentences | 0.83 % | 0.55 % | 2.0× ♢ | Piper `id_ID` (1) |
+| Malay | `ms` | `ms` ♢ | FLORES-200, 1,012 sentences | 2.97 % | 2.09 % | 1.8× ♢ | none |
 | Russian ⁂ | `ru` | `ru` | Tatoeba, 2,000 sentences | 5.69 % (1.59 % with the stress pack) | 5.65 % (1.57 %) | 2.1× (1.7×) | Piper `ru_RU` (4: denis, dmitri, irina, ruslan) |
+| Swahili | `sw` | `sw` ♢ | FLORES-200, 1,012 sentences | 0.79 % | 0.34 % | 2.0× ♢ | Piper `sw_CD` (1) |
 
 ‖ Greek was measured against espeak-ng **1.51** (the system library of a shared 4-vCPU Linux
 container), not 1.52.0 as the other rows, with the letter rules alone (Greek has no word table).
@@ -87,13 +88,14 @@ container while other builds were running; Spanish in the same run gave 2.0× (2
 French reading only in the numbers 70–99 (septante, huitante, nonante). Their speed is the French
 voice's: in one run on a busy machine French 4.5×, `fr-be` 4.5×, `fr-ch` 5.2×.
 
-⁂ Indonesian and Malay are measured against espeak-ng **1.51** (the version installed on the
+♢ Indonesian, Malay and Swahili are measured against espeak-ng **1.51** (the version installed on the
 measuring machine; the rows without a mark used 1.52.0). Speed is throughput in words per second
 on one thread with `tools/bench/compare.py --rounds 15 --threads 1`, the lower of two runs, on a
 shared 4-vCPU Linux machine (Intel Xeon, 2.1 GHz) that was busy with other builds at the time
 ([`compare_id.json`](../tools/bench/results/compare_id.json),
-[`compare_ms.json`](../tools/bench/results/compare_ms.json)): Indonesian 32 µs per sentence at the
-median against espeak-ng's 67 µs, Malay 41 µs against 74 µs. No open voice is trained on
+[`compare_ms.json`](../tools/bench/results/compare_ms.json),
+[`compare_sw.json`](../tools/bench/results/compare_sw.json)): Indonesian 32 µs per sentence at the
+median against espeak-ng's 67 µs, Malay 41 µs against 74 µs, Swahili 28 µs against 59 µs. No open voice is trained on
 espeak-ng's Malay; the Malay row says how close compatible mode is to that voice all the same.
 
 ‡ espeak-ng has no voice for Sanskrit, Bhojpuri, Maithili, Magahi, Dogri or Bodo; text in them is read
@@ -841,6 +843,34 @@ improved and normalise-only mode. Known gaps: without the pack about one word in
 from espeak-ng (mostly stress of words outside the list); homographs (за́мок, замо́к) take the
 more frequent reading; loanwords with a hard consonant before е (`кафе`, `компьютер`) are read
 soft; espeak-ng's own stresses and secondary stresses are not copied.
+
+**Swahili** (`sw`, also `sw-ke`, `sw-tz`, `sw-cd`, `swa`, `swh`, `swahili`, `kiswahili`) has a
+phonemic spelling (`crates/uccharan/lang/sw.lang`, written from the Wikipedia pages "Swahili
+phonology" and "Help:IPA/Swahili", Polomé 1967 and Mohammed 2001; not from espeak-ng): five vowels,
+ch sh ny ng' dh th gh kh as tʃ ʃ ɲ ŋ ð θ ɣ x, ng as ŋɡ, j as ɟ (as the reference voice writes it),
+the prenasalised stops mb nd nj nz, and stress on the penult, where a syllabic nasal counts as a
+syllable (*mtu* ˈm̩tu, *nchi* ˈn̩tʃi). Compatible mode, as the Piper voice `sw_CD-lanfrica-medium`
+(espeak-ng voice `sw`) was trained: an initial m before a consonant is syllabic only when one vowel
+follows (*mtu*, *mji*, not *mtoto*), w after ny and nj is u (*kunywa*), function words unstressed
+(*ya*, *na*, *wa*, *kwa*, *ni*) or with secondary stress (*katika*, *kama*, *ili*), and number words
+joined as the voice says them (*ishirini na tano* as one word). Improved mode makes every initial m
+before a consonant other than b and w syllabic (*mtoto* m̩tˈoto, *mzee*, *mvua*; *mbwa* ˈm̩bwa).
+Numbers are the counting forms with the scale word first (*mia mbili*, *elfu tatu*, *milioni
+nne*), *na* before the units (*mia moja na moja*, *ishirini na tano*), *nukta* for the decimal
+point, *asilimia* before the number for %; the shilling written KSh, TSh, USh or Sh before the
+amount stays before it (*KSh 1,500* shilingi elfu moja mia tano), as do units (*5 km* kilomita
+tano); clock times written with a colon are said in Swahili time, the hour counted from six
+o'clock (*9:30* saa tatu na nusu, *7:15* saa moja na robo, *14:00* saa nane); dates as *tarehe
+kumi na saba Agosti …*; *n.k.* na kadhalika, *k.m.* kwa mfano, *Bw.*, *Bi.*, *Dkt.* Decisions:
+10,000 is *elfu kumi* and a million *milioni moja* (the reference says *kumi elfu* and *laki
+moja*, the latter a hundred thousand); numbers do not agree with the noun class (*watu wawili* is
+read from *watu 2* as *watu mbili*); a minus sign is said (*hasi*) in improved mode only, as the
+reference voice leaves it out.
+Held-out FLORES-200: PER 0.79 %, 0.34 % without digits (most of the rest: the number readings
+above and the reference's English words). Improved mode: 30 of 30 hand-written test words (the
+reference 29 of 30). Normalise-only mode: 15 of 17 held-out rows of `tools/eval/gold/norm/sw.tsv`
+(*Sh. 200*, whose full stop ends the sentence before the amount, and *-5*, which the compatible
+normalise-only reading leaves without its minus).
 
 **Spanish** (`es`) is the first language on the Latin-script engine (`crates/uccharan/src/latin.rs`):
 letter rules, the Spanish stress rule with written accents, secondary stress on alternate syllables,

@@ -76,6 +76,17 @@ All notable changes are listed here. The format follows
   the a of a stem before -kan, -lah, -nya, -pun). Held-out FLORES-200 against espeak-ng 1.51:
   PER 2.97 % (2.09 % without digits); improved-mode test words 30 of 30; normalise-only held-out
   rows 15 of 15; 1.8× espeak-ng's speed on one thread.
+- **Swahili** (`sw`, also `sw-ke`, `sw-tz`, `sw-cd`, `swa`, `swh`, `swahili`, `kiswahili`; espeak
+  voice `sw`, as the Piper voice `sw_CD-lanfrica-medium`). Letter rules written from descriptions
+  of the language: the digraphs, prenasalised stops, penultimate stress with syllabic m and n
+  (*mtu* ˈm̩tu, *nchi* ˈn̩tʃi; in improved mode also *mtoto* m̩tˈoto). Numbers with the scale word
+  first and *na* before the units (*mia moja na moja*), *nukta*, *asilimia* before the number,
+  shillings (`KSh`, `TSh`, `USh`, `Sh`) and units before the amount (*shilingi mia tano*,
+  *kilomita tano*), clock times in Swahili time (*9:30* saa tatu na nusu), dates with *tarehe*,
+  *n.k.*, *k.m.*, *Bw.*, *Dkt.*. Held-out FLORES-200 against espeak-ng 1.51: PER 0.79 % (0.34 %
+  without digits); improved-mode test words 30 of 30; normalise-only held-out rows 15 of 17;
+  2.0× espeak-ng's speed on one thread.
+- Language files: `unit-first` (a number and a unit of `[abbreviations]` said unit first).
 - Language files (Latin script): `[letters.compat]` and `[letters.improved]` letter rules for one
   mode, before `[pre]`; `[respell]` word lists (also inside the affixes of `respell-prefixes` and
   `respell-suffixes`); the full stop of an `[abbreviations]` entry no longer ends the sentence;

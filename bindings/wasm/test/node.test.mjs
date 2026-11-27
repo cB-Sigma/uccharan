@@ -170,3 +170,11 @@ test("Russian: stress list and rules, both modes, normaliser", async () => {
   assert.equal((await uccharan.normalize("21 ₽", { lang: "ru" })).text, "двадцать один рубль");
   assert.equal((await uccharan.normalize("т.е. всё", { lang: "ru" })).text, "то есть всё");
 });
+
+test("Swahili: syllabic m, Swahili time, shillings before the amount", async () => {
+  assert.ok(uccharan.LANGUAGES.includes("sw"));
+  assert.equal(await uccharan.phonemize("mtu", { lang: "sw" }), "ˈm̩tu");
+  assert.equal(await uccharan.phonemize("mtoto", { lang: "swahili", improved: true }), "m̩tˈoto");
+  assert.equal((await uccharan.normalize("9:30", { lang: "sw" })).text, "saa tatu na nusu");
+  assert.equal((await uccharan.normalize("KSh 1,500", { lang: "sw" })).text, "shilingi elfu moja mia tano");
+});

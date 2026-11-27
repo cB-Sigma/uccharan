@@ -534,6 +534,43 @@ fn malay() {
     }
 }
 
+#[test]
+fn swahili() {
+    // Penultimate stress, a syllabic m or n counting as a syllable, the
+    // digraphs, prenasalised stops, and the counting numbers with na.
+    check(
+        Lang::Sw,
+        &[
+            ("habari", "habˈari"),
+            ("mtu", "ˈm̩tu"),
+            ("nchi", "ˈn̩tʃi"),
+            ("ng'ombe", "ŋˈombe"),
+            ("nyumba", "ɲˈumba"),
+            ("dhahabu", "ðahˈabu"),
+            ("lugha", "lˈuɣa"),
+            ("maji", "mˈaɟi"),
+            ("25", "ˌiʃirˈininatˈano"),
+            ("101", "mˈia mˈoɟa na mˈoɟa"),
+        ],
+    );
+    let p = Phonemizer::new();
+    let mut o = Options::new(Lang::Sw);
+    o.mode = uccharan::Mode::Improved;
+    for (text, want) in [
+        ("mtoto", "m̩tˈoto"),
+        ("mbwa", "ˈm̩bwa"),
+        ("mbili", "mbˈili"),
+        ("9:30", "sˈaa tˈatu na nˈusu"),
+        ("KSh 500", "ʃilˈiŋɡi mˈia tˈano"),
+    ] {
+        assert_eq!(
+            uccharan::profile::nfd(&p.phonemize(text, &o)),
+            uccharan::profile::nfd(want),
+            "{text}"
+        );
+    }
+}
+
 /// Roman numerals and short capitals follow each voice in compatible mode:
 /// cardinals (Spanish, Portuguese, Czech), "römisch" and "romain" (German,
 /// French), ordinals (Italian, Danish), or letters (Swedish, Dutch, Finnish

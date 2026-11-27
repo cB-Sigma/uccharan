@@ -726,6 +726,31 @@ fn malay_forms() {
     }
 }
 
+/// Swahili: the scale word before its count, na before the units, Swahili
+/// time, shillings and per cent before the amount, units before the number.
+#[test]
+fn swahili_forms() {
+    for (t, want) in [
+        ("Watu 25 walikuja.", "Watu ishirini na tano walikuja."),
+        ("1,000,000", "milioni moja"),
+        ("3.5", "tatu nukta tano"),
+        ("9:30", "saa tatu na nusu"),
+        ("saa 14:00", "saa nane"),
+        ("7:15", "saa moja na robo"),
+        ("KSh 1,500", "shilingi elfu moja mia tano"),
+        ("50%", "asilimia hamsini"),
+        (
+            "17/08/2024",
+            "tarehe kumi na saba Agosti elfu mbili ishirini na nne",
+        ),
+        ("umbali wa 5 km", "umbali wa kilomita tano"),
+    ] {
+        let n = norm(t, Lang::Sw);
+        check(t, &n);
+        assert_eq!(n.text, want, "{t}");
+    }
+}
+
 /// Numbers written in groups of three digits, decimals, percentages and
 /// currency signs, as the phonemiser reads them in each mode.
 #[test]
@@ -865,6 +890,7 @@ fn latin_numbers_round_trip() {
         (Lang::Id, 3.5),
         (Lang::Ms, 1.0),
         (Lang::Ru, 0.5),
+        (Lang::Sw, 1.0),
     ];
     for &(l, bound) in bounds {
         for mode in [Mode::Compatible, Mode::Improved] {

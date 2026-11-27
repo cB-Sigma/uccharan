@@ -722,6 +722,29 @@ impl Cx<'_> {
                 );
             }
         }
+        // "5 km" said unit first (Swahili "kilomita tano").
+        if let (Some(lat), Some(unit)) = (dl.latin(), next) {
+            if lat.numbers.unit_before(t, ch.dot, unit) {
+                let u = Chunk {
+                    text: unit.to_string(),
+                    dot: false,
+                    tight: false,
+                };
+                let mut items = self.expand(&u, dl);
+                items.extend(self.expand(ch, dl));
+                let out = self.join(&items, dl);
+                return (
+                    2,
+                    self.piece(
+                        src.start..end_of(i + 1),
+                        out,
+                        SpanKind::Measure,
+                        dl,
+                        Some(t),
+                    ),
+                );
+            }
+        }
         // "Rp 15.000": a currency code before its amount.
         if let (Some(lat), Some(amount)) = (dl.latin(), next) {
             let whole = amount.trim_end_matches(",-").trim_end_matches(".-");

@@ -1,0 +1,42 @@
+# Swahili (standard Swahili of Kenya and Tanzania): improved-mode gold set, dev split.
+# Written by hand before any improved-mode work on the language was measured on
+# it; the dev/test split was fixed when the file was written. Test rows are
+# scored once per change of the language and never used to adjust rules.
+# Sources (standard descriptions; no phonemizer):
+#   Wikipedia, "Swahili phonology" and "Help:IPA/Swahili"; Polomé (1967), Swahili Language Handbook; Mohammed (2001), Modern Swahili Grammar, ch. 1
+# Notation: stress on the penult; a syllabic m or n (mtu, nchi) is a syllable of its own; ch sh ny ng' dh th gh are tʃ ʃ ɲ ŋ ð θ ɣ; ng is ŋɡ; j is dʒ (ɟ accepted); vowels a e i o u.
+# check=ipa: segments must equal one expected form after notational
+# normalisation (stress marks, tie bars, non-syllabic and syllabic marks
+# removed; a long consonant written with ː counts as double); the primary
+# stress must fall on the same vowel. Alternatives are separated by |.
+# id	word	expected
+sw-d01	habari	habˈari
+sw-d02	jambo	dʒˈambo|ɟˈambo
+sw-d03	mtoto	m̩tˈoto
+sw-d04	mtu	ˈm̩tu
+sw-d05	chakula	tʃakˈula
+sw-d06	ng'ombe	ŋˈombe
+sw-d07	ngoma	ŋɡˈoma
+sw-d08	nyumba	ɲˈumba
+sw-d09	shule	ʃˈule
+sw-d10	dhahabu	ðahˈabu
+sw-d11	thelathini	θelaθˈini
+sw-d12	ghali	ɣˈali
+sw-d13	kitabu	kitˈabu
+sw-d14	asante	asˈante
+sw-d15	rafiki	rafˈiki
+sw-d16	maji	mˈadʒi|mˈaɟi
+sw-d17	watu	wˈatu
+sw-d18	ndege	ndˈeɡe
+sw-d19	mbili	mbˈili
+sw-d20	nchi	ˈn̩tʃi
+sw-d21	yai	jˈai
+sw-d22	kuandika	kuandˈika
+sw-d23	tisa	tˈisa
+sw-d24	shilingi	ʃilˈiŋɡi
+sw-d25	barabara	barabˈara
+sw-d26	kiswahili	kiswahˈili
+sw-d27	mvua	m̩vˈua
+sw-d28	nzuri	nzˈuri
+sw-d29	kumi	kˈumi
+sw-d30	saa	sˈaa

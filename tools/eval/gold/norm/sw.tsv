@@ -1,0 +1,37 @@
+# Swahili: written by hand before the Swahili normaliser was written; split fixed then.
+# Clock times in digits are said in Swahili time (six hours on: 9:30 saa tatu na nusu).
+# split	class	input	expected	options
+dev	cardinal	25	ishirini na tano	
+heldout	cardinal	11	kumi na moja	
+dev	cardinal	100	mia moja	
+heldout	cardinal	101	mia moja na moja	
+dev	cardinal	1000	elfu moja	
+heldout	cardinal	2024	elfu mbili ishirini na nne || elfu mbili na ishirini na nne	
+dev	cardinal	1,500	elfu moja mia tano || elfu moja na mia tano	
+heldout	cardinal	10,000	elfu kumi	
+dev	cardinal	100,000	laki moja || elfu mia moja	
+heldout	cardinal	1,000,000	milioni moja	
+dev	cardinal	2,500,000	milioni mbili laki tano || milioni mbili elfu mia tano	
+heldout	decimal	3.5	tatu nukta tano || tatu pointi tano	
+dev	decimal	0.25	sifuri nukta mbili tano || sifuri nukta ishirini na tano	
+heldout	percent	25%	asilimia ishirini na tano	
+dev	percent	50%	asilimia hamsini	
+heldout	money	KSh 500	shilingi mia tano	
+dev	money	KSh 1,000	shilingi elfu moja	
+heldout	money	TSh 2,500	shilingi elfu mbili mia tano || shilingi elfu mbili na mia tano	
+dev	money	$100	dola mia moja	
+heldout	money	Sh. 200	shilingi mia mbili	
+dev	time	9:30	saa tatu na nusu	
+heldout	time	14:00	saa nane	
+dev	time	7:15	saa moja na robo	
+heldout	time	10:20	saa nne na dakika ishirini	
+dev	date	17/08/2024	tarehe kumi na saba Agosti elfu mbili ishirini na nne || kumi na saba Agosti elfu mbili ishirini na nne || tarehe kumi na saba Agosti elfu mbili na ishirini na nne	
+heldout	date	01/01/2000	tarehe moja Januari elfu mbili || moja Januari elfu mbili	
+dev	abbreviation	n.k.	na kadhalika	
+heldout	abbreviation	k.m.	kwa mfano	
+dev	measure	5 km	kilomita tano	
+heldout	measure	10 kg	kilo kumi || kilogramu kumi	
+dev	year	mwaka 2010	mwaka elfu mbili na kumi || mwaka elfu mbili kumi	
+heldout	cardinal	-5	hasi tano || kasoro tano	
+dev	abbreviation	Bw. Juma	Bwana Juma	
+heldout	abbreviation	Dkt. Juma	Daktari Juma	

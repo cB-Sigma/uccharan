@@ -665,6 +665,28 @@ words the voice switches to English for, its own exceptions and its ɾr (see
 [languages.md](languages.md)). Speed, same machine and method as Indonesian: 41 µs per sentence
 at the median against 74 µs, **1.8×**.
 
+### Swahili (compatible and improved mode)
+
+Sentences: FLORES-200 (`swh_Latn`; dev for tuning, devtest held out). Reference: espeak-ng
+**1.51**, voice `sw` (the voice the Piper voice `sw_CD-lanfrica-medium` was trained with; every
+symbol uccharan writes for Swahili and Indonesian on the held-out sentences is in those voices'
+phoneme maps). Gold sets `tools/eval/gold/improved/sw_{dev,test}.tsv` (30 words each) and
+`tools/eval/gold/norm/sw.tsv` (17 dev, 17 held-out), written before the rules were tuned.
+
+| set | PER | without stress | without digits | identical sentences |
+|---|---|---|---|---|
+| dev (997 sentences) | 0.82 % | 0.58 % | 0.31 % | 69.5 % |
+| held-out (1,012 sentences) | **0.79 %** | 0.55 % | 0.34 % | 66.7 % |
+
+| gold set | reference | compatible | improved |
+|---|---|---|---|
+| words, dev (30) | 96.7 % | 100 % | 100 % |
+| words, test (30) | 96.7 % | 100 % | **100 %** |
+| normalise-only rows, held-out (17) | | | **15 / 17** |
+
+Speed, same machine and method as Indonesian: 28 µs per sentence at the median against 59 µs,
+**2.0×**.
+
 ### Bhojpuri and Maithili (improved mode against the Hindi-voice fallback)
 
 ```sh

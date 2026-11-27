@@ -213,6 +213,8 @@ languages! {
     Ms "ms" ["ms-my", "msa", "zsm", "may", "malay"] Latin, Some(concat!(include_str!("../lang/ms.lang"), "\n", include_str!("../lang/id-ms-words.lang")));
     /// Russian (espeak voice `ru`).
     Ru "ru" ["ru-ru", "rus", "russian"] Cyrillic, Some(include_str!("../lang/ru.lang"));
+    /// Swahili (espeak voice `sw`).
+    Sw "sw" ["sw-ke", "sw-tz", "sw-cd", "swa", "swh", "swahili", "kiswahili"] Latin, Some(include_str!("../lang/sw.lang"));
 }
 
 impl Lang {
@@ -944,6 +946,16 @@ impl Phonemizer {
                         .flatten()
                     {
                         items.extend(w.split_whitespace().map(norm::Item::word));
+                        continue;
+                    }
+                    // "5 km" said unit first where the language does so
+                    // (Swahili "kilomita tano").
+                    if let Some(unit) = chunks.get(ci + 1).filter(|u| {
+                        !compat && l.numbers.unit_before(&chunk.text, chunk.dot, &u.text)
+                    }) {
+                        items.extend(gnorm::expand(unit, &l.numbers, false, false, true, None));
+                        items.extend(gnorm::expand(chunk, &l.numbers, false, false, true, prev));
+                        skip_next = true;
                         continue;
                     }
                     items.extend(gnorm::expand(

@@ -1,0 +1,243 @@
+{
+ "language": "sw",
+ "reference": "espeak-ng 1.51 voice sw (library API)",
+ "set": "heldout",
+ "sentence_level": {
+  "sentences": 1012,
+  "reference_symbols": 160857,
+  "per": 0.007944944888938623,
+  "per_without_stress": 0.005511284318287576,
+  "exact_sentence": 0.6669960474308301,
+  "exact_sentence_without_stress": 0.7361660079051383,
+  "piper_shape_per": 0.00796077830550023,
+  "piper_shape_exact_sentence": 0.6590909090909091,
+  "word_count_mismatch_sentences": 166,
+  "errors_by_class": {
+   "stress": {
+    "count": 526,
+    "share": 0.41158059467918623,
+    "per_contribution": 0.0032699851420827193
+   },
+   "word-boundary": {
+    "count": 270,
+    "share": 0.2112676056338028,
+    "per_contribution": 0.0016785094835785822
+   },
+   "consonant": {
+    "count": 172,
+    "share": 0.13458528951486698,
+    "per_contribution": 0.0010692727080574673
+   },
+   "vowel": {
+    "count": 162,
+    "share": 0.1267605633802817,
+    "per_contribution": 0.0010071056901471494
+   },
+   "diacritic": {
+    "count": 90,
+    "share": 0.07042253521126761,
+    "per_contribution": 0.0005595031611928607
+   },
+   "other": {
+    "count": 58,
+    "share": 0.04538341158059468,
+    "per_contribution": 0.0003605687038798436
+   }
+  },
+  "top_confusions": [
+   {
+    "edit": "∅→ ",
+    "count": 227
+   },
+   {
+    "edit": "ˌ→ˈ",
+    "count": 225
+   },
+   {
+    "edit": "̩→∅",
+    "count": 90
+   },
+   {
+    "edit": "ˈ→∅",
+    "count": 86
+   },
+   {
+    "edit": "∅→ˈ",
+    "count": 74
+   },
+   {
+    "edit": " →∅",
+    "count": 43
+   },
+   {
+    "edit": "ˈ→ˌ",
+    "count": 41
+   },
+   {
+    "edit": "a→∅",
+    "count": 37
+   },
+   {
+    "edit": "∅→ˌ",
+    "count": 34
+   },
+   {
+    "edit": "ˌ→∅",
+    "count": 33
+   },
+   {
+    "edit": "n→∅",
+    "count": 26
+   },
+   {
+    "edit": "e→a",
+    "count": 24
+   },
+   {
+    "edit": "∅→a",
+    "count": 19
+   },
+   {
+    "edit": "e→∅",
+    "count": 18
+   },
+   {
+    "edit": "l→∅",
+    "count": 18
+   },
+   {
+    "edit": "ˌ→u",
+    "count": 17
+   },
+   {
+    "edit": "ː→ ",
+    "count": 17
+   },
+   {
+    "edit": "∅→ɡ",
+    "count": 16
+   },
+   {
+    "edit": "ʃ→t",
+    "count": 14
+   },
+   {
+    "edit": "∅→ŋ",
+    "count": 14
+   },
+   {
+    "edit": "a→e",
+    "count": 12
+   },
+   {
+    "edit": "s→∅",
+    "count": 11
+   },
+   {
+    "edit": "ʃ→∅",
+    "count": 9
+   },
+   {
+    "edit": "∅→e",
+    "count": 8
+   },
+   {
+    "edit": "∅→l",
+    "count": 8
+   }
+  ],
+  "word_error_by_class": {
+   "lexicon": {
+    "words": 17432,
+    "wrong": 218,
+    "rate": 0.012505736576411198
+   }
+  },
+  "by_subset": {
+   "with-digits": {
+    "sentences": 194,
+    "per": 0.02298109965635739,
+    "exact_sentence": 0.2422680412371134
+   },
+   "no-digits": {
+    "sentences": 818,
+    "per": 0.003413990890630941,
+    "exact_sentence": 0.7677261613691931
+   }
+  },
+  "examples_of_disagreement": [
+   {
+    "id": "flores-devtest-783",
+    "text": "Safari nyingi kwenye mwamba hufanywa mwaka mzima, na majeraha kutokana na sababu yoyote baina ya hizi katika mwamba ni nadra.",
+    "reference": "safˈari ɲˈiŋɡi kwˈeɲe mwˈamba hufˈaɲua mwˈaka mzˈima na mˌaɟerˈaha kˌutokˈana na sabˈabu jojˈote baˈina ja hˈizi katˌika mwˈamba ni nˈadra",
+    "uccharan": "safˈari ɲˈiŋɡi kwˈeɲe mwˈamba hˌufaɲˈua mwˈaka mzˈima na mˌaɟerˈaha kˌutokˈana na sabˈabu jojˈote baˈina ja hˈizi katˌika mwˈamba ni nˈadra"
+   },
+   {
+    "id": "flores-devtest-466",
+    "text": "Piramidi kuu iliundwa ili kumheshimu Firauni Khufu, na piramidi, makaburi na mahekalu mengine mengi madogo yalijengwa ili kuheshimu wake na wanafamilia wa Khufu.",
+    "reference": "pˌiramˈidi kˈuu ˌiliˈundwa ˌili kˌumheʃˈimu fˌiraˈuni khˈufu na pˌiramˈidi mˌakabˈuri na mˌahekˈalu meŋɡˈine mˈeŋɡi madˈoɡo jˌaliɟˈeŋɡwa ˌili kˌuheʃˈimu wˌake na wˌanafˌamilˈia wa khˈufu",
+    "uccharan": "pˌiramˈidi kˈuu ˌiliˈundwa ˌili kˌumheʃˈimu fˌiraˈuni xˈufu na pˌiramˈidi mˌakabˈuri na mˌahekˈalu meŋɡˈine mˈeŋɡi madˈoɡo jˌaliɟˈeŋɡwa ˌili kˌuheʃˈimu wˌake na wˌanafˌamilˈia wa xˈufu"
+   },
+   {
+    "id": "flores-devtest-276",
+    "text": "Wazungu wanne kwenye kundi la wanawake walishindwa kumaliza mbio zao, na 45 ya 117 walifeli na kushindwa kupata nafasi kwenye mbio hizo.",
+    "reference": "wazˈuŋɡu wˈanne kwˈeɲe kˈundi la wˌanawˈake wˌaliʃˈindwa kˌumalˈiza m̩bˈio zˈao na ˌarobaˈininatˈano ja mˌiamˈoɟa kˈuminasˈaba wˌalifˈeli na kuʃˈindwa kupˈata nafˈasi kwˈeɲe m̩bˈio hˈizo",
+    "uccharan": "wazˈuŋɡu wˈanne kwˈeɲe kˈundi la wˌanawˈake wˌaliʃˈindwa kˌumalˈiza mbˈio zˈao na ˌarobaˈininatˈano ja mˈia mˈoɟa kˈuminasˈaba wˌalifˈeli na kuʃˈindwa kupˈata nafˈasi kwˈeɲe mbˈio hˈizo"
+   },
+   {
+    "id": "flores-devtest-815",
+    "text": "Sera za kufuta zinatofautiana, lakini kufikia mwishoni mwa mwezi Machi sera nyingi za ughairi kwa sababu ya virusi vya korona hazifiki hadi Julai 2020, wakati Olimpiki ilikuwa imeratibiwa.",
+    "reference": "sˈera za kufˈuta zˌinatˌofaˌutiˈana lakˈini kˌufikˈia mwiʃˈoni ˌm̩wa mwˈezi mˈatʃi sˈera ɲˈiŋɡi za ˌuɣaˈiri kwa sabˈabu ja virˈusi vja korˈona hˌazifˈiki hˌadi ɟulˈai ˌelfumbˈili nˌa iʃirˈini wakˈati ˌolimpˈiki ˌilikˈuwa ˌimerˌatibˈiwa",
+    "uccharan": "sˈera za kufˈuta zˌinatˌofaˌutiˈana lakˈini kˌufikˈia mwiʃˈoni ˌm̩wa mwˈezi mˈatʃi sˈera ɲˈiŋɡi za ˌuɣaˈiri kwa sabˈabu ja virˈusi vja korˈona hˌazifˈiki hˌadi ɟulˈai ˈelfu mbˈili ˌiʃirˈini wakˈati ˌolimpˈiki ˌilikˈuwa ˌimerˌatibˈiwa"
+   },
+   {
+    "id": "flores-devtest-813",
+    "text": "Tokyo itakuwa mji wa kipekee wa Asia kuwahi kuwa mwenyeji wa Olimpiki mbili za kiangazi, kwani ilikuwa mwenyeji wa michezo hiyo mnamo 1964.",
+    "reference": "tˈokjo ˌitakˈuwa ˈm̩ɟi wa kˌipekˈee wa asˈia kuwˈahi kˌuwa mweɲˈeɟi wa ˌolimpˈiki mbˈili za kˌiaŋɡˈazi kwˈani ˌilikˈuwa mweɲˈeɟi wa mitʃˈezo hˈijo mnˈamo ˌelfumˈoɟa mˌiatˈisa sitˈininaˈn̩ne",
+    "uccharan": "tˈokjo ˌitakˈuwa ˈm̩ɟi wa kˌipekˈee wa asˈia kuwˈahi kˌuwa mweɲˈeɟi wa ˌolimpˈiki mbˈili za kˌiaŋɡˈazi kwˈani ˌilikˈuwa mweɲˈeɟi wa mitʃˈezo hˈijo mnˈamo ˈelfu mˈoɟa mˈia tˈisa sitˈininaˈn̩ne"
+   },
+   {
+    "id": "flores-devtest-743",
+    "text": "Kibali cha wima chini ya daraja ni mita 15. Ujenzi ulikamilika mnamo Agosti 2011, haikufunguliwa kwa trafiki hadi Machi 2017.",
+    "reference": "kibˈali tʃa wˈima tʃˈini ja darˈaɟa ni mˈita kˈuminatˈano uɟˈenzi ˌulikˌamilˈika mnˈamo aɡˈosti ˌelfumbˈili kˈuminamˈoɟa hˌaikˌufuŋɡulˈiwa kwa trafˈiki hˌadi mˈatʃi ˌelfumbˈili kˈuminasˈaba",
+    "uccharan": "kibˈali tʃa wˈima tʃˈini ja darˈaɟa ni mˈita kˈuminatˈano uɟˈenzi ˌulikˌamilˈika mnˈamo aɡˈosti ˈelfu mbˈili kˈuminamˈoɟa hˌaikˌufuŋɡulˈiwa kwa trafˈiki hˌadi mˈatʃi ˈelfu mbˈili kˈuminasˈaba"
+   },
+   {
+    "id": "flores-devtest-82",
+    "text": "Corps of Engineers cha Marekani kilikadiria kwamba inchi 6 za mvua huenda zikabomoa matuta ambayo yaliharibiwa awali.",
+    "reference": "kˈorps ˈof ˌeŋɡinˈeers tʃa mˌarekˈani kˌilikˌadirˈia kwˌamba iˈn̩tʃi sˈita za mvˈua huˈenda zˌikabomˈoa matˈuta ambˈajo jˌalihˌaribˈiwa awˈali",
+    "uccharan": "kˈorps ˈof ˌeŋɡinˈeers tʃa mˌarekˈani kˌilikˌadirˈia kwˌamba ˈintʃi sˈita za mvˈua huˈenda zˌikabomˈoa matˈuta ambˈajo jˌalihˌaribˈiwa awˈali"
+   },
+   {
+    "id": "flores-devtest-534",
+    "text": "Hili linaweza kufanywa kwa kutumia saa ya kengele isiyo na kelele kubwa sana ili kukufanya upate fahamu bila kukuamsha kabisa.",
+    "reference": "hˈili lˌinawˈeza kufˈaɲua kwa kˌutumˈia sˈaa ja keŋɡˈele isˈijo na kelˈele kˈubwa sˈana ˌili kˌukufˈaɲa upˈate fahˈamu bˌila kˌukuˈamʃa kabˈisa",
+    "uccharan": "hˈili lˌinawˈeza kˌufaɲˈua kwa kˌutumˈia sˈaa ja keŋɡˈele isˈijo na kelˈele kˈubwa sˈana ˌili kˌukufˈaɲa upˈate fahˈamu bˌila kˌukuˈamʃa kabˈisa"
+   },
+   {
+    "id": "flores-devtest-170",
+    "text": "Katika siku zake za mwanzo mwanzo, onyesho hilo liliwasilishwa tu kwenye wavuti ya muda mrefu ya redio ya intaneti ya TogiNet, wavuti iliyozingatia mazungumzo ya redioni.",
+    "reference": "katˌika sˈiku zˌake za mwˈanzo mwˈanzo oɲˈeʃo hˌilo lˌiliwˌasilˈiʃwa tu kwˈeɲe wavˈuti ja mˈuda mrˈefu ja redˈio ja ˌintanˈeti ja tˈoɡi nˈet wavˈuti ˌilijˌoziŋɡatˈia mˌazuŋɡˈumzo ja rˌediˈoni",
+    "uccharan": "katˌika sˈiku zˌake za mwˈanzo mwˈanzo oɲˈeʃo hˌilo lˌiliwˌasilˈiʃwa tu kwˈeɲe wavˈuti ja mˈuda mrˈefu ja redˈio ja ˌintanˈeti ja toɡˈinet wavˈuti ˌilijˌoziŋɡatˈia mˌazuŋɡˈumzo ja rˌediˈoni"
+   },
+   {
+    "id": "flores-devtest-68",
+    "text": "Rais wa Marekani George W. Bush alifika Singapori asubuhi ya Novemba 16, hivyo kuanza ziara ya Asia ya wiki moja.",
+    "reference": "rˈais wa mˌarekˈani ɡeˈorɡe dabˈalju bˈuʃ ˌalifˈika sˌiŋɡapˈori ˌasubˈuhi ja novˈemba kˈuminasˈita hˈivjo kuˈanza ziˈara ja asˈia ja wˈiki mˈoɟa",
+    "uccharan": "rˈais wa mˌarekˈani ɡeˈorɡe dˈabulju bˈuʃ ˌalifˈika sˌiŋɡapˈori ˌasubˈuhi ja novˈemba kˈuminasˈita hˈivjo kuˈanza ziˈara ja asˈia ja wˈiki mˈoɟa"
+   },
+   {
+    "id": "flores-devtest-6",
+    "text": "Aliunda kengele ya mlango ya Wi-Fi, alisema.",
+    "reference": "ˌaliˈunda keŋɡˈele ja mlˈaŋɡo ja wˈifi ˌalisˈema",
+    "uccharan": "ˌaliˈunda keŋɡˈele ja mlˈaŋɡo ja wˈifˈi ˌalisˈema"
+   },
+   {
+    "id": "flores-devtest-531",
+    "text": "Kwa kulinganisha, vyakula vya wanyama (siafu, mchwa, mayai) si kwamba vinameng’enywa kwa urahisi tu, lakini pia hutoa protini zenye kiwango kikubwa ambazo zina asidi muhimu za amino.",
+    "reference": "kwa kˌuliŋɡanˈiʃa vjakˈula vja waɲˈama siˈafu ˈm̩tʃwa majˈai si kwˌamba vˌinameŋˈeɲua kwa ˌurahˈisi tˈu lakˈini pˈia hutˈoa protˈini zˌeɲe kiwˈaŋɡo kikˈubwa ambˈazo zˈina asˈidi muhˈimu za amˈino",
+    "uccharan": "kwa kˌuliŋɡanˈiʃa vjakˈula vja waɲˈama siˈafu ˈm̩tʃwa majˈai si kwˌamba vˌinamˌeŋeɲˈua kwa ˌurahˈisi tu lakˈini pˈia hutˈoa protˈini zˌeɲe kiwˈaŋɡo kikˈubwa ambˈazo zˈina asˈidi muhˈimu za amˈino"
+   }
+  ]
+ }
+}

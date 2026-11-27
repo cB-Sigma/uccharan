@@ -80,6 +80,9 @@ const GROUPS = [
     ["id", "Indonesian · Bahasa Indonesia", ["Harganya Rp 15.000 pada tanggal 17/08/2024 pukul 10.30."]],
     ["ms", "Malay · Bahasa Melayu", ["Harganya RM12.50 pada 31/08/2024, pukul 10.30 pagi."]],
   ]],
+  ["African", [
+    ["sw", "Swahili · Kiswahili", ["Mkutano utaanza saa 9:30 tarehe 17/08/2024; tiketi ni KSh 1,500."]],
+  ]],
 ];
 const LANGS = new Map();
 for (const [group, langs] of GROUPS) {

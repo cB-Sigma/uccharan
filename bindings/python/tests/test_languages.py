@@ -122,3 +122,12 @@ def test_russian():
     assert uccharan.normalize("21 ₽", "ru").text == "двадцать один рубль"
     assert uccharan.normalize("5 мая 2024 года", "ru").text == "пятое мая две тысячи двадцать четвертого года"
     assert uccharan.normalize("т.е. всё", "ru").text == "то есть всё"
+
+
+def test_swahili():
+    # Penultimate stress, syllabic m, Swahili time, shillings before the amount.
+    assert "sw" in uccharan.LANGUAGES
+    assert uccharan.phonemize("mtu", lang="sw") == "ˈm̩tu"
+    assert uccharan.phonemize("mtoto", lang="swahili", improved=True) == "m̩tˈoto"
+    assert uccharan.normalize("9:30", "sw").text == "saa tatu na nusu"
+    assert uccharan.normalize("KSh 1,500", "sw").text == "shilingi elfu moja mia tano"

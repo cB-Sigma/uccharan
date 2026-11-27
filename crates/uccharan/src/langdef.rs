@@ -434,6 +434,10 @@ pub struct Numbers {
     /// letters as written); each code stands for a private-use sign in
     /// `currency`, and the `currency-…` lines name it by its code.
     pub codes: Vec<(String, char)>,
+    /// `unit-first yes`: a number followed by an abbreviation of
+    /// `[abbreviations]` ("5 km") is said abbreviation first (Swahili
+    /// "kilomita tano"), in improved and normalise-only mode.
+    pub unit_first: bool,
     /// `currency-before yes`: the word of a currency written before the
     /// amount stays before it in improved mode (Swahili "shilingi mia tano").
     pub currency_before: bool,
@@ -613,6 +617,7 @@ impl Numbers {
                     n.ordinal_prefix_words.insert(m, v.trim().to_string());
                 }
                 "currency-before" => n.currency_before = v.trim() == "yes",
+                "unit-first" => n.unit_first = v.trim() == "yes",
                 "and-below-ten" => n.and_unit = Some(v.trim().to_string()),
                 "currency-plural" | "currency-many" | "currency-singular" => {
                     if let Some((sign, rest)) = words.split_first() {
@@ -945,6 +950,18 @@ impl Numbers {
                 .unwrap_or(rest);
             Some(format!("{c}{rest}"))
         })
+    }
+
+    /// True when the number `text` (with `dot`, a full stop after it) and
+    /// the abbreviation `unit` after it are said unit first (`unit-first`).
+    pub fn unit_before(&self, text: &str, dot: bool, unit: &str) -> bool {
+        self.unit_first
+            && !dot
+            && text.starts_with(|c: char| c.is_ascii_digit())
+            && text
+                .chars()
+                .all(|c| c.is_ascii_digit() || matches!(c, ',' | '.'))
+            && self.abbreviation(unit).is_some()
     }
 
     /// True when `text` is a currency code (with or without a full stop).

@@ -1,0 +1,42 @@
+# Swahili (standard Swahili of Kenya and Tanzania): improved-mode gold set, test split.
+# Written by hand before any improved-mode work on the language was measured on
+# it; the dev/test split was fixed when the file was written. Test rows are
+# scored once per change of the language and never used to adjust rules.
+# Sources (standard descriptions; no phonemizer):
+#   Wikipedia, "Swahili phonology" and "Help:IPA/Swahili"; Polomé (1967), Swahili Language Handbook; Mohammed (2001), Modern Swahili Grammar, ch. 1
+# Notation: stress on the penult; a syllabic m or n (mtu, nchi) is a syllable of its own; ch sh ny ng' dh th gh are tʃ ʃ ɲ ŋ ð θ ɣ; ng is ŋɡ; j is dʒ (ɟ accepted); vowels a e i o u.
+# check=ipa: segments must equal one expected form after notational
+# normalisation (stress marks, tie bars, non-syllabic and syllabic marks
+# removed; a long consonant written with ː counts as double); the primary
+# stress must fall on the same vowel. Alternatives are separated by |.
+# id	word	expected
+sw-t01	rais	rˈais
+sw-t02	mwalimu	mwalˈimu
+sw-t03	mzee	m̩zˈee
+sw-t04	serikali	serikˈali
+sw-t05	chai	tʃˈai
+sw-t06	shamba	ʃˈamba
+sw-t07	ng'ambo	ŋˈambo
+sw-t08	nyama	ɲˈama
+sw-t09	dhambi	ðˈambi
+sw-t10	themanini	θemanˈini
+sw-t11	ghorofa	ɣorˈofa
+sw-t12	kesho	kˈeʃo
+sw-t13	mbwa	ˈm̩bwa
+sw-t14	nane	nˈane
+sw-t15	elfu	ˈelfu
+sw-t16	mia	mˈia
+sw-t17	kwanza	kwˈanza
+sw-t18	pili	pˈili
+sw-t19	jioni	dʒiˈoni|ɟiˈoni
+sw-t20	asubuhi	asubˈuhi
+sw-t21	usiku	usˈiku
+sw-t22	mchana	m̩tʃˈana
+sw-t23	Tanzania	tanzanˈia
+sw-t24	Kenya	kˈeɲa
+sw-t25	nguo	ŋɡˈuo
+sw-t26	ndizi	ndˈizi
+sw-t27	baba	bˈaba
+sw-t28	mama	mˈama
+sw-t29	kuku	kˈuku
+sw-t30	pesa	pˈesa

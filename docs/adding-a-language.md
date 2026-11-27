@@ -251,6 +251,9 @@ currency-code Rp rupiah     ; a currency written with letters before the amount 
                             ; amount; compatible mode reads the letters as written
 currency-before yes         ; improved mode keeps a currency word before the amount
                             ; (Swahili "shilingi mia tano")
+unit-first yes              ; improved and normalise-only mode say a unit of
+                            ; [abbreviations] before the number written before it
+                            ; (Swahili "5 km" kilomita tano)
 ordinal-prefix ke- ke       ; "ke-3": the word glued to the number (Indonesian ketiga);
 ordinal-prefix1 pertama     ; … or the words given for one value
 and-below-ten na            ; a word between a hundred or more and a one-digit rest
