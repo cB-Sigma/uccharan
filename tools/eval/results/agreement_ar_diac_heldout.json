@@ -1,0 +1,238 @@
+{
+ "language": "ar",
+ "reference": "espeak-ng 1.51 voice ar (library API)",
+ "set": "diac_heldout",
+ "sentence_level": {
+  "sentences": 1000,
+  "reference_symbols": 79191,
+  "per": 0.004899546665656451,
+  "per_without_stress": 0.0032549837250813746,
+  "exact_sentence": 0.816,
+  "exact_sentence_without_stress": 0.845,
+  "piper_shape_per": 0.004899546665656451,
+  "piper_shape_exact_sentence": 0.816,
+  "word_count_mismatch_sentences": 0,
+  "errors_by_class": {
+   "stress": {
+    "count": 176,
+    "share": 0.4536082474226804,
+    "per_contribution": 0.0022224747761740602
+   },
+   "consonant": {
+    "count": 127,
+    "share": 0.327319587628866,
+    "per_contribution": 0.0016037175941710548
+   },
+   "vowel": {
+    "count": 33,
+    "share": 0.08505154639175258,
+    "per_contribution": 0.0004167140205326363
+   },
+   "other": {
+    "count": 25,
+    "share": 0.06443298969072164,
+    "per_contribution": 0.0003156924397974517
+   },
+   "length": {
+    "count": 20,
+    "share": 0.05154639175257732,
+    "per_contribution": 0.0002525539518379614
+   },
+   "diacritic": {
+    "count": 7,
+    "share": 0.01804123711340206,
+    "per_contribution": 8.839388314328648e-05
+   }
+  },
+  "top_confusions": [
+   {
+    "edit": "ˌ→∅",
+    "count": 40
+   },
+   {
+    "edit": "∅→ˌ",
+    "count": 30
+   },
+   {
+    "edit": "∅→ˈ",
+    "count": 28
+   },
+   {
+    "edit": "ˈ→ˌ",
+    "count": 26
+   },
+   {
+    "edit": "∅→n",
+    "count": 22
+   },
+   {
+    "edit": "ˈ→∅",
+    "count": 21
+   },
+   {
+    "edit": ".→∅",
+    "count": 17
+   },
+   {
+    "edit": "ː→∅",
+    "count": 17
+   },
+   {
+    "edit": "∅→s",
+    "count": 16
+   },
+   {
+    "edit": "a→∅",
+    "count": 14
+   },
+   {
+    "edit": "∅→.",
+    "count": 11
+   },
+   {
+    "edit": "m→n",
+    "count": 11
+   },
+   {
+    "edit": "∅→t",
+    "count": 11
+   },
+   {
+    "edit": "∅→θ",
+    "count": 9
+   },
+   {
+    "edit": "∅→r",
+    "count": 8
+   },
+   {
+    "edit": "∅→a",
+    "count": 8
+   },
+   {
+    "edit": "∅→̪",
+    "count": 7
+   },
+   {
+    "edit": "∅→l",
+    "count": 5
+   },
+   {
+    "edit": "a→l",
+    "count": 5
+   },
+   {
+    "edit": "i→∅",
+    "count": 5
+   },
+   {
+    "edit": "∅→d",
+    "count": 5
+   },
+   {
+    "edit": "i→j",
+    "count": 4
+   },
+   {
+    "edit": "∅→ð",
+    "count": 4
+   },
+   {
+    "edit": "ː→t",
+    "count": 4
+   },
+   {
+    "edit": "ˈ→ː",
+    "count": 4
+   }
+  ],
+  "word_error_by_class": {
+   "lexicon": {
+    "words": 7987,
+    "wrong": 222,
+    "rate": 0.027795167146613245
+   }
+  },
+  "by_subset": {
+   "no-digits": {
+    "sentences": 1000,
+    "per": 0.004899546665656451,
+    "exact_sentence": 0.816
+   }
+  },
+  "examples_of_disagreement": [
+   {
+    "id": "clartts-ch_09_arabic_tts_dataset_582",
+    "text": "لِلصُّورَةِ وَالْحَرَكَاتِ حَدَثَتْ رُتْبَةٌ ثَامِنَةٌ وَهِيَ الْعِشْقُ",
+    "reference": "lis̪ːˈu.ːratˌi walħarˈakaːtˌi ħˈadaθˌat rˈutbatˌun θaːmˈinatˌun wˈahiːˌa alʕˈiʃqu",
+    "uccharan": "lis̪s̪ːˈu.ːratˌi walħarˈakaːtˌi ħˈadaθˌat rˈutbatˌun θaːmˈinatˌun wˈahiːˌa alʕˈiʃqu"
+   },
+   {
+    "id": "clartts-ch_12_arabic_tts_dataset_353",
+    "text": "وَصَرَفْته فِي نَّوَالِ وَشَرُّ الْأَمْوَالِ مَا أَخَذْته مِنْ الْحَرَامِ",
+    "reference": "wˈas̪a.rˌafth fiːn naˈuaːlˌi wˈaʃarrˌu alʔˈamwaːlˌi mˈaː ʔˈaχaðth mˈin alħˈaraːmˌi",
+    "uccharan": "wˈas̪a.rˌafth fiː nnaˈuaːlˌi wˈaʃarrˌu alʔˈamwaːlˌi mˈaː ʔˈaχaðth mˈin alħˈaraːmˌi"
+   },
+   {
+    "id": "clartts-ch_05_arabic_tts_dataset_436",
+    "text": "الْعُمْرُ يَنْقُصُ وَالذُّنُوبُ تَزِيدُ",
+    "reference": "alʕˈumru jˈanqus̪ˌu. waððˈunuːbˌu tˈaziːdˌu",
+    "uccharan": "alʕˈumru jˈanqus̪ˌu. waðððˈunuːbˌu tˈaziːdˌu"
+   },
+   {
+    "id": "clartts-ch_05_arabic_tts_dataset_580",
+    "text": "أَمَلَ الْآمِلِ تَعْجَلُ بِالذَّنْبِ لِمَا تَشْتَهِي وَتَأْمُلُ التَّوْبَةَ",
+    "reference": "ʔˈamalˌa alʔˈaːmilˌi tˈaʕdʒalˌu biaːððˈambi limˌaː tˈaʃtahˌiː watˈaʔmulˌu ʔattːaˈubatˌa",
+    "uccharan": "ʔˈamalˌa alʔˈaːmilˌi tˈaʕdʒalˌu biaːðððˈanbi limˌaː tˈaʃtahˌiː watˈaʔmulˌu ʔattːaˈubatˌa"
+   },
+   {
+    "id": "clartts-ch_02_arabic_tts_dataset_516",
+    "text": "وَلَوْ اعْتَرَفَ لَزِمَتْهُ الْحُجَّةُ وَالْإِمْسَاكُ إذْعَانٌ وَالسُّكُوتُ رِضًى",
+    "reference": "wˈalaˌu aʕtˈarafˌa lazˌimathˌu alħˈudʒːatˌu walʔˈimsaːkˌu ʔðʕˈaːnun wassˈukuːtˌu rˈidˤa",
+    "uccharan": "wˈalaˌu aʕtˈarafˌa lazˌimathˌu alħˈudʒːatˌu walʔˈimsaːkˌu ʔðʕˈaːnun wasssˈukuːtˌu rˈidˤa."
+   },
+   {
+    "id": "clartts-ch_09_arabic_tts_dataset_270",
+    "text": "وَقَدْ يَصِيرُ لِلصِّهْرِ بَيْنَ الِاثْنَيْنِ أُلْفَةٌ بَيْنَ الْقَبِيلَتَيْنِ",
+    "reference": "wˈaqad jˈas̪i.ːrˌu lis̪ːˈi.hri baˌina alˌiaːθnˈainˌi ʔˈulfatˌun baˌina alqˌabiːlatˈainˌi",
+    "uccharan": "wˈaqad jˈas̪i.ːrˌu lis̪s̪ːˈi.hri baˌina alˌiaːθnˈainˌi ʔˈulfatˌun baˌina alqˌabiːlatˈainˌi"
+   },
+   {
+    "id": "clartts-ch_19_arabic_tts_dataset_100",
+    "text": "الْكَمَالُ فِي ثَلَاثَةٍ الْعِفَّةُ فِي الدِّينِ وَالصَّبْرُ عَلَى النَّوَائِبِ",
+    "reference": "alkˈamaːlˌu fiː θalˈaːθatˌin alʕˈiffatˌu fiː ʔaddːˈiːni was̪ːˈa.bru ʕˈalaː ʔannnˌauˈaːʔibˌi",
+    "uccharan": "alkˈamaːlˌu fiː θalˈaːθatˌin alʕˈiffatˌu fiː ʔaddːˈiːni was̪s̪ːˈa.bru ʕˈalaː ʔannnˌauˈaːʔibˌi"
+   },
+   {
+    "id": "clartts-ch_18_arabic_tts_dataset_562",
+    "text": "وَالصَّادُّ عَنْ ذَلِكَ أَنْ يَرَى آثَارَ اللَّهِ تَعَالَى فِي الظَّالِمِينَ",
+    "reference": "was̪ːˈa.ːdːu ʕˈan ðˈalikˌa ʔˈan jˈaraː ʔˈaːθaːrˌa ʔalllˈahi tˈaʕaːlˌaː fiː ʔaððða.ːlˈimiːnˌa",
+    "uccharan": "was̪s̪ːˈa.ːdːu ʕˈan ðˈalikˌa ʔˈan jˈaraː ʔˈaːθaːrˌa ʔalllˈahi tˈaʕaːlˌaː fiː ʔaððða.ːlˈimiːnˌa"
+   },
+   {
+    "id": "clartts-ch_05_arabic_tts_dataset_357",
+    "text": "وَأَيَّدَ بِهِ زَوَاجِرَهُ مِنْ الْأَمْرِ بِالْمَعْرُوفِ وَالنَّهْيِ عَنْ الْمُنْكَرِ",
+    "reference": "wˌaʔaˈiːadˌa bihˌi zˌauaːdʒˈirahˌu mˈin alʔˈamri biˌaːlmaʕrˌuːfi wannˈahjiː ʕˈan almˈunkarˌi",
+    "uccharan": "wˌaʔaˈiːadˌa bihˌi zˌauaːdʒˈirahˌu mˈin alʔˈamri biˌaːlmaʕrˌuːfi wannnˈahji ʕˈan almˈunkarˌi"
+   },
+   {
+    "id": "clartts-ch_04_arabic_tts_dataset_340",
+    "text": "قَالَ قَالَ رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ إنَّ لِلَّهِ عِبَادًا يَعْرِفُونَ النَّاسَ بِالتَّوَسُّمِ",
+    "reference": "qˈaːla qˈaːla rˈasuːlˌu ʔalllˈahi s̪ˈa.llaː ʔalllˈahu ʕalˈaihˌi wasˈallamˌa ʔnnˈa lillˌahi ʕˈibaːdˌan jaʕrˈifuːnˌa ʔannnˈaːsa biaːtːˈauˌassumˌi",
+    "uccharan": "qˈaːla qˈaːla rˈasuːlˌu ʔalllˈahi s̪ˈa.llaː ʔalllˈahu ʕalˈaihˌi wasˈallamˌa ʔnnˈa lillˌahi ʕˈibaːdˌan jaʕrˈifuːnˌa ʔannnˈaːsa biaːttːˌauˈassumˌi"
+   },
+   {
+    "id": "clartts-ch_18_arabic_tts_dataset_611",
+    "text": "بَيْنَ الْكَافِ وَالنُّون نِهَايَةٌ الْمُقْطَع",
+    "reference": "baˌina alkˈaːfi wannˈuːn nihˈaːjatˌun almˈuqt̪a.ʕ",
+    "uccharan": "baˌina alkˈaːfi wannnˈuːn nihˈaːjatˌun almˈuqt̪a.ʕ"
+   },
+   {
+    "id": "clartts-ch_06_arabic_tts_dataset_539",
+    "text": "وَقِيلَ لِزَاهِدٍ مَا لَك تَمْشِي عَلَى الْعَصَا وَلَسْت بِكَبِيرٍ وَلَا مَرِيضٍ",
+    "reference": "wˈaqiːlˌa lizˈaːhidˌin mˈaː lakˌa tˈamʃiː ʕˈalaː alʕˈas̪a.ː wˈalast bikˌabiːrˌin wˈalaː mˈariːdˤˌin",
+    "uccharan": "wˈaqiːlˌa lizˌaːhidˌin mˈaː lakˌa tˈamʃiː ʕˈalaː alʕˈas̪a.ː wˈalast bikˌabiːrˌin wˈalaː mˈariːdˤˌi.n"
+   }
+  ]
+ }
+}

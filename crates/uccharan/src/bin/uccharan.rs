@@ -18,6 +18,9 @@
 //! language (`aap kaise ho` → `आप कैसे हो`) and `-p native-json` adds spans and
 //! alternatives; `--pack xlit-hi.ucd` loads the language's transliteration
 //! pack and `--translit-options JSON` sets the options.
+//! `-p diacritised` prints each line with its short-vowel marks restored by
+//! the diacritisation model given with `--pack diac-ar.ucd` (cargo feature
+//! `models`).
 //! `--match-terms FILE` corrects each line against a vocabulary (a word list,
 //! a JSON array of terms, or one term per line) by sound and prints one JSON
 //! object per line with the new text, the changes and the candidates;
@@ -123,7 +126,7 @@ fn main() {
             }
             "-h" | "--help" => {
                 println!(
-                    "usage: uccharan [-l en-us|en-gb|hi] [-p espeak-ipa|piper|kokoro|kitten|matcha|sherpa-onnx]\n                [--normalize natural|espeak|off] [--improved] [--hinglish] [--no-punctuation]\n                [--ids [--voice-config FILE]] [--threads N] [--misaki DIR] [--pack FILE.ucd]... [TEXT...]\n                [--packs] [--download NAME...]\n                [--match-terms FILE [--match-options JSON] [--index-options JSON] [--match-stats]]\n                [-p native|native-json --pack xlit-LANG.ucd [--translit-options JSON]]\n\nReads lines from standard input when no TEXT is given."
+                    "usage: uccharan [-l en-us|en-gb|hi] [-p espeak-ipa|piper|kokoro|kitten|matcha|sherpa-onnx]\n                [--normalize natural|espeak|off] [--improved] [--hinglish] [--no-punctuation]\n                [--ids [--voice-config FILE]] [--threads N] [--misaki DIR] [--pack FILE.ucd]... [TEXT...]\n                [--packs] [--download NAME...]\n                [--match-terms FILE [--match-options JSON] [--index-options JSON] [--match-stats]]\n                [-p native|native-json --pack xlit-LANG.ucd [--translit-options JSON]]\n                [-p diacritised --pack diac-LANG.ucd]\n\nReads lines from standard input when no TEXT is given."
                 );
                 return;
             }
@@ -235,6 +238,32 @@ fn main() {
                 n.to_json(line)
             };
             let _ = writeln!(out, "{s}");
+        }
+        return;
+    }
+    if prof == "diacritised" {
+        let p = Phonemizer::empty();
+        for f in &packs {
+            let bytes = std::fs::read(f).unwrap_or_else(|e| die(&format!("{f}: {e}")));
+            p.load_pack(bytes)
+                .unwrap_or_else(|e| die(&format!("{f}: {e}")));
+        }
+        if !p.has_diacritiser(lang) {
+            die(&format!(
+                "-p diacritised: give the diacritisation pack of {} with --pack",
+                lang.tag()
+            ));
+        }
+        let lines: Vec<String> = if texts.is_empty() {
+            stdin_lines()
+                .collect::<Result<_, _>>()
+                .unwrap_or_else(|e| die(&e))
+        } else {
+            texts.clone()
+        };
+        let mut out = std::io::BufWriter::new(std::io::stdout().lock());
+        for line in &lines {
+            let _ = writeln!(out, "{}", p.diacritise(line, lang).unwrap_or_default());
         }
         return;
     }

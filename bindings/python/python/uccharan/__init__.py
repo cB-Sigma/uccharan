@@ -25,11 +25,11 @@ from .packs import PackError
 
 __version__: str = _native.__version__
 
-Lang = Literal["en-us", "en-gb", "hi", "bn", "mr", "te", "ne", "kn", "ta", "ml", "as", "gu", "bho", "mai", "pa", "or", "kok", "si", "sa", "ur", "sd", "mag", "doi", "brx", "sat", "mni", "ks", "fa", "es", "de", "nl", "fr", "it", "pt-br", "pt", "pl", "tr", "cs", "sv", "ca", "ro", "hu", "fi", "nb", "da", "fr-be", "fr-ch", "el", "id", "ms", "sw", "ru"]
+Lang = Literal["en-us", "en-gb", "hi", "bn", "mr", "te", "ne", "kn", "ta", "ml", "as", "gu", "bho", "mai", "pa", "or", "kok", "si", "sa", "ur", "sd", "mag", "doi", "brx", "sat", "mni", "ks", "fa", "es", "de", "nl", "fr", "it", "pt-br", "pt", "pl", "tr", "cs", "sv", "ca", "ro", "hu", "fi", "nb", "da", "fr-be", "fr-ch", "el", "id", "ms", "sw", "ru", "ar"]
 Profile = Literal["espeak-ipa", "piper", "kokoro", "kitten", "matcha", "sherpa-onnx"]
 NormalizeMode = Literal["natural", "espeak", "off"]
 
-LANGUAGES: tuple[str, ...] = ("en-us", "en-gb", "hi", "bn", "mr", "te", "ne", "kn", "ta", "ml", "as", "gu", "bho", "mai", "pa", "or", "kok", "si", "sa", "ur", "sd", "mag", "doi", "brx", "sat", "mni", "ks", "fa", "es", "de", "nl", "fr", "it", "pt-br", "pt", "pl", "tr", "cs", "sv", "ca", "ro", "hu", "fi", "nb", "da", "fr-be", "fr-ch", "el", "id", "ms", "sw", "ru")
+LANGUAGES: tuple[str, ...] = ("en-us", "en-gb", "hi", "bn", "mr", "te", "ne", "kn", "ta", "ml", "as", "gu", "bho", "mai", "pa", "or", "kok", "si", "sa", "ur", "sd", "mag", "doi", "brx", "sat", "mni", "ks", "fa", "es", "de", "nl", "fr", "it", "pt-br", "pt", "pl", "tr", "cs", "sv", "ca", "ro", "hu", "fi", "nb", "da", "fr-be", "fr-ch", "el", "id", "ms", "sw", "ru", "ar")
 PROFILES: tuple[str, ...] = ("espeak-ipa", "piper", "kokoro", "kitten", "matcha", "sherpa-onnx")
 
 __all__ = [
@@ -40,6 +40,7 @@ __all__ = [
     "__version__",
     "analyze",
     "codepoints",
+    "diacritise",
     "has_misaki",
     "kitten_ids",
     "load_misaki",
@@ -84,6 +85,18 @@ def load_pack(name_or_path: Union[str, "os.PathLike[str]"]) -> str:
         return _native.load_pack(_packs.fetch(name))
     with open(name, "rb") as fh:
         return _native.load_pack(fh.read())
+
+
+def diacritise(text: str, lang: str = "ar") -> str:
+    """``text`` with its short-vowel marks restored by the diacritisation
+    model of ``lang`` (Arabic: the ``diac-ar`` pack, loaded with
+    ``load_pack("diac-ar")``). Marks already written are kept. Raises
+    ``ValueError`` when no model is loaded for the language. Without the
+    model, Arabic is read with its rule layer alone."""
+    out = _native.diacritise(text, lang)
+    if out is None:
+        raise ValueError(f"no diacritisation model is loaded for {lang!r}: call load_pack('diac-{lang}') first")
+    return out
 
 
 class Word(NamedTuple):

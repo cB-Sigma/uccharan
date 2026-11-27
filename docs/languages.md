@@ -1,7 +1,7 @@
 # Languages
 
-uccharan phonemises 50 language tags. English (US and British) and Hindi have hand-built front
-ends with their own lexicons; the others run on two shared engines, one for Brahmic and
+uccharan phonemises 51 language tags. English (US and British) and Hindi have hand-built front
+ends with their own lexicons, and Arabic has its own reader; the others run on two shared engines, one for Brahmic and
 Perso-Arabic scripts and one for alphabets (Latin-script languages, Greek, and Russian in
 Cyrillic), each driven by a short language file of letters, rewrite rules, exceptions and number
 words (`crates/uccharan/lang/*.lang`; see [adding-a-language.md](adding-a-language.md)).
@@ -77,6 +77,8 @@ Runs on that machine differ by about ±10 %.
 | Malay | `ms` | `ms` ♢ | FLORES-200, 1,012 sentences | 2.97 % | 2.09 % | 1.8× ♢ | none |
 | Russian ⁂ | `ru` | `ru` | Tatoeba, 2,000 sentences | 5.69 % (1.59 % with the stress pack) | 5.65 % (1.57 %) | 2.1× (1.7×) | Piper `ru_RU` (4: denis, dmitri, irina, ruslan) |
 | Swahili | `sw` | `sw` ♢ | FLORES-200, 1,012 sentences | 0.79 % | 0.34 % | 2.0× ♢ | Piper `sw_CD` (1) |
+| Arabic (Modern Standard), fully marked text | `ar` | `ar` ✧ | ClArTTS, 1,000 sentences | 0.49 % | 0.49 % | 2.6× ✧ | Piper `ar_JO` (kareem, 2) |
+| Arabic, text as written (mostly unmarked) | `ar` | `ar` ✧ | Tatoeba, 2,000 sentences | 31.0 % ✧ | 31.1 % | 2.6× ✧ | |
 
 ‖ Greek was measured against espeak-ng **1.51** (the system library of a shared 4-vCPU Linux
 container), not 1.52.0 as the other rows, with the letter rules alone (Greek has no word table).
@@ -141,6 +143,18 @@ FLORES text, against 4.0× in the table.
 pack `stress-ru` (CC BY-SA 4.0, Wiktionary). Speed measured on a shared 4-vCPU Linux VM
 ([`compare_ru_linux.json`](../tools/bench/results/compare_ru_linux.json)), throughput on one
 thread; see the notes below and [evaluation.md](evaluation.md#russian).
+
+✧ Arabic is usually written without its short vowels, and espeak-ng reads a word it does not
+know without them (ذهبت: ðhbt): the 31.0 % on text as written is mostly vowels uccharan's rule
+layer adds and espeak-ng leaves out. That reading is not what the Arabic voices were trained on:
+the Piper `ar_JO` voices learned espeak-ng's reading of fully marked text (their transcripts are
+marked, and Piper marks unmarked text with libtashkeel before espeak-ng reads it). Against that
+reference, the 1,000 held-out ClArTTS sentences with their marks removed are read at 26.3 % PER by
+the rule layer and 9.4 % with the optional `diac-ar` model pack; espeak-ng's own reading of the
+unmarked sentences is 36.2 % from it. Speed: 8.5 µs against 22.5 µs per sentence (p50, 2,000
+Tatoeba sentences, espeak-ng 1.51 on a shared 4-vCPU Linux machine,
+[`compare_ar_linux.json`](../tools/bench/results/compare_ar_linux.json)); the model pack adds
+about 11 ms per sentence of 40 letters.
 
 How to read it:
 
@@ -958,3 +972,86 @@ Apart from the Wiktionary items, the gold sets encode the grammars' descriptions
 us, so they show that improved mode implements them, not that a native speaker would accept every
 form; items to check with a native speaker are listed in
 [docs/bhojpuri-maithili-review.md](bhojpuri-maithili-review.md).
+
+### Arabic
+
+**Arabic** (`ar`, also `ara`, `arb`, `ar-sa`, `arabic`; espeak voice `ar`) is Modern Standard
+Arabic in the Arabic script, with or without its short-vowel marks (harakat). It has its own front
+end, `crates/uccharan/src/ar/`, written from Ryding's *A Reference Grammar of Modern Standard
+Arabic* (2005) and Holes's *Modern Arabic* (2004); espeak-ng was only run as a black box to
+measure agreement and to see which habits compatible mode must keep. The Perso-Arabic handling of
+Urdu, Sindhi and Kashmiri is shared where it applies (script detection, Arabic-Indic and Extended
+Arabic-Indic digits, the Arabic comma, semicolon and question mark); Persian and Urdu letter forms
+(ی ک ہ) are read as their Arabic letters.
+
+The reading has two layers:
+
+1. **Marks.** Written marks are kept: fatha, kasra, damma, the three tanwin, shadda (before or
+   after the vowel), sukun, the superscript alif (هٰذَا), alif wasla (ٱ), hamza and madda as
+   combining marks, presentation forms and the ﷲ ligature. A word missing marks gets them from a
+   list of about 480 frequent words (pronouns, prepositions, particles, frequent verbs and nouns,
+   months and days; `ar/words.txt`), then from rules: the article ال after و ف ب ك and لل, the lam
+   assimilated to a sun letter (الشمس ʔaʃʃams) or kept with sukun before a moon letter; ا و ي ى
+   as long vowels and the consonant before them as their onset, و and ي as diphthongs after a
+   written fatha; hamza seats (إ i, أ a); ta marbuta (-a); tanwin with its alif; the plural و with
+   its silent alif (كتبوا); a word-initial alif before two consonants as wasla with i (استخدام);
+   and for the consonants left, syllables of the shape CV(C) with the vowel a, a final consonant
+   without a vowel, CaCaC for a three-consonant word without the article (كتب katab), CaCC with it
+   (الشمس), CaːCiC after a long a (طالب ṭaːlib). The optional `diac-ar` model pack replaces the
+   rules for whole sentences: `uccharan.load_pack("diac-ar")` (Python), `--pack diac-ar.ucd`
+   (command line, cargo feature `models`); see [architecture.md](architecture.md#model-packs).
+2. **Reading.** Improved mode reads Modern Standard Arabic: emphatic consonants with ˤ, ج dʒ, خ x;
+   **pausal forms** at the end of a clause (the final short vowel and the tanwin are not said, -an
+   written with alif or alif maqsura is -aː, ta marbuta is -a: كِتَابٌ kitaːb, مَدْرَسَةٌ madrasa);
+   **wasla** inside a clause (فِي الْبَيْتِ fiː lbajt); stress on a final superheavy syllable, else
+   a heavy penult, else the antepenult, never on the article or a prefix. Compatible mode reads what
+   espeak-ng's Arabic voice says for marked text, because that is what the voices learned: a letter
+   without a mark has no vowel (a final ك without one is -ka), no pausal forms, the article said
+   `ʔal` unless its lam carries sukun (then `al`), the lam written as a copy of the sun letter
+   (التَّمْر ʔattːamr), long consonants written with ː for stops and doubled for the others, a
+   diphthong as two vowels (يَوْمٌ jaumun), a vowel after ص ض ط ظ followed by `.`, the antepenult
+   stressed with secondary stress two syllables away, and words written with ف ب ل ك س first
+   read as prefix and rest, with secondary stress only unless the clause has no other stress.
+   Unmarked words in compatible mode are completed by the same rule layer (or the model pack)
+   and then read the same way, which is what a Piper Arabic voice hears.
+
+**Voices.** bolo's catalogue has one phoneme-input Arabic voice, Piper `ar_JO-kareem` (`low` and
+`medium`; espeak voice `ar`, the standard Piper symbol table of 159 symbols, which covers every
+symbol uccharan writes for Arabic). Its training transcripts (github.com/AliMokhammad/arabicttstrain)
+are fully marked, shadda before the vowel, and Piper's own runtime marks unmarked text with
+libtashkeel before espeak-ng reads it, so it expects marked input; compatible mode with the
+`diac-ar` pack reproduces that pipeline. The other Arabic voices in bolo's catalogue (MMS,
+Chatterbox, XTTS and the other server models) read text, not phonemes; normalise-only mode serves
+them.
+
+**Numbers** (`ar/numbers.rs`, `ar/norm.rs`), in Arabic, Arabic-Indic (٠–٩) and Extended
+Arabic-Indic digits, with `.`, `٫` or a decimal comma, `,` or `٬` between groups: cardinals with
+gender agreement (a following noun in -ة or -ات takes the feminine forms: ثلاث سيارات, ثلاثة كتب;
+the counting form is masculine), the dual for 200, 2000, 2 million (مئتان, ألفان, مليونان), the
+counted forms of thousand, million and billion (ثلاثة آلاف, أحد عشر ألفًا, مئة ألف), construct
+before a noun; ordinals with the article (الـ5, القرن الـ21: الحادي والعشرون); decimals with
+فاصلة; percent (بالمئة); money with the counted-noun forms of the unit and its hundredths (ر.س,
+د.إ, ج.م, $, €, £, ₹: خمسون ريالا سعوديا, اثنا عشر دولارا وخمسون سنتا); dates with digits or
+month names (Gregorian names of Egypt and the Gulf, their Levantine names, and the Hijri months
+with هـ: الخامس عشر من مارس عام ألفين وأربعة وعشرين); clock times in the feminine ordinal with
+الربع, الثلث, النصف, إلا ربعا (السابعة والربع مساء); years after عام and with م or هـ; units
+(كم, م, سم, كغ, …); telephone numbers digit by digit; abbreviations (د. الدكتور, أ. الأستاذ, ق.م,
+ص.ب, إلخ). Improved mode and normalise-only mode give them with their case endings (normalise-only
+mode writes them without marks); compatible mode in pausal spelling, and with
+`Normalize::EspeakLike` every number as a plain masculine cardinal (espeak-ng's own digit
+readings come from its word list and are not reproduced).
+
+**Measured.** Compatible mode on fully marked held-out text: 0.49 % PER (1,000 ClArTTS sentences),
+5.36 % on the 104 marked Tatoeba sentences of the held-out half (much of it marked inconsistently).
+Improved mode on the hand-written gold set (held-out half): 93.3 % of 45 words (100 % of the 25
+marked ones, 84.2 % of 19 unmarked ones) and 3.74 % sentence PER, 1.35 % with the model pack;
+espeak-ng gets 48.9 % of the words (it reads no pausal forms). Diacritisation with the pack:
+12.8 % DER, 38.2 % WER on the ClArTTS held-out sentences (9.4 % and 22.2 % without case endings).
+Details in [evaluation.md](evaluation.md#arabic).
+
+**What is not there.** The rule layer cannot know case endings, the vowels inside a stem it has
+not listed (يكتب jaktub, not jaktab) or which of several words an unmarked spelling is (من min or
+man, ذهبت ðahabtu or ðahabat): read unmarked text with the model pack where that matters.
+Dialects are not covered. Compatible mode does not reproduce espeak-ng's word list (its stress and
+reduced stress of listed words, its number words), only its rules for words it does not list.
+

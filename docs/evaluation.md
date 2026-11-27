@@ -1029,6 +1029,105 @@ the median against 36.3 µs (2.2×), 293 k words per second against 137 k (2.1×
 20.6 µs (1.8×) and 226 k words per second (1.7×) with it. Start-up with the pack loaded is 10.3 ms
 (the pack is read whole), against 2.5 ms without.
 
+### Arabic
+
+Measured on 2026-11-27 against **espeak-ng 1.51** (the version installed on the measuring machine,
+`/usr/bin/espeak-ng`, voice `ar`), not 1.52.0 as the other rows; the rules were frozen on the
+development sets before any held-out set was run, and each held-out set was run once.
+
+**Data.** Arabic is usually written without its short vowels, so it is measured on three kinds of
+text (`tools/eval/build_lang_sets.py ar`, `tools/eval/build_ar_sets.py`):
+
+- *as written*: Tatoeba, 1,000 development and 2,000 held-out sentences (85 % of Tatoeba's Arabic
+  sentences have fewer than one mark per twenty letters);
+- *fully marked*: ClArTTS (CC BY 4.0), the manually marked transcripts of a Classical Arabic
+  audiobook, 1,000 development and 1,000 held-out sentences split by a hash of the utterance name;
+  a vowel typed before shadda is moved after it, the order of the kareem voice's transcripts and of
+  diacritisers (espeak-ng 1.51 drops a vowel typed before shadda);
+- *marked Tatoeba*: the 104 sentences of Tatoeba's held-out half with at least 0.6 marks per
+  letter, Modern Standard Arabic, marked by their contributors (inconsistently: the article's lam
+  with or without sukun, partial marking, bidirectional controls).
+
+**Compatible mode** (`python tools/eval/run_eval.py --lang ar --set <set>`):
+
+| Set | Sentences | PER | Without stress | Identical sentences |
+| --- | ---: | ---: | ---: | ---: |
+| ClArTTS, fully marked, held-out | 1,000 | **0.49 %** | 0.33 % | 81.6 % |
+| ClArTTS, fully marked, development | 1,000 | 0.57 % | 0.37 % | 81.2 % |
+| Tatoeba, marked, held-out | 104 | 5.36 % | 2.54 % | 52.9 % |
+| Tatoeba as written, held-out | 2,000 | 31.03 % | 21.77 % | 1.1 % |
+| Tatoeba as written, development | 1,000 | 30.88 % | 21.88 % | 1.2 % |
+
+On marked text the remaining errors are stress of words espeak-ng lists in its dictionary (it gives
+listed words such as قَالَ, كَانَ, فُلَانٌ their own stress and reduces it in a clause; uccharan uses
+only the rule espeak-ng applies to words it does not list), Allah (espeak-ng says اللَّه with a
+triple l), and spellings with a slip in the transcript. On text as written, espeak-ng reads a word
+it does not list without vowels (ذهبت ðhbt, البنات ʔalbnaːt), so the comparison mostly counts the
+vowels uccharan's rule layer puts in (∅→a is the most frequent edit). That reading is not what the
+Arabic voices were trained on, so the measure that matters for them is the next one.
+
+**Unmarked text against the reading of the marked text** (`python tools/eval/ar_diac_eval.py --set
+heldout --pack data/packs/diac-ar.ucd`): the marks of each held-out ClArTTS sentence are removed,
+the sentence is read, and the result is compared with espeak-ng's reading of the marked original:
+
+| Reading of the unmarked sentence | PER against espeak-ng on the marked sentence |
+| --- | ---: |
+| espeak-ng itself | 36.19 % |
+| uccharan compatible mode, rule layer | 26.34 % |
+| uccharan compatible mode with the `diac-ar` pack | **9.43 %** |
+| (uccharan compatible mode on the marked sentence) | 0.49 % |
+
+On the marked Tatoeba sentences: 35.64 %, 27.16 %, 14.94 % and 5.36 %.
+
+**Diacritisation accuracy of the `diac-ar` pack** (same script), per Arabic letter against the
+original's marks (shadda and vowel in either order; a letter without marks is a class too), words
+wrong when any letter is:
+
+| Set | DER | DER, letters marked in the original | DER without case ending | WER | WER without case ending |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| ClArTTS held-out (33,407 letters, 7,987 words) | 12.76 % | 14.28 % | 9.42 % | 38.24 % | 22.24 % |
+| ClArTTS development | 12.43 % | 13.88 % | 9.17 % | 36.91 % | 21.26 % |
+| Tatoeba marked, held-out (2,221 letters) | 22.56 % | 19.26 % | 20.81 % | 53.92 % | 42.99 % |
+
+These are higher than the rates reported for models of this kind on their own test sets (2–4 %
+DER on Tashkeela-derived data): ClArTTS is Classical Arabic marked by its own conventions (sukun
+often left out, pausal endings), and the marked Tatoeba sentences are marked inconsistently, so part
+of the "errors" are differences of convention; the confusion table (`ar_diac_eval.py`) is led by
+case vowels (u↔a, i↔a) and by kasra on or before a long ī. The pack's predictions are those of
+libtashkeel's onnxruntime model: the Rust forward pass gives the same marks as onnxruntime on all 1,000
+held-out ClArTTS sentences, and the converter checks it against onnxruntime (10⁻⁶ in probability).
+
+**Improved mode** (`python tools/eval/bho_eval.py --lang ar --split heldout --pack
+data/packs/diac-ar.ucd`): a hand-written gold set (`tools/eval/gold/ar`, 87 words and 27 sentences
+of everyday Modern Standard Arabic, written before the improved-mode rules were run on them;
+pausal forms at the end, wasla inside; for an unmarked word, every reading a careful reader may give;
+split by a hash, tuned on the development half only). Stress is not scored; espeak-ng's symbols are
+mapped to the set's (s̪ sˤ, t̪ tˤ, χ x, Cː CC, ai aj).
+
+| System (held-out half) | Words (45) | marked (25) | unmarked (19) | Sentence PER (10) | Identical |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| espeak-ng `ar` | 48.9 % | 12.0 % | 94.7 % | 28.91 % | 0 % |
+| uccharan compatible | 33.3 % | 12.0 % | 63.2 % | 20.07 % | 0 % |
+| uccharan improved | **93.3 %** | 100 % | 84.2 % | 3.74 % | 60 % |
+| uccharan improved with the pack | 88.9 % | 100 % | 73.7 % | **1.35 %** | 70 % |
+
+Development half: improved 97.6 % of 42 words, sentence PER 1.26 % (0.99 % with the pack). The
+marked words are where espeak-ng and compatible mode differ from the set by design (they say case
+endings at the end of a phrase, the set has pausal forms); espeak-ng's 94.7 % on the unmarked words
+is its word list (it lists كتاب, مدرسة, الشمس, …). The pack helps sentences (it supplies case
+endings and the vowels of verbs) and hurts single unmarked words, which it marks as if they ended a
+sentence.
+
+**Speed** (`tools/bench/compare.py --langs ar --rounds 5 --threads 1`, 2,000 Tatoeba held-out
+sentences, both as shared libraries; shared 4-vCPU Intel Xeon at 2.1 GHz, Linux, espeak-ng 1.51;
+[`compare_ar_linux.json`](../tools/bench/results/compare_ar_linux.json)): uccharan 8.5 µs per
+sentence at the median against 22.5 µs (**2.6×**), p99 34.5 µs against 90.6 µs, 472 k words per
+second against 176 k on one thread, start-up and first call 1.11 ms against 7.47 ms; an earlier
+run on the same machine gave 2.6× as well. The `diac-ar` model adds about 11 ms per sentence of 40 letters (1,000 ClArTTS sentences
+in 10.7 s on one core); loading the pack takes about 10 ms.
+
+No Arabic voice or speech recogniser has been run end to end.
+
 ## 5. Speed, start-up, memory and size
 
 ```sh
@@ -1168,7 +1267,7 @@ espeak-ng WebAssembly build published in the npm package `phonemizer` was **not 
 | Lexicon path > 100 k words/s | 0.58 M words/s through ctypes | yes |
 | WebAssembly within 2–3× of native | 14.6 µs vs 11.8 µs p50 for en-US (1.2×) | yes |
 | Per-language data < 5 MB | en 0.73 MB (+ 1.9 MB for Kokoro English), hi 3 KB | yes |
-| WebAssembly core < 2.5 MB (2 MB until 44 languages) | 2.33 MiB with 49 languages (439 KiB with two) | yes |
+| WebAssembly core < 2.5 MB (2 MB until 44 languages) | 2.42 MiB with 51 languages (2.33 MiB with 49, 439 KiB with two) | yes |
 | en-US sentence PER ≤ 5 % vs reference | 1.16 % | yes |
 | Hindi PER ≤ 5 % vs reference | 0.09 % | yes |
 | End-to-end WER within +0.5 (en) / +1.0 (hi) on two Piper voices per language | en-US: amy-low +0.02 (0.2.0; earlier 0.2.0 builds +0.21 and +0.30), lessac −0.09 (0.1.0); en-GB: one voice, +0.11 (interval up to +0.77); hi: one voice, −0.12 | en-US yes; en-GB and Hindi on one voice only |

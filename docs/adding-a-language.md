@@ -378,6 +378,18 @@ cargo run --release -p uccharan-lexgen -- g2p-eval <tag> words.tsv 1  # every te
 found up to date with unchanged inputs (`LEXGEN_NO_CACHE=1` to check afresh). Report held-out
 results in three groups: words in the table, other listed words, words outside the list.
 
+### A model pack
+
+Where a step needs a statistical model that rules cannot replace (Arabic restores its unwritten
+short vowels with a diacritisation model), the language still reads without it: write the rule
+layer first and measure it, then add the model as an optional pack (`diac-<tag>.ucd`; cargo feature
+`models`) whose architecture is implemented in `crates/uccharan/src/model/`. The format, the
+run-time and the steps (converter with a check against the original runtime, `tools/packs.py`,
+`DATA_LICENSES.md` with the licence of the weights *and* of their training data) are in
+[architecture.md](architecture.md#model-packs). Report the model's own accuracy (for a
+diacritiser, diacritic and word error rates on held-out text) and the language's figures with and
+without it.
+
 ## 5. Gates before a language ships
 
 - held-out agreement measured and written into the README language table, honestly, including

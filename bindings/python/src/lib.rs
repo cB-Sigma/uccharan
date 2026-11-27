@@ -127,6 +127,15 @@ fn load_pack(bytes: Vec<u8>) -> PyResult<String> {
     engine().load_pack(bytes).map_err(PyValueError::new_err)
 }
 
+/// `text` with its short-vowel marks restored by the loaded diacritisation
+/// model of `lang`, or `None` when no model is loaded for it.
+#[pyfunction]
+fn diacritise(text: &str, lang: &str) -> PyResult<Option<String>> {
+    let l = Lang::parse(lang)
+        .ok_or_else(|| PyValueError::new_err(format!("unknown language {lang:?}")))?;
+    Ok(engine().diacritise(text, l))
+}
+
 /// Names of the packs that `lang` with `profile` still needs (empty when
 /// everything is loaded or built in).
 #[pyfunction]
@@ -438,6 +447,7 @@ fn _native(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(load_misaki, m)?)?;
     m.add_function(wrap_pyfunction!(has_misaki, m)?)?;
     m.add_function(wrap_pyfunction!(load_pack, m)?)?;
+    m.add_function(wrap_pyfunction!(diacritise, m)?)?;
     m.add_function(wrap_pyfunction!(missing_packs, m)?)?;
     m.add_function(wrap_pyfunction!(sentences, m)?)?;
     m.add_function(wrap_pyfunction!(codepoints, m)?)?;

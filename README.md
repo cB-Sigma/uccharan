@@ -9,7 +9,7 @@
 <h3 align="center">Phonemiser, text normaliser, transliterator and pronunciation engine.</h3>
 
 <p align="center">
-  The text side of text-to-speech and speech recognition in one library: 50 languages,
+  The text side of text-to-speech and speech recognition in one library: 51 languages,
   in Rust, Python, JavaScript and C. Apache-2.0.
 </p>
 
@@ -33,7 +33,7 @@
 and behind a speech recogniser:
 
 - **Phonemiser**: text into the phonemes that Piper, Kokoro, Kitten TTS, Matcha-TTS and
-  sherpa-onnx voices were trained on, in 50 languages, measured against espeak-ng's output.
+  sherpa-onnx voices were trained on, in 51 languages, measured against espeak-ng's output.
 - **Text normaliser**: the spoken form of numbers, money, dates, times and URLs for voices that
   read plain text, with every change aligned to the input.
 - **Transliterator**: romanised Hindi, Marathi, Bengali, Tamil, Telugu, Gujarati, Punjabi,
@@ -368,7 +368,7 @@ improved mode uses each language's own number words.
 
 | | What it does | Guide |
 | --- | --- | --- |
-| [Phonemiser](#languages) | text to phonemes in 50 languages, in the shape each voice family expects | [profiles](docs/profiles.md), [languages](docs/languages.md) |
+| [Phonemiser](#languages) | text to phonemes in 51 languages, in the shape each voice family expects | [profiles](docs/profiles.md), [languages](docs/languages.md) |
 | [Normalise-only mode](#normalise-only-mode) | the spoken form of a text, with typed spans, for voices that read text | [normalize](docs/normalize.md) |
 | [Pronunciation word lists](#pronunciation-word-lists) | your pronunciations as TSV, PLS or JSON, applied to phoneme and text voices alike | [word lists](docs/wordlists.md) |
 | [Sound-alike matching](#sound-alike-matching) | corrects a recogniser's transcript against your vocabulary by sound | [soundalike](docs/soundalike.md) |
@@ -391,7 +391,7 @@ espeak-ng's text-to-phoneme front end; the neural voice still does the speaking.
 | Hindi and its neighbours | Hindi `hi` (with English mixed in), Bhojpuri `bho`, Maithili `mai`, Magahi `mag`, Sanskrit `sa`, Dogri `doi` |
 | Other South Asian | Bengali `bn`, Marathi `mr`, Gujarati `gu`, Punjabi (Gurmukhi) `pa`, Odia `or`, Assamese `as`, Nepali `ne`, Konkani `kok`, Sinhala `si`, Urdu `ur`, Sindhi `sd`, Kashmiri `ks` (Perso-Arabic, Devanagari), Bodo `brx`, Santali `sat` (Ol Chiki), Manipuri `mni` (Meetei Mayek, Bengali script) |
 | South Indian | Tamil `ta`, Telugu `te`, Kannada `kn`, Malayalam `ml` |
-| West Asian | Persian `fa` (Iran) |
+| West Asian | Persian `fa` (Iran), Modern Standard Arabic `ar` (with or without its short-vowel marks; an optional model pack, `diac-ar`, restores them) |
 | European | Spanish `es`, German `de`, Dutch `nl`, French `fr` (also `fr-be`, `fr-ch`), Italian `it`, Portuguese `pt-br` and `pt`, Polish `pl`, Turkish `tr`, Czech `cs`, Swedish `sv`, Catalan `ca`, Romanian `ro`, Hungarian `hu`, Finnish `fi`, Norwegian Bokmål `nb`, Danish `da`, Greek `el`, Russian `ru` |
 | Southeast Asian | Indonesian `id`, Malay `ms` |
 | African | Swahili `sw` |
@@ -413,6 +413,7 @@ to write rules or build tables) and **speed** (one thread, both called as librar
 | Malay | 2.97 % (FLORES-200, 1,012 sentences; espeak-ng 1.51; no voice is trained on it) | 1.8× |
 | Russian | 5.69 % as shipped, 1.59 % with the optional CC BY-SA stress pack (2,000 sentences) | 2.1×, 1.7× |
 | Swahili | 0.79 % (FLORES-200, 1,012 sentences; espeak-ng 1.51) | 2.0× |
+| Arabic | 0.49 % on fully marked text (1,000 sentences); unmarked text: see [languages](docs/languages.md#arabic) | 2.6× |
 
 In absolute terms American English takes 11.8 µs per sentence against espeak-ng's 62.1 µs (p50),
 580 k words per second on one thread against 114 k, and starts in 0.65 ms against 4.0 ms. Where
@@ -560,6 +561,7 @@ and nothing downloads it unless you ask.
 | `kokoro-en-us`, `kokoro-en-gb` | misaki 0.9.4's English dictionaries, for the `kokoro` profile | 1.9 and 2.1 MB | Apache-2.0 | crate and C library yes; wheel and npm fetch them on first use |
 | `wikipron-en-us`, `wikipron-en-gb`, `wikipron-hi` | Wiktionary pronunciations (80.8 k, 81.3 k and 30.4 k words) for improved mode's words outside the built-in lexicon | 0.3 to 0.7 MB | **CC BY-SA 4.0** (Wiktionary contributors, via WikiPron) | **no**: on request only |
 | `xlit-hi`, `xlit-mr`, `xlit-bn`, `xlit-ta`, `xlit-te`, `xlit-gu`, `xlit-pa`, `xlit-kn`, `xlit-ml` | transliteration model, spelling lexicon and word counts per language | 3.1 to 8.7 MB, 60 MB together | **CC BY-SA 4.0** (trained on the Dakshina and Aksharantar word pairs; counts from corpora that include Wikipedia text) | **no**: on request only |
+| `diac-ar` | Arabic diacritisation model (libtashkeel's weights), run by uccharan's own Rust code (cargo feature `models`; the wheel has it) | 2.3 MB | **MIT** (the licence of its training text is not documented by its authors; see [DATA_LICENSES.md](DATA_LICENSES.md)) | **no**: on request only |
 
 ```python
 uccharan.load_pack("xlit-hi")              # downloads from the release of the installed version, checks SHA-256, caches

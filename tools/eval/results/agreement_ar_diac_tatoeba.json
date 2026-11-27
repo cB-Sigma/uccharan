@@ -1,0 +1,238 @@
+{
+ "language": "ar",
+ "reference": "espeak-ng 1.51 voice ar (library API)",
+ "set": "diac_tatoeba",
+ "sentence_level": {
+  "sentences": 104,
+  "reference_symbols": 5221,
+  "per": 0.05362957287875886,
+  "per_without_stress": 0.025408348457350273,
+  "exact_sentence": 0.5288461538461539,
+  "exact_sentence_without_stress": 0.6634615384615384,
+  "piper_shape_per": 0.05258215962441314,
+  "piper_shape_exact_sentence": 0.5288461538461539,
+  "word_count_mismatch_sentences": 3,
+  "errors_by_class": {
+   "stress": {
+    "count": 168,
+    "share": 0.6,
+    "per_contribution": 0.03217774372725531
+   },
+   "vowel": {
+    "count": 34,
+    "share": 0.12142857142857143,
+    "per_contribution": 0.006512162420992147
+   },
+   "consonant": {
+    "count": 28,
+    "share": 0.1,
+    "per_contribution": 0.005362957287875886
+   },
+   "other": {
+    "count": 26,
+    "share": 0.09285714285714286,
+    "per_contribution": 0.004979888910170465
+   },
+   "word-boundary": {
+    "count": 15,
+    "share": 0.05357142857142857,
+    "per_contribution": 0.002873012832790653
+   },
+   "length": {
+    "count": 9,
+    "share": 0.03214285714285714,
+    "per_contribution": 0.001723807699674392
+   }
+  },
+  "top_confusions": [
+   {
+    "edit": "ˈ→∅",
+    "count": 43
+   },
+   {
+    "edit": "∅→ˈ",
+    "count": 35
+   },
+   {
+    "edit": "ˌ→∅",
+    "count": 34
+   },
+   {
+    "edit": "∅→ˌ",
+    "count": 29
+   },
+   {
+    "edit": " →∅",
+    "count": 15
+   },
+   {
+    "edit": "∅→a",
+    "count": 7
+   },
+   {
+    "edit": "e→∅",
+    "count": 7
+   },
+   {
+    "edit": "a→ʔ",
+    "count": 7
+   },
+   {
+    "edit": "ˌ→ˈ",
+    "count": 6
+   },
+   {
+    "edit": "ː→∅",
+    "count": 6
+   },
+   {
+    "edit": "a→∅",
+    "count": 5
+   },
+   {
+    "edit": "f→∅",
+    "count": 5
+   },
+   {
+    "edit": "i→∅",
+    "count": 5
+   },
+   {
+    "edit": "ˈ→ˌ",
+    "count": 5
+   },
+   {
+    "edit": "ː→j",
+    "count": 4
+   },
+   {
+    "edit": "u→∅",
+    "count": 4
+   },
+   {
+    "edit": "a→ˈ",
+    "count": 3
+   },
+   {
+    "edit": "∅→ː",
+    "count": 3
+   },
+   {
+    "edit": "i→j",
+    "count": 3
+   },
+   {
+    "edit": "ː→w",
+    "count": 3
+   },
+   {
+    "edit": "l→ʃ",
+    "count": 2
+   },
+   {
+    "edit": "ˌ→a",
+    "count": 2
+   },
+   {
+    "edit": "t→∅",
+    "count": 2
+   },
+   {
+    "edit": "ə→∅",
+    "count": 2
+   },
+   {
+    "edit": "b→∅",
+    "count": 2
+   }
+  ],
+  "word_error_by_class": {
+   "lexicon": {
+    "words": 530,
+    "wrong": 74,
+    "rate": 0.13962264150943396
+   }
+  },
+  "by_subset": {
+   "no-digits": {
+    "sentences": 104,
+    "per": 0.05362957287875886,
+    "exact_sentence": 0.5288461538461539
+   }
+  },
+  "examples_of_disagreement": [
+   {
+    "id": "12924754",
+    "text": "السَيفُ أصدَقُ أَنباءً مِنَ الكُتُبِ . في حَدِّهِ الحَدُّ بَينَ الجِدِّ واللَعِبِ .",
+    "reference": "ʔassaˌifu ʔs̪dˈaqu ʔˈambaːʔˌan mˈina ʔalkutˌubi fˈiː ħˈadːihˌi ʔalħˈadːu baˌina ʔaldʒˈidːi wallaʕˌibi",
+    "uccharan": "ʔassˈaifˌu ʔs̪dˈaqu ʔˈanbaːʔˌan mˈina ʔalkˈutubˌi fiː ħˈadːihˌi ʔalħˈadːu baˌina ʔaldʒˈidːi wllˈaʕibˌi"
+   },
+   {
+    "id": "4149716",
+    "text": "إنَّها تَعتَقِدُ أنَّهَا أعْلَمْ.",
+    "reference": "ʔnnˈahaː taʕtˈaqidˌu ʔnnˈahaː ʔʕlˈam",
+    "uccharan": "ʔˈinnahˌaː taʕtˈaqidˌu ʔnnˈahaː ʔʕlˈam"
+   },
+   {
+    "id": "2691288",
+    "text": "لاَ أَزَالُ أُحِبُّهُ.",
+    "reference": "laːˌa ʔˈazaːlˌu ʔuħˈibːuhˌu",
+    "uccharan": "lˈaː ʔˈazaːlˌu ʔuħˈibːuhˌu"
+   },
+   {
+    "id": "13028543",
+    "text": "بَعْضُ النَّحْلَاتِ مُنْفَرِدَة.",
+    "reference": "baʕdˤˌu. ʔannnˈaħlaːtˌi mˌunfarˈidat",
+    "uccharan": "baʕdˤˌu. ʔannnˈaħlaːtˌi munfˈaridˌat"
+   },
+   {
+    "id": "4208390",
+    "text": "قالَ: أَعتَقِدُ أَنَّ اْلكَمَالَ قَبِيحٌ. فِي مَكَانٍ مَا فِي اْلأَشْياءِ الَّتِي يَجْعَلُونَ اْلأَشْخَاصُ أُريدُ أَنْ أَرَى نُدُوباً وَاْلفَشَلَ وَاْلفَوضَى وَاْلتَّحرِيفَ.",
+    "reference": "qˈaːla ʔaʕtˈaqidˌu ʔˈanna alkˈamaːlˌa qˈabiːħˌun fiː mˈakaːnˌin mˈaː fiː ˈalʔaʃjʔˌi allˈatiː jadʒʕˈaluːnˌa alʔˈaʃχaːs̪ˌu. ʔˈuriːdˌu ʔˈan ʔˈaraː nˈuduːbˌaː waːlfˈaʃalˌa waːlfˈaudˤˌa.ː waːltːˈaħriːfˌa",
+    "uccharan": "qˈaːla ʔaʕtˈaqidˌu ʔˈanna ʔlkamˈaːla qˈabiːħˌun fiː mˈakaːnˌin mˈaː fiː ʔlʔaʃjˈaːʔi allˈatiː jadʒʕˈaluːnˌa ʔlʔaʃχˈaːs̪u. ʔˈurjdu ʔˈan ʔˈaraː nˈuduːbˌaː walfˈaʃalˌa walfˈaudˤˌa.ː wattːˈaħriːfˌa"
+   },
+   {
+    "id": "4242457",
+    "text": "فَحَصَ فَرِيقُ اْلأَمْنِ اَلسَّيَّارَةَ لِمُتَفَجِّرَاتٍ.",
+    "reference": "faħˌas̪a. farˌiːqu ˈalʔamnˌi ʔˌalssaiːˈaːratˌa limˌutafˌadʒːirˌaːtin",
+    "uccharan": "faħˌas̪a. farˌiːqu ʔlʔˈamni ʔasssˌaiːˈaːratˌa limˌutafˌadʒːirˌaːtin"
+   },
+   {
+    "id": "668469",
+    "text": "إِذَا طَمَحَتْ لِلْحَيَاةِ النُّفُوسُ/فَلا بُدَّ أَنْ يَسْتَجِيبَ الْقَـدَرْ",
+    "reference": "ʔˈiðaː t̪ˈa.maħˌat lilħˌaiˌaːti ʔannnˈufuːsˌu slˈaʃ falˌaː budːˌa ʔˈan jastˈadʒiːbˌa alqˈadar",
+    "uccharan": "ʔˈiðaː t̪ˈa.maħˌat lilħˌaiˌaːti ʔannnˌufuːsˈufalˌaː budːˌa ʔˈan jastˈadʒiːbˌa alqˈadar"
+   },
+   {
+    "id": "4116645",
+    "text": "أدرَكْنَا أنَّهُم كانواْ صَحِيحاً وَلَم نُملِكْ مَكاناً لِلَّعْبِ أو حَتَّى لِلتَّمَرُّنِ.",
+    "reference": "ʔdrˈaknaː ʔnnˈahum kaːnˌuːaː s̪ˈa.ħiːħˌaː wˈalam nˈumlik mˈakaːnˌaː lillˌaʕbi ʔˈaw ħˈatːaː litːˈamarrˌuni",
+    "uccharan": "ʔdrˈaknaː ʔnnˈahum kˈaːnwaː s̪ˈa.ħiːħˌaː wˈalam nˈumlik mˈakaːnˌaː lillˌaʕbi ʔˈau ħˈatːaː littːamˈarrunˌi"
+   },
+   {
+    "id": "9090827",
+    "text": "حُبِّبَ إِلَيْهِ الْخَلاَءُ.",
+    "reference": "ħˈubːibˌa ʔilˈaihˌi alχalˈaːaʔˌu",
+    "uccharan": "ħˈubːibˌa ʔilˈaihˌi alχˈalaːʔˌu"
+   },
+   {
+    "id": "549591",
+    "text": "أُحَاوِلُ تَرْكَ مَكَانٍ لِلتَّحْلِيَة.",
+    "reference": "ʔuħˈaːwilˌu tˈarka mˈakaːnˌin litːˌaħlˈiːat",
+    "uccharan": "ʔuħˈaːwilˌu tˈarka mˈakaːnˌin littːˈaħliːˌat"
+   },
+   {
+    "id": "4458684",
+    "text": "لم نَنْسَ",
+    "reference": "lˈam nˈansa",
+    "uccharan": "lam nˈansa"
+   },
+   {
+    "id": "4022889",
+    "text": "عَرَفَت أَنَّ عَشِقَهَا جون.",
+    "reference": "ʕarˈafat ʔˈanna ʕaʃˈiqahˌaː dʒˈuːn",
+    "uccharan": "ʕˈarafˌat ʔˈanna ʕaʃˈiqahˌaː dʒˈuːn"
+   }
+  ]
+ }
+}

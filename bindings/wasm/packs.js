@@ -96,6 +96,10 @@ export const PACKS = Object.freeze({
   "sha256": "acd79fd0c91e2feb76d64115ae24f5e68fc841866381185bc6dfeb36af9f7936",
   "size": 542615
  },
+ "diac-ar": {
+  "sha256": "fcc04c41db0b1c766d301c6e97198e412a11544eb8a7fe7e2fbdbfbfcf9637a2",
+  "size": 2328424
+ },
  "stress-ru": {
   "sha256": "20eb24d983ce75ffe6bef09a872d777ae74a4f3ec5987ae241e750e512530daa",
   "size": 5523390

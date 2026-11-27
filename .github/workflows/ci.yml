@@ -39,6 +39,10 @@ jobs:
         run: |
           cargo test -p uccharan --features bundle
           cargo check -p uccharan --features download
+      - name: Model packs (the models feature, with data/packs/diac-ar.ucd)
+        run: |
+          cargo clippy -p uccharan --features models --all-targets -- -D warnings
+          cargo test -p uccharan --features models --test arabic
       - name: Compiled language data is up to date
         run: |
           cargo run --release -p uccharan-lexgen -- check

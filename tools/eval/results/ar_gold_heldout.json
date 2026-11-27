@@ -1,0 +1,82 @@
+{
+ "lang": "ar",
+ "split": "heldout",
+ "systems": {
+  "espeak-ng ar": {
+   "word_accuracy": 0.4888888888888889,
+   "sentence_per": 0.2891156462585034,
+   "sentence_exact": 0.0,
+   "by_category": {
+    "marked": 0.12,
+    "bare": 0.9473684210526315,
+    "num": 1.0
+   },
+   "sentence_per_by_category": {
+    "sentence-marked": 0.12857142857142856,
+    "sentence-bare": 0.3392857142857143
+   },
+   "counts_by_category": {
+    "marked": 25,
+    "bare": 19,
+    "num": 1
+   }
+  },
+  "uccharan compatible": {
+   "word_accuracy": 0.3333333333333333,
+   "sentence_per": 0.20068027210884354,
+   "sentence_exact": 0.0,
+   "by_category": {
+    "marked": 0.12,
+    "bare": 0.631578947368421,
+    "num": 0.0
+   },
+   "sentence_per_by_category": {
+    "sentence-marked": 0.1,
+    "sentence-bare": 0.23214285714285715
+   },
+   "counts_by_category": {
+    "marked": 25,
+    "bare": 19,
+    "num": 1
+   }
+  },
+  "uccharan improved": {
+   "word_accuracy": 0.9333333333333333,
+   "sentence_per": 0.03741496598639456,
+   "sentence_exact": 0.6,
+   "by_category": {
+    "marked": 1.0,
+    "bare": 0.8421052631578947,
+    "num": 1.0
+   },
+   "sentence_per_by_category": {
+    "sentence-marked": 0.0,
+    "sentence-bare": 0.049107142857142856
+   },
+   "counts_by_category": {
+    "marked": 25,
+    "bare": 19,
+    "num": 1
+   }
+  },
+  "uccharan improved + pack": {
+   "word_accuracy": 0.8888888888888888,
+   "sentence_per": 0.013468013468013467,
+   "sentence_exact": 0.7,
+   "by_category": {
+    "marked": 1.0,
+    "bare": 0.7368421052631579,
+    "num": 1.0
+   },
+   "sentence_per_by_category": {
+    "sentence-marked": 0.0,
+    "sentence-bare": 0.01762114537444934
+   },
+   "counts_by_category": {
+    "marked": 25,
+    "bare": 19,
+    "num": 1
+   }
+  }
+ }
+}

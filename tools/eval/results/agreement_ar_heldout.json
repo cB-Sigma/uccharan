@@ -1,0 +1,248 @@
+{
+ "language": "ar",
+ "reference": "espeak-ng 1.51 voice ar (library API)",
+ "set": "heldout",
+ "sentence_level": {
+  "sentences": 2000,
+  "reference_symbols": 72766,
+  "per": 0.31028227468872827,
+  "per_without_stress": 0.21767140035737798,
+  "exact_sentence": 0.011,
+  "exact_sentence_without_stress": 0.013,
+  "piper_shape_per": 0.3017965032347752,
+  "piper_shape_exact_sentence": 0.011,
+  "word_count_mismatch_sentences": 16,
+  "errors_by_class": {
+   "stress": {
+    "count": 8808,
+    "share": 0.39011427052883335,
+    "per_contribution": 0.12104554324822032
+   },
+   "vowel": {
+    "count": 7365,
+    "share": 0.32620249800690937,
+    "per_contribution": 0.10121485309072918
+   },
+   "consonant": {
+    "count": 3098,
+    "share": 0.13721321640535034,
+    "per_contribution": 0.04257482890360883
+   },
+   "other": {
+    "count": 2833,
+    "share": 0.1254761272034724,
+    "per_contribution": 0.038933018167825635
+   },
+   "length": {
+    "count": 432,
+    "share": 0.019133669944193462,
+    "per_contribution": 0.0059368386334277
+   },
+   "word-boundary": {
+    "count": 26,
+    "share": 0.0011515634688634955,
+    "per_contribution": 0.0003573097325674079
+   },
+   "diacritic": {
+    "count": 16,
+    "share": 0.0007086544423775356,
+    "per_contribution": 0.00021988291234917407
+   }
+  },
+  "top_confusions": [
+   {
+    "edit": "∅→a",
+    "count": 4740
+   },
+   {
+    "edit": "∅→ˌ",
+    "count": 2490
+   },
+   {
+    "edit": "∅→ˈ",
+    "count": 2159
+   },
+   {
+    "edit": "ˈ→∅",
+    "count": 1604
+   },
+   {
+    "edit": "ʔ→∅",
+    "count": 787
+   },
+   {
+    "edit": "a→∅",
+    "count": 547
+   },
+   {
+    "edit": "∅→i",
+    "count": 526
+   },
+   {
+    "edit": "ˈ→ˌ",
+    "count": 511
+   },
+   {
+    "edit": "∅→u",
+    "count": 419
+   },
+   {
+    "edit": "∅→.",
+    "count": 419
+   },
+   {
+    "edit": "ˌ→∅",
+    "count": 375
+   },
+   {
+    "edit": "i→a",
+    "count": 286
+   },
+   {
+    "edit": "j→∅",
+    "count": 284
+   },
+   {
+    "edit": "∅→ː",
+    "count": 279
+   },
+   {
+    "edit": "u→a",
+    "count": 271
+   },
+   {
+    "edit": "∅→n",
+    "count": 264
+   },
+   {
+    "edit": "t→a",
+    "count": 252
+   },
+   {
+    "edit": "∅→ʔ",
+    "count": 244
+   },
+   {
+    "edit": "j→i",
+    "count": 216
+   },
+   {
+    "edit": "a→i",
+    "count": 210
+   },
+   {
+    "edit": "w→ː",
+    "count": 166
+   },
+   {
+    "edit": "i→∅",
+    "count": 164
+   },
+   {
+    "edit": "j→ː",
+    "count": 156
+   },
+   {
+    "edit": "ˈ→a",
+    "count": 154
+   },
+   {
+    "edit": "ː→∅",
+    "count": 153
+   }
+  ],
+  "word_error_by_class": {
+   "lexicon": {
+    "words": 9113,
+    "wrong": 7177,
+    "rate": 0.7875562383408318
+   }
+  },
+  "by_subset": {
+   "with-digits": {
+    "sentences": 7,
+    "per": 0.2378472222222222,
+    "exact_sentence": 0.0
+   },
+   "no-digits": {
+    "sentences": 1993,
+    "per": 0.31086022994874635,
+    "exact_sentence": 0.011038635223281485
+   }
+  },
+  "examples_of_disagreement": [
+   {
+    "id": "6984479",
+    "text": "اعتقد سامي أنّ حبّ ليلى له كان دون قيد أو شرط.",
+    "reference": "ˈiʕtaqˌad sˈaːmiː ʔnn ħbː lˈajlaː lh kˈaːn dˈuːn qˈajd ʔˈaw ʃˈart̪",
+    "uccharan": "ʔaʕtˈaqidˌu saːmˌiː ʔnn ħbː liːlˌaː lahˌu kaːnˌa dˈuːna qˈiːd ʔˈau ʃˈarat̪"
+   },
+   {
+    "id": "617305",
+    "text": "من الممكن أن أليس ستأتي.",
+    "reference": "mˈin ʔalmˈumkin ʔn ʔˈaljas stʔtiː",
+    "uccharan": "mˈin almˈamkan ʔˈanna ʔˈaliːs satʔˌatiː"
+   },
+   {
+    "id": "595342",
+    "text": "كانت أسئلتك مباشرة جداً.",
+    "reference": "kaːnt ʔsʔltkˈa mubˈaːʃarˌa dʒdˈaː",
+    "uccharan": "kaːnˌat ʔˈasʔaltˌak mˈabaːʃrˌa dʒdˈaː"
+   },
+   {
+    "id": "4934347",
+    "text": "أحب تجربة السيارات الجديدة.",
+    "reference": "ʔˈaħabː tˈadʒribˌa ʔassiːˌaːraːt ʔaldʒdˈiːdt",
+    "uccharan": "ʔˈuħibːˌu tˈadʒrabˌa ʔasssaˈiaːrˌaːt aldʒˈadiːdˌa"
+   },
+   {
+    "id": "383363",
+    "text": "وعد بأن يتزوجها.",
+    "reference": "wˈaʕad bʔn jtzˈuːdʒhaː",
+    "uccharan": "wˈaʕad baʔˌan jatˈazuːdʒhˌaː"
+   },
+   {
+    "id": "12151270",
+    "text": "رد عليّ!",
+    "reference": "rˈadː ʕlˈiː",
+    "uccharan": "rˈad ʕljj"
+   },
+   {
+    "id": "11946603",
+    "text": "أجرينا امتحانا.",
+    "reference": "ʔdʒrˈiːnaː ˈamtħaːnˌaː",
+    "uccharan": "ʔˈadʒriːnˌaː ʔimtˈaħaːnˌaː"
+   },
+   {
+    "id": "11671700",
+    "text": "درست في بلجيكا.",
+    "reference": "drst fˈiː bˈildʒiːkˌaː",
+    "uccharan": "dˈarsat fiː balˌadʒiːkˌaː"
+   },
+   {
+    "id": "11636788",
+    "text": "اليوم السبت وغدا سيكون الأحد.",
+    "reference": "ʔaljˈawm ʔassˈabt wɣdaː siːkaˈuːna ʔalʔˈaħad",
+    "uccharan": "aljˈaumˌa ʔasssˈabt wˈaɣadˌaː siːkˌuːn alʔˈaħadˌun"
+   },
+   {
+    "id": "10231117",
+    "text": "أكل زيري برقوقا.",
+    "reference": "ʔˈakal zˈiːriː brqwqaː",
+    "uccharan": "ʔˈakalˌa zˈiːriː barˌaquːqˌaː"
+   },
+   {
+    "id": "5127267",
+    "text": "أفهم الإسلام بشكل جيد ولكنني أدري قليلاً عن الهندوسية وثقافتها.",
+    "reference": "ʔˈafham ʔalʔˈislaːm bʃkl dʒˈajjid wlknniː ʔdrˈiː qlˈiːlaː ʕˈan ʔalhindˈuːsiːjˌa wθqaːfthˌaː",
+    "uccharan": "ʔˈafhamˌu alʔˈislaːm baʃkˌal dʒˈaiːˌid wˈalkannˌiː ʔˈadriː qˈaliːlˌaː ʕˈan alhanˈaduːsˌiː wˌaθaqˈaːftahˌaː"
+   },
+   {
+    "id": "1013868",
+    "text": "أنت تعرف أنني لا أحب البيض.",
+    "reference": "ʔˈanta tˈaʕarrˌuf ʔnnˈiː lˈaː ʔˈaħabː ʔalbˈajdˤ",
+    "uccharan": "ʔˈanta tˈaʕrifˌu ʔˈannanˌiː laː ʔˈuħibːˌu albˈiːdˤ"
+   }
+  ]
+ }
+}

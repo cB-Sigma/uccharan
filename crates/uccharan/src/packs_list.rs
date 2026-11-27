@@ -121,6 +121,11 @@
         size: 542615,
     },
     Pack {
+        name: "diac-ar",
+        sha256: "fcc04c41db0b1c766d301c6e97198e412a11544eb8a7fe7e2fbdbfbfcf9637a2",
+        size: 2328424,
+    },
+    Pack {
         name: "stress-ru",
         sha256: "20eb24d983ce75ffe6bef09a872d777ae74a4f3ec5987ae241e750e512530daa",
         size: 5523390,

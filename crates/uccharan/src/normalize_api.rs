@@ -586,6 +586,24 @@ impl Cx<'_> {
                 );
             }
         }
+        // Arabic: numbers, money, dates, times and abbreviations (ar::norm).
+        if dl == Lang::Ar {
+            let texts: Vec<&str> = v.iter().map(|x| x.1.text.as_str()).collect();
+            if let Some(r) = crate::ar::norm::read(&texts, i, crate::ar::norm::Style::Full) {
+                let out = crate::ar::strip_marks(&r.words.join(" "));
+                let used = r.used.clamp(1, v.len() - i);
+                return (
+                    used,
+                    self.piece(
+                        src.start..end_of(i + used - 1),
+                        out,
+                        r.kind,
+                        dl,
+                        r.value.as_deref(),
+                    ),
+                );
+            }
+        }
         // "Rs. 250", "रु. 250", "INR 900": a currency word before a number.
         if CURRENCY_WORDS.contains(&t.to_lowercase().as_str())
             && next.is_some_and(is_number)
@@ -907,6 +925,23 @@ impl Cx<'_> {
             }
             let items = crate::gnorm::expand(c, &lat.numbers, false, !improved, true, prev);
             return written_latin(items, &lat.numbers);
+        }
+        if l == Lang::Ar {
+            let r = crate::ar::norm::read(&[c.text.as_str()], 0, crate::ar::norm::Style::Full);
+            return match r {
+                Some(r) => crate::ar::strip_marks(&r.words.join(" "))
+                    .split(' ')
+                    .map(Item::word)
+                    .collect(),
+                None => vec![Item {
+                    text: c.text.clone(),
+                    spell: false,
+                    glue: false,
+                    generated: false,
+                    hyphen: false,
+                    number_tail: false,
+                }],
+            };
         }
         // Sanskrit and Dogri read numbers in Hindi in compatible mode (as
         // the reference does) and in their own words in improved mode.

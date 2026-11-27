@@ -22,6 +22,7 @@
 #![warn(missing_docs)]
 
 pub mod african;
+pub mod ar;
 pub mod bho;
 pub mod brx;
 pub mod compose;
@@ -43,6 +44,7 @@ pub mod latin;
 pub mod lex2;
 pub mod minijson;
 pub mod mni;
+pub mod model;
 pub mod names;
 pub mod norm;
 pub mod normalize_api;
@@ -215,6 +217,9 @@ languages! {
     Ru "ru" ["ru-ru", "rus", "russian"] Cyrillic, Some(include_str!("../lang/ru.lang"));
     /// Swahili (espeak voice `sw`).
     Sw "sw" ["sw-ke", "sw-tz", "sw-cd", "swa", "swh", "swahili", "kiswahili"] Latin, Some(include_str!("../lang/sw.lang"));
+    /// Modern Standard Arabic (espeak voice `ar`), with or without its
+    /// short-vowel marks (see [`ar`]).
+    Ar "ar" ["ara", "arb", "ar-sa", "arabic"] Brahmic(0x0600), None;
 }
 
 impl Lang {
@@ -438,6 +443,9 @@ pub struct Phonemizer {
     wikipron: Box<[std::sync::OnceLock<Data>; LANGS]>,
     /// Optional transliteration packs (`xlit-<lang>.ucd`, loaded at run time).
     translit: [std::sync::OnceLock<std::sync::Arc<translit::TranslitPack>>; LANGS],
+    /// Optional diacritisation models (`diac-<lang>.ucd`, loaded at run time).
+    #[cfg(feature = "models")]
+    diacritisers: [std::sync::OnceLock<std::sync::Arc<model::diacritise::Diacritiser>>; LANGS],
     /// Read a language whose word table is not available with its letter
     /// rules alone instead of stopping.
     rules_fallback: bool,
@@ -455,6 +463,8 @@ impl Default for Phonemizer {
             kokoro_packs: Default::default(),
             wikipron: Box::new(std::array::from_fn(|_| std::sync::OnceLock::new())),
             translit: std::array::from_fn(|_| std::sync::OnceLock::new()),
+            #[cfg(feature = "models")]
+            diacritisers: std::array::from_fn(|_| std::sync::OnceLock::new()),
             rules_fallback: false,
             auto: true,
             looked: std::array::from_fn(|_| std::sync::OnceLock::new()),
@@ -597,6 +607,9 @@ impl Phonemizer {
         if translit::pack::pack_language(&bytes).is_some() {
             return self.load_translit(bytes);
         }
+        if model::is_model_pack(&bytes) {
+            return self.load_model(&bytes);
+        }
         let d = Data::from_vec(bytes).map_err(|e| e.to_string())?;
         let name = d.meta("lang").unwrap_or("").to_string();
         if let Some(accent) = name.strip_prefix("kokoro-") {
@@ -633,7 +646,66 @@ impl Phonemizer {
     pub fn has(&self, lang: Lang) -> bool {
         let l = Self::data_lang(lang);
         self.data[l.index()].get().is_some()
-            || (lang.file().is_some() && packs::pack(l.tag()).is_none())
+            || ((lang.file().is_some() || lang == Lang::Ar) && packs::pack(l.tag()).is_none())
+    }
+
+    /// Load a model pack (`diac-ar.ucd`). Needs the `models` cargo feature.
+    #[cfg(feature = "models")]
+    fn load_model(&self, bytes: &[u8]) -> Result<String, String> {
+        let name = model::meta_value(bytes, "lang").unwrap_or("").to_string();
+        let pack = model::ModelPack::parse(bytes)?;
+        match pack.meta("task") {
+            Some("diacritise") => {
+                let lang = pack
+                    .meta("language")
+                    .and_then(Lang::parse)
+                    .ok_or_else(|| format!("model pack {name:?} names no known language"))?;
+                let d = model::diacritise::Diacritiser::from_pack(&pack)?;
+                let _ = self.diacritisers[lang.index()].set(std::sync::Arc::new(d));
+                Ok(name)
+            }
+            other => Err(format!("model pack {name:?}: unknown task {other:?}")),
+        }
+    }
+
+    #[cfg(not(feature = "models"))]
+    fn load_model(&self, bytes: &[u8]) -> Result<String, String> {
+        let name = model::meta_value(bytes, "lang").unwrap_or("");
+        Err(format!(
+            "{name} is a model pack: this build of uccharan has no model support (cargo feature `models`)"
+        ))
+    }
+
+    /// True when a diacritisation model (`diac-<lang>` pack) is loaded for
+    /// `lang`: text in that language is then given its short-vowel marks
+    /// by the model before it is read.
+    pub fn has_diacritiser(&self, lang: Lang) -> bool {
+        #[cfg(feature = "models")]
+        {
+            self.diacritisers[lang.index()].get().is_some()
+        }
+        #[cfg(not(feature = "models"))]
+        {
+            let _ = lang;
+            false
+        }
+    }
+
+    /// `text` with the short-vowel marks restored by the loaded
+    /// diacritisation model of `lang` (marks already written are kept), or
+    /// `None` when no model is loaded for it.
+    pub fn diacritise(&self, text: &str, lang: Lang) -> Option<String> {
+        #[cfg(feature = "models")]
+        {
+            self.diacritisers[lang.index()]
+                .get()
+                .map(|d| d.diacritise(text))
+        }
+        #[cfg(not(feature = "models"))]
+        {
+            let _ = (text, lang);
+            None
+        }
     }
 
     /// True when the optional WikiPron pack of the language is loaded.
@@ -785,6 +857,17 @@ impl Phonemizer {
             }
             None => text,
         };
+        // Arabic: with a diacritisation model loaded, the text gets its
+        // short-vowel marks first (as the Arabic Piper voices do before
+        // espeak-ng reads it).
+        let owned_marked;
+        let text = match self.diacritise(text, opt.lang) {
+            Some(t) => {
+                owned_marked = t;
+                owned_marked.as_str()
+            }
+            None => text,
+        };
         // The reference's Urdu voice drops the Extended Arabic-Indic digits.
         let owned_digits;
         let text = if compat
@@ -833,6 +916,17 @@ impl Phonemizer {
             };
             let mut skip_next = false;
             let mut skip = 0usize;
+            // Arabic: numbers, money, dates and abbreviations (ar::norm).
+            let ar_texts: Vec<&str> = if opt.lang == Lang::Ar {
+                chunks.iter().map(|c| c.text.as_str()).collect()
+            } else {
+                Vec::new()
+            };
+            let ar_style = match (compat, opt.normalize) {
+                (false, _) => ar::norm::Style::Full,
+                (true, Normalize::EspeakLike) => ar::norm::Style::Plain,
+                (true, _) => ar::norm::Style::Pausal,
+            };
             for (ci, chunk) in chunks.iter().enumerate() {
                 if std::mem::take(&mut skip_next) {
                     continue;
@@ -840,6 +934,26 @@ impl Phonemizer {
                 if skip > 0 {
                     skip -= 1;
                     continue;
+                }
+                if opt.lang == Lang::Ar {
+                    if opt.normalize != Normalize::Off {
+                        if let Some(r) = ar::norm::read(&ar_texts, ci, ar_style) {
+                            items.extend(r.words.iter().map(|w| norm::Item::word(w)));
+                            skip = r.used.saturating_sub(1);
+                            continue;
+                        }
+                    }
+                    if ar::has_arabic(&chunk.text) {
+                        items.push(norm::Item {
+                            text: chunk.text.clone(),
+                            spell: false,
+                            glue: false,
+                            generated: false,
+                            hyphen: false,
+                            number_tail: false,
+                        });
+                        continue;
+                    }
                 }
                 let natural = opt.normalize == Normalize::Natural;
                 // "т. е.", "и т. д.": abbreviations the language file lists,
@@ -923,7 +1037,7 @@ impl Phonemizer {
                         }
                     }
                 }
-                let generic = if compat && opt.lang.hindi_voice() {
+                let generic = if (compat && opt.lang.hindi_voice()) || opt.lang == Lang::Ar {
                     None
                 } else {
                     self.generic_for_chunk(&chunk.text, opt.lang)
@@ -998,6 +1112,9 @@ impl Phonemizer {
                 } else {
                     let nl = if opt.lang.hindi_like() || opt.lang.hindi_voice() {
                         Lang::Hi
+                    } else if opt.lang == Lang::Ar {
+                        // Latin words and symbols inside Arabic text.
+                        opt.embedded_english
                     } else {
                         opt.lang
                     };
@@ -1150,6 +1267,7 @@ impl Phonemizer {
             let span = &items[i..j];
             match lang {
                 Lang::Hi => out.extend(hi.span(span, last, compat)),
+                Lang::Ar => out.extend(ar::span(span, last, compat, lang)),
                 Lang::Bho | Lang::Mai | Lang::Mag => {
                     out.extend(bho::span(&hi, span, last, compat, lang))
                 }

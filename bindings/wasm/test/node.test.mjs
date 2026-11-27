@@ -121,6 +121,13 @@ test("Manipuri: Meetei Mayek and Bengali script, one reading in both modes", asy
   assert.equal((await uccharan.transliterate("eina nangbu nungsi", { lang: "mni" })).text, "ꯑꯩꯅꯥ ꯅꯪꯕꯨ ꯅꯨꯡꯁꯤ");
 });
 
+test("Arabic: marked text as written, unmarked text by the rule layer", async () => {
+  assert.ok(uccharan.LANGUAGES.includes("ar"));
+  assert.equal(await uccharan.phonemize("كَتَبَ الْوَلَدُ", { lang: "ar" }), "katˌaba alwˈaladˌu");
+  assert.equal(await uccharan.phonemize("الشمس", { lang: "ar", improved: true }), "ʔaʃʃˈams");
+  assert.equal((await uccharan.normalize("25", { lang: "ar" })).text, "خمسة وعشرون");
+});
+
 test("Kashmiri: Perso-Arabic and Devanagari, one reading in both modes", async () => {
   assert.ok(uccharan.LANGUAGES.includes("ks"));
   assert.equal(await uccharan.phonemize("کٲشُر زَبان", { lang: "ks" }), await uccharan.phonemize("کٲشُر زَبان", { lang: "kashmiri", improved: true }));

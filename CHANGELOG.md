@@ -119,6 +119,39 @@ All notable changes are listed here. The format follows
   `[unstressed.compat]`,
   `[unstressed.improved]`, `[clause.improved]`, `reader = ru` with `[stress]`,
   `[stress.suffix]`, `[stress.prefix]`; CLDR rule files can say `plural: east-slavic`.
+- **Arabic** (`ar`, also `ara`, `arb`, `ar-sa`, `arabic`; Modern Standard Arabic; espeak voice
+  `ar`), with or without its short-vowel marks. A new front end (`crates/uccharan/src/ar/`)
+  completes the marks of a word from the marks written, a list of about 480 frequent words and
+  rules (the article with sun and moon letters, long-vowel letters, hamza seats, ta marbuta, alif
+  maqsura, tanwin, wasla, syllables for the rest), then reads it: improved mode as Modern Standard
+  Arabic with pausal forms at the end of a clause, wasla inside it and stress by syllable weight;
+  compatible mode as espeak-ng's Arabic voice reads marked text, which is what the Piper `ar_JO`
+  voices were trained on. Compatible mode on held-out fully marked text (1,000 ClArTTS sentences):
+  PER 0.49 %, 2.6× espeak-ng's speed (espeak-ng 1.51, shared 4-vCPU Linux machine); on unmarked
+  text the rule layer reads 26.3 % PER from espeak-ng's reading of the marked original (espeak-ng's
+  own reading of the unmarked text: 36.2 %), and 31.0 % from espeak-ng's reading of Tatoeba text as
+  written, which leaves out the vowels of words it does not list. Improved mode on a hand-written
+  gold set (held-out half): 93.3 % of words, sentence PER 3.74 %.
+- Arabic numbers in normalise-only mode and the phonemiser: cardinals with gender agreement, the
+  dual (مئتان, ألفان), the counted forms of scale words and nouns, ordinals (الـ5, القرن الـ21),
+  decimals, percent, money (ر.س, د.إ, ج.م, $, €, £, ₹ with their hundredths), dates with Gregorian
+  or Hijri month names, clock times, years with م or هـ, units, telephone numbers and common
+  abbreviations, from ASCII, Arabic-Indic or Extended Arabic-Indic digits.
+- **Model packs**: small neural models shipped as optional `.ucd` downloads and run by a pure-Rust
+  forward pass (cargo feature `models`, off by default; on in the Python wheel). No ML runtime, no
+  growth of the default crate, the C library or the WebAssembly core. The first is `diac-ar`
+  (2.3 MB): libtashkeel's Arabic diacritisation model (MIT), which restores the short vowels of
+  Arabic text before it is read, as Piper does for its Arabic voices; with it, unmarked text is read
+  at 9.4 % PER from espeak-ng's reading of the marked original. Diacritic error rate 12.8 % on the
+  ClArTTS held-out sentences (9.4 % without case endings). The licence of the model's training data
+  is not documented by its authors (see `DATA_LICENSES.md`); the pack is never loaded unless asked
+  for. Design in `docs/architecture.md`.
+- `Phonemizer::has_diacritiser` and `Phonemizer::diacritise` (Rust), `uccharan.diacritise`
+  (Python), `-p diacritised` on the command line; `Phonemizer::load_pack` accepts model packs.
+- Evaluation sets `tools/eval/data/ar_*.tsv` (Tatoeba; ClArTTS, CC BY 4.0), the Arabic gold set
+  `tools/eval/gold/ar`, `tools/eval/build_ar_sets.py`, `tools/eval/ar_diac_eval.py` (diacritic and
+  word error rates, reading of unmarked text) and `tools/model_packs/libtashkeel.py` (the pack
+  converter, checked against onnxruntime).
 
 ## [1.0.0] - 2026-11-19
 

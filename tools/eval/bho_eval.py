@@ -37,6 +37,15 @@ HERE = Path(__file__).resolve().parent
 
 def norm(s: str, lang: str = "bho") -> str:
     s = unicodedata.normalize("NFD", s)
+    if lang == "ar":
+        # Arabic: the reference's symbols in the gold set's (emphatics with ˤ,
+        # χ = x, a doubled consonant written twice, diphthongs with a glide);
+        # stress is not scored.
+        s = s.replace("ˈ", "").replace("ˌ", "").replace(".", "")
+        s = s.replace("s̪", "sˤ").replace("t̪", "tˤ").replace("χ", "x")
+        s = re.sub(r"([^aiuː\s])ː", r"\1\1", s)
+        s = re.sub(r"a([iu])(?![ː])", lambda m: "a" + ("j" if m.group(1) == "i" else "w"), s)
+        return unicodedata.normalize("NFD", s)
     if lang == "mag":
         # The Magahi set writes the labial approximant w (ʋ = w).
         s = s.replace("ʋ", "w")
@@ -98,6 +107,7 @@ def main() -> int:
     ap.add_argument("--show", default="", help="print failures of this system (dev only)")
     ap.add_argument("--out", type=Path)
     ap.add_argument("--bengali-voice", action="store_true", help="Manipuri: add espeak-ng's Bengali voice (Bengali-script items)")
+    ap.add_argument("--pack", type=Path, help="Arabic: also score improved mode with this diacritisation pack")
     ap.add_argument("--other-voice", action="store_true", help="Kashmiri: add espeak-ng's Urdu voice (Perso-Arabic items) and Hindi voice (Devanagari items)")
     args = ap.parse_args()
     rows = [l.split("\t") for l in (HERE / "gold" / args.lang / "gold.tsv").read_text(encoding="utf-8").splitlines() if l and not l.startswith("#")]
@@ -108,6 +118,8 @@ def main() -> int:
     texts = [r[2] for r in rows]
     if oracle is not None and args.lang == "fa":
         systems["espeak-ng fa (reference)"] = [oracle.phonemize(t, "fa") for t in texts]
+    elif oracle is not None and args.lang == "ar":
+        systems["espeak-ng ar"] = [oracle.phonemize(t, "ar") for t in texts]
     elif oracle is not None and args.lang not in ("sat", "mni", "ks"):
         systems["espeak-ng hi (fallback)"] = [oracle.phonemize(t, "hi") for t in texts]
     if oracle is not None and args.lang == "mni" and args.bengali_voice:
@@ -122,6 +134,8 @@ def main() -> int:
     # ordinals, decimals, money), as normalize() writes them.
     natural = "natural" if args.lang == "fa" else "espeak"
     systems["uccharan improved"] = run_uccharan(texts, args.lang, normalize=natural, extra=("--improved",))
+    if args.pack:
+        systems["uccharan improved + pack"] = run_uccharan(texts, args.lang, normalize=natural, extra=("--improved", "--pack", str(args.pack)))
     res = {"lang": args.lang, "split": args.split, "systems": {}}
     print(f"{args.lang} gold ({args.split}): words {sum(r[1] == 'word' for r in rows)}, sentences {sum(r[1] == 'sentence' for r in rows)}")
     for name, outs in systems.items():

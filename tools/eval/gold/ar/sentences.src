@@ -1,0 +1,33 @@
+# Arabic sentence gold set, written 2026-11-27 for this set (sentences of everyday Modern Standard Arabic,
+# the first ten with their short vowels written, the others as people write them) before the improved-mode
+# rules were run on them. Pronunciation hand-written with the conventions of words.src: wasla inside the
+# sentence (the alif of the article is not said after another word), pausal form at its end; where the
+# unmarked spelling leaves the case ending or the vowel of a word open, each reading a careful reader may
+# give is listed, separated by |. Format: sentence <TAB> pronunciation(s).
+ذَهَبَ الْوَلَدُ إِلَى الْمَدْرَسَةِ.	ðahaba lwaladu ʔilaː lmadrasa|ðahaba lwaladu ʔila lmadrasa
+قَرَأْتُ كِتَابًا جَمِيلًا.	qaraʔtu kitaːban dʒamiːlaː
+الشَّمْسُ مُشْرِقَةٌ الْيَوْمَ.	ʔaʃʃamsu muʃriqatun ljawm
+هَلْ تَتَكَلَّمُ الْعَرَبِيَّةَ؟	hal tatakallamu lʕarabijja
+فِي الْبَيْتِ ثَلَاثُ غُرَفٍ.	fiː lbajti θalaːθu ɣuraf|fi lbajti θalaːθu ɣuraf
+كَتَبَ الطَّالِبُ الدَّرْسَ.	kataba tˤtˤaːlibu ddars
+السَّلَامُ عَلَيْكُمْ.	ʔassalaːmu ʕalajkum
+أَيْنَ الْمُسْتَشْفَى؟	ʔajna lmustaʃfaː
+هٰذِهِ سَيَّارَةٌ جَدِيدَةٌ.	haːðihi sajjaːratun dʒadiːda
+يُحِبُّ الْأَطْفَالُ اللَّعِبَ.	juħibbu lʔatˤfaːlu llaʕib
+ذهب الولد إلى المدرسة.	ðahaba lwaladu ʔilaː lmadrasa|ðahaba lwalad ʔilaː lmadrasa|ðahaba lwaladu ʔila lmadrasa|ðahaba lwalad ʔila lmadrasa
+أنا أحب القهوة.	ʔana ʔuħibbu lqahwa|ʔanaː ʔuħibbu lqahwa|ʔana ʔuħibb lqahwa|ʔanaː ʔuħibb lqahwa
+هذا كتاب جميل.	haːðaː kitaːbun dʒamiːl|haːðaː kitaːb dʒamiːl
+أين تسكن؟	ʔajna taskun
+كان الطقس جميلا.	kaːna tˤtˤaqsu dʒamiːlaː|kaːna tˤtˤaqs dʒamiːlaː
+المعلم في الفصل.	ʔalmuʕallimu fi lfasˤl|ʔalmuʕallim fi lfasˤl|ʔalmuʕallimu fiː lfasˤl|ʔalmuʕallim fiː lfasˤl
+شكرا جزيلا.	ʃukran dʒaziːlaː
+ذهبت إلى السوق أمس.	ðahabtu ʔilaː ssuːqi ʔams|ðahabtu ʔila ssuːqi ʔams|ðahabtu ʔilaː ssuːq ʔams|ðahabat ʔilaː ssuːqi ʔams|ðahabat ʔilaː ssuːq ʔams
+عندي 3 كتب.	ʕindiː θalaːθatu kutub
+الساعة 10:30.	ʔassaːʕatu lʕaːʃiratu wannisˤf|ʔassaːʕa lʕaːʃiratu wannisˤf
+السعر 50 ر.س.	ʔassiʕru xamsuːna rijaːlan suʕuːdijjaː|ʔassiʕr xamsuːna rijaːlan suʕuːdijjaː
+ولدت في 15/3/2024.	wulidtu fi lxaːmisa ʕaʃara min maːrisa ʕaːma ʔalfajni waʔarbaʕatin waʕiʃriːn|wulidtu fiː lxaːmisa ʕaʃara min maːrisa ʕaːma ʔalfajni waʔarbaʕatin waʕiʃriːn
+الطالب يكتب الدرس.	ʔatˤtˤaːlibu jaktubu ddars|ʔatˤtˤaːlib jaktub ddars|ʔatˤtˤaːlibu jaktub ddars
+نحن نحب السلام.	naħnu nuħibbu ssalaːm|naħnu nuħibb ssalaːm
+25	xamsatun waʕiʃruːn
+11	ʔaħada ʕaʃar
+1985	ʔalfun watisʕumiʔatin waxamsatun waθamaːnuːn

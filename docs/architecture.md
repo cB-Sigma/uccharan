@@ -12,6 +12,7 @@ text ──► segment ──► normalise ──► route per word ──► wo
 | Segment | `text.rs` | Splits text into clauses and chunks, keeps the clause terminator (`. , ; : ! ?`, danda), decides whether a dot ends a sentence or belongs to an abbreviation, classifies characters by script. No regular expressions; a hand-written scanner. |
 | Normalise | `norm.rs` | Turns numbers, money, dates, times, units, ordinals, ranges, fractions, telephone-style digit strings, abbreviations, initialisms and symbols into words, in English or Hindi. Three styles: `Natural`, `EspeakLike` (the reference's own readings, used when measuring agreement), `Off`. |
 | Route | `lib.rs` | Each word goes to the front end of its script: Devanagari to Hindi, Latin to English (the request's accent, or British English inside Hindi text, as the reference does). With the `hinglish` option, romanised Hindi words are first rewritten in Devanagari (`hi/roman.rs`). |
+| Arabic words | `ar/` | Completes the short-vowel marks of a word (written marks, a list of frequent words, rules), or reads it as written in compatible mode; pausal forms, wasla and stress. With a `diac-ar` model pack loaded, sentences get their marks from it first (see "Model packs"). Numbers, money, dates and times are read by `ar/norm.rs` for both the phonemiser and normalise-only mode. |
 | English words | `en/mod.rs` | Lexicon lookup → morphology (plural, possessive, -ed, -ing, -ly, -er, -est, -ness …) → compound splitting → letter-to-sound tables → spelling out. Homographs are chosen by a part-of-speech hint from the previous word (compatible) or by clause-wide cues (`en/improve.rs`, improved). |
 | English clause pass | `en/mod.rs`, `en/fw.rs` | Function words get their weak or strong form and stress level from a hand-written table; a few pairs fuse into one word as the reference prints them ("of the" → `ʌvðə`); "the" before a vowel, flapped "it/at", linking r. |
 | Hindi words | `hi/mod.rs` | Devanagari → underlying sounds (conjuncts, nukta letters, anusvara, chandrabindu, visarga), gemination, weight-based stress, inherent-vowel deletion, allophones, then symbols. Two deletion algorithms: the compatible one reproduces the reference's stress-driven behaviour; the improved one is the standard right-to-left V C _ C V rule with morpheme seams. |
@@ -69,6 +70,57 @@ tables, a spelling lexicon, hashed word and word-pair counts), loaded with
 English front ends and the sound-alike matcher's phoneme distance to compare how a romanised
 word and a native-script candidate sound. The packs are built by `lexgen xlit`.
 
+## Model packs
+
+Some languages need a step that rules do poorly and a small neural network does well. Arabic is
+the first: it is usually written without its short vowels, so كتب can be *kataba*, *kutiba* or
+*kutub*, and the reading needs the marks restored first (diacritisation). Persian, Hebrew, Urdu
+and others have the same gap. The mechanism is generic, so that those languages add weights and
+not machinery.
+
+**Format.** A model pack is the same `.ucd` container as the word tables (`data.rs`), with
+`kind=model` in its `META` section and two more sections (`model/mod.rs`):
+
+| Section | Content |
+| --- | --- |
+| `META` | `kind=model`, `task` (`diacritise`), `language` (the tag it serves), `arch` (the architecture), its hyper-parameters (`d_model`, `heads`, `blocks`), `numeral` (the symbol digits become), and where the weights came from and under which licence |
+| `VOCB` | the model's symbol tables, one entry per line (`table`, id, code points): for a diacritiser `input` (letters, spaces, punctuation), `hint` (marks already written) and `target` (the classes it predicts) |
+| `TNSR` | named tensors: name, type (32-bit or 16-bit float), shape, offset and length, then the data, little-endian and 4-byte aligned |
+
+**Run-time.** Each architecture is written out by hand in Rust (`model/nn.rs`: dense layers,
+layer normalisation, 1-D convolutions, bidirectional GRUs, multi-head attention; `model/sarf.rs`:
+one network). There is no ONNX runtime, no `tract`, no BLAS and no `unsafe`: code that
+compile anywhere the library does, WebAssembly included (about 1,000 lines). A loaded pack is checked against the
+shapes the architecture expects, so a malformed pack is an error and not a panic. The weights are
+expanded to 32-bit floats at load time (4.6 MB in memory for `diac-ar`).
+
+**Packaging.** The code is behind the `models` cargo feature, off by default: the crate's default
+build, the C library and the 2.5 MB WebAssembly core do not grow, and without the feature
+`load_pack` refuses a model pack with an error that names the feature. The Python wheel turns it
+on. The weights are never compiled in: they are an optional download (`data/packs/diac-<lang>.ucd`,
+a release asset with a SHA-256 sum in `packs_list.rs`), loaded on request with
+`Phonemizer::load_pack`, `uccharan.load_pack("diac-ar")` or `--pack FILE`.
+
+**Use.** A loaded diacritiser is a slot per language in the `Phonemizer`, like the transliteration
+packs. `analyze` gives text in that language its marks before segmentation (as the Arabic Piper
+voices run libtashkeel before espeak-ng); the language's reader then reads what is written. Marks
+the user wrote are kept, and the model sees them as hints. `Phonemizer::diacritise` returns the
+marked text and `has_diacritiser` says whether a model is loaded. Everything is additive: with no
+pack loaded, output is exactly the rule layer's.
+
+**Adding a model.** Convert the weights with a script in `tools/model_packs/` that also
+re-implements the forward pass in NumPy and checks it against the original runtime (the Arabic
+one agrees with onnxruntime to 10⁻⁶ in probability and in every predicted class); reuse an
+architecture by giving its tensors the expected names, or add one next to `sarf.rs` and a match
+arm in `diacritise.rs`; add the pack to `data/packs/`, run `tools/packs.py`, record its source,
+licence and training data in `DATA_LICENSES.md`, and measure the task (diacritic and word error
+rates on held-out text) and its effect on the language's agreement and gold sets.
+
+The Arabic pack, `diac-ar`, is libtashkeel's trained "Sarf" model (MIT): 1.16 M parameters, 2.3 MB
+as 16-bit floats, about 11 ms for a sentence of 40 letters on one core. Its accuracy, and the
+open question of its training data's licence, are in [evaluation.md](evaluation.md) and
+`DATA_LICENSES.md`.
+
 ## Threads and memory
 
 `Phonemizer` is immutable after construction and `Sync`: any number of threads can call it through
@@ -87,7 +139,8 @@ from the reference library, whose API is a single global voice.
 
 ## What is deliberately not here
 
-- No neural model. Out-of-lexicon English words go through the letter-to-sound tables. A small
-  neural fallback is on the roadmap as a separate, optional artefact.
+- No neural model in the core. Out-of-lexicon English words go through the letter-to-sound
+  tables. Neural models are optional packs run by the `models` feature (see "Model packs"); the
+  core reads every language without them.
 - No regular-expression engine, no ICU, no allocator tricks: the WebAssembly core is about 410 KiB.
 - No SSML, no prosody prediction, no audio.

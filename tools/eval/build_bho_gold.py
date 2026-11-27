@@ -56,8 +56,12 @@ SOURCES_KS = {
     "N": "Kashmiri numeral, Wiktionary entry with a pronunciation (CC BY-SA 4.0); pronunciation from Wiktionary",
     "C": "Unicode CLDR common/main/ks.xml (Unicode License v3); pronunciation hand-written",
 }
-SOURCES_BY_LANG = {"doi": SOURCES_DOI, "brx": SOURCES_BRX, "sat": SOURCES_SAT, "mni": SOURCES_MNI, "ks": SOURCES_KS}
-DATE = {"doi": "2026-11-18", "brx": "2026-11-18", "sat": "2026-11-18", "mni": "2026-11-18", "ks": "2026-11-18"}
+# Arabic: sources of words.src (see its header).
+SOURCES_AR = {
+    "G": "common Modern Standard Arabic word or grammar example (Ryding 2005; Holes 2004); pronunciation hand-written",
+}
+SOURCES_BY_LANG = {"doi": SOURCES_DOI, "brx": SOURCES_BRX, "sat": SOURCES_SAT, "mni": SOURCES_MNI, "ks": SOURCES_KS, "ar": SOURCES_AR}
+DATE = {"doi": "2026-11-18", "brx": "2026-11-18", "sat": "2026-11-18", "mni": "2026-11-18", "ks": "2026-11-18", "ar": "2026-11-27"}
 SENTENCE_SOURCE = {
     "brx": lambda k: "Wikipedia \"Boro language (India)\", UDHR article 1 (CC BY-SA 4.0); pronunciation from its Latin version" if k == 0 else "IndicCorp v2 bd (CC0), not in the brx_dev/brx_heldout/brx_flores sets; pronunciation hand-written",
     "sat": lambda k: "Wikipedia \"Santali language\", UDHR article 1 (CC BY-SA 4.0); pronunciation hand-written" if k < 2 else "IndicCorp v2 sat (CC0), not in the sat_dev/heldout/flores/tatoeba/wiki sets; pronunciation hand-written",
@@ -107,6 +111,9 @@ def main() -> None:
         if lang == "ks":
             # Kashmiri: Perso-Arabic or Devanagari.
             cat = "sentence-deva" if any("\u0900" <= c <= "\u097f" for c in text) else "sentence-arab"
+        if lang == "ar":
+            # Arabic: written with its short vowels or without them.
+            cat = "sentence-marked" if any("\u064b" <= c <= "\u0652" for c in text) else "sentence-bare"
         rows.append((f"s-{k:03d}", "sentence", text, ipa, cat, sentence_source(n), split("s" + text)))
     out = d / "gold.tsv"
     head = "\n".join(header) + "\n# Columns: id, kind, text, expected, category, source (with licence), split, date written.\n"

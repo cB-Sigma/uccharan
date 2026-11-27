@@ -140,6 +140,9 @@ LANGS: dict[str, tuple[str, str, str]] = {
     "id": ("ind", "id", r"[a-zé]"),
     "ms": ("zsm", "ms", r"[a-z]"),
     "sw": ("swh", "sw", r"[a-z]"),
+    # Arabic (Modern Standard): Tatoeba sentences as written, mostly without
+    # short-vowel marks (the fully marked sets come from build_ar_sets.py).
+    "ar": ("ara", "ar", r"[؀-ۿ]"),
 }
 
 

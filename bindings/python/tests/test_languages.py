@@ -56,6 +56,17 @@ def test_manipuri():
     assert uccharan.transliterate("eina nangbu nungsi", "mni").text == "ꯑꯩꯅꯥ ꯅꯪꯕꯨ ꯅꯨꯡꯁꯤ"
 
 
+def test_arabic():
+    # Marked text is read as written; unmarked text gets its vowels from the
+    # rule layer (or from the optional diac-ar model pack).
+    assert "ar" in uccharan.LANGUAGES
+    assert uccharan.phonemize("كَتَبَ الْوَلَدُ", lang="ar") == "katˌaba alwˈaladˌu"
+    assert uccharan.phonemize("الشمس", lang="ar", improved=True) == "ʔaʃʃˈams"
+    assert uccharan.phonemize("مَدْرَسَةٌ", lang="arabic", improved=True) == "mˈadrasa"
+    assert uccharan.normalize("25", "ar").text == "خمسة وعشرون"
+    assert uccharan.normalize("اشتريت 3 سيارات بـ 50 ر.س", "ar").text == "اشتريت ثلاث سيارات بـ خمسون ريالا سعوديا"
+
+
 def test_kashmiri():
     # Perso-Arabic (the official orthography): espeak-ng has no Kashmiri
     # voice, so both modes give the Kashmiri reading; Devanagari Kashmiri is

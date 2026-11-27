@@ -1,0 +1,129 @@
+# Arabic (Modern Standard) word gold set, written 2026-11-27 before the improved-mode rules were run on these
+# items. Format: word, pronunciation(s) separated by |, category, source. Categories: marked = word written
+# with its short vowels (fatha, kasra, damma, tanwin, shadda, sukun), bare = the same kind of word as people
+# write it, without them, num = a number in digits (read alone). Source G: common word or grammar example of
+# Modern Standard Arabic (Ryding 2005, A Reference Grammar of Modern Standard Arabic; Holes 2004, Modern
+# Arabic); pronunciation hand-written. Conventions: each item is read alone, so in pausal form (the final
+# short vowel and the tanwin are not said, -an written with alif is -aː, ta marbuta is -a); emphatic
+# consonants with ˤ; ج dʒ, خ x, غ ɣ, ق q; a doubled consonant is written twice; stress is not scored.
+# Arabic sentence gold set, written 2026-11-27 for this set (sentences of everyday Modern Standard Arabic,
+# the first ten with their short vowels written, the others as people write them) before the improved-mode
+# rules were run on them. Pronunciation hand-written with the conventions of words.src: wasla inside the
+# sentence (the alif of the article is not said after another word), pausal form at its end; where the
+# unmarked spelling leaves the case ending or the vowel of a word open, each reading a careful reader may
+# give is listed, separated by |. Format: sentence <TAB> pronunciation(s).
+# Columns: id, kind, text, expected, category, source (with licence), split, date written.
+w-كِتَابٌ	word	كِتَابٌ	kitaːb	marked	common Modern Standard Arabic word or grammar example (Ryding 2005; Holes 2004); pronunciation hand-written	heldout	2026-11-27
+w-مَدْرَسَةٌ	word	مَدْرَسَةٌ	madrasa	marked	common Modern Standard Arabic word or grammar example (Ryding 2005; Holes 2004); pronunciation hand-written	dev	2026-11-27
+w-الشَّمْسُ	word	الشَّمْسُ	ʔaʃʃams	marked	common Modern Standard Arabic word or grammar example (Ryding 2005; Holes 2004); pronunciation hand-written	heldout	2026-11-27
+w-الْقَمَرُ	word	الْقَمَرُ	ʔalqamar	marked	common Modern Standard Arabic word or grammar example (Ryding 2005; Holes 2004); pronunciation hand-written	dev	2026-11-27
+w-الرَّجُلُ	word	الرَّجُلُ	ʔarradʒul	marked	common Modern Standard Arabic word or grammar example (Ryding 2005; Holes 2004); pronunciation hand-written	heldout	2026-11-27
+w-النُّورُ	word	النُّورُ	ʔannuːr	marked	common Modern Standard Arabic word or grammar example (Ryding 2005; Holes 2004); pronunciation hand-written	dev	2026-11-27
+w-الْبَيْتُ	word	الْبَيْتُ	ʔalbajt	marked	common Modern Standard Arabic word or grammar example (Ryding 2005; Holes 2004); pronunciation hand-written	dev	2026-11-27
+w-يَوْمٌ	word	يَوْمٌ	jawm	marked	common Modern Standard Arabic word or grammar example (Ryding 2005; Holes 2004); pronunciation hand-written	heldout	2026-11-27
+w-سَيَّارَةٌ	word	سَيَّارَةٌ	sajjaːra	marked	common Modern Standard Arabic word or grammar example (Ryding 2005; Holes 2004); pronunciation hand-written	heldout	2026-11-27
+w-مُعَلِّمٌ	word	مُعَلِّمٌ	muʕallim	marked	common Modern Standard Arabic word or grammar example (Ryding 2005; Holes 2004); pronunciation hand-written	heldout	2026-11-27
+w-مُعَلِّمَةٌ	word	مُعَلِّمَةٌ	muʕallima	marked	common Modern Standard Arabic word or grammar example (Ryding 2005; Holes 2004); pronunciation hand-written	heldout	2026-11-27
+w-كِتَابًا	word	كِتَابًا	kitaːbaː	marked	common Modern Standard Arabic word or grammar example (Ryding 2005; Holes 2004); pronunciation hand-written	heldout	2026-11-27
+w-مُسْتَشْفًى	word	مُسْتَشْفًى	mustaʃfaː	marked	common Modern Standard Arabic word or grammar example (Ryding 2005; Holes 2004); pronunciation hand-written	dev	2026-11-27
+w-عَلَى	word	عَلَى	ʕalaː	marked	common Modern Standard Arabic word or grammar example (Ryding 2005; Holes 2004); pronunciation hand-written	dev	2026-11-27
+w-إِلَى	word	إِلَى	ʔilaː	marked	common Modern Standard Arabic word or grammar example (Ryding 2005; Holes 2004); pronunciation hand-written	dev	2026-11-27
+w-هٰذَا	word	هٰذَا	haːðaː	marked	common Modern Standard Arabic word or grammar example (Ryding 2005; Holes 2004); pronunciation hand-written	heldout	2026-11-27
+w-ذٰلِكَ	word	ذٰلِكَ	ðaːlik	marked	common Modern Standard Arabic word or grammar example (Ryding 2005; Holes 2004); pronunciation hand-written	heldout	2026-11-27
+w-اللّٰهُ	word	اللّٰهُ	ʔallaːh	marked	common Modern Standard Arabic word or grammar example (Ryding 2005; Holes 2004); pronunciation hand-written	dev	2026-11-27
+w-سَمَاءٌ	word	سَمَاءٌ	samaːʔ	marked	common Modern Standard Arabic word or grammar example (Ryding 2005; Holes 2004); pronunciation hand-written	heldout	2026-11-27
+w-شَيْءٌ	word	شَيْءٌ	ʃajʔ	marked	common Modern Standard Arabic word or grammar example (Ryding 2005; Holes 2004); pronunciation hand-written	dev	2026-11-27
+w-سُؤَالٌ	word	سُؤَالٌ	suʔaːl	marked	common Modern Standard Arabic word or grammar example (Ryding 2005; Holes 2004); pronunciation hand-written	heldout	2026-11-27
+w-مَسْؤُولٌ	word	مَسْؤُولٌ	masʔuːl	marked	common Modern Standard Arabic word or grammar example (Ryding 2005; Holes 2004); pronunciation hand-written	dev	2026-11-27
+w-رَئِيسٌ	word	رَئِيسٌ	raʔiːs	marked	common Modern Standard Arabic word or grammar example (Ryding 2005; Holes 2004); pronunciation hand-written	heldout	2026-11-27
+w-قَرَأَ	word	قَرَأَ	qaraʔ	marked	common Modern Standard Arabic word or grammar example (Ryding 2005; Holes 2004); pronunciation hand-written	dev	2026-11-27
+w-آمَنَ	word	آمَنَ	ʔaːman	marked	common Modern Standard Arabic word or grammar example (Ryding 2005; Holes 2004); pronunciation hand-written	heldout	2026-11-27
+w-كَتَبُوا	word	كَتَبُوا	katabuː	marked	common Modern Standard Arabic word or grammar example (Ryding 2005; Holes 2004); pronunciation hand-written	dev	2026-11-27
+w-يَكْتُبُونَ	word	يَكْتُبُونَ	jaktubuːn	marked	common Modern Standard Arabic word or grammar example (Ryding 2005; Holes 2004); pronunciation hand-written	dev	2026-11-27
+w-اسْتَخْدَمَ	word	اسْتَخْدَمَ	ʔistaxdam	marked	common Modern Standard Arabic word or grammar example (Ryding 2005; Holes 2004); pronunciation hand-written	dev	2026-11-27
+w-صَبَاحٌ	word	صَبَاحٌ	sˤabaːħ	marked	common Modern Standard Arabic word or grammar example (Ryding 2005; Holes 2004); pronunciation hand-written	heldout	2026-11-27
+w-طَالِبٌ	word	طَالِبٌ	tˤaːlib	marked	common Modern Standard Arabic word or grammar example (Ryding 2005; Holes 2004); pronunciation hand-written	heldout	2026-11-27
+w-ضَوْءٌ	word	ضَوْءٌ	dˤawʔ	marked	common Modern Standard Arabic word or grammar example (Ryding 2005; Holes 2004); pronunciation hand-written	heldout	2026-11-27
+w-ظَلَامٌ	word	ظَلَامٌ	ðˤalaːm	marked	common Modern Standard Arabic word or grammar example (Ryding 2005; Holes 2004); pronunciation hand-written	heldout	2026-11-27
+w-خُبْزٌ	word	خُبْزٌ	xubz	marked	common Modern Standard Arabic word or grammar example (Ryding 2005; Holes 2004); pronunciation hand-written	dev	2026-11-27
+w-غَدًا	word	غَدًا	ɣadaː	marked	common Modern Standard Arabic word or grammar example (Ryding 2005; Holes 2004); pronunciation hand-written	dev	2026-11-27
+w-عَرَبِيٌّ	word	عَرَبِيٌّ	ʕarabijj|ʕarabij	marked	common Modern Standard Arabic word or grammar example (Ryding 2005; Holes 2004); pronunciation hand-written	heldout	2026-11-27
+w-جَمِيلَةٌ	word	جَمِيلَةٌ	dʒamiːla	marked	common Modern Standard Arabic word or grammar example (Ryding 2005; Holes 2004); pronunciation hand-written	heldout	2026-11-27
+w-ثَلَاثَةٌ	word	ثَلَاثَةٌ	θalaːθa	marked	common Modern Standard Arabic word or grammar example (Ryding 2005; Holes 2004); pronunciation hand-written	dev	2026-11-27
+w-فِي	word	فِي	fiː	marked	common Modern Standard Arabic word or grammar example (Ryding 2005; Holes 2004); pronunciation hand-written	heldout	2026-11-27
+w-مِنْ	word	مِنْ	min	marked	common Modern Standard Arabic word or grammar example (Ryding 2005; Holes 2004); pronunciation hand-written	heldout	2026-11-27
+w-كُتِبَ	word	كُتِبَ	kutib	marked	common Modern Standard Arabic word or grammar example (Ryding 2005; Holes 2004); pronunciation hand-written	heldout	2026-11-27
+w-كُتُبٌ	word	كُتُبٌ	kutub	marked	common Modern Standard Arabic word or grammar example (Ryding 2005; Holes 2004); pronunciation hand-written	dev	2026-11-27
+w-عَلَّمَ	word	عَلَّمَ	ʕallam	marked	common Modern Standard Arabic word or grammar example (Ryding 2005; Holes 2004); pronunciation hand-written	heldout	2026-11-27
+w-مَكْتَبَةٌ	word	مَكْتَبَةٌ	maktaba	marked	common Modern Standard Arabic word or grammar example (Ryding 2005; Holes 2004); pronunciation hand-written	dev	2026-11-27
+w-مُدُنٌ	word	مُدُنٌ	mudun	marked	common Modern Standard Arabic word or grammar example (Ryding 2005; Holes 2004); pronunciation hand-written	heldout	2026-11-27
+w-كتاب	word	كتاب	kitaːb	bare	common Modern Standard Arabic word or grammar example (Ryding 2005; Holes 2004); pronunciation hand-written	heldout	2026-11-27
+w-مدرسة	word	مدرسة	madrasa	bare	common Modern Standard Arabic word or grammar example (Ryding 2005; Holes 2004); pronunciation hand-written	dev	2026-11-27
+w-الشمس	word	الشمس	ʔaʃʃams	bare	common Modern Standard Arabic word or grammar example (Ryding 2005; Holes 2004); pronunciation hand-written	dev	2026-11-27
+w-القمر	word	القمر	ʔalqamar	bare	common Modern Standard Arabic word or grammar example (Ryding 2005; Holes 2004); pronunciation hand-written	dev	2026-11-27
+w-بيت	word	بيت	bajt	bare	common Modern Standard Arabic word or grammar example (Ryding 2005; Holes 2004); pronunciation hand-written	dev	2026-11-27
+w-ولد	word	ولد	walad	bare	common Modern Standard Arabic word or grammar example (Ryding 2005; Holes 2004); pronunciation hand-written	heldout	2026-11-27
+w-البنت	word	البنت	ʔalbint	bare	common Modern Standard Arabic word or grammar example (Ryding 2005; Holes 2004); pronunciation hand-written	heldout	2026-11-27
+w-سيارة	word	سيارة	sajjaːra	bare	common Modern Standard Arabic word or grammar example (Ryding 2005; Holes 2004); pronunciation hand-written	dev	2026-11-27
+w-يوم	word	يوم	jawm	bare	common Modern Standard Arabic word or grammar example (Ryding 2005; Holes 2004); pronunciation hand-written	heldout	2026-11-27
+w-هذا	word	هذا	haːðaː	bare	common Modern Standard Arabic word or grammar example (Ryding 2005; Holes 2004); pronunciation hand-written	heldout	2026-11-27
+w-الذي	word	الذي	ʔallaðiː	bare	common Modern Standard Arabic word or grammar example (Ryding 2005; Holes 2004); pronunciation hand-written	heldout	2026-11-27
+w-في	word	في	fiː	bare	common Modern Standard Arabic word or grammar example (Ryding 2005; Holes 2004); pronunciation hand-written	dev	2026-11-27
+w-على	word	على	ʕalaː	bare	common Modern Standard Arabic word or grammar example (Ryding 2005; Holes 2004); pronunciation hand-written	heldout	2026-11-27
+w-من	word	من	min|man	bare	common Modern Standard Arabic word or grammar example (Ryding 2005; Holes 2004); pronunciation hand-written	dev	2026-11-27
+w-إلى	word	إلى	ʔilaː	bare	common Modern Standard Arabic word or grammar example (Ryding 2005; Holes 2004); pronunciation hand-written	dev	2026-11-27
+w-كان	word	كان	kaːn	bare	common Modern Standard Arabic word or grammar example (Ryding 2005; Holes 2004); pronunciation hand-written	dev	2026-11-27
+w-قال	word	قال	qaːl	bare	common Modern Standard Arabic word or grammar example (Ryding 2005; Holes 2004); pronunciation hand-written	heldout	2026-11-27
+w-يريد	word	يريد	juriːd	bare	common Modern Standard Arabic word or grammar example (Ryding 2005; Holes 2004); pronunciation hand-written	dev	2026-11-27
+w-الطالب	word	الطالب	ʔatˤtˤaːlib	bare	common Modern Standard Arabic word or grammar example (Ryding 2005; Holes 2004); pronunciation hand-written	dev	2026-11-27
+w-المعلم	word	المعلم	ʔalmuʕallim	bare	common Modern Standard Arabic word or grammar example (Ryding 2005; Holes 2004); pronunciation hand-written	heldout	2026-11-27
+w-الجامعة	word	الجامعة	ʔaldʒaːmiʕa	bare	common Modern Standard Arabic word or grammar example (Ryding 2005; Holes 2004); pronunciation hand-written	dev	2026-11-27
+w-جميل	word	جميل	dʒamiːl	bare	common Modern Standard Arabic word or grammar example (Ryding 2005; Holes 2004); pronunciation hand-written	heldout	2026-11-27
+w-كبير	word	كبير	kabiːr	bare	common Modern Standard Arabic word or grammar example (Ryding 2005; Holes 2004); pronunciation hand-written	dev	2026-11-27
+w-صغير	word	صغير	sˤaɣiːr	bare	common Modern Standard Arabic word or grammar example (Ryding 2005; Holes 2004); pronunciation hand-written	heldout	2026-11-27
+w-مكتبة	word	مكتبة	maktaba	bare	common Modern Standard Arabic word or grammar example (Ryding 2005; Holes 2004); pronunciation hand-written	heldout	2026-11-27
+w-مستشفى	word	مستشفى	mustaʃfaː	bare	common Modern Standard Arabic word or grammar example (Ryding 2005; Holes 2004); pronunciation hand-written	heldout	2026-11-27
+w-العربية	word	العربية	ʔalʕarabijja	bare	common Modern Standard Arabic word or grammar example (Ryding 2005; Holes 2004); pronunciation hand-written	dev	2026-11-27
+w-اللغة	word	اللغة	ʔalluɣa	bare	common Modern Standard Arabic word or grammar example (Ryding 2005; Holes 2004); pronunciation hand-written	dev	2026-11-27
+w-سعيد	word	سعيد	saʕiːd	bare	common Modern Standard Arabic word or grammar example (Ryding 2005; Holes 2004); pronunciation hand-written	heldout	2026-11-27
+w-شكرا	word	شكرا	ʃukraː	bare	common Modern Standard Arabic word or grammar example (Ryding 2005; Holes 2004); pronunciation hand-written	dev	2026-11-27
+w-مرحبا	word	مرحبا	marħabaː	bare	common Modern Standard Arabic word or grammar example (Ryding 2005; Holes 2004); pronunciation hand-written	dev	2026-11-27
+w-السلام	word	السلام	ʔassalaːm	bare	common Modern Standard Arabic word or grammar example (Ryding 2005; Holes 2004); pronunciation hand-written	heldout	2026-11-27
+w-القاهرة	word	القاهرة	ʔalqaːhira	bare	common Modern Standard Arabic word or grammar example (Ryding 2005; Holes 2004); pronunciation hand-written	dev	2026-11-27
+w-كتبوا	word	كتبوا	katabuː	bare	common Modern Standard Arabic word or grammar example (Ryding 2005; Holes 2004); pronunciation hand-written	heldout	2026-11-27
+w-يكتبون	word	يكتبون	jaktubuːn	bare	common Modern Standard Arabic word or grammar example (Ryding 2005; Holes 2004); pronunciation hand-written	dev	2026-11-27
+w-مكتوب	word	مكتوب	maktuːb	bare	common Modern Standard Arabic word or grammar example (Ryding 2005; Holes 2004); pronunciation hand-written	heldout	2026-11-27
+w-استخدام	word	استخدام	ʔistixdaːm	bare	common Modern Standard Arabic word or grammar example (Ryding 2005; Holes 2004); pronunciation hand-written	heldout	2026-11-27
+w-المدينة	word	المدينة	ʔalmadiːna	bare	common Modern Standard Arabic word or grammar example (Ryding 2005; Holes 2004); pronunciation hand-written	heldout	2026-11-27
+w-الناس	word	الناس	ʔannaːs	bare	common Modern Standard Arabic word or grammar example (Ryding 2005; Holes 2004); pronunciation hand-written	dev	2026-11-27
+w-عمل	word	عمل	ʕamal	bare	common Modern Standard Arabic word or grammar example (Ryding 2005; Holes 2004); pronunciation hand-written	dev	2026-11-27
+w-3	word	3	θalaːθa	num	common Modern Standard Arabic word or grammar example (Ryding 2005; Holes 2004); pronunciation hand-written	heldout	2026-11-27
+w-100	word	100	miʔa	num	common Modern Standard Arabic word or grammar example (Ryding 2005; Holes 2004); pronunciation hand-written	dev	2026-11-27
+w-2000	word	2000	ʔalfaːn	num	common Modern Standard Arabic word or grammar example (Ryding 2005; Holes 2004); pronunciation hand-written	dev	2026-11-27
+s-006	sentence	ذَهَبَ الْوَلَدُ إِلَى الْمَدْرَسَةِ.	ðahaba lwaladu ʔilaː lmadrasa|ðahaba lwaladu ʔila lmadrasa	sentence-marked	written for this set (see header)	dev	2026-11-27
+s-007	sentence	قَرَأْتُ كِتَابًا جَمِيلًا.	qaraʔtu kitaːban dʒamiːlaː	sentence-marked	written for this set (see header)	heldout	2026-11-27
+s-008	sentence	الشَّمْسُ مُشْرِقَةٌ الْيَوْمَ.	ʔaʃʃamsu muʃriqatun ljawm	sentence-marked	written for this set (see header)	dev	2026-11-27
+s-009	sentence	هَلْ تَتَكَلَّمُ الْعَرَبِيَّةَ؟	hal tatakallamu lʕarabijja	sentence-marked	written for this set (see header)	dev	2026-11-27
+s-010	sentence	فِي الْبَيْتِ ثَلَاثُ غُرَفٍ.	fiː lbajti θalaːθu ɣuraf|fi lbajti θalaːθu ɣuraf	sentence-marked	written for this set (see header)	dev	2026-11-27
+s-011	sentence	كَتَبَ الطَّالِبُ الدَّرْسَ.	kataba tˤtˤaːlibu ddars	sentence-marked	written for this set (see header)	dev	2026-11-27
+s-012	sentence	السَّلَامُ عَلَيْكُمْ.	ʔassalaːmu ʕalajkum	sentence-marked	written for this set (see header)	heldout	2026-11-27
+s-013	sentence	أَيْنَ الْمُسْتَشْفَى؟	ʔajna lmustaʃfaː	sentence-marked	written for this set (see header)	dev	2026-11-27
+s-014	sentence	هٰذِهِ سَيَّارَةٌ جَدِيدَةٌ.	haːðihi sajjaːratun dʒadiːda	sentence-marked	written for this set (see header)	dev	2026-11-27
+s-015	sentence	يُحِبُّ الْأَطْفَالُ اللَّعِبَ.	juħibbu lʔatˤfaːlu llaʕib	sentence-marked	written for this set (see header)	heldout	2026-11-27
+s-016	sentence	ذهب الولد إلى المدرسة.	ðahaba lwaladu ʔilaː lmadrasa|ðahaba lwalad ʔilaː lmadrasa|ðahaba lwaladu ʔila lmadrasa|ðahaba lwalad ʔila lmadrasa	sentence-bare	written for this set (see header)	dev	2026-11-27
+s-017	sentence	أنا أحب القهوة.	ʔana ʔuħibbu lqahwa|ʔanaː ʔuħibbu lqahwa|ʔana ʔuħibb lqahwa|ʔanaː ʔuħibb lqahwa	sentence-bare	written for this set (see header)	dev	2026-11-27
+s-018	sentence	هذا كتاب جميل.	haːðaː kitaːbun dʒamiːl|haːðaː kitaːb dʒamiːl	sentence-bare	written for this set (see header)	dev	2026-11-27
+s-019	sentence	أين تسكن؟	ʔajna taskun	sentence-bare	written for this set (see header)	heldout	2026-11-27
+s-020	sentence	كان الطقس جميلا.	kaːna tˤtˤaqsu dʒamiːlaː|kaːna tˤtˤaqs dʒamiːlaː	sentence-bare	written for this set (see header)	heldout	2026-11-27
+s-021	sentence	المعلم في الفصل.	ʔalmuʕallimu fi lfasˤl|ʔalmuʕallim fi lfasˤl|ʔalmuʕallimu fiː lfasˤl|ʔalmuʕallim fiː lfasˤl	sentence-bare	written for this set (see header)	heldout	2026-11-27
+s-022	sentence	شكرا جزيلا.	ʃukran dʒaziːlaː	sentence-bare	written for this set (see header)	dev	2026-11-27
+s-023	sentence	ذهبت إلى السوق أمس.	ðahabtu ʔilaː ssuːqi ʔams|ðahabtu ʔila ssuːqi ʔams|ðahabtu ʔilaː ssuːq ʔams|ðahabat ʔilaː ssuːqi ʔams|ðahabat ʔilaː ssuːq ʔams	sentence-bare	written for this set (see header)	heldout	2026-11-27
+s-024	sentence	عندي 3 كتب.	ʕindiː θalaːθatu kutub	sentence-bare	written for this set (see header)	heldout	2026-11-27
+s-025	sentence	الساعة 10:30.	ʔassaːʕatu lʕaːʃiratu wannisˤf|ʔassaːʕa lʕaːʃiratu wannisˤf	sentence-bare	written for this set (see header)	dev	2026-11-27
+s-026	sentence	السعر 50 ر.س.	ʔassiʕru xamsuːna rijaːlan suʕuːdijjaː|ʔassiʕr xamsuːna rijaːlan suʕuːdijjaː	sentence-bare	written for this set (see header)	dev	2026-11-27
+s-027	sentence	ولدت في 15/3/2024.	wulidtu fi lxaːmisa ʕaʃara min maːrisa ʕaːma ʔalfajni waʔarbaʕatin waʕiʃriːn|wulidtu fiː lxaːmisa ʕaʃara min maːrisa ʕaːma ʔalfajni waʔarbaʕatin waʕiʃriːn	sentence-bare	written for this set (see header)	heldout	2026-11-27
+s-028	sentence	الطالب يكتب الدرس.	ʔatˤtˤaːlibu jaktubu ddars|ʔatˤtˤaːlib jaktub ddars|ʔatˤtˤaːlibu jaktub ddars	sentence-bare	written for this set (see header)	dev	2026-11-27
+s-029	sentence	نحن نحب السلام.	naħnu nuħibbu ssalaːm|naħnu nuħibb ssalaːm	sentence-bare	written for this set (see header)	dev	2026-11-27
+s-030	sentence	25	xamsatun waʕiʃruːn	sentence-bare	written for this set (see header)	dev	2026-11-27
+s-031	sentence	11	ʔaħada ʕaʃar	sentence-bare	written for this set (see header)	dev	2026-11-27
+s-032	sentence	1985	ʔalfun watisʕumiʔatin waxamsatun waθamaːnuːn	sentence-bare	written for this set (see header)	heldout	2026-11-27

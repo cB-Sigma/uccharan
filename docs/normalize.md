@@ -237,6 +237,20 @@ Number spans carry `value` (the digits read).
  that read back to the
   phonemes of the digits (`indic_numbers_in_their_own_script` in
   `crates/uccharan/tests/normalize_api.rs`).
+- **Arabic** (`ar`): numbers in ASCII, Arabic-Indic (٠–٩) or Extended Arabic-Indic digits, with
+  `.`, `٫` or a decimal comma and `,` or `٬` between groups, written in Modern Standard Arabic
+  words without their short-vowel marks, as Arabic is usually written (`crates/uccharan/src/ar/norm.rs`;
+  the phonemiser reads the same words with their marks): 25 خمسة وعشرون, 1,234 ألف ومئتان وأربعة
+  وثلاثون, 2000 ألفان, 3.5 ثلاثة فاصلة خمسة, 50% خمسون بالمئة. A number agrees with the noun after
+  it (3 سيارات ثلاث سيارات, 3 كتب ثلاثة كتب) and takes the dual and the counted forms of the scale
+  words (ثلاثة آلاف, أحد عشر ألفا, مئة ألف); money takes the counted forms of its unit and
+  hundredths (50 ر.س خمسون ريالا سعوديا, $12.50 اثنا عشر دولارا وخمسون سنتا, also د.إ, ج.م, €,
+  £, ₹); ordinals with the article (الـ5 الخامس, القرن الـ21 القرن الحادي والعشرون); dates with
+  digits or month names, Gregorian or Hijri (15/3/2024 الخامس عشر من مارس عام ألفين وأربعة وعشرين,
+  1 رمضان 1445 هـ الأول من رمضان عام ألف وأربعمئة وخمسة وأربعين للهجرة); clock times (10:30 الساعة
+  العاشرة والنصف, 7:15 مساء الساعة السابعة والربع مساء); years with م or هـ; units (5 كم خمسة كيلومترات);
+  telephone numbers digit by digit; abbreviations (د. الدكتور, أ. الأستاذ, ق.م, ص.ب, إلخ). A
+  proclitic written on a number is kept (و50% وخمسون بالمئة).
 
 ## Accuracy
 
