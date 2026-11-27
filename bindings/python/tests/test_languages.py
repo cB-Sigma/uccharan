@@ -142,3 +142,13 @@ def test_swahili():
     assert uccharan.phonemize("mtoto", lang="swahili", improved=True) == "m̩tˈoto"
     assert uccharan.normalize("9:30", "sw").text == "saa tatu na nusu"
     assert uccharan.normalize("KSh 1,500", "sw").text == "shilingi elfu moja mia tano"
+
+
+def test_vietnamese():
+    # Vietnamese: tones after the nucleus as the espeak-ng voice "vi" writes
+    # them; Northern number words in improved and normalise-only mode.
+    assert "vi" in uccharan.LANGUAGES and "vi-vn-x-south" in uccharan.LANGUAGES
+    assert uccharan.phonemize("Tiếng Việt có sáu thanh điệu.", lang="vi") == "t̪ˈiɛɜŋ vˈiɛ6t̪ kˈɔɜ sˈaɜw tˈe-ɲ ɗˈiɛ6w."
+    assert uccharan.phonemize("người", lang="vietnamese", improved=True) == "ŋˈɨə˨˩j"
+    assert uccharan.normalize("Tôi có 21 cuốn sách.", "vi").text == "Tôi có hai mươi mốt cuốn sách."
+    assert uccharan.normalize("105", "vi-vn-x-south").text == "một trăm lẻ năm"

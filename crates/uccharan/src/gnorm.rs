@@ -500,7 +500,12 @@ fn date(text: &str, nums: &Numbers, prev: Option<&str>) -> Option<Vec<Item>> {
                     words(&mut out, &w);
                 }
             },
-            lit => plain(&mut out, lit),
+            // "?ngày": a word said unless the text has it right before the date.
+            lit => match lit.strip_prefix('?') {
+                Some(w) if prev.is_some_and(|p| p.to_lowercase() == w.to_lowercase()) => {}
+                Some(w) => plain(&mut out, w),
+                None => plain(&mut out, lit),
+            },
         }
     }
     Some(out)

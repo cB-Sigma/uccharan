@@ -1,0 +1,248 @@
+{
+ "language": "vi-vn-x-south",
+ "reference": "espeak-ng 1.51 voice vi-vn-x-south (library API)",
+ "set": "heldout",
+ "sentence_level": {
+  "sentences": 1012,
+  "reference_symbols": 195899,
+  "per": 0.014762709355331064,
+  "per_without_stress": 0.01488293191928191,
+  "exact_sentence": 0.5592885375494071,
+  "exact_sentence_without_stress": 0.5612648221343873,
+  "piper_shape_per": 0.014740253512168282,
+  "piper_shape_exact_sentence": 0.5503952569169961,
+  "word_count_mismatch_sentences": 192,
+  "errors_by_class": {
+   "vowel": {
+    "count": 1298,
+    "share": 0.4488243430152144,
+    "per_contribution": 0.006625863327531024
+   },
+   "stress": {
+    "count": 525,
+    "share": 0.18153526970954356,
+    "per_contribution": 0.0026799524244636268
+   },
+   "other": {
+    "count": 448,
+    "share": 0.15491009681881052,
+    "per_contribution": 0.0022868927355422946
+   },
+   "consonant": {
+    "count": 415,
+    "share": 0.14349930843706776,
+    "per_contribution": 0.002118438583147438
+   },
+   "word-boundary": {
+    "count": 126,
+    "share": 0.043568464730290454,
+    "per_contribution": 0.0006431885818712704
+   },
+   "length": {
+    "count": 59,
+    "share": 0.020401106500691563,
+    "per_contribution": 0.0003011756057968647
+   },
+   "diacritic": {
+    "count": 21,
+    "share": 0.007261410788381743,
+    "per_contribution": 0.00010719809697854507
+   }
+  },
+  "top_confusions": [
+   {
+    "edit": "a→æ",
+    "count": 194
+   },
+   {
+    "edit": "ə→ɐ",
+    "count": 191
+   },
+   {
+    "edit": "ˈ→∅",
+    "count": 141
+   },
+   {
+    "edit": "i→ɪ",
+    "count": 100
+   },
+   {
+    "edit": " →∅",
+    "count": 93
+   },
+   {
+    "edit": "a→∅",
+    "count": 54
+   },
+   {
+    "edit": "ː→∅",
+    "count": 51
+   },
+   {
+    "edit": "∅→ˈ",
+    "count": 48
+   },
+   {
+    "edit": "ɜ→∅",
+    "count": 48
+   },
+   {
+    "edit": "ˌ→∅",
+    "count": 45
+   },
+   {
+    "edit": "a→ː",
+    "count": 43
+   },
+   {
+    "edit": "∅→ˌ",
+    "count": 41
+   },
+   {
+    "edit": "ɐ→ə",
+    "count": 39
+   },
+   {
+    "edit": "∅→ɑ",
+    "count": 35
+   },
+   {
+    "edit": "e→∅",
+    "count": 34
+   },
+   {
+    "edit": "∅→ ",
+    "count": 33
+   },
+   {
+    "edit": "ə→∅",
+    "count": 33
+   },
+   {
+    "edit": "ˌ→ˈ",
+    "count": 32
+   },
+   {
+    "edit": "ɛ→∅",
+    "count": 29
+   },
+   {
+    "edit": "ɔ→ə",
+    "count": 27
+   },
+   {
+    "edit": "ɔ→ʊ",
+    "count": 27
+   },
+   {
+    "edit": "ː→ɐ",
+    "count": 25
+   },
+   {
+    "edit": "ˈ→ˌ",
+    "count": 25
+   },
+   {
+    "edit": "ɔ→∅",
+    "count": 24
+   },
+   {
+    "edit": "a→ə",
+    "count": 24
+   }
+  ],
+  "word_error_by_class": {
+   "lexicon": {
+    "words": 24550,
+    "wrong": 567,
+    "rate": 0.02309572301425662
+   }
+  },
+  "by_subset": {
+   "with-digits": {
+    "sentences": 199,
+    "per": 0.022634017207147583,
+    "exact_sentence": 0.3065326633165829
+   },
+   "no-digits": {
+    "sentences": 813,
+    "per": 0.012392989260737602,
+    "exact_sentence": 0.6211562115621156
+   }
+  },
+  "examples_of_disagreement": [
+   {
+    "id": "flores-devtest-205",
+    "text": "Theo vụ kiện cáo, rác thải từ trại của Liên hợp quốc không được xử lý phù hợp, khiến vi khuẩn chảy vào nhánh sông Artibonite, một trong những con sông lớn nhất Haiti.",
+    "reference": "tˈɛw ʝˈu-6 kˈiɛ6ŋ kˈaːɜw ɣˈaːɜc tˈaː4j t̪ˌy2 cˈaː6j kˌuə4 lˈiɛŋ hˈəː6p kˈuəɜc xˌoŋ ɗˌyə6c sˈy4 lˈiɜ fˈu-2 hˈəː6p xˈiɛɜŋ ʝˈi xwˈə4ŋ cˈaːɪ4 ʝˈaː2w ɲˈe-ɜɲ sˈoŋ ˈɑːtɪbˌɒnaɪt mˈo6kh cˈɔŋ ɲˌy5ŋ kˌɔŋ sˈoŋ lˈəːɜŋ ɲˈəɜkh hˈaːjt̪i",
+    "uccharan": "tˈɛw ʝˈu-6 kˈiɛ6ŋ kˈaːɜw ɣˈaːɜc tˈaː4j t̪ˌy2 cˈaː6j kˌuə4 lˈiɛŋ hˈəː6p kˈuəɜc xˌoŋ ɗˌyə6c sˈy4 lˈiɜ fˈu-2 hˈəː6p xˈiɛɜŋ ʝˈi xwˈə4ŋ cˈaːɪ4 ʝˈaː2w ɲˈe-ɜɲ sˈoŋ ˈɑːtɪbəʊnˌaɪt mˈo6kh cˈɔŋ ɲˌy5ŋ kˌɔŋ sˈoŋ lˈəːɜŋ ɲˈəɜkh hˈeɪtɪ"
+   },
+   {
+    "id": "flores-devtest-285",
+    "text": "Ông ta sau đó được chuyển đến Bệnh viện Addenbrooke ở Cambridge.",
+    "reference": "ˈoŋ t̪ˈaː sˈaːʊ ɗˈɔɜ ɗˌyə6c cwˈiɛ4ŋ ɗˌəːɜŋ bˈəː6ɲ ʝˈiɛ6ŋ ˈadənbɹˌʊk ˈəː4 kˈeɪmbɹɪdʒ",
+    "uccharan": "ˈoŋ t̪ˈaː sˈaːʊ ɗˈɔɜ ɗˌyə6c cwˈiɛ4ŋ ɗˌəːɜŋ bˈəː6ɲ ʝˈiɛ6ŋ ɐdənbɹˈʊk ˈəː4 kˈeɪmbɹɪdʒ"
+   },
+   {
+    "id": "flores-devtest-729",
+    "text": "Để được ngắm nhìn Hồng Kông từ góc độ đẹp nhất, hãy rời hòn đảo và đến thẳng bờ sông Kowloon đối diện.",
+    "reference": "ɗˌe4 ɗˌyə6c ŋˈaɜm ɲˈə2ŋ hˈo2ŋ kˈoŋ t̪ˌy2 ɣˈɔɜk ɗˈo6 ɗˈɛ6p ɲˈəɜkh hˈaːɪ5 ɣˈə-2 hˈɔ2ŋ ɗˈaː4w ʝˌaː2 ɗˌəːɜŋ tˈa4ŋ bˈəː2 sˈoŋ kˈɔwlɔŋ ɗˈɔ-ɜ ʝˈiɛ6ŋ",
+    "uccharan": "ɗˌe4 ɗˌyə6c ŋˈaɜm ɲˈə2ŋ hˈo2ŋ kˈoŋ t̪ˌy2 ɣˈɔɜk ɗˈo6 ɗˈɛ6p ɲˈəɜkh hˈaːɪ5 ɣˈə-2 hˈɔ2ŋ ɗˈaː4w ʝˌaː2 ɗˌəːɜŋ tˈa4ŋ bˈəː2 sˈoŋ kˈɒluːn ɗˈɔ-ɜ ʝˈiɛ6ŋ"
+   },
+   {
+    "id": "flores-devtest-12",
+    "text": "Trong lần thử PALM, ZMapp đóng vai trò là tiêu chuẩn so sánh, có nghĩ là các nhà khoa học sử dụng nó như là đường cơ sở và so sánh ba cách điều trị khác với nó.",
+    "reference": "cˈɔŋ lˈə2ŋ tˈy4 pˈaːlm zˈɛɜt mˈap ɗˈɔɜŋ ʝˈaːj cˈɔ2 lˌaː2 t̪ˈiɛw cwˈə4ŋ sˈɔ sˈe-ɜɲ kˈɔɜ ŋˈi5 lˌaː2 kˌaːɜc ɲˈaː2 xwˈaː hˈɔ6k sˈy4 ʝˈu-6ŋ nˈɔɜ ɲˌy lˌaː2 ɗˈyə2ŋ kˈəː sˈəː4 ʝˌaː2 sˈɔ sˈe-ɜɲ bˈaː kˈe-ɜc ɗˈiɛ2w cˈi6 xˈaːɜc ʝˌə-ɜ nˈɔɜ",
+    "uccharan": "cˈɔŋ lˈə2ŋ tˈy4 pˈɑːm zmˈæp ɗˈɔɜŋ ʝˈaːj cˈɔ2 lˌaː2 t̪ˈiɛw cwˈə4ŋ sˈɔ sˈe-ɜɲ kˈɔɜ ŋˈi5 lˌaː2 kˌaːɜc ɲˈaː2 xwˈaː hˈɔ6k sˈy4 ʝˈu-6ŋ nˈɔɜ ɲˌy lˌaː2 ɗˈyə2ŋ kˈəː sˈəː4 ʝˌaː2 sˈɔ sˈe-ɜɲ bˈaː kˈe-ɜc ɗˈiɛ2w cˈi6 xˈaːɜc ʝˌə-ɜ nˈɔɜ"
+   },
+   {
+    "id": "flores-devtest-252",
+    "text": "Một số con đường đã bị hư hỏng, dịch vụ xe lửa bị gián đoạn ở những vùng chịu ảnh hưởng và Sân Bay Noto ở tỉnh Ishikawa tiếp tục đóng cửa.",
+    "reference": "mˈo6kh sˈoɜ kˌɔŋ ɗˈyə2ŋ ɗˌaː5 bˌi6 hˈy hˈɔ4ŋ ʝˈə6c ʝˈu-6 sˈɛ lˈyə4 bˌi6 ʝˈaːɜŋ ɗwˈaː6ŋ ˈəː4 ɲˌy5ŋ ʝˈu-2ŋ cˈi6w ˈe-4ɲ hˈyə4ŋ ʝˌaː2 sˈəŋ bˈaːɪ nˈɔt̪ɔ ˈəː4 t̪ˈə4ɲ ˌɪʃɪkˈɑːwə t̪ˈiɛɜp t̪ˈu-6c ɗˈɔɜŋ kˈyə4",
+    "uccharan": "mˈo6kh sˈoɜ kˌɔŋ ɗˈyə2ŋ ɗˌaː5 bˌi6 hˈy hˈɔ4ŋ ʝˈə6c ʝˈu-6 sˈɛ lˈyə4 bˌi6 ʝˈaːɜŋ ɗwˈaː6ŋ ˈəː4 ɲˌy5ŋ ʝˈu-2ŋ cˈi6w ˈe-4ɲ hˈyə4ŋ ʝˌaː2 sˈəŋ bˈaːɪ nˈəʊtəʊ ˈəː4 t̪ˈə4ɲ ˌɪʃiːkˈɑːwɒ t̪ˈiɛɜp t̪ˈu-6c ɗˈɔɜŋ kˈyə4"
+   },
+   {
+    "id": "flores-devtest-429",
+    "text": "Đến năm 1976, ba mươi phần trăm của Machu Picchu đã được phục hồi và công việc phục hồi vẫn tiếp diễn cho đến ngày nay.",
+    "reference": "ɗˌəːɜŋ nˈam mˈo6t̪ ŋˈaː2n tʃiɜntʃˈam bˈaɪ4 mˈyə7jsˈaʊɜ bˈaː mˈyəj fˈə2ŋ cˈam kˌuə4 mˈatʃuː pˈɪkuː ɗˌaː5 ɗˌyə6c fˈu-6c hˈɔ-2 ʝˌaː2 kˈoŋ ʝˈiɛ6c fˈu-6c hˈɔ-2 ʝˌə5ŋ t̪ˈiɛɜp ʝˈiɛ5ŋ cˌɔ ɗˌəːɜŋ ŋˈaːɪ2 nˈaːɪ",
+    "uccharan": "ɗˌəːɜŋ nˈam mˈo6t̪ ŋˈaː2n tʃiɜntʃˈam bˈaɪ4 mˈyə7jsˈaʊɜ bˈaː mˈyəj fˈə2ŋ cˈam kˌuə4 mətʃˈuː pˈiːtʃuː ɗˌaː5 ɗˌyə6c fˈu-6c hˈɔ-2 ʝˌaː2 kˈoŋ ʝˈiɛ6c fˈu-6c hˈɔ-2 ʝˌə5ŋ t̪ˈiɛɜp ʝˈiɛ5ŋ cˌɔ ɗˌəːɜŋ ŋˈaːɪ2 nˈaːɪ"
+   },
+   {
+    "id": "flores-devtest-310",
+    "text": "Rolando Mendoza đã bắn vào các du khách bằng khẩu súng trường M16 của hắn.",
+    "reference": "ɹəlˈandəʊ mɛndˈəʊzə ɗˌaː5 bˈaɜŋ ʝˈaː2w kˌaːɜc ʝˈu- xˈe-ɜc bˈa2ŋ xˈə4w sˈu-ɜŋ cˈyə2ŋ ˈɛməː2 mˈyə2jsˈaʊɜ kˌuə4 hˈaɜŋ",
+    "uccharan": "ɹəʊlˈɑːndəʊ mɛndˈəʊzɐ ɗˌaː5 bˈaɜŋ ʝˈaː2w kˌaːɜc ʝˈu- xˈe-ɜc bˈa2ŋ xˈə4w sˈu-ɜŋ cˈyə2ŋ ˈɛməː2 mˈyə2jsˈaʊɜ kˌuə4 hˈaɜŋ"
+   },
+   {
+    "id": "flores-devtest-462",
+    "text": "Chẳng có gì ngoài bầu trời cao trong vắt, tuyệt mĩ bao lấy những rặng núi.Một thế giới nhỏ bé được biết và nghe nói đến từ bên trong hang động.",
+    "reference": "cˌa4ŋ kˈɔɜ ʝˈi2 ŋwˈaː2j bˈə2w cˈə-2 kˈaːw cˈɔŋ ʝˈaɜkh t̪wˈiɛ6kh mˈi5 bˈaːw lˈəɪɜ ɲˌy5ŋ ɣˈa6ŋ nˈuɜj tʃˈəɜm mˈo6kh tˈeɜ ʝˈə-ɜ ɲˈɔ4 bˈɛɜ ɗˌyə6c bˈiɛɜkh ʝˌaː2 ŋˈɛ nˈɔɜj ɗˌəːɜŋ t̪ˌy2 bˈəːŋ cˈɔŋ hˈaːŋ ɗˈo6ŋ",
+    "uccharan": "cˌa4ŋ kˈɔɜ ʝˈi2 ŋwˈaː2j bˈə2w cˈə-2 kˈaːw cˈɔŋ ʝˈaɜkh t̪wˈiɛ6kh mˈi5 bˈaːw lˈəɪɜ ɲˌy5ŋ ɣˈa6ŋ nˈuɜj mˈo6kh tˈeɜ ʝˈə-ɜ ɲˈɔ4 bˈɛɜ ɗˌyə6c bˈiɛɜkh ʝˌaː2 ŋˈɛ nˈɔɜj ɗˌəːɜŋ t̪ˌy2 bˈəːŋ cˈɔŋ hˈaːŋ ɗˈo6ŋ"
+   },
+   {
+    "id": "flores-devtest-176",
+    "text": "Nam Phi đã đánh bại All Blacks (New Zealand) trong một trận đấu Tam Hùng liên đoàn bóng bầu dục tại Sân vận động Royal Bafokeng tại Rustenburg, Nam Phi.",
+    "reference": "nˈaːm fˈi ɗˌaː5 ɗˈe-ɜɲ bˈaː6j ˈɔːl blˈaks njˈuː zˈiːlənd cˈɔŋ mˈo6kh cˈə6ŋ ɗˈəɜw t̪ˈaːm hˈu-2ŋ lˈiɛŋ ɗwˈaː2ŋ bˈɔɜŋ bˈə2w ʝˈu-6c t̪ˈaː6j sˈəŋ ʝˈə6ŋ ɗˈo6ŋ ɹˈɔɪəl bˌafəʊkˈɛŋ t̪ˈaː6j ɹˈʌstənbˌɜːɡ nˈaːm fˈi",
+    "uccharan": "nˈaːm fˈi ɗˌaː5 ɗˈe-ɜɲ bˈaː6j ˈɔːl blˈæks njˈuː zˈiːlənd cˈɔŋ mˈo6kh cˈə6ŋ ɗˈəɜw t̪ˈaːm hˈu-2ŋ lˈiɛŋ ɗwˈaː2ŋ bˈɔɜŋ bˈə2w ʝˈu-6c t̪ˈaː6j sˈəŋ ʝˈə6ŋ ɗˈo6ŋ ɹˈɔɪəl bˈæfəʊkˌɛŋ t̪ˈaː6j ɹˈʌstənbəɡ nˈaːm fˈi"
+   },
+   {
+    "id": "flores-devtest-709",
+    "text": "Vương quốc Ma-rốc đã xây dựng lại thành phố này giống như Daru l-Badya và nó được đặt tên là Casablanca bởi các thương nhân Tây Ban Nha, là những người đã lập các cơ sở giao thương ở đó.",
+    "reference": "ʝˈyəŋ kˈuəɜc mˈaːɣˈoɜk ɗˌaː5 sˈəɪ ʝˈy6ŋ lˈaː6j tˈe-2ɲ fˈoɜ nˈaːɪ2 ʝˈoɜŋ ɲˌy dˈɑːɹuː ˈɛləː2bˈadɪə ʝˌaː2 nˈɔɜ ɗˌyə6c ɗˈa6kh t̪ˈəːŋ lˌaː2 kˌasɐblˈaŋkə bˌə-4 kˌaːɜc tˈyəŋ ɲˈəŋ t̪ˈəɪ bˈaːŋ ɲˈaː lˌaː2 ɲˌy5ŋ ŋˈyə2j ɗˌaː5 lˈə6p kˌaːɜc kˈəː sˈəː4 ʝˈaːw tˈyəŋ ˈəː4 ɗˈɔɜ",
+    "uccharan": "ʝˈyəŋ kˈuəɜc mˈaːɣˈoɜk ɗˌaː5 sˈəɪ ʝˈy6ŋ lˈaː6j tˈe-2ɲ fˈoɜ nˈaːɪ2 ʝˈoɜŋ ɲˌy dˈɑːɹuː ˈɛləː2bˈeɪæjɐ ʝˌaː2 nˈɔɜ ɗˌyə6c ɗˈa6kh t̪ˈəːŋ lˌaː2 kˌæsəblˈæŋkɐ bˌə-4 kˌaːɜc tˈyəŋ ɲˈəŋ t̪ˈəɪ bˈaːŋ ɲˈaː lˌaː2 ɲˌy5ŋ ŋˈyə2j ɗˌaː5 lˈə6p kˌaːɜc kˈəː sˈəː4 ʝˈaːw tˈyəŋ ˈəː4 ɗˈɔɜ"
+   },
+   {
+    "id": "flores-devtest-76",
+    "text": "Theo báo cáo, không có thiệt hại hay thương tích đáng kể nào tại Tonga. Tuy nhiên, điện tạm thời bị mất, điều này được cho là cản trở chính quyền Tongan trong việc nhận thông tin cảnh báo sóng thần từ PTWC.",
+    "reference": "tˈɛw bˈaːɜw kˈaːɜw xˌoŋ kˈɔɜ tˈiɛ6kh hˈaː6j hˈaːɪ tˈyəŋ t̪ˈəɜc ɗˈaːɜŋ kˈe4 nˈaː2w t̪ˈaː6j t̪ˈɔŋaː t̪wˈi ɲˈiɛŋ ɗˈiɛ6ŋ t̪ˈaː6m tˈə-2 bˌi6 mˈəɜkh ɗˈiɛ2w nˈaːɪ2 ɗˌyə6c cˌɔ lˌaː2 kˈaː4ŋ cˈəː4 cˈəɜɲ kwˈiɛ2ŋ t̪ˈɔŋaːŋ cˈɔŋ ʝˈiɛ6c ɲˈə6ŋ tˈoŋ t̪ˈəŋ kˈe-4ɲ bˈaːɜw sˈɔɜŋ tˈə2ŋ t̪ˌy2 pˌetˌevˌekˌɛɜpsˈe",
+    "uccharan": "tˈɛw bˈaːɜw kˈaːɜw xˌoŋ kˈɔɜ tˈiɛ6kh hˈaː6j hˈaːɪ tˈyəŋ t̪ˈəɜc ɗˈaːɜŋ kˈe4 nˈaː2w t̪ˈaː6j tˈɒŋɡɐ t̪wˈi ɲˈiɛŋ ɗˈiɛ6ŋ t̪ˈaː6m tˈə-2 bˌi6 mˈəɜkh ɗˈiɛ2w nˈaːɪ2 ɗˌyə6c cˌɔ lˌaː2 kˈaː4ŋ cˈəː4 cˈəɜɲ kwˈiɛ2ŋ tˈʌnɡæn cˈɔŋ ʝˈiɛ6c ɲˈə6ŋ tˈoŋ t̪ˈəŋ kˈe-4ɲ bˈaːɜw sˈɔɜŋ tˈə2ŋ t̪ˌy2 pˌetˌevˌekˌɛɜpsˈe"
+   },
+   {
+    "id": "flores-devtest-866",
+    "text": "Ngày nay, nhiều người Sami làm việc trong các ngành nghề hiện đại. Ngành du lịch là nguồn thu nhập quan trọng ở Sapmi, khu vực của Sami.",
+    "reference": "ŋˈaːɪ2 nˈaːɪ ɲˈiɛ2w ŋˈyə2j sˈɑːmi lˈaː2m ʝˈiɛ6c cˈɔŋ kˌaːɜc ŋˈe-2ɲ ŋˈe2 hˈiɛ6ŋ ɗˈaː6j ŋˈe-2ɲ ʝˈu- lˈə6c lˌaː2 ŋˈuə2ŋ tˈu- ɲˈə6p kwˈaːŋ cˈɔ6ŋ ˈəː4 sˈapmi xˈu- ʝˈy6c kˌuə4 sˈɑːmi",
+    "uccharan": "ŋˈaːɪ2 nˈaːɪ ɲˈiɛ2w ŋˈyə2j sˈɑːmɪ lˈaː2m ʝˈiɛ6c cˈɔŋ kˌaːɜc ŋˈe-2ɲ ŋˈe2 hˈiɛ6ŋ ɗˈaː6j ŋˈe-2ɲ ʝˈu- lˈə6c lˌaː2 ŋˈuə2ŋ tˈu- ɲˈə6p kwˈaːŋ cˈɔ6ŋ ˈəː4 səpmˈɪ xˈu- ʝˈy6c kˌuə4 sˈɑːmɪ"
+   }
+  ]
+ }
+}

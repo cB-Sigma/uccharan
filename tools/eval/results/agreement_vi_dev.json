@@ -1,0 +1,248 @@
+{
+ "language": "vi",
+ "reference": "espeak-ng 1.51 voice vi (library API)",
+ "set": "dev",
+ "sentence_level": {
+  "sentences": 997,
+  "reference_symbols": 187806,
+  "per": 0.015228480453233656,
+  "per_without_stress": 0.014927271686520934,
+  "exact_sentence": 0.5707121364092277,
+  "exact_sentence_without_stress": 0.5777331995987964,
+  "piper_shape_per": 0.015207783519545716,
+  "piper_shape_exact_sentence": 0.559679037111334,
+  "word_count_mismatch_sentences": 212,
+  "errors_by_class": {
+   "vowel": {
+    "count": 1332,
+    "share": 0.46573426573426574,
+    "per_contribution": 0.007092425162135395
+   },
+   "stress": {
+    "count": 562,
+    "share": 0.1965034965034965,
+    "per_contribution": 0.0029924496554955644
+   },
+   "other": {
+    "count": 463,
+    "share": 0.1618881118881119,
+    "per_contribution": 0.0024653099474990147
+   },
+   "consonant": {
+    "count": 306,
+    "share": 0.106993006993007,
+    "per_contribution": 0.001629340915625699
+   },
+   "word-boundary": {
+    "count": 111,
+    "share": 0.038811188811188814,
+    "per_contribution": 0.0005910354301779496
+   },
+   "length": {
+    "count": 70,
+    "share": 0.024475524475524476,
+    "per_contribution": 0.0003727250460581664
+   },
+   "diacritic": {
+    "count": 16,
+    "share": 0.005594405594405594,
+    "per_contribution": 8.51942962418666e-05
+   }
+  },
+  "top_confusions": [
+   {
+    "edit": "a→æ",
+    "count": 187
+   },
+   {
+    "edit": "ə→ɐ",
+    "count": 172
+   },
+   {
+    "edit": "ˈ→∅",
+    "count": 162
+   },
+   {
+    "edit": "i→ɪ",
+    "count": 121
+   },
+   {
+    "edit": " →∅",
+    "count": 84
+   },
+   {
+    "edit": "ː→∅",
+    "count": 55
+   },
+   {
+    "edit": "ˌ→∅",
+    "count": 52
+   },
+   {
+    "edit": "∅→ˈ",
+    "count": 49
+   },
+   {
+    "edit": "ɜ→∅",
+    "count": 47
+   },
+   {
+    "edit": "ˌ→ˈ",
+    "count": 43
+   },
+   {
+    "edit": "∅→ɑ",
+    "count": 43
+   },
+   {
+    "edit": "a→∅",
+    "count": 40
+   },
+   {
+    "edit": "ɛ→∅",
+    "count": 40
+   },
+   {
+    "edit": "a→ː",
+    "count": 40
+   },
+   {
+    "edit": "ɐ→ə",
+    "count": 32
+   },
+   {
+    "edit": "a→ə",
+    "count": 32
+   },
+   {
+    "edit": "ə→∅",
+    "count": 32
+   },
+   {
+    "edit": "∅→ˌ",
+    "count": 32
+   },
+   {
+    "edit": "ˈ→ˌ",
+    "count": 32
+   },
+   {
+    "edit": "e→∅",
+    "count": 31
+   },
+   {
+    "edit": "ə→ː",
+    "count": 31
+   },
+   {
+    "edit": "ɔ→∅",
+    "count": 30
+   },
+   {
+    "edit": "i→∅",
+    "count": 30
+   },
+   {
+    "edit": "∅→ ",
+    "count": 27
+   },
+   {
+    "edit": "ː→ə",
+    "count": 26
+   }
+  ],
+  "word_error_by_class": {
+   "lexicon": {
+    "words": 22693,
+    "wrong": 513,
+    "rate": 0.022606089983695413
+   }
+  },
+  "by_subset": {
+   "with-digits": {
+    "sentences": 226,
+    "per": 0.022480267779660317,
+    "exact_sentence": 0.3053097345132743
+   },
+   "no-digits": {
+    "sentences": 771,
+    "per": 0.012710891770917021,
+    "exact_sentence": 0.648508430609598
+   }
+  },
+  "examples_of_disagreement": [
+   {
+    "id": "flores-dev-267",
+    "text": "Vụ án được khởi tố tại Virginia vì đây là quê nhà của công ty cung cấp dịch vụ Internet hàng đầu AOL, là đơn vị đã đưa ra các cáo buộc.",
+    "reference": "vˈu6 ˈaːɜn ɗˌyə6c xˈəː4j t̪ˈoɜ t̪ˈaː6j vɜːdʒˈɪniə vˌi2 ɗˈəɪ lˌaː2 kwˈe ɲˈaː2 kˌuə4 kˈoŋ t̪ˈi kˈuŋ kˈəɜp zˈi6c vˈu6 ˌintəːnˈɛɜt hˈaː2ŋ ɗˈə2w ˌaːˌɔˈɛləː2 lˌaː2 ɗˈəːn vˈi6 ɗˌaː5 ɗˈyə zˈaː kˌaːɜc kˈaːɜw bˈuə6c",
+    "uccharan": "vˈu6 ˈaːɜn ɗˌyə6c xˈəː4j t̪ˈoɜ t̪ˈaː6j vədʒˈɪniɐ vˌi2 ɗˈəɪ lˌaː2 kwˈe ɲˈaː2 kˌuə4 kˈoŋ t̪ˈi kˈuŋ kˈəɜp zˈi6c vˈu6 ˈɪntənˌɛt hˈaː2ŋ ɗˈə2w ˌaːˌɔˈɛləː2 lˌaː2 ɗˈəːn vˈi6 ɗˌaː5 ɗˈyə zˈaː kˌaːɜc kˈaːɜw bˈuə6c"
+   },
+   {
+    "id": "flores-dev-487",
+    "text": "Người theo Sikh giáo gọi tôn giáo của mình là Gurmat, tức là Punjabi vì đường lối của guru\". Guru là một khía cạnh cơ bản của mọi tôn giáo Ấn Độ nhưng trong Sikh giáo đã chiếm vai trò quan trọng tạo thành cốt lõi trong tư tưởng của Sikh giáo.",
+    "reference": "ŋˈyə2j tˈɛw sˈiːk zˈaːɜw ɣˈɔ6j t̪ˈon zˈaːɜw kˌuə4 mˈi2ɲ lˌaː2 ɡˈɜːmat t̪ˈyɜc lˌaː2 pʌndʒˈɑːbi vˌi2 ɗˈyə2ŋ lˈoɜj kˌuə4 ɡjˈʊəɹuː ɡjˈʊəɹuː lˌaː2 mˈo6t̪ xˈiəɜ kˈe-6ɲ kˈəː bˈaː4n kˌuə4 mˌɔ6j t̪ˈon zˈaːɜw ˈəɜn ɗˈo6 ɲˌyŋ tʃˈɔŋ sˈiːk zˈaːɜw ɗˌaː5 tʃˈiɛɜm vˈaːj tʃˈɔ2 kwˈaːn tʃˈɔ6ŋ t̪ˈaː6w tˈe-2ɲ kˈoɜt̪ lˈɔ5j tʃˈɔŋ t̪ˈy t̪ˈyə4ŋ kˌuə4 sˈiːk zˈaːɜw",
+    "uccharan": "ŋˈyə2j tˈɛw sˈiːk zˈaːɜw ɣˈɔ6j t̪ˈon zˈaːɜw kˌuə4 mˈi2ɲ lˌaː2 ɡˈɜːmæt t̪ˈyɜc lˌaː2 pəndʒəbˈɪ vˌi2 ɗˈyə2ŋ lˈoɜj kˌuə4 ɡˈuːɹuː ɡˈuːɹuː lˌaː2 mˈo6t̪ xˈiəɜ kˈe-6ɲ kˈəː bˈaː4n kˌuə4 mˌɔ6j t̪ˈon zˈaːɜw ˈəɜn ɗˈo6 ɲˌyŋ tʃˈɔŋ sˈiːk zˈaːɜw ɗˌaː5 tʃˈiɛɜm vˈaːj tʃˈɔ2 kwˈaːn tʃˈɔ6ŋ t̪ˈaː6w tˈe-2ɲ kˈoɜt̪ lˈɔ5j tʃˈɔŋ t̪ˈy t̪ˈyə4ŋ kˌuə4 sˈiːk zˈaːɜw"
+   },
+   {
+    "id": "flores-dev-711",
+    "text": "Cách tốt nhất để ngắm phong cảnh và động vật hoang dã ở Galapagos là đi thuyền, như Charles Darwin đã từng làm vào năm 1835.",
+    "reference": "kˈe-ɜc t̪ˈoɜt̪ ɲˈəɜt̪ ɗˌe4 ŋˈaɜm fˈɔŋ kˈe-4ɲ vˌaː2 ɗˈo6ŋ vˈə6t̪ hwˈaːŋ zˈaː5 ˈəː4 ɡˌalɐpˈeɪɡəʊz lˌaː2 ɗˈi twˈiɛ2n ɲˌy tʃˈɑːlz dˈɑːwɪn ɗˌaː5 t̪ˈy2ŋ lˈaː2m vˈaː2w nˈam mˈo6t̪ ŋˈaː2n t̪ˈaːɜmtʃˈam bˈaː mˈyə7j lˈa7m",
+    "uccharan": "kˈe-ɜc t̪ˈoɜt̪ ɲˈəɜt̪ ɗˌe4 ŋˈaɜm fˈɔŋ kˈe-4ɲ vˌaː2 ɗˈo6ŋ vˈə6t̪ hwˈaːŋ zˈaː5 ˈəː4 ɡəlˈɑːpəɡˌəʊz lˌaː2 ɗˈi twˈiɛ2n ɲˌy tʃˈɑːlz dˈɑːwɪn ɗˌaː5 t̪ˈy2ŋ lˈaː2m vˈaː2w nˈam mˈo6t̪ ŋˈaː2n t̪ˈaːɜmtʃˈam bˈaː mˈyə7j lˈa7m"
+   },
+   {
+    "id": "flores-dev-347",
+    "text": "\"Một tấm kính cuối cùng cũng bể và họ bắt đầu thoát ra bằng cửa sổ\", Franciszek Kowal, một người sống sót, cho biết.",
+    "reference": "mˈo6t̪ t̪ˈəɜm kˈiɜɲ kˈuəɜj kˈu2ŋ kˈu5ŋ bˈe4 vˌaː2 hˈɔ6 bˈaɜt̪ ɗˈə2w twˈaːɜt̪ zˈaː bˈa2ŋ kˈyə4 sˈo4 fɹˈansɪszˌɛk kˈaʊəl mˈo6t̪ ŋˈyə2j sˈoɜŋ sˈɔɜt̪ tʃˌɔ bˈiɛɜt̪",
+    "uccharan": "mˈo6t̪ t̪ˈəɜm kˈiɜɲ kˈuəɜj kˈu2ŋ kˈu5ŋ bˈe4 vˌaː2 hˈɔ6 bˈaɜt̪ ɗˈə2w twˈaːɜt̪ zˈaː bˈa2ŋ kˈyə4 sˈo4 fɹˈæntʃɪʃɛk kˈaʊəl mˈo6t̪ ŋˈyə2j sˈoɜŋ sˈɔɜt̪ tʃˌɔ bˈiɛɜt̪"
+   },
+   {
+    "id": "flores-dev-406",
+    "text": "Có! Vua Tutankhamun, hay còn được gọi là “Vua Tut”, “Ông vua nhỏ”, là một trong những vị vua Ai Cập cổ đại nổi tiếng nhất trong thời hiện đại.",
+    "reference": "kˈɔɜ vˈuə tjˈuːtɐŋkhˌamʌn hˈaj kˌɔ2n ɗˌyə6c ɣˈɔ6j lˌaː2 vˈuə tˈʌt ˈoŋ vˈuə ɲˈɔ4 lˌaː2 mˈo6t̪ tʃˈɔŋ ɲˌy5ŋ vˈi6 vˈuə ˈaːj kˈə6p kˈo4 ɗˈaː6j nˈo4j t̪ˈiɛɜŋ ɲˈəɜt̪ tʃˈɔŋ tˈəː2j hˈiɛ6n ɗˈaː6j",
+    "uccharan": "kˈɔɜ vˈuə tjˈuːtæŋkhˌeɪmən hˈaj kˌɔ2n ɗˌyə6c ɣˈɔ6j lˌaː2 vˈuə t̪ˈut̪ ˈoŋ vˈuə ɲˈɔ4 lˌaː2 mˈo6t̪ tʃˈɔŋ ɲˌy5ŋ vˈi6 vˈuə ˈaːj kˈə6p kˈo4 ɗˈaː6j nˈo4j t̪ˈiɛɜŋ ɲˈəɜt̪ tʃˈɔŋ tˈəː2j hˈiɛ6n ɗˈaː6j"
+   },
+   {
+    "id": "flores-dev-341",
+    "text": "Về vấn đề tình hình tài chính toàn cầu, Zapatero tiếp tục nói rằng “hệ thống tài chính là một phần của kinh tế, một phần quan trọng.",
+    "reference": "vˈe2 vˈəɜn ɗˈe2 t̪ˈi2ɲ hˈi2ɲ t̪ˈaː2j tʃˈiɜɲ t̪wˈaː2n kˈə2w zˌapɐtˈeəɹəʊ t̪ˈiɛɜp t̪ˈu6c nˈɔɜj zˈa2ŋ hˈe6 tˈoɜŋ t̪ˈaː2j tʃˈiɜɲ lˌaː2 mˈo6t̪ fˈə2n kˌuə4 kˈiɲ t̪ˈeɜ mˈo6t̪ fˈə2n kwˈaːn tʃˈɔ6ŋ",
+    "uccharan": "vˈe2 vˈəɜn ɗˈe2 t̪ˈi2ɲ hˈi2ɲ t̪ˈaː2j tʃˈiɜɲ t̪wˈaː2n kˈə2w zˈɑːpeɪtəɹəʊ t̪ˈiɛɜp t̪ˈu6c nˈɔɜj zˈa2ŋ hˈe6 tˈoɜŋ t̪ˈaː2j tʃˈiɜɲ lˌaː2 mˈo6t̪ fˈə2n kˌuə4 kˈiɲ t̪ˈeɜ mˈo6t̪ fˈə2n kwˈaːn tʃˈɔ6ŋ"
+   },
+   {
+    "id": "flores-dev-91",
+    "text": "Lodin cũng cho biết các quan chức quyết định hủy bầu cử bổ sung để tiết kiệm chi phí cho người dân Afghanistan và tránh rủi ro an ninh của cuộc bầu cử này.",
+    "reference": "lˈɔzin kˈu5ŋ tʃˌɔ bˈiɛɜt̪ kˌaːɜc kwˈaːn tʃˈyɜc kwˈiɛɜt̪ ɗˈi6ɲ hwˈi4 bˈə2w kˈy4 bˈo4 sˈuŋ ɗˌe4 t̪ˈiɛɜt̪ kˈiɛ6m tʃˈi fˈiɜ tʃˌɔ ŋˈyə2j zˈən afɡˈanɪstˌɑːn vˌaː2 tʃˈe-ɜɲ zˈu4j zˈɔ ˈaːn nˈiɲ kˌuə4 kˈuə6c bˈə2w kˈy4 nˈa2j",
+    "uccharan": "lˈəʊdɪn kˈu5ŋ tʃˌɔ bˈiɛɜt̪ kˌaːɜc kwˈaːn tʃˈyɜc kwˈiɛɜt̪ ɗˈi6ɲ hwˈi4 bˈə2w kˈy4 bˈo4 sˈuŋ ɗˌe4 t̪ˈiɛɜt̪ kˈiɛ6m tʃˈi fˈiɜ tʃˌɔ ŋˈyə2j zˈən æfɡˈænɪstˌæn vˌaː2 tʃˈe-ɜɲ zˈu4j zˈɔ ˈaːn nˈiɲ kˌuə4 kˈuə6c bˈə2w kˈy4 nˈa2j"
+   },
+   {
+    "id": "flores-dev-126",
+    "text": "Al Gore và tướng Tommy Franks đột nhiên đọc một mạch các tiêu đề yêu thích (tiêu đề của Gore là khi The Onion đưa tin ông và Tipper đang có đời sống tình dục tuyệt vời nhất của cuộc đời sau khi thua cuộc trong cuộc bầu cử của Cử tri Đoàn 2000).",
+    "reference": "ˈal ɣˈɔzɛ vˌaː2 t̪ˈyəɜŋ t̪ˈɔmmi fɹˈaŋks ɗˈo6t̪ ɲˈiɛn ɗˈɔ6k mˈo6t̪ mˈe-6c kˌaːɜc t̪ˈiɛw ɗˈe2 ˈiɛw tˈiɜc t̪ˈiɛw ɗˈe2 kˌuə4 ɣˈɔzɛ lˌaː2 xˌi tˈɛ ˈʌniən ɗˈyə t̪ˈin ˈoŋ vˌaː2 tˈɪpə ɗˌaːŋ kˈɔɜ ɗˈəː2j sˈoɜŋ t̪ˈi2ɲ zˈu6c t̪wˈiɛ6t̪ vˈəː2j ɲˈəɜt̪ kˌuə4 kˈuə6c ɗˈəː2j sˈaw xˌi tˈuə kˈuə6c tʃˈɔŋ kˈuə6c bˈə2w kˈy4 kˌuə4 kˈy4 tʃˈi ɗwˈaː2n hˈaːɪ ŋˈaː2n xˌo1ŋtʃˈam",
+    "uccharan": "ˈæl ɡˈɔː vˌaː2 t̪ˈyəɜŋ tˈɒmɪ fɹˈæŋks ɗˈo6t̪ ɲˈiɛn ɗˈɔ6k mˈo6t̪ mˈe-6c kˌaːɜc t̪ˈiɛw ɗˈe2 ˈiɛw tˈiɜc t̪ˈiɛw ɗˈe2 kˌuə4 ɡˈɔː lˌaː2 xˌi tˈɛ ˈʌniən ɗˈyə t̪ˈin ˈoŋ vˌaː2 tˈɪpɐ ɗˌaːŋ kˈɔɜ ɗˈəː2j sˈoɜŋ t̪ˈi2ɲ zˈu6c t̪wˈiɛ6t̪ vˈəː2j ɲˈəɜt̪ kˌuə4 kˈuə6c ɗˈəː2j sˈaw xˌi tˈuə kˈuə6c tʃˈɔŋ kˈuə6c bˈə2w kˈy4 kˌuə4 kˈy4 tʃˈi ɗwˈaː2n hˈaːɪ ŋˈaː2n xˌo1ŋtʃˈam"
+   },
+   {
+    "id": "flores-dev-817",
+    "text": "Có nguồn gốc từ Running Tours Barcelona của Barcelona và Running Copenhagen của Copenhagen, buổi tổ chức này nhanh chóng nhận được sự tham gia của Running Tours Prague có trụ sở tại Prague và những nơi khác.",
+    "reference": "kˈɔɜ ŋˈuə2n ɣˈoɜk t̪ˌy2 ɹˈʌnɪŋ tˈʊəz bˌɑːsɪlˈəʊnə kˌuə4 bˌɑːsɪlˈəʊnə vˌaː2 ɹˈʌnɪŋ kˌəʊpənhˈeɪɡən kˌuə4 kˌəʊpənhˈeɪɡən bˈuə4j t̪ˈo4 tʃˈyɜc nˈa2j ɲˈe-ɲ tʃˈɔɜŋ ɲˈə6n ɗˌyə6c sˈy6 tˈaːm zˈaː kˌuə4 ɹˈʌnɪŋ tˈʊəz pɹˈɑːɡ kˈɔɜ tʃˈu6 sˈəː4 t̪ˈaː6j pɹˈɑːɡ vˌaː2 ɲˌy5ŋ nˈəːj xˈaːɜc",
+    "uccharan": "kˈɔɜ ŋˈuə2n ɣˈoɜk t̪ˌy2 ɹˈʌnɪŋ tˈɔːz bˌɑːsɪlˈəʊnɐ kˌuə4 bˌɑːsɪlˈəʊnɐ vˌaː2 ɹˈʌnɪŋ kˈəʊpənhˌeɪɡən kˌuə4 kˈəʊpənhˌeɪɡən bˈuə4j t̪ˈo4 tʃˈyɜc nˈa2j ɲˈe-ɲ tʃˈɔɜŋ ɲˈə6n ɗˌyə6c sˈy6 tˈaːm zˈaː kˌuə4 ɹˈʌnɪŋ tˈɔːz pɹˈɑːɡ kˈɔɜ tʃˈu6 sˈəː4 t̪ˈaː6j pɹˈɑːɡ vˌaː2 ɲˌy5ŋ nˈəːj xˈaːɜc"
+   },
+   {
+    "id": "flores-dev-893",
+    "text": "Các thiết bị này khá nặng nên con đường mòn phải đi vòng qua Dãy núi Transantarctic để đến cao nguyên.",
+    "reference": "kˌaːɜc tˈiɛɜt̪ bˌi6 nˈa2j xˈaːɜ nˈa6ŋ nˌen kˌɔn ɗˈyə2ŋ mˈɔ2n fˌaː4j ɗˈi vˈɔ2ŋ kwˈaː zˈa5j nˈuɜj tɹansantˈɑːktɪk ɗˌe4 ɗˌeɜn kˈaːw ŋwˈiɛn",
+    "uccharan": "kˌaːɜc tˈiɛɜt̪ bˌi6 nˈa2j xˈaːɜ nˈa6ŋ nˌen kˌɔn ɗˈyə2ŋ mˈɔ2n fˌaː4j ɗˈi vˈɔ2ŋ kwˈaː zˈa5j nˈuɜj tɹˈænzæntˌɑːktɪk ɗˌe4 ɗˌeɜn kˈaːw ŋwˈiɛn"
+   },
+   {
+    "id": "flores-dev-186",
+    "text": "Chiếc xe buýt hướng tới Six Flags St. Louis ở Missouri để ban nhạc biểu diễn trước đám đông khán giả đã mua cháy vé.",
+    "reference": "tʃˈiɛɜc sˈɛ bwˈiɜt̪ hˈyəɜŋ t̪ˌəːɜj sˈɪks flˈaɡz ˌɛɜstˈe lˈuːi ˈəː4 mɪzˈʊəɹi ɗˌe4 bˈaːn ɲˈaː6c bˈiɛ4w zˈiɛ5n tʃˈyəɜc ɗˈaːɜm ɗˈoŋ xˈaːɜn zˈaː4 ɗˌaː5 mˈuə tʃˈaɜj vˈɛɜ",
+    "uccharan": "tʃˈiɛɜc sˈɛ bwˈiɜt̪ hˈyəɜŋ t̪ˌəːɜj sˈɪks flˈæɡz ˌɛɜstˈe lˈuːɪs ˈəː4 mɪzˈɔːɹɪ ɗˌe4 bˈaːn ɲˈaː6c bˈiɛ4w zˈiɛ5n tʃˈyəɜc ɗˈaːɜm ɗˈoŋ xˈaːɜn zˈaː4 ɗˌaː5 mˈuə tʃˈaɜj vˈɛɜ"
+   },
+   {
+    "id": "flores-dev-967",
+    "text": "Chúng được liệt kê trong Danh sách Di sản Thế giới của UNESCO.",
+    "reference": "tʃˈuɜŋ ɗˌyə6c lˈiɛ6t̪ kˈe tʃˈɔŋ zˈe-ɲ sˈe-ɜc zˈi sˈaː4n tˈeɜ zˈəːɜj kˌuə4 ʌnˈɛskəʊ",
+    "uccharan": "tʃˈuɜŋ ɗˌyə6c lˈiɛ6t̪ kˈe tʃˈɔŋ zˈe-ɲ sˈe-ɜc zˈi sˈaː4n tˈeɜ zˈəːɜj kˌuə4 juːnˈɛskəʊ"
+   }
+  ]
+ }
+}

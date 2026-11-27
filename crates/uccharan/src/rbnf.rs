@@ -80,6 +80,8 @@ pub fn rules_for(tag: &str) -> Option<&'static str> {
         "ta" => include_str!("../lang/numbers/ta.txt"),
         "te" => include_str!("../lang/numbers/te.txt"),
         "ur" => include_str!("../lang/numbers/ur.txt"),
+        "vi" => include_str!("../lang/numbers/vi.txt"),
+        "vi-vn-x-south" => include_str!("../lang/numbers/vi-south.txt"),
         _ => return None,
     })
 }

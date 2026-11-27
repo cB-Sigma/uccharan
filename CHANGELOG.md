@@ -24,11 +24,30 @@ All notable changes are listed here. The format follows
   words in text of another language are read by the Greek rules. Python, WebAssembly, C and the
   demo take the new tag; evaluation sets in `tools/eval/data/el_*.tsv`, gold sets in
   `tools/eval/gold/improved/el_*.tsv` and `tools/eval/gold/norm/el.tsv`.
+- **Vietnamese** (`vi`, also `vi-vn`, `vie`, `vietnamese`: Northern, Hanoi; espeak-ng voice
+  `vi`) and its Southern variety (`vi-vn-x-south`, also `vi-south`; voice `vi-vn-x-south`, read
+  with the Vietnamese rules and its own, like `fr-be`). Letter rules written from Kirby (2011),
+  Thompson (1965, 1959) and Help:IPA/Vietnamese (`lang/vi.lang`, `lang/vi-vn-x-south.lang`): every
+  word one syllable, its tone mark taken off and the tone written after the nucleus as the voice
+  writes it (all six tones), the initial and final consonant clusters, the medial w, the
+  diphthongs, function words with weaker stress; words that are not Vietnamese syllables read
+  by English and short capitals spelled with the Vietnamese letter names, as the voice does. PER
+  1.39 % (Northern) and 1.48 % (Southern) on the 1,012 held-out FLORES-200 sentences against
+  espeak-ng 1.51, 3.1× and 2.8× espeak-ng's speed. Improved mode in Hanoi values (ɓ ɗ tʰ c ɨ iə,
+  Chao tone letters; Southern tones for the Southern variety): 95.0 % of a hand-written test set
+  of 40 words. Numbers in Vietnamese words (mốt, tư, lăm, linh, nghìn, không trăm; Southern lẻ and
+  ngàn) from `lang/numbers/vi.txt` and `vi-south.txt` in improved and normalise-only mode, the
+  voice's number words in compatible mode; decimals with phẩy, phần trăm, đồng (₫, VNĐ), dates
+  (ngày … tháng … năm …) and clock times (10:30, 10h30). Python, WebAssembly, C and the demo take
+  the new tags; evaluation sets in `tools/eval/data/vi_*.tsv`, gold sets in
+  `tools/eval/gold/improved/vi_*.tsv` and `tools/eval/gold/norm/vi.tsv`.
 - Letters typed as a base letter and combining marks (Vietnamese tone marks, a Greek tonos) are
   read as the precomposed letters, in every language.
-- Language files: `[pre.improved]` letter passes, `[abbreviations]`, and the options
-  `spell-caps`, `number-join`, `sandhi-block-numbers`, `polytonic`, `count-form`, `cents-and`,
-  `cents-word` and `fraction-improved` (see `docs/adding-a-language.md`).
+- Language files: `[pre.improved]` letter passes, `[post.compat.2]` and `[post.improved.2]`,
+  `[abbreviations]`, and the options `spell-caps`, `number-join`, `sandhi-block-numbers`,
+  `polytonic`, `count-form`, `cents-and`, `cents-word`, `fraction-improved`, `tones`,
+  `native-onsets`, `native-codas`, `number-rules`, `zero-hundred`, `hundred-units`, and `?word` in
+  date patterns (see `docs/adding-a-language.md`).
 - Persian (Iran): `fa` (also `fa-ir`, `fas`, `per`, `pes`, `persian`, `farsi`), read in the
   Perso-Arabic script with Arabic ي and ك taken as Persian ی and ک and the ZWNJ (half-space)
   kept inside the word. Compatible mode follows espeak-ng's Persian voice `fa`, which every

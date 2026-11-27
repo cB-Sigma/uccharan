@@ -33,10 +33,8 @@ pub fn compose(s: &str) -> Option<String> {
                 // A mark below written after one above (ậ as â + dot
                 // below): the mark below goes on the bare letter first.
                 if pending.is_empty() {
-                    if let Some(x) = COMPOSE
-                        .iter()
-                        .find(|x| x.2 == b)
-                        .and_then(|x| pair(x.0, c).and_then(|y| pair(y, x.1)))
+                    if let Some(x) =
+                        by_composed(b).and_then(|(b0, m0)| pair(b0, c).and_then(|y| pair(y, m0)))
                     {
                         last = Some(x);
                         continue;
@@ -72,6 +70,78 @@ pub fn monotonic(s: &str) -> Option<String> {
             })
             .collect(),
     )
+}
+
+/// The tone marks of Vietnamese, in the order of the tones they write
+/// after the level tone (ngang, no mark): huyền, sắc, hỏi, ngã, nặng.
+pub const VIETNAMESE_TONES: [char; 5] =
+    ['\u{0300}', '\u{0301}', '\u{0309}', '\u{0303}', '\u{0323}'];
+
+/// `word` with the Vietnamese tone marks taken off its letters (the marks
+/// of vowel quality, â ê ô ă ơ ư, stay), and the tone: 0 for none (ngang),
+/// else 1 + the index of the mark in [`VIETNAMESE_TONES`] (the last one when
+/// a word has several).
+pub fn split_tone(word: &str) -> (String, usize) {
+    if word.is_ascii() {
+        return (word.to_string(), 0);
+    }
+    let mut out = String::with_capacity(word.len());
+    let mut tone = 0;
+    for c in word.chars() {
+        if c.is_ascii() {
+            out.push(c);
+            continue;
+        }
+        if let Some(k) = VIETNAMESE_TONES.iter().position(|&m| m == c) {
+            tone = k + 1;
+            continue;
+        }
+        let (base, marks) = decompose(c);
+        let mut cur = base;
+        let mut rest: Vec<char> = Vec::new();
+        for m in marks {
+            if let Some(k) = VIETNAMESE_TONES.iter().position(|&t| t == m) {
+                tone = k + 1;
+                continue;
+            }
+            match pair(cur, m).filter(|_| rest.is_empty()) {
+                Some(x) => cur = x,
+                None => rest.push(m),
+            }
+        }
+        out.push(cur);
+        out.extend(rest);
+    }
+    (out, tone)
+}
+
+/// A letter as its base letter and combining marks (canonical
+/// decomposition, for the letters of [`COMPOSE`]).
+fn decompose(c: char) -> (char, Vec<char>) {
+    match by_composed(c) {
+        Some((base, mark)) => {
+            let (b, mut marks) = decompose(base);
+            marks.push(mark);
+            (b, marks)
+        }
+        None => (c, Vec::new()),
+    }
+}
+
+/// The letter and mark a precomposed letter is made of (the pairs of
+/// [`COMPOSE`] looked up by their result).
+fn by_composed(c: char) -> Option<(char, char)> {
+    use std::sync::OnceLock;
+    static INDEX: OnceLock<Vec<(char, char, char)>> = OnceLock::new();
+    let index = INDEX.get_or_init(|| {
+        let mut v: Vec<(char, char, char)> = COMPOSE.iter().map(|&(b, m, c)| (c, b, m)).collect();
+        v.sort_unstable();
+        v
+    });
+    index
+        .binary_search_by_key(&c, |x| x.0)
+        .ok()
+        .map(|i| (index[i].1, index[i].2))
 }
 
 fn is_mark(c: char) -> bool {
@@ -1069,6 +1139,17 @@ mod tests {
         assert_eq!(compose("x\u{301}").as_deref(), Some("x\u{301}"));
         // Marks in the other order.
         assert_eq!(compose("a\u{302}\u{323}").as_deref(), Some("ậ"));
+    }
+
+    #[test]
+    fn splits_vietnamese_tones() {
+        assert_eq!(split_tone("tiếng"), ("tiêng".to_string(), 2));
+        assert_eq!(split_tone("việt"), ("viêt".to_string(), 5));
+        assert_eq!(split_tone("người"), ("ngươi".to_string(), 1));
+        assert_eq!(split_tone("ngã"), ("nga".to_string(), 4));
+        assert_eq!(split_tone("hỏi"), ("hoi".to_string(), 3));
+        assert_eq!(split_tone("ơn"), ("ơn".to_string(), 0));
+        assert_eq!(split_tone("đặng"), ("đăng".to_string(), 5));
     }
 
     #[test]

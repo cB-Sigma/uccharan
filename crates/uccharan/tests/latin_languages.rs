@@ -627,6 +627,62 @@ fn greek() {
 }
 
 #[test]
+fn vietnamese() {
+    check(
+        Lang::Vi,
+        &[
+            // The six tones, written after the nucleus as the voice writes
+            // them (ngang none, huyền 2, sắc ɜ, hỏi 4, ngã 5, nặng 6).
+            ("ba", "bˈaː"),
+            ("bà", "bˈaː2"),
+            ("bá", "bˈaːɜ"),
+            ("bả", "bˈaː4"),
+            ("bã", "bˈaː5"),
+            ("bạ", "bˈaː6"),
+            (
+                "Tiếng Việt có sáu thanh điệu.",
+                "t̪ˈiɛɜŋ vˈiɛ6t̪ kˈɔɜ sˈaɜw tˈe-ɲ ɗˈiɛ6w.",
+            ),
+            // Initial and final clusters, medial w, diphthongs.
+            ("người", "ŋˈyə2j"),
+            ("nghiêng", "ŋˈiɛŋ"),
+            ("quốc", "kˈuəɜc"),
+            ("khuya", "xwˈiə"),
+            ("chuyện", "tʃwˈiɛ6n"),
+            ("trường", "tʃˈyə2ŋ"),
+            ("giếng", "zˈiɛɜŋ"),
+            ("học", "hˈɔ6k"),
+            ("sách", "sˈe-ɜc"),
+            // Function words with weaker stress.
+            ("và", "vˌaː2"),
+            // Words of other languages are read by English, capitals spelled.
+            ("TV", "tˌevˈe"),
+            // Numbers: mốt, lăm, linh, ngàn and không trăm as the voice says them.
+            ("21", "hˈaːɪ mˈyə7j mˈoɜt̪"),
+            ("105", "mˈo6t̪tʃˈam lˌiɲ nˈam"),
+            // Combining tone marks.
+            ("Vie\u{323}\u{302}t", "vˈiɛ6t̪"),
+        ],
+    );
+    let p = Phonemizer::new();
+    let mut o = Options::new(Lang::Vi);
+    o.mode = uccharan::Mode::Improved;
+    for (text, want) in [
+        ("người", "ŋˈɨə˨˩j"),
+        ("Tiếng Việt", "tˈiə˨˦ŋ vˈiə˨˩ʔt"),
+        ("sách", "sˈɛ˨˦c"),
+        ("2025", "hˈaː˧j ŋˈi˨˩n xˌo˧ŋ cˈa˧m hˈaː˧j mˈɨə˧j lˈa˧m"),
+    ] {
+        assert_eq!(p.phonemize(text, &o), want, "{text}");
+    }
+    // The Southern variant.
+    check(
+        Lang::ViSouth,
+        &[("trời", "cˈə-2"), ("tin", "t̪ˈəŋ"), ("một", "mˈo6kh")],
+    );
+}
+
+#[test]
 fn roman_numerals_and_capitals() {
     check(
         Lang::Es,

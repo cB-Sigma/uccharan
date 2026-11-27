@@ -1,6 +1,6 @@
 # Languages
 
-uccharan phonemises 51 language tags. English (US and British) and Hindi have hand-built front
+uccharan phonemises 52 language tags. English (US and British) and Hindi have hand-built front
 ends with their own lexicons, and Arabic has its own reader; the others run on two shared engines, one for Brahmic and
 Perso-Arabic scripts and one for alphabets (Latin-script languages, Greek, and Russian in
 Cyrillic), each driven by a short language file of letters, rewrite rules, exceptions and number
@@ -79,12 +79,16 @@ Runs on that machine differ by about ±10 %.
 | Swahili | `sw` | `sw` ♢ | FLORES-200, 1,012 sentences | 0.79 % | 0.34 % | 2.0× ♢ | Piper `sw_CD` (1) |
 | Arabic (Modern Standard), fully marked text | `ar` | `ar` ✧ | ClArTTS, 1,000 sentences | 0.49 % | 0.49 % | 2.6× ✧ | Piper `ar_JO` (kareem, 2) |
 | Arabic, text as written (mostly unmarked) | `ar` | `ar` ✧ | Tatoeba, 2,000 sentences | 31.0 % ✧ | 31.1 % | 2.6× ✧ | |
+| Vietnamese (Northern) | `vi` | `vi` | FLORES-200, 1,012 sentences | 1.39 % ‖ | 1.17 % | 3.1× ‖ | Piper `vi_VN` (3) |
+| Vietnamese (Southern) | `vi-vn-x-south` | `vi-vn-x-south` | FLORES-200, 1,012 sentences ✦ | 1.48 % ‖ | 1.24 % | 2.8× ‖ | none |
 
-‖ Greek was measured against espeak-ng **1.51** (the system library of a shared 4-vCPU Linux
-container), not 1.52.0 as the other rows, with the letter rules alone (Greek has no word table).
-Speed: throughput on one thread, `tools/bench/compare.py --rounds 15 --threads 1`, on that
-container while other builds were running; Spanish in the same run gave 2.0× (2.3× in its row)
-([`compare_el_linux.json`](../tools/bench/results/compare_el_linux.json)).
+‖ Greek and Vietnamese were measured against espeak-ng **1.51** (the system library of a shared
+4-vCPU Linux container), not 1.52.0 as the other rows, with letter rules alone (neither has a word
+table). Speed: throughput on one thread, `tools/bench/compare.py --rounds 15 --threads 1`, on that
+container while other builds were running; Spanish in the same runs gave 2.0× (2.3× in its row)
+([`compare_el_linux.json`](../tools/bench/results/compare_el_linux.json),
+[`compare_vi_linux.json`](../tools/bench/results/compare_vi_linux.json)). The Southern Vietnamese
+voice is scored on the same FLORES-200 sentences as the Northern one.
 
 ✦ The Belgian and Swiss French voices are scored on the French sentences; they differ from the
 French reading only in the numbers 70–99 (septante, huitante, nonante). Their speed is the French
@@ -885,6 +889,54 @@ above and the reference's English words). Improved mode: 30 of 30 hand-written t
 reference 29 of 30). Normalise-only mode: 15 of 17 held-out rows of `tools/eval/gold/norm/sw.tsv`
 (*Sh. 200*, whose full stop ends the sentence before the amount, and *-5*, which the compatible
 normalise-only reading leaves without its minus).
+
+**Vietnamese** (`vi`, also `vi-vn`, `vie`, `vietnamese`: the Northern, Hanoi standard; and
+`vi-vn-x-south`, also `vi-south`: the Southern, Saigon variety) runs on the Latin-script engine from
+letter rules alone (`lang/vi.lang`, and `lang/vi-vn-x-south.lang` read after it), written from Kirby
+(2011, "Vietnamese (Hanoi Vietnamese)", *JIPA* 41), Thompson (1965, *A Vietnamese Grammar*; 1959,
+"Saigon Phonemics") and the Wikipedia pages "Help:IPA/Vietnamese" and "Vietnamese phonology";
+espeak-ng was only run on the development sentences to compare. A written word is one syllable:
+the engine takes the tone mark off (new option `tones`) and the letter rules read the initial (b
+c/k/q ch d đ g/gh gi h kh l m n ng/ngh nh p ph qu r s t th tr v x), the medial w (o before a ă e, u
+before y ê ơ â), the nucleus (a ă â e ê i/y o ô ơ u ư and the diphthongs iê/yê/ia, uô/ua, ươ/ưa)
+and the final (c ch m n ng nh p t, the glides i y o u); the tone is then written after the nucleus
+as the voice writes it (ngang nothing, huyền 2, sắc ɜ, hỏi 4, ngã 5, nặng 6; 1 in âu and êu).
+Every syllable is stressed; conjunctions, prepositions, aspect markers and classifiers have
+secondary stress, as the voice gives them. A word that is not a Vietnamese syllable (Pakistan,
+Canada) is read by English, as the voice switches to English for such words, and capitals of up
+to three letters are spelled with the Vietnamese letter names. Compatible mode says numbers with the
+voice's number words (ngàn for a thousand and không trăm after it even for 1000, mười một as one
+word); improved and normalise-only mode with the rules of `lang/numbers/vi.txt` (Northern linh and
+nghìn; mốt, tư and lăm after the tens; không trăm for an empty hundreds place: 1005 một nghìn không
+trăm linh năm), and decimals with phẩy, phần trăm, đồng (₫, đ, VNĐ), $ and €, dates (ngày 15 tháng
+tám năm …, ngày said unless the text has it) and clock times (10:30, 10h30: mười giờ ba mươi phút).
+Improved mode writes Hanoi values after Kirby: ɓ ɗ, tʰ for th, c for ch and tr, ɨ for ư, iə for
+iê, a final c as k, anh and ach with ɛ, and the tones as Chao tone letters after the nucleus
+(ngang ˧, huyền ˨˩, sắc ˨˦, hỏi ˧˩˨, ngã ˧ˀ˥, nặng ˨˩ʔ). Letters typed with combining tone marks
+are composed first.
+
+The Southern variety is the Northern reading followed by the Southern sounds: v d gi ʝ (j in
+improved mode), r ɣ (ɹ), tr retroflex ʈ (the voice writes c), final n and t after most vowels ŋ
+and k (the voice writes kh), i and ê before n nh ch central (tin t̪ˈəŋ), the voice's ơi ôi ay au
+(ə- ɔ- aːɪ aːʊ), u- for u; lẻ and ngàn in the number words (`lang/numbers/vi-south.txt`); in improved
+mode the Southern tones (sắc ˧˥, hỏi and ngã ˨˩˦, nặng ˨˩˨). Profiles (`docs/profiles.md`) are
+output shapes, not accents, so the variety is a language tag of its own, built like `fr-be` and
+`fr-ch` on the base file; it is a first version, checked against the voice only, without a gold set.
+
+Held-out text: the 1,012 FLORES-200 devtest sentences; PER 1.39 % (Northern; 1.17 % without
+digits, 57.1 % identical sentences; development set 1.52 %) and 1.48 % (Southern; 1.24 %, 55.9 %;
+development set 1.59 %). Almost all of what is left is foreign words: espeak-ng's English inside
+Vietnamese differs from uccharan's British English (its a for æ, ɐ, unstressed i), and it decides
+which names to read in English, spell or read as Vietnamese by its own lists (Google and Hooke
+spelled, photon and Internet read as Vietnamese); and tone marks written in the old position (họa
+read by the voice as o + a). Improved mode on a hand-written gold set
+([tools/eval/gold/improved/vi_test.tsv](../tools/eval/gold/improved/vi_test.tsv), 40 words, scored
+once): 95.0 % (failures: bưu, whose ưu the rules read as the voice does, iw; vẫn, a function word
+with secondary stress). Voices trained on espeak-ng `vi` output: Piper `vi_VN-vais1000-medium`
+(its map has the tone digits) and `vi_VN-25hours_single-low` and `vi_VN-vivos-x_low` (the 130-symbol
+map, which has none of the digits 1-7: those voices were trained without the tone symbols other than
+sắc's ɜ, and Piper drops them for them as it did in training); no voice was trained on
+`vi-vn-x-south`.
 
 **Spanish** (`es`) is the first language on the Latin-script engine (`crates/uccharan/src/latin.rs`):
 letter rules, the Spanish stress rule with written accents, secondary stress on alternate syllables,

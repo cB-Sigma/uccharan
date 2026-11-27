@@ -73,8 +73,10 @@ pub struct Latin {
     respell_suffixes: Vec<String>,
     /// Phoneme passes after stress (`[post]`, `[post.2]`, ...).
     post: Vec<RuleSet>,
-    post_compat: RuleSet,
-    post_improved: RuleSet,
+    /// The mode's phoneme passes, after the clause rules (`[post.compat]`
+    /// then `[post.compat.2]`; `[post.improved]` then `[post.improved.2]`).
+    post_compat: Vec<RuleSet>,
+    post_improved: Vec<RuleSet>,
     clause: RuleSet,
     vowels: Vec<char>,
     /// Nuclei that take primary stress only when the word has no other
@@ -111,6 +113,9 @@ pub struct Latin {
     /// the last part and the secondary stresses of the language's rule
     /// (the Greek voice's "ˌikosˌieptˈa").
     join_whole_compat: bool,
+    /// `number-join = keep`: number words joined with `+` keep the stress
+    /// of every part (the Vietnamese voice's "mˈyə2jmˈo6t̪").
+    join_keep: bool,
     stress: Stress,
     secondary: bool,
     /// `elision = yes`: `l'`, `qu'` and the like are read with the next word.
@@ -125,6 +130,16 @@ pub struct Latin {
     /// `polytonic = fold`: polytonic Greek letters are read as their
     /// monotonic forms (breathings dropped, every accent the tonos).
     polytonic: bool,
+    /// `tones = ⁰ 2 ɜ 4 5 6`: the word is one syllable of a tone language
+    /// written with tone marks (Vietnamese): the letter rules read it
+    /// without its tone mark, and the symbol of its tone (ngang, huyền,
+    /// sắc, hỏi, ngã, nặng) is written after the last vowel.
+    tones: Vec<String>,
+    /// `native-onsets = …` and `native-codas = …`: the spelling of a native
+    /// syllable (onset, vowel letters of `spell-vowels`, coda); a word
+    /// that is not one is read by the request's English (the Vietnamese
+    /// voice switches to English for such words).
+    native: Option<(Vec<String>, Vec<String>, String)>,
     /// `[aspirated]`: words (or, with a final `*`, beginnings of words)
     /// that no clause rule reaches into.
     aspirated: Vec<(String, bool)>,
@@ -214,6 +229,10 @@ pub struct Latin {
     /// The letter names of `[spell]` in compatible mode, where a reader
     /// language writes them as spellings (improved mode: `spell`).
     spell_compat: HashMap<char, String>,
+    /// `number-rules = yes`: improved and normalise-only mode spell numbers
+    /// with the rule file `lang/numbers/<tag>.txt` (`numbers` describes the
+    /// reference voice's number words).
+    numbers_improved: Option<Numbers>,
 }
 
 const JOIN: char = '‿';
@@ -249,8 +268,16 @@ impl Latin {
         let post = passes("post")?;
         let letters_compat = f.rules("letters.compat", &mut classes)?;
         let letters_improved = f.rules("letters.improved", &mut classes)?;
-        let post_compat = f.rules("post.compat", &mut classes)?;
-        let post_improved = f.rules("post.improved", &mut classes)?;
+        let mut mode_passes = |name: &str| -> Result<Vec<RuleSet>, String> {
+            let mut v = vec![
+                f.rules(name, &mut classes)?,
+                f.rules(&format!("{name}.2"), &mut classes)?,
+            ];
+            v.retain(|r| !r.is_empty());
+            Ok(v)
+        };
+        let post_compat = mode_passes("post.compat")?;
+        let post_improved = mode_passes("post.improved")?;
         let clause = f.rules("clause", &mut classes)?;
         let clause_improved = f.rules("clause.improved", &mut classes)?;
         let stress = match meta.get("stress").map(String::as_str) {
@@ -338,11 +365,33 @@ impl Latin {
                 .unwrap_or_default(),
             spell_caps_no_vowel: meta.get("spell-caps").is_some_and(|v| v == "no-vowel"),
             join_whole_compat: meta.get("number-join").is_some_and(|v| v == "whole-compat"),
+            join_keep: meta.get("number-join").is_some_and(|v| v == "keep"),
             stress,
             secondary: meta.get("secondary").is_some_and(|v| v == "alternate"),
             elision: meta.get("elision").is_some_and(|v| v == "yes"),
             sandhi_block: meta.get("sandhi-block").cloned(),
             polytonic: meta.get("polytonic").is_some_and(|v| v == "fold"),
+            native: meta.get("native-onsets").map(|o| {
+                let list = |v: &str| {
+                    let mut l: Vec<String> = v.split_whitespace().map(str::to_string).collect();
+                    // Longest first.
+                    l.sort_by_key(|x| std::cmp::Reverse(x.chars().count()));
+                    l
+                };
+                (
+                    list(o),
+                    list(meta.get("native-codas").map_or("", String::as_str)),
+                    // The vowel letters without their tone marks.
+                    crate::compose::split_tone(
+                        meta.get("spell-vowels").map_or("aeiou", String::as_str),
+                    )
+                    .0,
+                )
+            }),
+            tones: meta
+                .get("tones")
+                .map(|v| v.split_whitespace().map(str::to_string).collect())
+                .unwrap_or_default(),
             sandhi_block_after_numbers: meta
                 .get("sandhi-block-numbers")
                 .is_some_and(|v| v == "yes"),
@@ -422,6 +471,11 @@ impl Latin {
                 Some((a.to_string(), b.trim().to_string()))
             }),
             numbers: Numbers::parse(&f),
+            numbers_improved: meta
+                .get("number-rules")
+                .filter(|v| *v == "yes")
+                .and_then(|_| crate::rbnf::rules_for(meta.get("tag").map_or("", String::as_str)))
+                .map(|r| Numbers::parse(&f).with_speller(r)),
             spell: spell_names(&f, reader, false),
             spell_compat: spell_names(&f, reader, true),
             reader,
@@ -441,11 +495,19 @@ impl Latin {
             alphabet: {
                 // The letters of `[spell]` and of the left side of the
                 // first letter rules and of the per-mode ones (later passes
-                // read phonemes).
+                // read phonemes); in a language written with tone marks, the
+                // vowel letters of `spell-vowels` with their tone marks too.
+                let toned = meta.contains_key("tones");
                 let mut a: Vec<char> = f
                     .lines("spell")
                     .iter()
                     .filter_map(|l| l.chars().next())
+                    .chain(
+                        meta.get("spell-vowels")
+                            .filter(|_| toned)
+                            .map(|v| v.chars().collect::<Vec<_>>())
+                            .unwrap_or_default(),
+                    )
                     .chain(
                         f.lines("pre")
                             .iter()
@@ -502,6 +564,57 @@ impl Latin {
             }
         }
         best
+    }
+
+    /// True for a word that the language's syllable spelling (`native-onsets`,
+    /// `native-codas`) cannot write: a foreign word, read by English. Words
+    /// without a vowel letter (abbreviations, spelled) and number words are
+    /// not foreign.
+    pub fn is_foreign(&self, word: &str) -> bool {
+        let Some((onsets, codas, vowels)) = &self.native else {
+            return false;
+        };
+        if word.contains(['#', '¤']) || !word.chars().all(char::is_alphabetic) {
+            return false;
+        }
+        // Capitals of up to three letters are spelled with the language's
+        // letter names.
+        if word.chars().count() <= 3 && word.chars().all(char::is_uppercase) {
+            return false;
+        }
+        let (lower, _) = crate::compose::split_tone(&word.to_lowercase());
+        if !lower.chars().any(|c| vowels.contains(c)) {
+            return false;
+        }
+        let mut rest = lower.as_str();
+        // The longest onset after which a vowel letter follows (gì: g, ì).
+        if let Some(o) = onsets.iter().find(|o| {
+            rest.strip_prefix(o.as_str())
+                .is_some_and(|r| r.starts_with(|c| vowels.contains(c)))
+        }) {
+            rest = &rest[o.len()..];
+        }
+        let nucleus = rest.len() - rest.trim_start_matches(|c| vowels.contains(c)).len();
+        if nucleus == 0 || rest[..nucleus].chars().count() > 3 {
+            return true;
+        }
+        rest = &rest[nucleus..];
+        !(rest.is_empty() || codas.iter().any(|c| c == rest))
+    }
+
+    /// The number words of a mode: the reference voice's in compatible
+    /// mode, the rule file's (`number-rules = yes`) otherwise.
+    pub fn numbers_for(&self, compat: bool) -> &Numbers {
+        match &self.numbers_improved {
+            Some(n) if !compat => n,
+            _ => &self.numbers,
+        }
+    }
+
+    /// The number words of normalise-only mode: the rule file's when the
+    /// language has one, in every mode (they are the written language).
+    pub fn numbers_written(&self) -> &Numbers {
+        self.numbers_improved.as_ref().unwrap_or(&self.numbers)
     }
 
     fn is_vowel(&self, c: char) -> bool {
@@ -722,6 +835,9 @@ impl Latin {
         // the last demoted to secondary.
         if lower.contains('+') {
             let parts: Vec<&str> = lower.split('+').filter(|p| !p.is_empty()).collect();
+            if self.join_keep {
+                return parts.iter().map(|p| self.word(p, compat)).collect();
+            }
             // The part that keeps its primary stress: the last one that has
             // one (Indonesian "lima+belas": belas is unstressed).
             // `[words]` entries written `+word` are the reading of a part
@@ -795,9 +911,14 @@ impl Latin {
             }
             return s;
         }
+        let (lower_toneless, tone) = if self.tones.is_empty() {
+            (lower.clone(), 0)
+        } else {
+            crate::compose::split_tone(&lower)
+        };
         let mut ph = self
-            .respelled(&lower, compat)
-            .unwrap_or_else(|| lower.clone());
+            .respelled(&lower_toneless, compat)
+            .unwrap_or_else(|| lower_toneless.clone());
         let letters = if compat {
             &self.letters_compat
         } else {
@@ -814,11 +935,33 @@ impl Latin {
                 ph = pass.apply(&ph, &self.classes);
             }
         }
+        if let Some(sym) = self.tones.get(tone) {
+            ph = self.with_tone(&ph, sym);
+        }
         let mut s = self.stress_in(&ph, &lower, compat);
         for pass in &self.post {
             s = pass.apply(&s, &self.classes);
         }
         s
+    }
+
+    /// `ph` with the tone symbol `sym` after its last vowel (and the length
+    /// mark or combining marks after it); at the end when it has no vowel.
+    fn with_tone(&self, ph: &str, sym: &str) -> String {
+        let cs: Vec<char> = ph.chars().collect();
+        let mut at = cs.len();
+        if let Some(last) = cs.iter().rposition(|&c| self.is_vowel(c)) {
+            at = last + 1;
+            while at < cs.len()
+                && (matches!(cs[at], 'ː' | '-') || ('\u{0300}'..='\u{036f}').contains(&cs[at]))
+            {
+                at += 1;
+            }
+        }
+        let mut out: String = cs[..at].iter().collect();
+        out.push_str(sym);
+        out.extend(&cs[at..]);
+        out
     }
 
     /// `ph` without a secondary stress on the syllable right before the
@@ -897,11 +1040,11 @@ impl Latin {
         } else {
             &self.post_improved
         };
-        if mode.is_empty() {
-            s.to_string()
-        } else {
-            mode.apply(s, &self.classes)
+        let mut s = s.to_string();
+        for pass in mode {
+            s = pass.apply(&s, &self.classes);
         }
+        s
     }
 
     /// The value of a Roman numeral of at least two letters in its usual
@@ -1689,8 +1832,8 @@ impl Latin {
             } else {
                 &self.post_improved
             };
-            if !mode.is_empty() {
-                w.ipa = mode.apply(&w.ipa, &self.classes);
+            for pass in mode {
+                w.ipa = pass.apply(&w.ipa, &self.classes);
             }
         }
         out.retain(|w| !w.ipa.is_empty());

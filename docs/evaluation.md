@@ -247,6 +247,28 @@ hezˌɑro), with some differences of secondary stress; dates and times are read 
 the voice reads them, except that the voice says "slash" in English for `/`, which uccharan leaves
 out (as for Urdu).
 
+**Vietnamese** (`vi`, `vi-vn-x-south`; FLORES-200 devtest, 1,012 sentences, scored once each;
+the rules were written on FLORES dev). Reference: espeak-ng **1.51**, voices `vi` and
+`vi-vn-x-south`, through its library, on the machine of the Greek row. Letter rules only.
+Development set while the rules were written: 3.80 % (first version) → 1.52 % (Northern), 1.81 % →
+1.59 % (Southern).
+
+| voice | set | PER | without stress | without digits | identical sentences | Piper-shape PER | speed |
+|---|---|---|---|---|---|---|---|
+| `vi` | held-out | **1.39 %** | 1.39 % | 1.17 % (813) | 57.1 % | 1.39 % | 3.1× |
+| `vi` | development | 1.52 % | 1.49 % | 1.27 % (771) | 57.1 % | 1.52 % | |
+| `vi-vn-x-south` | held-out | **1.48 %** | 1.49 % | 1.24 % (813) | 55.9 % | 1.47 % | 2.8× |
+| `vi-vn-x-south` | development | 1.59 % | 1.58 % | 1.33 % (771) | 56.1 % | 1.59 % | |
+
+The largest error classes on the held-out set are the voice's English inside Vietnamese text
+(a for æ, ɐ for ə, i for unstressed ɪ: espeak-ng's English differs from uccharan's British English)
+and its choice of which foreign names to read in English, spell or read as Vietnamese. Speed:
+throughput on one thread, `compare.py --rounds 15 --threads 1`: 522 k words/s against 166 k
+(Northern), 456 k against 164 k (Southern); Spanish 2.0× in the same run
+([`compare_vi_linux.json`](../tools/bench/results/compare_vi_linux.json)). A first version read
+4× slower than the voice: the test for foreign words decomposed the language's whole vowel list
+for every word; it is computed once now.
+
 ### Breakdown
 
 **By kind of edit** (share of all edit operations, held-out):
@@ -607,6 +629,15 @@ reference 65 %; test set, scored once: improved **95.0 %**, the reference 85.0 %
 read with one too few. Normalise-only mode on `tools/eval/gold/norm/el.tsv` (34 rows): held-out
 17 of 17, development 16 of 17 (€5 is said "ευρώ πέντε" in the default compatible mode, as the
 voice reads it; "πέντε ευρώ" in improved mode).
+
+**Vietnamese** (`vi_{dev,test}.tsv`, 40 words each, written by hand from Kirby 2011, Thompson
+1965 and Help:IPA/Vietnamese before the improved rules were scored on them; notation as in the
+files: Chao tone letters after the nucleus). Development set 97.5 % → 100 % (mây: ây read as ə + j
+in improved mode); test set, scored once: improved **95.0 %**; the reference and compatible mode
+cannot score in this notation (tone digits). Failures: bưu (the rules read ưu as the voice does,
+iw), vẫn (a function word, read with secondary stress). Normalise-only mode on
+`tools/eval/gold/norm/vi.tsv` (32 rows): development 16 of 16, held-out 15 of 16 ($5 is said "đô
+năm" in the default compatible mode, as the voice reads it).
 
 What is still wrong on the test words: lexical vowel quality (French *soleil* sɔlɛj, Portuguese
 *irmão*, *barco* read with an extra ə), French ɥ before a nasal vowel and before e (*juin*, *tuer*),
@@ -1267,7 +1298,7 @@ espeak-ng WebAssembly build published in the npm package `phonemizer` was **not 
 | Lexicon path > 100 k words/s | 0.58 M words/s through ctypes | yes |
 | WebAssembly within 2–3× of native | 14.6 µs vs 11.8 µs p50 for en-US (1.2×) | yes |
 | Per-language data < 5 MB | en 0.73 MB (+ 1.9 MB for Kokoro English), hi 3 KB | yes |
-| WebAssembly core < 2.5 MB (2 MB until 44 languages) | 2.42 MiB with 51 languages (2.33 MiB with 49, 439 KiB with two) | yes |
+| WebAssembly core < 2.5 MB (2 MB until 44 languages) | 2.42 MiB with 52 languages (2,537,027 bytes; 2.33 MiB with 49, 439 KiB with two; the French and Vietnamese accents keep one copy of their base language file) | yes |
 | en-US sentence PER ≤ 5 % vs reference | 1.16 % | yes |
 | Hindi PER ≤ 5 % vs reference | 0.09 % | yes |
 | End-to-end WER within +0.5 (en) / +1.0 (hi) on two Piper voices per language | en-US: amy-low +0.02 (0.2.0; earlier 0.2.0 builds +0.21 and +0.30), lessac −0.09 (0.1.0); en-GB: one voice, +0.11 (interval up to +0.77); hi: one voice, −0.12 | en-US yes; en-GB and Hindi on one voice only |

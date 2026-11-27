@@ -196,6 +196,15 @@ Number spans carry `value` (the digits read).
   рубля, пять рублей, две гривны), and common abbreviations from the language file (`т. е.` то
   есть, `и т. д.` и так далее, `т. п.`, `т. к.`, `руб.`, `тыс.`, `млн`, `млрд`, `напр.`, `ул.`).
   ё is written as the digits' rules spell it (е).
+- **Vietnamese** (vi, vi-vn-x-south): numbers in Vietnamese words by the rules of
+  `lang/numbers/vi.txt` in every mode (the written language, not the voice's number words):
+  *mốt*, *tư* and *lăm* after the tens (*hai mươi mốt*, *hai mươi tư*, *mười lăm*), *linh* for
+  an empty tens place (*một trăm linh năm*; Southern *lẻ*), *nghìn* (Southern *ngàn*), *không
+  trăm* for an empty hundreds place after a thousand or more (*một nghìn không trăm linh năm*);
+  decimals with *phẩy*, *phần trăm*, *đồng* for ₫ and VNĐ, $ and €; dates *ngày mười lăm tháng
+  tám năm hai nghìn không trăm hai mươi lăm* (*ngày* left out when the text has it before the
+  date); clock times *10:30*, *10h30* as *mười giờ ba mươi phút*. Gold set:
+  `tools/eval/gold/norm/vi.tsv`.
 - **Other Indian languages** (bn, mr, ne, gu, pa, or, te, kn, ta, ml, as, kok, si, sd, ur): numbers in
   any of the Indic digit blocks or ASCII, with the language's number words, `%` and `₹`. Dates,
   times and phone numbers are read part by part. For bn, gu, kn, ml, mr, ne, or, pa, ta, te and ur the number words are the standard written

@@ -168,6 +168,14 @@ reader = ru                 ; words are read by a Rust reader instead of [pre] a
                             ; capitalised spelling), [stress.suffix] (endings that fix
                             ; the stress; `'ending` leaves it on the stem) and
                             ; [stress.prefix]
+tones = ⁰ 2 ɜ 4 5 6         ; a word is one syllable written with a tone mark (Vietnamese):
+                            ; the rules read it without the mark, and the tone's symbol
+                            ; (ngang, huyền, sắc, hỏi, ngã, nặng) is written after the last vowel
+native-onsets = b c ch …    ; with native-codas: the spelling of a native syllable; a word
+native-codas = c ch m …     ; that is not one is read by English (Vietnamese voice)
+number-rules = yes          ; improved and normalise-only mode spell numbers with the rule
+                            ; file lang/numbers/<tag>.txt; [numbers] is the voice's
+number-join = keep          ; number words joined with + keep every part's stress
 
 [letters.compat]            ; letters to letters or phonemes, one mode only, before [pre]
 [letters.improved]          ; (Indonesian: e is ɛ/ə by stress in compatible mode, ə in
@@ -178,6 +186,9 @@ reader = ru                 ; words are read by a Rust reader instead of [pre] a
 [pre]                       ; letters to phonemes; rules may write ˈ ˌ ° before a vowel
 [pre.improved]              ; more letter passes, after [pre]…[pre.6], in improved mode only
                             ; (Greek synizesis of the spoken language)
+[post.compat.2]             ; a second pass of each mode's rules, after [post.compat] or
+[post.improved.2]           ; [post.improved] (an accent file read after a base file:
+                            ; Southern Vietnamese)
 [post]                      ; on phonemes, after the stress rule
 [clause]                    ; on the words of a clause joined by a boundary sign: what a word
                             ; does to its neighbour (liaison, voicing, final s before a vowel)
@@ -276,6 +287,9 @@ count-form 1000 τρία τρεις  ; the form of a word of the count before th
                             ; (gender agreement; `*ending` replaces the end of a word)
 fraction-improved two       ; how improved and normalise-only mode read the decimals, where
                             ; `fraction` describes the reference voice
+zero-hundred không# trăm#   ; words after a thousand or more when the rest has no hundreds
+zero-hundred-exact yes      ; … also when there is no rest (the Vietnamese voice)
+hundred-units linh#         ; a word between a hundred and a rest of 1-9
 time h colon dot            ; improved and normalise-only mode: written forms read as clock
                             ; times: h "10h30" "10 h 30" "10h", colon "10:30", dot "10.30",
                             ; dot-context "10.30" after a `time-context` word or before a
@@ -310,7 +324,8 @@ plural east-slavic          ; currency nouns: one for 1, 21, 31…, plural for 2
                             ; month1 … month12 (CLDR common/main, format context, wide),
                             ; pattern D de M de Y, day cardinal | ordinal SET |
                             ; possessive SET (Hungarian), day1 premier, year cardinal |
-                            ; hundreds | ordinal SET (Polish)
+                            ; hundreds | ordinal SET (Polish); a word written ?ngày in
+                            ; the pattern is left out when the text has it before the date
 [abbreviations]             ; `κ.λπ. και λοιπά`: abbreviations read in full in improved and
                             ; normalise-only mode; a full stop after one does not end the
                             ; sentence there (Indonesian `Jl. Sudirman`)

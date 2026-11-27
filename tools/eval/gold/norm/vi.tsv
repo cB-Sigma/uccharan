@@ -1,0 +1,34 @@
+# split	class	input	expected	options
+# Vietnamese (Northern), written by hand (Thompson, A Vietnamese Grammar, §7.4) before the first run.
+dev	cardinal	3	ba
+heldout	cardinal	7	bảy
+dev	cardinal	10	mười
+heldout	cardinal	15	mười lăm
+dev	cardinal	21	hai mươi mốt
+heldout	cardinal	24	hai mươi tư || hai mươi bốn
+dev	cardinal	25	hai mươi lăm || hai mươi nhăm
+heldout	cardinal	55	năm mươi lăm || năm mươi nhăm
+dev	cardinal	105	một trăm linh năm || một trăm lẻ năm
+heldout	cardinal	101	một trăm linh một || một trăm lẻ một
+dev	cardinal	1.000	một nghìn || một ngàn
+heldout	cardinal	1.005	một nghìn không trăm linh năm || một ngàn không trăm lẻ năm
+dev	cardinal	2.500	hai nghìn năm trăm || hai nghìn rưởi
+heldout	cardinal	10.000	mười nghìn || mười ngàn
+dev	scale	1.000.000	một triệu
+heldout	scale	3.000.000.000	ba tỷ || ba tỉ
+dev	decimal	3,5	ba phẩy năm
+heldout	decimal	0,25	không phẩy hai mươi lăm || không phẩy hai năm
+dev	percent	50%	năm mươi phần trăm
+heldout	percent	2,5%	hai phẩy năm phần trăm
+dev	money	50.000 đồng	năm mươi nghìn đồng || năm mươi ngàn đồng
+heldout	money	20.000 ₫	hai mươi nghìn đồng || hai mươi ngàn đồng
+dev	money	100.000 VNĐ	một trăm nghìn đồng || một trăm nghìn việt nam đồng
+heldout	money	$5	năm đô la || năm đô
+dev	date	15/8/2025	ngày mười lăm tháng tám năm hai nghìn không trăm hai mươi lăm || mười lăm tháng tám năm hai nghìn không trăm hai mươi lăm
+heldout	date	ngày 2/9/1945	ngày hai tháng chín năm một nghìn chín trăm bốn mươi lăm
+dev	time	10:30	mười giờ ba mươi phút || mười giờ ba mươi || mười giờ rưỡi
+heldout	time	7h15	bảy giờ mười lăm phút || bảy giờ mười lăm
+dev	ordinal	thứ 2	thứ hai
+heldout	plain	Xin chào!	Xin chào
+dev	cardinal	2025	hai nghìn không trăm hai mươi lăm || hai nghìn hai mươi lăm
+heldout	cardinal	1945	một nghìn chín trăm bốn mươi lăm

@@ -923,8 +923,9 @@ impl Cx<'_> {
             if let Some(w) = lat.numbers.ordinal_before_word(&c.text, next) {
                 return w.split_whitespace().map(Item::word).collect();
             }
-            let items = crate::gnorm::expand(c, &lat.numbers, false, !improved, true, prev);
-            return written_latin(items, &lat.numbers);
+            let nums = lat.numbers_written();
+            let items = crate::gnorm::expand(c, nums, false, !improved, true, prev);
+            return written_latin(items, nums);
         }
         if l == Lang::Ar {
             let r = crate::ar::norm::read(&[c.text.as_str()], 0, crate::ar::norm::Style::Full);

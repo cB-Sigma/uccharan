@@ -86,6 +86,7 @@ const SAMPLES: &[(&str, Lang)] = &[
     ("Tengo 1 500 libros y 12,50 €.", Lang::Es),
     ("Jeg har 95 kroner. Łódź!", Lang::Da),
     ("Πληρώνω 12,50 € στις 10:30, π.χ. 3.000 φορές.", Lang::El),
+    ("Ngày 2/9/1945 lúc 10:30, giá 25.000 ₫ và 3,5%.", Lang::Vi),
     ("", Lang::EnUs),
     ("   ", Lang::Hi),
     ("...!?", Lang::EnUs),
@@ -629,6 +630,11 @@ fn latin_languages_read_their_own_numbers() {
         ),
         (Lang::It, "Ho 21 anni.", "Ho ventuno anni."),
         (Lang::El, "Έχω 23 βιβλία.", "Έχω είκοσι τρία βιβλία."),
+        (
+            Lang::Vi,
+            "Tôi có 21 cuốn sách.",
+            "Tôi có hai mươi mốt cuốn sách.",
+        ),
         (Lang::PtBr, "Tenho 23 anos.", "Tenho vinte e três anos."),
         (Lang::Pt, "Custa 101 euros.", "Custa cento e um euros."),
         (Lang::Pl, "Mam 25 lat.", "Mam dwadzieścia pięć lat."),
@@ -825,13 +831,25 @@ fn latin_number_forms() {
     assert_eq!(w("12,50 €", Lang::El), "δώδεκα ευρώ και πενήντα λεπτά");
     assert_eq!(w("2η", Lang::El), "δεύτερη");
     assert_eq!(w("κ.λπ. και", Lang::El), "και λοιπά και");
+    assert_eq!(w("105", Lang::Vi), "một trăm linh năm");
+    assert_eq!(w("1.005", Lang::Vi), "một nghìn không trăm linh năm");
+    assert_eq!(w("24", Lang::Vi), "hai mươi tư");
+    assert_eq!(w("15", Lang::Vi), "mười lăm");
+    assert_eq!(w("105", Lang::ViSouth), "một trăm lẻ năm");
+    assert_eq!(
+        w("ngày 15/8/2025", Lang::Vi),
+        "ngày mười lăm tháng tám năm hai nghìn không trăm hai mươi lăm"
+    );
+    assert_eq!(w("10:30", Lang::Vi), "mười giờ ba mươi phút");
 }
 
 /// Phonemising the normalised text says what phonemising the digits says.
 /// The voices read some number words differently from the same word
 /// written in letters (Danish "6" sεɡs, "seks" sʔeks; Turkish "12" onici,
 /// "on iki" ɔn ikɪ; German "14" fɪɾtseːn, "vierzehn" fiːɾtseːn; Greek "45"
-/// sarˌandapˈente, "σαράντα πέντε" sarˈada pˈede), so the
+/// sarˌandapˈente, "σαράντα πέντε" sarˈada pˈede; Vietnamese, where the
+/// written words are the language's and the voice says "1000" một ngàn
+/// không trăm), so the
 /// readings are compared with stress, length and the glottal stop left out,
 /// and each language has its own bound on the share of phonemes that
 /// differ (measured, with a margin).
@@ -891,6 +909,7 @@ fn latin_numbers_round_trip() {
         (Lang::Ms, 1.0),
         (Lang::Ru, 0.5),
         (Lang::Sw, 1.0),
+        (Lang::Vi, 18.0),
     ];
     for &(l, bound) in bounds {
         for mode in [Mode::Compatible, Mode::Improved] {

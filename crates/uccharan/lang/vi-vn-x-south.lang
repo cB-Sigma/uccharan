@@ -1,0 +1,80 @@
+# Vietnamese, Southern (Saigon) variety. espeak-ng voice "vi-vn-x-south".
+# Read after vi.lang: the Northern reading, then the Southern sounds
+# (Thompson, "Saigon Phonemics", Language 35, 1959; Wikipedia, "Vietnamese
+# phonology", Southern dialect): v d gi j-like ʝ, r ɣ in the voice (ɹ in
+# improved mode), tr retroflex ʈ, final n t after most vowels ŋ k, i ê
+# before n nh ch central, ơi ôi ay au as the voice says them, h before uô
+silent; numbers with
+# lẻ and ngàn (lang/numbers/vi-south.txt); in improved mode the Southern
+# tones (Wikipedia, "Vietnamese phonology"): ngang ˧, huyền ˨˩, sắc ˧˥, hỏi
+# and ngã ˨˩˦, nặng ˨˩˨. A first version: checked against the voice on the
+# Northern development sentences only.
+
+[meta]
+tag = vi-vn-x-south
+
+[classes]
+T = ⁰ 2 ɜ 4 5 6
+
+[post.2]
+# Initials.
+v -> ʝ / # _
+ȥ -> ʝ
+ʐ -> ʁ / # _
+tʃ -> c
+ʧ -> ʈ
+# h before uô is not said (huống wo).
+huə -> wo / # _
+# nh after a is n with the level tone (thanh tˈe-n, thành tˈe-2ɲ).
+ɲ -> n / e - ⁰ _ #
+# Finals: n and t after the vowel are ŋ and k (kh in the voice's
+# notation).
+n -> ŋ / _ #
+t̪ -> ƙ / _ #
+# i before n nh ch, ê before n nh ch: central (in əŋ, inh əɲ, ên əːŋ).
+i -> i / w ˈ _ | w ˌ _
+i -> ə / _ {T} n # | _ {T} ɲ # | _ {T} c #
+e -> əː / _ {T} n # | _ {T} ɲ # | _ {T} c #
+# u is u- in the voice before a tone (not in uə, uj).
+u -> u / _ {T} j
+u -> u- / _ {T}
+[post.compat.2]
+ʈ -> c
+ƙ -> kh
+ʁ -> ɣ
+# The voice's ay au (aːɪ aːʊ) and ơi ôi (ə- ɔ-), the tone after them.
+aj -> aːɪ
+a2j -> aːɪ2
+aɜj -> aːɪɜ
+a4j -> aːɪ4
+a5j -> aːɪ5
+a6j -> aːɪ6
+aw -> aːʊ
+a2w -> aːʊ2
+aɜw -> aːʊɜ
+a4w -> aːʊ4
+a5w -> aːʊ5
+a6w -> aːʊ6
+əːj -> ə-
+əː2j -> ə-2
+əːɜj -> ə-ɜ
+əː4j -> ə-4
+əː5j -> ə-5
+əː6j -> ə-6
+oj -> ɔ-
+o2j -> ɔ-2
+oɜj -> ɔ-ɜ
+o4j -> ɔ-4
+o5j -> ɔ-5
+o6j -> ɔ-6
+
+[post.improved.2]
+# Improved mode: the Southern values without the voice's notation.
+ʝ -> j
+ʁ -> ɹ
+ƙ -> k
+u- -> u
+˨˦ -> ˧˥
+˧˩˨ -> ˨˩˦
+˧ˀ˥ -> ˨˩˦
+˨˩ʔ -> ˨˩˨

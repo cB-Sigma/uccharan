@@ -80,6 +80,8 @@ const GROUPS = [
   ["Southeast Asian", [
     ["id", "Indonesian · Bahasa Indonesia", ["Harganya Rp 15.000 pada tanggal 17/08/2024 pukul 10.30."]],
     ["ms", "Malay · Bahasa Melayu", ["Harganya RM12.50 pada 31/08/2024, pukul 10.30 pagi."]],
+    ["vi", "Vietnamese · Tiếng Việt", ["Xin chào, bạn có khỏe không? Tôi mua 2 cái bánh mì giá 25.000 đồng."]],
+    ["vi-vn-x-south", "Vietnamese (Southern)", ["Xin chào, bạn có khỏe không? Tôi mua 2 cái bánh mì giá 25.000 đồng."]],
   ]],
   ["African", [
     ["sw", "Swahili · Kiswahili", ["Mkutano utaanza saa 9:30 tarehe 17/08/2024; tiketi ni KSh 1,500."]],

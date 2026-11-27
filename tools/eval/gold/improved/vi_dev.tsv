@@ -1,0 +1,56 @@
+# Vietnamese (Northern standard, Hanoi): improved-mode gold set, dev split.
+# Written by hand before any improved-mode work on the language was measured on
+# it; the dev/test split was fixed when the file was written. Test rows are
+# scored once per change of the language and never used to adjust rules.
+# Sources (standard descriptions; no phonemizer): Kirby (2011), "Vietnamese (Hanoi
+#   Vietnamese)", Journal of the International Phonetic Association 41(3); Thompson,
+#   A Vietnamese Grammar (1965), ch. 2-3; Wikipedia, Help:IPA/Vietnamese.
+# Notation: ɓ ɗ implosive; tʰ for th; c for ch and tr; z for d gi r; s for s x; ɨ for ư;
+# ə short (â), əː (ơ), a short (ă), aː (a); diphthongs iə ɨə uə; final c and the
+# velar k, ch c; anh ach with ɛ (Thompson); tones written after the nucleus as Chao
+# tone letters: ngang ˧, huyền ˨˩, sắc ˨˦, hỏi ˧˩˨, ngã ˧ˀ˥, nặng ˨˩ʔ.
+# check=ipa: segments must equal one expected form after notational
+# normalisation (stress marks, tie bars, non-syllabic and syllabic marks
+# removed; a long consonant written with ː counts as double); the primary
+# stress must fall on the same vowel. Alternatives are separated by |.
+# id	word	expected
+vi-d01	tiếng	tˈiə˨˦ŋ
+vi-d02	việt	vˈiə˨˩ʔt
+vi-d03	người	ŋˈɨə˨˩j
+vi-d04	nước	nˈɨə˨˦k
+vi-d05	nhà	ɲˈaː˨˩
+vi-d06	cá	kˈaː˨˦
+vi-d07	mẹ	mˈɛ˨˩ʔ
+vi-d08	bố	ɓˈo˨˦
+vi-d09	đi	ɗˈi˧
+vi-d10	thương	tʰˈɨə˧ŋ
+vi-d11	trường	cˈɨə˨˩ŋ
+vi-d12	chợ	cˈəː˨˩ʔ
+vi-d13	khó	xˈɔ˨˦
+vi-d14	gió	zˈɔ˨˦
+vi-d15	rồi	zˈo˨˩j
+vi-d16	da	zˈaː˧
+vi-d17	xa	sˈaː˧
+vi-d18	phở	fˈəː˧˩˨
+vi-d19	ngã	ŋˈaː˧ˀ˥
+vi-d20	nghĩ	ŋˈi˧ˀ˥
+vi-d21	nhỏ	ɲˈɔ˧˩˨
+vi-d22	quê	kwˈe˧
+vi-d23	hoa	hwˈaː˧
+vi-d24	khuya	xwˈiə˧
+vi-d25	chuyện	cwˈiə˨˩ʔn
+vi-d26	ăn	ˈa˧n
+vi-d27	ân	ˈə˧n
+vi-d28	mây	mˈə˧j
+vi-d29	tay	tˈa˧j
+vi-d30	hai	hˈaː˧j
+vi-d31	sáu	sˈa˨˦w
+vi-d32	cao	kˈaː˧w
+vi-d33	kêu	kˈe˧w
+vi-d34	lửa	lˈɨə˧˩˨
+vi-d35	sách	sˈɛ˨˦c
+vi-d36	anh	ˈɛ˧ɲ
+vi-d37	học	hˈɔ˨˩ʔk
+vi-d38	đúng	ɗˈu˨˦ŋ
+vi-d39	bắc	ɓˈa˨˦k
+vi-d40	gì	zˈi˨˩

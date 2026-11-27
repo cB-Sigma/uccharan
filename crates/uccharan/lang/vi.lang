@@ -1,0 +1,462 @@
+# Vietnamese (Northern standard, Hanoi). espeak-ng voice "vi". Written for
+# uccharan from descriptions of the language, not from any other
+# phonemiser's rules: Kirby, "Vietnamese (Hanoi Vietnamese)" (Journal of the
+# International Phonetic Association 41(3), 2011); Thompson, "A Vietnamese
+# Grammar" (1965), ch. 2-3; the Wikipedia pages "Help:IPA/Vietnamese" and
+# "Vietnamese phonology". Number words: Thompson §7.4 and Unicode CLDR
+# (common/rbnf/vi.xml).
+#
+# A written word is one syllable: an initial consonant (b c ch d đ g gh gi h
+# k kh l m n ng ngh nh p ph qu r s t th tr v x), a medial w (o before a ă e,
+# u before y ê ơ â, the u of qu), a nucleus (a ă â e ê i y o ô ơ u ư, the
+# diphthongs iê yê ia, uô ua, ươ ưa), a final (c ch m n ng nh p t, or the
+# glides i y o u) and one of six tones, written as a mark on the nucleus.
+# The engine takes the tone mark off before the letter rules and writes
+# the tone after the nucleus (`tones =`), as the reference voice does.
+
+[meta]
+tag = vi
+vowels = a e i o u y ɔ ɛ ə ɪ
+stress = initial
+secondary = none
+letter-names = yes
+# A word that is not a Vietnamese syllable (names and words of other
+# languages: Pakistan, Internet) is read by English, as the voice does.
+native-onsets = b c ch d đ g gh gi h k kh l m n ng ngh nh p ph qu r s t th tr v x
+native-codas = c ch m n ng nh p t
+spell-vowels = aăâeêioôơuưyáàảãạắằẳẵặấầẩẫậéèẻẽẹếềểễệíìỉĩịóòỏõọốồổỗộớờởỡợúùủũụứừửữựýỳỷỹỵ
+# Tone symbols, in the order ngang (no mark), huyền, sắc, hỏi, ngã, nặng.
+tones = ⁰ 2 ɜ 4 5 6
+# Number words: compatible mode says the voice's (`[numbers]`), improved
+# and normalise-only mode the rules of lang/numbers/vi.txt (linh, nghìn,
+# mốt, tư, lăm, không trăm).
+number-rules = yes
+number-join = keep
+
+[classes]
+LV = a ă â e ê i o ô ơ u ư y
+LC = b c d đ g h k l m n p q r s t v x
+
+[pre]
+# Initial consonants.
+ngh -> ŋ / # _
+ng -> ŋ / # _
+nh -> ɲ / # _
+gh -> ɣ / # _
+# d gi r are z (ȥ ʐ until the mode's rules: the Southern variant reads
+# them apart); tr is tʃ like ch (ʧ until then).
+gi -> ȥi / # _ {LC} | # _ #
+# gi before iê: the i is the diphthong's (giếng z iɛ ŋ).
+giê -> ȥiɛ / # _
+gi -> ȥ / # _ {LV}
+ch -> tʃ / # _
+tr -> ʧ / # _
+th -> t / # _
+kh -> x / # _
+ph -> f / # _
+quô -> kuə / # _
+qu -> kw / # _
+d -> ȥ / # _
+đ -> ɗ
+r -> ʐ / # _
+x -> s
+s -> s
+v -> v
+b -> b
+c -> k / # _
+k -> k
+g -> ɣ / # _
+h -> h / # _
+l -> l
+m -> m
+n -> n / # _
+p -> p / # _
+t -> t̪ / # _
+# Rhymes with a medial w.
+oanh -> we-ɲ
+oach -> we-c
+oai -> waːj
+oay -> waj
+oao -> waːw
+oeo -> wɛw
+oa -> waː
+oă -> wa
+oe -> wɛ
+uyê -> wiɛ
+uya -> wiə
+uynh -> wiɲ
+uych -> wic
+uyu -> wiw
+uy -> wi
+uâ -> wə
+uê -> we
+uơ -> wəː
+# Diphthongs (iê yê ia, uô ua, ươ ưa) and their glides.
+iêu -> iɛw
+yêu -> iɛw
+uôi -> uəj
+ươi -> yəj
+ươu -> yəw
+iê -> iɛ
+yê -> iɛ
+ia -> iə / _ #
+uô -> uə
+ua -> uə / _ #
+ươ -> yə
+ưa -> yə / _ #
+# Rhymes with a final glide.
+ay -> aj
+ây -> əɪ
+ai -> aːj
+ao -> aːw
+au -> aw
+âu -> əw
+eo -> ɛw
+êu -> ew
+iu -> iw
+ưu -> iw
+oi -> ɔj
+ôi -> oj
+ơi -> əːj
+ui -> uj
+ưi -> yj
+# The mark of number words.
+\# -> 0
+# a before nh ch is the front vowel of the reference voice (e-); ê i
+# before them as usual.
+anh -> e-ɲ
+ach -> e-c
+# Single vowels.
+a -> aː
+ă -> a
+â -> ə
+e -> ɛ
+ê -> e
+i -> i
+y -> i
+o -> ɔ
+ô -> o
+ơ -> əː
+u -> u
+ư -> y
+# Final consonants.
+ng -> ŋ / _ #
+nh -> ɲ / _ #
+ch -> c / _ #
+# Final c: the voice says k after o ô and c elsewhere; improved mode k
+# (ƈ until then); ch is c.
+c -> ƈ / uô _ #
+c -> k / o _ # | ô _ #
+c -> ƈ / _ #
+t -> t̪ / _ #
+p -> p
+n -> n
+m -> m
+
+[post.compat]
+# Level tone (ngang) has no symbol, except in âu and êu, where the voice
+# writes 1.
+ə⁰w -> ə1w
+e⁰w -> e1w
+⁰ -> 0
+ƈ -> c
+ȥ -> z
+ʐ -> z / # _
+ʧ -> tʃ
+
+[post.improved]
+# Improved mode: Hanoi values after Kirby (2011): ư ɨ, iê iə, implosive
+# ɓ ɗ, aspirated tʰ for th, ch and tr merged as c, a final c as k; anh ach
+# with ɛ (Thompson); tones as Chao tone letters: ngang ˧, huyền ˨˩, sắc
+# ˨˦, hỏi ˧˩˨, ngã ˧ˀ˥, nặng ˨˩ʔ.
+ƈ -> k
+ȥ -> z
+ʐ -> z / # _
+ʧ -> c
+iɛ -> iə
+əɪ⁰ -> ə˧j
+əɪ2 -> ə˨˩j
+əɪɜ -> ə˨˦j
+əɪ4 -> ə˧˩˨j
+əɪ5 -> ə˧ˀ˥j
+əɪ6 -> ə˨˩ʔj
+⁰ -> ˧
+2 -> ˨˩
+ɜ -> ˨˦
+4 -> ˧˩˨
+5 -> ˧ˀ˥
+6 -> ˨˩ʔ
+y -> ɨ
+b -> ɓ
+t̪ -> t
+t -> tʰ
+tʃ -> c
+e- -> ɛ
+
+[spell]
+# Letter names of the Vietnamese alphabet (a, bê, xê, dê, đê, e, ê, ép,
+# giê, hát, i, gi, ca, e-lờ, em-mờ, en-nờ, o, ô, ơ, pê, quy, e-rờ, ét, tê,
+# u, ư, vê, vê kép, ích, i, dét), as the voice says them.
+a ˈaː
+ă ˈa
+â ˈə
+b bˈe
+c sˈe
+d dˈe
+đ dˈəː
+e ˈɛ
+ê ˈe
+f ˈɛɜp
+g ðˈe7
+h hˈaɜt
+i ˈi
+j ɡˈi
+k kˈaː
+l ˈɛləː2
+m ˈɛməː2
+n ˈɛnəː2
+o ˈɔ
+ô ˈo
+ơ ˈəː
+p pˈe
+q kwˈi
+r ˈɛʐəː2
+s ˈɛɜs
+t tˈe
+u ˈu
+ư ˈy
+v vˈe
+w vˈekˌɛɜp
+x ˈiɜc
+y ˈi
+z zˈɛɜt
+
+[unstressed]
+# Function words: conjunctions, prepositions, aspect and modal particles,
+# classifiers and quantifiers (Thompson ch. 11-14), said with less stress.
+và s s
+là s s
+của s s
+các s s
+những s s
+được s s
+không s s
+cho s s
+với s s
+để s s
+đã s s
+khi s s
+đến s s
+sẽ s s
+từ s s
+bị s s
+hoặc s s
+phải s s
+như s s
+nên s s
+vì s s
+nhưng s s
+mà s s
+nếu s s
+dù s s
+vẫn s s
+đang s s
+còn s s
+thì s s
+mọi s s
+con s s
+bởi s s
+tới s s
+chưa s s
+khoảng s s
+mỗi s s
+lúc s s
+cái s s
+chẳng s s
+
+[words]
+# The reference voice's number words (compatible mode).
+không# xˌo1ŋ
+một# mˈo6t̪
+mốt# mˈoɜt̪
+hai# hˈaːɪ
+ba# bˈaː
+bốn# bˈoɜn
+năm# nˈam
+sáu# sˈaʊɜ
+bảy# bˈaɪ4
+tám# t̪ˈaːɜm
+chín# tʃiɜn
+mười# mˈyə2j
+mươi# mˈyə7j
+lăm# lˈa7m
+trăm# tʃˈam
+linh# lˌiɲ
+nghìn# ŋˈaː2n
+triệu# tʃˈiə6w
+tỷ# t̪ˈi4
+phẩy# fˌəɪ4
+phần# fˈə2n
+trừ# tʃˈy2
+phầntrăm# fˈə2ntʃˈa7m
+¤đồng# ɗˈo2ŋ
+¤đô# ɗˈo
+¤euro# ɤˈyəː2
+
+[numbers]
+# Roman numerals: the voice spells them (thế kỷ XIX); improved mode reads
+# them as numbers.
+roman off
+# Compatible mode: the number words of the reference voice (one word for
+# 11-19 and for mươi with the units but mốt and lăm, ngàn for a thousand,
+# không trăm after it); improved and normalise-only mode: lang/numbers/vi.txt.
+decimal comma
+point phẩy#
+minus trừ#
+percent phầntrăm#
+glue-hundred yes
+zero-hundred không#+trăm#
+zero-hundred-exact yes
+hundred-units linh#
+scale1000000000 tỷ#
+scale1000000 triệu#
+scale1000 nghìn#
+scale100 trăm#
+0 không#
+1 một#
+2 hai#
+3 ba#
+4 bốn#
+5 năm#
+6 sáu#
+7 bảy#
+8 tám#
+9 chín#
+10 mười#
+11 mười#+một#
+12 mười#+hai#
+13 mười#+ba#
+14 mười#+bốn#
+15 mười#+năm#
+16 mười#+sáu#
+17 mười#+bảy#
+18 mười#+tám#
+19 mười#+chín#
+20 hai# mươi#
+21 hai# mươi# mốt#
+22 hai# mươi#+hai#
+23 hai# mươi#+ba#
+24 hai# mươi#+bốn#
+25 hai# mươi# lăm#
+26 hai# mươi#+sáu#
+27 hai# mươi#+bảy#
+28 hai# mươi#+tám#
+29 hai# mươi#+chín#
+30 ba# mươi#
+31 ba# mươi# mốt#
+32 ba# mươi#+hai#
+33 ba# mươi#+ba#
+34 ba# mươi#+bốn#
+35 ba# mươi# lăm#
+36 ba# mươi#+sáu#
+37 ba# mươi#+bảy#
+38 ba# mươi#+tám#
+39 ba# mươi#+chín#
+40 bốn# mươi#
+41 bốn# mươi# mốt#
+42 bốn# mươi#+hai#
+43 bốn# mươi#+ba#
+44 bốn# mươi#+bốn#
+45 bốn# mươi# lăm#
+46 bốn# mươi#+sáu#
+47 bốn# mươi#+bảy#
+48 bốn# mươi#+tám#
+49 bốn# mươi#+chín#
+50 năm# mươi#
+51 năm# mươi# mốt#
+52 năm# mươi#+hai#
+53 năm# mươi#+ba#
+54 năm# mươi#+bốn#
+55 năm# mươi# lăm#
+56 năm# mươi#+sáu#
+57 năm# mươi#+bảy#
+58 năm# mươi#+tám#
+59 năm# mươi#+chín#
+60 sáu# mươi#
+61 sáu# mươi# mốt#
+62 sáu# mươi#+hai#
+63 sáu# mươi#+ba#
+64 sáu# mươi#+bốn#
+65 sáu# mươi# lăm#
+66 sáu# mươi#+sáu#
+67 sáu# mươi#+bảy#
+68 sáu# mươi#+tám#
+69 sáu# mươi#+chín#
+70 bảy# mươi#
+71 bảy# mươi# mốt#
+72 bảy# mươi#+hai#
+73 bảy# mươi#+ba#
+74 bảy# mươi#+bốn#
+75 bảy# mươi# lăm#
+76 bảy# mươi#+sáu#
+77 bảy# mươi#+bảy#
+78 bảy# mươi#+tám#
+79 bảy# mươi#+chín#
+80 tám# mươi#
+81 tám# mươi# mốt#
+82 tám# mươi#+hai#
+83 tám# mươi#+ba#
+84 tám# mươi#+bốn#
+85 tám# mươi# lăm#
+86 tám# mươi#+sáu#
+87 tám# mươi#+bảy#
+88 tám# mươi#+tám#
+89 tám# mươi#+chín#
+90 chín# mươi#
+91 chín# mươi# mốt#
+92 chín# mươi#+hai#
+93 chín# mươi#+ba#
+94 chín# mươi#+bốn#
+95 chín# mươi# lăm#
+96 chín# mươi#+sáu#
+97 chín# mươi#+bảy#
+98 chín# mươi#+tám#
+99 chín# mươi#+chín#
+currency ₫ ¤đồng#
+currency $ ¤đô#
+currency € ¤euro#
+currency-plural $ đô la
+currency-singular $ đô la
+# Clock times (improved and normalise-only mode): 10:30, 10h30, 10 giờ 30.
+time h colon
+time-hour giờ giờ
+time-hour-always yes
+time-minute phút
+
+[numbers.written]
+*+ _
+
+[dates]
+# Dates written with digits: ngày (unless the text has it) D tháng M năm Y;
+# the months by their numbers (tháng tư for April).
+pattern ?ngày D tháng M năm Y
+month1 một
+month2 hai
+month3 ba
+month4 tư
+month5 năm
+month6 sáu
+month7 bảy
+month8 tám
+month9 chín
+month10 mười
+month11 mười một
+month12 mười hai
+
+[abbreviations]
+# Read in full in improved and normalise-only mode.
+VNĐ đồng
+VND đồng
+TP. thành phố
+TP.HCM Thành phố Hồ Chí Minh
+Tp. thành phố

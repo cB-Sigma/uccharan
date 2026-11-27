@@ -50,13 +50,13 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 # The word tables are packs; inside the repository they are read from the source tree.
 os.environ.setdefault("UCCHARAN_DATA_DIR", os.pathsep.join(str(ROOT / "crates" / d / "data") for d in ("uccharan", "uccharan-data")))
-VOICES = {"bho": "hi", "mai": "hi", "mag": "hi", "doi": "hi", "brx": "hi", "en-us": "en-us", "en-gb": "en-gb-x-rp", "hi": "hi", "bn": "bn", "mr": "mr", "te": "te", "ne": "ne", "kn": "kn", "ta": "ta", "ml": "ml", "as": "as", "gu": "gu", "pa": "pa", "or": "or", "kok": "kok", "si": "si", "sa": "hi", "ur": "ur", "sd": "sd", "fa": "fa", "es": "es", "da": "da", "nb": "nb", "fi": "fi", "hu": "hu", "ro": "ro", "ca": "ca", "sv": "sv", "cs": "cs", "tr": "tr", "pl": "pl", "pt": "pt", "pt-br": "pt-br", "it": "it", "fr": "fr", "de": "de", "nl": "nl", "fr-be": "fr-be", "fr-ch": "fr-ch", "ar": "ar", "el": "el", "id": "id", "ms": "ms", "sw": "sw", "ru": "ru"}
+VOICES = {"bho": "hi", "mai": "hi", "mag": "hi", "doi": "hi", "brx": "hi", "en-us": "en-us", "en-gb": "en-gb-x-rp", "hi": "hi", "bn": "bn", "mr": "mr", "te": "te", "ne": "ne", "kn": "kn", "ta": "ta", "ml": "ml", "as": "as", "gu": "gu", "pa": "pa", "or": "or", "kok": "kok", "si": "si", "sa": "hi", "ur": "ur", "sd": "sd", "fa": "fa", "es": "es", "da": "da", "nb": "nb", "fi": "fi", "hu": "hu", "ro": "ro", "ca": "ca", "sv": "sv", "cs": "cs", "tr": "tr", "pl": "pl", "pt": "pt", "pt-br": "pt-br", "it": "it", "fr": "fr", "de": "de", "nl": "nl", "fr-be": "fr-be", "fr-ch": "fr-ch", "ar": "ar", "el": "el", "id": "id", "ms": "ms", "sw": "sw", "ru": "ru", "vi": "vi", "vi-vn-x-south": "vi-vn-x-south"}
 FLAGS = 4 | 16  # reference-style number reading, no punctuation: same output shape as the reference call
 
 
 def sentences(lang: str, limit: int, part: str = "heldout") -> list[str]:
     # The Belgian and Swiss French voices read the French sentences.
-    base = "en" if lang.startswith("en") else "fr" if lang.startswith("fr") else lang
+    base = "en" if lang.startswith("en") else "fr" if lang.startswith("fr") else "vi" if lang.startswith("vi") else lang
     name = f"{base}_{part}.tsv"
     rows = [line.split("\t", 1)[1] for line in (ROOT / "tools/eval/data" / name).read_text(encoding="utf-8").splitlines() if "\t" in line]
     return rows[:limit] if limit else rows

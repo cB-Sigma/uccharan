@@ -498,6 +498,15 @@ pub struct Numbers {
     /// a scale word (gender agreement: Greek "τρεις χιλιάδες"); a FROM
     /// written `*ending` replaces the end of a word.
     count_forms: Vec<(u64, String, String)>,
+    /// `zero-hundred không trăm`: words said after a thousand or a higher
+    /// scale word when the rest has no hundreds (Vietnamese "một nghìn
+    /// không trăm linh năm"); `zero-hundred-exact yes`: also when there is
+    /// no rest (the reference voice's "một ngàn không trăm").
+    zero_hundred: Vec<String>,
+    zero_hundred_exact: bool,
+    /// `hundred-units linh`: a word between a hundred (or `zero-hundred`)
+    /// and a rest from 1 to 9 ("một trăm linh năm").
+    hundred_units: Vec<String>,
     /// `[abbreviations]` lines `κ.λπ. και λοιπά`: abbreviations read in
     /// full in improved and normalise-only mode (keys in lower case,
     /// without a final full stop).
@@ -711,6 +720,9 @@ impl Numbers {
                     }
                 }
                 "cents-and" => n.money.cents_and = words,
+                "zero-hundred" => n.zero_hundred = words,
+                "zero-hundred-exact" => n.zero_hundred_exact = v.trim() == "yes",
+                "hundred-units" => n.hundred_units = words,
                 "cents-word" => {
                     if let [sign, one, more] = words.as_slice() {
                         if let Some(c) = n.sign_of(sign) {
@@ -1346,6 +1358,21 @@ impl Numbers {
                         Some(m) => out.push((m.clone(), glue)),
                         None => out.push((if r > 0 { word_more } else { word }.clone(), glue)),
                     }
+                }
+                let empty = |out: &mut Vec<(String, bool)>| {
+                    out.extend(self.zero_hundred.iter().map(|w| (w.clone(), false)));
+                };
+                if r == 0 && *val >= 1000 && self.zero_hundred_exact {
+                    empty(out);
+                }
+                if r > 0 && r < 100 && *val >= 1000 {
+                    empty(out);
+                }
+                if r > 0
+                    && r < 10
+                    && (*val == 100 || (*val >= 1000 && !self.zero_hundred.is_empty()))
+                {
+                    out.extend(self.hundred_units.iter().map(|w| (w.clone(), false)));
                 }
                 if r > 0 {
                     if let (Some(and), true) = (&self.and_small, *val >= 1000 && r < 100) {

@@ -204,9 +204,9 @@ languages! {
     /// Danish (espeak voice `da`).
     Da "da" ["da-dk", "dan", "danish"] Latin, Some(include_str!("../lang/da.lang"));
     /// French as spoken in Belgium (espeak voice `fr-be`; read with the French word table).
-    FrBe "fr-be" ["fr-be-x-be"] Latin, Some(concat!(include_str!("../lang/fr.lang"), "\n", include_str!("../lang/fr-be.lang")));
+    FrBe "fr-be" ["fr-be-x-be"] Latin, Some(include_str!("../lang/fr-be.lang"));
     /// French as spoken in Switzerland (espeak voice `fr-ch`; read with the French word table).
-    FrCh "fr-ch" ["fr-ch-x-ch"] Latin, Some(concat!(include_str!("../lang/fr.lang"), "\n", include_str!("../lang/fr-ch.lang")));
+    FrCh "fr-ch" ["fr-ch-x-ch"] Latin, Some(include_str!("../lang/fr-ch.lang"));
     /// Modern Greek in the Greek alphabet (espeak voice `el`).
     El "el" ["el-gr", "ell", "gre", "greek"] Greek, Some(include_str!("../lang/el.lang"));
     /// Indonesian (espeak voice `id`).
@@ -220,6 +220,11 @@ languages! {
     /// Modern Standard Arabic (espeak voice `ar`), with or without its
     /// short-vowel marks (see [`ar`]).
     Ar "ar" ["ara", "arb", "ar-sa", "arabic"] Brahmic(0x0600), None;
+    /// Vietnamese, Northern (Hanoi) standard (espeak voice `vi`).
+    Vi "vi" ["vi-vn", "vie", "vietnamese"] Latin, Some(include_str!("../lang/vi.lang"));
+    /// Vietnamese, Southern (Saigon) variety (espeak voice `vi-vn-x-south`;
+    /// read with the Vietnamese rules and its own).
+    ViSouth "vi-vn-x-south" ["vi-south", "vi-x-south"] Latin, Some(include_str!("../lang/vi-vn-x-south.lang"));
 }
 
 impl Lang {
@@ -321,9 +326,29 @@ impl Lang {
         }
         let text = self.file()?;
         Some(CELLS[self.index()].get_or_init(|| {
+            // An accent's file is read after its base language's (the base
+            // text is kept once in the library).
+            let full;
+            let text = match self.base_file() {
+                Some(base) => {
+                    full = format!("{base}\n{text}");
+                    full.as_str()
+                }
+                None => text,
+            };
             latin::Latin::from_text(text)
                 .unwrap_or_else(|e| panic!("lang/{}.lang: {e}", self.tag()))
         }))
+    }
+
+    /// The language file an accent's own file is read after (Belgian and
+    /// Swiss French after French, Southern Vietnamese after Vietnamese).
+    fn base_file(self) -> Option<&'static str> {
+        match self {
+            Lang::FrBe | Lang::FrCh => Lang::Fr.file(),
+            Lang::ViSouth => Lang::Vi.file(),
+            _ => None,
+        }
     }
 
     fn index(self) -> usize {
@@ -1073,7 +1098,12 @@ impl Phonemizer {
                         continue;
                     }
                     items.extend(gnorm::expand(
-                        chunk, &l.numbers, false, compat, !compat, prev,
+                        chunk,
+                        l.numbers_for(compat),
+                        false,
+                        compat,
+                        !compat,
+                        prev,
                     ));
                 } else if let Some(g) = generic {
                     let written = !compat && g.improved_written_numbers;
@@ -1175,7 +1205,11 @@ impl Phonemizer {
                 .find(|s| !matches!(s, text::Script::Digit | text::Script::Other))
                 .unwrap_or(text::Script::Latin);
             if script == opt.lang.script() {
-                opt.lang
+                // Foreign words in Vietnamese text are read by English.
+                match opt.lang.latin() {
+                    Some(l) if !it.generated && l.is_foreign(&it.text) => opt.embedded_english,
+                    _ => opt.lang,
+                }
             } else if script == text::Script::Latin {
                 if opt.lang.is_english() {
                     opt.lang

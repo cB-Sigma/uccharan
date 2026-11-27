@@ -185,3 +185,10 @@ test("Swahili: syllabic m, Swahili time, shillings before the amount", async () 
   assert.equal((await uccharan.normalize("9:30", { lang: "sw" })).text, "saa tatu na nusu");
   assert.equal((await uccharan.normalize("KSh 1,500", { lang: "sw" })).text, "shilingi elfu moja mia tano");
 });
+
+test("Vietnamese: tones, Northern and Southern number words", async () => {
+  assert.ok(uccharan.LANGUAGES.includes("vi"));
+  assert.equal(await uccharan.phonemize("Tiếng Việt có sáu thanh điệu.", { lang: "vi" }), "t̪ˈiɛɜŋ vˈiɛ6t̪ kˈɔɜ sˈaɜw tˈe-ɲ ɗˈiɛ6w.");
+  assert.equal((await uccharan.normalize("Tôi có 21 cuốn sách.", { lang: "vi" })).text, "Tôi có hai mươi mốt cuốn sách.");
+  assert.equal((await uccharan.normalize("105", { lang: "vi-vn-x-south" })).text, "một trăm lẻ năm");
+});

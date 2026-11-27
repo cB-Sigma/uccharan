@@ -1,0 +1,43 @@
+# Number words of 'vi-vn-x-south' (Southern): the rule sets of Unicode CLDR
+# common/rbnf/vi.xml (Unicode License v3, see NOTICE), with lẻ for a zero
+# tens digit, ngàn for a thousand, mốt, tư and lăm after the tens, lăm after
+# mười, and không trăm for an empty hundreds place after ngàn, triệu and
+# tỷ (Thompson, A Vietnamese Grammar, 1965, §7.4).
+point: phẩy
+minus: âm
+percent: phần trăm
+%spellout-numbering:
+0: =%spellout-cardinal=;
+%%teen:
+0: =%spellout-cardinal=;
+5: lăm;
+6: =%spellout-cardinal=;
+%%x-ty:
+0: =%spellout-cardinal=;
+1: mốt;
+2: =%%teen=;
+4: tư;
+5: =%%teen=;
+%%after-hundred:
+0: lẻ =%spellout-cardinal=;
+10: =%spellout-cardinal=;
+%%after-thousand-or-more:
+0: không trăm =%%after-hundred=;
+100: =%spellout-cardinal=;
+%spellout-cardinal:
+0: không;
+1: một;
+2: hai;
+3: ba;
+4: bốn;
+5: năm;
+6: sáu;
+7: bảy;
+8: tám;
+9: chín;
+10: mười[ >%%teen>];
+20: << mươi[ >%%x-ty>];
+100: << trăm[ >%%after-hundred>];
+1000: << ngàn[ >%%after-thousand-or-more>];
+1000000: << triệu[ >%%after-thousand-or-more>];
+1000000000: << tỷ[ >%%after-thousand-or-more>];

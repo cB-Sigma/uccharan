@@ -60,7 +60,7 @@ FLORES = {"bn": "ben_Beng", "mr": "mar_Deva", "ne": "npi_Deva", "gu": "guj_Gujr"
           "sd": "snd_Arab", "si": "sin_Sinh", "es": "spa_Latn", "fr": "fra_Latn", "de": "deu_Latn", "it": "ita_Latn",
           "pt": "por_Latn", "nl": "nld_Latn", "pl": "pol_Latn", "ru": "rus_Cyrl", "tr": "tur_Latn", "sa": "san_Deva",
           "mai": "mai_Deva", "bho": "bho_Deva", "mag": "mag_Deva", "el": "ell_Grek", "fa": "pes_Arab",
-          "id": "ind_Latn", "ms": "zsm_Latn", "sw": "swh_Latn"}
+          "id": "ind_Latn", "ms": "zsm_Latn", "sw": "swh_Latn", "vi": "vie_Latn"}
 
 # Languages with enough Tatoeba sentences that also get a second held-out set
 # of news text with numbers and names, ``<lang>_flores.tsv``, from the
@@ -143,6 +143,8 @@ LANGS: dict[str, tuple[str, str, str]] = {
     # Arabic (Modern Standard): Tatoeba sentences as written, mostly without
     # short-vowel marks (the fully marked sets come from build_ar_sets.py).
     "ar": ("ara", "ar", r"[؀-ۿ]"),
+    # Vietnamese: Latin letters with the Vietnamese vowels and tone marks.
+    "vi": ("vie", "vi", r"[a-zàáâãèéêìíòóôõùúýăđĩũơưạ-ỹ]"),
 }
 
 
