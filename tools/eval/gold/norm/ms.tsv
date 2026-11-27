@@ -1,0 +1,32 @@
+# Malay (Malaysia): written by hand before the Malay normaliser was written; split fixed then.
+# split	class	input	expected	options
+dev	cardinal	25	dua puluh lima	
+heldout	cardinal	11	sebelas	
+dev	cardinal	100	seratus	
+heldout	cardinal	1,000	seribu	
+dev	cardinal	2024	dua ribu dua puluh empat	
+heldout	cardinal	2,400	dua ribu empat ratus	
+dev	cardinal	15,000	lima belas ribu	
+heldout	cardinal	1,000,000	satu juta || sejuta	
+dev	cardinal	3,000,000,000	tiga bilion	
+heldout	decimal	3.5	tiga perpuluhan lima	
+dev	decimal	0.25	kosong perpuluhan dua lima || sifar perpuluhan dua lima	
+heldout	percent	25%	dua puluh lima peratus	
+dev	money	RM 50	lima puluh ringgit	
+heldout	money	RM12.50	dua belas ringgit lima puluh sen || dua belas ringgit lima puluh	
+dev	money	RM 1,000	seribu ringgit	
+heldout	ordinal	ke-3	ketiga	
+dev	ordinal	ke-1	pertama || kesatu	
+heldout	ordinal	abad ke-21	abad kedua puluh satu	
+dev	date	31/08/1957	tiga puluh satu Ogos seribu sembilan ratus lima puluh tujuh	
+heldout	date	16/09/1963	enam belas September seribu sembilan ratus enam puluh tiga	
+dev	time	pukul 10.30	pukul sepuluh tiga puluh	
+heldout	time	08:45	lapan empat puluh lima	
+dev	abbreviation	dll.	dan lain-lain	
+heldout	abbreviation	dsb.	dan sebagainya	
+dev	measure	5 km	lima kilometer	
+heldout	cardinal	0	kosong || sifar	
+dev	year	tahun 1957	tahun seribu sembilan ratus lima puluh tujuh	
+heldout	abbreviation	En. Ali	Encik Ali	
+dev	abbreviation	Dr. Ali	Doktor Ali	
+heldout	abbreviation	Sdn. Bhd.	Sendirian Berhad	

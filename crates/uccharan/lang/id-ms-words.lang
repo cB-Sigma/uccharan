@@ -1,7 +1,7 @@
 # Indonesian and Malay words whose e is the mid vowel é (taling) rather than
 # the schwa (pepet), which the spelling does not tell apart. Read by id.lang
-# (`[respell]`: the word as if written with é; also inside the affixes the
-# file lists, e.g. mejanya, kedesaan). Written for uccharan from
+# and ms.lang (`[respell]`: the word as if written with é; also inside the
+# affixes those files list, e.g. mejanya, kedesaan). Written for uccharan from
 # the pronunciations given in general descriptions and learners' references of
 # the two languages (Sneddon et al. 2010; Wikipedia "Help:IPA/Malay"), not from
 # any dictionary file or phonemiser. Apache-2.0, like the rest of uccharan.
@@ -216,6 +216,7 @@ sel sél
 selekeh selékéh
 sember sémbér
 semen sémén
+sen sén
 senat sénat
 sendok séndok
 senen sénén

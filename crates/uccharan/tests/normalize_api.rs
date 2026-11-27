@@ -697,6 +697,35 @@ fn indonesian_forms() {
     assert_eq!(n.spans[0].kind, SpanKind::Money);
 }
 
+/// Malay: the decimal point and the comma between groups, ringgit and sen,
+/// lapan, kosong, Malaysian month names.
+#[test]
+fn malay_forms() {
+    for (t, want) in [
+        (
+            "Saya ada 2,400 buku.",
+            "Saya ada dua ribu empat ratus buku.",
+        ),
+        ("3.5", "tiga perpuluhan lima"),
+        ("RM 50", "lima puluh ringgit"),
+        ("RM12.50", "dua belas ringgit lima puluh sen"),
+        ("8", "lapan"),
+        ("0", "kosong"),
+        (
+            "31/08/1957",
+            "tiga puluh satu Ogos seribu sembilan ratus lima puluh tujuh",
+        ),
+        ("pukul 10.30", "pukul sepuluh tiga puluh"),
+        ("ke-21", "kedua puluh satu"),
+        ("En. Ali", "Encik Ali"),
+        ("25%", "dua puluh lima peratus"),
+    ] {
+        let n = norm(t, Lang::Ms);
+        check(t, &n);
+        assert_eq!(n.text, want, "{t}");
+    }
+}
+
 /// Numbers written in groups of three digits, decimals, percentages and
 /// currency signs, as the phonemiser reads them in each mode.
 #[test]
@@ -834,6 +863,7 @@ fn latin_numbers_round_trip() {
         (Lang::Da, 32.0),
         (Lang::El, 14.0),
         (Lang::Id, 3.5),
+        (Lang::Ms, 1.0),
     ];
     for &(l, bound) in bounds {
         for mode in [Mode::Compatible, Mode::Improved] {

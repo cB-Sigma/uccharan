@@ -168,6 +168,12 @@ Number spans carry `value` (the digits read).
   πέντε; *10.30* after *στις*); common abbreviations in full (*κ.λπ.* και λοιπά, *π.χ.* για
   παράδειγμα, *δηλ.* δηλαδή, *μ.Χ.*, *π.μ.*, *τηλ.*, *κ.* κύριος). Gold set:
   `tools/eval/gold/norm/el.tsv`.
+- **Malay** (ms): as Indonesian with Malaysian conventions: the full stop is the decimal sign
+  and the comma groups thousands (*2,400* dua ribu empat ratus, *3.5* tiga perpuluhan lima),
+  *lapan*, *kosong*, *bilion*, `%` *peratus*, `RM` or `MYR` before an amount said as *ringgit*
+  after it with *sen* for the cents (*RM12.50* dua belas ringgit lima puluh sen), clock times
+  *10:30* and *10.30* after *pukul* or *jam*, Malaysian month names (*Ogos*, *Disember*), and
+  abbreviations (*En.* Encik, *Pn.* Puan, *Sdn. Bhd.*, *dll.*, *yg*, *dgn*, *km*).
 - **Indonesian** (id): numbers with the decimal comma and the full stop between groups
   (*1.500* seribu lima ratus, *3,5* tiga koma lima, *1.000.000* sejuta), money written with
   `Rp` or `IDR` before the amount (also `Rp15.000,-`) said as *lima belas ribu rupiah*, ordinals

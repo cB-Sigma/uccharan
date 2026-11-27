@@ -61,6 +61,7 @@ IMPROVED = [
     ("pt", "Portuguese (Portugal)"),
     ("el", "Greek"),
     ("id", "Indonesian"),
+    ("ms", "Malay"),
 ]
 SYSTEMS = ["reference", "uccharan-compatible", "uccharan-default", "uccharan-improved", "uccharan-improved+wikipron"]
 PACKS = ROOT / "data" / "packs"

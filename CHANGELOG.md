@@ -66,6 +66,16 @@ All notable changes are listed here. The format follows
   *WIB*). Held-out FLORES-200 against espeak-ng 1.51: PER 0.83 % (0.55 % without digits);
   improved-mode test words 30 of 30; normalise-only held-out rows 19 of 19; 2.0× espeak-ng's
   speed on one thread.
+- **Malay** (`ms`, also `ms-my`, `msa`, `zsm`, `may`, `malay`; espeak voice `ms`; no open voice is
+  trained on it yet). Shares Indonesian's rules and its é word list (`lang/ms.lang` holds what
+  differs): word-final a as ə, i and u in a closed last syllable as e and o, final k as ʔ;
+  *lapan*, *kosong*, *bilion*; the decimal point and the comma between groups of thousands
+  (*2,400* dua ribu empat ratus, which the reference voice misreads as a decimal); *peratus*;
+  `RM12.50` as *dua belas ringgit lima puluh sen*; Malaysian month names; *En.*, *Pn.*,
+  *Sdn. Bhd.*. Compatible mode follows espeak-ng's `ms` voice (a stressable schwa for e, ə for
+  the a of a stem before -kan, -lah, -nya, -pun). Held-out FLORES-200 against espeak-ng 1.51:
+  PER 2.97 % (2.09 % without digits); improved-mode test words 30 of 30; normalise-only held-out
+  rows 15 of 15; 1.8× espeak-ng's speed on one thread.
 - Language files (Latin script): `[letters.compat]` and `[letters.improved]` letter rules for one
   mode, before `[pre]`; `[respell]` word lists (also inside the affixes of `respell-prefixes` and
   `respell-suffixes`); the full stop of an `[abbreviations]` entry no longer ends the sentence;

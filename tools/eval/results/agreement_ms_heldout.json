@@ -1,0 +1,243 @@
+{
+ "language": "ms",
+ "reference": "espeak-ng 1.51 voice ms (library API)",
+ "set": "heldout",
+ "sentence_level": {
+  "sentences": 1012,
+  "reference_symbols": 168051,
+  "per": 0.029740971490797435,
+  "per_without_stress": 0.028838378690585396,
+  "exact_sentence": 0.1541501976284585,
+  "exact_sentence_without_stress": 0.17588932806324112,
+  "piper_shape_per": 0.02946997504037586,
+  "piper_shape_exact_sentence": 0.1541501976284585,
+  "word_count_mismatch_sentences": 206,
+  "errors_by_class": {
+   "vowel": {
+    "count": 2171,
+    "share": 0.4343737494997999,
+    "per_contribution": 0.012918697300224337
+   },
+   "consonant": {
+    "count": 1434,
+    "share": 0.28691476590636256,
+    "per_contribution": 0.008533123873109949
+   },
+   "stress": {
+    "count": 761,
+    "share": 0.1522609043617447,
+    "per_contribution": 0.0045283872157856845
+   },
+   "other": {
+    "count": 298,
+    "share": 0.05962384953981593,
+    "per_contribution": 0.0017732712093352612
+   },
+   "word-boundary": {
+    "count": 198,
+    "share": 0.03961584633853541,
+    "per_contribution": 0.0011782137565381939
+   },
+   "length": {
+    "count": 136,
+    "share": 0.027210884353741496,
+    "per_contribution": 0.0008092781358040119
+   }
+  },
+  "top_confusions": [
+   {
+    "edit": "ɛ→ə",
+    "count": 625
+   },
+   {
+    "edit": "e→ə",
+    "count": 306
+   },
+   {
+    "edit": "ˈ→∅",
+    "count": 213
+   },
+   {
+    "edit": "∅→ɾ",
+    "count": 186
+   },
+   {
+    "edit": "ɹ→r",
+    "count": 167
+   },
+   {
+    "edit": "ɾ→∅",
+    "count": 150
+   },
+   {
+    "edit": "∅→ˈ",
+    "count": 139
+   },
+   {
+    "edit": "ː→∅",
+    "count": 136
+   },
+   {
+    "edit": "∅→ˌ",
+    "count": 121
+   },
+   {
+    "edit": "∅→ ",
+    "count": 115
+   },
+   {
+    "edit": "ə→ɛ",
+    "count": 112
+   },
+   {
+    "edit": "o→∅",
+    "count": 105
+   },
+   {
+    "edit": " →∅",
+    "count": 83
+   },
+   {
+    "edit": "∅→h",
+    "count": 78
+   },
+   {
+    "edit": "i→e",
+    "count": 74
+   },
+   {
+    "edit": "o→u",
+    "count": 62
+   },
+   {
+    "edit": "k→ʔ",
+    "count": 58
+   },
+   {
+    "edit": "k→∅",
+    "count": 52
+   },
+   {
+    "edit": "u→∅",
+    "count": 52
+   },
+   {
+    "edit": "a→ə",
+    "count": 51
+   },
+   {
+    "edit": "∅→ə",
+    "count": 49
+   },
+   {
+    "edit": "ə→a",
+    "count": 45
+   },
+   {
+    "edit": "∅→s",
+    "count": 45
+   },
+   {
+    "edit": "ʃ→h",
+    "count": 45
+   },
+   {
+    "edit": "l→∅",
+    "count": 45
+   }
+  ],
+  "word_error_by_class": {
+   "lexicon": {
+    "words": 15793,
+    "wrong": 1697,
+    "rate": 0.10745266890394478
+   }
+  },
+  "by_subset": {
+   "with-digits": {
+    "sentences": 196,
+    "per": 0.05890466945948707,
+    "exact_sentence": 0.04591836734693878
+   },
+   "no-digits": {
+    "sentences": 816,
+    "per": 0.020883920467328145,
+    "exact_sentence": 0.1801470588235294
+   }
+  },
+  "examples_of_disagreement": [
+   {
+    "id": "flores-devtest-434",
+    "text": "Banyak format biasa (contohnya format dari keluarga APS) adalah sama atau hampir sama dengan nisbah aspek ini.",
+    "reference": "bˈaɲaʔ fˈɔrmat biˈasə tʃontˈohɲə fˈɔrmat dˌari kəluˈarɡə ˌeːpˌiːˈɛs adˌəlah sˈamə ˈataʊ hˈamper sˈamə dˈəŋan nˈisbah ˈaspɛk ˈini",
+    "uccharan": "bˈaɲaʔ fˈɔrmat biˈasə tʃontˈohɲə fˈɔrmat dˌari kəluˈarɡə ˌepˌiˈɛs adˌəlah sˈamə ˈataʊ hˈamper sˈamə dˈəŋan nˈisbah ˈaspeʔ ˈini"
+   },
+   {
+    "id": "flores-devtest-189",
+    "text": "Cerita tersebut yang dipersembahkan dalam opera Perancis oleh Camille Saint-Saens adalah mengenai seorang artis “yang hidupnya ditentukan oleh cinta untuk dadah dan Jepun”.",
+    "reference": "tʃərˈitə təɾrsˈəbot jaŋ dˌipəɾrsəmbˈahkan dˈalam opˈɛrə pərˈantʃes ˈoleh tʃamˈile sˈaɪntsˈaəns adˌəlah məŋənˈai səˈɔraŋ ˈartes jaŋ hidˈopɲə dˌitəntˈukan ˈoleh tʃˈintə ˈuntoʔ dˈadah dan dʒˈəpon",
+    "uccharan": "tʃərˈitə təɾrsˈəbot jaŋ dˌipəɾrsəmbˈahkan dˈalam opˈərə pərˈantʃes ˈoleh tʃamˈilə sˈaɪntsˈaəns adˌəlah məŋˈənaɪ səˈɔraŋ ˈartes jaŋ hidˈupɲə dˌitəntˈukan ˈoleh tʃˈintə ˈuntoʔ dˈadah dan dʒˈəpon"
+   },
+   {
+    "id": "flores-devtest-159",
+    "text": "Imej inframerah menunjukkan perubahan suhu dari malam ke siang menunjukkan ia berkemungkinan besar ialah gua-gua.",
+    "reference": "ˈimedʒ ˌinframˈɛrah mənundʒˈukkan pərubˈahan sˈuhu dˌari mˈalam kə sˈiaŋ mənundʒˈukkan ˈiə bərkəmuŋkˈinan bˈəsaɹ iˌəlah ɡˈuəɡˈuə",
+    "uccharan": "ˈimədʒ ˌinframˈərah mənundʒˈukkan pərubˈahan sˈuhu dˌari mˈalam kə sˈiaŋ mənundʒˈukkan ˈiə bərkˌəmuŋkˈinan bˈəsar iˌəlah ɡˈuəɡˈuə"
+   },
+   {
+    "id": "flores-devtest-522",
+    "text": "Khususnya, dikatakan bahawa seseorang dapat mengesan sama ada seseorang itu sedang berbohong dengan mentafsirkan perubahan kecil air muka dengan betul.",
+    "reference": "xusˈosɲə dˌikatˈəkan bahˈawə səsəˈɔraŋ dˈapat məŋˈɛsan sˌamaˈadə səsəˈɔraŋ ˈitu sˈədaŋ bərbˈohoŋ dˈəŋan məntafsˈirkan pərubˈahan kˈətʃel ˈaɪr mˈukə dˈəŋan bˈətol",
+    "uccharan": "xusˈusɲə dˌikatˈəkan bahˈawə səsəˈɔraŋ dˈapat məŋˈəsan sˈamə ˈadə səsəˈɔraŋ ˈitu sˈədaŋ bərbˈohoŋ dˈəŋan məntafsˈirkan pərubˈahan kˈətʃel ˈaɪr mˈukə dˈəŋan bˈətol"
+   },
+   {
+    "id": "flores-devtest-1002",
+    "text": "Semua binatang yang pada asalnya tiba di kepulauan ini berhijrah ke sini sama ada dengan berenang, terbang atau mengapung.",
+    "reference": "səmˈuə binˈataŋ jaŋ pˌadə asˈalɲə tˈibə di kəpulˈaʊan ˈini bərhˈidʒrah kə sˈini sˌamaˈadə dˈəŋan bərˈɛnaŋ tˈəɾrbaŋ ˈataʊ məŋˈapoŋ",
+    "uccharan": "səmˈuə binˈataŋ jaŋ pˌadə asˈalɲə tˈibə di kəpulˈaʊan ˈini bərhˈidʒrah kə sˈini sˈamə ˈadə dˈəŋan bərˈənaŋ tˈəɾrbaŋ ˈataʊ məŋˈapoŋ"
+   },
+   {
+    "id": "flores-devtest-739",
+    "text": "Kebanyakan daerah mempunyai perkhidmatan Bas Pesisiran Pantai Jepun, yang selesa dan kukuh.",
+    "reference": "kəbaɲˈakan daˈɛrah məmpˈuɲaɪ pəɾrxidmˈatan bˈas pəsisˈiran pˈantaɪ dʒˈəpon jaŋ səlˈɛsə dan kˈukoh",
+    "uccharan": "kəbaɲˈəkan daˈərah məmpˈuɲaɪ pəɾrxidmˈatan bˈas pəsisˈiran pˈantaɪ dʒˈəpon jaŋ səlˈəsə dan kˈukoh"
+   },
+   {
+    "id": "flores-devtest-447",
+    "text": "Setelah melihat kengerian dan kezaliman perang sewaktu Perang Dunia Pertama, sebilangan negara ingin mengelakkan keadaan seperti itu pada masa depan.",
+    "reference": "sətˈəlah məlˈihat kəŋərˈian dan kəzalˈiman pərˈaŋ səwˈaktu pərˈaŋ dunˈiə pəɾrtˈamə səbilˈaŋan nəɡˈarə ˈiŋen məŋɛlˈakkan kəadˈaan səpˈəɾrti ˈitu pˌadə mˈasə dˈəpan",
+    "uccharan": "sətˈəlah məlˈihat kəŋərˈian dan kəzalˈiman pˈəraŋ səwˈaktu pˈəraŋ dunˈiə pəɾrtˈamə səbilˈaŋan nəɡˈarə ˈiŋen məŋəlˈakkan kəadˈaan səpˈəɾrti ˈitu pˌadə mˈasə dˈəpan"
+   },
+   {
+    "id": "flores-devtest-774",
+    "text": "Pantai Shore Utara (di daerah Pelabuhan Utara) di Lautan Pasifik dan meluas dari Long Bay utara ke Devonport di selatan.",
+    "reference": "pˈantaɪ ʃˈɔre utˈarə di daˈɛrah pəlabˈuhan utˈarə di lˈaʊtan pasˈifeʔ dan məlˈuas dˌari lˈoŋ bˈaj utˈarə kə dəvˈonpɔrt di səlˈatan",
+    "uccharan": "pˈantaɪ shˈɔrə utˈarə di daˈərah pəlabˈuhan utˈarə di lˈaʊtan pasˈifeʔ dan məlˈuas dˌari lˈoŋ bˈaj utˈarə kə dəvˈonpɔrt di səlˈatan"
+   },
+   {
+    "id": "flores-devtest-330",
+    "text": "Komet mungkin sumber penghantaran air ke bumi beserta bahan organik yang dapat membentuk protein dan menyokong kehidupan.",
+    "reference": "kˈomet mˈuŋken sˈumbəɾr pəŋhantˈaran ˈaɪr kə bˈumi bəsˈərtə bˈahan ɔrɡˈaneʔ jaŋ dˈapat məmbˈəntoʔ protˈɛen dan məɲˈokoŋ kəhidˈupan",
+    "uccharan": "kˈomət mˈuŋken sˈumbər pəŋhantˈaran ˈaɪr kə bˈumi bəsˈəɾrtə bˈahan ɔrɡˈaneʔ jaŋ dˈapat məmbˈəntoʔ protˈəen dan məɲˈokoŋ kəhidˈupan"
+   },
+   {
+    "id": "flores-devtest-16",
+    "text": "Gimnastik AS dan JOAS mempunyai matlamat yang sama, menjadikan sukan gimnastik dan lain-lain selamat bagi para atlet untuk mengejar impian mereka dalam persekitaran yang selamat, positif dan berdaya maju.",
+    "reference": "ɡimnˈasteʔ ˌeːəs dan dʒˈoas məmpˈuɲaɪ matlˈamat jaŋ sˈamə məndʒadˈikan sˈukan ɡimnˈasteʔ dan lˈaɪnlˈaɪn səlˈamat bˈaɡi pˈarə ˈatlət ˈuntoʔ məŋˈɛdʒaɹ impˈian mərˈɛkə dˈalam pərsəkitˈaran jaŋ səlˈamat posˈitef dan bəɾrdˈajə mˈadʒu",
+    "uccharan": "ɡimnˈasteʔ ˌeˈɛs dan dʒˈoas məmpˈuɲaɪ matlˈamat jaŋ sˈamə məndʒadˈikan sˈukan ɡimnˈasteʔ dan lˈaɪnlˈaɪn səlˈamat bˈaɡi pˈarə ˈatlət ˈuntoʔ məŋˈədʒar impˈian mərˈɛkə dˈalam pəɾrsˌəkitˈaran jaŋ səlˈamat posˈitef dan bərdˈajə mˈadʒu"
+   },
+   {
+    "id": "flores-devtest-795",
+    "text": "Ingat bahawa walaupun muzik di pentas utama telah tamat, mungkin terdapat bahagian festival yang akan terus memainkan muzik sehingga larut malam.",
+    "reference": "ˈiŋat bahˈawə walˈaʊpon mˈiuzek di pˈəntas utˈamə tˈəlah tˈamat mˈuŋken təɾrdˈapat bˌahaɡˈian fəstˈival jaŋ ˈakan tˈəɾros məmˈaɪnkan mˈiuzek səhˈiŋɡə lˈarot mˈalam",
+    "uccharan": "ˈiŋat bahˈawə walˈaʊpon mˈuzeʔ di pˈəntas utˈamə tˈəlah tˈamat mˈuŋken təɾrdˈapat bˌahaɡˈian fəstˈival jaŋ ˈakan tˈəros məmˈaɪnkan mˈuzeʔ səhˈiŋɡə lˈarot mˈalam"
+   },
+   {
+    "id": "flores-devtest-388",
+    "text": "Sebagai contoh, mereka tidak mempunyai jagung, atau tomato, atau ubi kentang, atau koko, dan tiada orang Rom kuno pernah merasai seekor ayam belanda.",
+    "reference": "səbˌaɡaɪ tʃˈontoh mərˈɛkə tˈidaʔ məmpˈuɲaɪ dʒˈaɡoŋ ˈataʊ tomˈato ˈataʊ ˈubi kˈɛntaŋ ˈataʊ kˈoko dan tiˈadə ˈoraŋ rˈom kˈuno pˈərnah mərˈasaɪ səˈɛkɔɹ ˈajam bəlˈandə",
+    "uccharan": "səbˌaɡaɪ tʃˈontoh mərˈɛkə tˈidaʔ məmpˈuɲaɪ dʒˈaɡoŋ ˈataʊ tomˈato ˈataʊ ˈubi kˈəntaŋ ˈataʊ kˈoko dan tiˈadə ˈɔraŋ rˈom kˈuno pˈəɾrnah mərˈasaɪ səˈəkɔr ˈajam bəlˈandə"
+   }
+  ]
+ }
+}

@@ -433,6 +433,45 @@ fn indonesian_improved() {
     }
 }
 
+#[test]
+fn malay() {
+    // Compatible mode: e is a schwa that takes stress (the reference
+    // voice's reading); final a is ə, i and u in a closed last syllable are
+    // e and o, final k is ʔ, both modes.
+    check(
+        Lang::Ms,
+        &[
+            ("saya", "sˈajə"),
+            ("besar", "bˈəsar"),
+            ("meja", "mˈɛdʒə"),
+            ("pukul", "pˈukol"),
+            ("kecil", "kˈətʃel"),
+            ("masuk", "mˈasoʔ"),
+            ("adalah", "adˌəlah"),
+            ("pertama", "pəɾrtˈamə"),
+            ("8", "lˈapan"),
+            ("25", "dˈuəpˌulohlˈimə"),
+        ],
+    );
+    let p = Phonemizer::new();
+    let mut o = Options::new(Lang::Ms);
+    o.mode = uccharan::Mode::Improved;
+    for (text, want) in [
+        ("besar", "bəsˈar"),
+        ("meja", "mˈedʒə"),
+        ("kecil", "kətʃˈel"),
+        ("kereta", "kərˈetə"),
+        ("RM12.50", "dˌuəbəlˈas rˈiŋɡet lˌiməpˈuloh sˈen"),
+        ("ke-3", "kətˈiɡə"),
+    ] {
+        assert_eq!(
+            uccharan::profile::nfd(&p.phonemize(text, &o)),
+            uccharan::profile::nfd(want),
+            "{text}"
+        );
+    }
+}
+
 /// Roman numerals and short capitals follow each voice in compatible mode:
 /// cardinals (Spanish, Portuguese, Czech), "römisch" and "romain" (German,
 /// French), ordinals (Italian, Danish), or letters (Swedish, Dutch, Finnish

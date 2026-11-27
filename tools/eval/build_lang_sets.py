@@ -60,7 +60,7 @@ FLORES = {"bn": "ben_Beng", "mr": "mar_Deva", "ne": "npi_Deva", "gu": "guj_Gujr"
           "sd": "snd_Arab", "si": "sin_Sinh", "es": "spa_Latn", "fr": "fra_Latn", "de": "deu_Latn", "it": "ita_Latn",
           "pt": "por_Latn", "nl": "nld_Latn", "pl": "pol_Latn", "ru": "rus_Cyrl", "tr": "tur_Latn", "sa": "san_Deva",
           "mai": "mai_Deva", "bho": "bho_Deva", "mag": "mag_Deva", "el": "ell_Grek", "fa": "pes_Arab",
-          "id": "ind_Latn"}
+          "id": "ind_Latn", "ms": "zsm_Latn"}
 
 # Languages with enough Tatoeba sentences that also get a second held-out set
 # of news text with numbers and names, ``<lang>_flores.tsv``, from the
@@ -138,6 +138,7 @@ LANGS: dict[str, tuple[str, str, str]] = {
     # Persian (Iran) in Perso-Arabic script; Tatoeba's code is pes.
     "fa": ("pes", "fa", r"[؀-ۿ]"),
     "id": ("ind", "id", r"[a-zé]"),
+    "ms": ("zsm", "ms", r"[a-z]"),
 }
 
 

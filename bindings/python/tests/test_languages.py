@@ -101,3 +101,12 @@ def test_indonesian():
     assert uccharan.phonemize("dengan meja", lang="indonesian", improved=True) == "dəŋˈan mˈedʒa"
     assert uccharan.normalize("Harganya Rp 15.000,-.", "id").text == "Harganya lima belas ribu rupiah."
     assert uccharan.normalize("abad ke-21", "id").text == "abad kedua puluh satu"
+
+
+def test_malay():
+    # Final a as ə, i and u lowered in a closed last syllable, ringgit and sen.
+    assert "ms" in uccharan.LANGUAGES
+    assert uccharan.phonemize("saya", lang="ms") == "sˈajə"
+    assert uccharan.phonemize("besar kecil", lang="malay", improved=True) == "bəsˈar kətʃˈel"
+    assert uccharan.normalize("RM12.50", "ms").text == "dua belas ringgit lima puluh sen"
+    assert uccharan.normalize("2,400", "ms").text == "dua ribu empat ratus"

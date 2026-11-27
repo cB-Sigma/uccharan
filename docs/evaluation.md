@@ -638,6 +638,33 @@ Intel Xeon 2.1 GHz, under load from other builds; lower of two runs): 32 µs per
 median against 67 µs, 0.57 million words per second against 0.28 million, **2.0×**; start-up and
 first call 1.3 ms against 5.4 ms.
 
+### Malay (compatible and improved mode)
+
+Sentences: FLORES-200 (`zsm_Latn`; dev for tuning, devtest held out). Reference: espeak-ng
+**1.51**, voice `ms`, through its library API. No open voice is trained on it, so these rows say
+how close compatible mode is to the voice, not to any voice in use. Gold sets
+`tools/eval/gold/improved/ms_{dev,test}.tsv` (30 words each, from Clynes & Deterding 2011 and
+Asmah Haji Omar 2008) and `tools/eval/gold/norm/ms.tsv` (15 dev, 15 held-out), written before the
+rules were tuned.
+
+| set | PER | without stress | without digits | identical sentences |
+|---|---|---|---|---|
+| dev (997 sentences) | 3.06 % | 2.93 % | 2.16 % | 13.1 % |
+| held-out (1,012 sentences) | **2.97 %** | 2.88 % | 2.09 % | 15.4 % |
+
+| gold set | reference | compatible | improved |
+|---|---|---|---|
+| words, dev (30) | 63.3 % | 63.3 % | 100 % |
+| words, test (30) | 56.7 % | 60.0 % | **100 %** |
+| normalise-only rows, held-out (15) | | | **15 / 15** |
+
+Most of the gap with digits (held-out PER 5.89 % on 196 sentences with digits) is a deliberate
+difference: the voice reads a comma between digits as the decimal sign, Malaysian text writes
+thousands so (*2,400*), and uccharan reads the thousands. Without digits the remaining errors are
+words the voice switches to English for, its own exceptions and its ɾr (see
+[languages.md](languages.md)). Speed, same machine and method as Indonesian: 41 µs per sentence
+at the median against 74 µs, **1.8×**.
+
 ### Bhojpuri and Maithili (improved mode against the Hindi-voice fallback)
 
 ```sh

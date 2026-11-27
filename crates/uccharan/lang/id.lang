@@ -8,7 +8,7 @@
 # mode follows the reference voice, which says the stressed e as ɛ and an
 # unstressed one as ə. Stress falls on the penult, on the last syllable when
 # the penult has ə (improved mode; the reference moves it to the syllable
-# before).
+# before). Malay (ms.lang) shares the word list.
 
 [meta]
 tag = id

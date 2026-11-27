@@ -154,3 +154,11 @@ test("Indonesian: reference e in compatible mode, e list in improved mode, rupia
   assert.equal((await uccharan.normalize("Harganya Rp 15.000,-.", { lang: "id" })).text, "Harganya lima belas ribu rupiah.");
   assert.equal((await uccharan.normalize("abad ke-21", { lang: "id" })).text, "abad kedua puluh satu");
 });
+
+test("Malay: final a as ə, the decimal point, ringgit and sen", async () => {
+  assert.ok(uccharan.LANGUAGES.includes("ms"));
+  assert.equal(await uccharan.phonemize("saya", { lang: "ms" }), "sˈajə");
+  assert.equal(await uccharan.phonemize("besar kecil", { lang: "malay", improved: true }), "bəsˈar kətʃˈel");
+  assert.equal((await uccharan.normalize("RM12.50", { lang: "ms" })).text, "dua belas ringgit lima puluh sen");
+  assert.equal((await uccharan.normalize("2,400", { lang: "ms" })).text, "dua ribu empat ratus");
+});

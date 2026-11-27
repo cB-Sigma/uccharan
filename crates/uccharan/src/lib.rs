@@ -208,6 +208,8 @@ languages! {
     El "el" ["el-gr", "ell", "gre", "greek"] Greek, Some(include_str!("../lang/el.lang"));
     /// Indonesian (espeak voice `id`).
     Id "id" ["id-id", "ind", "indonesian"] Latin, Some(concat!(include_str!("../lang/id.lang"), "\n", include_str!("../lang/id-ms-words.lang")));
+    /// Malay (espeak voice `ms`; shares its word list with Indonesian).
+    Ms "ms" ["ms-my", "msa", "zsm", "may", "malay"] Latin, Some(concat!(include_str!("../lang/ms.lang"), "\n", include_str!("../lang/id-ms-words.lang")));
 }
 
 impl Lang {

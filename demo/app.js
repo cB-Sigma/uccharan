@@ -77,6 +77,7 @@ const GROUPS = [
   ]],
   ["Southeast Asian", [
     ["id", "Indonesian · Bahasa Indonesia", ["Harganya Rp 15.000 pada tanggal 17/08/2024 pukul 10.30."]],
+    ["ms", "Malay · Bahasa Melayu", ["Harganya RM12.50 pada 31/08/2024, pukul 10.30 pagi."]],
   ]],
 ];
 const LANGS = new Map();

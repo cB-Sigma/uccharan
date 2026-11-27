@@ -1,0 +1,357 @@
+# Malay (Bahasa Melayu, standard Malaysian Malay). espeak-ng voice "ms".
+# Written for uccharan from descriptions of the language (Clynes & Deterding
+# 2011, "Standard Malay (Brunei)", JIPA 41(2); Asmah Haji Omar, The Malay
+# Language in Malaysia and Indonesia, 2008; Wikipedia "Malay phonology" and
+# "Help:IPA/Malay"). Malay shares its spelling and most of its phonology with
+# Indonesian (id.lang), and the list of words with é (lang/id-ms-words.lang).
+# What differs, and is kept here: the common Malaysian pronunciation says a
+# word-final a as ə (saya sajə) and i and u in a closed last syllable as e and
+# o (pukul pukol, kecil kəcel); numbers (lapan 8, kosong 0, bilion), the
+# decimal point (3.5 tiga perpuluhan lima, 1,000 seribu), ringgit and sen,
+# peratus, month names (Mac, Ogos, Disember) and loanword spellings (-syen,
+# -si: televisyen; letters named as in English). Stress falls on the penult
+# (improved mode: on the last syllable when the penult has ə).
+
+[meta]
+tag = ms
+vowels = a e i o u ə ɛ ɔ Ǝ A U
+unstressable = ə
+stress = penult
+secondary = alternate
+stress-options = schwa-final-improved alternate-free compound-first
+letter-names = yes
+spell-vowels = aeiouéy
+respell-prefixes = memper diper ber ter per meng meny mem men pen pem peng peny ke di
+respell-suffixes = kannya nyalah annya kan nya lah kah pun an ku mu
+
+[classes]
+V = a e i o u é ĕ ë
+VNA = e i o u é
+Y = y
+C = b c d f g h j k l m n p q r s t v w x y z
+PFX = m p b t k s
+# Phonemes.
+PC = p b t d k ɡ ʔ m n ɲ ŋ s z ʃ x h r ɾ l j w f v tʃ dʒ
+PV = a e i o u ə ɛ ɔ Ǝ A U ɪ ʊ
+# Phonemes and stress marks.
+PCS = p b t d k ɡ ʔ m n ɲ ŋ s z ʃ x h r ɾ l j w f v tʃ dʒ ˈ ˌ
+B = b
+
+# Compatible mode: e is a schwa that takes stress like any vowel (besar
+# bˈəsar, the reference voice's reading), the e of a prefix before two more
+# syllables never does; é is ɛ, or e in the last syllable. As in the
+# reference, the a of a stem before -kan, -lah and -nya is ə (digunakan,
+# adalah, biasanya), r after e and before a consonant is ɾr (pertama,
+# seperti; not in ber-), and o before r is ɔ. á and U (from respell.compat)
+# are an a and a u that keep their quality.
+[letters.compat]
+e -> °ə / # {PFX} _ {C}* {V} {C} {C}* {V} | # {PFX} _ {C}* {VNA} {V} | # m e m p _ r | # d i p _ r
+é -> e / _ {C}* #
+é -> ɛ
+e -> e / _ h #
+e -> Ǝ
+ĕ -> ə
+ë -> Ǝ
+ai -> aɪ
+au -> aʊ / {C} _
+a -> Ǝ / {V} {C}* _ kan # | {V} {C}* _ lah # | {V} {C}* _ nya # | {V} {C}* _ pun #
+r -> ɾr / {!B} e _ {C}
+o -> ɔ / _ r
+á -> A
+
+# Improved mode: e is the schwa, é the mid vowel.
+[letters.improved]
+é -> e
+e -> e / _ k # | _ h #
+e -> ə
+ĕ -> ə
+ë -> ə
+ch -> x
+
+[pre]
+ngg -> ŋɡ
+ng -> ŋ
+ny -> ɲ
+sy -> ʃ
+kh -> x
+c -> tʃ
+j -> dʒ
+y -> j
+g -> ɡ
+q -> k
+x -> ks
+ai -> aɪ / _ #
+au -> aʊ / _ #
+oi -> oɪ / _ #
+# Double consonants of loanwords and names are said once.
+ll -> l
+mm -> m
+nn -> n / _ {!Y} | _ #
+pp -> p
+ss -> s
+tt -> t
+ff -> f
+
+[post]
+# A word-final a is ə (saya, kereta, negara), not in a word of one
+# syllable (ya).
+a -> ə / {PV} {PCS}* _ #
+# i and u in a closed last syllable are e and o (pukul, kecil, musim,
+# lebih, duit); not in a diphthong (laut, pantai).
+i -> e / _ {PC} # | _ {PC} {PC} #
+u -> o / _ {PC} # | _ {PC} {PC} #
+# Final k is a glottal stop.
+k -> ʔ / {PV} _ #
+
+[post.compat]
+Ǝ -> ə
+A -> a
+U -> u
+
+[post.improved]
+# k before another consonant is a glottal stop too (rakyat, waktu).
+k -> ʔ / {PV} _ {PC}
+aɪ -> ai̯
+aʊ -> au̯
+oɪ -> oi̯
+
+# Words without stress inside a clause (function words).
+[unstressed]
+yang 0 0
+dan 0 0
+di 0 0
+ke 0 0
+dari s s
+pada s s
+daripada s s
+adalah s s
+sebagai s s
+ialah s s
+perpuluhan s s
+
+[spell]
+a ˈe
+b bˈi
+c sˈi
+d dˈi
+e ˈi
+f ˈɛf
+g dʒˈi
+h ˈetʃ
+i ˈaɪ
+j dʒˈe
+k kˈe
+l ˈɛl
+m ˈɛm
+n ˈɛn
+o ˈo
+p pˈi
+q kjˈu
+r ˈar
+s ˈɛs
+t tˈi
+u jˈu
+v vˈi
+w dˈabəlju
+x ˈɛks
+y wˈaɪ
+z zˈɛd
+
+[numbers]
+point perpuluhan
+minus negatif
+percent peratus
+one-before-scale no
+written-hyphen keep
+0 kosong
+1 satu
+2 dua
+3 tiga
+4 empat
+5 lima
+6 enam
+7 tujuh
+8 lapan
+9 sembilan
+10 sepuluh
+11 sebelas
+12 dua+belas
+13 tiga+belas
+14 empat+belas
+15 lima+belas
+16 enam+belas
+17 tujuh+belas
+18 lapan+belas
+19 sembilan+belas
+20 dua+puluh
+21 dua+puluh+satu
+22 dua+puluh+dua
+23 dua+puluh+tiga
+24 dua+puluh+empat
+25 dua+puluh+lima
+26 dua+puluh+enam
+27 dua+puluh+tujuh
+28 dua+puluh+lapan
+29 dua+puluh+sembilan
+30 tiga+puluh
+31 tiga+puluh+satu
+32 tiga+puluh+dua
+33 tiga+puluh+tiga
+34 tiga+puluh+empat
+35 tiga+puluh+lima
+36 tiga+puluh+enam
+37 tiga+puluh+tujuh
+38 tiga+puluh+lapan
+39 tiga+puluh+sembilan
+40 empat+puluh
+41 empat+puluh+satu
+42 empat+puluh+dua
+43 empat+puluh+tiga
+44 empat+puluh+empat
+45 empat+puluh+lima
+46 empat+puluh+enam
+47 empat+puluh+tujuh
+48 empat+puluh+lapan
+49 empat+puluh+sembilan
+50 lima+puluh
+51 lima+puluh+satu
+52 lima+puluh+dua
+53 lima+puluh+tiga
+54 lima+puluh+empat
+55 lima+puluh+lima
+56 lima+puluh+enam
+57 lima+puluh+tujuh
+58 lima+puluh+lapan
+59 lima+puluh+sembilan
+60 enam+puluh
+61 enam+puluh+satu
+62 enam+puluh+dua
+63 enam+puluh+tiga
+64 enam+puluh+empat
+65 enam+puluh+lima
+66 enam+puluh+enam
+67 enam+puluh+tujuh
+68 enam+puluh+lapan
+69 enam+puluh+sembilan
+70 tujuh+puluh
+71 tujuh+puluh+satu
+72 tujuh+puluh+dua
+73 tujuh+puluh+tiga
+74 tujuh+puluh+empat
+75 tujuh+puluh+lima
+76 tujuh+puluh+enam
+77 tujuh+puluh+tujuh
+78 tujuh+puluh+lapan
+79 tujuh+puluh+sembilan
+80 lapan+puluh
+81 lapan+puluh+satu
+82 lapan+puluh+dua
+83 lapan+puluh+tiga
+84 lapan+puluh+empat
+85 lapan+puluh+lima
+86 lapan+puluh+enam
+87 lapan+puluh+tujuh
+88 lapan+puluh+lapan
+89 lapan+puluh+sembilan
+90 sembilan+puluh
+91 sembilan+puluh+satu
+92 sembilan+puluh+dua
+93 sembilan+puluh+tiga
+94 sembilan+puluh+empat
+95 sembilan+puluh+lima
+96 sembilan+puluh+enam
+97 sembilan+puluh+tujuh
+98 sembilan+puluh+lapan
+99 sembilan+puluh+sembilan
+100 seratus
+scale100 ratus
+1000 seribu
+scale1000 ribu
+1000000 sejuta
+scale1000000 juta
+1000000000 sebilion
+scale1000000000 bilion
+scale1000000000000 trilion
+# Ordinals written with ke- and digits: "ke-3" ketiga, "ke-1" pertama.
+ordinal-prefix ke- ke
+ordinal-prefix1 pertama
+# Money: RM before the amount, said after it in improved mode ("lima puluh
+# ringgit"), with sen for the cents.
+currency-code RM ringgit
+currency-code MYR ringgit
+cents-word RM sen sen
+cents-word MYR sen sen
+currency $ dolar
+currency € euro
+currency £ paun
+# Improved mode and normalise-only mode: clock times "10:30", and "10.30"
+# after pukul or jam (sepuluh tiga puluh).
+time colon dot-context
+time-context pukul jam
+
+[numbers.written]
+*+ _
+
+# Compatible mode: words the reference voice reads apart from the rules
+# above (final a kept, u not lowered).
+[respell.compat]
+anda andá
+wanita wanitá
+masalah masálah
+sepuluh sepulUh
+seratus seratUs
+ratus ratUs
+apabila apëbila
+
+# The parts of number words (`+word`: only inside a number): belas is
+# unstressed and puluh has secondary stress there in the reference reading.
+[words]
++belas bəlas | bəlˈas
++puluh pˌuloh | pˈuloh
+
+[dates]
+# Dates written with digits (improved mode, normalise-only mode). Month names:
+# Unicode CLDR common/main/ms.xml (format, wide).
+pattern D M Y
+month1 Januari
+month2 Februari
+month3 Mac
+month4 April
+month5 Mei
+month6 Jun
+month7 Julai
+month8 Ogos
+month9 September
+month10 Oktober
+month11 November
+month12 Disember
+
+# Abbreviations said as words (improved mode, normalise-only mode).
+[abbreviations]
+dll. dan lain-lain
+dsb. dan sebagainya
+dst. dan seterusnya
+spt. seperti
+kpd. kepada
+yg yang
+dgn dengan
+utk untuk
+dlm dalam
+En. Encik
+Pn. Puan
+Cik. Cik
+Dr. Doktor
+Prof. Profesor
+Sdn. Sendirian
+Bhd. Berhad
+Jln. Jalan
+Jl. Jalan
+No. nombor
+Bil. bilangan
+km kilometer
+kg kilogram
+cm sentimeter
+mm milimeter
+ml mililiter
+km² kilometer persegi
+m² meter persegi

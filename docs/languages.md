@@ -1,6 +1,6 @@
 # Languages
 
-uccharan phonemises 47 language tags. English (US and British) and Hindi have hand-built front
+uccharan phonemises 48 language tags. English (US and British) and Hindi have hand-built front
 ends with their own lexicons; the others run on two shared engines, one for Brahmic and
 Perso-Arabic scripts and one for alphabets (Latin-script languages and Greek), each driven by a
 short language file of letters, rewrite rules, exceptions and number words
@@ -74,6 +74,7 @@ Runs on that machine differ by about ±10 %.
 | Danish | `da` | `da` | FLORES-200, 1,012 sentences | 1.95 % | 1.49 % | 27.1× † | Piper `da_DK` (1) |
 | Greek | `el` | `el` | FLORES-200, 1,012 sentences | 0.99 % ‖ | 0.78 % | 3.1× ‖ | Piper `el_GR` (3) |
 | Indonesian | `id` | `id` ⁂ | FLORES-200, 1,012 sentences | 0.83 % | 0.55 % | 2.0× ⁂ | Piper `id_ID` (1) |
+| Malay | `ms` | `ms` ⁂ | FLORES-200, 1,012 sentences | 2.97 % | 2.09 % | 1.8× ⁂ | none |
 
 ‖ Greek was measured against espeak-ng **1.51** (the system library of a shared 4-vCPU Linux
 container), not 1.52.0 as the other rows, with the letter rules alone (Greek has no word table).
@@ -85,12 +86,14 @@ container while other builds were running; Spanish in the same run gave 2.0× (2
 French reading only in the numbers 70–99 (septante, huitante, nonante). Their speed is the French
 voice's: in one run on a busy machine French 4.5×, `fr-be` 4.5×, `fr-ch` 5.2×.
 
-⁂ Indonesian is measured against espeak-ng **1.51** (the version installed on the measuring
-machine; the rows without a mark used 1.52.0). Speed is throughput in words per second on one thread with
-`tools/bench/compare.py --rounds 15 --threads 1`, the lower of two runs, on a shared 4-vCPU Linux
-machine (Intel Xeon, 2.1 GHz) that was busy with other builds at the time
-([`compare_id.json`](../tools/bench/results/compare_id.json)): 32 µs per sentence at the median
-against espeak-ng's 67 µs.
+⁂ Indonesian and Malay are measured against espeak-ng **1.51** (the version installed on the
+measuring machine; the rows without a mark used 1.52.0). Speed is throughput in words per second
+on one thread with `tools/bench/compare.py --rounds 15 --threads 1`, the lower of two runs, on a
+shared 4-vCPU Linux machine (Intel Xeon, 2.1 GHz) that was busy with other builds at the time
+([`compare_id.json`](../tools/bench/results/compare_id.json),
+[`compare_ms.json`](../tools/bench/results/compare_ms.json)): Indonesian 32 µs per sentence at the
+median against espeak-ng's 67 µs, Malay 41 µs against 74 µs. No open voice is trained on
+espeak-ng's Malay; the Malay row says how close compatible mode is to that voice all the same.
 
 ‡ espeak-ng has no voice for Sanskrit, Bhojpuri, Maithili, Magahi, Dogri or Bodo; text in them is read
 with its Hindi voice, and compatible mode is measured against that reading.
@@ -774,6 +777,33 @@ from its own list (*orang* ˈoraŋ beside ˈɔraŋ, *persen*), symbols the voice
 miring) and English words. Improved mode: 30 of 30 hand-written test words (the reference voice
 6 of 30; `tools/eval/gold/improved/id_test.tsv`). Normalise-only mode: 19 of 19 held-out rows of
 `tools/eval/gold/norm/id.tsv`.
+
+**Malay** (`ms`, also `ms-my`, `msa`, `zsm`, `may`, `malay`; standard Malaysian Malay) shares
+Indonesian's spelling, most of its rules and the é word list (`crates/uccharan/lang/ms.lang` and
+`id-ms-words.lang`; written from Clynes & Deterding 2011, "Standard Malay (Brunei)", *JIPA* 41(2),
+Asmah Haji Omar 2008 and the Wikipedia pages "Malay phonology" and "Help:IPA/Malay"; not from
+espeak-ng). What differs is kept in the Malay file: the common Malaysian pronunciation says a
+word-final a as ə (*saya* sˈajə, *kereta*) and i and u in a closed last syllable as e and o
+(*pukul* pˈukol, *kecil* kətʃˈel, *duit*); final k is ʔ in both modes; *rendah* has the schwa where
+Indonesian has é (that word is in `id.lang`, not in the shared list); numbers say *lapan* (8),
+*kosong* (0), *bilion* and *trilion*; the decimal sign is the full stop and the comma groups
+thousands (*3.5* tiga perpuluhan lima, *2,400* dua ribu empat ratus), *peratus* for %, **RM**
+before an amount as *… ringgit* after it, with *sen* for the cents (*RM12.50* dua belas ringgit
+lima puluh sen); month names *Mac*, *Jun*, *Julai*, *Ogos*, *Disember*; letter names as in English
+(*DPR* di pi ar), as the reference voice says them; abbreviations *En.* Encik, *Pn.* Puan, *Sdn.
+Bhd.*, *dll.*, *yg*, *dgn*. **Compatible mode** follows espeak-ng's `ms` voice: e is a schwa that
+takes stress like any vowel (*besar* bˈəsar), the a of a stem before -kan, -lah, -nya and -pun is ə
+(*digunakan* dˌiɡunˈəkan, *adalah* adˌəlah), r after e and before a consonant is ɾr (*pertama*,
+not in ber-), o before r is ɔ. Two decisions keep the meaning right where the voice gets it wrong:
+the voice reads a comma between digits as the decimal sign (*2,400* "dua perpuluhan empat kosong
+kosong") where Malaysian text writes thousands so, and uccharan reads *dua ribu empat ratus* in
+both modes; this is most of the gap with digits (5.9 % on held-out sentences with digits, 2.1 %
+without). The rest: words the voice reads as English (*internet*, *media*, *New Zealand*), its
+own exceptions (*orang* ˈoraŋ, *kebanyakan*, *sebahagian*), and its ɾr, which it uses in only
+some words. No open voice is trained on espeak-ng's Malay (none in Piper's voice list; bolo has
+none), so compatible mode has no voice to serve yet. Improved mode: stress on the last syllable
+when the penult has ə; 30 of 30 hand-written test words (`tools/eval/gold/improved/ms_test.tsv`;
+the reference 17 of 30). Normalise-only mode: 15 of 15 held-out rows of `tools/eval/gold/norm/ms.tsv`.
 
 **Spanish** (`es`) is the first language on the Latin-script engine (`crates/uccharan/src/latin.rs`):
 letter rules, the Spanish stress rule with written accents, secondary stress on alternate syllables,
