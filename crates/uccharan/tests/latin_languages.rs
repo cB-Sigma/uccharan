@@ -378,6 +378,61 @@ fn danish() {
     );
 }
 
+#[test]
+fn indonesian() {
+    // Compatible mode: e is ɛ when stressed and ə when not, as the
+    // reference voice says it; a prefix-like first syllable is unstressed.
+    check(
+        Lang::Id,
+        &[
+            ("rumah", "rˈumah"),
+            ("dengan", "dˈɛŋan"),
+            ("mereka", "mərˈɛka"),
+            ("pengetahuan", "pəŋˌɛtahˈuan"),
+            ("telah", "təlˈah"),
+            ("bentuk", "bəntˈuk"),
+            ("lainnya", "lˈaɪnɲa"),
+            ("khusus", "xˈusus"),
+            ("Djakarta", "dʒakˈarta"),
+            ("25", "dˈuapˌuluhlˈima"),
+            ("2024", "dˈua rˈibu dˈuapˌuluhˈəmpat"),
+            ("sebelas", "sˈəbəlas"),
+            ("Rp 15.000", "ˌɛrpˈe lˈimabəlas rˈibu"),
+            ("Bapak pergi ke pasar.", "bˈapak pˈɛrɡi kə pˈasar."),
+        ],
+    );
+}
+
+#[test]
+fn indonesian_improved() {
+    // Improved mode: e is ə unless the word list has é; stress on the last
+    // syllable when the penult has ə; final k is ʔ.
+    let p = Phonemizer::new();
+    let mut o = Options::new(Lang::Id);
+    o.mode = uccharan::Mode::Improved;
+    for (text, want) in [
+        ("dengan", "dəŋˈan"),
+        ("besar", "bəsˈar"),
+        ("meja", "mˈedʒa"),
+        ("mejanya", "medʒˈaɲa"),
+        ("sendok", "sˈendoʔ"),
+        ("sore", "sˈore"),
+        ("pantai", "pˈantai̯"),
+        ("laut", "lˈaut"),
+        ("bapak", "bˈapaʔ"),
+        ("pengetahuan", "pəŋətahˈuan"),
+        ("ke-3", "kətˈiɡa"),
+        ("Rp 15.000", "lˌimabəlˈas rˈibu rupˈiah"),
+        ("dll.", "dan lˌain-lˈain."),
+    ] {
+        assert_eq!(
+            uccharan::profile::nfd(&p.phonemize(text, &o)),
+            uccharan::profile::nfd(want),
+            "{text}"
+        );
+    }
+}
+
 /// Roman numerals and short capitals follow each voice in compatible mode:
 /// cardinals (Spanish, Portuguese, Czech), "römisch" and "romain" (German,
 /// French), ordinals (Italian, Danish), or letters (Swedish, Dutch, Finnish

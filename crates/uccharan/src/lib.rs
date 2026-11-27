@@ -206,6 +206,8 @@ languages! {
     FrCh "fr-ch" ["fr-ch-x-ch"] Latin, Some(concat!(include_str!("../lang/fr.lang"), "\n", include_str!("../lang/fr-ch.lang")));
     /// Modern Greek in the Greek alphabet (espeak voice `el`).
     El "el" ["el-gr", "ell", "gre", "greek"] Greek, Some(include_str!("../lang/el.lang"));
+    /// Indonesian (espeak voice `id`).
+    Id "id" ["id-id", "ind", "indonesian"] Latin, Some(concat!(include_str!("../lang/id.lang"), "\n", include_str!("../lang/id-ms-words.lang")));
 }
 
 impl Lang {

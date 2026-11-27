@@ -75,6 +75,9 @@ const GROUPS = [
     ["fi", "Finnish · Suomi", ["Hyvää huomenta, mitä kuuluu?"]],
     ["ca", "Catalan · Català", ["Bon dia, com estàs?"]],
   ]],
+  ["Southeast Asian", [
+    ["id", "Indonesian · Bahasa Indonesia", ["Harganya Rp 15.000 pada tanggal 17/08/2024 pukul 10.30."]],
+  ]],
 ];
 const LANGS = new Map();
 for (const [group, langs] of GROUPS) {

@@ -287,12 +287,19 @@ pub struct OrdinalContext {
     /// Words after the number (month names: "3. Mai"). A capitalised word
     /// that is not one of these starts a new sentence ("iPhone 15. Am …").
     pub after: Vec<String>,
+    /// Abbreviations of the language (lower case, without their full
+    /// stop): a full stop after one does not end the sentence ("Jl.
+    /// Sudirman").
+    pub abbreviations: Vec<String>,
 }
 
 impl OrdinalContext {
     /// True when the language has no such ordinals.
     pub fn is_empty(&self) -> bool {
-        self.before.is_empty() && self.after.is_empty() && self.month_before.is_empty()
+        self.before.is_empty()
+            && self.after.is_empty()
+            && self.month_before.is_empty()
+            && self.abbreviations.is_empty()
     }
 }
 
@@ -388,7 +395,11 @@ pub fn clauses_with(text: &str, ordinal_context: &OrdinalContext) -> Vec<RawClau
                     && next.is_some_and(|n| n.chars().next().is_some_and(char::is_uppercase));
                 if ends {
                     dot = true;
-                } else if next.is_some() && (ordinal || is_abbreviation(s, next_lower)) {
+                } else if next.is_some()
+                    && (ordinal
+                        || is_abbreviation(s, next_lower)
+                        || ordinal_context.abbreviations.contains(&s.to_lowercase()))
+                {
                     term = Terminator::None;
                     dot = true;
                 } else if next.is_none()

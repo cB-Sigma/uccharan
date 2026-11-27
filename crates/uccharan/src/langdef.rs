@@ -252,6 +252,14 @@ pub struct Times {
     pub hour_minutes: Vec<String>,
     /// `time-minute मिंट`: the word said after the minutes.
     pub minute: Vec<String>,
+    /// `time-before saa`: words said before the hours (Swahili).
+    pub before: Vec<String>,
+    /// `time-minute-before dakika`: words said before the minutes when
+    /// they are read as a number.
+    pub minute_before: Vec<String>,
+    /// `time-minutes30 nusu`: the words for these minutes, in place of the
+    /// number (Swahili "na nusu").
+    pub minutes: HashMap<u64, String>,
 }
 
 impl Times {
@@ -405,6 +413,24 @@ pub struct Numbers {
     /// `currency € ¤euro#`: the word(s) said for a currency sign, where the
     /// sign stands (compatible mode) or after the amount (improved mode).
     pub currency: Vec<(char, Vec<String>)>,
+    /// `currency-code Rp ¤rupiah#`: a currency written with letters before
+    /// the amount ("Rp 15.000", "RM50", "KSh 1,000"), read in improved mode
+    /// and normalise-only mode like a sign (compatible mode reads the
+    /// letters as written); each code stands for a private-use sign in
+    /// `currency`, and the `currency-…` lines name it by its code.
+    pub codes: Vec<(String, char)>,
+    /// `currency-before yes`: the word of a currency written before the
+    /// amount stays before it in improved mode (Swahili "shilingi mia tano").
+    pub currency_before: bool,
+    /// `ordinal-prefix ke- ke`: an ordinal written with this prefix and
+    /// digits ("ke-3") is the prefix word glued to the number (ketiga);
+    /// `ordinal-prefix1 pertama`: the words for one such value.
+    pub ordinal_prefix: Option<(String, String)>,
+    /// See `ordinal_prefix`.
+    pub ordinal_prefix_words: HashMap<u64, String>,
+    /// `and-below-ten na`: this word stands between a hundred or more and a
+    /// rest of one digit (Swahili "mia moja na moja").
+    pub and_unit: Option<String>,
     /// `decimal comma`: the comma is the decimal sign and the full stop
     /// groups thousands.
     pub decimal_comma: bool,
@@ -543,14 +569,34 @@ impl Numbers {
                 "point" => n.point = words,
                 "currency" => {
                     if let Some((sign, rest)) = words.split_first() {
-                        if let Some(c) = sign.chars().next() {
+                        if let Some(c) = n.sign_of(sign) {
                             n.currency.push((c, rest.to_vec()));
                         }
                     }
                 }
+                "currency-code" => {
+                    if let Some((code, rest)) = words.split_first() {
+                        let c = char::from_u32(0xE100 + n.codes.len() as u32).unwrap_or('\u{E100}');
+                        n.codes.push((code.clone(), c));
+                        n.currency.push((c, rest.to_vec()));
+                    }
+                }
+                "ordinal-prefix" => {
+                    if let [p, w, ..] = words.as_slice() {
+                        n.ordinal_prefix = Some((p.clone(), w.clone()));
+                    }
+                }
+                k if k.starts_with("ordinal-prefix")
+                    && k["ordinal-prefix".len()..].parse::<u64>().is_ok() =>
+                {
+                    let m = k["ordinal-prefix".len()..].parse::<u64>().unwrap_or(0);
+                    n.ordinal_prefix_words.insert(m, v.trim().to_string());
+                }
+                "currency-before" => n.currency_before = v.trim() == "yes",
+                "and-below-ten" => n.and_unit = Some(v.trim().to_string()),
                 "currency-plural" | "currency-many" | "currency-singular" => {
                     if let Some((sign, rest)) = words.split_first() {
-                        if let Some(c) = sign.chars().next() {
+                        if let Some(c) = n.sign_of(sign) {
                             let v = match k {
                                 "currency-plural" => &mut n.money.plural,
                                 "currency-many" => &mut n.money.many,
@@ -562,7 +608,7 @@ impl Numbers {
                 }
                 "currency-count" => {
                     if let [sign, count, rest @ ..] = words.as_slice() {
-                        if let (Some(c), Ok(k)) = (sign.chars().next(), count.parse::<u64>()) {
+                        if let (Some(c), Ok(k)) = (n.sign_of(sign), count.parse::<u64>()) {
                             n.money.count.push((c, k, rest.to_vec()));
                         }
                     }
@@ -594,6 +640,14 @@ impl Numbers {
                         "time-after" => t.after = words,
                         "time-hour-minutes" => t.hour_minutes = words,
                         "time-minute" => t.minute = words,
+                        "time-before" => t.before = words,
+                        "time-minute-before" => t.minute_before = words,
+                        k if k.starts_with("time-minutes")
+                            && k["time-minutes".len()..].parse::<u64>().is_ok() =>
+                        {
+                            let m = k["time-minutes".len()..].parse::<u64>().unwrap_or(0);
+                            t.minutes.insert(m, v.trim().to_string());
+                        }
                         k => {
                             if let Ok(h) = k["time-hours".len().min(k.len())..].parse::<u64>() {
                                 if k.starts_with("time-hours") {
@@ -633,7 +687,7 @@ impl Numbers {
                 "cents-and" => n.money.cents_and = words,
                 "cents-word" => {
                     if let [sign, one, more] = words.as_slice() {
-                        if let Some(c) = sign.chars().next() {
+                        if let Some(c) = n.sign_of(sign) {
                             n.money.cents_word.push((c, one.clone(), more.clone()));
                         }
                     }
@@ -826,6 +880,42 @@ impl Numbers {
         n
     }
 
+    /// The sign a `currency…` line names: the private-use sign of a
+    /// `currency-code`, else the line's first character.
+    fn sign_of(&self, token: &str) -> Option<char> {
+        self.codes
+            .iter()
+            .find(|c| c.0 == token)
+            .map(|c| c.1)
+            .or_else(|| token.chars().next())
+    }
+
+    /// `text` with a currency code before its amount written as the code's
+    /// sign ("Rp15.000" -> sign + "15.000", "RM 50", "Rp. 15.000"), and
+    /// the ",-" or ".-" after a whole amount dropped; `None` when `text`
+    /// does not start with a code before digits.
+    pub fn code_amount(&self, text: &str) -> Option<String> {
+        self.codes.iter().find_map(|(code, c)| {
+            let rest = text.strip_prefix(code.as_str())?;
+            let rest = rest.strip_prefix('.').unwrap_or(rest);
+            let rest = rest.trim_start_matches([' ', '\u{a0}']);
+            if !rest.starts_with(|x: char| x.is_ascii_digit()) {
+                return None;
+            }
+            let rest = rest
+                .strip_suffix(",-")
+                .or_else(|| rest.strip_suffix(".-"))
+                .unwrap_or(rest);
+            Some(format!("{c}{rest}"))
+        })
+    }
+
+    /// True when `text` is a currency code (with or without a full stop).
+    pub fn is_code(&self, text: &str) -> bool {
+        let t = text.strip_suffix('.').unwrap_or(text);
+        self.codes.iter().any(|c| c.0 == t)
+    }
+
     /// True when groups of three digits after a space continue a number
     /// ("1 500") in this mode.
     pub fn joins_groups(&self, compat: bool) -> bool {
@@ -1002,7 +1092,14 @@ impl Numbers {
     /// first, Hungarian "május 15."); empty when the language has no such
     /// ordinals.
     pub fn ordinal_context(&self) -> crate::text::OrdinalContext {
-        let mut c = crate::text::OrdinalContext::default();
+        let mut c = crate::text::OrdinalContext {
+            abbreviations: self
+                .abbreviations
+                .iter()
+                .map(|a| a.0.to_lowercase())
+                .collect(),
+            ..Default::default()
+        };
         let Some(o) = self.ordinal_words.as_ref().filter(|o| o.dot.is_some()) else {
             return c;
         };
@@ -1170,6 +1267,9 @@ impl Numbers {
                 }
                 if r > 0 {
                     if let (Some(and), true) = (&self.and_small, *val >= 1000 && r < 100) {
+                        out.push((and.clone(), false));
+                    }
+                    if let (Some(and), true) = (&self.and_unit, *val >= 100 && r < 10) {
                         out.push((and.clone(), false));
                     }
                     // A rest's own form after a hundred ("20h" in the file).

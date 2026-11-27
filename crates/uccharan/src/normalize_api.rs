@@ -695,6 +695,29 @@ impl Cx<'_> {
                 );
             }
         }
+        // "Rp 15.000": a currency code before its amount.
+        if let (Some(lat), Some(amount)) = (dl.latin(), next) {
+            let whole = amount.trim_end_matches(",-").trim_end_matches(".-");
+            if lat.numbers.is_code(t) && is_number(whole) {
+                let c = Chunk {
+                    text: format!("{}{amount}", t.trim_end_matches('.')),
+                    dot: false,
+                    tight: false,
+                };
+                let items = self.expand(&c, dl);
+                let out = self.join(&items, dl);
+                return (
+                    2,
+                    self.piece(
+                        src.start..end_of(i + 1),
+                        out,
+                        SpanKind::Money,
+                        dl,
+                        Some(amount),
+                    ),
+                );
+            }
+        }
         // "+91 98765 43210": a country code and digit groups.
         let a = ascii_digits(t);
         if a.len() >= 2

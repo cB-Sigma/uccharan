@@ -88,7 +88,8 @@ k -> ɡ / {V} _ {V}
 [post.compat]          ; reference-only habits
 [post.improved]        ; corrections for the improved mode
 
-[words]                ; exceptions: word, phonemes (or "compatible | improved"); "@word" = the word as read from digits
+[words]                ; exceptions: word, phonemes (or "compatible | improved"); "@word" = the word as read from digits;
+                       ; Latin script: "+word" = the reading of a part of a number word joined with +
 [unstressed]           ; function words: word, level inside a clause, level at its end (0, s, p)
 [numbers]              ; 0–99 words (draft them with tools/cldr_numbers.py from Unicode CLDR), then
 scale100 ನೂರು           ; scale words; "scale1000+" = form when more follows, "2x" = form before a scale,
@@ -123,7 +124,15 @@ unstressable = ə            ; vowels that never take stress
 stress = initial            ; initial | penult (default) | antepenult | final | spanish
 secondary = auto            ; alternate | auto (every other free syllable) | none
 stress-options = final-no-secondary   ; also: initial-secondary, two-syllable-secondary,
-                            ; final-vowel-unstressed, final-long
+                            ; final-vowel-unstressed, final-long, schwa-final (penult
+                            ; rule: an unstressable penult gives the stress to the last
+                            ; syllable), schwa-final-improved (the same in improved mode
+                            ; only), alternate-free (`secondary = alternate` starts at the
+                            ; first syllable that may take stress and skips the ones that
+                            ; may not), compound-first (compatible mode: the first part of
+                            ; a number word joined with + keeps its primary stress too)
+respell-prefixes = di ke ber ; [respell] words are also found after these prefixes
+respell-suffixes = nya kan  ; … and before these suffixes (Indonesian mejanya)
 suffix = mente mˈente       ; a suffix read apart from its stem
 elision = yes               ; l', qu', … are read with the next word
 spell-vowels = aeiouyáéíóúůýě   ; a word without one of these letters is spelled out
@@ -153,6 +162,12 @@ number-join = whole-compat  ; compatible mode: number words joined with + are on
 sandhi-block-numbers = yes  ; no [clause] rule links a number word to the word after it
 polytonic = fold            ; polytonic Greek letters are read as the monotonic ones
 
+[letters.compat]            ; letters to letters or phonemes, one mode only, before [pre]
+[letters.improved]          ; (Indonesian: e is ɛ/ə by stress in compatible mode, ə in
+                            ; improved mode)
+[respell]                   ; `word spelling`: the word is read as if written so (é for
+[respell.compat]            ; the Indonesian mid vowel); `.compat` and `.improved` for one
+[respell.improved]          ; mode only
 [pre]                       ; letters to phonemes; rules may write ˈ ˌ ° before a vowel
 [pre.improved]              ; more letter passes, after [pre]…[pre.6], in improved mode only
                             ; (Greek synizesis of the spoken language)
@@ -217,6 +232,16 @@ roman6 si#                  ; a compatible-mode reading of one Roman numeral (Fr
 20h kaksikymmentä-h#        ; the form of a rest after a hundred (Finnish)
 group space-improved        ; "1 500" is one number in improved mode only (`group space`:
                             ; in both modes, compatible mode across a plain space only)
+currency-code Rp rupiah     ; a currency written with letters before the amount ("Rp
+                            ; 15.000", "RM50", "KSh 1,000", also "Rp15.000,-"): read like a
+                            ; sign in improved and normalise-only mode, its word after the
+                            ; amount; compatible mode reads the letters as written
+currency-before yes         ; improved mode keeps a currency word before the amount
+                            ; (Swahili "shilingi mia tano")
+ordinal-prefix ke- ke       ; "ke-3": the word glued to the number (Indonesian ketiga);
+ordinal-prefix1 pertama     ; … or the words given for one value
+and-below-ten na            ; a word between a hundred or more and a one-digit rest
+                            ; (Swahili "mia moja na moja")
 currency € ¤euro#           ; the word said for a currency sign: where the sign stands in
                             ; compatible mode, after the amount in improved mode; its
                             ; reading goes in [words] (`¤euro# ˈeʊɾo`)
@@ -248,6 +273,9 @@ time-after Uhr              ; a word written after a time, said as its hour word
 time-hour-minutes बजियै      ; the hour word said when minutes follow, in place of
                             ; the `time-hour` word (Dogri दस बजियै त्रीह् मिंट)
 time-minute मिंट             ; a word said after the minutes
+time-before saa             ; words said before the hours (not when the text has them)
+time-minute-before dakika   ; words said before minutes read as a number
+time-minutes30 nusu         ; the words for these minutes (Swahili "na nusu")
 apostrophe keep             ; an apostrophe between two letters of an Indic script
                             ; stays in the word (Dogri र’लाया, a tone mark); by
                             ; default it is dropped (Assamese ল'ৰা)
@@ -263,7 +291,8 @@ written-plural million millions ; … the plural of a scale word after a count o
                             ; possessive SET (Hungarian), day1 premier, year cardinal |
                             ; hundreds | ordinal SET (Polish)
 [abbreviations]             ; `κ.λπ. και λοιπά`: abbreviations read in full in improved and
-                            ; normalise-only mode
+                            ; normalise-only mode; a full stop after one does not end the
+                            ; sentence there (Indonesian `Jl. Sudirman`)
 [numbers.written]           ; the written form of a number word for normalise-only mode,
                             ; where it is not the word without its marks (`#`, `num`, and
                             ; the variant suffixes `v2`, `2`, `x`, `-h`): `tusen# ett`;

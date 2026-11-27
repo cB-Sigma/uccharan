@@ -1,0 +1,243 @@
+{
+ "language": "id",
+ "reference": "espeak-ng 1.51 voice id (library API)",
+ "set": "heldout",
+ "sentence_level": {
+  "sentences": 1012,
+  "reference_symbols": 162081,
+  "per": 0.008316829239701137,
+  "per_without_stress": 0.007028871353993741,
+  "exact_sentence": 0.6897233201581028,
+  "exact_sentence_without_stress": 0.7045454545454546,
+  "piper_shape_per": 0.008292146170353754,
+  "piper_shape_exact_sentence": 0.6837944664031621,
+  "word_count_mismatch_sentences": 177,
+  "errors_by_class": {
+   "vowel": {
+    "count": 433,
+    "share": 0.3212166172106825,
+    "per_contribution": 0.002671503754295692
+   },
+   "consonant": {
+    "count": 346,
+    "share": 0.25667655786350146,
+    "per_contribution": 0.00213473510158501
+   },
+   "stress": {
+    "count": 339,
+    "share": 0.25148367952522255,
+    "per_contribution": 0.002091546819183001
+   },
+   "word-boundary": {
+    "count": 178,
+    "share": 0.13204747774480713,
+    "per_contribution": 0.001098216323936797
+   },
+   "other": {
+    "count": 50,
+    "share": 0.037091988130563795,
+    "per_contribution": 0.00030848773144292053
+   },
+   "length": {
+    "count": 2,
+    "share": 0.001483679525222552,
+    "per_contribution": 1.233950925771682e-05
+   }
+  },
+  "top_confusions": [
+   {
+    "edit": "∅→ ",
+    "count": 95
+   },
+   {
+    "edit": "i→∅",
+    "count": 94
+   },
+   {
+    "edit": "ˈ→∅",
+    "count": 85
+   },
+   {
+    "edit": " →∅",
+    "count": 83
+   },
+   {
+    "edit": "t→∅",
+    "count": 80
+   },
+   {
+    "edit": "∅→ˈ",
+    "count": 71
+   },
+   {
+    "edit": "ˌ→∅",
+    "count": 69
+   },
+   {
+    "edit": "ə→ɛ",
+    "count": 63
+   },
+   {
+    "edit": "ɛ→ə",
+    "count": 61
+   },
+   {
+    "edit": "ɹ→r",
+    "count": 60
+   },
+   {
+    "edit": "a→∅",
+    "count": 38
+   },
+   {
+    "edit": "∅→ˌ",
+    "count": 37
+   },
+   {
+    "edit": "o→ɔ",
+    "count": 33
+   },
+   {
+    "edit": "l→∅",
+    "count": 21
+   },
+   {
+    "edit": "ʔ→∅",
+    "count": 21
+   },
+   {
+    "edit": "r→∅",
+    "count": 21
+   },
+   {
+    "edit": "d→∅",
+    "count": 19
+   },
+   {
+    "edit": "m→∅",
+    "count": 18
+   },
+   {
+    "edit": "ʊ→u",
+    "count": 18
+   },
+   {
+    "edit": "n→∅",
+    "count": 17
+   },
+   {
+    "edit": "ˌ→ˈ",
+    "count": 16
+   },
+   {
+    "edit": "ɛ→∅",
+    "count": 13
+   },
+   {
+    "edit": "t→ə",
+    "count": 12
+   },
+   {
+    "edit": "o→u",
+    "count": 12
+   },
+   {
+    "edit": "p→r",
+    "count": 12
+   }
+  ],
+  "word_error_by_class": {
+   "lexicon": {
+    "words": 16101,
+    "wrong": 208,
+    "rate": 0.012918452270045339
+   }
+  },
+  "by_subset": {
+   "with-digits": {
+    "sentences": 204,
+    "per": 0.017257462686567165,
+    "exact_sentence": 0.4019607843137255
+   },
+   "no-digits": {
+    "sentences": 808,
+    "per": 0.0055227591121476405,
+    "exact_sentence": 0.7623762376237624
+   }
+  },
+  "examples_of_disagreement": [
+   {
+    "id": "flores-devtest-137",
+    "text": "Setelah bendungan dibangun pada 1963, banjir musiman yang dapat menyebarkan sedimen ke sepanjang sungai berhasil dihentikan.",
+    "reference": "sətˈɛlah bəndˈuŋan dibˈaŋun pˌada səɹˈibu səmbˈilanrˈatus ˈɛnampˌuluhtˈiɡa bˈandʒir musˈiman jaŋ dˈapat məɲəbˈarkan sədˈimən kə səpˈandʒaŋ sˈuŋaɪ bərhˈasil dˌihəntˈikan",
+    "uccharan": "sətˈɛlah bəndˈuŋan dibˈaŋun pˌada sərˈibu səmbˈilan rˈatus ˈənampˌuluhtˈiɡa bˈandʒir musˈiman jaŋ dˈapat məɲəbˈarkan sədˈimən kə səpˈandʒaŋ sˈuŋaɪ bərhˈasil dˌihəntˈikan"
+   },
+   {
+    "id": "flores-devtest-18",
+    "text": "Selama seleksi tahun 1976, ia menasihati Carter tentang kebijakan luar negeri, kemudian menjabat sebagai Penasihat Keamanan Nasional (NSA) dari tahun 1977 hingga tahun 1981, menggantikan Henry Kissinger. ",
+    "reference": "səlˈama səlˈɛksi tˈahun səɹˈibu səmbˈilanrˈatus tˈudʒuhpˌuluhˈənam ˈia mənˌasihˈati tʃˈartər tˈɛntaŋ kəbidʒˈakan lˈuar nəɡˈɛri kəmudˈian məndʒˈabat səbˌaɡaɪ pənasˈihat kəamˈanan nˌasiˈonal ˌɛnˌɛsˈa dˌari tˈahun səɹˈibu səmbˈilanrˈatus tˈudʒuhpˌuluhtˈudʒuh hˈiŋɡa tˈahun səɹˈibu səmbˈilanrˈatus dəlˈapanpˌuluhsˈatu məŋɡantˈikan hˈɛnrj kisˈiŋər",
+    "uccharan": "səlˈama səlˈɛksi tˈahun sərˈibu səmbˈilan rˈatus tˈudʒuhpˌuluhˈənam ˈia mənˌasihˈati tʃˈartər tˈɛntaŋ kəbidʒˈakan lˈuar nəɡˈɛri kəmudˈian məndʒˈabat səbˌaɡaɪ pənasˈihat kəamˈanan nˌasiˈonal ˌɛnˌɛsˈa dˌari tˈahun sərˈibu səmbˈilan rˈatus tˈudʒuhpˌuluhtˈudʒuh hˈiŋɡa tˈahun sərˈibu səmbˈilan rˈatus dəlˈapanpˌuluhsˈatu məŋɡantˈikan hˈɛnrj kisˈiŋər"
+   },
+   {
+    "id": "flores-devtest-265",
+    "text": "\"Undang-Undang menuntut agar permainan video kekerasan yang dijual di negara bagian California dilabeli dengan stiker dengan keterangan \"18\" dan apabila menjualnya ke pembeli di bawah umur dapat dikenai hukuman berupa denda $1.000 per pelanggaran.  \"",
+    "reference": "ˈundaŋˈundaŋ mənˈuntut ˈaɡar pərmˈaɪnan vidˈɛo kəkərˈasan jaŋ didʒˈual di nəɡˈara baɡˈian tʃˌalifɔrnˈia dˌilabˈɛli dˈɛŋan stˈikər dˈɛŋan kətərˈaŋan dəlˈapanbəlas dan ˌapabˈila məndʒuˈalɲa kə pəmbˈɛli di bˈawah ˈumur dˈapat dˈikənaɪ hukˈuman bərˈupa dˈɛnda dˈɔlar səɹˈibu pər pəlaŋɡˈaran",
+    "uccharan": "ˈundaŋˈundaŋ mənˈuntut ˈaɡar pərmˈaɪnan vidˈɛo kəkərˈasan jaŋ didʒˈual di nəɡˈara baɡˈian tʃˌalifɔrnˈia dˌilabˈɛli dˈɛŋan stˈikər dˈɛŋan kətərˈaŋan dəlˈapanbəlas dan ˌapabˈila məndʒuˈalɲa kə pəmbˈɛli di bˈawah ˈumur dˈapat dikˈɛnaɪ hukˈuman bərˈupa dˈɛnda dˈolar sərˈibu pər pəlaŋɡˈaran"
+   },
+   {
+    "id": "flores-devtest-482",
+    "text": "\"Sebagian besar interpretasi determinisme teknologi mengandung dua gagasan umum: bahwa pengembangan teknologi itu sendiri mengikuti jalur yang sebagian besar melampaui pengaruh budaya atau politik, dan bahwa teknologi pada akhirnya memiliki \"efek\" yang melekat di masyarakat, bukan sekadar dikondisikan secara sosial.\"",
+    "reference": "səbaɡˈian bˈɛsar ˌintərprətˈasi dˌɛtərminˈismə tˌɛknolˈoɡi məŋˈanduŋ dˈua ɡaɡˈasan ˈumum bˌahwa pəŋəmbˈaŋan tˌɛknolˈoɡi ˈitu səndˈiri məŋikˈuti dʒˈalur jaŋ səbaɡˈian bˈɛsar məlampˈaʊi pəŋˈaruh budˈaja ˌataʊ polˈitik dan bˌahwa tˌɛknolˈoɡi pˌada axˈirɲa məmilˈiki ˈɛfək jaŋ məlˈɛkat di mˌaçarˈakat bˈukan səkˈadar dˌikondisˈikan sətʃˈara sosˈial",
+    "uccharan": "səbaɡˈian bˈɛsar ˌintərprətˈasi dˌɛtərminˈismə təknolˈoɡi məŋˈanduŋ dˈua ɡaɡˈasan ˈumum bˌahwa pəŋəmbˈaŋan təknolˈoɡi ˈitu səndˈiri məŋikˈuti dʒˈalur jaŋ səbaɡˈian bˈɛsar məlampˈaʊi pəŋˈaruh budˈaja ˌataʊ polˈitik dan bˌahwa təknolˈoɡi pˌada axˈirɲa məmilˈiki ˈɛfək jaŋ məlˈɛkat di mˌaçarˈakat bˈukan səkˈadar dˌikondisˈikan sətʃˈara sosˈial"
+   },
+   {
+    "id": "flores-devtest-943",
+    "text": "Dahulunya adalah kota kuno Smyrna, sekarang menjadi pusat komersial yang modern, berkembang, dan sibuk, terletak di sekitar teluk besar dan dikelilingi pegunungan.",
+    "reference": "dˌahulˈuɲa adˌalah kˈota kˈuno smjrnˈa səkˈaraŋ məndʒˈadi pˈusat kˌomərsˈial jaŋ mˈodərn bərkˈɛmbaŋ dan sˈibuk tərlˈɛtak di səkˈitar təlˈuk bˈɛsar dan dˌikəlilˈiŋi pəɡunˈuŋan",
+    "uccharan": "dˌahulˈuɲa adˌalah kˈota kˈuno smjrnˈa səkˈaraŋ məndʒˈadi pˈusat kˌomərsˈial jaŋ mˈodərn bərkˈɛmbaŋ dan sˈibuk tərlˈɛtak di səkˈitar tˈɛluk bˈɛsar dan dˌikəlilˈiŋi pəɡunˈuŋan"
+   },
+   {
+    "id": "flores-devtest-206",
+    "text": "Haiti tak menemui kendala terkait penyakit itu sejak era 1800-an, sebelum pasukan datang.",
+    "reference": "hˈaɪti tˈak mənəmˈui kəndˈala tˈɛrkaɪt pəɲˈakit ˈitu sˈɛdʒak ˈɛra səɹˈibu dəlˈapanrˈatusˈan səbˈɛlum pasˈukan dˈataŋ",
+    "uccharan": "hˈaɪti tˈak mənəmˈui kəndˈala tˈɛrkaɪt pəɲˈakit ˈitu sˈɛdʒak ˈɛra sərˈibu dəlˈapan rˈatusˈan səbˈɛlum pasˈukan dˈataŋ"
+   },
+   {
+    "id": "flores-devtest-183",
+    "text": "Gempa tersebut berpusat sekitar 20 km (15 mil) di utara-timur laut Dillon, serta sekitar 65 km (40 mil) di selatan Butte.",
+    "reference": "ɡˈɛmpa tərsˈɛbut bərpˈusat səkˈitar dˈuapˌuluh kˌaˈɛm lˈimabəlas mˈil di utˈaratˈimur lˈaʊt dˈilon sˈɛrta səkˈitar ˈɛnampˌuluhlˈima kˌaˈɛm ˈɛmpatpˌuluh mˈil di səlˈatan bˈuttə",
+    "uccharan": "ɡˈɛmpa tərsˈɛbut bərpˈusat səkˈitar dˈuapˌuluh kˌaˈɛm lˈimabəlas mˈil di utˈaratˈimur lˈaʊt dˈilon sˈɛrta səkˈitar ˈənampˌuluhlˈima kˌaˈɛm ˈəmpatpˌuluh mˈil di səlˈatan bˈutə"
+   },
+   {
+    "id": "flores-devtest-99",
+    "text": "Sebagian pasien kemungkinan ketularan penyakit itu di rumah sakit, menurut perkiraan Dr. Moll, dan paling sedikit dua orang adalah petugas kesehatan di rumah sakit.",
+    "reference": "səbaɡˈian pˈasin kəmuŋkˈinan kətulˈaran pəɲˈakit ˈitu di rˈumah sˈakit mənˈurut pərkirˈaan dˌeər mˈol dan pˈaliŋ sədˈikit dˈua ˈoraŋ adˌalah pətˈuɡas kəsəhˈatan di rˈumah sˈakit",
+    "uccharan": "səbaɡˈian pˈasin kəmuŋkˈinan kətulˈaran pəɲˈakit ˈitu di rˈumah sˈakit mənˈurut pərkirˈaan dˌeˈɛr mˈol dan pˈaliŋ sədˈikit dˈua ˈɔraŋ adˌalah pətˈuɡas kəsəhˈatan di rˈumah sˈakit"
+   },
+   {
+    "id": "flores-devtest-489",
+    "text": "Kemasyhurannya sebagai pusat kemewahan berawal dari tahun 400 sampai sekitar tahun 1100.",
+    "reference": "kəmˌaçhurˈanɲa səbˌaɡaɪ pˈusat kəməwˈahan bərˈawal dˌari tˈahun ˈəmpatrˈatus sˈampaɪ səkˈitar tˈahun səɹˈibu sərˈatus",
+    "uccharan": "kəmˌaçhurˈanɲa səbˌaɡaɪ pˈusat kəməwˈahan bərˈawal dˌari tˈahun ˈəmpat rˈatus sˈampaɪ səkˈitar tˈahun sərˈibu sərˈatus"
+   },
+   {
+    "id": "flores-devtest-318",
+    "text": "Xinhua melaporkan bahwa penyelidik pemerintah menemukan dua perekam penerbangan 'kotak hitam' pada hari Rabu.",
+    "reference": "zinhˈua məlapˈɔrkan bˌahwa pəɲəlˈidik pəmərˈintah mənəmˈukan dˈua pərˈɛkam pənərbˈaŋan kˈotak hˈitam pˌada hˈari rˈabu",
+    "uccharan": "ksinhˈua məlapˈɔrkan bˌahwa pəɲəlˈidik pəmərˈintah mənəmˈukan dˈua pərˈɛkam pənərbˈaŋan kˈotak hˈitam pˌada hˈari rˈabu"
+   },
+   {
+    "id": "flores-devtest-298",
+    "text": "Ini adalah CEP kelima Martelly dalam empat tahun. ",
+    "reference": "ˈini adˌalah tʃˌeepˈe kəlˈima mˈartəlj dˈalam ˈɛmpat tˈahun",
+    "uccharan": "ˈini adˌalah tʃˌeˌepˈe kəlˈima mˈartəlj dˈalam ˈɛmpat tˈahun"
+   },
+   {
+    "id": "flores-devtest-19",
+    "text": "Sebagai NSA, ia mendampingi Carter dalam menangani persoalan diplomatik luar negeri, misalnya Perjanjian Camp David tahun 1978, normalisasi hubungan AS-China di akhir 1970-an, Revolusi Iran yang mengarah pada krisis tawanan Iran tahun 1979, dan invasi Soviet di Afghanistan tahun 1979. ",
+    "reference": "səbˌaɡaɪ ˌɛnˌɛsˈa ˈia məndampˈiŋi tʃˈartər dˈalam mənaŋˈani pərsoˈalan dˌiplomˈatik lˈuar nəɡˈɛri misˈalɲa pərdʒandʒˈian tʃˈamp dˈavid tˈahun səɹˈibu səmbˈilanrˈatus tˈudʒuhpˌuluhdəlˈapan nˌɔrmalisˈasi hubˈuŋan ˌaˈɛsχˈina di ˈaxir səɹˈibu səmbˈilanrˈatus tˈudʒuhpˌuluhˈan rˌɛvolˈusi ˈiran jaŋ məŋˈarah pˌada krˈisis tawˈanan ˈiran tˈahun səɹˈibu səmbˈilanrˈatus tˈudʒuhpˌuluhsəmbˈilan dan invˈasi sˈovit di ˌafɡhanˈistan tˈahun səɹˈibu səmbˈilanrˈatus tˈudʒuhpˌuluhsəmbˈilan",
+    "uccharan": "səbˌaɡaɪ ˌɛnˌɛsˈa ˈia məndampˈiŋi tʃˈartər dˈalam mənaŋˈani pərsoˈalan dˌiplomˈatik lˈuar nəɡˈɛri misˈalɲa pərdʒandʒˈian tʃˈamp dˈavid tˈahun sərˈibu səmbˈilan rˈatus tˈudʒuhpˌuluhdəlˈapan nˌɔrmalisˈasi hubˈuŋan ˌaˈɛsχˈina di ˈaxir sərˈibu səmbˈilan rˈatus tˈudʒuhpˌuluhˈan rˌɛvolˈusi ˈiran jaŋ məŋˈarah pˌada krˈisis tawˈanan ˈiran tˈahun sərˈibu səmbˈilan rˈatus tˈudʒuhpˌuluhsəmbˈilan dan invˈasi sˈovit di ˌafɡhanˈistan tˈahun sərˈibu səmbˈilan rˈatus tˈudʒuhpˌuluhsəmbˈilan"
+   }
+  ]
+ }
+}

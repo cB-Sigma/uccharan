@@ -672,6 +672,31 @@ fn latin_languages_read_their_own_numbers() {
     );
 }
 
+/// Indonesian: money written with Rp before the amount, ordinals with ke-,
+/// clock times with a full stop, dates and the language's abbreviations.
+#[test]
+fn indonesian_forms() {
+    for (t, want) in [
+        ("Saya punya 25 buku.", "Saya punya dua puluh lima buku."),
+        ("Harganya Rp 15.000,-.", "Harganya lima belas ribu rupiah."),
+        ("Rp2.500", "dua ribu lima ratus rupiah"),
+        ("abad ke-21", "abad kedua puluh satu"),
+        ("ke-1", "pertama"),
+        ("pukul 10.30", "pukul sepuluh tiga puluh"),
+        ("17/08/2024", "tujuh belas Agustus dua ribu dua puluh empat"),
+        ("3,5 kg", "tiga koma lima kilogram"),
+        ("Jl. Sudirman No. 5", "Jalan Sudirman Nomor lima"),
+        ("buku, pena, dll.", "buku, pena, dan lain-lain."),
+        ("1.000.000", "sejuta"),
+    ] {
+        let n = norm(t, Lang::Id);
+        check(t, &n);
+        assert_eq!(n.text, want, "{t}");
+    }
+    let n = norm("Rp 15.000", Lang::Id);
+    assert_eq!(n.spans[0].kind, SpanKind::Money);
+}
+
 /// Numbers written in groups of three digits, decimals, percentages and
 /// currency signs, as the phonemiser reads them in each mode.
 #[test]
@@ -808,6 +833,7 @@ fn latin_numbers_round_trip() {
         (Lang::Nb, 12.0),
         (Lang::Da, 32.0),
         (Lang::El, 14.0),
+        (Lang::Id, 3.5),
     ];
     for &(l, bound) in bounds {
         for mode in [Mode::Compatible, Mode::Improved] {

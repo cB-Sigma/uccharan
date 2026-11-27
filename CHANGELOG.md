@@ -53,6 +53,28 @@ All notable changes are listed here. The format follows
   Gregorian ones.
 - Python, WASM, C and demo; Tatoeba dev and held-out sets and a FLORES-200 held-out set,
   gold set, `tools/fa_lexicon.py`, `tools/eval/fa_homorich.py`, docs, DATA_LICENSES.
+- **Indonesian** (`id`, also `id-id`, `ind`, `indonesian`; espeak voice `id`, as the Piper voice
+  `id_ID-news_tts-medium`). Letter rules written from descriptions of the language (Soderberg &
+  Olson 2008; Sneddon et al. 2010; Cohn 1989), not from espeak-ng. Compatible mode follows the
+  reference voice: a stressed e is ɛ and an unstressed one ə, a prefix-like first syllable is
+  unstressed, sy is ç. Improved mode reads e as ə and takes the mid vowel é from a word list
+  written for uccharan (`lang/id-ms-words.lang`, with the forms its listed prefixes and suffixes
+  make), stresses the last syllable when the penult has ə, and says final k as ʔ. Numbers with
+  the decimal comma (seribu, sejuta, semiliar); improved and normalise-only mode read `Rp 15.000`
+  and `Rp15.000,-` as *lima belas ribu rupiah*, *ke-3* as *ketiga*, clock times written *10.30*
+  or *10:30*, dates, and the language's abbreviations (*dll.*, *dsb.*, *yth.*, *Jl.*, *km*,
+  *WIB*). Held-out FLORES-200 against espeak-ng 1.51: PER 0.83 % (0.55 % without digits);
+  improved-mode test words 30 of 30; normalise-only held-out rows 19 of 19; 2.0× espeak-ng's
+  speed on one thread.
+- Language files (Latin script): `[letters.compat]` and `[letters.improved]` letter rules for one
+  mode, before `[pre]`; `[respell]` word lists (also inside the affixes of `respell-prefixes` and
+  `respell-suffixes`); the full stop of an `[abbreviations]` entry no longer ends the sentence;
+  `+word` readings for the parts of number words; stress options `schwa-final`,
+  `schwa-final-improved`, `alternate-free` and `compound-first`; currency codes written before
+  the amount (`currency-code Rp rupiah`, also usable in `cents-word`), `currency-before`,
+  ordinals with a prefix (`ordinal-prefix ke- ke`), `and-below-ten`, and the clock-time options
+  `time-before`, `time-minute-before` and `time-minutesN`. Every other language reads exactly as before
+  (identical output on its development sentences in both modes, and in normalise-only mode).
 
 ## [1.0.0] - 2026-11-19
 

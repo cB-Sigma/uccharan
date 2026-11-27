@@ -1,0 +1,42 @@
+# Indonesian (standard Indonesian, Jakarta-based educated usage): improved-mode gold set, dev split.
+# Written by hand before any improved-mode work on the language was measured on
+# it; the dev/test split was fixed when the file was written. Test rows are
+# scored once per change of the language and never used to adjust rules.
+# Sources (standard descriptions; no phonemizer):
+#   Soderberg & Olson (2008), "Indonesian", Journal of the International Phonetic Association 38(2); Wikipedia, "Indonesian phonology" and "Help:IPA/Malay"; Sneddon et al., Indonesian: A Comprehensive Grammar (2nd ed., 2010), ch. 1; Cohn (1989), "Stress in Indonesian and bracketing paradoxes"
+# Notation: stress on the penult, on the last syllable when the penult has schwa; e is ə unless the word is spelled with é in dictionaries (e, or ɛ in a closed syllable); o may be ɔ in a closed syllable; final k is ʔ; c j ny ng sy kh are tʃ dʒ ɲ ŋ ʃ x; word-final ai au are diphthongs.
+# check=ipa: segments must equal one expected form after notational
+# normalisation (stress marks, tie bars, non-syllabic and syllabic marks
+# removed; a long consonant written with ː counts as double); the primary
+# stress must fall on the same vowel. Alternatives are separated by |.
+# id	word	expected
+id-d01	makan	mˈakan
+id-d02	besar	bəsˈar
+id-d03	meja	mˈedʒa
+id-d04	enak	ˈenaʔ
+id-d05	dengan	dəŋˈan
+id-d06	tidak	tˈidaʔ
+id-d07	bapak	bˈapaʔ
+id-d08	nyanyi	ɲˈaɲi
+id-d09	syarat	ʃˈarat
+id-d10	khusus	xˈusus
+id-d11	cinta	tʃˈinta
+id-d12	jalan	dʒˈalan
+id-d13	sore	sˈore
+id-d14	ekor	ˈekor|ˈekɔr
+id-d15	lebih	ləbˈih
+id-d16	kecil	kətʃˈil
+id-d17	pendek	pˈendeʔ|pˈɛndɛʔ|pˈɛndeʔ|pˈendɛʔ
+id-d18	pantai	pˈantai
+id-d19	pulau	pˈulau
+id-d20	sekolah	səkˈolah|səkˈɔlah
+id-d21	mengapa	məŋˈapa
+id-d22	menggunakan	məŋɡunˈakan
+id-d23	bahasa	bahˈasa
+id-d24	empat	əmpˈat
+id-d25	tempe	tˈempe|tˈɛmpe
+id-d26	merah	mˈerah
+id-d27	rumah	rˈumah
+id-d28	anjing	ˈandʒiŋ
+id-d29	nenek	nˈeneʔ|nˈenɛʔ
+id-d30	orang	ˈoraŋ|ˈɔraŋ

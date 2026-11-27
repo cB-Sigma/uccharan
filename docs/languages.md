@@ -1,6 +1,6 @@
 # Languages
 
-uccharan phonemises 46 language tags. English (US and British) and Hindi have hand-built front
+uccharan phonemises 47 language tags. English (US and British) and Hindi have hand-built front
 ends with their own lexicons; the others run on two shared engines, one for Brahmic and
 Perso-Arabic scripts and one for alphabets (Latin-script languages and Greek), each driven by a
 short language file of letters, rewrite rules, exceptions and number words
@@ -73,6 +73,7 @@ Runs on that machine differ by about ±10 %.
 | Norwegian Bokmål | `nb` | `nb` | FLORES-200, 1,012 sentences | 0.96 % | 0.46 % | 2.3× † | Piper `no_NO` (2) |
 | Danish | `da` | `da` | FLORES-200, 1,012 sentences | 1.95 % | 1.49 % | 27.1× † | Piper `da_DK` (1) |
 | Greek | `el` | `el` | FLORES-200, 1,012 sentences | 0.99 % ‖ | 0.78 % | 3.1× ‖ | Piper `el_GR` (3) |
+| Indonesian | `id` | `id` ⁂ | FLORES-200, 1,012 sentences | 0.83 % | 0.55 % | 2.0× ⁂ | Piper `id_ID` (1) |
 
 ‖ Greek was measured against espeak-ng **1.51** (the system library of a shared 4-vCPU Linux
 container), not 1.52.0 as the other rows, with the letter rules alone (Greek has no word table).
@@ -83,6 +84,13 @@ container while other builds were running; Spanish in the same run gave 2.0× (2
 ✦ The Belgian and Swiss French voices are scored on the French sentences; they differ from the
 French reading only in the numbers 70–99 (septante, huitante, nonante). Their speed is the French
 voice's: in one run on a busy machine French 4.5×, `fr-be` 4.5×, `fr-ch` 5.2×.
+
+⁂ Indonesian is measured against espeak-ng **1.51** (the version installed on the measuring
+machine; the rows without a mark used 1.52.0). Speed is throughput in words per second on one thread with
+`tools/bench/compare.py --rounds 15 --threads 1`, the lower of two runs, on a shared 4-vCPU Linux
+machine (Intel Xeon, 2.1 GHz) that was busy with other builds at the time
+([`compare_id.json`](../tools/bench/results/compare_id.json)): 32 µs per sentence at the median
+against espeak-ng's 67 µs.
 
 ‡ espeak-ng has no voice for Sanskrit, Bhojpuri, Maithili, Magahi, Dogri or Bodo; text in them is read
 with its Hindi voice, and compatible mode is measured against that reading.
@@ -734,6 +742,38 @@ without it). Voices trained on espeak-ng `el` output: Piper `el_GR-rapunzelina-l
 map), `el_GR-rapunzelina-medium` and `el_GR-joy-medium`; every symbol uccharan writes for Greek is
 in their maps (the cedilla of ç after NFD decomposition only in the two medium voices', as with
 espeak-ng's own output).
+
+**Indonesian** (`id`, also `id-id`, `ind`, `indonesian`) is written in a near-phonemic Latin
+spelling, so its letter rules are short (`crates/uccharan/lang/id.lang`, written from Soderberg &
+Olson 2008, "Indonesian", *JIPA* 38(2), Sneddon et al. 2010 and Cohn 1989; not from espeak-ng).
+What the spelling leaves open is the e: the schwa (pepet, *besar*) and the mid vowel é (taling,
+*meja*) are both written e. **Improved mode** reads e as ə and takes é from a word list written
+for uccharan (`crates/uccharan/lang/id-ms-words.lang`, about 250 words and their forms with the
+prefixes and suffixes listed in the language file: *mejanya*, *kedesaan*), plus é in a last
+syllable closed by k, h, t, s, l, p or ng (*pendek*, *oleh*, *karet*, *model*) and in a final open
+syllable (*sore*, *tempe*). Stress falls on the penult, on the last syllable when the penult has
+ə (*besar* bəsˈar, *bekerja* bəkərdʒˈa); final k and k before a consonant are ʔ (*bapak*
+bˈapaʔ); ai and au are diphthongs at the end of a word only (*pantai*, but *baik*, *laut*).
+**Compatible mode** follows the Piper voice `id_ID-news_tts-medium`, trained on espeak-ng's `id`
+voice: e is ɛ when stressed (primary or secondary) and ə when not, the e of a prefix-like first
+syllable is an unstressed ə (*mereka*, *pengetahuan*), sy is ç, ai is a diphthong before a
+consonant (*lain*), o before r is ɔ, and a schwa in the penult gives the stress to the syllable
+before (*dikenal* dˈikənal) or after (*telah* təlˈah), as the voice does; a short
+`[respell.compat]` list holds frequent words whose first e the voice says as ə (*telah*,
+*perang*, *kenal*) and the numerals *empat* and *enam* (ˈəmpat). Pre-1972 spellings in names (dj,
+tj, sj, oe) are read as their modern letters. Numbers: *satu … sembilan*, *sepuluh*, *sebelas*,
+*dua belas*, *dua puluh*, *seratus*, *seribu*, *sejuta*, *semiliar*, *triliun*; the comma is
+the decimal sign and the full stop groups thousands. Improved mode and normalise-only mode read
+**Rp** before an amount (also *Rp15.000,-*) as *… rupiah* after it, ordinals with **ke-**
+(*ke-3* ketiga, *ke-21* kedua puluh satu, *ke-1* pertama), clock times with a colon or a full stop
+(*pukul 10.30* sepuluh tiga puluh), dates with CLDR month names, and abbreviations of the
+language (*dll.* dan lain-lain, *Jl.* Jalan, *km* kilometer; the full stop of a listed
+abbreviation does not end the sentence). Held-out FLORES-200: PER 0.83 %, 0.55 % without the
+sentences with digits; most of what remains is stress and e quality in words the voice knows
+from its own list (*orang* ˈoraŋ beside ˈɔraŋ, *persen*), symbols the voice names (*/* garis
+miring) and English words. Improved mode: 30 of 30 hand-written test words (the reference voice
+6 of 30; `tools/eval/gold/improved/id_test.tsv`). Normalise-only mode: 19 of 19 held-out rows of
+`tools/eval/gold/norm/id.tsv`.
 
 **Spanish** (`es`) is the first language on the Latin-script engine (`crates/uccharan/src/latin.rs`):
 letter rules, the Spanish stress rule with written accents, secondary stress on alternate syllables,

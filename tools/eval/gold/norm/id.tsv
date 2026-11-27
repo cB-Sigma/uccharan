@@ -1,0 +1,40 @@
+# Indonesian: written by hand before the Indonesian normaliser was written; split fixed then.
+# split	class	input	expected	options
+dev	cardinal	25	dua puluh lima	
+heldout	cardinal	11	sebelas	
+dev	cardinal	100	seratus	
+heldout	cardinal	1000	seribu	
+dev	cardinal	2024	dua ribu dua puluh empat	
+heldout	cardinal	1.500	seribu lima ratus	
+dev	cardinal	15.000	lima belas ribu	
+heldout	cardinal	1.000.000	satu juta || sejuta	
+dev	cardinal	2.500.000	dua juta lima ratus ribu	
+heldout	cardinal	3.000.000.000	tiga miliar	
+dev	decimal	3,5	tiga koma lima	
+heldout	decimal	0,25	nol koma dua lima || nol koma dua puluh lima	
+dev	percent	25%	dua puluh lima persen	
+heldout	percent	7,5%	tujuh koma lima persen	
+dev	money	Rp 15.000	lima belas ribu rupiah	
+heldout	money	Rp15.000,-	lima belas ribu rupiah	
+dev	money	Rp 2.500	dua ribu lima ratus rupiah	
+heldout	money	Rp 1.000.000	satu juta rupiah || sejuta rupiah	
+dev	money	$100	seratus dolar	
+heldout	money	50 €	lima puluh euro	
+dev	ordinal	ke-3	ketiga	
+heldout	ordinal	ke-21	kedua puluh satu	
+dev	ordinal	ke-1	pertama || kesatu	
+heldout	ordinal	abad ke-19	abad kesembilan belas	
+dev	date	17/08/2024	tujuh belas Agustus dua ribu dua puluh empat	
+heldout	date	01/01/2000	satu Januari dua ribu	
+dev	time	pukul 10.30	pukul sepuluh tiga puluh	
+heldout	time	09:15	sembilan lima belas	
+dev	time	pukul 7.05	pukul tujuh lewat lima || pukul tujuh nol lima	
+heldout	abbreviation	dll.	dan lain-lain	
+dev	abbreviation	dsb.	dan sebagainya	
+heldout	measure	5 km	lima kilometer	
+dev	measure	10 kg	sepuluh kilogram	
+heldout	year	tahun 1945	tahun seribu sembilan ratus empat puluh lima	
+dev	cardinal	-5	minus lima	
+heldout	abbreviation	yth.	yang terhormat	
+dev	abbreviation	dkk.	dan kawan-kawan	
+heldout	abbreviation	Jl. Sudirman	Jalan Sudirman	

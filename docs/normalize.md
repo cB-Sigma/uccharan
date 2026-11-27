@@ -168,6 +168,13 @@ Number spans carry `value` (the digits read).
   πέντε; *10.30* after *στις*); common abbreviations in full (*κ.λπ.* και λοιπά, *π.χ.* για
   παράδειγμα, *δηλ.* δηλαδή, *μ.Χ.*, *π.μ.*, *τηλ.*, *κ.* κύριος). Gold set:
   `tools/eval/gold/norm/el.tsv`.
+- **Indonesian** (id): numbers with the decimal comma and the full stop between groups
+  (*1.500* seribu lima ratus, *3,5* tiga koma lima, *1.000.000* sejuta), money written with
+  `Rp` or `IDR` before the amount (also `Rp15.000,-`) said as *lima belas ribu rupiah*, ordinals
+  with *ke-* (*ke-21* kedua puluh satu, *ke-1* pertama), clock times *10:30* and *10.30*
+  (sepuluh tiga puluh), dates with CLDR month names (*17 Agustus 2024*), and the abbreviations
+  of `[abbreviations]` in its language file (*dll.* dan lain-lain, *dsb.*, *yth.*, *Jl.* Jalan,
+  *km*, *kg*, *WIB*), which also keep a sentence whole after their full stop.
 - **Other Indian languages** (bn, mr, ne, gu, pa, or, te, kn, ta, ml, as, kok, si, sd, ur): numbers in
   any of the Indic digit blocks or ASCII, with the language's number words, `%` and `₹`. Dates,
   times and phone numbers are read part by part. For bn, gu, kn, ml, mr, ne, or, pa, ta, te and ur the number words are the standard written

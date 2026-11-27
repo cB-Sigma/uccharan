@@ -58,6 +58,19 @@ pub struct Latin {
     /// Letter passes of improved mode only, after the others
     /// (`[pre.improved]`, `[pre.improved.2]`).
     pre_improved: Vec<RuleSet>,
+    /// Letter rules of one mode only (`[letters.compat]`,
+    /// `[letters.improved]`), applied to the spelling before `[pre]`.
+    letters_compat: RuleSet,
+    letters_improved: RuleSet,
+    /// `[respell]` lines `word spelling`: the word is read as if written
+    /// so, also inside the affixes of `respell-prefixes` and
+    /// `respell-suffixes` (Indonesian and Malay: which e is é);
+    /// `[respell.compat]` and `[respell.improved]` for one mode only.
+    respell: HashMap<String, String>,
+    respell_compat: HashMap<String, String>,
+    respell_improved: HashMap<String, String>,
+    respell_prefixes: Vec<String>,
+    respell_suffixes: Vec<String>,
     /// Phoneme passes after stress (`[post]`, `[post.2]`, ...).
     post: Vec<RuleSet>,
     post_compat: RuleSet,
@@ -154,6 +167,13 @@ pub struct Latin {
     two_syllable_secondary: bool,
     final_vowel_unstressed: bool,
     final_long: bool,
+    schwa_final: bool,
+    schwa_final_improved: bool,
+    alternate_free: bool,
+    /// `compound-first`: in compatible mode the first part of a number word
+    /// joined with `+` keeps its primary stress as well as the last
+    /// (Indonesian dua+puluh+lima).
+    compound_first: bool,
     words: HashMap<String, (String, String)>,
     /// `[words.improved]`: readings used in improved mode only, before the
     /// word table (where the reference voice's reading is a known error).
@@ -202,6 +222,8 @@ impl Latin {
         let pre = passes("pre")?;
         let pre_improved = passes("pre.improved")?;
         let post = passes("post")?;
+        let letters_compat = f.rules("letters.compat", &mut classes)?;
+        let letters_improved = f.rules("letters.improved", &mut classes)?;
         let post_compat = f.rules("post.compat", &mut classes)?;
         let post_improved = f.rules("post.improved", &mut classes)?;
         let clause = f.rules("clause", &mut classes)?;
@@ -216,13 +238,44 @@ impl Latin {
         // last syllable), initial-secondary (a lone syllable before the
         // primary gets one), two-syllable-secondary, final-vowel-unstressed
         // (a word-final vowel gives its stress to the syllable before),
-        // final-long (penult rule: a long final vowel after a short one).
+        // final-long (penult rule: a long final vowel after a short one),
+        // schwa-final (penult rule: an unstressable penult gives the stress
+        // to the last syllable, not the one before; schwa-final-improved: in
+        // improved mode only), alternate-free
+        // (`secondary = alternate` starts at the first syllable that may
+        // take stress and passes over the ones that may not), compound-first
+        // (see `compound_first`).
         let options = meta.get("stress-options").cloned().unwrap_or_default();
         let opt = |name: &str| options.split_whitespace().any(|o| o == name);
+        let respell = |name: &str| -> HashMap<String, String> {
+            f.lines(name)
+                .iter()
+                .filter_map(|l| {
+                    let mut p = l.split_whitespace();
+                    Some((p.next()?.to_lowercase(), p.next()?.to_string()))
+                })
+                .collect()
+        };
+        let list = |name: &str| -> Vec<String> {
+            let mut v: Vec<String> = meta
+                .get(name)
+                .map(|v| v.split_whitespace().map(str::to_string).collect())
+                .unwrap_or_default();
+            // Longest first.
+            v.sort_by_key(|x| std::cmp::Reverse(x.chars().count()));
+            v
+        };
         Ok(Latin {
             tag: meta.get("tag").cloned().unwrap_or_default(),
             pre,
             pre_improved,
+            letters_compat,
+            letters_improved,
+            respell: respell("respell"),
+            respell_compat: respell("respell.compat"),
+            respell_improved: respell("respell.improved"),
+            respell_prefixes: list("respell-prefixes"),
+            respell_suffixes: list("respell-suffixes"),
             post,
             post_compat,
             post_improved,
@@ -308,6 +361,10 @@ impl Latin {
             two_syllable_secondary: opt("two-syllable-secondary"),
             final_vowel_unstressed: opt("final-vowel-unstressed"),
             final_long: opt("final-long"),
+            schwa_final: opt("schwa-final"),
+            schwa_final_improved: opt("schwa-final-improved"),
+            alternate_free: opt("alternate-free"),
+            compound_first: opt("compound-first"),
             words: langdef::words(&f),
             spelling_improved: f
                 .lines("spelling.improved")
@@ -345,17 +402,24 @@ impl Latin {
                 .collect(),
             alphabet: {
                 // The letters of `[spell]` and of the left side of the
-                // first letter rules (later passes read phonemes).
+                // first letter rules and of the per-mode ones (later passes
+                // read phonemes).
                 let mut a: Vec<char> = f
                     .lines("spell")
                     .iter()
                     .filter_map(|l| l.chars().next())
-                    .chain(f.lines("pre").iter().flat_map(|l| {
-                        l.split_once("->")
-                            .map_or("", |(lhs, _)| lhs)
-                            .chars()
-                            .collect::<Vec<_>>()
-                    }))
+                    .chain(
+                        f.lines("pre")
+                            .iter()
+                            .chain(f.lines("letters.compat").iter())
+                            .chain(f.lines("letters.improved").iter())
+                            .flat_map(|l| {
+                                l.split_once("->")
+                                    .map_or("", |(lhs, _)| lhs)
+                                    .chars()
+                                    .collect::<Vec<_>>()
+                            }),
+                    )
                     .filter(|c| c.is_alphabetic() && !c.is_ascii())
                     .flat_map(char::to_lowercase)
                     .collect();
@@ -379,6 +443,12 @@ impl Latin {
     /// syllable that is free and stands between two syllables without
     /// stress, scanning from the left (a trochaic pattern).
     fn stress(&self, ph: &str, spelling: &str) -> String {
+        self.stress_in(ph, spelling, true)
+    }
+
+    /// [`Latin::stress`] for one mode (`schwa-final-improved` applies in
+    /// improved mode only).
+    fn stress_in(&self, ph: &str, spelling: &str, compat: bool) -> String {
         // Short words (nearly all) are worked on without the heap.
         const SHORT: usize = 64;
         let (mut cs_short, mut nuclei_short, mut level_short) =
@@ -459,7 +529,14 @@ impl Latin {
                     k = n - 1;
                 }
                 if level[k] == 0 && n > 1 {
-                    k = if k > 0 { k - 1 } else { k + 1 };
+                    let schwa_final = self.schwa_final || (self.schwa_final_improved && !compat);
+                    k = if schwa_final && k + 1 < n && level[k + 1] != 0 {
+                        k + 1
+                    } else if k > 0 {
+                        k - 1
+                    } else {
+                        k + 1
+                    };
                 }
                 Some(k)
             }
@@ -486,9 +563,15 @@ impl Latin {
         }
         if self.secondary && primary.is_some_and(|p| p >= 2) {
             let p = primary.unwrap_or(0);
-            let mut k = 0;
+            let mut k = if self.alternate_free {
+                (0..p).find(|&k| level[k] != 0).unwrap_or(p)
+            } else {
+                0
+            };
             while k + 1 < p {
-                level[k] = 2;
+                if !self.alternate_free || level[k] < 0 {
+                    level[k] = 2;
+                }
                 k += 2;
             }
         }
@@ -566,6 +649,24 @@ impl Latin {
         // the last demoted to secondary.
         if lower.contains('+') {
             let parts: Vec<&str> = lower.split('+').filter(|p| !p.is_empty()).collect();
+            // The part that keeps its primary stress: the last one that has
+            // one (Indonesian "lima+belas": belas is unstressed).
+            // `[words]` entries written `+word` are the reading of a part
+            // inside such a compound only (Indonesian `+belas`).
+            let part = |p: &str| match self.words.get(&format!("+{p}")) {
+                Some((c, i)) => {
+                    if compat {
+                        c.clone()
+                    } else {
+                        i.clone()
+                    }
+                }
+                None => self.word(p, compat),
+            };
+            let keep = parts
+                .iter()
+                .rposition(|p| *p != "ì" && part(p).contains('ˈ'))
+                .unwrap_or(parts.len().saturating_sub(1));
             let mut out = String::new();
             for (k, p) in parts.iter().enumerate() {
                 // The "y" of a number ("treinta y uno") is unstressed.
@@ -573,8 +674,8 @@ impl Latin {
                     out.push('i');
                     continue;
                 }
-                let mut w = self.word(p, compat);
-                if k + 1 < parts.len() {
+                let mut w = part(p);
+                if k != keep && !(k == 0 && self.compound_first && compat) {
                     // Word-level clause rules first (Spanish open e).
                     w = self.clause.apply(&w, &self.classes);
                     out.push_str(&w.replace('ˈ', "ˌ"));
@@ -597,7 +698,17 @@ impl Latin {
                 }
             }
         }
-        let mut ph = lower.clone();
+        let mut ph = self
+            .respelled(&lower, compat)
+            .unwrap_or_else(|| lower.clone());
+        let letters = if compat {
+            &self.letters_compat
+        } else {
+            &self.letters_improved
+        };
+        if !letters.is_empty() {
+            ph = letters.apply(&ph, &self.classes);
+        }
         for pass in &self.pre {
             ph = pass.apply(&ph, &self.classes);
         }
@@ -606,7 +717,7 @@ impl Latin {
                 ph = pass.apply(&ph, &self.classes);
             }
         }
-        let mut s = self.stress(&ph, &lower);
+        let mut s = self.stress_in(&ph, &lower, compat);
         for pass in &self.post {
             s = pass.apply(&s, &self.classes);
         }
@@ -632,6 +743,42 @@ impl Latin {
             return out;
         }
         ph.to_string()
+    }
+
+    /// The spelling `[respell]` gives a lower-cased word, looked up whole,
+    /// then without one of `respell-suffixes`, then without one of
+    /// `respell-prefixes` (and a suffix).
+    fn respelled(&self, lower: &str, compat: bool) -> Option<String> {
+        let mode = if compat {
+            &self.respell_compat
+        } else {
+            &self.respell_improved
+        };
+        if self.respell.is_empty() && mode.is_empty() {
+            return None;
+        }
+        let find = |w: &str| mode.get(w).or_else(|| self.respell.get(w));
+        let with_suffix = |w: &str| -> Option<String> {
+            if let Some(r) = find(w) {
+                return Some(r.clone());
+            }
+            self.respell_suffixes.iter().find_map(|s| {
+                let stem = w.strip_suffix(s.as_str())?;
+                (stem.chars().count() >= 2)
+                    .then(|| find(stem))
+                    .flatten()
+                    .map(|r| format!("{r}{s}"))
+            })
+        };
+        with_suffix(lower).or_else(|| {
+            self.respell_prefixes.iter().find_map(|p| {
+                let rest = lower.strip_prefix(p.as_str())?;
+                (rest.chars().count() >= 2)
+                    .then(|| with_suffix(rest))
+                    .flatten()
+                    .map(|r| format!("{p}{r}"))
+            })
+        })
     }
 
     /// One word read by the rules alone, as it would stand by itself (the

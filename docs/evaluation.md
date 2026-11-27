@@ -613,6 +613,31 @@ What is still wrong on the test words: lexical vowel quality (French *soleil* s�
 Italian *occhio* with i for j, Portuguese *quente* and *cinco* (nasal vowel before a stop), *azul*
 with a final w, German *Garage* with a short a.
 
+### Indonesian (compatible and improved mode)
+
+Sentences: FLORES-200 (`ind_Latn`; dev for tuning, devtest held out, scored once per change of
+the language). Reference: espeak-ng **1.51**, voice `id`, through its library API (the version on
+the measuring machine). Improved-mode words: `tools/eval/gold/improved/id_{dev,test}.tsv`, 30
+words each, written by hand from Soderberg & Olson (2008), Sneddon et al. (2010) and Cohn (1989)
+before the rules were tuned; normalise-only rows: `tools/eval/gold/norm/id.tsv` (19 dev, 19
+held-out), written the same way.
+
+| set | PER | without stress | without digits | identical sentences |
+|---|---|---|---|---|
+| dev (997 sentences) | 0.80 % | 0.70 % | 0.53 % | 70.5 % |
+| held-out (1,012 sentences) | **0.83 %** | 0.70 % | 0.55 % | 69.0 % |
+
+| gold set | reference | compatible | improved |
+|---|---|---|---|
+| words, dev (30) | 40.0 % | 40.0 % | 100 % |
+| words, test (30) | 20.0 % | 20.0 % | **100 %** |
+| normalise-only rows, held-out (19) | | | **19 / 19** |
+
+Speed (`tools/bench/compare.py --langs id --rounds 15 --threads 1`, shared 4-vCPU Linux machine,
+Intel Xeon 2.1 GHz, under load from other builds; lower of two runs): 32 µs per sentence at the
+median against 67 µs, 0.57 million words per second against 0.28 million, **2.0×**; start-up and
+first call 1.3 ms against 5.4 ms.
+
 ### Bhojpuri and Maithili (improved mode against the Hindi-voice fallback)
 
 ```sh

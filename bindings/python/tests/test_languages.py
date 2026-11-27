@@ -91,3 +91,13 @@ def test_persian():
     assert uccharan.phonemize("می‌روم", lang="fa", improved=True) == "mˈiravam"
     assert uccharan.normalize("۲۵", "fa").text == "بیست و پنج"
     assert uccharan.normalize("۱۴۰۲/۰۵/۱۲", "fa").text == "دوازدهم مرداد هزار و چهارصد و دو"
+
+
+def test_indonesian():
+    # Compatible mode follows the reference voice (a stressed e is ɛ);
+    # improved mode reads e as ə unless the word list has é.
+    assert "id" in uccharan.LANGUAGES
+    assert uccharan.phonemize("dengan", lang="id") == "dˈɛŋan"
+    assert uccharan.phonemize("dengan meja", lang="indonesian", improved=True) == "dəŋˈan mˈedʒa"
+    assert uccharan.normalize("Harganya Rp 15.000,-.", "id").text == "Harganya lima belas ribu rupiah."
+    assert uccharan.normalize("abad ke-21", "id").text == "abad kedua puluh satu"

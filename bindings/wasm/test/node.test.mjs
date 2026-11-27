@@ -146,3 +146,11 @@ test("Persian: the reference's reading, and short vowels, ezafe and stress in im
   assert.equal((await uccharan.normalize("۲۵", { lang: "fa" })).text, "بیست و پنج");
   assert.equal((await uccharan.normalize("۱۴۰۲/۰۵/۱۲", { lang: "fa" })).text, "دوازدهم مرداد هزار و چهارصد و دو");
 });
+
+test("Indonesian: reference e in compatible mode, e list in improved mode, rupiah and ke- ordinals", async () => {
+  assert.ok(uccharan.LANGUAGES.includes("id"));
+  assert.equal(await uccharan.phonemize("dengan", { lang: "id" }), "dˈɛŋan");
+  assert.equal(await uccharan.phonemize("dengan meja", { lang: "indonesian", improved: true }), "dəŋˈan mˈedʒa");
+  assert.equal((await uccharan.normalize("Harganya Rp 15.000,-.", { lang: "id" })).text, "Harganya lima belas ribu rupiah.");
+  assert.equal((await uccharan.normalize("abad ke-21", { lang: "id" })).text, "abad kedua puluh satu");
+});

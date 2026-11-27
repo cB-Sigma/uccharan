@@ -65,6 +65,12 @@ pub fn join_currency(chunks: &[Chunk], nums: &Numbers) -> Vec<Chunk> {
     let mut out: Vec<Chunk> = Vec::with_capacity(chunks.len());
     for c in chunks {
         if let Some(prev) = out.last_mut() {
+            // A currency code before its amount ("Rp 15.000").
+            if nums.is_code(&prev.text) && c.text.starts_with(|x: char| x.is_ascii_digit()) {
+                prev.text = format!("{}{}", prev.text.trim_end_matches('.'), c.text);
+                prev.dot = c.dot;
+                continue;
+            }
             if is_currency_sign(&c.text, nums)
                 && !prev.dot
                 && prev.text.starts_with(|x: char| x.is_ascii_digit())
@@ -207,6 +213,11 @@ fn time(text: &str, nums: &Numbers, prev: Option<&str>) -> Option<Vec<Item>> {
             it
         }))
     };
+    // The words before the hours, unless the text has them ("saa 9:30").
+    let said = prev.is_some_and(|p| t.before.iter().any(|b| b.eq_ignore_ascii_case(p)));
+    if !said {
+        plain(&mut out, &t.before.join(" "));
+    }
     match t.hours.get(&h) {
         Some(w) => plain(&mut out, w),
         None => push_number(&mut out, nums, &h.to_string(), false, false, false),
@@ -221,15 +232,20 @@ fn time(text: &str, nums: &Numbers, prev: Option<&str>) -> Option<Vec<Item>> {
         plain(&mut out, w);
     }
     if minutes > 0 {
-        if hour_word.is_some() {
+        if hour_word.is_some() || !t.before.is_empty() {
             out.extend(t.and.iter().map(|w| Item::word(w)));
         } else if minutes < 10 {
             let mut z = Vec::new();
             nums.digits("0", &mut z);
             out.extend(z.iter().map(|(w, _)| Item::word(w)));
         }
-        push_number(&mut out, nums, &minutes.to_string(), false, false, false);
-        plain(&mut out, &t.minute.join(" "));
+        if let Some(w) = t.minutes.get(&minutes) {
+            plain(&mut out, w);
+        } else {
+            plain(&mut out, &t.minute_before.join(" "));
+            push_number(&mut out, nums, &minutes.to_string(), false, false, false);
+            plain(&mut out, &t.minute.join(" "));
+        }
     }
     Some(out)
 }
@@ -433,7 +449,13 @@ fn date(text: &str, nums: &Numbers, prev: Option<&str>) -> Option<Vec<Item>> {
             it
         }))
     };
-    for tok in &d.pattern {
+    for (k, tok) in d.pattern.iter().enumerate() {
+        // A word of the pattern that the text writes before the date
+        // ("tarehe 17/08/2024") is not said twice.
+        let lit = !matches!(tok.as_str(), "D" | "M" | "Y");
+        if k == 0 && lit && prev.is_some_and(|p| p.eq_ignore_ascii_case(tok)) {
+            continue;
+        }
         match tok.as_str() {
             "D" => {
                 if let (1, Some(w)) = (day, &d.day1) {
@@ -532,6 +554,41 @@ fn money(text: &str, nums: &Numbers) -> Option<Vec<Item>> {
     Some(out)
 }
 
+/// An ordinal written with the language's `ordinal-prefix` and digits
+/// ("ke-3", "ke-21", "ke 3" joined by the caller): the prefix word glued to
+/// the first number word (ketiga, kedua puluh satu), or the listed words for
+/// the value (ke-1 pertama).
+fn prefix_ordinal(text: &str, nums: &Numbers) -> Option<Vec<Item>> {
+    let (prefix, word) = nums.ordinal_prefix.as_ref()?;
+    let rest = text.strip_prefix(prefix.as_str()).or_else(|| {
+        let lower = text.to_lowercase();
+        lower
+            .starts_with(prefix.as_str())
+            .then(|| &text[prefix.len()..])
+    })?;
+    if rest.is_empty() || !rest.bytes().all(|b| b.is_ascii_digit()) || rest.starts_with('0') {
+        return None;
+    }
+    let n: u64 = rest.parse().ok()?;
+    if let Some(w) = nums.ordinal_prefix_words.get(&n) {
+        return Some(
+            w.split_whitespace()
+                .map(|x| {
+                    let mut it = Item::word(x);
+                    it.generated = false;
+                    it
+                })
+                .collect(),
+        );
+    }
+    let mut out = Vec::new();
+    push_number(&mut out, nums, rest, false, false, false);
+    let first = out.first_mut()?;
+    first.text = format!("{word}{}", nums.written(&first.text));
+    first.generated = false;
+    Some(out)
+}
+
 /// The Hungarian day of a date: the ordinal with its possessive ending
 /// ("tizenötödik" tizenötödike, "harmadik" harmadika, "első" elseje).
 fn possessive(w: &str) -> String {
@@ -612,6 +669,20 @@ pub fn expand(
     natural: bool,
     prev: Option<&str>,
 ) -> Vec<Item> {
+    // A currency code before the amount ("Rp15.000"): read as its sign.
+    if natural {
+        if let Some(text) = nums.code_amount(&chunk.text) {
+            let c = Chunk {
+                text,
+                ..chunk.clone()
+            };
+            return expand(&c, nums, ascii_english, compat, natural, prev);
+        }
+        // "ke-3": an ordinal written with a prefix (Indonesian ketiga).
+        if let Some(items) = prefix_ordinal(&chunk.text, nums) {
+            return items;
+        }
+    }
     if natural {
         // Abbreviations of the language file ("κ.λπ.", "π.χ.").
         if let Some(words) = nums.abbreviation(&chunk.text) {
@@ -791,7 +862,15 @@ pub fn expand(
                         let items = words.iter().map(|w| Item::word(w));
                         let before = rs.get(i + 1).is_some_and(|x| x.0 == Script::Digit);
                         let after = i > 0 && rs[i - 1].0 == Script::Digit;
-                        if !compat && before && r.chars().count() == 1 {
+                        // A code ("Rp") is said after the amount in every
+                        // mode that reads codes; `currency-before yes` keeps
+                        // the word before it (Swahili "shilingi mia tano").
+                        let code = nums.codes.iter().any(|x| x.1 == c);
+                        if (!compat || code)
+                            && !nums.currency_before
+                            && before
+                            && r.chars().count() == 1
+                        {
                             after_amount.extend(items);
                             sign_before = Some(c);
                         } else if natural && after {

@@ -1,0 +1,378 @@
+# Indonesian (Bahasa Indonesia). espeak-ng voice "id". Written for uccharan
+# from descriptions of the language (Soderberg & Olson 2008, "Indonesian",
+# JIPA 38(2); Sneddon et al., Indonesian: A Comprehensive Grammar, 2010;
+# Cohn 1989 on stress; Wikipedia "Indonesian phonology" and "Help:IPA/Malay").
+# The spelling is close to phonemic; what it leaves open is which e is the
+# schwa (pepet) and which the mid vowel é (taling): improved mode reads e
+# as ə and takes é from the word list in lang/id-ms-words.lang; compatible
+# mode follows the reference voice, which says the stressed e as ɛ and an
+# unstressed one as ə. Stress falls on the penult, on the last syllable when
+# the penult has ə (improved mode; the reference moves it to the syllable
+# before).
+
+[meta]
+tag = id
+vowels = a e i o u ə ɛ ɔ E Ǝ
+unstressable = ə
+stress = penult
+secondary = alternate
+stress-options = schwa-final-improved alternate-free compound-first
+letter-names = yes
+spell-vowels = aeiouéy
+respell-prefixes = memper diper ber ter per meng meny mem men pen pem peng peny ke di
+respell-suffixes = kannya nyalah annya kan nya lah kah pun an ku mu
+
+[classes]
+V = a e i o u é ĕ ë
+# Vowels that do not begin a diphthong (ai, au are one syllable here).
+VNA = e i o u é
+Y = y
+C = b c d f g h j k l m n p q r s t v w x y z
+# Consonants before the e of a prefix (me-, pe-, be-, te-, ke-, se-).
+PFX = m p b t k s
+# Phonemes.
+PC = p b t d k ɡ ʔ m n ɲ ŋ s z ʃ ç x h r l j w f v
+PV = a e i o u ə ɛ ɔ E
+
+# Compatible mode: the e of a prefix-like first syllable before two more
+# syllables is an unstressed schwa (mereka, tersebut, pengetahuan); any
+# other e is E, said ɛ when stressed and ə when not (post.compat below).
+# ĕ (from the respell.compat list) is a schwa that never takes stress, ë
+# one that does. ai is a diphthong, and au after a consonant (lain, laut,
+# kepulauan); ie is i and ch is χ, as in the reference.
+[letters.compat]
+e -> °ə / # {PFX} _ {C}* {V} {C} {C}* {V} | # {PFX} _ {C}* {VNA} {V} | # m e m p _ r | # d i p _ r
+é -> °ə / # {PFX} _ {C}* {V} {C} {C}* {V} | # {PFX} _ {C}* {VNA} {V}
+# be- before n is a schwa in the reference (benar, bentuk, benda).
+e -> ə / # b _ n
+e -> E
+é -> E
+ĕ -> ə
+ë -> Ǝ
+sy -> ç
+ai -> aɪ
+au -> aʊ / {C} _
+ie -> i
+ch -> χ
+
+# Improved mode: e is the schwa, é (from the word list) the mid vowel.
+[letters.improved]
+é -> e
+# In a last syllable closed by k, h, t, s, l, p or ng, e is mostly é in
+# native words and loans alike (pendek, oleh, karet, beres, model, resep,
+# goreng); before r, n and m it is mostly the schwa (sumber; permen is
+# listed).
+e -> e / _ k # | _ h # | _ t # | _ s # | _ l # | _ p # | _ ng #
+# A final e after a consonant is é too (sore, tempe, sate).
+e -> e / {V} {C} {C}* _ #
+e -> ə
+ĕ -> ə
+ë -> ə
+ch -> x
+
+[pre]
+ngg -> ŋɡ
+ng -> ŋ
+ny -> ɲ
+sy -> ʃ
+kh -> x
+# Spellings from before 1972, still seen in names (Djakarta, Tjoet,
+# Soeharto).
+dj -> dʒ
+tj -> tʃ
+sj -> ʃ
+oe -> u
+c -> tʃ
+j -> dʒ
+y -> j
+g -> ɡ
+q -> k
+x -> ks
+# Diphthongs at the end of a word (pantai, pulau, amboi); elsewhere the
+# letters are vowels of their own (baik, laut, kain).
+ai -> aɪ / _ #
+au -> aʊ / _ #
+oi -> oɪ / _ #
+# Double consonants of loanwords and names are said once; kk is k + k
+# (menunjukkan, read with a glottal stop in improved mode).
+ll -> l
+mm -> m
+nn -> n / _ {!Y} | _ #
+pp -> p
+ss -> s
+tt -> t
+ff -> f
+
+[post.compat]
+ˈE -> ˈɛ
+ˌE -> ˌɛ
+E -> ə
+Ǝ -> ə
+o -> ɔ / _ r
+
+[post.improved]
+# Final k, and k before another consonant, is a glottal stop (bapak,
+# rakyat; Soderberg & Olson 2008).
+k -> ʔ / {PV} _ # | {PV} _ {PC}
+aɪ -> ai̯
+aʊ -> au̯
+oɪ -> oi̯
+
+# Words without stress inside a clause (function words).
+[unstressed]
+yang 0 0
+dan 0 0
+di 0 0
+ke 0 0
+dari s s
+untuk s s
+pada s s
+atau s s
+adalah s s
+bahwa s s
+sebagai s s
+daripada s s
+suatu s s
+ialah s s
+koma s s
+per 0 0
+
+[spell]
+a ˈa
+b bˈe
+c tʃˈe
+d dˈe
+e ˈe
+f ˈɛf
+g ɡˈe
+h hˈa
+i ˈi
+j dʒˈe
+k kˈa
+l ˈɛl
+m ˈɛm
+n ˈɛn
+o ˈo
+p pˈe
+q kˈi
+r ˈɛr
+s ˈɛs
+t tˈe
+u ˈu
+v fˈe
+w wˈe
+x ˈɛks
+y jˈe
+z zˈɛt
+
+[numbers]
+decimal comma
+point koma
+minus minus
+percent persen
+one-before-scale no
+written-hyphen keep
+0 nol
+1 satu
+2 dua
+3 tiga
+4 ëmpat
+5 lima
+6 ënam
+7 tujuh
+8 delapan
+9 sembilan
+10 sepuluh
+11 sebelas
+12 dua+belas
+13 tiga+belas
+14 ëmpat+belas
+15 lima+belas
+16 ënam+belas
+17 tujuh+belas
+18 delapan+belas
+19 sembilan+belas
+20 dua+puluh
+21 dua+puluh+satu
+22 dua+puluh+dua
+23 dua+puluh+tiga
+24 dua+puluh+ëmpat
+25 dua+puluh+lima
+26 dua+puluh+ënam
+27 dua+puluh+tujuh
+28 dua+puluh+delapan
+29 dua+puluh+sembilan
+30 tiga+puluh
+31 tiga+puluh+satu
+32 tiga+puluh+dua
+33 tiga+puluh+tiga
+34 tiga+puluh+ëmpat
+35 tiga+puluh+lima
+36 tiga+puluh+ënam
+37 tiga+puluh+tujuh
+38 tiga+puluh+delapan
+39 tiga+puluh+sembilan
+40 ëmpat+puluh
+41 ëmpat+puluh+satu
+42 ëmpat+puluh+dua
+43 ëmpat+puluh+tiga
+44 ëmpat+puluh+ëmpat
+45 ëmpat+puluh+lima
+46 ëmpat+puluh+ënam
+47 ëmpat+puluh+tujuh
+48 ëmpat+puluh+delapan
+49 ëmpat+puluh+sembilan
+50 lima+puluh
+51 lima+puluh+satu
+52 lima+puluh+dua
+53 lima+puluh+tiga
+54 lima+puluh+ëmpat
+55 lima+puluh+lima
+56 lima+puluh+ënam
+57 lima+puluh+tujuh
+58 lima+puluh+delapan
+59 lima+puluh+sembilan
+60 ënam+puluh
+61 ënam+puluh+satu
+62 ënam+puluh+dua
+63 ënam+puluh+tiga
+64 ënam+puluh+ëmpat
+65 ënam+puluh+lima
+66 ënam+puluh+ënam
+67 ënam+puluh+tujuh
+68 ënam+puluh+delapan
+69 ënam+puluh+sembilan
+70 tujuh+puluh
+71 tujuh+puluh+satu
+72 tujuh+puluh+dua
+73 tujuh+puluh+tiga
+74 tujuh+puluh+ëmpat
+75 tujuh+puluh+lima
+76 tujuh+puluh+ënam
+77 tujuh+puluh+tujuh
+78 tujuh+puluh+delapan
+79 tujuh+puluh+sembilan
+80 delapan+puluh
+81 delapan+puluh+satu
+82 delapan+puluh+dua
+83 delapan+puluh+tiga
+84 delapan+puluh+ëmpat
+85 delapan+puluh+lima
+86 delapan+puluh+ënam
+87 delapan+puluh+tujuh
+88 delapan+puluh+delapan
+89 delapan+puluh+sembilan
+90 sembilan+puluh
+91 sembilan+puluh+satu
+92 sembilan+puluh+dua
+93 sembilan+puluh+tiga
+94 sembilan+puluh+ëmpat
+95 sembilan+puluh+lima
+96 sembilan+puluh+ënam
+97 sembilan+puluh+tujuh
+98 sembilan+puluh+delapan
+99 sembilan+puluh+sembilan
+100 seratus
+scale100 ratus
+1000 seribu
+scale1000 ribu
+1000000 sejuta
+scale1000000 juta
+1000000000 semiliar
+scale1000000000 miliar
+scale1000000000000 triliun
+# "ke-3" ketiga, "ke-21" kedua puluh satu, "ke-1" pertama.
+# Ordinals written with ke- and digits: "ke-3" ketiga, "ke-21" kedua
+# puluh satu, "ke-1" pertama.
+ordinal-prefix ke- ke
+ordinal-prefix1 pertama
+# Money: the rupiah written Rp before the amount (improved mode: after it,
+# "lima belas ribu rupiah"; compatible mode spells Rp as the voice does).
+currency-code Rp rupiah
+currency-code IDR rupiah
+currency $ dolar
+currency € euro
+currency £ pound
+currency ¥ yen
+# Clock times: "pukul 10.30", "10:30" (sepuluh tiga puluh).
+# Improved mode and normalise-only mode: clock times "pukul 10.30",
+# "10:30" (sepuluh tiga puluh).
+time colon dot
+
+[numbers.written]
+*+ _
+*ë e
+
+# The parts of number words (`+word`: only inside a number): belas is
+# unstressed and puluh has secondary stress there in the reference reading
+# (lima+belas, dua+puluh+lima); improved mode stresses them as words.
+[words]
++belas bəlas | bəlˈas
++puluh pˌuluh | pˈuluh
+
+# Indonesian words with é where Malay has the schwa (Malay rendah).
+[respell]
+rendah réndah
+
+# Compatible mode: words whose first e the reference voice says as a schwa
+# where the e | ɛ rule above would give ɛ; ĕ never takes stress, ë does.
+[respell.compat]
+telah tĕlah
+perang pĕrang
+kenal kĕnal
+kenya kĕnya
+sebelas sëbĕlas
+
+[dates]
+# Dates written with digits (improved mode, normalise-only mode). Month names:
+# Unicode CLDR common/main/id.xml (format, wide).
+pattern D M Y
+month1 Januari
+month2 Februari
+month3 Maret
+month4 April
+month5 Mei
+month6 Juni
+month7 Juli
+month8 Agustus
+month9 September
+month10 Oktober
+month11 November
+month12 Desember
+
+# Abbreviations said as words (improved mode, normalise-only mode).
+[abbreviations]
+dll. dan lain-lain
+dsb. dan sebagainya
+dst. dan seterusnya
+dkk. dan kawan-kawan
+tsb. tersebut
+yth. yang terhormat
+a.n. atas nama
+u.p. untuk perhatian
+s.d. sampai dengan
+Jl. Jalan
+Jln. Jalan
+No. nomor
+Hlm. halaman
+hlm. halaman
+tgl. tanggal
+thn. tahun
+Bpk. Bapak
+Sdr. Saudara
+Sdri. Saudari
+Prof. Profesor
+Dr. Doktor
+Kab. Kabupaten
+Kec. Kecamatan
+Prov. Provinsi
+km kilometer
+kg kilogram
+cm sentimeter
+mm milimeter
+ml mililiter
+km² kilometer persegi
+m² meter persegi
+WIB waktu Indonesia Barat
+WITA waktu Indonesia Tengah
+WIT waktu Indonesia Timur
