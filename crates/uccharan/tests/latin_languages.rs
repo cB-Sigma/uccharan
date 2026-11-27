@@ -210,6 +210,68 @@ fn polish() {
 }
 
 #[test]
+fn russian() {
+    // Compatible mode: the reference voice's symbols (ɭ, ʃ, tʃʲ, y, ʌ).
+    check(
+        Lang::Ru,
+        &[
+            ("молоко", "mʌɭʌkˈo"),
+            ("хорошо", "xʌrʌʃˈo"),
+            ("его", "jɪvˈo"),
+            ("ещё", "jɪɕˈɵ"),
+            ("сделать", "ʑdʲˈeɭʌtʲ"),
+            ("вокзал", "vʌɡzˈɑɭ"),
+            ("в школе", "f ʃkˈoɭʲi"),
+            ("здравствуйте", "zdrˈɑstvujtʲi"),
+            // A stress mark in the text is kept (моло́ко: a made-up stress).
+            ("моло́ко", "mʌɭˈokʌ"),
+        ],
+    );
+}
+
+#[test]
+fn russian_improved_mode() {
+    let p = Phonemizer::new();
+    let mut opt = Options::new(Lang::Ru);
+    opt.mode = uccharan::Mode::Improved;
+    for (text, want) in [
+        ("молоко", "məɫɐkˈo"),
+        ("сделать", "zʲdʲˈeɫətʲ"),
+        ("улыбается", "ʊɫɨbˈajɪtsə"),
+        ("солнце", "sˈontsɨ"),
+        ("из дома", "ɪz dˈomə"),
+        ("к другу", "ɡ drˈuɡʊ"),
+        ("в школе", "f ʂkˈolʲɪ"),
+        ("лёгкий", "lʲˈoxkʲɪj"),
+    ] {
+        let got = uccharan::profile::nfd(&p.phonemize(text, &opt));
+        assert_eq!(got, uccharan::profile::nfd(want), "{text}");
+    }
+}
+
+#[test]
+fn russian_stress_pack() {
+    // The optional stress pack (CC BY-SA, data/packs): skipped when absent.
+    let path =
+        std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../data/packs/stress-ru.ucd");
+    let Ok(bytes) = std::fs::read(path) else {
+        return;
+    };
+    let p = Phonemizer::new();
+    let mut opt = Options::new(Lang::Ru);
+    opt.mode = uccharan::Mode::Improved;
+    // Without the pack the default rule stresses Москве on its first vowel.
+    assert_eq!(p.phonemize("Москве", &opt), "mˈoskvʲɪ");
+    assert_eq!(p.load_pack(bytes).unwrap(), "stress-ru");
+    assert_eq!(p.phonemize("Москве", &opt), "mɐskvʲˈe");
+    // ё written as е is restored from the pack.
+    assert_eq!(p.phonemize("елка", &opt), "jˈoɫkə");
+    // The text's own stress mark wins.
+    assert_eq!(p.phonemize("за́мок", &opt), "zˈamək");
+    assert_eq!(p.phonemize("замо́к", &opt), "zɐmˈok");
+}
+
+#[test]
 fn turkish() {
     check(
         Lang::Tr,

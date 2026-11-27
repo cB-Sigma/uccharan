@@ -1,0 +1,130 @@
+# Russian gold set for improved mode, written by hand on 2026-11-27 from the descriptions of standard
+# Russian pronunciation (Wikipedia "Russian phonology" and "Help:IPA/Russian"; aканье, иканье, final
+# devoicing, voicing and soft assimilation, the simplified clusters), in uccharan's improved-mode symbols
+# (ɫ hard л, ʂ ʐ, ɕː щ, tɕ ч, stress mark before the vowel). Where two readings are both standard, both are
+# given (|). Format: id, kind, text, pronunciation(s), category, source, split, date. Items alternate
+# between dev and held-out; the held-out half was not used to change the rules. Three dev items were
+# corrected after the first scoring, where the transcription itself was wrong (в before д is [v], л
+# before с is hard) or left out a standard variant (под [pət], -ся [sʲə]). Apache-2.0.
+w-молоко	word	молоко	məɫɐkˈo	reduction	written by hand	dev	2026-11-27
+w-хорошо	word	хорошо	xərɐʂˈo	reduction	written by hand	heldout	2026-11-27
+w-голова	word	голова	ɡəɫɐvˈa	reduction	written by hand	dev	2026-11-27
+w-сегодня	word	сегодня	sʲɪvˈodnʲə|sʲɪvˈodʲnʲə	exception	written by hand	heldout	2026-11-27
+w-его	word	его	jɪvˈo	exception	written by hand	dev	2026-11-27
+w-что	word	что	ʂtˈo	exception	written by hand	heldout	2026-11-27
+w-конечно	word	конечно	kɐnʲˈeʂnə	exception	written by hand	dev	2026-11-27
+w-счастье	word	счастье	ɕːˈasʲtʲjə	cluster	written by hand	heldout	2026-11-27
+w-здравствуйте	word	здравствуйте	zdrˈastvʊjtʲɪ	cluster	written by hand	dev	2026-11-27
+w-солнце	word	солнце	sˈontsɨ	cluster	written by hand	heldout	2026-11-27
+w-сердце	word	сердце	sʲˈertsɨ	cluster	written by hand	dev	2026-11-27
+w-лестница	word	лестница	lʲˈesʲnʲɪtsə	cluster	written by hand	heldout	2026-11-27
+w-праздник	word	праздник	prˈazʲnʲɪk	cluster	written by hand	dev	2026-11-27
+w-чувство	word	чувство	tɕˈustvə	cluster	written by hand	heldout	2026-11-27
+w-город	word	город	ɡˈorət	devoicing	written by hand	dev	2026-11-27
+w-хлеб	word	хлеб	xlʲˈep	devoicing	written by hand	heldout	2026-11-27
+w-друг	word	друг	drˈuk	devoicing	written by hand	dev	2026-11-27
+w-глаз	word	глаз	ɡɫˈas	devoicing	written by hand	heldout	2026-11-27
+w-вокзал	word	вокзал	vɐɡzˈaɫ	assimilation	written by hand	dev	2026-11-27
+w-футбол	word	футбол	fʊdbˈoɫ	assimilation	written by hand	heldout	2026-11-27
+w-сделать	word	сделать	zʲdʲˈeɫətʲ	assimilation	written by hand	dev	2026-11-27
+w-ложка	word	ложка	ɫˈoʂkə	assimilation	written by hand	heldout	2026-11-27
+w-лодка	word	лодка	ɫˈotkə	assimilation	written by hand	dev	2026-11-27
+w-просьба	word	просьба	prˈozʲbə	assimilation	written by hand	heldout	2026-11-27
+w-всё	word	всё	fsʲˈo	assimilation	written by hand	dev	2026-11-27
+w-вчера	word	вчера	ftɕɪrˈa	assimilation	written by hand	heldout	2026-11-27
+w-улыбается	word	улыбается	ʊɫɨbˈajɪtsə	tsya	written by hand	dev	2026-11-27
+w-учиться	word	учиться	ʊtɕˈitsə	tsya	written by hand	heldout	2026-11-27
+w-ещё	word	ещё	jɪɕːˈo	yo	written by hand	dev	2026-11-27
+w-её	word	её	jɪjˈo	yo	written by hand	heldout	2026-11-27
+w-ёлка	word	ёлка	jˈoɫkə	yo	written by hand	dev	2026-11-27
+w-жёлтый	word	жёлтый	ʐˈoɫtɨj	yo	written by hand	heldout	2026-11-27
+w-шесть	word	шесть	ʂˈɛsʲtʲ	sibilant	written by hand	dev	2026-11-27
+w-жизнь	word	жизнь	ʐˈɨzʲnʲ	sibilant	written by hand	heldout	2026-11-27
+w-цирк	word	цирк	tsˈɨrk	sibilant	written by hand	dev	2026-11-27
+w-щука	word	щука	ɕːˈukə	sibilant	written by hand	heldout	2026-11-27
+w-часы	word	часы	tɕɪsˈɨ	sibilant	written by hand	dev	2026-11-27
+w-пятьдесят	word	пятьдесят	pʲɪdʲdʲɪsʲˈat|pʲɪdʲːɪsʲˈat	cluster	written by hand	heldout	2026-11-27
+w-двадцать	word	двадцать	dvˈatsətʲ	cluster	written by hand	dev	2026-11-27
+w-объявление	word	объявление	ɐbjɪvlʲˈenʲɪjə	iotation	written by hand	heldout	2026-11-27
+w-семья	word	семья	sʲɪmʲjˈa	iotation	written by hand	dev	2026-11-27
+w-соловьи	word	соловьи	səɫɐvʲjˈi	iotation	written by hand	heldout	2026-11-27
+w-подъезд	word	подъезд	pɐdjˈest	iotation	written by hand	dev	2026-11-27
+w-мягкий	word	мягкий	mʲˈaxkʲɪj|mʲˈaxʲkʲɪj	assimilation	written by hand	heldout	2026-11-27
+w-легко	word	легко	lʲɪxkˈo	assimilation	written by hand	dev	2026-11-27
+w-бог	word	бог	bˈox|bˈok	devoicing	written by hand	heldout	2026-11-27
+w-большого	word	большого	bɐlʲʂˈovə	exception	written by hand	dev	2026-11-27
+w-синего	word	синего	sʲˈinʲɪvə	exception	written by hand	heldout	2026-11-27
+w-много	word	много	mnˈoɡə	exception	written by hand	dev	2026-11-27
+w-дождь	word	дождь	dˈoʂtʲ|dˈoɕː	devoicing	written by hand	heldout	2026-11-27
+w-яблоко	word	яблоко	jˈabɫəkə	iotation	written by hand	dev	2026-11-27
+w-язык	word	язык	jɪzˈɨk	iotation	written by hand	heldout	2026-11-27
+w-юность	word	юность	jˈunəsʲtʲ	iotation	written by hand	dev	2026-11-27
+w-пять	word	пять	pʲˈatʲ	palatal	written by hand	heldout	2026-11-27
+w-мясо	word	мясо	mʲˈasə	palatal	written by hand	dev	2026-11-27
+w-тяжёлый	word	тяжёлый	tʲɪʐˈoɫɨj	yo	written by hand	heldout	2026-11-27
+w-отец	word	отец	ɐtʲˈets	reduction	written by hand	dev	2026-11-27
+w-экзамен	word	экзамен	ɪɡzˈamʲɪn	reduction	written by hand	heldout	2026-11-27
+w-этаж	word	этаж	ɪtˈaʂ	reduction	written by hand	dev	2026-11-27
+w-поэт	word	поэт	pɐˈɛt	reduction	written by hand	heldout	2026-11-27
+w-театр	word	театр	tʲɪˈatr	reduction	written by hand	dev	2026-11-27
+w-кафе	word	кафе	kɐfʲˈe|kɐfˈɛ	loan	written by hand	heldout	2026-11-27
+w-бельё	word	бельё	bʲɪlʲjˈo	iotation	written by hand	dev	2026-11-27
+w-пьеса	word	пьеса	pʲjˈesə	iotation	written by hand	heldout	2026-11-27
+w-рожь	word	рожь	rˈoʂ	sibilant	written by hand	dev	2026-11-27
+w-мышь	word	мышь	mˈɨʂ	sibilant	written by hand	heldout	2026-11-27
+w-ночь	word	ночь	nˈotɕ	sibilant	written by hand	dev	2026-11-27
+w-помощь	word	помощь	pˈoməɕː	sibilant	written by hand	heldout	2026-11-27
+w-сумма	word	сумма	sˈumə	double	written by hand	dev	2026-11-27
+w-касса	word	касса	kˈasə	double	written by hand	heldout	2026-11-27
+w-отдых	word	отдых	ˈoddɨx	assimilation	written by hand	dev	2026-11-27
+w-сказка	word	сказка	skˈaskə	assimilation	written by hand	heldout	2026-11-27
+w-мужчина	word	мужчина	mʊɕːˈinə	cluster	written by hand	dev	2026-11-27
+w-расскажи	word	расскажи	rəskɐʐˈɨ	double	written by hand	heldout	2026-11-27
+w-сжечь	word	сжечь	ʐˈɛtɕ|ʐːˈɛtɕ	cluster	written by hand	dev	2026-11-27
+w-звезда	word	звезда	zvʲɪzdˈa	reduction	written by hand	heldout	2026-11-27
+w-смеяться	word	смеяться	smʲɪjˈatsə	tsya	written by hand	dev	2026-11-27
+w-знаешь	word	знаешь	znˈajɪʂ	reduction	written by hand	heldout	2026-11-27
+w-дерево	word	дерево	dʲˈerʲɪvə	reduction	written by hand	dev	2026-11-27
+w-девушка	word	девушка	dʲˈevʊʂkə	reduction	written by hand	heldout	2026-11-27
+w-маленький	word	маленький	mˈalʲɪnʲkʲɪj	palatal	written by hand	dev	2026-11-27
+w-русский	word	русский	rˈuskʲɪj	double	written by hand	heldout	2026-11-27
+w-английский	word	английский	ɐnɡlʲˈijskʲɪj	reduction	written by hand	dev	2026-11-27
+w-по-русски	word	по-русски	pɐrˈuskʲɪ	hyphen	written by hand	heldout	2026-11-27
+w-кто-нибудь	word	кто-нибудь	ktˈonʲɪbʊtʲ	hyphen	written by hand	dev	2026-11-27
+w-Москва	word	Москва	mɐskvˈa	name	written by hand	heldout	2026-11-27
+w-Петербург	word	Петербург	pʲɪtʲɪrbˈurk	name	written by hand	dev	2026-11-27
+w-Россия	word	Россия	rɐsʲˈijə	name	written by hand	heldout	2026-11-27
+w-Украина	word	Украина	ʊkrɐˈinə	name	written by hand	dev	2026-11-27
+w-телефон	word	телефон	tʲɪlʲɪfˈon	reduction	written by hand	heldout	2026-11-27
+w-компьютер	word	компьютер	kɐmpʲjˈutʲɪr|kɐmpʲjˈutɛr	loan	written by hand	dev	2026-11-27
+w-интернет	word	интернет	ɪntʲɪrnʲˈet|ɪntɛrnˈɛt	loan	written by hand	heldout	2026-11-27
+w-шоколад	word	шоколад	ʂəkɐɫˈat	reduction	written by hand	dev	2026-11-27
+w-жена	word	жена	ʐɨnˈa	sibilant	written by hand	heldout	2026-11-27
+w-цена	word	цена	tsɨnˈa	sibilant	written by hand	dev	2026-11-27
+w-чайник	word	чайник	tɕˈajnʲɪk	sibilant	written by hand	heldout	2026-11-27
+w-считать	word	считать	ɕːɪtˈatʲ	cluster	written by hand	dev	2026-11-27
+w-счёт	word	счёт	ɕːˈot	cluster	written by hand	heldout	2026-11-27
+w-грустно	word	грустно	ɡrˈusnə	cluster	written by hand	dev	2026-11-27
+w-известный	word	известный	ɪzvʲˈesnɨj	cluster	written by hand	heldout	2026-11-27
+s-1	sentence	Я пять лет жил в Москве.	jˈa pʲˈatʲ lʲˈet ʐˈɨɫ v mɐskvʲˈe	sentence	written by hand	dev	2026-11-27
+s-2	sentence	Здравствуйте, как у вас дела?	zdrˈastvʊjtʲɪ kˈak ʊ vˈas dʲɪɫˈa	sentence	written by hand	heldout	2026-11-27
+s-3	sentence	Он сказал, что не придёт.	ˈon skɐzˈaɫ ʂtə nʲɪ prʲɪdʲˈot	sentence	written by hand	dev	2026-11-27
+s-4	sentence	Из дома в школу.	ɪz dˈomə f ʂkˈoɫʊ	sentence	written by hand	heldout	2026-11-27
+s-5	sentence	Под столом лежит книга.	pɐt stɐɫˈom lʲɪʐˈɨt knʲˈiɡə|pət stɐɫˈom lʲɪʐˈɨt knʲˈiɡə	sentence	written by hand	dev	2026-11-27
+s-6	sentence	С братом и сестрой.	z brˈatəm ɪ sʲɪstrˈoj	sentence	written by hand	heldout	2026-11-27
+s-7	sentence	К другу.	ɡ drˈuɡʊ	sentence	written by hand	dev	2026-11-27
+s-8	sentence	Сегодня холодно.	sʲɪvˈodnʲə xˈoɫədnə|sʲɪvˈodʲnʲə xˈoɫədnə	sentence	written by hand	heldout	2026-11-27
+s-9	sentence	Я не знаю, где он.	jˈa nʲɪ znˈajʊ ɡdʲˈe ˈon	sentence	written by hand	dev	2026-11-27
+s-10	sentence	Её брат учится в университете.	jɪjˈo brˈat ˈutɕɪtsə v ʊnʲɪvʲɪrsʲɪtʲˈetʲɪ	sentence	written by hand	heldout	2026-11-27
+s-11	sentence	Мы купили книги, тетради и т.д.	mˈɨ kʊpʲˈilʲɪ knʲˈiɡʲɪ tʲɪtrˈadʲɪ ɪ tˈak dˈalʲɪjə	normalise	written by hand	dev	2026-11-27
+s-12	sentence	Это т.е. правда.	ˈɛtə tə jˈesʲtʲ prˈavdə	normalise	written by hand	heldout	2026-11-27
+s-13	sentence	Это стоит 21 ₽.	ˈɛtə stˈoɪt dvˈatsətʲ ɐdʲˈin rˈublʲ	normalise	written by hand	dev	2026-11-27
+s-14	sentence	Мне нужно 100 ₽.	mnʲˈe nˈuʐnə stˈo rʊblʲˈej	normalise	written by hand	heldout	2026-11-27
+s-15	sentence	Купи 2 ₴.	kʊpʲˈi dvʲˈe ɡrʲˈivnɨ	normalise	written by hand	dev	2026-11-27
+s-16	sentence	Это стоит 5 $.	ˈɛtə stˈoɪt pʲˈatʲ dˈoɫərəf	normalise	written by hand	heldout	2026-11-27
+s-17	sentence	Он родился 1 января 1990 года.	ˈon rɐdʲˈiɫsə pʲˈervəjə jɪnvɐrʲˈa tˈɨsʲɪtɕə dʲɪvʲɪtsˈot dʲɪvʲɪnˈostəvə ɡˈodə|ˈon rɐdʲˈiɫsə pʲˈervəjə jɪnvɐrʲˈa tˈɨsʲɪtɕə dʲɪvʲɪtʲsˈot dʲɪvʲɪnˈostəvə ɡˈodə|ˈon rɐdʲˈiɫsʲə pʲˈervəjə jɪnvɐrʲˈa tˈɨsʲɪtɕə dʲɪvʲɪtsˈot dʲɪvʲɪnˈostəvə ɡˈodə|ˈon rɐdʲˈiɫsʲə pʲˈervəjə jɪnvɐrʲˈa tˈɨsʲɪtɕə dʲɪvʲɪtʲsˈot dʲɪvʲɪnˈostəvə ɡˈodə	normalise	written by hand	dev	2026-11-27
+s-18	sentence	Это было 5 мая 2024 года.	ˈɛtə bˈɨɫə pʲˈatəjə mˈajə dvʲˈe tˈɨsʲɪtɕɪ dvˈatsətʲ tɕɪtvʲˈortəvə ɡˈodə	normalise	written by hand	heldout	2026-11-27
+s-19	sentence	Встреча в 12:30.	fstrʲˈetɕə v dvʲɪnˈatsətʲ trʲˈitsətʲ	normalise	written by hand	dev	2026-11-27
+s-20	sentence	Цена выросла на 3,5 %.	tsɨnˈa vˈɨrəsɫə nə trʲˈi zəpʲɪtˈajə pʲˈatʲ prɐtsˈentəf	normalise	written by hand	heldout	2026-11-27
+s-21	sentence	Это 1-й этаж.	ˈɛtə pʲˈervɨj ɪtˈaʂ	normalise	written by hand	dev	2026-11-27
+s-22	sentence	В 2024 году было тепло.	f dvʲˈe tˈɨsʲɪtɕɪ dvˈatsətʲ tɕɪtvʲˈortəm ɡɐdˈu bˈɨɫə tʲɪpɫˈo	normalise	written by hand	heldout	2026-11-27

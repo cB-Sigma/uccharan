@@ -485,6 +485,11 @@ fn currency_words_agree_with_the_amount() {
         (Lang::EnUs, "1 €", "one euro"),
         (Lang::EnUs, "5 ¢", "five cents"),
         (Lang::Es, "12,50 €", "doce euros cincuenta"),
+        (Lang::Ru, "21 ₽", "двадцать один рубль"),
+        (Lang::Ru, "3 ₽", "три рубля"),
+        (Lang::Ru, "5 ₽", "пять рублей"),
+        (Lang::Ru, "2 ₴", "две гривны"),
+        (Lang::Ru, "11 $", "одиннадцать долларов"),
     ];
     for (l, t, want) in cases {
         assert_eq!(norm(*l, t), *want, "{l:?} {t}");
@@ -570,6 +575,45 @@ fn english_month_abbreviations_before_a_day() {
         let out = ipa(Lang::EnUs, mode, "Jan 5");
         assert!(out.starts_with("dʒˈænjuː"), "{mode:?}: {out}");
     }
+}
+
+#[test]
+fn russian_dates_ordinals_and_abbreviations() {
+    for (t, want) in [
+        (
+            "5 мая 2024 года",
+            "пятое мая две тысячи двадцать четвертого года",
+        ),
+        (
+            "05.05.2024",
+            "пятое мая две тысячи двадцать четвертого года",
+        ),
+        ("в 2024 году", "в две тысячи двадцать четвертом году"),
+        ("1-й этаж", "первый этаж"),
+        ("21-го", "двадцать первого"),
+        ("21 000", "двадцать одна тысяча"),
+        ("2000", "две тысячи"),
+        ("3,5", "три запятая пять"),
+        ("12:30", "двенадцать тридцать"),
+        ("т.е. всё", "то есть всё"),
+        ("т. е.", "то есть."),
+        ("и т.д.", "и так далее."),
+        ("10 000 руб.", "десять тысяч рублей."),
+    ] {
+        assert_eq!(norm(Lang::Ru, t), want, "{t}");
+    }
+    // Improved mode says the same words; compatible mode keeps the
+    // reference's cardinal reading of a day.
+    let imp = ipa(Lang::Ru, Mode::Improved, "5 мая");
+    assert!(
+        imp.starts_with(&uccharan::profile::nfd("pʲˈatəjə")),
+        "{imp}"
+    );
+    let compat = ipa(Lang::Ru, Mode::Compatible, "5 мая");
+    assert!(
+        compat.starts_with(&uccharan::profile::nfd("pʲˈɑtʲ")),
+        "{compat}"
+    );
 }
 
 #[test]

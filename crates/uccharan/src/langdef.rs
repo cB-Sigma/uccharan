@@ -146,8 +146,13 @@ pub fn words(f: &LangFile) -> HashMap<String, (String, String)> {
 /// Unstressed words: word -> (level inside a clause, level at its end),
 /// each `0` (no stress), `s` (secondary at most) or `p` (keep).
 pub fn unstressed(f: &LangFile) -> HashMap<String, (u8, u8)> {
+    unstressed_in(f, "unstressed")
+}
+
+/// [`unstressed`] from the section `name`.
+pub fn unstressed_in(f: &LangFile, name: &str) -> HashMap<String, (u8, u8)> {
     let mut m = HashMap::new();
-    for l in f.lines("unstressed") {
+    for l in f.lines(name) {
         let p: Vec<&str> = l.split_whitespace().collect();
         if p.is_empty() {
             continue;
@@ -290,6 +295,9 @@ pub enum Plural {
     Slavic,
     /// One: 1; plural: 2-4; many: the rest (Czech).
     Czech,
+    /// One: ending in 1 but not 11; plural: ending in 2-4 but not 12-14;
+    /// many: the rest (Russian, Ukrainian).
+    EastSlavic,
 }
 
 /// Currency words that agree with the amount (improved mode and
@@ -302,7 +310,7 @@ pub struct MoneyWords {
     /// where they are not the `currency` word.
     pub singular: Vec<(char, Vec<String>)>,
     /// `currency-many $ dolarów`: the word(s) after a "many" amount
-    /// (`plural slavic` / `plural czech`).
+    /// (`plural slavic` / `plural czech` / `plural east-slavic`).
     pub many: Vec<(char, Vec<String>)>,
     /// `currency-count € 1 un`: the words for the amount N before this
     /// currency's word (`*` for every currency).
@@ -333,6 +341,13 @@ impl MoneyWords {
             Plural::One if n == 1 => one,
             Plural::OneZero if n <= 1 => one,
             Plural::Slavic | Plural::Czech if n == 1 => one,
+            Plural::EastSlavic if n % 10 == 1 && n % 100 != 11 => one,
+            Plural::EastSlavic
+                if (2..=4).contains(&(n % 10)) && !(12..=14).contains(&(n % 100)) =>
+            {
+                plural
+            }
+            Plural::EastSlavic => find(&self.many, sign).or(plural),
             Plural::Slavic if (2..=4).contains(&(n % 10)) && !(12..=14).contains(&(n % 100)) => {
                 plural
             }
@@ -542,6 +557,11 @@ pub struct Numbers {
     written_replace: Vec<(String, String)>,
     /// Ordinal words, where the language has an ordinal rule file.
     pub ordinal_words: Option<Ordinals>,
+    /// `ordinal-before SET w…`: a number written with digits before one
+    /// of these words is an ordinal of the rule set SET (improved and
+    /// normalise-only mode; Russian "5 мая" пятое, "2024 года"
+    /// две тысячи двадцать четвёртого).
+    pub ordinal_before: Vec<(String, Vec<String>)>,
     /// Date readings (`[dates]`).
     pub dates: Option<Dates>,
     /// Clock times (`time…` lines of `[numbers]`).
@@ -619,6 +639,7 @@ impl Numbers {
                         "one-zero" => Plural::OneZero,
                         "slavic" => Plural::Slavic,
                         "czech" => Plural::Czech,
+                        "east-slavic" => Plural::EastSlavic,
                         _ => Plural::One,
                     }
                 }
@@ -775,6 +796,22 @@ impl Numbers {
                             o.suffixes.push((suf.clone(), set.clone(), compat))
                         }
                         _ => {}
+                    }
+                }
+                "ordinal-before" => {
+                    if let [set, rest @ ..] = words.as_slice() {
+                        n.ordinal_before
+                            .push((set.clone(), rest.iter().map(|w| w.to_lowercase()).collect()));
+                    }
+                }
+                "cardinal-rules" => {
+                    // `cardinal-rules yes`: cardinals by the CLDR rules of
+                    // lang/numbers/ord-<tag>.txt (`%spellout-numbering`),
+                    // in place of the table (Russian: gender and case of
+                    // the scale words).
+                    let tag = f.meta().get("tag").cloned().unwrap_or_default();
+                    if let Some(rules) = crate::rbnf::ordinal_rules_for(&tag) {
+                        n.speller = Some(std::sync::Arc::new(crate::rbnf::Rbnf::parse(rules)));
                     }
                 }
                 "one-before-scale" => n.one_before_scale = v.trim() != "no",
@@ -1064,6 +1101,34 @@ impl Numbers {
             return Some(format!("{w} {rest}"));
         }
         Some(w)
+    }
+
+    /// The ordinal words of a number written with digits before the word
+    /// `next`, where `ordinal-before` makes it an ordinal.
+    pub fn ordinal_before_word(&self, text: &str, next: Option<&str>) -> Option<String> {
+        if self.ordinal_before.is_empty() || text.is_empty() || text.len() > 4 {
+            return None;
+        }
+        if !text.bytes().all(|b| b.is_ascii_digit()) {
+            return None;
+        }
+        let next = next?
+            .trim_matches(|c: char| !c.is_alphanumeric())
+            .to_lowercase();
+        let n: u64 = text.parse().ok()?;
+        // `min=N`, `max=N` among the words limit the values.
+        let fits = |w: &[String]| {
+            w.iter().all(|x| match x.split_once('=') {
+                Some(("min", v)) => v.parse().is_ok_and(|m: u64| n >= m),
+                Some(("max", v)) => v.parse().is_ok_and(|m: u64| n <= m),
+                _ => true,
+            })
+        };
+        let (set, _) = self
+            .ordinal_before
+            .iter()
+            .find(|(_, w)| w.contains(&next) && fits(w))?;
+        self.ordinal_words.as_ref()?.words(set, n)
     }
 
     /// The ordinal words of the number `n` written with a full stop after

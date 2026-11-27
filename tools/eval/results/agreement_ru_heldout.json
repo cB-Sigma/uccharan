@@ -1,0 +1,238 @@
+{
+ "language": "ru",
+ "reference": "espeak-ng 1.52.0 voice ru (library API)",
+ "set": "heldout",
+ "sentence_level": {
+  "sentences": 2000,
+  "reference_symbols": 82076,
+  "per": 0.056861932842731125,
+  "per_without_stress": 0.02796729552799492,
+  "exact_sentence": 0.459,
+  "exact_sentence_without_stress": 0.5455,
+  "piper_shape_per": 0.055770409847663065,
+  "piper_shape_exact_sentence": 0.446,
+  "word_count_mismatch_sentences": 22,
+  "errors_by_class": {
+   "stress": {
+    "count": 2723,
+    "share": 0.5834583244053996,
+    "per_contribution": 0.033176568058872265
+   },
+   "vowel": {
+    "count": 1447,
+    "share": 0.310049282194129,
+    "per_contribution": 0.017630001462059553
+   },
+   "other": {
+    "count": 337,
+    "share": 0.07220912791943433,
+    "per_contribution": 0.004105950582387056
+   },
+   "consonant": {
+    "count": 149,
+    "share": 0.03192629097921577,
+    "per_contribution": 0.0018153906135776597
+   },
+   "word-boundary": {
+    "count": 11,
+    "share": 0.0023569745018212985,
+    "per_contribution": 0.00013402212583459234
+   }
+  },
+  "top_confusions": [
+   {
+    "edit": "∅→ˈ",
+    "count": 897
+   },
+   {
+    "edit": "ˈ→∅",
+    "count": 847
+   },
+   {
+    "edit": "o→ʌ",
+    "count": 195
+   },
+   {
+    "edit": "i→e",
+    "count": 182
+   },
+   {
+    "edit": "ʌ→ɑ",
+    "count": 181
+   },
+   {
+    "edit": "ʌ→o",
+    "count": 180
+   },
+   {
+    "edit": "ˌ→ˈ",
+    "count": 162
+   },
+   {
+    "edit": "e→i",
+    "count": 146
+   },
+   {
+    "edit": "ɑ→a",
+    "count": 127
+   },
+   {
+    "edit": "a→ʌ",
+    "count": 116
+   },
+   {
+    "edit": "ˈ→ʌ",
+    "count": 100
+   },
+   {
+    "edit": "ˈ→a",
+    "count": 90
+   },
+   {
+    "edit": "ɑ→ʌ",
+    "count": 73
+   },
+   {
+    "edit": "ʌ→ˈ",
+    "count": 67
+   },
+   {
+    "edit": "a→ɑ",
+    "count": 63
+   },
+   {
+    "edit": "y→ɛ",
+    "count": 46
+   },
+   {
+    "edit": "ʌ→a",
+    "count": 44
+   },
+   {
+    "edit": "a→ˈ",
+    "count": 42
+   },
+   {
+    "edit": "i→ˈ",
+    "count": 38
+   },
+   {
+    "edit": "ˈ→i",
+    "count": 37
+   },
+   {
+    "edit": "∅→ʲ",
+    "count": 37
+   },
+   {
+    "edit": "ʲ→∅",
+    "count": 35
+   },
+   {
+    "edit": "ɭ→ˈ",
+    "count": 24
+   },
+   {
+    "edit": "t→ˈ",
+    "count": 24
+   },
+   {
+    "edit": "o→ˈ",
+    "count": 24
+   }
+  ],
+  "word_error_by_class": {
+   "lexicon": {
+    "words": 11088,
+    "wrong": 1558,
+    "rate": 0.1405122655122655
+   }
+  },
+  "by_subset": {
+   "with-digits": {
+    "sentences": 5,
+    "per": 0.11864406779661017,
+    "exact_sentence": 0.0
+   },
+   "no-digits": {
+    "sentences": 1995,
+    "per": 0.05645962352075541,
+    "exact_sentence": 0.46015037593984964
+   }
+  },
+  "examples_of_disagreement": [
+   {
+    "id": "4924657",
+    "text": "Ну давай, садись, рассказывай, как ты дошла до жизни такой.",
+    "reference": "nˈu davˈɑj sadʲˈisʲ rasskˈɑzyvʌj kˈɑk tˈy dʌʃɭˈɑ dˈo ʒˈyʑnʲɪ takˈoj",
+    "uccharan": "nˈu davˈɑj sadʲˈisʲ rʌsskazˈyvʌj kˈɑk tˈy dˈoʃɭa dˈo ʒˈyʑnʲɪ takˈoj"
+   },
+   {
+    "id": "5489017",
+    "text": "Два часа пять минут — это пять минут третьего, или 02:05.",
+    "reference": "dvˈɑ tʃʲˈɑsa pʲˈɑtʲ mʲinˈut ˈɛtʌ pʲˈɑtʲ mʲinˈut trʲˈetʲjjivʌ ˌɪɭʲɪ dvˈɑ nˈojɭ pʲˈɑtʲ",
+    "uccharan": "dvˈɑ tʃʲasˈɑ pʲˈɑtʲ mʲinˈut ˈɛtʌ pʲˈɑtʲ mʲinˈut trʲˈetʲjjivʌ ˌɪɭʲɪ nˈoɭ dvˈɑ nˈoɭ pʲˈɑtʲ"
+   },
+   {
+    "id": "4946313",
+    "text": "Я спрашиваю себя, любовь ли это.",
+    "reference": "ˈja sprˈɑʃyvʌju sʲibʲˈɑ ɭʲu\"bˈof ɭʲˈɪ ˈɛtʌ",
+    "uccharan": "ˈja sprʌʃyvˈɑju sʲibʲˈɑ ɭʲu\"bˈofʲ ɭʲˈɪ ˈɛtʌ"
+   },
+   {
+    "id": "2503057",
+    "text": "Рискну предположить, что вы художник.",
+    "reference": "rʲisknˈu prʲitpʌɭʌʒˈytʲ ʃto vˈy xudˈoʒnʲik",
+    "uccharan": "rʲˈisknu prʲitpʌɭʌʒˈytʲ ʃto vˈy xudʌʒnʲˈik"
+   },
+   {
+    "id": "12727528",
+    "text": "Всё Едино. Материя и дух — стороны одной медали",
+    "reference": "fsʲˈɵ jɪdʲˈinʌ matʲˈerʲija ɪ dˈux stʌrˈony ʌdnˈoj mʲidˈɑɭʲɪ",
+    "uccharan": "fsʲˈɵ jɪdʲˈinʌ mʌtʲirʲˈija ɪ dˈux stʌrʌnˈy ʌdnˈoj mʲidˈɑɭʲɪ"
+   },
+   {
+    "id": "7836157",
+    "text": "Мы ездим на работу на метро.",
+    "reference": "mˈy jˈeʑdʲim nə rabˈotu nə mʲitrˈo",
+    "uccharan": "mˈy jˈeʑdʲim nə rabˈotu nə mʲˈetrʌ"
+   },
+   {
+    "id": "7279620",
+    "text": "Кто у нас сегодня в гостях?",
+    "reference": "ktˈo u nˈɑs sʲivˈodnʲʌ v ɡʌsʲtʲˈɑx",
+    "uccharan": "ktˈo u nˈɑs sʲivˈodnʲʌ v ɡˈosʲtʲʌx"
+   },
+   {
+    "id": "5673221",
+    "text": "Их жизнелюбие заразительно.",
+    "reference": "ˈɪx ʒyʑnʲiɭʲˈu\"bʲijɪ zʌraʑˈitʲiɭnʌ",
+    "uccharan": "ˈɪx ʒyʑnʲiɭʲˈu\"bʲijɪ zʌrʌʑitʲˈeɭnʌ"
+   },
+   {
+    "id": "4632184",
+    "text": "У Мэри предсвадебный мандраж.",
+    "reference": "u mˈɛrʲɪ prʲitsvˈɑdʲibnyj mandrˈɑʃ",
+    "uccharan": "u mˈɛrʲɪ prʲitsvadʲˈebnyj mandrˈɑʃ"
+   },
+   {
+    "id": "12043853",
+    "text": "Покажи мне свою фотографию.",
+    "reference": "pʌkaʒˈy mnʲˈe svʌˈju fʌtʌɡrˈɑfʲiju",
+    "uccharan": "pʌkaʒˈɪ mnʲˈe svʌˈju fʌtʌɡrafʲˈiju"
+   },
+   {
+    "id": "10817446",
+    "text": "Можно взглянуть на Ваши права?",
+    "reference": "mˈoʒnʌ vzɡɭʲanˈutʲ nə vˈɑʃy prˈɑva",
+    "uccharan": "mˈoʒnʌ vzɡɭʲanˈutʲ nə vˈɑʃy pravˈɑ"
+   },
+   {
+    "id": "10227238",
+    "text": "«А я, оказывается, такой умный!» — воскликнул Том.",
+    "reference": "a ˈja ʌkˈɑzyvʌjitsʌ takˈoj ˈumnyj vʌskɭʲˈiknuɭ tˈom",
+    "uccharan": "a ˈja ʌkʌzyvˈɑjitsʌ takˈoj ˈumnyj vʌskɭʲiknˈuɭ tˈom"
+   }
+  ]
+ }
+}

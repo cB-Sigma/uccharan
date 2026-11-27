@@ -1,10 +1,10 @@
 # Languages
 
-uccharan phonemises 48 language tags. English (US and British) and Hindi have hand-built front
+uccharan phonemises 49 language tags. English (US and British) and Hindi have hand-built front
 ends with their own lexicons; the others run on two shared engines, one for Brahmic and
-Perso-Arabic scripts and one for alphabets (Latin-script languages and Greek), each driven by a
-short language file of letters, rewrite rules, exceptions and number words
-(`crates/uccharan/lang/*.lang`; see [adding-a-language.md](adding-a-language.md)).
+Perso-Arabic scripts and one for alphabets (Latin-script languages, Greek, and Russian in
+Cyrillic), each driven by a short language file of letters, rewrite rules, exceptions and number
+words (`crates/uccharan/lang/*.lang`; see [adding-a-language.md](adding-a-language.md)).
 
 ## Agreement and speed
 
@@ -75,6 +75,7 @@ Runs on that machine differ by about ±10 %.
 | Greek | `el` | `el` | FLORES-200, 1,012 sentences | 0.99 % ‖ | 0.78 % | 3.1× ‖ | Piper `el_GR` (3) |
 | Indonesian | `id` | `id` ⁂ | FLORES-200, 1,012 sentences | 0.83 % | 0.55 % | 2.0× ⁂ | Piper `id_ID` (1) |
 | Malay | `ms` | `ms` ⁂ | FLORES-200, 1,012 sentences | 2.97 % | 2.09 % | 1.8× ⁂ | none |
+| Russian ⁂ | `ru` | `ru` | Tatoeba, 2,000 sentences | 5.69 % (1.59 % with the stress pack) | 5.65 % (1.57 %) | 2.1× (1.7×) | Piper `ru_RU` (4: denis, dmitri, irina, ruslan) |
 
 ‖ Greek was measured against espeak-ng **1.51** (the system library of a shared 4-vCPU Linux
 container), not 1.52.0 as the other rows, with the letter rules alone (Greek has no word table).
@@ -133,6 +134,11 @@ average about 5), 500 held-out Tatoeba sentences, p50 of one call per sentence, 
 ([`compare_fa.json`](../tools/bench/results/compare_fa.json)): 14.3 µs against espeak-ng's 227 µs,
 0.45 million words per second against 26.5 thousand; in the same run Urdu gave 4.8× on its
 FLORES text, against 4.0× in the table.
+
+⁂ Russian: the first figure is the library as shipped, the one in brackets with the optional stress
+pack `stress-ru` (CC BY-SA 4.0, Wiktionary). Speed measured on a shared 4-vCPU Linux VM
+([`compare_ru_linux.json`](../tools/bench/results/compare_ru_linux.json)), throughput on one
+thread; see the notes below and [evaluation.md](evaluation.md#russian).
 
 How to read it:
 
@@ -804,6 +810,37 @@ some words. No open voice is trained on espeak-ng's Malay (none in Piper's voice
 none), so compatible mode has no voice to serve yet. Improved mode: stress on the last syllable
 when the penult has ə; 30 of 30 hand-written test words (`tools/eval/gold/improved/ms_test.tsv`;
 the reference 17 of 30). Normalise-only mode: 15 of 15 held-out rows of `tools/eval/gold/norm/ms.tsv`.
+
+**Russian** (`ru`, also `rus`, `ru-ru`; espeak voice `ru`) is read by the alphabetic engine with a
+reader of its own (`crates/uccharan/src/cyr.rs`, option `reader = ru`), because the stress is not
+written and decides the vowels. The stress comes, in order, from a stress mark in the text
+(`моло́ко`) or a ё, the language file's list of 1.4 k frequent words (`[stress]`; written for this
+project, with respellings such as что = што, конечно = конешно, and names written with a capital:
+`Тому` the dative of Tom, against `тому` in `тому назад`), the optional stress pack, endings that
+fix the stress (`-ация`, `-ение`, `-ировать`; inflectional endings leave it on the stem), and a
+default. The pack (`uccharan.load_pack("stress-ru")`, `loadStress("ru")` in JavaScript, `--pack
+stress-ru.ucd` on the command line; 5.5 MB) holds the stressed vowel of 929 k word forms from
+English Wiktionary's inflection tables and restores ё where the text writes е (`еще` → ещё). It is
+CC BY-SA 4.0, so it is not part of the Apache-2.0 packages and is never fetched by itself. The
+letters are then read with аканье and иканье (unstressed о а [ɐ] before the stress and at the
+start of a word, [ə] elsewhere; е я [ɪ]), ж ш ц always hard and ч щ always soft, palatalisation
+before е ё и ю я and ь, final devoicing, voicing assimilation inside the word and, in improved
+mode, from a clitic to the next word (`из дома` [ɪz], `к другу` [ɡ]), soft assimilation (`здесь`
+[zʲdʲ]), the simplified clusters (`солнце`, `здравствуйте`, `праздник`, `счастье`), г as [v] in
+-ого/-его (not in `много`, `дорого`), -тся/-ться as [tsə], and г before к as [x] (`легко`).
+Compatible mode prints this in the symbols of espeak-ng 1.52's Russian voice (ɭ for hard л, ʃ ʒ,
+tʃʲ, ɕ, y for ы, ʌ for unstressed о, its ɑ for stressed а, its reduced clitics). Improved mode uses
+the IPA of the descriptions (ɫ, ʂ ʐ, tɕ, ɕː, ɨ, ɐ ə ɪ ʊ) and leaves more function words without
+stress. Numbers follow Unicode CLDR's rules for Russian (`lang/numbers/ord-ru.txt`): gender and
+case of тысяча and миллион (две тысячи, двадцать одна тысяча), ordinals written with a hyphen
+(`1-й`, `21-го`), dates (`5 мая 2024 года` пятое мая две тысячи двадцать четвёртого года; a
+number before a month name or before года, году, год is an ordinal), clock times, `₽ ₴ $ € £ ¥ ₹
+¢` with the noun agreeing with the amount (21 рубль, 3 рубля, 5 рублей), decimals with a comma
+(три запятая пять), and abbreviations (`т. е.`, `и т. д.`, `т. п.`, `руб.`, `тыс.`, `млн`, …) in
+improved and normalise-only mode. Known gaps: without the pack about one word in seven differs
+from espeak-ng (mostly stress of words outside the list); homographs (за́мок, замо́к) take the
+more frequent reading; loanwords with a hard consonant before е (`кафе`, `компьютер`) are read
+soft; espeak-ng's own stresses and secondary stresses are not copied.
 
 **Spanish** (`es`) is the first language on the Latin-script engine (`crates/uccharan/src/latin.rs`):
 letter rules, the Spanish stress rule with written accents, secondary stress on alternate syllables,

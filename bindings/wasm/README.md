@@ -1,8 +1,8 @@
 # uccharan (JavaScript / WebAssembly)
 
 **Phonemiser, text normaliser, transliterator and pronunciation engine** for text-to-speech and
-speech recognition: 48 languages (English, Hindi, twenty-four more South Asian languages,
-eighteen European ones, Persian, Indonesian and Malay), in Rust, Python, JavaScript and C. Apache-2.0.
+speech recognition: 49 languages (English, Hindi, twenty-four more South Asian languages,
+nineteen European ones, Persian, Indonesian and Malay), in Rust, Python, JavaScript and C. Apache-2.0.
 ([what it does](https://github.com/cB-Sigma/uccharan#readme) ·
 [measurements](https://github.com/cB-Sigma/uccharan/blob/main/docs/evaluation.md))
 
@@ -51,10 +51,10 @@ misaki's dictionaries for the Kokoro profile, about 2 MB each) and checked again
 sums the package was built with; point `init({ dataBaseUrl })` elsewhere to host it yourself.
 After `await init()` and `await loadLanguage(...)`, `phonemizeSync` runs without awaiting.
 
-The transliteration packs (`xlit-hi.ucd`, …) and the Wiktionary packs (`wikipron-*.ucd`) are
-CC BY-SA 4.0 and are not in this package: download them from the
-[release page](https://github.com/cB-Sigma/uccharan/releases) and pass the bytes to
-`loadTranslit` / `loadWikipron`, or place the files in your data directory.
+The transliteration packs (`xlit-hi.ucd`, …) and the Wiktionary packs (`wikipron-*.ucd`, and the
+Russian stress pack `stress-ru.ucd`) are CC BY-SA 4.0 and are not in this package: download them
+from the [release page](https://github.com/cB-Sigma/uccharan/releases) and pass the bytes to
+`loadTranslit` / `loadWikipron` / `loadStress`, or place the files in your data directory.
 
 Live demo: <https://cb-sigma.github.io/uccharan/>. Documentation and measurements:
 <https://github.com/cB-Sigma/uccharan>.

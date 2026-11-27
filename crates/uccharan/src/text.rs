@@ -69,6 +69,8 @@ pub enum Script {
     Greek,
     /// Devanagari (U+0900–U+097F).
     Devanagari,
+    /// Cyrillic (U+0400–U+052F; Russian, Ukrainian).
+    Cyrillic,
     /// Another Brahmic script block (Bengali U+0980, Gurmukhi U+0A00, …),
     /// named by the first code point of its block.
     Brahmic(u32),
@@ -86,6 +88,7 @@ pub fn script_of(c: char) -> Script {
         // Greek letters; the numeral signs, the question mark and the ano
         // teleia of the block, and spacing accents, are punctuation.
         '\u{0370}'..='\u{03ff}' | '\u{1f00}'..='\u{1fff}' if c.is_alphabetic() => Script::Greek,
+        '\u{0400}'..='\u{0482}' | '\u{048a}'..='\u{052f}' => Script::Cyrillic,
         '\u{0900}'..='\u{0dff}' if indic_digit(c).is_some() => Script::Digit,
         '\u{0900}'..='\u{097f}' | '\u{200c}' | '\u{200d}' => Script::Devanagari,
         '\u{0980}'..='\u{0dff}' => Script::Brahmic(c as u32 & !0x7f),
@@ -477,7 +480,15 @@ pub fn runs_with(chunk: &str, indic_apostrophe: bool) -> Vec<(Script, &str)> {
         }
         if sc == Script::Other {
             let between = |f: fn(char) -> bool| prev.is_some_and(f) && next.is_some_and(f);
-            if matches!(c, '\'' | '’')
+            if matches!(c, '\'' | '’' | 'ʼ' | '\u{301}' | '\u{300}')
+                && cur == Some(Script::Cyrillic)
+                && (matches!(c, '\u{301}' | '\u{300}')
+                    || next.is_some_and(|n| script_of(n) == Script::Cyrillic))
+            {
+                // Stress marks and apostrophes (Ukrainian п'ять) stay in
+                // a Cyrillic word.
+                sc = Script::Cyrillic;
+            } else if matches!(c, '\'' | '’')
                 && cur == Some(Script::Latin)
                 && (next.is_some_and(|n| script_of(n) == Script::Latin)
                     || prev.is_some_and(|p| p == 's' || p == 'S'))

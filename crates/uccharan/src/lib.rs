@@ -25,6 +25,7 @@ pub mod african;
 pub mod bho;
 pub mod brx;
 pub mod compose;
+pub mod cyr;
 pub mod data;
 pub mod doi;
 pub mod en;
@@ -103,7 +104,7 @@ macro_rules! languages {
     };
 }
 
-use text::Script::{Brahmic, Devanagari, Greek, Latin};
+use text::Script::{Brahmic, Cyrillic, Devanagari, Greek, Latin};
 
 languages! {
     /// General American English (espeak voice `en-us`).
@@ -210,6 +211,8 @@ languages! {
     Id "id" ["id-id", "ind", "indonesian"] Latin, Some(concat!(include_str!("../lang/id.lang"), "\n", include_str!("../lang/id-ms-words.lang")));
     /// Malay (espeak voice `ms`; shares its word list with Indonesian).
     Ms "ms" ["ms-my", "msa", "zsm", "may", "malay"] Latin, Some(concat!(include_str!("../lang/ms.lang"), "\n", include_str!("../lang/id-ms-words.lang")));
+    /// Russian (espeak voice `ru`).
+    Ru "ru" ["ru-ru", "rus", "russian"] Cyrillic, Some(include_str!("../lang/ru.lang"));
 }
 
 impl Lang {
@@ -292,13 +295,17 @@ impl Lang {
         }))
     }
 
-    /// True for languages written in an alphabet (Latin or Greek letters),
-    /// read by the [`latin`] engine when they have a language file.
+    /// True for languages written in an alphabet (Latin, Greek or Cyrillic
+    /// letters), read by the [`latin`] engine when they have a language file.
     pub fn alphabetic(self) -> bool {
-        matches!(self.script(), text::Script::Latin | text::Script::Greek)
+        matches!(
+            self.script(),
+            text::Script::Latin | text::Script::Greek | text::Script::Cyrillic
+        )
     }
 
-    /// The alphabetic front end of a data-driven language (Spanish, Greek, ...).
+    /// The alphabetic front end of a data-driven language (Spanish, Greek,
+    /// Russian, ...).
     pub fn latin(self) -> Option<&'static latin::Latin> {
         use std::sync::OnceLock;
         static CELLS: [OnceLock<latin::Latin>; LANGS] = [const { OnceLock::new() }; LANGS];
@@ -602,6 +609,12 @@ impl Phonemizer {
                 Err(e) => Err(e),
             };
         }
+        if let Some(l) = name.strip_prefix("stress-") {
+            // Russian and Ukrainian stress (CC BY-SA): the language's data slot.
+            let lang = Lang::parse(l).ok_or_else(|| format!("unknown pack language {name:?}"))?;
+            let _ = self.data[lang.index()].set(d);
+            return Ok(name);
+        }
         if let Some(l) = name.strip_prefix("wikipron-") {
             let lang = Lang::parse(l).ok_or_else(|| format!("unknown pack language {name:?}"))?;
             let _ = self.wikipron[lang.index()].set(d);
@@ -817,11 +830,34 @@ impl Phonemizer {
                 _ => chunks,
             };
             let mut skip_next = false;
+            let mut skip = 0usize;
             for (ci, chunk) in chunks.iter().enumerate() {
                 if std::mem::take(&mut skip_next) {
                     continue;
                 }
+                if skip > 0 {
+                    skip -= 1;
+                    continue;
+                }
                 let natural = opt.normalize == Normalize::Natural;
+                // "т. е.", "и т. д.": abbreviations the language file lists,
+                // written in several chunks (improved mode).
+                if natural && !compat {
+                    if let Some(l) = opt.lang.latin() {
+                        let rest: Vec<(&str, bool)> = chunks[ci..]
+                            .iter()
+                            .take(3)
+                            .map(|c| (c.text.as_str(), c.dot))
+                            .collect();
+                        let end = ci + rest.len() == chunks.len()
+                            && raw.terminator == text::Terminator::Period;
+                        if let Some((k, words)) = l.abbreviation(&rest, end) {
+                            items.extend(words.split_whitespace().map(norm::Item::word));
+                            skip = k - 1;
+                            continue;
+                        }
+                    }
+                }
                 let next = chunks.get(ci + 1).map(|c| c.text.as_str());
                 // "3:30 बजे": Hindi clock idioms (साढ़े तीन बजे), read as
                 // normalize() reads them.
@@ -902,6 +938,14 @@ impl Phonemizer {
                 }
                 if let Some(l) = opt.lang.latin() {
                     let prev = ci.checked_sub(1).map(|k| chunks[k].text.as_str());
+                    // "5 мая": an ordinal before a month name (improved mode).
+                    if let Some(w) = (natural && !compat)
+                        .then(|| l.numbers.ordinal_before_word(&chunk.text, next))
+                        .flatten()
+                    {
+                        items.extend(w.split_whitespace().map(norm::Item::word));
+                        continue;
+                    }
                     items.extend(gnorm::expand(
                         chunk, &l.numbers, false, compat, !compat, prev,
                     ));

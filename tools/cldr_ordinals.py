@@ -23,6 +23,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 URL = "https://raw.githubusercontent.com/unicode-org/cldr/main/common/rbnf/{}.xml"
 FILE = {"nb": "no"}
+EAST_SLAVIC = {"ru", "uk"}
 
 
 def sets_of(rules: str) -> dict[str, list[str]]:
@@ -63,6 +64,9 @@ def main() -> int:
             f"# common/rbnf/{FILE.get(lang, lang)}.xml (Unicode License v3, see NOTICE), written out by",
             "# tools/cldr_ordinals.py.",
         ]
+        if lang in EAST_SLAVIC:
+            # $(cardinal,one{…})$ takes the "one" form for 21, 31, … too.
+            out.append("plural: east-slavic")
         for s in sorted(keep, key=lambda x: (x.startswith("%%"), x)):
             out.append(f"{s}:")
             for line in sets[s]:

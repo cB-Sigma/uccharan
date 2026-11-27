@@ -23,6 +23,7 @@ mod en;
 mod g2p;
 mod hi;
 mod lts;
+mod stress;
 mod wikipron;
 mod words;
 mod xlit;
@@ -570,6 +571,23 @@ fn main() {
             }
         }
         "xlit" | "xlit-toy" | "xlit-check" => xlit::run(&root, cmd, &args[2..]),
+        "stress" => {
+            // Optional CC BY-SA stress packs (Russian, Ukrainian) from a TSV
+            // written by tools/stress/kaikki_stress.py.
+            let (Some(lang), Some(src)) = (args.get(2), args.get(3)) else {
+                eprintln!("usage: stress <ru|uk> <forms.tsv> [source note]");
+                std::process::exit(2);
+            };
+            let note = args
+                .get(4)
+                .map_or("Wiktionary contributors via kaikki.org", |s| s);
+            let (bytes, n) = stress::build(lang, Path::new(src), note);
+            let dir = root.join("data/packs");
+            std::fs::create_dir_all(&dir).unwrap();
+            let name = format!("stress-{lang}.ucd");
+            std::fs::write(dir.join(&name), &bytes).unwrap();
+            println!("{name}: {n} entries, {} bytes", bytes.len());
+        }
         "wikipron" | "wikipron-check" => {
             // Optional CC BY-SA packs, kept out of the core data directory.
             let dir = root.join("data/packs");

@@ -181,6 +181,15 @@ Number spans carry `value` (the digits read).
   (sepuluh tiga puluh), dates with CLDR month names (*17 Agustus 2024*), and the abbreviations
   of `[abbreviations]` in its language file (*dll.* dan lain-lain, *dsb.*, *yth.*, *Jl.* Jalan,
   *km*, *kg*, *WIB*), which also keep a sentence whole after their full stop.
+- **Russian** (ru): cardinals by Unicode CLDR's Russian rules (gender and case of the scale
+  words: две тысячи, двадцать одна тысяча), ordinals written with a hyphen (`1-й` первый, `21-го`
+  двадцать первого), a number before a month name or before года/году/год read as an ordinal
+  (`5 мая 2024 года` → пятое мая две тысячи двадцать четвертого года), dates written with digits,
+  clock times (`12:30` двенадцать тридцать), decimals with a comma (три запятая пять), `%`, and
+  `₽ ₴ $ € £ ¥ ₹ ¢` after the amount with the noun agreeing with it (двадцать один рубль, три
+  рубля, пять рублей, две гривны), and common abbreviations from the language file (`т. е.` то
+  есть, `и т. д.` и так далее, `т. п.`, `т. к.`, `руб.`, `тыс.`, `млн`, `млрд`, `напр.`, `ул.`).
+  ё is written as the digits' rules spell it (е).
 - **Other Indian languages** (bn, mr, ne, gu, pa, or, te, kn, ta, ml, as, kok, si, sd, ur): numbers in
   any of the Indic digit blocks or ASCII, with the language's number words, `%` and `₹`. Dates,
   times and phone numbers are read part by part. For bn, gu, kn, ml, mr, ne, or, pa, ta, te and ur the number words are the standard written

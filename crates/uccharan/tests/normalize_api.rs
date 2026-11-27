@@ -864,6 +864,7 @@ fn latin_numbers_round_trip() {
         (Lang::El, 14.0),
         (Lang::Id, 3.5),
         (Lang::Ms, 1.0),
+        (Lang::Ru, 0.5),
     ];
     for &(l, bound) in bounds {
         for mode in [Mode::Compatible, Mode::Improved] {

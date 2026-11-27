@@ -110,3 +110,15 @@ def test_malay():
     assert uccharan.phonemize("besar kecil", lang="malay", improved=True) == "bəsˈar kətʃˈel"
     assert uccharan.normalize("RM12.50", "ms").text == "dua belas ringgit lima puluh sen"
     assert uccharan.normalize("2,400", "ms").text == "dua ribu empat ratus"
+
+
+def test_russian():
+    # Stress from the built-in list of frequent words and the stress rules;
+    # compatible mode in the reference voice's symbols, improved mode in IPA.
+    assert "ru" in uccharan.LANGUAGES
+    assert uccharan.phonemize("молоко", lang="ru") == "mʌɭʌkˈo"
+    assert uccharan.phonemize("молоко", lang="russian", improved=True) == "məɫɐkˈo"
+    assert uccharan.phonemize("ещё", lang="ru-RU") == "jɪɕˈɵ"
+    assert uccharan.normalize("21 ₽", "ru").text == "двадцать один рубль"
+    assert uccharan.normalize("5 мая 2024 года", "ru").text == "пятое мая две тысячи двадцать четвертого года"
+    assert uccharan.normalize("т.е. всё", "ru").text == "то есть всё"

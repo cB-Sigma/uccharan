@@ -30,6 +30,10 @@ pub struct Rbnf {
     pub minus: String,
     /// Word for `%` after a number.
     pub percent: String,
+    /// `plural: east-slavic`: the `one` form of `$(cardinal,…)$` is used
+    /// for counts ending in 1 but not 11 (Russian двадцать одна тысяча),
+    /// not only for 1.
+    pub east_slavic: bool,
 }
 
 /// The ordinal rule file of a language, when it has one.
@@ -50,6 +54,7 @@ pub fn ordinal_rules_for(tag: &str) -> Option<&'static str> {
         "nb" => include_str!("../lang/numbers/ord-nb.txt"),
         "nl" => include_str!("../lang/numbers/ord-nl.txt"),
         "pl" => include_str!("../lang/numbers/ord-pl.txt"),
+        "ru" => include_str!("../lang/numbers/ord-ru.txt"),
         "pt" | "pt-br" => include_str!("../lang/numbers/ord-pt.txt"),
         "ro" => include_str!("../lang/numbers/ord-ro.txt"),
         "sv" => include_str!("../lang/numbers/ord-sv.txt"),
@@ -89,7 +94,9 @@ impl Rbnf {
             if line.is_empty() || line.starts_with('#') {
                 continue;
             }
-            if let Some(v) = line.strip_prefix("point:") {
+            if line == "plural: east-slavic" {
+                r.east_slavic = true;
+            } else if let Some(v) = line.strip_prefix("point:") {
                 r.point = v.trim().to_string();
             } else if let Some(v) = line.strip_prefix("minus:") {
                 r.minus = v.trim().to_string();
@@ -228,7 +235,12 @@ impl Rbnf {
                     let rest: String = cs[i + 2..].iter().collect();
                     let Some(end) = rest.find(")$") else { break };
                     let q = n / d;
-                    let cat = if q == 1 {
+                    let one = if self.east_slavic {
+                        q % 10 == 1 && q % 100 != 11
+                    } else {
+                        q == 1
+                    };
+                    let cat = if one {
                         "one"
                     } else if (2..=4).contains(&(q % 10)) && !(12..=14).contains(&(q % 100)) {
                         "few"

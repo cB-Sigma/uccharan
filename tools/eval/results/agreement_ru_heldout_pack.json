@@ -1,0 +1,238 @@
+{
+ "language": "ru",
+ "reference": "espeak-ng 1.52.0 voice ru (library API)",
+ "set": "heldout",
+ "sentence_level": {
+  "sentences": 2000,
+  "reference_symbols": 82076,
+  "per": 0.015948632974316486,
+  "per_without_stress": 0.008700936386487307,
+  "exact_sentence": 0.725,
+  "exact_sentence_without_stress": 0.8095,
+  "piper_shape_per": 0.0162123284440881,
+  "piper_shape_exact_sentence": 0.701,
+  "word_count_mismatch_sentences": 22,
+  "errors_by_class": {
+   "stress": {
+    "count": 711,
+    "share": 0.5431627196333079,
+    "per_contribution": 0.008662702860763195
+   },
+   "vowel": {
+    "count": 348,
+    "share": 0.26585179526355995,
+    "per_contribution": 0.004239972708221648
+   },
+   "consonant": {
+    "count": 158,
+    "share": 0.12070282658517953,
+    "per_contribution": 0.0019250450801695988
+   },
+   "other": {
+    "count": 81,
+    "share": 0.061879297173414824,
+    "per_contribution": 0.0009868901993274526
+   },
+   "word-boundary": {
+    "count": 11,
+    "share": 0.008403361344537815,
+    "per_contribution": 0.00013402212583459234
+   }
+  },
+  "top_confusions": [
+   {
+    "edit": "∅→ˈ",
+    "count": 184
+   },
+   {
+    "edit": "ˌ→ˈ",
+    "count": 164
+   },
+   {
+    "edit": "ˈ→∅",
+    "count": 139
+   },
+   {
+    "edit": "∅→ʲ",
+    "count": 46
+   },
+   {
+    "edit": "ʌ→o",
+    "count": 44
+   },
+   {
+    "edit": "ʲ→∅",
+    "count": 37
+   },
+   {
+    "edit": "ˈ→ʌ",
+    "count": 35
+   },
+   {
+    "edit": "a→ʌ",
+    "count": 34
+   },
+   {
+    "edit": "o→ʌ",
+    "count": 33
+   },
+   {
+    "edit": "a→ɑ",
+    "count": 32
+   },
+   {
+    "edit": "y→ɛ",
+    "count": 29
+   },
+   {
+    "edit": "ˈ→j",
+    "count": 21
+   },
+   {
+    "edit": "i→e",
+    "count": 20
+   },
+   {
+    "edit": "ʌ→ɑ",
+    "count": 19
+   },
+   {
+    "edit": "ˈ→a",
+    "count": 19
+   },
+   {
+    "edit": "j→ˈ",
+    "count": 19
+   },
+   {
+    "edit": "e→i",
+    "count": 18
+   },
+   {
+    "edit": "∅→j",
+    "count": 17
+   },
+   {
+    "edit": "ɪ→∅",
+    "count": 16
+   },
+   {
+    "edit": "e→ɵ",
+    "count": 15
+   },
+   {
+    "edit": "ɑ→ʌ",
+    "count": 14
+   },
+   {
+    "edit": "^→ʲ",
+    "count": 14
+   },
+   {
+    "edit": "ʌ→ˈ",
+    "count": 12
+   },
+   {
+    "edit": "ɛ→i",
+    "count": 12
+   },
+   {
+    "edit": "o→ˈ",
+    "count": 12
+   }
+  ],
+  "word_error_by_class": {
+   "lexicon": {
+    "words": 11088,
+    "wrong": 616,
+    "rate": 0.05555555555555555
+   }
+  },
+  "by_subset": {
+   "with-digits": {
+    "sentences": 5,
+    "per": 0.05273069679849341,
+    "exact_sentence": 0.0
+   },
+   "no-digits": {
+    "sentences": 1995,
+    "per": 0.015709117665092892,
+    "exact_sentence": 0.7268170426065163
+   }
+  },
+  "examples_of_disagreement": [
+   {
+    "id": "7338666",
+    "text": "Он уже почти уснул, когда услышал, как кто-то назвал его по имени.",
+    "reference": "ˈon ˈuʒy pʌtʃʲtʲˈɪ usnˈuɭ kʌɡdˈɑ usɭˈyʃʌɭ kˈɑk ktˈotʌ nazvˈɑɭ jɪvˈo pˈo ˈɪmʲinʲɪ",
+    "uccharan": "ˈon uʒˈɛ pʌtʃʲtʲˈɪ usnˈuɭ kʌɡdˈɑ usɭˈyʃʌɭ kˈɑk ktˈotˈo nazvˈɑɭ jɪvˈo pˈo ˈɪmʲinʲɪ"
+   },
+   {
+    "id": "5708514",
+    "text": "Вряд ли он захочет пойти.",
+    "reference": "vrʲˈɑtɭʲɪ ˈon zaxˈotʃʲit pʌjtʲˈɪ",
+    "uccharan": "vrʲˈɑt ɭʲˈɪ ˈon zaxˈotʃʲit pʌjtʲˈɪ"
+   },
+   {
+    "id": "5119008",
+    "text": "Он побледнел от страха, а потом покраснел от смущения.",
+    "reference": "ˈon pʌbɭʲidnʲˈeɭ ot strˈɑxa a pˈotʌm pʌkrasʲnʲˈeɭ ot smuɕˈenʲija",
+    "uccharan": "ˈon pʌbɭʲidnʲˈeɭ ot strˈɑxa a pʌtˈom pʌkrasʲnʲˈeɭ ot smuɕˈenʲija"
+   },
+   {
+    "id": "12302949",
+    "text": "Нас воспитывали в духе интернационализма.",
+    "reference": "nˈɑs vʌspʲˈityvʌɭʲɪ v dˈuxi ɪntɛrnʌtsyʌnaɭʲˈizma",
+    "uccharan": "nˈɑs vʌspʲˈityvʌɭʲɪ v dˈuxʲi ɪntʲirnʌtsyʌnaɭʲˈizma"
+   },
+   {
+    "id": "4928378",
+    "text": "\"Я вот эту возьму. Спасибо\". - \"Пожалуйста. Носите на здоровье!\"",
+    "reference": "ˈja vˈot ˈɛtu vʌʑmˈu spasʲˈibʌ pʌʒˈɑɭusta nʌsʲˈitʲi nə zdʌrˈovjjɪ",
+    "uccharan": "ˈja vˈot ˈɛtu vʌʑmˈu spasʲˈibʌ pʌʒˈɑɭujsta nˈosʲitʲi nə zdʌrˈovjjɪ"
+   },
+   {
+    "id": "14011148",
+    "text": "Он медленно пил горячий кофе маленькими глотками.",
+    "reference": "ˈon mʲˈedɭʲinnʌ pʲˈiɭ ɡʌrʲˈɑtʃʲij kˈofʲi mˈɑɭʲinkʲimʲɪ ɡɭʌtkˈɑmʲɪ",
+    "uccharan": "ˈon mʲˈedɭʲinnʌ pʲˈiɭ ɡʌrʲˈɑtʃʲij kˈofʲi mˈɑɭʲinkʲimʲɪ ɡɭˈotkʌmʲɪ"
+   },
+   {
+    "id": "9478086",
+    "text": "Я уже больше трёх лет хожу в этом пальто.",
+    "reference": "ˈja ˈuʒy bˈoɭʃy trʲˈɵx ɭʲˈet xʌʒˈu v ˈɛtʌm paɭtˈo",
+    "uccharan": "ˈja uʒˈɛ bˈoɭʃy trʲˈɵx ɭʲˈet xʌʒˈu v ˈɛtʌm paɭtˈo"
+   },
+   {
+    "id": "2845826",
+    "text": "Свет, что прогоняет тьму, создаёт и тени.",
+    "reference": "svʲˈet ʃto prʌɡʌnʲˈɑjit tʲmˈu sʌzdajˈɵt ɪ tʲˈenʲɪ",
+    "uccharan": "svʲˈet ʃto prʌɡʌnʲˈɑjit tʲmˈu sʌzdajˈɵt ɪ tʲinʲˈɪ"
+   },
+   {
+    "id": "12465727",
+    "text": "Посмотрите на меня. Где я, а где спорт?",
+    "reference": "pʌsmˈotrʲitʲi nə mʲinʲˈɑ ɡdʲˈe ˈja a ɡdʲˈe spˈort",
+    "uccharan": "pʌsmʌtrʲˈitʲi nə mʲinʲˈɑ ɡdʲˈe ˈja a ɡdʲˈe spˈort"
+   },
+   {
+    "id": "5592091",
+    "text": "Сколько стоит проезд в метро?",
+    "reference": "skˈoɭkʌ stʌˈit prʌjˈest v mʲitrˈo",
+    "uccharan": "skˈoɭkʌ stˈoit prʌjˈest v mʲitrˈo"
+   },
+   {
+    "id": "4918221",
+    "text": "Том стоял на корме и смотрел на исчезающий вдали остров.",
+    "reference": "tˈom stʌˈjaɭ nə kʌrmʲˈe ɪ smʌtrʲˈeɭ nə ɪɕizˈɑjuɕij vdaɭʲˈɪ ˈostrʌf",
+    "uccharan": "tˈom stʌˈjaɭ nə kˈormʲi ɪ smʌtrʲˈeɭ nə ɪɕizˈɑjuɕij vdaɭʲˈɪ ˈostrʌf"
+   },
+   {
+    "id": "4136654",
+    "text": "Я провожу своё рабочее время за глядением в окно.",
+    "reference": "ˈja prʌvʌʒˈu svʌjˈɵ rabˈotʃʲijɪ vrʲˈemʲʌ za ɡɭʲʌdʲinʲˈijim v ʌknˈo",
+    "uccharan": "ˈja prʌvʌʒˈu svʌjˈɵ rabˈotʃʲijɪ vrʲˈemʲʌ za ɡɭʲadʲˈenʲijim v ʌknˈo"
+   }
+  ]
+ }
+}

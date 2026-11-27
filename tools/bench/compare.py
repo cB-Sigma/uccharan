@@ -50,7 +50,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 # The word tables are packs; inside the repository they are read from the source tree.
 os.environ.setdefault("UCCHARAN_DATA_DIR", os.pathsep.join(str(ROOT / "crates" / d / "data") for d in ("uccharan", "uccharan-data")))
-VOICES = {"bho": "hi", "mai": "hi", "mag": "hi", "doi": "hi", "brx": "hi", "en-us": "en-us", "en-gb": "en-gb-x-rp", "hi": "hi", "bn": "bn", "mr": "mr", "te": "te", "ne": "ne", "kn": "kn", "ta": "ta", "ml": "ml", "as": "as", "gu": "gu", "pa": "pa", "or": "or", "kok": "kok", "si": "si", "sa": "hi", "ur": "ur", "sd": "sd", "fa": "fa", "es": "es", "da": "da", "nb": "nb", "fi": "fi", "hu": "hu", "ro": "ro", "ca": "ca", "sv": "sv", "cs": "cs", "tr": "tr", "pl": "pl", "pt": "pt", "pt-br": "pt-br", "it": "it", "fr": "fr", "de": "de", "nl": "nl", "fr-be": "fr-be", "fr-ch": "fr-ch", "el": "el", "id": "id", "ms": "ms"}
+VOICES = {"bho": "hi", "mai": "hi", "mag": "hi", "doi": "hi", "brx": "hi", "en-us": "en-us", "en-gb": "en-gb-x-rp", "hi": "hi", "bn": "bn", "mr": "mr", "te": "te", "ne": "ne", "kn": "kn", "ta": "ta", "ml": "ml", "as": "as", "gu": "gu", "pa": "pa", "or": "or", "kok": "kok", "si": "si", "sa": "hi", "ur": "ur", "sd": "sd", "fa": "fa", "es": "es", "da": "da", "nb": "nb", "fi": "fi", "hu": "hu", "ro": "ro", "ca": "ca", "sv": "sv", "cs": "cs", "tr": "tr", "pl": "pl", "pt": "pt", "pt-br": "pt-br", "it": "it", "fr": "fr", "de": "de", "nl": "nl", "fr-be": "fr-be", "fr-ch": "fr-ch", "el": "el", "id": "id", "ms": "ms", "ru": "ru"}
 FLAGS = 4 | 16  # reference-style number reading, no punctuation: same output shape as the reference call
 
 
@@ -74,6 +74,13 @@ class Uccharan:
         lib.uccharan_string_free.argtypes = [ctypes.c_void_p]
         self.lib = lib
         self.h = lib.uccharan_new()
+        # Optional packs to load first (UCCHARAN_BENCH_PACKS, separated by
+        # the path separator), e.g. the Russian stress pack.
+        for pack in filter(None, os.environ.get("UCCHARAN_BENCH_PACKS", "").split(os.pathsep)):
+            data = Path(pack).read_bytes()
+            lib.uccharan_load_pack.argtypes = [ctypes.c_void_p, ctypes.c_char_p, ctypes.c_size_t]
+            if lib.uccharan_load_pack(self.h, data, len(data)) != 0:
+                raise OSError(f"could not load {pack}")
 
     def set_lang(self, lang: str) -> None:
         self.lang = lang.encode()

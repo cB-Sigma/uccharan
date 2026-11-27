@@ -952,6 +952,61 @@ Every symbol uccharan writes for Persian in either mode, on all held-out sentenc
 phoneme table of the Piper `fa_IR` voices (157 symbols). No voice or speech recogniser for Persian
 has been tried.
 
+### Russian
+
+Russian does not write its stress, and the stress decides how every other vowel is said, so the
+reading depends on where uccharan puts it (`src/cyr.rs`, `lang/ru.lang`). Two configurations are
+measured: the library as shipped (a hand-written list of 1.4 k frequent words with their stress,
+endings that fix the stress, a default rule), and with the optional **stress pack** `stress-ru`
+(929 k word forms with their stress from English Wiktionary's inflection tables, CC BY-SA 4.0, a
+separate download). No word table was made by running espeak-ng: its Russian word list would be
+copied into the table, so compatible mode reproduces the reference voice's symbols, not its
+dictionary.
+
+**Agreement with espeak-ng 1.52.0** (`python tools/eval/run_eval.py --lang ru --set heldout`;
+Tatoeba, 2,000 held-out sentences; the rules were tuned on the 1,000 development sentences):
+
+| | PER | without stress | identical sentences | words wrong |
+| --- | ---: | ---: | ---: | ---: |
+| without the pack | 5.69 % | 2.80 % | 45.9 % | 14.1 % |
+| with `stress-ru` | **1.59 %** | 0.87 % | 72.5 % | 5.6 % |
+
+Development set: 5.55 % and 1.52 %. History of the held-out scoring: the rules were first written
+against espeak-ng 1.51 (the system package of the development machine) and the held-out set was
+scored once against it (5.86 % and 1.94 %); the Piper voices were trained with espeak-ng 1.52, whose
+Russian voice reduces the vowels of the clitics (не [nʲɪ], и [ɪ]) and simplifies more consonant
+clusters, so the symbol habits were moved to 1.52 on the development set and the held-out set was
+scored a second time (the figures above). Most remaining differences with the pack are words that
+espeak-ng's own list stresses otherwise (уже́ against у́же, тебе́ against те́бе) or gives a
+secondary stress (бы́ло, мо́жет), which uccharan does not copy. Without the pack, a word outside the
+1.4 k list gets the stress of its ending or of the default rule, which agrees with the stress pack for 62 % of
+the frequent words outside the list (Tatoeba words 1,300 to 5,000 by frequency, weighted by
+count).
+
+**Improved mode against a hand-written gold set** (`python tools/eval/cyr_gold.py --lang ru --split
+heldout --pack data/packs/stress-ru.ucd`; `tools/eval/gold/ru`: 100 words chosen for vowel
+reduction, ё, devoicing and assimilation, clusters, -тся/-ться, iotation and exceptions, and 22
+sentences with clitics, numbers, money, dates, times and abbreviations; alternate items are
+held out). espeak-ng's row uses other symbols (ɭ, ʃ, y) and is shown only as a distance:
+
+| Held-out (50 words, 11 sentences) | espeak-ng `ru` | improved, no pack | improved + pack |
+| --- | ---: | ---: | ---: |
+| words exact | 4.0 % | 82.0 % | **94.0 %** |
+| sentences PER | 37.1 % | 7.42 % | **1.02 %** |
+
+Development half: 96.0 % and 100.0 % of the words, sentence PER 3.35 % and 0.00 %; three
+development transcriptions were corrected after the first scoring where they were wrong (в before
+д is [v], л before с is hard) or left out a standard variant. The gold set was written by the same
+hand as the rules, so it shows that the rules do what the descriptions say rather than measuring
+them independently. No voice or speech recogniser for Russian has been tried end to end.
+
+**Speed** (`tools/bench/compare.py --langs ru`, 2,000 held-out sentences, one thread, a shared
+4-vCPU Linux VM under load from other jobs, espeak-ng 1.52.0 through `espeakng-loader`;
+[`compare_ru_linux.json`](../tools/bench/results/compare_ru_linux.json)): 16.8 µs per sentence at
+the median against 36.3 µs (2.2×), 293 k words per second against 137 k (2.1×) without the pack;
+20.6 µs (1.8×) and 226 k words per second (1.7×) with it. Start-up with the pack loaded is 10.3 ms
+(the pack is read whole), against 2.5 ms without.
+
 ## 5. Speed, start-up, memory and size
 
 ```sh
@@ -1091,7 +1146,7 @@ espeak-ng WebAssembly build published in the npm package `phonemizer` was **not 
 | Lexicon path > 100 k words/s | 0.58 M words/s through ctypes | yes |
 | WebAssembly within 2–3× of native | 14.6 µs vs 11.8 µs p50 for en-US (1.2×) | yes |
 | Per-language data < 5 MB | en 0.73 MB (+ 1.9 MB for Kokoro English), hi 3 KB | yes |
-| WebAssembly core < 2.5 MB (2 MB until 44 languages) | 2.16 MiB with 46 languages (439 KiB with two) | yes |
+| WebAssembly core < 2.5 MB (2 MB until 44 languages) | 2.33 MiB with 49 languages (439 KiB with two) | yes |
 | en-US sentence PER ≤ 5 % vs reference | 1.16 % | yes |
 | Hindi PER ≤ 5 % vs reference | 0.09 % | yes |
 | End-to-end WER within +0.5 (en) / +1.0 (hi) on two Piper voices per language | en-US: amy-low +0.02 (0.2.0; earlier 0.2.0 builds +0.21 and +0.30), lessac −0.09 (0.1.0); en-GB: one voice, +0.11 (interval up to +0.77); hi: one voice, −0.12 | en-US yes; en-GB and Hindi on one voice only |

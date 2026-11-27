@@ -161,6 +161,13 @@ number-join = whole-compat  ; compatible mode: number words joined with + are on
                             ; no secondary stress right before the main one (Greek 22)
 sandhi-block-numbers = yes  ; no [clause] rule links a number word to the word after it
 polytonic = fold            ; polytonic Greek letters are read as the monotonic ones
+reader = ru                 ; words are read by a Rust reader instead of [pre] and the
+                            ; stress rule (Russian: crate::cyr; the word table is then
+                            ; the optional stress pack); with [stress] (words with
+                            ; their stress marked, `word=respelling`, `^Word` for a
+                            ; capitalised spelling), [stress.suffix] (endings that fix
+                            ; the stress; `'ending` leaves it on the stem) and
+                            ; [stress.prefix]
 
 [letters.compat]            ; letters to letters or phonemes, one mode only, before [pre]
 [letters.improved]          ; (Indonesian: e is ɛ/ə by stress in compatible mode, ə in
@@ -174,6 +181,12 @@ polytonic = fold            ; polytonic Greek letters are read as the monotonic 
 [post]                      ; on phonemes, after the stress rule
 [clause]                    ; on the words of a clause joined by a boundary sign: what a word
                             ; does to its neighbour (liaison, voicing, final s before a vowel)
+[clause.improved]           ; more clause rules, improved mode only (a reader language
+                            ; marks its clitics with ⁜ for them)
+[unstressed.compat]         ; words without stress in compatible mode only; `k` as the
+[unstressed.improved]       ; level keeps the vowels of a reader language's clitic
+[abbreviations]             ; `т.е. то есть`: written abbreviations (one to three chunks)
+                            ; and their words, improved and normalise-only mode
 [spell]                     ; letter names for acronyms and words without vowels
 [aspirated]                 ; words (`*`: beginnings of words) before which no clause rule
                             ; links (French h aspiré)
@@ -284,6 +297,11 @@ written-hyphen keep         ; normalise-only mode keeps hyphens in number words 
 written-glue tausend        ; … joins these words to the number word before them
 written-glue-after hundert  ; … joins the number word after these to them
 written-plural million millions ; … the plural of a scale word after a count other than one
+cardinal-rules yes          ; cardinals by the CLDR rules of lang/numbers/ord-<tag>.txt
+                            ; (`%spellout-numbering`; Russian gender and case)
+ordinal-before SET max=31 мая ; a number before one of these words is an ordinal of SET
+                            ; (improved and normalise-only mode; min=/max= limit it)
+plural east-slavic          ; currency nouns: one for 1, 21, 31…, plural for 2-4, 22-24…
 [dates]                     ; dates written with digits (improved and normalise-only mode;
                             ; compatible mode keeps the voice's piece-by-piece reading):
                             ; month1 … month12 (CLDR common/main, format context, wide),

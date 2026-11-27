@@ -51,6 +51,8 @@ rebuilds them byte for byte and `… -- check` fails when they are stale.
 | `tools/eval/gold/names.tsv` (evaluation only, not shipped in packages) | 380 names in short sentences with expected pronunciations | Hand-written IPA, and CMUdict variants where the name is in CMUdict | Apache-2.0; CMUdict parts BSD-2-Clause |
 
 | `crates/uccharan/lang/*.lang` (Bengali, Marathi, Telugu, Nepali, …) | Letter values, rewrite rules, exceptions and unstressed words of the data-driven languages, written by hand for this project from the language specifications; the cardinal number words 0–99 come from Unicode CLDR's rule-based number formats (`common/rbnf/<lang>.xml`, drafted with `tools/cldr_numbers.py` and adjusted by hand) | Written for this project; CLDR | Apache-2.0; number words Unicode License v3 (`data/sources/cldr/LICENSE`, `NOTICE`) |
+| `crates/uccharan/lang/ru.lang` (the `[stress]` list of 1.4 k frequent Russian words with their stress, the `[stress.suffix]` endings, letter names, clitics, abbreviations) and `crates/uccharan/src/cyr.rs` (the Russian reading rules) | Stress and letter-to-sound rules for Russian; the stresses were written by hand for this project from knowledge of the language; the word choice follows word frequencies in the development half of the Tatoeba Russian sentences (CC BY 2.0 FR); the rules follow published descriptions of Russian phonology | Written for this project | Apache-2.0 |
+| `crates/uccharan/lang/numbers/ord-ru.txt` | Russian cardinal and ordinal number rules (genders and cases) | Unicode CLDR `common/rbnf/ru.xml`, written out by `tools/cldr_ordinals.py` | Unicode License v3 (`NOTICE`) |
 | `[words]` lines starting with `@` in `crates/uccharan/lang/{pa,or,kok,si,ur,sd}.lang`, the `[spell]` sections of `or.lang` and `kok.lang`, and `HI_NUM_REFERENCE` in `crates/uccharan/src/hi/mod.rs` | Number words 0–99 (and scale words) and letter names as espeak-ng reads them | Derived from running espeak-ng 1.52.0 on the numbers 0–99, a few scale numbers, and single letters | Apache-2.0 |
 | Number-format readings in the `[words]` and `[numbers]` sections of `crates/uccharan/lang/{de,es,fr,it,cs,ca,sv,fi,nb,da,si}.lang` added in 0.6.3 (the word for a full stop between digits, e.g. `punkt# pʊŋkt`; the Sinhala hundred, thousand, lakh and crore forms and `සියයට` for %, e.g. `@සිය sˈijə`) and the choice of which numbers the reference reads as ordinals (`ordinal-… compat`) | How the reference voices read numbers with these signs | Derived from running espeak-ng 1.52.0 on our own probe phrases with numbers ("Haus 2.5 Haus", "පොත 200 පොත", "Le 1er mai" …) | Apache-2.0 |
 | `data/sources/ur/words.tsv`, `data/sources/sd/words.tsv` | Sources of `ur.ucd` and `sd.ucd` | Derived from running espeak-ng 1.52.0 on the 120,000 most frequent Urdu and 61,000 most frequent Sindhi words of AI4Bharat Sangraha (`verified/urd`, `verified/snd`, CC BY 4.0), read alone and in sentences | Apache-2.0 |
@@ -124,10 +126,17 @@ next to it (`wikipron-LICENSE-CC-BY-SA-4.0.txt`).
 | `data/packs/wikipron-en-us.ucd` (80.8 k words), `wikipron-en-gb.ucd` (81.3 k), `wikipron-hi.ucd` (30.4 k) | Wiktionary's broad pronunciations, rewritten into uccharan's symbols; used by the improved mode for words outside uccharan's own lexicon | Built by `cargo run --release -p uccharan-lexgen -- wikipron` from the files below | **CC BY-SA 4.0** (Wiktionary contributors, via WikiPron) |
 | `data/sources/wikipron/eng_latn_us_broad.tsv`, `eng_latn_uk_broad.tsv`, `hin_deva_broad.tsv` | WikiPron scrapes, unchanged; commit and SHA-256 sums in `data/sources/wikipron/README.md` | https://github.com/CUNY-CL/wikipron (`data/scrape/tsv`) | **CC BY-SA 4.0** (Wiktionary text; WikiPron's code is Apache-2.0); licence text in `data/sources/wikipron/LICENSE-CC-BY-SA-4.0.txt` |
 
+### Russian stress pack
+
+| File | What it is | Source | Licence |
+| --- | --- | --- | --- |
+| `data/packs/stress-ru.ucd` (929 k word forms, 5.5 MB) | The stressed vowel (and ё) of each Russian word form listed in English Wiktionary's headwords and inflection tables; used in both modes for words outside the language file's own list | Built by `cargo run --release -p uccharan-lexgen -- stress ru <forms.tsv>` from a list extracted with `tools/stress/kaikki_stress.py` from the kaikki.org extract of English Wiktionary (`kaikki.org-dictionary-Russian.jsonl`, dated 2026-10-30; the extracted list, 953,356 lines, has SHA-256 `0b8b28163927444271b47a8dd8c6a969247e34856d205dda244f8e143bce1768`; neither file is kept in the repository) | **CC BY-SA 4.0** (Wiktionary contributors, via kaikki.org); licence text in `data/sources/stress/LICENSE-CC-BY-SA-4.0.txt` |
+
 If you redistribute a WikiPron pack, or a dataset or model built with one,
-the share-alike terms of CC BY-SA 4.0 apply to it. Phoneme output that
-uccharan produces with a pack loaded is generated from it word by word; treat
-it as you would treat Wiktionary text if that matters for your use.
+the share-alike terms of CC BY-SA 4.0 apply to it (the same holds for the
+stress pack). Phoneme output that uccharan produces with a pack loaded is
+generated from it word by word; treat it as you would treat Wiktionary text
+if that matters for your use.
 
 ### Transliteration packs (romanised text into native script)
 
@@ -184,6 +193,8 @@ Piper `phoneme_id_map`s are not stored; they are read from the voice's own
 | --- | --- | --- | --- |
 | `tools/eval/data/en_dev.tsv`, `en_heldout.tsv` | English sentences (development sample and held-out set) | Tatoeba sentence export, https://tatoeba.org | CC BY 2.0 FR (attribution: Tatoeba contributors; the first column is the Tatoeba sentence id) |
 | `tools/eval/data/hi_dev.tsv`, `hi_heldout.tsv` | Hindi sentences | Tatoeba sentence export | CC BY 2.0 FR |
+| `tools/eval/data/ru_dev.tsv`, `ru_heldout.tsv` | Russian sentences | Tatoeba sentence export | CC BY 2.0 FR |
+| `tools/eval/gold/ru/gold.tsv` | Russian improved-mode gold set: 100 words and 22 sentences with hand-written pronunciations | Written by hand for this project from descriptions of standard Russian pronunciation | Apache-2.0 |
 | `tools/eval/data/en_prose.tsv` | Sentences from "The Adventures of Sherlock Holmes" | Project Gutenberg #1661 | Public domain in the USA |
 | `tools/eval/data/en_words_*.txt`, `hi_words_heldout.txt` | Word lists derived from the files above and from CMUdict's word list | as above | as above |
 | `tools/eval/gold/**/*.tsv` | Hand-curated gold sets | Written by hand for this project; expected forms follow CMUdict variants and standard descriptions of English and Hindi phonology | Apache-2.0 |

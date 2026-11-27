@@ -162,3 +162,11 @@ test("Malay: final a as ə, the decimal point, ringgit and sen", async () => {
   assert.equal((await uccharan.normalize("RM12.50", { lang: "ms" })).text, "dua belas ringgit lima puluh sen");
   assert.equal((await uccharan.normalize("2,400", { lang: "ms" })).text, "dua ribu empat ratus");
 });
+
+test("Russian: stress list and rules, both modes, normaliser", async () => {
+  assert.ok(uccharan.LANGUAGES.includes("ru"));
+  assert.equal(await uccharan.phonemize("молоко", { lang: "ru" }), "mʌɭʌkˈo");
+  assert.equal(await uccharan.phonemize("молоко", { lang: "russian", improved: true }), "məɫɐkˈo");
+  assert.equal((await uccharan.normalize("21 ₽", { lang: "ru" })).text, "двадцать один рубль");
+  assert.equal((await uccharan.normalize("т.е. всё", { lang: "ru" })).text, "то есть всё");
+});

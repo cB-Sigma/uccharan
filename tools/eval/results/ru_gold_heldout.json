@@ -1,0 +1,30 @@
+{
+ "lang": "ru",
+ "split": "heldout",
+ "systems": {
+  "espeak-ng ru": {
+   "word_accuracy": 0.04,
+   "word_accuracy_without_stress": 0.04,
+   "sentence_per": 0.37084398976982097,
+   "sentence_exact": 0.0
+  },
+  "uccharan compatible": {
+   "word_accuracy": 0.02,
+   "word_accuracy_without_stress": 0.02,
+   "sentence_per": 0.35294117647058826,
+   "sentence_exact": 0.0
+  },
+  "uccharan improved": {
+   "word_accuracy": 0.82,
+   "word_accuracy_without_stress": 0.82,
+   "sentence_per": 0.0741687979539642,
+   "sentence_exact": 0.45454545454545453
+  },
+  "uccharan improved + pack": {
+   "word_accuracy": 0.94,
+   "word_accuracy_without_stress": 0.94,
+   "sentence_per": 0.010230179028132993,
+   "sentence_exact": 0.7272727272727273
+  }
+ }
+}

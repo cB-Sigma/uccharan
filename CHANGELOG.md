@@ -85,6 +85,29 @@ All notable changes are listed here. The format follows
   ordinals with a prefix (`ordinal-prefix ke- ke`), `and-below-ten`, and the clock-time options
   `time-before`, `time-minute-before` and `time-minutesN`. Every other language reads exactly as before
   (identical output on its development sentences in both modes, and in normalise-only mode).
+- **Russian** (`ru`, also `rus`, `ru-ru`, `russian`; espeak voice `ru`, as used by the Piper
+  `ru_RU` voices denis, dmitri, irina and ruslan). A reader of its own on the alphabetic engine
+  (`src/cyr.rs`, `lang/ru.lang`, new Cyrillic script): stress from a stress mark or ё in the text,
+  a hand-written list of 1.4 k frequent words, an optional stress pack, endings and a default
+  rule; then аканье and иканье, palatalisation, final devoicing and voicing assimilation, soft
+  assimilation, simplified clusters, г as [v] in -ого/-его, -тся/-ться, что and конечно.
+  Compatible mode prints espeak-ng 1.52's symbols; improved mode IPA, with clitics unstressed and
+  assimilated to the next word. Held-out Tatoeba (2,000 sentences) against espeak-ng 1.52.0: PER
+  5.69 % as shipped, 1.59 % with the stress pack; hand-written gold set (held-out half, improved
+  mode): 82 % of the words without the pack, 94 % with it. 2.1× espeak-ng's speed (1.7× with the
+  pack) on a shared Linux VM.
+- **Stress pack `stress-ru`** (optional, CC BY-SA 4.0, 5.5 MB): the stressed vowel and ё of 929 k
+  Russian word forms from English Wiktionary's inflection tables (via kaikki.org), built by
+  `uccharan-lexgen stress` from a list written by `tools/stress/kaikki_stress.py`. Loaded with
+  `load_pack("stress-ru")`, `loadStress("ru")`, `--pack`; never fetched by itself.
+- Russian numbers, dates, clock times, `₽ ₴` and other currencies with the noun agreeing with the
+  amount, ordinals written with a hyphen (`1-й`, `21-го`), and abbreviations (`т. е.`, `и т. д.`) in
+  improved and normalise-only mode. New language-file options: `cardinal-rules yes` (cardinals by
+  the CLDR rules of the ordinal file), `ordinal-before SET words` (a number before these words is
+  an ordinal), `plural east-slavic`, `[abbreviations]` written in several chunks (`т. е.`),
+  `[unstressed.compat]`,
+  `[unstressed.improved]`, `[clause.improved]`, `reader = ru` with `[stress]`,
+  `[stress.suffix]`, `[stress.prefix]`; CLDR rule files can say `plural: east-slavic`.
 
 ## [1.0.0] - 2026-11-19
 

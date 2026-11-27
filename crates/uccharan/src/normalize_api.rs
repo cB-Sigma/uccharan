@@ -224,6 +224,8 @@ struct Cx<'a> {
     cache: HashMap<String, Option<String>>,
     /// The chunk before the one being read (it selects some ordinal forms).
     prev: String,
+    /// The chunk after it (Russian "5 мая": an ordinal before a month).
+    next: String,
 }
 
 /// Normalise `text` read in language `lang`.
@@ -234,6 +236,7 @@ pub fn normalize(ph: &Phonemizer, text: &str, lang: Lang, opt: &NormOptions) -> 
         opt,
         cache: HashMap::new(),
         prev: String::new(),
+        next: String::new(),
     };
     let lists: Vec<&WordList> = opt.wordlists.iter().map(|l| l.as_ref()).collect();
     let hits = wordlist::select(&lists, text, lang);
@@ -558,7 +561,31 @@ impl Cx<'_> {
         self.prev = i
             .checked_sub(1)
             .map_or(String::new(), |k| v[k].1.text.clone());
+        self.next = next.unwrap_or("").to_string();
         let end_of = |k: usize| base + v[k].0.end;
+        // "т.е.", "и т. д.": abbreviations the language file lists.
+        if let Some(lat) = self.lang.latin() {
+            let rest: Vec<(&str, bool)> = v[i..]
+                .iter()
+                .take(3)
+                .map(|x| (x.1.text.as_str(), x.1.dot))
+                .collect();
+            let end =
+                i + rest.len() == v.len() && full[base + v[v.len() - 1].0.end..].starts_with('.');
+            if let Some((k, words)) = lat.abbreviation(&rest, end) {
+                let out = words.to_string();
+                return (
+                    k,
+                    self.piece(
+                        base + r.start..end_of(i + k - 1),
+                        out,
+                        SpanKind::Abbreviation,
+                        self.lang,
+                        None,
+                    ),
+                );
+            }
+        }
         // "Rs. 250", "रु. 250", "INR 900": a currency word before a number.
         if CURRENCY_WORDS.contains(&t.to_lowercase().as_str())
             && next.is_some_and(is_number)
@@ -851,6 +878,10 @@ impl Cx<'_> {
             return crate::norm::expand_opts(c, l, Normalize::Natural, improved, indian);
         }
         if let Some(lat) = l.latin() {
+            let next = (!self.next.is_empty()).then_some(self.next.as_str());
+            if let Some(w) = lat.numbers.ordinal_before_word(&c.text, next) {
+                return w.split_whitespace().map(Item::word).collect();
+            }
             let items = crate::gnorm::expand(c, &lat.numbers, false, !improved, true, prev);
             return written_latin(items, &lat.numbers);
         }

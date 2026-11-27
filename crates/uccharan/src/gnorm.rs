@@ -799,7 +799,11 @@ pub fn expand(
             out.append(&mut after_amount);
         }
         match sc {
-            Script::Latin | Script::Greek | Script::Devanagari | Script::Brahmic(_) => {
+            Script::Latin
+            | Script::Greek
+            | Script::Cyrillic
+            | Script::Devanagari
+            | Script::Brahmic(_) => {
                 // ZWJ stays inside Brahmic words (the reader decides).
                 let owned_run;
                 let t: &str = if matches!(sc, Script::Brahmic(_)) || !r.contains('\u{200d}') {

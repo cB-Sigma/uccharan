@@ -38,7 +38,11 @@ They are used by the improved mode for words outside uccharan's own lexicon.
 The transliteration packs ``xlit-hi``, ``xlit-mr``, ``xlit-bn``, ``xlit-ta``,
 ``xlit-te``, ``xlit-gu``, ``xlit-pa``, ``xlit-kn`` and ``xlit-ml`` (romanised
 text into native script, see :mod:`uccharan.translit`) are **CC BY-SA 4.0** as
-well and are loaded the same way: ``uccharan.load_pack("xlit-hi")``.
+well and are loaded the same way: ``uccharan.load_pack("xlit-hi")``. The
+stress pack ``stress-ru`` (the stressed syllable of 929 k Russian word forms
+from Wiktionary's inflection tables, via kaikki.org) is **CC BY-SA 4.0** too:
+``uccharan.load_pack("stress-ru")``; without it Russian is read with
+uccharan's own list of frequent words and stress rules.
 ``uccharan.load_pack(path)`` loads any ``.ucd`` file directly, unchecked.
 """
 
@@ -82,6 +86,7 @@ PACKS: dict[str, tuple[str, int]] = {
     "sv": ("0db60d4b4ab24d2e1d373eb185c346631bfd812797dc65a6383ad867b69e9af9", 171085),
     "tr": ("c52bbb871db4aa0f9df2a4be2b59a109962a316b02a73d156b62165ac76ce35b", 230491),
     "ur": ("acd79fd0c91e2feb76d64115ae24f5e68fc841866381185bc6dfeb36af9f7936", 542615),
+    "stress-ru": ("20eb24d983ce75ffe6bef09a872d777ae74a4f3ec5987ae241e750e512530daa", 5523390),
     "wikipron-en-gb": ("04683c84c64aa3daefe99ab66582e541995cc3cfa2d2e58193c36bf0fdaefb61", 728103),
     "wikipron-en-us": ("8bd3db37d343c862a93b8350d9b6525a3989ed8e679be79ceb761ebcb612dacf", 741599),
     "wikipron-hi": ("8f5d330038f296d4e712d3a17a0837268bd2a91033d7b029d8fad0952b10a889", 321723),
@@ -182,7 +187,7 @@ def download(names: "list[str] | tuple[str, ...]", directory: "str | os.PathLike
 
 
 def _optional(name: str) -> bool:
-    return name.startswith(("wikipron-", "xlit-"))
+    return name.startswith(("wikipron-", "xlit-", "stress-"))
 
 
 def main(argv: "list[str] | None" = None) -> int:
@@ -193,7 +198,7 @@ def main(argv: "list[str] | None" = None) -> int:
         description="List uccharan's language packs, or download some for offline use.",
     )
     ap.add_argument("names", nargs="*", help="packs to download (language tags such as de, fr, ur; kokoro-en-us; xlit-hi)")
-    ap.add_argument("--all", action="store_true", help="every Apache-2.0 pack (not the CC BY-SA wikipron-* and xlit-* packs)")
+    ap.add_argument("--all", action="store_true", help="every Apache-2.0 pack (not the CC BY-SA wikipron-*, xlit-* and stress-* packs)")
     ap.add_argument("--dir", help="directory to write to (default: the cache); name it in UCCHARAN_DATA_DIR later")
     args = ap.parse_args(argv)
     names = list(args.names) + ([n for n in PACKS if not _optional(n)] if args.all else [])

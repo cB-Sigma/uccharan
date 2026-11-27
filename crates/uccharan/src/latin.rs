@@ -183,6 +183,15 @@ pub struct Latin {
     /// most once for each time it has the letters (French gn: nj -> ɲ).
     spelling_improved: Vec<(String, String, String)>,
     unstressed: HashMap<String, (u8, u8)>,
+    /// `[unstressed.improved]`: more words without stress, in improved
+    /// mode only (Russian prepositions, which the reference voice stresses).
+    unstressed_improved: HashMap<String, (u8, u8)>,
+    /// `[unstressed.compat]`: words without stress in compatible mode only
+    /// (the reference voice's habits).
+    unstressed_compat: HashMap<String, (u8, u8)>,
+    /// `[clause.improved]`: clause rules of improved mode only, after
+    /// `[clause]`.
+    clause_improved: RuleSet,
     /// A suffix read with its own stress after the stem's (`-mente`).
     suffix: Option<(String, String)>,
     /// Letter names for spelled words (`[spell]`).
@@ -192,6 +201,19 @@ pub struct Latin {
     alphabet: String,
     /// Number words.
     pub numbers: Numbers,
+    /// `reader = ru`: words are read by [`crate::cyr`] (stress, then
+    /// letters) instead of the letter rules and the stress rule.
+    reader: Option<crate::cyr::Kind>,
+    /// `[abbreviations]`: written abbreviations (lower case, with their
+    /// full stops) and the words said for them (improved and normalise-only
+    /// mode).
+    abbreviations: Vec<(String, String)>,
+    /// `[stress]`, `[stress.suffix]` and `[stress.prefix]` of a reader
+    /// language.
+    stress_list: crate::cyr::StressList,
+    /// The letter names of `[spell]` in compatible mode, where a reader
+    /// language writes them as spellings (improved mode: `spell`).
+    spell_compat: HashMap<char, String>,
 }
 
 const JOIN: char = '‿';
@@ -201,6 +223,9 @@ const BLOCK: char = '⁞';
 const VOWEL: char = '⁑';
 /// Before [`VOWEL`] for a word written with a `vowel-mark-except` letter first.
 const EXCEPT: char = '⁂';
+/// Stands before a clitic of a reader language (Russian из, под), for the
+/// `[clause.improved]` rules.
+const CLITIC: char = '⁜';
 
 impl Latin {
     /// Parse a language file.
@@ -227,6 +252,7 @@ impl Latin {
         let post_compat = f.rules("post.compat", &mut classes)?;
         let post_improved = f.rules("post.improved", &mut classes)?;
         let clause = f.rules("clause", &mut classes)?;
+        let clause_improved = f.rules("clause.improved", &mut classes)?;
         let stress = match meta.get("stress").map(String::as_str) {
             Some("spanish") => Stress::Spanish,
             Some("initial") => Stress::Initial,
@@ -245,6 +271,7 @@ impl Latin {
         // (`secondary = alternate` starts at the first syllable that may
         // take stress and passes over the ones that may not), compound-first
         // (see `compound_first`).
+        let reader = meta.get("reader").and_then(|r| crate::cyr::Kind::parse(r));
         let options = meta.get("stress-options").cloned().unwrap_or_default();
         let opt = |name: &str| options.split_whitespace().any(|o| o == name);
         let respell = |name: &str| -> HashMap<String, String> {
@@ -387,19 +414,30 @@ impl Latin {
                 })
                 .collect(),
             unstressed: langdef::unstressed(&f),
+            unstressed_improved: langdef::unstressed_in(&f, "unstressed.improved"),
+            unstressed_compat: langdef::unstressed_in(&f, "unstressed.compat"),
+            clause_improved,
             suffix: meta.get("suffix").and_then(|v| {
                 let (a, b) = v.split_once(char::is_whitespace)?;
                 Some((a.to_string(), b.trim().to_string()))
             }),
             numbers: Numbers::parse(&f),
-            spell: f
-                .lines("spell")
+            spell: spell_names(&f, reader, false),
+            spell_compat: spell_names(&f, reader, true),
+            reader,
+            abbreviations: f
+                .lines("abbreviations")
                 .iter()
                 .filter_map(|l| {
                     let (k, v) = l.split_once(char::is_whitespace)?;
-                    Some((k.chars().next()?, v.trim().to_string()))
+                    Some((k.to_lowercase(), v.trim().to_string()))
                 })
                 .collect(),
+            stress_list: crate::cyr::StressList::parse(
+                &f.lines("stress"),
+                &f.lines("stress.suffix"),
+                &f.lines("stress.prefix"),
+            ),
             alphabet: {
                 // The letters of `[spell]` and of the left side of the
                 // first letter rules and of the per-mode ones (later passes
@@ -429,6 +467,41 @@ impl Latin {
             },
             classes,
         })
+    }
+
+    /// The abbreviation written in two or three chunks ("т. е.", "и т. д.")
+    /// that the chunks `(text, followed by a full stop)` start with: how
+    /// many chunks it takes and the words said for it.
+    /// `clause_end`: the last of `chunks` ends a sentence with a full stop,
+    /// which may be the abbreviation's own ("… 10 000 руб.").
+    pub fn abbreviation(&self, chunks: &[(&str, bool)], clause_end: bool) -> Option<(usize, &str)> {
+        if self.abbreviations.is_empty() {
+            return None;
+        }
+        let mut key = String::new();
+        let mut best = None;
+        for (k, (t, dot)) in chunks.iter().take(3).enumerate() {
+            key.push_str(&t.to_lowercase());
+            if *dot {
+                key.push('.');
+            }
+            let last = k + 1 == chunks.len();
+            let found = self.abbreviations.iter().find(|(a, _)| {
+                *a == key
+                    || (!*dot
+                        && a.ends_with('.')
+                        && a[..a.len() - 1] == key
+                        && ((last && clause_end) || key.contains('.')))
+            });
+            // One chunk ("т.е.") is read by `Numbers::abbreviation`.
+            if let Some((_, v)) = found.filter(|_| k > 0) {
+                best = Some((k + 1, v.as_str()));
+            }
+            if !*dot {
+                break;
+            }
+        }
+        best
     }
 
     fn is_vowel(&self, c: char) -> bool {
@@ -697,6 +770,30 @@ impl Latin {
                     return format!("{}{ipa}", self.word(stem, compat));
                 }
             }
+        }
+        if let Some(kind) = self.reader {
+            // A number key (`один#`) or a word without a stress mark is
+            // stressed from the language file's list first.
+            let base = lower.trim_end_matches('#');
+            let marked = if let Some(clitic) = base.strip_prefix('°') {
+                // A clitic: its respelling, read without stress.
+                let r = crate::cyr::mark(kind, clitic, &self.stress_list, None);
+                format!("°{r}")
+            } else if base.contains('\u{301}') || base.contains('ё') {
+                base.to_string()
+            } else {
+                crate::cyr::mark(kind, base, &self.stress_list, None)
+            };
+            let style = if compat {
+                crate::cyr::Style::Compat
+            } else {
+                crate::cyr::Style::Improved
+            };
+            let mut s = crate::cyr::read(kind, &marked, style);
+            for pass in &self.post {
+                s = pass.apply(&s, &self.classes);
+            }
+            return s;
         }
         let mut ph = self
             .respelled(&lower, compat)
@@ -1073,7 +1170,12 @@ impl Latin {
     /// A word read letter by letter: an acronym in capitals, or a word
     /// without vowels. `lower` is `w` in lower case.
     fn spelled(&self, w: &str, lower: &str, own: bool, compat: bool) -> Option<String> {
-        if self.spell.is_empty() {
+        let spell = if compat && self.reader.is_some() {
+            &self.spell_compat
+        } else {
+            &self.spell
+        };
+        if spell.is_empty() {
             return None;
         }
         let n = w.chars().count();
@@ -1098,12 +1200,12 @@ impl Latin {
                     'İ' => 'i',
                     c => c.to_lowercase().next().unwrap_or(c),
                 })
-                .map(|c| self.spell.get(&c))
+                .map(|c| spell.get(&c))
                 .collect::<Option<Vec<_>>>()?
         } else {
             lower
                 .chars()
-                .map(|c| self.spell.get(&c))
+                .map(|c| spell.get(&c))
                 .collect::<Option<Vec<_>>>()?
         };
         // The main stress is on the last letter (or the first, by the
@@ -1176,6 +1278,20 @@ impl Latin {
         };
         if let Some(name) = letter.filter(|_| self.letter_names) {
             return name.clone();
+        }
+        if let Some(kind) = self.reader {
+            // Russian, Ukrainian: the word table is the stress pack.
+            if let Some(s) = self.spelled(w, lower, own, compat) {
+                return s;
+            }
+            if own {
+                return self.word(w, compat);
+            }
+            let mut cs = w.chars();
+            let capital =
+                cs.next().is_some_and(char::is_uppercase) && cs.all(|c| !c.is_uppercase());
+            let marked = crate::cyr::mark_name(kind, lower, capital, &self.stress_list, table);
+            return self.word(&marked, compat);
         }
         if let Some(s) = self.listed_as(w, lower, own, table) {
             return s;
@@ -1402,8 +1518,17 @@ impl Latin {
             let unstressed = if context.is_some() {
                 None
             } else {
-                self.unstressed.get(key).copied()
+                self.unstressed.get(key).copied().or_else(|| {
+                    if compat {
+                        self.unstressed_compat.get(key).copied()
+                    } else {
+                        self.unstressed_improved.get(key).copied()
+                    }
+                })
             };
+            // A clitic of a reader language is read again without stress.
+            let clitic_key: Option<String> =
+                (self.reader.is_some() && unstressed.is_some()).then(|| key.to_string());
             let fuses = !self.fuse.is_empty() && self.fuse.iter().any(|f| f == key);
             let promoted = !self.promote.is_empty()
                 && i + 2 == n
@@ -1445,6 +1570,19 @@ impl Latin {
             } else if let Some((mid, fin)) = unstressed {
                 let level = if i + 1 == n && clause_final { fin } else { mid };
                 ipa = match level {
+                    // Russian, Ukrainian: the clitic is read again without
+                    // stress (its vowels reduced).
+                    // `k`: no stress, the vowels as written (the
+                    // reference voice's что, но); improved mode reduces them.
+                    b'k' if compat => crate::ipa::strip_stress(&ipa),
+                    b'0' | b'k' if clitic_key.is_some() => {
+                        let k = clitic_key.as_deref().unwrap_or("");
+                        if self.words.contains_key(k) {
+                            format!("{CLITIC}{}", crate::ipa::strip_stress(&ipa))
+                        } else {
+                            format!("{CLITIC}{}", self.word(&format!("°{k}"), compat))
+                        }
+                    }
                     b'0' => crate::ipa::strip_stress(&ipa),
                     b's' => ipa.replace('ˈ', "ˌ"),
                     _ => ipa,
@@ -1512,7 +1650,9 @@ impl Latin {
             fuse_at = fuses.then_some(out.len() + 1);
             out.push(crate::WordOut::new(shown, ipa, lang, it.glue));
         }
-        if !self.clause.is_empty() && !out.is_empty() {
+        if !(self.clause.is_empty() && (compat || self.clause_improved.is_empty()))
+            && !out.is_empty()
+        {
             let mut joined = String::new();
             for (k, w) in out.iter().enumerate() {
                 if k > 0 {
@@ -1520,7 +1660,10 @@ impl Latin {
                 }
                 joined.push_str(&w.ipa);
             }
-            let done = self.clause.apply(&joined, &self.classes);
+            let mut done = self.clause.apply(&joined, &self.classes);
+            if !compat && !self.clause_improved.is_empty() {
+                done = self.clause_improved.apply(&done, &self.classes);
+            }
             let parts: Vec<&str> = done.split(JOIN).collect();
             if parts.len() == out.len() {
                 for (w, p) in out.iter_mut().zip(parts) {
@@ -1531,6 +1674,9 @@ impl Latin {
             }
         }
         for w in &mut out {
+            if self.reader.is_some() {
+                w.ipa.retain(|c| c != CLITIC);
+            }
             if self.sandhi_block.is_some()
                 || self.vowel_mark
                 || !self.aspirated.is_empty()
@@ -1574,4 +1720,30 @@ fn matches_pattern(list: &[(String, bool)], low: &str) -> bool {
             low == w
         }
     })
+}
+
+/// The letter names of `[spell]`: phonemes, or for a reader language
+/// spellings with their stress marked, read here in the mode's style.
+fn spell_names(
+    f: &LangFile,
+    reader: Option<crate::cyr::Kind>,
+    compat: bool,
+) -> HashMap<char, String> {
+    let style = if compat {
+        crate::cyr::Style::Compat
+    } else {
+        crate::cyr::Style::Improved
+    };
+    f.lines("spell")
+        .iter()
+        .filter_map(|l| {
+            let (k, v) = l.split_once(char::is_whitespace)?;
+            let v = v.trim();
+            let v = match reader {
+                Some(kind) => crate::cyr::read(kind, v, style),
+                None => v.to_string(),
+            };
+            Some((k.chars().next()?, v))
+        })
+        .collect()
 }
