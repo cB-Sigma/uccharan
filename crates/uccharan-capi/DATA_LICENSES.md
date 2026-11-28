@@ -145,11 +145,22 @@ Tables inside the source code (function words and weak forms, homograph cues,
 number words, units, abbreviations, Devanagari letter values, Hindi suffixes)
 were written by hand for this project and are Apache-2.0.
 
-The letter-to-sound tables are counted from CMUdict's own entries (after this
-project's conversion to the target notation). The name-origin classifier (the
-`NAMC` section of the English packs: character-trigram counts) is trained on
-`data/sources/names/indian_names.txt` against CMUdict's words. No statistical
-model in this repository was trained on the output of another phonemizer.
+The English packs' letter-to-sound tables are counted from CMUdict's own
+entries only (after this project's conversion to the target notation). The
+name-origin classifier (the `NAMC` section of the English packs:
+character-trigram counts) is trained on `data/sources/names/indian_names.txt`
+against CMUdict's words.
+
+Other files hold tables and models built from espeak-ng's output on word lists.
+The letter-to-sound models in `fr.ucd`, `it.ucd`, `pt.ucd`, `pt-br.ucd`,
+`pl.ucd`, `tr.ucd`, `cs.ucd`, `sv.ucd`, `ca.ucd`, `ro.ucd`, `hu.ucd`, `fi.ucd`,
+`nb.ucd`, `da.ucd`, `nl.ucd`, `de.ucd`, `sd.ucd` and `fa.ucd` were trained on
+readings obtained by running espeak-ng 1.52.0 on word lists, and the
+compatible-mode tables of Urdu (`ur.ucd`), Sindhi (`sd.ucd`), Persian
+(`fa.ucd`), Mandarin (`cmn.ucd`), Cantonese (`yue.ucd`) and Korean
+(`crates/uccharan/src/ko.rs`) were measured the same way; the rows above give
+the word lists. espeak-ng was run as a program only: none of its rule,
+dictionary or source files was read or copied.
 
 ## Optional share-alike packs (not in the packages; downloaded on request)
 

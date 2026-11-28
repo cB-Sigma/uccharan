@@ -653,7 +653,12 @@ Apache-2.0. Includes data from the CMU Pronouncing Dictionary (BSD-2-Clause) and
 with its source and licence. The optional `wikipron-*` and `xlit-*` packs are CC BY-SA 4.0; they
 are not part of any package and are loaded only on request.
 
-uccharan contains no espeak-ng code, rules or dictionary data. The Kokoro English front end is a
+uccharan contains no espeak-ng code and none of its rule or dictionary files. Some word tables,
+letter-to-sound models and compatible-mode tables (French, Italian, Portuguese, Polish, Turkish,
+Czech, Swedish, Catalan, Romanian, Hungarian, Finnish, Norwegian, Danish, Dutch, German, Urdu,
+Sindhi, Persian, Mandarin, Cantonese and Korean) were built from espeak-ng's output on word lists,
+with espeak-ng run as a program; the English packs are counted from CMUdict only (details in
+[DATA_LICENSES.md](DATA_LICENSES.md)). The Kokoro English front end is a
 port of misaki's Apache-2.0 code and ships misaki 0.9.4's English dictionaries unchanged under
 their upstream Apache-2.0 licence statement; upstream does not document where the dictionary
 entries originally come from (details in [DATA_LICENSES.md](DATA_LICENSES.md)).

@@ -5,7 +5,7 @@ lists, sound-alike matching, transliteration, training tools) are outside it.
 
 | | Licence (code / data) | espeak-compatible output | Hindi | WASM | Notes |
 | --- | --- | --- | --- | --- | --- |
-| **uccharan** | Apache-2.0 / BSD-2 (CMUdict), Apache-2.0 (misaki dictionaries, own tables) | yes, measured | yes | yes | this project |
+| **uccharan** | Apache-2.0 / BSD-2 (CMUdict), Apache-2.0 (misaki dictionaries, own tables; some tables built from espeak-ng's output on word lists, see DATA_LICENSES.md) | yes, measured | yes | yes | this project |
 | espeak-ng | GPL-3.0 | is the reference | yes | GPL builds | 100+ languages |
 | `phonemizer`, piper1-gpl | GPL-3.0 | wraps espeak-ng | yes | no | |
 | phonemizer.js (npm) | labelled Apache-2.0, bundles an espeak-ng WASM build (GPL) | wraps espeak-ng | yes | yes | |

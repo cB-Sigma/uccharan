@@ -4,7 +4,10 @@ Copyright 2026 Abhinav Gautam and the uccharan contributors
 This product is licensed under the Apache License, Version 2.0 (see LICENSE).
 
 uccharan contains no source code, rule file or dictionary from espeak-ng or
-from any other GPL-licensed project. See DATA_LICENSES.md for every data file.
+from any other GPL-licensed project. Some word tables, letter-to-sound models
+and compatible-mode tables were built from espeak-ng's output on word lists,
+with espeak-ng run as a program; DATA_LICENSES.md names them and lists every
+data file.
 
 Third-party data compiled into the language data files
 ------------------------------------------------------

@@ -550,6 +550,13 @@ All notable changes are listed here. The format follows
   by `bindings/wasm/build.mjs`: 2,363,760 bytes instead of 2,863,738 (−18 %), and in Node within
   about 10 % of opt-level 3's speed (−10 % to +10 % per language; `docs/evaluation.md`). Native,
   Python and C builds are unchanged. `build.mjs` also follows `CARGO_TARGET_DIR`.
+- Licence wording: `DATA_LICENSES.md` said that no statistical model in the repository was trained
+  on another phonemiser's output, which was wrong. It now says that the English packs are counted
+  from CMUdict only, and names the files whose letter-to-sound models (fr, it, pt, pt-br, pl, tr,
+  cs, sv, ca, ro, hu, fi, nb, da, nl, de, sd, fa) and compatible-mode tables (ur, sd, fa, cmn, yue,
+  ko) were built from espeak-ng 1.52.0's output on word lists, with espeak-ng run as a program and
+  none of its rule, dictionary or source files read or copied. `NOTICE`, the README and
+  `docs/comparison.md` say the same.
 
 ## [1.0.0] - 2026-11-19
 
