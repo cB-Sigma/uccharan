@@ -9,7 +9,7 @@
 <h3 align="center">Phonemiser, text normaliser, transliterator and pronunciation engine.</h3>
 
 <p align="center">
-  The text side of text-to-speech and speech recognition in one library: 70 languages,
+  The text side of text-to-speech and speech recognition in one library: 71 languages,
   in Rust, Python, JavaScript and C. Apache-2.0.
 </p>
 
@@ -33,7 +33,7 @@
 and behind a speech recogniser:
 
 - **Phonemiser**: text into the phonemes that Piper, Kokoro, Kitten TTS, Matcha-TTS and
-  sherpa-onnx voices were trained on, in 70 languages, measured against espeak-ng's output.
+  sherpa-onnx voices were trained on, in 71 languages, measured against espeak-ng's output.
 - **Text normaliser**: the spoken form of numbers, money, dates, times and URLs for voices that
   read plain text, with every change aligned to the input.
 - **Transliterator**: romanised Hindi, Marathi, Bengali, Tamil, Telugu, Gujarati, Punjabi,
@@ -369,7 +369,7 @@ improved mode uses each language's own number words.
 
 | | What it does | Guide |
 | --- | --- | --- |
-| [Phonemiser](#languages) | text to phonemes in 70 languages, in the shape each voice family expects | [profiles](docs/profiles.md), [languages](docs/languages.md) |
+| [Phonemiser](#languages) | text to phonemes in 71 languages, in the shape each voice family expects | [profiles](docs/profiles.md), [languages](docs/languages.md) |
 | [Normalise-only mode](#normalise-only-mode) | the spoken form of a text, with typed spans, for voices that read text | [normalize](docs/normalize.md) |
 | [Pronunciation word lists](#pronunciation-word-lists) | your pronunciations as TSV, PLS or JSON, applied to phoneme and text voices alike | [word lists](docs/wordlists.md) |
 | [Sound-alike matching](#sound-alike-matching) | corrects a recogniser's transcript against your vocabulary by sound | [soundalike](docs/soundalike.md) |
@@ -393,7 +393,7 @@ espeak-ng's text-to-phoneme front end; the neural voice still does the speaking.
 | Other South Asian | Bengali `bn`, Marathi `mr`, Gujarati `gu`, Punjabi (Gurmukhi) `pa`, Odia `or`, Assamese `as`, Nepali `ne`, Konkani `kok`, Sinhala `si`, Urdu `ur`, Sindhi `sd`, Kashmiri `ks` (Perso-Arabic, Devanagari), Bodo `brx`, Santali `sat` (Ol Chiki), Manipuri `mni` (Meetei Mayek, Bengali script) |
 | South Indian | Tamil `ta`, Telugu `te`, Kannada `kn`, Malayalam `ml` |
 | West Asian | Persian `fa` (Iran), Modern Standard Arabic `ar` (with or without its short-vowel marks; an optional model pack, `diac-ar`, restores them), Modern Hebrew `he` (with or without its vowel points; an optional model pack, `diac-he`, restores them) |
-| European | Spanish `es`, German `de`, Dutch `nl`, French `fr` (also `fr-be`, `fr-ch`), Italian `it`, Portuguese `pt-br` and `pt`, Polish `pl`, Turkish `tr`, Czech `cs`, Serbian `sr` (Cyrillic and Latin), Croatian `hr`, Bosnian `bs` (Cyrillic and Latin), Slovak `sk`, Slovenian `sl`, Swedish `sv`, Catalan `ca`, Romanian `ro`, Hungarian `hu`, Finnish `fi`, Norwegian Bokmål `nb`, Danish `da`, Greek `el`, Russian `ru`, Ukrainian `uk`, Latvian `lv`, Lithuanian `lt`, Estonian `et` |
+| European | Spanish `es`, German `de`, Dutch `nl`, French `fr` (also `fr-be`, `fr-ch`), Italian `it`, Portuguese `pt-br` and `pt`, Polish `pl`, Turkish `tr`, Czech `cs`, Serbian `sr` (Cyrillic and Latin), Croatian `hr`, Bosnian `bs` (Cyrillic and Latin), Slovak `sk`, Slovenian `sl`, Swedish `sv`, Catalan `ca`, Romanian `ro`, Hungarian `hu`, Finnish `fi`, Norwegian Bokmål `nb`, Danish `da`, Greek `el`, Russian `ru`, Ukrainian `uk`, Latvian `lv`, Lithuanian `lt`, Estonian `et`, Welsh `cy` |
 | Southeast Asian | Indonesian `id`, Malay `ms`, Vietnamese `vi` (Northern; also `vi-vn-x-south`, Southern), Tagalog (Filipino) `tl`, Thai `th` (its word list a pack) |
 | African | Swahili `sw` |
 | Caucasian and Central Asian | Georgian `ka` (Mkhedruli), Kazakh `kk` (Cyrillic) |
@@ -418,6 +418,7 @@ to write rules or build tables) and **speed** (one thread, both called as librar
 | Swahili | 0.79 % (FLORES-200, 1,012 sentences; espeak-ng 1.51) | 2.0× |
 | Georgian | 0.13 % (Tatoeba, 2,000 sentences), 0.41 % (FLORES-200, 1,012) | 1.5× |
 | Kazakh | 0.25 % (Tatoeba, 2,000 sentences), 0.39 % (FLORES-200, 1,012) | 1.3× |
+| Welsh | 1.02 % (Tatoeba, 861 sentences), 1.52 % (FLORES-200, 1,012) | 1.4× |
 | Arabic | 0.49 % on fully marked text (1,000 sentences); unmarked text: see [languages](docs/languages.md#arabic) | 2.6× |
 | Vietnamese, Northern and Southern (espeak-ng 1.51) | 1.39 %, 1.48 % | 3.1×, 2.8× |
 | Ukrainian | 5.14 % (2,000 sentences; mostly the voice's own stresses) | 1.1× |

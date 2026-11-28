@@ -33,6 +33,24 @@ All notable changes are listed here. The format follows
   improved-mode gold set 27/30 test words; normaliser rows 11/11 held-out; 1.27× espeak-ng's
   speed. Python, WebAssembly, C and the demo take the new tag; the WebAssembly core grows by
   28 KB (2,740,552 bytes with Kazakh).
+- **Welsh** (`cy`, also `cy-gb`, `cym`, `wel`, `welsh`; espeak voice `cy`, as the Piper voices
+  `cy_GB-bu_tts-medium` and `cy_GB-gwryw_gogleddol-medium`). Letter rules written from
+  descriptions of the language (Hannahs 2013, Ball and Williams 2001; not from espeak-ng): the
+  digraphs, w and y as vowels with y's two values, the diphthongs, penultimate stress and vowel
+  length, unstressed function words and pronouns, clitics with an apostrophe; compatible mode in
+  the reference voice's notation, improved mode with ɨ, ə, r̥, χ. Decimal numbers in both modes
+  (the voice's readings in compatible mode; the mutations numbers cause in improved and
+  normalise-only mode: dau ddeg, dau gant, tri chant, dwy fil, dwy bunt), traditional ordinals,
+  the pound, dates, clock times, abbreviations. Held-out Tatoeba (861 sentences) against espeak-ng
+  1.52.0: PER 1.02 %; FLORES-200 (1,012): 1.52 %; improved-mode test words 28/30 (reference
+  17/30); normalise-only held-out rows 15/16; 1.4× espeak-ng's throughput on one thread. Python,
+  npm and demo; eval sets, gold sets, docs, DATA_LICENSES.
+- Language files: `currency-amount` (the currency word after one amount: Welsh dwy bunt), `_` for a
+  space in `time-hour`. A currency sign before an amount at the end of a chunk ("$11", "£2") now
+  takes the word form the amount asks for in improved and normalise-only mode, as it already did
+  inside a chunk (Spanish once dólares, Latvian 130 jenu, Vietnamese the dollar word; nine
+  improved-mode dev and held-out sentences change, no compatible-mode one).
+
 - **Slovak** (`sk`, also `slk`, `slo`, `sk-sk`, `slovak`; espeak voice `sk`, as the Piper `sk_SK`
   voice uses), `lang/sk.lang`: initial stress, long vowels, ä, the diphthongs ie ia iu ô ou, palatal
   and hard d t n, syllabic r and l, regressive voicing and clause-final devoicing; improved mode

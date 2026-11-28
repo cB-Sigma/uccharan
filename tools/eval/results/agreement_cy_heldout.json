@@ -1,0 +1,238 @@
+{
+ "language": "cy",
+ "reference": "espeak-ng 1.52.0 voice cy (library API)",
+ "set": "heldout",
+ "sentence_level": {
+  "sentences": 861,
+  "reference_symbols": 27446,
+  "per": 0.010201850907236028,
+  "per_without_stress": 0.008168850555647703,
+  "exact_sentence": 0.8699186991869918,
+  "exact_sentence_without_stress": 0.9105691056910569,
+  "piper_shape_per": 0.009908321579689704,
+  "piper_shape_exact_sentence": 0.8699186991869918,
+  "word_count_mismatch_sentences": 7,
+  "errors_by_class": {
+   "vowel": {
+    "count": 90,
+    "share": 0.32142857142857145,
+    "per_contribution": 0.003279166363040152
+   },
+   "stress": {
+    "count": 85,
+    "share": 0.30357142857142855,
+    "per_contribution": 0.0030969904539823656
+   },
+   "other": {
+    "count": 79,
+    "share": 0.28214285714285714,
+    "per_contribution": 0.0028783793631130218
+   },
+   "consonant": {
+    "count": 20,
+    "share": 0.07142857142857142,
+    "per_contribution": 0.0007287036362311448
+   },
+   "word-boundary": {
+    "count": 6,
+    "share": 0.02142857142857143,
+    "per_contribution": 0.00021861109086934345
+   }
+  },
+  "top_confusions": [
+   {
+    "edit": "∅→ˈ",
+    "count": 39
+   },
+   {
+    "edit": "ˈ→∅",
+    "count": 19
+   },
+   {
+    "edit": "o→∅",
+    "count": 13
+   },
+   {
+    "edit": "ː→ɔ",
+    "count": 13
+   },
+   {
+    "edit": "ː→a",
+    "count": 12
+   },
+   {
+    "edit": "i→∅",
+    "count": 12
+   },
+   {
+    "edit": "ː→ɨ",
+    "count": 12
+   },
+   {
+    "edit": "ˌ→ˈ",
+    "count": 12
+   },
+   {
+    "edit": "∅→ɑ",
+    "count": 11
+   },
+   {
+    "edit": "a→ː",
+    "count": 11
+   },
+   {
+    "edit": "ɑ→∅",
+    "count": 8
+   },
+   {
+    "edit": "e→∅",
+    "count": 8
+   },
+   {
+    "edit": "ː→ɛ",
+    "count": 8
+   },
+   {
+    "edit": "∅→m",
+    "count": 6
+   },
+   {
+    "edit": "∅→e",
+    "count": 6
+   },
+   {
+    "edit": "ɪ→ɨ",
+    "count": 5
+   },
+   {
+    "edit": "∅→ ",
+    "count": 5
+   },
+   {
+    "edit": "ɨ→∅",
+    "count": 4
+   },
+   {
+    "edit": "∅→n",
+    "count": 4
+   },
+   {
+    "edit": "∅→ɨ",
+    "count": 4
+   },
+   {
+    "edit": "ø→ː",
+    "count": 4
+   },
+   {
+    "edit": "ː→ø",
+    "count": 3
+   },
+   {
+    "edit": "ɛ→ː",
+    "count": 3
+   },
+   {
+    "edit": "l→ˈ",
+    "count": 3
+   },
+   {
+    "edit": "ˈ→ʊ",
+    "count": 3
+   }
+  ],
+  "word_error_by_class": {
+   "lexicon": {
+    "words": 4912,
+    "wrong": 116,
+    "rate": 0.023615635179153095
+   }
+  },
+  "by_subset": {
+   "with-digits": {
+    "sentences": 8,
+    "per": 0.06060606060606061,
+    "exact_sentence": 0.25
+   },
+   "no-digits": {
+    "sentences": 853,
+    "per": 0.008832335329341317,
+    "exact_sentence": 0.8757327080890973
+   }
+  },
+  "examples_of_disagreement": [
+   {
+    "id": "11473666",
+    "text": "Mae ganddi obsesiwn â llyfrau.",
+    "reference": "mɑɨ ɡˈanðɨ ɔbsˈeːʃʊn ɑː ɬˈʌvraɨ",
+    "uccharan": "mɑɨ ɡˈanðɨ ɔbsˈɛʃʊn ɑː ɬˈʌvraɨ"
+   },
+   {
+    "id": "10272098",
+    "text": "Dych chi'n hoffi blows Mary?",
+    "reference": "dˈɨːx xiːn hˈoːfɨ blˈoːʊs mˈarø",
+    "uccharan": "dˈɨːx xiːn hˈoːfɨ blˈɔʊs mˈarø"
+   },
+   {
+    "id": "8732076",
+    "text": "Dywedodd Mary ei bod hi'n meddwl bod angen i Tom gael £300 o leiaf, er mwyn prynu popeth mae angen.",
+    "reference": "dɨuˈeːdɔð mˈarø əɪ bɔd hiːn mˈeːðʊl bɔd ˈaŋɛn ɨ tˈɔm ɡˈɑɨl trˈiːxˌant oː lˈəɪav ɛr mˈuɨn prˈʌnø pˈɔpɛθ mɑɨ ˈaŋɛn",
+    "uccharan": "dɨuˈeːdɔð mˈarø əɪ bɔd hiːn mˈeːðʊl bɔd ˈaŋɛn ɨ tˈɔm ɡˈɑɨl pˈønt trˈiːxˌant oː lˈəɪav ˈɛr mˈuɨn prˈʌnø pˈɔpɛθ mɑɨ ˈaŋɛn"
+   },
+   {
+    "id": "8657682",
+    "text": "Rydym mi'n chwilio am trysor.",
+    "reference": "rˈʌdøm mˈiːn xwˈiːljɔ am trˈʌsɔr",
+    "uccharan": "rˈʌdøm mˈiːn xwˈɨljɔ am trˈʌsɔr"
+   },
+   {
+    "id": "1981643",
+    "text": "Mae'r athro newydd yn y dosbarth.",
+    "reference": "mɑɨr ˈɑːθrɔ nˈeʊøð ən ə dˈɔsbarθ",
+    "uccharan": "mɑɨr ˈaθrɔ nˈeʊøð ən ə dˈɔsbarθ"
+   },
+   {
+    "id": "14103765",
+    "text": "Daeth David allan o'r lle tywyll yr oedd ynddo.",
+    "reference": "dˈɑɨθ dˈavɨd ˌaɬan oːr ɬˈeː tˈɨuøɬ ər ˈɔɨð ˈʌnðɔ",
+    "uccharan": "dˈɑɨθ dˈɑːvɨd ˈaɬan oːr ɬˈeː tˈɨuøɬ ər ˈɔɨð ˈʌnðɔ"
+   },
+   {
+    "id": "11473383",
+    "text": "Mae fy nhad i'n athro Saesneg.",
+    "reference": "mɑɨ vø nhˈɑːd ɨn ˈɑːθrɔ sˈɑɨsnɛɡ",
+    "uccharan": "mɑɨ vø nhˈɑːd ɨn ˈaθrɔ sˈɑɨsnɛɡ"
+   },
+   {
+    "id": "7832678",
+    "text": "Mae wyth aelod o deulu wnaeth gyflenwi Casnewydd â gwerth hyd at £2.5m o gyffuriau wedi cael eu carcharu.",
+    "reference": "mɑɨ ˈuɨθ ˈɑɨlɔd oː dˈəɨlø ˈʊnɑɨθ ɡʌvlˈɛnwɨ kasnˈeʊøð ɑː ɡwˈɛrθ hˈɨːd at dˈaɨ puɨnt pˈømp ˈɛm oː ɡʌfˈɨːrjaɨ wˌɛdɨ kɑɨl əɨ karxˈarø",
+    "uccharan": "mɑɨ ˈuɨθ ˈɑɨlɔd oː dˈəɨlø ˈʊnɑɨθ ɡʌvlˈɛnwɨ kasnˈeʊøð ɑː ɡwˈɛrθ hˈɨːd at pˈønt dˈaɨ puɨnt pˈømp ˈɛm oː ɡʌfˈørjaɨ wˌɛdɨ kɑɨl əɨ karxˈarø"
+   },
+   {
+    "id": "8803477",
+    "text": "Paid â chodi pais wedi pisio.",
+    "reference": "pˈaɪd ɑː xˈoːdɨ pˈaɪs wˌɛdɨ pˈiːʃɔ",
+    "uccharan": "pˈaɪd ɑː xˈoːdɨ pˈaɪs wˌɛdɨ pˈɨʃɔ"
+   },
+   {
+    "id": "8798846",
+    "text": "Fi ydy'r gorau.",
+    "reference": "vˈiː ˈʌdør ɡˈɔraɨ",
+    "uccharan": "viː ˈʌdør ɡˈɔraɨ"
+   },
+   {
+    "id": "7354995",
+    "text": "Elli di gerdded?",
+    "reference": "ˈɛɬɨ dˈiː ɡˈɛrðɛd",
+    "uccharan": "ˈɛɬɨ diː ɡˈɛrðɛd"
+   },
+   {
+    "id": "1963956",
+    "text": "Mi glywais i'r dail yn siffrwd.",
+    "reference": "mˈiː ɡlˈɨuaɪs ɨr dˈaɪl ən sˈiːfrʊd",
+    "uccharan": "mˈiː ɡlˈɨuaɪs ɨr dˈaɪl ən sˈɨfrʊd"
+   }
+  ]
+ }
+}

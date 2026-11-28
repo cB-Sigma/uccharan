@@ -330,3 +330,11 @@ test("Estonian: quantity marks, ordinals in their case, euro after the amount", 
   assert.equal((await uccharan.normalize("2024. aastal", { lang: "et" })).text, "kahe tuhande kahekümne neljandal aastal");
   assert.equal((await uccharan.normalize("5 €", { lang: "et" })).text, "viis eurot");
 });
+
+test("Welsh: digraphs, y and w as vowels, decimal numbers with their mutations", async () => {
+  assert.ok(uccharan.LANGUAGES.includes("cy"));
+  assert.equal(await uccharan.phonemize("mynydd", { lang: "cy" }), "mˈʌnøð");
+  assert.equal(await uccharan.phonemize("rhif", { lang: "welsh", improved: true }), "r̥ˈiːv");
+  assert.equal((await uccharan.normalize("300", { lang: "cy" })).text, "tri chant");
+  assert.equal((await uccharan.normalize("2000", { lang: "cy" })).text, "dwy fil");
+});

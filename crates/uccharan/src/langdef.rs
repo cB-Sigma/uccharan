@@ -330,6 +330,9 @@ pub struct MoneyWords {
     /// `currency-count € 1 un`: the words for the amount N before this
     /// currency's word (`*` for every currency).
     pub count: Vec<(char, u64, Vec<String>)>,
+    /// `currency-amount £ 2 bunt`: the currency's word after exactly this
+    /// amount (Welsh dwy bunt, mutated after dwy).
+    pub exact: Vec<(char, u64, Vec<String>)>,
     /// `currency-of de`: a word between the amount and the currency word
     /// after amounts ending in 00 or 20-99 (Romanian "douăzeci de euro").
     pub of: Vec<String>,
@@ -349,6 +352,9 @@ impl MoneyWords {
     pub fn word(&self, sign: char, n: u64) -> Option<&Vec<String>> {
         fn find(v: &[(char, Vec<String>)], sign: char) -> Option<&Vec<String>> {
             v.iter().find(|x| x.0 == sign).map(|x| &x.1)
+        }
+        if let Some(x) = self.exact.iter().find(|x| x.0 == sign && x.1 == n) {
+            return Some(&x.2);
         }
         let plural = find(&self.plural, sign);
         let one = find(&self.singular, sign);
@@ -696,10 +702,14 @@ impl Numbers {
                         }
                     }
                 }
-                "currency-count" => {
+                "currency-count" | "currency-amount" => {
                     if let [sign, count, rest @ ..] = words.as_slice() {
-                        if let (Some(c), Ok(k)) = (n.sign_of(sign), count.parse::<u64>()) {
-                            n.money.count.push((c, k, rest.to_vec()));
+                        if let (Some(c), Ok(amount)) = (n.sign_of(sign), count.parse::<u64>()) {
+                            if k == "currency-count" {
+                                n.money.count.push((c, amount, rest.to_vec()));
+                            } else {
+                                n.money.exact.push((c, amount, rest.to_vec()));
+                            }
                         }
                     }
                 }
@@ -720,9 +730,10 @@ impl Numbers {
                     match k {
                         "time" => t.forms = words,
                         "time-hour" => {
+                            // `_` stands for a space (Welsh o'r_gloch).
                             if let Some(one) = words.first() {
                                 let more = words.get(1).unwrap_or(one);
-                                t.hour = Some((one.clone(), more.clone()));
+                                t.hour = Some((one.replace('_', " "), more.replace('_', " ")));
                             }
                         }
                         "time-hour-always" => t.hour_always = v.trim() == "yes",

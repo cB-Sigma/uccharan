@@ -1,0 +1,243 @@
+{
+ "language": "cy",
+ "reference": "espeak-ng 1.52.0 voice cy (library API)",
+ "set": "flores",
+ "sentence_level": {
+  "sentences": 1012,
+  "reference_symbols": 156219,
+  "per": 0.015145404848321907,
+  "per_without_stress": 0.012573368626999655,
+  "exact_sentence": 0.38537549407114624,
+  "exact_sentence_without_stress": 0.49604743083003955,
+  "piper_shape_per": 0.015039063731579512,
+  "piper_shape_exact_sentence": 0.3814229249011858,
+  "word_count_mismatch_sentences": 171,
+  "errors_by_class": {
+   "vowel": {
+    "count": 726,
+    "share": 0.30684699915469144,
+    "per_contribution": 0.004647322028690492
+   },
+   "other": {
+    "count": 722,
+    "share": 0.305156382079459,
+    "per_contribution": 0.00462171694864261
+   },
+   "stress": {
+    "count": 673,
+    "share": 0.28444632290786137,
+    "per_contribution": 0.004308054718056062
+   },
+   "consonant": {
+    "count": 196,
+    "share": 0.08284023668639054,
+    "per_contribution": 0.0012546489223461935
+   },
+   "word-boundary": {
+    "count": 39,
+    "share": 0.016483516483516484,
+    "per_contribution": 0.0002496495304668446
+   },
+   "length": {
+    "count": 10,
+    "share": 0.00422654268808115,
+    "per_contribution": 6.401270011970374e-05
+   }
+  },
+  "top_confusions": [
+   {
+    "edit": "∅→ˈ",
+    "count": 315
+   },
+   {
+    "edit": "ː→ɔ",
+    "count": 88
+   },
+   {
+    "edit": "ˈ→∅",
+    "count": 87
+   },
+   {
+    "edit": "ː→a",
+    "count": 82
+   },
+   {
+    "edit": "o→∅",
+    "count": 81
+   },
+   {
+    "edit": "i→∅",
+    "count": 75
+   },
+   {
+    "edit": "ː→ɨ",
+    "count": 74
+   },
+   {
+    "edit": "ː→ɛ",
+    "count": 69
+   },
+   {
+    "edit": "∅→e",
+    "count": 69
+   },
+   {
+    "edit": "a→ː",
+    "count": 69
+   },
+   {
+    "edit": "e→∅",
+    "count": 66
+   },
+   {
+    "edit": "∅→ɑ",
+    "count": 62
+   },
+   {
+    "edit": "ˌ→ˈ",
+    "count": 61
+   },
+   {
+    "edit": "ɑ→∅",
+    "count": 58
+   },
+   {
+    "edit": "ɛ→ː",
+    "count": 45
+   },
+   {
+    "edit": "∅→i",
+    "count": 45
+   },
+   {
+    "edit": "ɨ→ː",
+    "count": 43
+   },
+   {
+    "edit": "ɨ→∅",
+    "count": 41
+   },
+   {
+    "edit": "∅→ˌ",
+    "count": 39
+   },
+   {
+    "edit": "̧→x",
+    "count": 37
+   },
+   {
+    "edit": "∅→m",
+    "count": 36
+   },
+   {
+    "edit": "ː→ø",
+    "count": 35
+   },
+   {
+    "edit": "∅→ɨ",
+    "count": 33
+   },
+   {
+    "edit": "c→∅",
+    "count": 32
+   },
+   {
+    "edit": "∅→o",
+    "count": 31
+   }
+  ],
+  "word_error_by_class": {
+   "lexicon": {
+    "words": 19808,
+    "wrong": 801,
+    "rate": 0.04043820678513732
+   }
+  },
+  "by_subset": {
+   "with-digits": {
+    "sentences": 194,
+    "per": 0.018541516245487364,
+    "exact_sentence": 0.30412371134020616
+   },
+   "no-digits": {
+    "sentences": 818,
+    "per": 0.0141783311676563,
+    "exact_sentence": 0.40464547677261614
+   }
+  },
+  "examples_of_disagreement": [
+   {
+    "id": "flores-devtest-408",
+    "text": "Ar 15 Awst 1940, ymosododd y Cynghreiriaid ar dde Ffrainc, cafodd yr ymosodiad ei alw'n \"Operation Dragoon\".",
+    "reference": "ar dˈeːɡpˈømp ˈaʊst mˈiːl nˈaʊkˈant pˈɛdwarðˌeːɡ ˌʌmɔsˈoːdɔð ə kʌŋhrˈəɪrjaɪd ar ðˈeː frˈaɪnk kˈɑːvɔð ər ˌʌmɔsˈoːdjad əɪ ˈalʊn ˌɔpɛrˈatjɔn drˈɑːɡɔn",
+    "uccharan": "ar dˈeːɡpˈømp ˈaʊst mˈiːl nˈaʊkˈant pˈɛdwarðˌeːɡ ˌʌmɔsˈoːdɔð ə kʌŋhrˈəɪrjaɪd ar ðˈeː frˈaɪnk kˈɑːvɔð ər ˌʌmɔsˈoːdjad əɪ ˈalʊn ˌɔpɛrˈatjɔn draɡˈɔɔn"
+   },
+   {
+    "id": "flores-devtest-453",
+    "text": "Y Tair Teyrnas oedd un o'r cyfnodau mwyaf gwaedlyd yn hanes Tsieina Hynafol; bu farw miloedd o bobl yn ymladd i eistedd yn y sedd uchaf yn y palas mawr yn Xi'an.",
+    "reference": "ə tˈaɪr tˈəɪrnas ˈɔɨð ˈɨːn oːr kʌvnˈoːdaɨ mˈuɨav ɡwˈɑɨdlød ən hˈanɛs tʃˈəɪna hʌnˈɑːvɔl bˈɨː vˈarʊ mˈiːlɔɨð oː bˈɔbl ən ˈʌmlað ɨ ˈəɪstɛð ən ə sˈeːð ˈɨːçav ən ə pˈalas mˈaʊr ən ksˈiːan",
+    "uccharan": "ə tˈaɪr tɛˈʌrnas ˈɔɨð ˈɨːn oːr kʌvnˈoːdaɨ mˈuɨav ɡwˈɑɨdlød ən hˈanɛs tʃˈəɪna hʌnˈɑːvɔl bˈɨː vˈarʊ mˈiːlɔɨð oː bˈɔbl ən ˈʌmlað ɨ ˈəɪstɛð ən ə sˈeːð ˈɨːxav ən ə pˈalas mˈaʊr ən ksˈiːan"
+   },
+   {
+    "id": "flores-devtest-869",
+    "text": "Efallai yr hoffech chi hefyd ymgynghori â chyngor llywodraethau ar wahân i'ch llywodraeth eich hun, ond mae eu cyngor nhw wedi'i gynllunio ar gyfer eu dinasyddion eu hunain.",
+    "reference": "ɛvˈaɬaɪ ər hˈoːfɛç xiː hˈeːvød ˌʌmɡʌŋhˈɔrɨ ɑː xˈʌŋɔr ɬˌɨuɔdrˈɑɨθaɨ ar wˈahan ɨx ɬɨuˈɔdrɑɨθ ˈəɪç hˈɨːn ˈɔnd mɑɨ əɨ kˈʌŋɔr nhuː wɛdˈiːɨ ɡʌnɬˈɨːnjɔ ar ɡˈʌvɛr əɨ dˌɨnasˈʌðjɔn əɨ hˈɨːnaɪn",
+    "uccharan": "ɛvˈaɬaɪ ər hˈoːfɛç xiː hˈeːvød ˌʌmɡʌŋhˈɔrɨ ɑː xˈʌŋɔr ɬˌɨuɔdrˈɑɨθaɨ ar wˈahɑːn ˈiːx ɬɨuˈɔdrɑɨθ ˈəɪç hˈɨːn ˈɔnd mɑɨ əɨ kˈʌŋɔr nhuː wɛdˈiːɨ ɡʌnɬˈɨːnjɔ ar ɡˈʌvɛr əɨ dˌɨnasˈʌðjɔn əɨ hˈɨːnaɪn"
+   },
+   {
+    "id": "flores-devtest-432",
+    "text": "36mm o led a 24mm o uchder ydy'r fformat 35mm mewn gwirionedd, sydd ychydig yn ddryslyd.",
+    "reference": "trˈiːðˌeːɡxwˈeːç ˌɛmˈɛm oː lˈeːd a dˈaɨðˌeːɡpˈɛdwar ˌɛmˈɛm oː ˈɨːçdɛr ˈʌdør fˈɔrmat trˈiːðˌeːɡpˈømp ˌɛmˈɛm meʊn ɡwɨrjˈɔnɛð søð ʌxˈʌdɨɡ ən ðrˈʌslød",
+    "uccharan": "trˈiːðˌeːɡxwˈeːç ˌɛmˈɛm oː lˈeːd a dˈaɨðˌeːɡpˈɛdwar ˌɛmˈɛm oː ˈøxdɛr ˈʌdør fˈɔrmat trˈiːðˌeːɡpˈømp ˌɛmˈɛm meʊn ɡwɨrjˈɔnɛð søð ʌxˈʌdɨɡ ən ðrˈʌslød"
+   },
+   {
+    "id": "flores-devtest-278",
+    "text": "Dywedodd y Dirprwy Arolygydd Cyffredinol D K Arya, \"Rydyn ni wedi arestio pump o bobl a dreisiodd y ddynes o'r Swistir ac wedi adfer ei ffôn symudol a'i gliniadur\".",
+    "reference": "dɨuˈeːdɔð ə dˈɨrpruɨ ˌarɔlˈʌɡøð kˌʌfrɛdˈiːnɔl dˈiː kˈʌ arˈʌa rˌʌdøn niː wˌɛdɨ arˈɛstjɔ pˈømp oː bˈɔbl a drˈəɪʃɔð ə ðˈʌnɛs oːr swˈɨstɨr ak wˌɛdɨ ˈadvɛr əɪ fˈoːn sʌmˈɨːdɔl ˈaɪ ɡlɨnjˈɑːdør",
+    "uccharan": "dɨuˈeːdɔð ə dˈɨrpruɨ ˌarɔlˈʌɡøð kˌʌfrɛdˈiːnɔl dˈiː kˈɑː arˈʌa rˌʌdøn niː wˌɛdɨ arˈɛstjɔ pˈømp oː bˈɔbl a drˈəɪʃɔð ə ðˈʌnɛs oːr swˈɨstɨr ak wˌɛdɨ ˈadvɛr əɪ fˈoːn sʌmˈɨːdɔl ˈɑːɨ ɡlɨnjˈɑːdør"
+   },
+   {
+    "id": "flores-devtest-164",
+    "text": "Mae cyfraith etholiadol Ffrainc yn cyfundrefnu achosion yn eithaf llym.",
+    "reference": "mɑɨ kˈʌvraɪθ ˌɛθɔljˈɑːdɔl frˈaɪnk ən kˌʌvøndrˈɛvnø axˈoːʃɔn ən ˈəɪθav ɬˈøm",
+    "uccharan": "mɑɨ kˈʌvraɪθ ˌɛθɔljˈɑːdɔl frˈaɪnk ən kˌʌvøndrˈɛvnø axˈɔʃɔn ən ˈəɪθav ɬˈøm"
+   },
+   {
+    "id": "flores-devtest-144",
+    "text": "\"Nid ffarwel fydd hyn. Dyma ddiwedd un bennod a dechrau un newydd\".",
+    "reference": "nˈiːd fˈarwɛl vˈɨːð hˈøn dˌʌma ðˈɪuɛð ˈɨːn bˈɛnnɔd a dˈeːçraɨ ˈɨːn nˈeʊøð",
+    "uccharan": "nˈiːd fˈarwɛl vˈɨːð hˈøn dˌʌma ðˈɪuɛð ˈɨːn bˈɛnnɔd a dˈɛçraɨ ˈɨːn nˈeʊøð"
+   },
+   {
+    "id": "flores-devtest-126",
+    "text": "Fe wnaethon nhw i gyd redeg yn ôl o'r man lle digwyddodd y ddamwain.",
+    "reference": "vɛ ʊnˈɑɨθɔn nhuː ɨ ɡˈɨːd rˈeːdɛɡ ən oːl oːr mˈan ɬˈeː dɨɡˈuɨðɔð ə ðˈamwaɪn",
+    "uccharan": "veː ʊnˈɑɨθɔn nhuː ɨ ɡˈɨːd rˈeːdɛɡ ən oːl oːr mˈan ɬˈeː dɨɡˈuɨðɔð ə ðˈamwaɪn"
+   },
+   {
+    "id": "flores-devtest-423",
+    "text": "Mae dechrau Taiwan yn cychwyn ymhell yn ôl yn y 15fed ganrif lle mae morwyr Ewropeaidd sy'n dod heibio yn cofnodi enw'r ynys fel Ilha Formosa, neu ynys hardd.",
+    "reference": "mɑɨ dˈeːçraɨ tˈaɪwan ən kˈʌxuɨn ˈʌmhɛɬ ən oːl ən ə dˈeːɡpˈømp vˈeːd ɡˈanrɨv ɬˈeː mɑɨ mˈɔruɨr ˌeʊrɔpˈeːaɪð søn dˈoːd hˈəɪbjɔ ən kɔvnˈoːdɨ ˈɛnʊr ˈʌnøs vɛl ˈɨlha vɔrmˈoːsa nˈəɨ ˈʌnøs hˈarð",
+    "uccharan": "mɑɨ dˈɛçraɨ taɪˈʊan ən kˈʌxuɨn ˈʌmhɛɬ ən oːl ən ə dˈeːɡpˈømp vˈeːd ɡˈanrɨv ɬˈeː mɑɨ mˈɔruɨr ˌeʊrɔpˈeːaɪð søn dˈoːd hˈəɪbjɔ ən kɔvnˈoːdɨ ˈɛnʊr ˈʌnøs vɛl ˈɨlha vɔrmˈoːsa nˈəɨ ˈʌnøs hˈarð"
+   },
+   {
+    "id": "flores-devtest-215",
+    "text": "Er iddo adael y sioe yn 1993, cadwodd y teitl cynhyrchydd gweithredol, a pharhaodd i dderbyn degau o filiynau o ddoleri bob tymor mewn breindaliadau.",
+    "reference": "ɛr ˈiːðɔ ˈɑːdɑɨl ə ʃˈɔɨ ən mˈiːl nˈaʊkˈant nˈaʊðˌeːɡtrˈiː kˈɑːdwɔð ə tˈəɪtl kʌnhˈʌrxøð ɡwəɪθrˈeːdɔl a fahrˈɑːɔð ɨ ðˈɛrbøn dˈeːɡaɨ oː vɨljˈʌnaɨ oː ðɔlˈɛrɨ bˈoːb tˈʌmɔr meʊn brˌəɪndaljˈɑːdaɨ",
+    "uccharan": "ˈɛr ˈiːðɔ ˈɑːdɑɨl ə ʃˈɔɨ ən mˈiːl nˈaʊkˈant nˈaʊðˌeːɡtrˈiː kˈadwɔð ə tˈəɪtl kʌnhˈʌrxøð ɡwəɪθrˈeːdɔl a fahrˈɑːɔð ɨ ðˈɛrbøn dˈeːɡaɨ oː vˌɨlɨˈʌnaɨ oː ðɔlˈɛrɨ bˈoːb tˈʌmɔr meʊn brˌəɪndaljˈɑːdaɨ"
+   },
+   {
+    "id": "flores-devtest-992",
+    "text": "Mae ychydig o fysiau hefyd yn mynd i'r gogledd i Hebron, man claddu traddodiadol y patriarchiaid Beiblaidd Abraham, Isaac, Jacob a'u gwragedd.",
+    "reference": "mɑɨ ʌxˈʌdɨɡ oː vˈʌʃaɨ hˈeːvød ən mˈønd ɨr ɡˈɔɡlɛð ɨ hˈɛbrɔn mˈan klˈɑːðø trˌaðɔdjˈɑːdɔl ə patrjˈarxjaɪd bˈəɪblaɪð abrˈaham ˈiːsak dʒˈakɔb ˈɑːø ɡwrˈɑːɡɛð",
+    "uccharan": "mɑɨ ʌxˈʌdɨɡ oː vˈʌʃaɨ hˈeːvød ən mˈønd ɨr ɡˈɔɡlɛð ɨ hˈɛbrɔn mˈan klˈɑːðø trˌaðɔdjˈɑːdɔl ə patrjˈarxjaɪd bˈəɪblaɪð abrˈaham ɨsˈɑːak dʒˈakɔb ˈɑːø ɡwrˈɑːɡɛð"
+   },
+   {
+    "id": "flores-devtest-579",
+    "text": "Efallai na fydd gwenwyno mewnol yn amlwg ar unwaith. Mae symptomau, fel chwydu, yn ddigon cyffredinol fel na ellir gwneud diagnosis ar unwaith.",
+    "reference": "ɛvˈaɬaɪ na vˈɨːð ɡwɛnˈuɨnɔ mˈeʊnɔl ən ˈamlʊɡ ar ˈɨːnwaɪθ mɑɨ sʌmptˈɔmaɨ vɛl xˈuɨdø ən ðˈiːɡɔn kˌʌfrɛdˈiːnɔl vɛl na ˈɛɬɨr ɡwənəɨd djaɡnˈoːsɨs ar ˈɨːnwaɪθ",
+    "uccharan": "ɛvˈaɬaɪ na vˈɨːð ɡwɛnˈuɨnɔ mˈeʊnɔl ən ˈamlʊɡ ar ˈønwaɪθ mɑɨ sʌmptˈɔmaɨ vɛl xˈuɨdø ən ðˈiːɡɔn kˌʌfrɛdˈiːnɔl vɛl na ˈɛɬɨr ɡwənəɨd djaɡnˈoːsɨs ar ˈønwaɪθ"
+   }
+  ]
+ }
+}

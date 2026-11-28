@@ -1,6 +1,6 @@
 # Languages
 
-uccharan phonemises 70 language tags. English (US and British) and Hindi have hand-built front
+uccharan phonemises 71 language tags. English (US and British) and Hindi have hand-built front
 ends with their own lexicons, and Arabic, Hebrew, Korean, Mandarin, Cantonese and Thai have their own readers; the others run on two shared engines, one for Brahmic and
 Perso-Arabic scripts and one for alphabets (Latin-script languages, Greek, Russian and Kazakh
 in Cyrillic, and Georgian), each driven by a short language file of letters, rewrite rules, exceptions and number
@@ -82,6 +82,7 @@ Runs on that machine differ by about ±10 %.
 | Estonian | `et` | `et` | FLORES-200, 1,012 sentences | 5.09 % | 4.94 % | 1.8× | Piper `et_EE` (news, 4 speakers) |
 | Georgian (Mkhedruli) | `ka` | `ka` ⊕ | Tatoeba, 2,000 sentences; FLORES-200, 1,012 sentences | 0.13 %; 0.41 % | 0.14 %; 0.24 % | 1.5× ⊕ | Piper `ka_GE` (natia) |
 | Kazakh (Cyrillic) | `kk` | `kk` ⊕ | Tatoeba, 2,000 sentences; FLORES-200, 1,012 sentences | 0.25 %; 0.39 % | 0.25 %; 0.30 % | 1.3× ⊕ | Piper `kk_KZ` (issai, iseke, raya) |
+| Welsh | `cy` | `cy` ⊕ | Tatoeba, 861 sentences; FLORES-200, 1,012 sentences | 1.02 %; 1.52 % | 0.88 %; 1.42 % | 1.4× ⊕ | Piper `cy_GB` (bu_tts, gwryw_gogleddol) |
 | Arabic (Modern Standard), fully marked text | `ar` | `ar` ✧ | ClArTTS, 1,000 sentences | 0.49 % | 0.49 % | 2.6× ✧ | Piper `ar_JO` (kareem, 2) |
 | Arabic, text as written (mostly unmarked) | `ar` | `ar` ✧ | Tatoeba, 2,000 sentences | 31.0 % ✧ | 31.1 % | 2.6× ✧ | |
 | Vietnamese (Northern) | `vi` | `vi` | FLORES-200, 1,012 sentences | 1.39 % ‖ | 1.17 % | 3.1× ‖ | Piper `vi_VN` (3) |
@@ -115,7 +116,9 @@ trained on it. Improved mode is measured on a gold set instead (below).
 `tools/bench/compare.py --langs ka,es --rounds 3 --threads 1` on a shared 4-vCPU Linux machine
 (Intel Xeon 2.1 GHz, load about 3 from other agents' builds;
 [`compare_ka.json`](../tools/bench/results/compare_ka.json)): 9.5 µs per sentence at the median
-against 14.2 µs, throughput 1.5× (2.1× with the batch call), Spanish 2.1× in the same run.
+against 14.2 µs, throughput 1.5× (2.1× with the batch call), Spanish 2.1× in the same run. Welsh: `tools/bench/compare.py --langs cy,es --rounds 3 --threads 1` (load about 2;
+[`compare_cy.json`](../tools/bench/results/compare_cy.json)): 9.6 µs per sentence at the median
+against 14.6 µs, throughput 1.4× (2.6× with the batch call); Spanish 2.1× in the same run.
 espeak-ng's Georgian voice is one of its cheapest (254 k words per second), so the margin is
 smaller than in other languages. Kazakh: the same library and machine,
 `tools/bench/compare.py --langs kk,ka,es --rounds 3 --threads 1` (load about 3.5;
@@ -1179,6 +1182,39 @@ identical); FLORES-200 devtest, 0.39 % (0.30 % without digits). Improved mode: 2
 hand-written test words (the reference 15 of 30; failing: *су*, read with the front ɪw because
 the word has no other vowel). Every symbol uccharan writes for the held-out sentences in compatible
 mode is in the Piper voices' 130-symbol phoneme map.
+
+**Welsh** (`cy`, also `cy-gb`, `cym`, `wel`, `welsh`; espeak voice `cy`, as the Piper voices
+`cy_GB-bu_tts-medium` and `cy_GB-gwryw_gogleddol-medium` were trained) is read by letter rules
+(`crates/uccharan/lang/cy.lang`) written from Hannahs (2013, *The Phonology of Welsh*), Ball and
+Williams (2001, *Welsh Phonetics*) and the Wikipedia pages "Welsh phonology", "Welsh orthography"
+and "Help:IPA/Welsh"; espeak-ng was only run on the development sentences and on probe words.
+The digraphs ch dd ff ll ng ph rh th, f as v and si before a vowel as ʃ; w a vowel (ʊ, uː) and a
+consonant before a vowel (*wedi*, *dweud*); y the clear vowel in the last syllable and the obscure
+one elsewhere (*mynydd*), u the clear vowel; the diphthongs (*wy* uɨ, *ae* *au* aɨ, *ei* əɪ, *ew*
+eʊ, *oe* ɔɨ, …); penultimate stress with an acute or circumflex taking it elsewhere, secondary
+stress on alternate syllables before it; a stressed vowel long before one of b d g f ff dd th ch
+s and a vowel or the end of the word, and at the end (*mab* mˈɑːb, *tad*, *ti*), u and i also
+before n l r at the end and before n or l and a vowel (*un*, *hir*, *cinio*), short otherwise
+(*pen*, *cwm*, *llyfr*). The article and the particles (y, yr, yn) are ə, pronouns are
+unstressed inside a clause and stressed at its end, clitics written with an apostrophe (*ti'n*,
+*mae'r*) are one word with their host. **Compatible mode** keeps the reference voice's notation: the
+clear y and u written ø when short, the obscure y ʌ, a short i ɨ, rh hr, ch as ç after e and ɪ,
+ə between gw and l or n (*gwlad* ɡwəlˈɑːd), its function-word readings, letter names and numbers.
+**Improved mode** writes the clear vowel ɨ, the obscure one ə, rh r̥, ch χ, yw before a vowel ə and
+w (*tywydd* tˈəwɨð). **Numbers are decimal** in both modes (*un deg un* 11, *dau ddeg* 20, *tri
+deg* 30), the counting of Welsh schools, media and the reference voice; the traditional
+vigesimal numbers (*un ar ddeg*, *ugain*, *deugain*) are not produced. Compatible mode reads them as
+the voice does (*dau ddeg*, but also *tri ddeg*, *pum ddeg*; *dau gant*, *tri chant*, *pump cant*;
+*dau mil*); improved and normalise-only mode write the mutations numbers cause in standard Welsh
+(`lang/numbers/cy.txt`: *dau ddeg*, *dau gant*, *tri chant*, *chwe chant*, *dwy fil*, *tair mil*,
+*pum*, *chwe* before a consonant) and the pound with *punt* mutated (*un bunt*, *dwy bunt*, *tair
+punt*, *pum punt*; new option `currency-amount`); ordinals are the traditional ones (*1af* cyntaf,
+*2il* ail, *21ain* unfed ar hugain), as Welsh has no decimal ordinals. Mutations elsewhere in the
+text are read as written (they are spelled). Held-out: Tatoeba, 861 sentences, PER 1.02 % (87.0 %
+identical); FLORES-200 devtest, 1.52 % (1.51 % after a fix for the Turkish İ found in the
+Piper symbol check). Improved mode: 28 of 30 hand-written test words (the reference 17 of 30;
+failing: *gwlad* with the voice's ə, *gwyn* read with the wy diphthong). Every symbol uccharan
+writes for the held-out sentences is in the Piper voices' phoneme maps.
 
 **Thai** (`th`, also `tha`, `th-th`, `thai`) has its own front end (`crates/uccharan/src/th/`),
 written for uccharan from the Wikipedia pages "Thai language", "Thai script", "Help:IPA/Thai" and

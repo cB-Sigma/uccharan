@@ -979,6 +979,13 @@ pub fn expand(
             }
         }
     }
+    // A sign before an amount that ends the chunk ("£2"): its word agrees
+    // with the amount, as inside a chunk.
+    if let (Some(c), true, false) = (sign_before.take(), natural, after_amount.is_empty()) {
+        let words: Vec<String> = after_amount.iter().map(|x| x.text.clone()).collect();
+        after_amount = currency_words(nums, c, &words, amount);
+        count_words(&mut out, number_at, nums, c, amount);
+    }
     out.append(&mut after_amount);
     out
 }

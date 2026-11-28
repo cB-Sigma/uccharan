@@ -101,6 +101,7 @@ const GROUPS = [
   ["Caucasian", [
     ["ka", "Georgian · ქართული", ["XXI საუკუნის მე-3 ათწლეულში, 12.05.2024-ს 10:30-ზე ბილეთი 5,50 ₾ ღირდა."]],
     ["kk", "Kazakh · Қазақша", ["2024 жылғы 15 наурызда билет 5,50 ₸ тұрды; пойыз 10:30 кетеді, 5-ші вагонға 3-ке дейін."]],
+    ["cy", "Welsh · Cymraeg", ["Mae'r trên yn gadael am 10:00 ar 01/03/2024; mae'r tocyn yn costio £2 a dw i'n eistedd yn y 3ydd cerbyd."]],
   ]],
   ["East Asian", [
     ["ko", "Korean · 한국어", ["사과 3개를 오후 2시 30분에 5000원에 샀어요.", "신라의 국물은 정말 맛있습니다."]],

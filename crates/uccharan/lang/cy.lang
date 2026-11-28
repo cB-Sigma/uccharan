@@ -1,0 +1,593 @@
+# Welsh (Cymraeg). espeak-ng voice "cy". Written for uccharan from
+# descriptions of the language, not from any other phonemiser's rules:
+# Hannahs, "The Phonology of Welsh" (2013), ch. 2-4 (vowels, length,
+# stress); Ball and Williams, "Welsh Phonetics" (2001); Thomas, "Welsh"
+# in The Celtic Languages (1992); the Wikipedia pages "Welsh phonology",
+# "Welsh orthography" and "Help:IPA/Welsh".
+#
+# Digraphs: ch x, dd ð, ff f, ll ɬ, ng ŋ, ph f, rh r̥ (the reference voice
+# writes hr), th θ; f is v, si before a vowel ʃ. w and y are vowels as well
+# as letters for w and j: w is ʊ or uː, and w before a vowel a consonant;
+# y has two values, the "clear" ɨ in the last syllable of a word (the
+# reference voice writes it ø when short) and the "obscure" ə in other
+# syllables (ʌ when stressed), as in the article y, yr. u is the clear
+# vowel too. Diphthongs: wy uɨ, ae aɨ, au aɨ, ai aɪ, ei əɪ, eu əɨ, ew eʊ,
+# iw ɪʊ, uw ɨʊ, yw ɨʊ, oe ɔɨ, oi ɔɪ, aw aʊ, ow ɔʊ. Stress is on the
+# penultimate syllable (an acute accent or a circumflex in the last
+# syllable takes it there); a stressed vowel is long before one consonant
+# of b d g f dd th ch s ll or at the end of the word, short before other
+# consonants and clusters; unstressed vowels are short.
+#
+# Numbers: decimal counting (un deg un 11, dau ddeg 20, tri deg 30), as the
+# reference voice and Welsh schools and media count; the traditional
+# vigesimal numbers (un ar ddeg, ugain, deugain) are not used. Improved
+# and normalise-only mode write the mutations that numbers cause (dau
+# ddeg, dau gant, tri chant, chwe chant, dwy fil, tair mil, dwy bunt) by
+# the rule file lang/numbers/cy.txt.
+
+[meta]
+tag = cy
+vowels = a ɑ ɛ e i ɪ ɨ ɔ o ʊ u ø ə ʌ Ə Ỳ Ɩ Ů
+stress = penult
+secondary = alternate
+stress-options = compound-first
+letter-names = yes
+spell-vowels = aeiouwyâêîôûŵŷáéíóúẃýàèìòùẁỳäëïöüẅÿ
+number-rules = yes
+
+[classes]
+V = a e i o u w y â ê î ô û ŵ ŷ á é í ó ú ẃ ý à è ì ò ù ẁ ỳ ä ë ï ö ü ẅ ÿ
+VNW = a e i o u â ê î ô û á é í ó ú à è ì ò ù ä ë ï ö ü
+C = b c d f g h j k l m n p r s t v x z ' ’
+# Phonemes.
+PV = a ɑ ɛ e i ɪ ɨ ɔ o ʊ u ø ə ʌ Ə Ỳ Ɩ Ů
+LC = b d ɡ v ð θ x s f
+OFF = Ɨ ƪ Ʊ
+
+# Improved mode: y before w and a vowel is the obscure ə, the w a
+# consonant (tywydd tˈəwɨð); the reference voice says ɨu (dywedodd).
+[letters.improved]
+yw -> Əw / _ {V}
+
+[pre]
+\# -> 0
+# The dot of a lower-cased Turkish İ (İzmir).
+̇ -> 0
+# Consonant digraphs.
+ngh -> ŋh / # _
+ng -> ŋ
+ch -> x
+dd -> ð
+ff -> f
+ll -> ɬ
+ph -> f
+rh -> R
+th -> θ
+si -> ʃ / _ {V}
+# Diphthongs (the second element is not a syllable).
+wy -> wỲ / Ə _
+wy -> uƗ
+ae -> ɑƗ
+au -> aƗ
+ai -> aƪ
+ei -> əƪ
+eu -> əƗ
+ew -> eƱ
+iw -> ƖꞶ
+uw -> ɨꞶ
+yw -> ɨꞶ
+oe -> ɔƗ
+oi -> ɔƪ
+ou -> ɔƗ
+aw -> aƱ
+ow -> ɔw / _ {VNW}
+ow -> ɔƱ
+# w: a consonant before a vowel at the start of a word or after a
+# consonant (wedi, dweud), with a short ə between g and l, r, n at the
+# start of a word (gwlad).
+w -> wᵊ / # g _ l | # g _ n
+w -> w / # g _ r
+w -> w / # _ {VNW} | {C} _ {VNW}
+w -> ʊ
+# y: the clear vowel in the last syllable, the obscure one elsewhere.
+y -> Ỳ / _ {C}* #
+y -> Ə
+u -> Ů
+i -> j / _ {VNW}
+i -> ɪ
+# An apostrophe of a clitic ('n, 'r) joins it to the word before.
+' -> 0
+’ -> 0
+a -> a
+e -> ɛ
+o -> ɔ
+# Vowels with a circumflex are long; an acute marks the stress.
+â -> ɑː
+ê -> eː
+î -> iː
+ô -> oː
+û -> ɨː
+ŵ -> uː
+ŷ -> ɨː
+áu -> aƗ
+á -> ˈa
+é -> ˈɛ
+í -> ˈɪ
+ó -> ˈɔ
+ú -> ˈỲ
+ẃ -> ˈʊ
+ý -> ˈỲ
+à -> a
+è -> ɛ
+ì -> ɪ
+ò -> ɔ
+ù -> Ỳ
+ẁ -> ʊ
+ỳ -> Ỳ
+ä -> a
+ë -> ɛ
+ï -> ɪ
+ö -> ɔ
+ü -> Ỳ
+ẅ -> ʊ
+ÿ -> Ỳ
+f -> v
+c -> k
+k -> k
+g -> ɡ
+j -> dʒ
+x -> ks
+z -> z
+
+[post]
+# Length of a stressed vowel: long before one of b d g f dd th ch s ll and
+# a vowel or the end of the word, and at the end of the word.
+ˈa -> ˈɑː / _ {LC} {PV} | _ {LC} j | _ {LC} # | _ # | _ {PV}
+ˈɛ -> ˈeː / _ {LC} {PV} | _ {LC} j | _ {LC} # | _ # | _ {PV}
+ˈɪ -> ˈiː / _ {LC} {PV} | _ {LC} j | _ {LC} # | _ # | _ n # | _ l # | _ r # | _ n {PV} | _ l {PV} | _ n j | _ {PV}
+ˈɔ -> ˈoː / _ {LC} {PV} | _ {LC} j | _ {LC} # | _ # | _ w {PV}
+ˈʊ -> ˈuː / _ {LC} {PV} | _ {LC} j | _ {LC} # | _ #
+ˈỲ -> ˈɨː / _ {LC} {PV} | _ {LC} j | _ {LC} # | _ #
+# u is long before n, l, r at the end of the word too (un, hun, Sul).
+ˈŮ -> ˈɨː / _ {LC} {PV} | _ {LC} j | _ {LC} # | _ # | _ n # | _ l # | _ r # | _ n {PV} | _ l {PV} | _ n j | _ {PV} | _ r {PV}
+Ɨ -> ɨ
+Ʊ -> ʊ
+ᵊ -> ə
+
+[post.compat]
+R -> hr
+Ỳ -> ø
+Ů -> ø
+# The reference voice: the obscure y is ʌ, a short i is ɨ, ch is ç after
+# a front vowel.
+Ə -> ʌ
+ɪ -> ɨ
+ƪ -> ɪ
+Ɩ -> ɪ
+x -> ç / e _ | ɛ _ | eː _ | ƪ _
+ɪʊ -> ɪu
+Ꞷ -> u
+
+[post.improved]
+R -> r̥
+Ỳ -> ɨ
+Ů -> ɨ
+x -> χ
+ƪ -> ɪ
+Ɩ -> ɪ
+Ə -> ə
+Ꞷ -> ʊ
+
+[spell]
+# Letter names (abbreviations), as the reference voice says them.
+a ˈa
+b bˈiː
+c ˈɛk
+d dˈiː
+e ˈeː
+f ˈɛv
+g ˈɛɡ
+h hˈɑː
+i ˈiː
+j dʒˈeː
+k kˈɑː
+l ˈɛl
+m ˈɛm
+n ˈɛn
+o ˈoː
+p pˈiː
+q kwˈɑː
+r ˈɛr
+s ˈɛs
+t tˈiː
+u ˈɨː
+v vˈiː
+w ˈuː
+x ˈɛks
+y ˈə
+z zˈɛd
+
+[numbers]
+# Compatible mode: the reference voice's number words (lang/numbers/cy.txt
+# has the standard ones for improved and normalise-only mode): 11-99 as
+# one word, ddeg after every count of tens, gant and chant after dau and
+# tri, cant after the others, dau mil, un miliwn.
+0 nwl#
+1 un#
+2 dau
+3 tri
+4 pedwar#
+5 pump
+6 chwech#
+7 saith
+8 wyth#
+9 naw
+10 deg
+11 deg+un
+12 deg+dau
+13 deg+tri
+14 deg+pedwar
+15 deg+pump
+16 deg+chwech
+17 deg+saith
+18 deg+wyth
+19 deg+naw
+20 dau+ddeg
+21 dau+ddeg+un
+22 dau+ddeg+dau
+23 dau+ddeg+tri
+24 dau+ddeg+pedwar
+25 dau+ddeg+pump
+26 dau+ddeg+chwech
+27 dau+ddeg+saith
+28 dau+ddeg+wyth
+29 dau+ddeg+naw
+30 tri+ddeg
+31 tri+ddeg+un
+32 tri+ddeg+dau
+33 tri+ddeg+tri
+34 tri+ddeg+pedwar
+35 tri+ddeg+pump
+36 tri+ddeg+chwech
+37 tri+ddeg+saith
+38 tri+ddeg+wyth
+39 tri+ddeg+naw
+40 pedwar+ddeg
+41 pedwar+ddeg+un
+42 pedwar+ddeg+dau
+43 pedwar+ddeg+tri
+44 pedwar+ddeg+pedwar
+45 pedwar+ddeg+pump
+46 pedwar+ddeg+chwech
+47 pedwar+ddeg+saith
+48 pedwar+ddeg+wyth
+49 pedwar+ddeg+naw
+50 pum+ddeg
+51 pum+ddeg+un
+52 pum+ddeg+dau
+53 pum+ddeg+tri
+54 pum+ddeg+pedwar
+55 pum+ddeg+pump
+56 pum+ddeg+chwech
+57 pum+ddeg+saith
+58 pum+ddeg+wyth
+59 pum+ddeg+naw
+60 chwe+ddeg
+61 chwe+ddeg+un
+62 chwe+ddeg+dau
+63 chwe+ddeg+tri
+64 chwe+ddeg+pedwar
+65 chwe+ddeg+pump
+66 chwe+ddeg+chwech
+67 chwe+ddeg+saith
+68 chwe+ddeg+wyth
+69 chwe+ddeg+naw
+70 saith+ddeg
+71 saith+ddeg+un
+72 saith+ddeg+dau
+73 saith+ddeg+tri
+74 saith+ddeg+pedwar
+75 saith+ddeg+pump
+76 saith+ddeg+chwech
+77 saith+ddeg+saith
+78 saith+ddeg+wyth
+79 saith+ddeg+naw
+80 wyth+ddeg
+81 wyth+ddeg+un
+82 wyth+ddeg+dau
+83 wyth+ddeg+tri
+84 wyth+ddeg+pedwar
+85 wyth+ddeg+pump
+86 wyth+ddeg+chwech
+87 wyth+ddeg+saith
+88 wyth+ddeg+wyth
+89 wyth+ddeg+naw
+90 naw+ddeg
+91 naw+ddeg+un
+92 naw+ddeg+dau
+93 naw+ddeg+tri
+94 naw+ddeg+pedwar
+95 naw+ddeg+pump
+96 naw+ddeg+chwech
+97 naw+ddeg+saith
+98 naw+ddeg+wyth
+99 naw+ddeg+naw
+200 dau+gant
+300 tri+chant
+400 pedwar+cant
+500 pump+cant
+600 chwech+cant
+700 saith+cant
+800 wyth+cant
+900 naw+cant
+100 cant
+1000000 un# miliwn
+1000000+ un# miliwn
+1000000000 un# biliwn
+1000000000+ un# biliwn
+scale100 cant
+scale1000 mil
+scale1000000 miliwn
+scale1000000000 biliwn
+one-before-scale no
+point pwynt#
+minus-compat no
+# The reference voice says % in English; improved mode y cant (cy.txt).
+percent percent#
+# Ordinals (improved and normalise-only mode): 1af cyntaf, 2il ail, 3ydd
+# trydydd, 5ed pumed, 7fed seithfed, 21ain unfed ar hugain
+# (lang/numbers/ord-cy.txt).
+ordinal-suffix af spellout-ordinal
+ordinal-suffix il spellout-ordinal
+ordinal-suffix ydd spellout-ordinal
+ordinal-suffix ed spellout-ordinal
+ordinal-suffix fed spellout-ordinal
+ordinal-suffix eg spellout-ordinal
+ordinal-suffix ain spellout-ordinal
+# Money: the pound with the mutation of punt after un and dwy (un bunt,
+# dwy bunt, tair punt), pence as ceiniog; the euro and the dollar.
+currency £ punt
+currency € ewro
+currency $ doler
+currency-count £ 1 un
+currency-count £ 2 dwy
+currency-count £ 3 tair
+currency-count £ 4 pedair
+currency-count £ 5 pum
+currency-count £ 6 chwe
+currency-amount £ 1 bunt
+currency-amount £ 2 bunt
+cents-word £ ceiniog ceiniog
+cents-word € sent sent
+cents-word $ sent sent
+currency-code GBP punt
+# Clock times (improved and normalise-only mode): 10:30 deg tri deg, and
+# o'r gloch on the full hour (10:00 deg o'r gloch).
+time colon
+time-hour o'r_gloch o'r_gloch
+
+[numbers.written]
+*+ _
+
+[dates]
+# Dates written with digits (improved and normalise-only mode): 01/03/2024
+# y cyntaf o Fawrth dau mil dau ddeg pedwar is the spoken form; uccharan
+# says the day as a cardinal: un Mawrth dau mil dau ddeg pedwar. Month
+# names: Unicode CLDR common/main/cy.xml (format, wide).
+pattern D M Y
+month1 Ionawr
+month2 Chwefror
+month3 Mawrth
+month4 Ebrill
+month5 Mai
+month6 Mehefin
+month7 Gorffennaf
+month8 Awst
+month9 Medi
+month10 Hydref
+month11 Tachwedd
+month12 Rhagfyr
+
+[abbreviations]
+e.e. er enghraifft
+h.y. hynny yw
+ayyb. ac yn y blaen
+ayb. ac yn y blaen
+Dr. Doctor
+Mr. Mr
+Mrs. Mrs
+km cilomedr
+kg cilogram
+cm centimedr
+mm milimedr
+
+# The article and the particles: no stress, the obscure vowel.
+[words]
+# Function words without stress, and with the clitics 'n and 'r, as
+# the reference voice reads them.
+i ˈɨ | ˈɨ
+ti tˈiː | tˈiː
+fi vˈiː | vˈiː
+ni nˈiː | nˈiː
+chi xˈiː | xˈiː
+hi hˈiː | hˈiː
+nhw nhˈuː | nhˈuː
+e ˈɛ | ˈɛ
+o ˈoː | ˈoː
+fy vø | və
+mae mɑɨ | mˈaɨ
+wedi wˌɛdɨ | wˌɛdɨ
+bod bɔd | bɔd
+fod vɔd | vɔd
+a a | a
+â ɑː | ɑː
+ac ak | ak
+gan ɡan | ɡan
+gyda ɡˌʌda | ɡˌʌda
+fel vɛl | vɛl
+os ɔs | ɔs
+heb hɛb | hɛb
+mewn meʊn | meʊn
+yw ɨu | ɨu
+wrth ʊrθ | ʊrθ
+na na | na
+dim dˈɨm | dˈɨm
+ddim ðˈɨm | ðˈɨm
+roedd rɔɨð | rɔɨð
+yng ə | ə
+am am | am
+ar ar | ar
+i'n ɨn | ɨn
+i’n ɨn | ɨn
+i'r ɨr | ɨr
+i’r ɨr | ɨr
+ti'n tiːn | tiːn
+ti’n tiːn | tiːn
+ti'r tiːr | tiːr
+ti’r tiːr | tiːr
+fi'n viːn | viːn
+fi’n viːn | viːn
+fi'r viːr | viːr
+fi’r viːr | viːr
+ni'n niːn | niːn
+ni’n niːn | niːn
+ni'r niːr | niːr
+ni’r niːr | niːr
+chi'n xiːn | xiːn
+chi’n xiːn | xiːn
+chi'r xiːr | xiːr
+chi’r xiːr | xiːr
+hi'n hiːn | hiːn
+hi’n hiːn | hiːn
+hi'r hiːr | hiːr
+hi’r hiːr | hiːr
+nhw'n nhuːn | nhuːn
+nhw’n nhuːn | nhuːn
+nhw'r nhuːr | nhuːr
+nhw’r nhuːr | nhuːr
+e'n ɛn | ɛn
+e’n ɛn | ɛn
+e'r ɛr | ɛr
+e’r ɛr | ɛr
+o'n oːn | oːn
+o’n oːn | oːn
+o'r oːr | oːr
+o’r oːr | oːr
+fe'n vɛn | vɛn
+fe’n vɛn | vɛn
+fe'r vɛr | vɛr
+fe’r vɛr | vɛr
+mae'n mɑɨn | mɑɨn
+mae’n mɑɨn | mɑɨn
+mae'r mɑɨr | mɑɨr
+mae’r mɑɨr | mɑɨr
+yw'n ɨun | ɨun
+yw’n ɨun | ɨun
+yw'r ɨur | ɨur
+yw’r ɨur | ɨur
+na'n nan | nan
+na’n nan | nan
+na'r nar | nar
+na’r nar | nar
+a'n an | an
+a’n an | an
+a'r ar | ar
+a’r ar | ar
+cymraeg kʌmrˈɑɨɡ | kəmrˈɑɨɡ
+bangor bˈaŋɔr | bˈaŋɡɔr
+di dˈiː | dˈiː
+dy dˈɨː | də
+fe vˈeː | vˈeː
+sy sø | sɨː
+sydd søð | sɨːð
+sy'n søn | sɨːn
+sy’n søn | sɨːn
+rwyt ruɨt | ruɨt
+rwy'n ruɨn | ruɨn
+rwy’n ruɨn | ruɨn
+maen mɑɨn | mɑɨn
+dros drɔs | drɔs
+ga ɡa | ɡa
+gwneud ɡwənəɨd | ɡwnˈəɨd
+# The reference voice's readings of number words read from digits and of
+# the parts of 11-99 (+).
+nwl# nˈʊl | nˈʊl
+un# ˈøn | ˈɨːn
++un ˈøn | ˈɨːn
+pedwar# pˈɛdwar | pˈɛdwar
++pedwar pˈɛdwar | pˈɛdwar
+chwech# xwˈeːç | χwˈeːx
++chwech xwˈeːç | χwˈeːx
+wyth# wˈøθ | ˈuɨθ
++wyth wˈøθ | ˈuɨθ
++ddeg ðˌeːɡ | ðeːɡ
++gant ɡˌant | ɡant
++chant xˌant | χant
++cant kˈant | kant
+pwynt# puɨnt | pˈuɨnt
+percent# pəsˈɛnt | ə kˈant
+y ə
+yr ər
+yn ən
+ym əm
+
+[unstressed]
+# Pronouns: no stress inside a clause, stress at its end (dy ffôn di).
+i 0 p
+ti 0 p
+fi 0 p
+ni 0 p
+chi 0 p
+hi 0 p
+nhw 0 p
+e 0 p
+o 0 p
+fe 0 p
+di 0 p
+# Words the reference voice says with a secondary stress.
+yma s p
+yna s p
+dyma s s
+dyna s s
+gyda s s
+gydag s s
+rydyn s s
+rydych s s
+rydw s s
+erbyn s s
+gallu s s
+# Function words without stress.
+cyn 0 0
+hyn 0 p
+hwn 0 p
+dwy 0 0
+ers 0 0
+unrhyw s s
+hynny s p
+hynny'n s s
+hynny’n s s
+gyda'r s s
+gyda’r s s
+at 0 0
+maen 0 0
+rwyt 0 0
+sy 0 0
+sydd 0 0
+dros 0 0
+cael 0 0
+ga 0 0
+ôl 0 0
+y 0 0
+yr 0 0
+yn 0 0
+ym 0 0
+yng 0 0
+a 0 0
+ac 0 0
+ar 0 0
+am 0 0
+ei 0 0
+eu 0 0
+ein 0 0
+mae 0 p
+oes 0 0

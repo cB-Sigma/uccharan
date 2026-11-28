@@ -1,0 +1,36 @@
+# Welsh, written by hand (King, Modern Welsh: A Comprehensive Grammar, 2003, numerals
+# and mutations; Unicode CLDR cy) when the normaliser was first drafted; heldout rows
+# were not used to adjust it. Decimal counting.
+# split	class	input	expected	options
+dev	cardinal	7	saith	
+heldout	cardinal	11	un deg un	
+dev	cardinal	20	dau ddeg	
+heldout	cardinal	35	tri deg pump	
+dev	cardinal	200	dau gant	
+heldout	cardinal	300	tri chant	
+dev	cardinal	600	chwe chant	
+heldout	cardinal	2000	dwy fil	
+dev	cardinal	2024	dwy fil dau ddeg pedwar	
+heldout	cardinal	3000	tair mil	
+dev	ordinal	1af	cyntaf	
+heldout	ordinal	2il	ail	
+dev	ordinal	3ydd	trydydd	
+heldout	ordinal	5ed	pumed	
+dev	ordinal	21ain	unfed ar hugain	
+heldout	ordinal	7fed	seithfed	
+dev	money	£1	un bunt	mode=improved
+heldout	money	£2	dwy bunt	mode=improved
+dev	money	£3	tair punt	mode=improved
+heldout	money	£5	pum punt	mode=improved
+dev	money	£2.50	dwy bunt pum deg ceiniog	mode=improved
+heldout	money	€20	dau ddeg ewro	mode=improved
+dev	decimal	3.5	tri pwynt pump	mode=improved
+heldout	decimal	0.25	dim pwynt dau pump || dim pwynt dau ddeg pump	mode=improved
+dev	percent	50%	pum deg y cant	mode=improved
+heldout	percent	10%	un deg y cant	mode=improved
+dev	time	10:00	deg o'r gloch || un deg o'r gloch	
+heldout	time	9:00	naw o'r gloch	
+dev	date	01/03/2024	un Mawrth dwy fil dau ddeg pedwar	
+heldout	date	25/12/2023	dau ddeg pump Rhagfyr dwy fil dau ddeg tri	
+dev	abbreviation	e.e.	er enghraifft	
+heldout	abbreviation	h.y.	hynny yw	

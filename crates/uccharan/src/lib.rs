@@ -250,6 +250,8 @@ languages! {
     Ka "ka" ["ka-ge", "kat", "geo", "georgian"] Georgian, Some(include_str!("../lang/ka.lang"));
     /// Kazakh in Cyrillic (espeak voice `kk`).
     Kk "kk" ["kk-kz", "kaz", "kazakh"] Cyrillic, Some(include_str!("../lang/kk.lang"));
+    /// Welsh (espeak voice `cy`).
+    Cy "cy" ["cy-gb", "cym", "wel", "welsh"] Latin, Some(include_str!("../lang/cy.lang"));
     /// Modern Hebrew, with or without its vowel points (see [`he`]).
     He "he" ["heb", "iw", "he-il", "hebrew"] Brahmic(0x0590), None;
     /// Thai, read by its own front end; its segmentation dictionary is the

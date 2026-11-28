@@ -1,0 +1,60 @@
+# Ordinal number words of 'cy': written for uccharan from King, Modern
+# Welsh: A Comprehensive Grammar (2nd ed. 2003), §§ 186-188: the
+# traditional ordinals (Welsh has no decimal ones), cyntaf, ail, trydydd
+# ... unfed ar hugain. %spellout-cardinal for the numbers the ordinals do
+# not reach is the one of lang/numbers/cy.txt.
+%spellout-ordinal:
+0: dimfed;
+1: cyntaf;
+2: ail;
+3: trydydd;
+4: pedwerydd;
+5: pumed;
+6: chweched;
+7: seithfed;
+8: wythfed;
+9: nawfed;
+10: degfed;
+11: unfed ar ddeg;
+12: deuddegfed;
+13: trydydd ar ddeg;
+14: pedwerydd ar ddeg;
+15: pymthegfed;
+16: unfed ar bymtheg;
+17: ail ar bymtheg;
+18: deunawfed;
+19: pedwerydd ar bymtheg;
+20: ugeinfed;
+21: unfed ar hugain;
+22: ail ar hugain;
+23: trydydd ar hugain;
+24: pedwerydd ar hugain;
+25: pumed ar hugain;
+26: chweched ar hugain;
+27: seithfed ar hugain;
+28: wythfed ar hugain;
+29: nawfed ar hugain;
+30: degfed ar hugain;
+31: unfed ar ddeg ar hugain;
+32: =%spellout-cardinal=;
+%spellout-cardinal:
+0: dim;
+1: un;
+2: dau;
+3: tri;
+4: pedwar;
+5: pump;
+6: chwech;
+7: saith;
+8: wyth;
+9: naw;
+10: un deg[ >>];
+20: dau ddeg[ >>];
+30: tri deg[ >>];
+40: pedwar deg[ >>];
+50: pum deg[ >>];
+60: chwe deg[ >>];
+70: saith deg[ >>];
+80: wyth deg[ >>];
+90: naw deg[ >>];
+100: cant[ >>];

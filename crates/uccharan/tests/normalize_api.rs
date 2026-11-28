@@ -935,6 +935,40 @@ fn kazakh_forms() {
     }
 }
 
+/// Welsh: decimal numbers with the mutations they cause, the traditional
+/// ordinals, the pound with punt mutated after un and dwy.
+#[test]
+fn welsh_forms() {
+    for (t, want) in [
+        ("20", "dau ddeg"),
+        ("300", "tri chant"),
+        ("2000", "dwy fil"),
+        ("2024", "dwy fil dau ddeg pedwar"),
+        ("1af", "cyntaf"),
+        ("21ain", "unfed ar hugain"),
+        ("10:00", "deg o'r gloch"),
+        ("01/03/2024", "un Mawrth dwy fil dau ddeg pedwar"),
+    ] {
+        let n = norm(t, Lang::Cy);
+        check(t, &n);
+        assert_eq!(n.text, want, "{t}");
+    }
+    let o = NormOptions {
+        mode: Mode::Improved,
+        ..NormOptions::default()
+    };
+    for (t, want) in [
+        ("£2", "dwy bunt"),
+        ("£5", "pum punt"),
+        ("£2.50", "dwy bunt pum deg ceiniog"),
+        ("50%", "pum deg y cant"),
+    ] {
+        let n = normalize(p(), t, Lang::Cy, &o);
+        check(t, &n);
+        assert_eq!(n.text, want, "{t}");
+    }
+}
+
 /// Numbers written in groups of three digits, decimals, percentages and
 /// currency signs, as the phonemiser reads them in each mode.
 #[test]
@@ -1100,6 +1134,7 @@ fn latin_numbers_round_trip() {
         (Lang::Sl, 14.0),
         (Lang::Ka, 5.0),
         (Lang::Kk, 10.0),
+        (Lang::Cy, 14.0),
     ];
     for &(l, bound) in bounds {
         for mode in [Mode::Compatible, Mode::Improved] {

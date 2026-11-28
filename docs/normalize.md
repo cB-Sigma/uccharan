@@ -216,6 +216,12 @@ Number spans carry `value` (the digits read).
   with tiyn (*5,50 ₸* бес теңге елу тиын), $, €, £ and ₽ after the amount; clock times (*10:30*
   сағат он отыз); dates (*15.03.2024* екі мың жиырма төрт жылғы он бес наурыз); *т.б.*, *т.с.с.*,
   *ж.*, *ғ.*, *млн*, *млрд* and units.
+- **Welsh** (cy): decimal numbers with the mutations they cause (*20* dau ddeg, *200* dau gant,
+  *300* tri chant, *600* chwe chant, *2000* dwy fil, *3000* tair mil); the traditional ordinals
+  (*1af* cyntaf, *2il* ail, *3ydd* trydydd, *5ed* pumed, *21ain* unfed ar hugain); the decimal
+  point *pwynt*; *y cant*; the pound (*£1* un bunt, *£2* dwy bunt, *£3* tair punt, *£5* pum punt)
+  with *ceiniog*, € and $; clock times (*10:00* deg o'r gloch, *10:30* deg tri deg); dates
+  (*01/03/2024* un Mawrth dwy fil dau ddeg pedwar); *e.e.*, *h.y.*, *ayyb.* and units.
 - **Malay** (ms): as Indonesian with Malaysian conventions: the full stop is the decimal sign
   and the comma groups thousands (*2,400* dua ribu empat ratus, *3.5* tiga perpuluhan lima),
   *lapan*, *kosong*, *bilion*, `%` *peratus*, `RM` or `MYR` before an amount said as *ringgit*

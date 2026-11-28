@@ -730,6 +730,42 @@ fn kazakh() {
     }
 }
 
+#[test]
+fn welsh() {
+    // Digraphs, the two values of y, w as a vowel, penultimate stress and
+    // vowel length, diphthongs; the reference voice's decimal numbers.
+    check(
+        Lang::Cy,
+        &[
+            ("mab", "mˈɑːb"),
+            ("llyn", "ɬˈøn"),
+            ("mynydd", "mˈʌnøð"),
+            ("Cymru", "kˈʌmrø"),
+            ("rhif", "hrˈiːv"),
+            ("gwlad", "ɡwəlˈɑːd"),
+            ("chwech", "xwˈeːç"),
+            ("bwyd", "bˈuɨd"),
+            ("21", "dˈaɨðˌeːɡˈøn"),
+            ("300", "trˈiːxˌant"),
+        ],
+    );
+    let p = Phonemizer::new();
+    let mut o = Options::new(Lang::Cy);
+    o.mode = uccharan::Mode::Improved;
+    for (text, want) in [
+        ("rhif", "r̥ˈiːv"),
+        ("mynydd", "mˈənɨð"),
+        ("chwech", "χwˈeːχ"),
+        ("tywydd", "tˈəwɨð"),
+    ] {
+        assert_eq!(
+            uccharan::profile::nfd(&p.phonemize(text, &o)),
+            uccharan::profile::nfd(want),
+            "{text}"
+        );
+    }
+}
+
 /// Roman numerals and short capitals follow each voice in compatible mode:
 /// cardinals (Spanish, Portuguese, Czech), "römisch" and "romain" (German,
 /// French), ordinals (Italian, Danish), or letters (Swedish, Dutch, Finnish

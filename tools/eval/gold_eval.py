@@ -76,6 +76,7 @@ IMPROVED = [
     ("th", "Thai"),
     ("ka", "Georgian"),
     ("kk", "Kazakh"),
+    ("cy", "Welsh"),
 ]
 SYSTEMS = ["reference", "uccharan-compatible", "uccharan-default", "uccharan-improved", "uccharan-improved+wikipron"]
 PACKS = ROOT / "data" / "packs"

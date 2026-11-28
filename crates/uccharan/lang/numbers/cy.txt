@@ -1,0 +1,55 @@
+# Number words of 'cy' (improved and normalise-only mode): written for
+# uccharan after the rule sets of Unicode CLDR common/rbnf/cy.xml (Unicode
+# License v3, see NOTICE), decimal counting, with the mutations numbers
+# cause in standard Welsh (King, Modern Welsh: A Comprehensive Grammar,
+# 2nd ed. 2003, §§ 177-182): dau ddeg, dau gant, tri chant, chwe chant,
+# dwy fil, tair mil, pedair mil, and pum, chwe before a consonant.
+point: pwynt
+minus: minws
+percent: y cant
+%spellout-numbering:
+0: =%spellout-cardinal=;
+%spellout-cardinal:
+0: dim;
+1: un;
+2: dau;
+3: tri;
+4: pedwar;
+5: pump;
+6: chwech;
+7: saith;
+8: wyth;
+9: naw;
+10: deg;
+11: un deg >>;
+20: dau ddeg[ >>];
+30: tri deg[ >>];
+40: pedwar deg[ >>];
+50: pum deg[ >>];
+60: chwe deg[ >>];
+70: saith deg[ >>];
+80: wyth deg[ >>];
+90: naw deg[ >>];
+100: cant[ >>];
+200: dau gant[ >>];
+300: tri chant[ >>];
+400: pedwar cant[ >>];
+500: pum cant[ >>];
+600: chwe chant[ >>];
+700: saith cant[ >>];
+800: wyth cant[ >>];
+900: naw cant[ >>];
+1000: mil[ >>];
+2000: dwy fil[ >>];
+3000: tair mil[ >>];
+4000: pedair mil[ >>];
+5000: <%%before-consonant< mil[ >>];
+1000000: miliwn[ >>];
+2000000: <%%before-consonant< miliwn[ >>];
+1000000000: biliwn[ >>];
+2000000000: <%%before-consonant< biliwn[ >>];
+%%before-consonant:
+0: =%spellout-cardinal=;
+5: pum;
+6: chwe;
+7: =%spellout-cardinal=;

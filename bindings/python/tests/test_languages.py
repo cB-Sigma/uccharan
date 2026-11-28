@@ -319,3 +319,12 @@ def test_estonian():
     assert uccharan.phonemize("kool", lang="estonian", improved=True) == "kˈoːːl"
     assert uccharan.normalize("2024. aastal", "et").text == "kahe tuhande kahekümne neljandal aastal"
     assert uccharan.normalize("5 €", "et").text == "viis eurot"
+
+
+def test_welsh():
+    # Digraphs, y and w as vowels, decimal numbers with their mutations.
+    assert "cy" in uccharan.LANGUAGES
+    assert uccharan.phonemize("mynydd", lang="cy") == "mˈʌnøð"
+    assert uccharan.phonemize("rhif", lang="welsh", improved=True) == "r̥ˈiːv"
+    assert uccharan.normalize("300", "cy").text == "tri chant"
+    assert uccharan.normalize("2000", "cy").text == "dwy fil"

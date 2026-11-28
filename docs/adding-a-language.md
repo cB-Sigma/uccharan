@@ -309,6 +309,7 @@ currency-plural € euros     ; improved and normalise-only mode: the currency w
                             ; `plural baltic`: one for 1, 21, 31 …, `currency-many`
                             ; for 0, 10-20, 30 …, the plural for the rest: Latvian)
 currency-singular $ dollaro ; … the word after one, where it is not the `currency` word
+currency-amount £ 2 bunt    ; … the currency word after exactly this amount (Welsh)
 currency-count * 1 un       ; … the words for this amount before a currency word (`*`:
                             ; every currency; `currency-count £ 1 une`)
 currency-of de              ; … a word between amounts ending in 00 or 20-99 and the

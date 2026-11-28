@@ -914,6 +914,43 @@ machine, Intel Xeon 2.1 GHz, load about 3.5;
 against espeak-ng's 14.7 µs, throughput **1.3×** (1.7× with the batch call; Georgian 1.4×,
 Spanish 1.8× in the same run).
 
+### Welsh (compatible and improved mode)
+
+Sentences: Tatoeba (`cym`, 1,755 sentences, split by a hash of the sentence id: 894 dev, 861 held
+out) and FLORES-200 devtest (`cym_Latn`, 1,012 sentences; `FLORES_SECOND`). Reference: espeak-ng
+**1.52.0**, voice `cy`, through its library API (`espeakng-loader` wheel 0.2.4), the voice of the
+Piper voices `cy_GB-bu_tts-medium` and `cy_GB-gwryw_gogleddol-medium`; every symbol uccharan
+writes for the held-out sentences is in their phoneme maps (after the fix below). Gold sets
+`tools/eval/gold/improved/cy_{dev,test}.tsv` (30 words each) and `tools/eval/gold/norm/cy.tsv` (16
+dev, 16 held-out). The held-out sentences were scored once, and the FLORES set once more after the
+dot of a lower-cased Turkish İ (*İzmir*), which the Piper symbol check found, was dropped.
+
+| set | PER | without stress | without digits | identical sentences |
+|---|---|---|---|---|
+| dev (Tatoeba, 894 sentences) | 0.71 % | 0.54 % | — | 89.4 % |
+| held-out (Tatoeba, 861 sentences) | **1.02 %** | 0.82 % | 0.88 % | 87.0 % |
+| held-out (FLORES-200 devtest, 1,012 sentences) | **1.52 %** (1.51 % after the fix) | 1.26 % | 1.42 % | 38.4 % |
+
+What is left: the reference voice's vowel length in words the length rule does not predict (*athro*
+ˈɑːθrɔ, *dechrau* dˈeːçraɨ but *llyfr* ɬˈøvr), function words it stresses or not, words of its own
+list, and English words and names in the news sentences.
+
+| gold set | reference | compatible | improved |
+|---|---|---|---|
+| words, dev (30) | 60.0 % | 56.7 % | 100 % |
+| words, test (30) | 56.7 % | 56.7 % | **93.3 %** |
+| normalise-only rows, dev (16) | | | 16 / 16 |
+| normalise-only rows, held-out (16) | | | **15 / 16** |
+
+The held-out row that fails expects *un deg y cant* for *10%*; the rules say *deg* for 10 (a choice
+made on the dev rows before the held-out ones were scored; both are in use).
+
+Speed (`tools/bench/compare.py --langs cy,es --rounds 3 --threads 1`, a shared 4-vCPU Linux
+machine, Intel Xeon 2.1 GHz, load about 2;
+[`compare_cy.json`](../tools/bench/results/compare_cy.json)): 9.6 µs per sentence at the median
+against espeak-ng's 14.6 µs, throughput **1.4×** (2.6× with the batch call; Spanish 2.1× in the same
+run).
+
 ### Mandarin (compatible and improved mode)
 
 Sentences: Tatoeba (`cmn`, simplified and traditional; 1,000 dev, 2,000 held-out, split by a hash
