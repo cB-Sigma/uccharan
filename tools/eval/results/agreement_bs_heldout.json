@@ -1,0 +1,171 @@
+{
+ "language": "bs",
+ "reference": "espeak-ng 1.52.0 voice bs (library API)",
+ "set": "heldout",
+ "sentence_level": {
+  "sentences": 856,
+  "reference_symbols": 25835,
+  "per": 0.0012773369460034837,
+  "per_without_stress": 0.001226269415932419,
+  "exact_sentence": 0.985981308411215,
+  "exact_sentence_without_stress": 0.9871495327102804,
+  "piper_shape_per": 0.0012316190191833992,
+  "piper_shape_exact_sentence": 0.985981308411215,
+  "word_count_mismatch_sentences": 5,
+  "errors_by_class": {
+   "consonant": {
+    "count": 11,
+    "share": 0.3333333333333333,
+    "per_contribution": 0.0004257789820011612
+   },
+   "vowel": {
+    "count": 8,
+    "share": 0.24242424242424243,
+    "per_contribution": 0.00030965744145538995
+   },
+   "stress": {
+    "count": 6,
+    "share": 0.18181818181818182,
+    "per_contribution": 0.00023224308109154248
+   },
+   "length": {
+    "count": 4,
+    "share": 0.12121212121212122,
+    "per_contribution": 0.00015482872072769498
+   },
+   "word-boundary": {
+    "count": 3,
+    "share": 0.09090909090909091,
+    "per_contribution": 0.00011612154054577124
+   },
+   "other": {
+    "count": 1,
+    "share": 0.030303030303030304,
+    "per_contribution": 3.8707180181923744e-05
+   }
+  },
+  "top_confusions": [
+   {
+    "edit": "ˈ→∅",
+    "count": 6
+   },
+   {
+    "edit": "ː→∅",
+    "count": 4
+   },
+   {
+    "edit": "o→∅",
+    "count": 3
+   },
+   {
+    "edit": " →∅",
+    "count": 3
+   },
+   {
+    "edit": "k→∅",
+    "count": 3
+   },
+   {
+    "edit": "ɾ→∅",
+    "count": 3
+   },
+   {
+    "edit": "z→∅",
+    "count": 3
+   },
+   {
+    "edit": "a→o",
+    "count": 2
+   },
+   {
+    "edit": "a→æ",
+    "count": 2
+   },
+   {
+    "edit": "u→ʊ",
+    "count": 1
+   },
+   {
+    "edit": "ɡ→k",
+    "count": 1
+   },
+   {
+    "edit": "j→ɪ",
+    "count": 1
+   },
+   {
+    "edit": "t→d",
+    "count": 1
+   }
+  ],
+  "word_error_by_class": {
+   "lexicon": {
+    "words": 4078,
+    "wrong": 10,
+    "rate": 0.0024521824423737125
+   }
+  },
+  "by_subset": {
+   "with-digits": {
+    "sentences": 3,
+    "per": 0.015873015873015872,
+    "exact_sentence": 0.3333333333333333
+   },
+   "no-digits": {
+    "sentences": 853,
+    "per": 0.0011697730640255791,
+    "exact_sentence": 0.9882766705744431
+   }
+  },
+  "examples_of_disagreement": [
+   {
+    "id": "11183291",
+    "text": "Hrvatska se zove \"Hrvatska\" na hrvatskom jeziku.",
+    "reference": "xrvˈaːtskæ sˈɛ zˈovɛ xrvˈaːtskæ nˈa xrvˈaːtskom jˈezɪkʊ",
+    "uccharan": "xrvˈatskæ sˈɛ zˈovɛ xrvˈatskæ nˈa xrvˈatskom jˈezɪkʊ"
+   },
+   {
+    "id": "11183475",
+    "text": "Zagreb je glavni grad Hrvatske.",
+    "reference": "zˈaɡɾɛb je ɡlˈavnɪ ɡɾˈat xrvˈaːtskɛ",
+    "uccharan": "zˈaɡɾɛb je ɡlˈavnɪ ɡɾˈat xrvˈatskɛ"
+   },
+   {
+    "id": "11183199",
+    "text": "Ja nikada nisam rekao takvo što.",
+    "reference": "jˈaː nˈikædæ nˌɪsæm ɾˈɛkæo tˈakvo ʃtˈo",
+    "uccharan": "jˈaː nˈikædæ nˌɪsæm ɾˈɛkæo tˈakvo ʃto"
+   },
+   {
+    "id": "11183567",
+    "text": "U slučaju požara, zovite 119.",
+    "reference": "ʊ slˈutʃɑjʊ pˈoʒɑræ zˈovɪtɛ stˈo dˈɛvɛtnaɪst",
+    "uccharan": "ʊ slˈutʃɑjʊ pˈoʒɑræ zˈovɪtɛ stˈo dˈɛvɛtnæɪst"
+   },
+   {
+    "id": "11183084",
+    "text": "Tom je došao na Marynu rođendansku zabavu.",
+    "reference": "tˈom je dˈoʃæo nˈa mˈɑrjnʊ ɾˈodʑɛndˌænskʊ zˈabævʊ",
+    "uccharan": "tˈom je dˈoʃæo nˈa mˈɑrɪnʊ ɾˈodʑɛndˌænskʊ zˈabævʊ"
+   },
+   {
+    "id": "11183055",
+    "text": "Tromjesečni rast od 1.2% znači godišnji rast od 4.8%.",
+    "reference": "tɾˈomjesˌɛtʃnɪ ɾˈast ˈod jˈedæn tˈatʃkæ dvˈa pˈosto znˈatʃɪ ɡˈodɪʃɲɪ ɾˈast ˈot tʃˈɛtɪrɪ tˈatʃkæ ˈosæm pˈosto",
+    "uccharan": "tɾˈomjesˌɛtʃnɪ ɾˈast ˈod jˈedæn tˈotʃkæ dvˈa pˈosto znˈatʃɪ ɡˈodɪʃɲɪ ɾˈast ˈot tʃˈɛtɪrɪ tˈotʃkæ ˈosæm pˈosto"
+   },
+   {
+    "id": "3817801",
+    "text": "Burdž Kalifa trenutno je najviši neboder na svijetu.",
+    "reference": "bˈurtʃ kˈalɪfæ tɾˈɛnʊtno je nˈɑjvɪʃɪ nˈɛbodɛr nˈa svˈijetʊ",
+    "uccharan": "bˈurdʃ kˈalɪfæ tɾˈɛnʊtno je nˈɑjvɪʃɪ nˈɛbodɛr nˈa svˈijetʊ"
+   },
+   {
+    "id": "11183066",
+    "text": "Nema ničega zbog čega bi se trebao osjećati krivim.",
+    "reference": "nˌɛmæ nˈitʃɛɡæ zbˈoɡ tʃˈɛɡæ bˈi sˈɛ tɾˈɛbæo ˈosjetɕˌætɪ kɾˈivɪm",
+    "uccharan": "nˌɛmæ nˈitʃɛɡæ zbˈok tʃˈɛɡæ bˈi sˈɛ tɾˈɛbæo ˈosjetɕˌætɪ kɾˈivɪm"
+   }
+  ]
+ }
+}

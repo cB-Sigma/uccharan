@@ -1545,6 +1545,24 @@ voice 6/30; the miss is pšenica, a second-syllable accent). Normalise-only rows
 14.0 µs per sentence at the median against 22.5 µs (1.6×), 334 k words per second on one thread
 against 208 k (1.6×). No open voice is trained on these phonemes, so none was tried end to end.
 
+### Bosnian
+
+Bosnian (`lang/sh.lang` with `lang/bs.lang`) is read in Cyrillic or Latin as Serbian is; espeak-ng
+1.52's `bs` voice behaves as its `hr` voice apart from šta and hiljada. Tatoeba has few Bosnian
+sentences, so the held-out set is all 856 of its held-out half (and the development set 853).
+
+| Tatoeba, 856 held-out sentences (espeak-ng 1.52.0) | PER | without stress | without digits | identical sentences |
+| --- | ---: | ---: | ---: | ---: |
+| compatible mode | **0.13 %** | 0.12 % | 0.12 % | 98.6 % |
+
+Development set 0.06 % (99.3 % identical). Improved mode on the hand-written gold set
+(`tools/eval/gold/improved/bs_{dev,test}.tsv`): 15/15 dev words, **23/25 test words** (espeak-ng's
+voice 5/25); the misses are džamija, where the loanword rule puts the stress before -ija and the
+row expects it on -mi-, and rečenica. Normalise-only rows (`tools/eval/gold/norm/bs.tsv`): 7/7 dev,
+9/9 held-out. **Speed** ([`compare_bs_linux.json`](../tools/bench/results/compare_bs_linux.json),
+shared 4-vCPU Linux VM): 13.6 µs per sentence at the median against 20.4 µs (1.5×), 294 k words
+per second on one thread against 203 k (1.45×).
+
 ### Japanese
 
 espeak-ng's Japanese voice (1.51, the version on the measuring machine) reads kana only: for a
@@ -1769,7 +1787,7 @@ on the opt-level "s" build, about 80 KB less.
 | Lexicon path > 100 k words/s | 0.58 M words/s through ctypes | yes |
 | WebAssembly within 2–3× of native | 14.6 µs vs 11.8 µs p50 for en-US (1.2×) | yes |
 | Per-language data < 5 MB | en 0.73 MB (+ 1.9 MB for Kokoro English), hi 3 KB | yes |
-| WebAssembly core < 3 MB (2.5 MB until 53 languages, 2 MB until 44) | 2.47 MiB with 63 languages (2,588,407 bytes, Croatian's language file and CLDR rules added, 27 KB); 2.44 MiB with 62 languages (2,561,229 bytes: Serbian's rules and Cyrillic step 37 KB, measured before Latvian was merged, Latvian 18 KB); 2.39 MiB with 60 languages (2,505,726 bytes, Cantonese's reader added, 20 KB; its tables are the `yue` pack); 2.37 MiB with 59 (2,485,526 bytes, Japanese's reader added, 79 KB; its dictionary is the `ja` pack; 2.30 MiB with 58 (2,406,925 bytes, Thai's reader and number reader added, 43 KB; its dictionary is the `th` pack; 2.25 MiB with 57, 2,363,760 bytes, built with opt-level "s" since the `wasm-release` profile; 2.73 MiB, 2,863,738 bytes, at opt-level 3 with Hebrew's reader added, 61 KB; its word list is a pack; 2.67 MiB with 56, 2,802,173 bytes, Tagalog added; 2.64 MiB with 55 (2,767,398 bytes, Mandarin's reader added; its tables are the `cmn` pack); 2.58 MiB with 54 (2,700,848 bytes, Korean added with its hanja table), 2.45 MiB with 53, 2.42 MiB with 52, 2.33 MiB with 49, 439 KiB with two; the French and Vietnamese accents keep one copy of their base language file) | yes |
+| WebAssembly core < 3 MB (2.5 MB until 53 languages, 2 MB until 44) | 2.49 MiB with 64 languages (2,614,451 bytes, Bosnian's language file and rules added, 26 KB); 2.47 MiB with 63 languages (2,588,407 bytes, Croatian's language file and CLDR rules added, 27 KB); 2.44 MiB with 62 languages (2,561,229 bytes: Serbian's rules and Cyrillic step 37 KB, measured before Latvian was merged, Latvian 18 KB); 2.39 MiB with 60 languages (2,505,726 bytes, Cantonese's reader added, 20 KB; its tables are the `yue` pack); 2.37 MiB with 59 (2,485,526 bytes, Japanese's reader added, 79 KB; its dictionary is the `ja` pack; 2.30 MiB with 58 (2,406,925 bytes, Thai's reader and number reader added, 43 KB; its dictionary is the `th` pack; 2.25 MiB with 57, 2,363,760 bytes, built with opt-level "s" since the `wasm-release` profile; 2.73 MiB, 2,863,738 bytes, at opt-level 3 with Hebrew's reader added, 61 KB; its word list is a pack; 2.67 MiB with 56, 2,802,173 bytes, Tagalog added; 2.64 MiB with 55 (2,767,398 bytes, Mandarin's reader added; its tables are the `cmn` pack); 2.58 MiB with 54 (2,700,848 bytes, Korean added with its hanja table), 2.45 MiB with 53, 2.42 MiB with 52, 2.33 MiB with 49, 439 KiB with two; the French and Vietnamese accents keep one copy of their base language file) | yes |
 | en-US sentence PER ≤ 5 % vs reference | 1.16 % | yes |
 | Hindi PER ≤ 5 % vs reference | 0.09 % | yes |
 | End-to-end WER within +0.5 (en) / +1.0 (hi) on two Piper voices per language | en-US: amy-low +0.02 (0.2.0; earlier 0.2.0 builds +0.21 and +0.30), lessac −0.09 (0.1.0); en-GB: one voice, +0.11 (interval up to +0.77); hi: one voice, −0.12 | en-US yes; en-GB and Hindi on one voice only |

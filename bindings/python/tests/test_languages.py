@@ -257,3 +257,11 @@ def test_croatian():
     assert uccharan.phonemize("pravi", lang="hr") == "pɾˈavɪ"
     assert uccharan.phonemize("ljepota", lang="croatian", improved=True) == "ʎepˈota"
     assert uccharan.normalize("2 kn", "hr").text == "dvije kune"
+
+
+def test_bosnian():
+    # Serbian's rules in either alphabet, ijekavian, hiljada, the mark.
+    assert "bs" in uccharan.LANGUAGES
+    assert uccharan.phonemize("Добар дан", lang="bs") == "dˈobɑr dˈan"
+    assert uccharan.phonemize("ljepota", lang="bosnian", improved=True) == "ʎepˈota"
+    assert uccharan.normalize("Имам 5 KM.", "bs").text == "Имам пет марака."

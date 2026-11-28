@@ -1,0 +1,39 @@
+# Bosnian: improved-mode gold set, test split. Written by hand before any work
+# on the language was measured on it; split fixed when written. Test rows are
+# scored once per change of the language and never used to adjust rules.
+# Sources (standard descriptions; no phonemizer): Kordić (2006),
+#   Serbo-Croatian; Wikipedia, "Bosnian language" and "Help:IPA/Serbo-Croatian";
+#   Jahić, Rječnik bosanskoga jezika (2010) for the place of the accent.
+# Notation: improved mode. Vowels a e i o u unreduced; h is x; r̩ is
+# syllabic r; ŋ before k and g; regressive voicing inside a word; long
+# vowels and pitch accents are not marked, only the place of the stress.
+# check=ipa: segments must equal one expected form after notational
+# normalisation (stress marks, tie bars, non-syllabic and syllabic marks
+# removed); the primary stress must fall on the same vowel. Alternatives are
+# separated by |.
+# id	word	expected
+bs-t01	kahva	ˈkaxva
+bs-t02	ljubav	ˈʎubav
+bs-t03	njegov	ˈɲeɡov
+bs-t04	džamija	dʒaˈmija
+bs-t05	đak	ˈdʑak
+bs-t06	hljeb	ˈxʎeb
+bs-t07	vrt	ˈvr̩t
+bs-t08	Сарајево	ˈsarajevo
+bs-t09	četiri	ˈtʃetiri
+bs-t10	banka	ˈbaŋka
+bs-t11	vrijeme	ˈvrijeme
+bs-t12	čovjek	ˈtʃovjek
+bs-t13	historija	xisˈtorija
+bs-t14	matematika	mateˈmatika
+bs-t15	godina	ˈɡodina
+bs-t16	jezik	ˈjezik
+bs-t17	pitanje	ˈpitaɲe
+bs-t18	crkva	ˈtsr̩kva
+bs-t19	hiljada	ˈxiʎada
+bs-t20	knjiga	ˈkɲiɡa
+bs-t21	Amerika	aˈmerika
+bs-t22	muzika	ˈmuzika
+bs-t23	Mostar	ˈmostar
+bs-t24	ćevapi	ˈtɕevapi
+bs-t25	rečenica	retʃeˈnitsa

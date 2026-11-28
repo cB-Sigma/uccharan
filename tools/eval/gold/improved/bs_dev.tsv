@@ -1,0 +1,28 @@
+# Bosnian: improved-mode gold set, dev split (rules may be adjusted on it).
+# Written by hand with the test split; split fixed then.
+# Sources (standard descriptions; no phonemizer): Kordić (2006),
+#   Serbo-Croatian; Wikipedia, "Bosnian language" and "Help:IPA/Serbo-Croatian";
+#   Jahić, Rječnik bosanskoga jezika (2010) for the place of the accent.
+# Notation: improved mode. Vowels a e i o u unreduced; h is x; r̩ is
+# syllabic r; ŋ before k and g; regressive voicing inside a word; long
+# vowels and pitch accents are not marked, only the place of the stress.
+# check=ipa: segments must equal one expected form after notational
+# normalisation (stress marks, tie bars, non-syllabic and syllabic marks
+# removed); the primary stress must fall on the same vowel. Alternatives are
+# separated by |.
+# id	word	expected
+bs-d01	ljudi	ˈʎudi
+bs-d02	hvala	ˈxvala
+bs-d03	prst	ˈpr̩st
+bs-d04	Bosna	ˈbosna
+bs-d05	politika	poˈlitika
+bs-d06	kultura	kulˈtura
+bs-d07	ljepota	ʎeˈpota
+bs-d08	razumijem	raˈzumijem
+bs-d09	Evropa	evˈropa
+bs-d10	ponedjeljak	poneˈdjeʎak
+bs-d11	univerzitet	univerˈzitet
+bs-d12	gospodin	ɡosˈpodin
+bs-d13	izvinite	izˈvinite
+bs-d14	milion	miˈlion
+bs-d15	Rusija	ˈrusija

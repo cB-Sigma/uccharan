@@ -61,6 +61,7 @@ pub fn ordinal_rules_for(tag: &str) -> Option<&'static str> {
         "ro" => include_str!("../lang/numbers/ord-ro.txt"),
         "sr" => SR,
         "hr" => HR,
+        "bs" => BS,
         "sv" => include_str!("../lang/numbers/ord-sv.txt"),
         "tr" => include_str!("../lang/numbers/ord-tr.txt"),
         _ => return None,
@@ -71,12 +72,14 @@ pub fn ordinal_rules_for(tag: &str) -> Option<&'static str> {
 /// is both the ordinal file and the number rule file).
 const SR: &str = include_str!("../lang/numbers/ord-sr.txt");
 const HR: &str = include_str!("../lang/numbers/ord-hr.txt");
+const BS: &str = include_str!("../lang/numbers/ord-bs.txt");
 
 /// The rule file of a language, when it has one.
 pub fn rules_for(tag: &str) -> Option<&'static str> {
     Some(match tag {
         "sr" => SR,
         "hr" => HR,
+        "bs" => BS,
         "bn" => include_str!("../lang/numbers/bn.txt"),
         "fa" => include_str!("../lang/numbers/fa.txt"),
         "gu" => include_str!("../lang/numbers/gu.txt"),

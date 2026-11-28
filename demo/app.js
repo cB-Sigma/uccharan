@@ -78,6 +78,7 @@ const GROUPS = [
     ["ru", "Russian · Русский", ["Здравствуйте! Встреча 5 мая в 12:30, т. е. через неделю.", "Я пять лет жил в Москве."]],
     ["sr", "Serbian · Српски / Srpski", ["Тврђава је изграђена 1610. године, а улазница кошта 500 дин.", "Sastanak je 21. maja 2024. u 10:30, cena je 50 KM."]],
     ["hr", "Croatian · Hrvatski", ["Sastanak je 5. svibnja 2024. u 10:30, ulaznica košta 50 kn.", "Vrijeme je lijepo, idemo u grad."]],
+    ["bs", "Bosnian · Bosanski", ["Sastanak je 5. maja 2024. u 10:30, karta košta 20 KM.", "Ćevapi u Sarajevu su najbolji."]],
     ["fi", "Finnish · Suomi", ["Hyvää huomenta, mitä kuuluu?"]],
     ["ca", "Catalan · Català", ["Bon dia, com estàs?"]],
     ["lv", "Latvian · Latviešu", ["Labdien! 2024. gada 15. martā biļete maksāja 12,50 €, vilciens atiet plkst. 10.30."]],

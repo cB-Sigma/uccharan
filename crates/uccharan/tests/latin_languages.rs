@@ -998,3 +998,27 @@ fn croatian() {
         assert_eq!(got, uccharan::profile::nfd(want), "{text}");
     }
 }
+
+#[test]
+fn bosnian() {
+    // Serbian's rules with the Croatian voice's habits; both alphabets.
+    check(
+        Lang::Bs,
+        &[
+            ("Добар дан", "dˈobɑr dˈan"),
+            ("Dobar dan", "dˈobɑr dˈan"),
+            ("šta radiš", "ʃtæ ɾˈadɪʃ"),
+        ],
+    );
+    let p = Phonemizer::new();
+    let mut opt = Options::new(Lang::Bs);
+    opt.mode = uccharan::Mode::Improved;
+    for (text, want) in [
+        ("Сарајево", "sˈarajevo"),
+        ("ljepota", "ʎepˈota"),
+        ("Evropa", "evrˈopa"),
+    ] {
+        let got = uccharan::profile::nfd(&p.phonemize(text, &opt));
+        assert_eq!(got, uccharan::profile::nfd(want), "{text}");
+    }
+}

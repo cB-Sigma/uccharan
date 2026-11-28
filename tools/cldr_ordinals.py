@@ -14,9 +14,10 @@ not read. Norwegian Bokmål reads ``no.xml``, Serbian ``sr_Latn.xml`` (the
 language file reads the Latin spelling). A language in ``HEADER`` also gets
 the words for the decimal sign, the minus sign and the percent sign, so that
 the file serves as its number rule file too (``number-rules = yes``).
-Bosnian: CLDR's ``bs.xml`` has cardinals only, so its ordinal sets are
-Croatian's (``hr.xml``) with the Bosnian scale words (hiljada for tisuća,
-milion for milijun), after its own cardinal sets.
+Bosnian: CLDR's ``bs.xml`` has no ordinals and its cardinals are not
+usable (ekavian dve, jedinica for the feminine one, no plural forms of
+hiljada), so Bosnian's file is Croatian's (``hr.xml``) with the Bosnian
+scale words: hiljada for tisuća, milion for milijun.
 """
 
 from __future__ import annotations
@@ -53,20 +54,19 @@ def sets_of(rules: str) -> dict[str, list[str]]:
 
 
 def borrowed() -> dict[str, dict[str, list[str]]]:
-    """Bosnian: the Croatian ordinal sets with the Bosnian scale words."""
+    """Bosnian: the Croatian rule sets with the Bosnian scale words."""
     with urllib.request.urlopen(URL.format("hr"), timeout=60) as r:
         xml = r.read().decode("utf-8")
     hr = sets_of(re.search(r"<rbnfRules><!\[CDATA\[(.*?)\]\]></rbnfRules>", xml, re.S).group(1))
     swap = (("tisuć", "hiljad"), ("milijun", "milion"), ("bilijun", "bilion"))
     out: dict[str, list[str]] = {}
     for name, lines in hr.items():
-        if "ordinal" in name or name in ("%%prefixconjoined", "%%cardinal-prefix-tens", "%%cardinal-prefix-hundreds"):
-            new = []
-            for ln in lines:
-                for a, b in swap:
-                    ln = ln.replace(a, b)
-                new.append(ln)
-            out[name] = new
+        new = []
+        for ln in lines:
+            for a, b in swap:
+                ln = ln.replace(a, b)
+            new.append(ln)
+        out[name] = new
     return out
 
 
@@ -82,9 +82,9 @@ def main() -> int:
             xml = r.read().decode("utf-8")
         rules = re.search(r"<rbnfRules><!\[CDATA\[(.*?)\]\]></rbnfRules>", xml, re.S).group(1)
         sets = sets_of(rules)
-        for name, lines in BORROW.get(lang, {}).items():
-            # Rule sets the language's own file lacks (Bosnian ordinals).
-            sets.setdefault(name, lines)
+        if lang in BORROW:
+            # Bosnian: Croatian's rule sets with the Bosnian scale words.
+            sets = BORROW[lang]
         want = ["%" + n for n in names.split(",")]
         keep: list[str] = []
         todo = list(want)
@@ -97,7 +97,7 @@ def main() -> int:
                 todo.extend(re.findall(r"(%%?[\w-]+)", line.split(":", 1)[-1]))
         out = [
             f"# Ordinal number words of '{lang}': rule sets from Unicode CLDR",
-            f"# common/rbnf/{FILE.get(lang, lang)}.xml (Unicode License v3, see NOTICE), written out by",
+            f"# common/rbnf/{'hr.xml with the Bosnian scale words' if lang in BORROW else FILE.get(lang, lang) + '.xml'} (Unicode License v3, see NOTICE), written out by",
             "# tools/cldr_ordinals.py.",
         ]
         if lang in HEADER:

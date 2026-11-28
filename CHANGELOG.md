@@ -7,6 +7,15 @@ All notable changes are listed here. The format follows
 
 ### Added
 
+- **Bosnian** (`bs`, also `bos`, `bs-ba`, `bs-latn`, `bs-cyrl`, `bosnian`; espeak voice `bs`; no
+  open voice is known to be trained on it), in Latin or Cyrillic script, on Serbian's rules with
+  its own (`lang/bs.lang`): the reference voice's habits (as its Croatian voice, with šta
+  unstressed and hiljada), the ijekavian stress list, `KM`/`BAM`, month names. Numbers by
+  CLDR's Croatian rules with hiljada and milion (`lang/numbers/ord-bs.txt`; CLDR's Bosnian file
+  has no ordinals and unusable cardinals). Held-out Tatoeba (856 sentences) against espeak-ng
+  1.52.0: PER 0.13 % (98.6 % identical); improved-mode gold set 23/25 test words; normaliser rows
+  9/9 held-out; 1.5× espeak-ng's speed. Python, WebAssembly, C and the demo take the new tag;
+  the WebAssembly core grows by 26 KB to 2,614,451 bytes.
 - **Croatian** (`hr`, also `hrv`, `hr-hr`, `croatian`; espeak voice `hr`; no open voice is known
   to be trained on it), on Serbian's rules (`lang/sh.lang`) with its own (`lang/hr.lang`): the
   reference voice's tap ɾ and æ in compatible mode, ijekavian forms of the stress list, CLDR's

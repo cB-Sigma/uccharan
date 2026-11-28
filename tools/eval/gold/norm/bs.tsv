@@ -1,0 +1,22 @@
+# Bosnian (Latin and Cyrillic): written by hand before the Bosnian normaliser
+# was measured; split fixed then. Defaults: CLDR's Bosnian cardinals
+# (spellout-numbering), ordinals with a full stop (Croatian's CLDR ordinal
+# rules with hiljada and milion), dates with the month in the genitive, the
+# currency word agreeing with the amount, Cyrillic words for a Cyrillic text.
+# split	class	input	expected	options
+dev	cardinal	5	pet
+heldout	cardinal	21	dvadeset jedan || dvadeset i jedan
+dev	cardinal	2000	dvije hiljade
+heldout	cardinal	3456	tri hiljade četiristo pedeset šest || tri hiljade četiristo pedeset i šest
+dev	ordinal	5. maja	peti maja
+heldout	ordinal	3. razred	treći razred
+dev	decimal	3,5	tri zarez pet
+heldout	decimal	12,75	dvanaest zarez sedamdeset pet || dvanaest zarez sedamdeset i pet
+dev	money	50 KM	pedeset maraka
+heldout	money	2 KM	dvije marke
+heldout	money	21 KM	dvadeset jedna marka || dvadeset i jedna marka
+dev	date	12.5.2024.	dvanaesti maja dvije hiljade dvadeset četvrte || dvanaesti maja dvije hiljade dvadeset i četvrte
+heldout	time	21:45	dvadeset jedan četrdeset pet || dvadeset i jedan četrdeset i pet
+dev	percent	5%	pet posto
+heldout	abbreviation	npr.	na primjer
+heldout	plain	Имам 5 KM	Имам пет марака

@@ -233,6 +233,11 @@ Number spans carry `value` (the digits read).
   with the month in the genitive (`12.5.2024.` dvanaesti svibnja dvije tisuće dvadeset četvrte),
   `€`, `kn`, `HRK` and `KM` agreeing with the amount (dvije kune, pedeset kuna), clock times,
   decimals, `%` as posto, abbreviations. Gold set: `tools/eval/gold/norm/hr.tsv`.
+- **Bosnian** (bs): Croatian's CLDR rules with hiljada and milion (dvije hiljade, dvadeset i jedna
+  marka), ordinals, dates with the month in the genitive (`5. maja` peti maja), `KM` and `BAM`
+  agreeing with the amount, clock times, abbreviations in both alphabets; a Cyrillic text gets its
+  words in Cyrillic, as Serbian does (`Имам 5 KM.` Имам пет марака.). Gold set:
+  `tools/eval/gold/norm/bs.tsv`.
 - **Other Indian languages** (bn, mr, ne, gu, pa, or, te, kn, ta, ml, as, kok, si, sd, ur): numbers in
   any of the Indic digit blocks or ASCII, with the language's number words, `%` and `₹`. Dates,
   times and phone numbers are read part by part. For bn, gu, kn, ml, mr, ne, or, pa, ta, te and ur the number words are the standard written

@@ -277,3 +277,10 @@ test("Croatian: both modes and the normaliser", async () => {
   assert.equal(await uccharan.phonemize("ljepota", { lang: "croatian", improved: true }), "ʎepˈota");
   assert.equal((await uccharan.normalize("2 kn", { lang: "hr" })).text, "dvije kune");
 });
+
+test("Bosnian: both alphabets and the normaliser", async () => {
+  assert.ok(uccharan.LANGUAGES.includes("bs"));
+  assert.equal(await uccharan.phonemize("Добар дан", { lang: "bs" }), "dˈobɑr dˈan");
+  assert.equal(await uccharan.phonemize("ljepota", { lang: "bosnian", improved: true }), "ʎepˈota");
+  assert.equal((await uccharan.normalize("Имам 5 KM.", { lang: "bs" })).text, "Имам пет марака.");
+});

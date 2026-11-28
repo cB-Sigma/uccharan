@@ -262,6 +262,9 @@ languages! {
     Sr "sr" ["srp", "sr-rs", "sr-latn", "sr-cyrl", "sr-latn-rs", "sr-cyrl-rs", "sr-me", "serbian"] Latin, Some(concat!(include_str!("../lang/sh.lang"), "\n", include_str!("../lang/sr.lang")));
     /// Croatian (espeak voice `hr`; Serbian's rules with its own, see [`sh`]).
     Hr "hr" ["hrv", "hr-hr", "croatian"] Latin, Some(concat!(include_str!("../lang/sh.lang"), "\n", include_str!("../lang/hr.lang")));
+    /// Bosnian in Latin or Cyrillic script (espeak voice `bs`; Serbian's
+    /// rules with its own, see [`sh`]).
+    Bs "bs" ["bos", "bs-ba", "bs-latn", "bs-cyrl", "bosnian"] Latin, Some(concat!(include_str!("../lang/sh.lang"), "\n", include_str!("../lang/bs.lang")));
 }
 
 impl Lang {
@@ -308,7 +311,7 @@ impl Lang {
     /// Serbian, Croatian and Bosnian: one set of rules (`lang/sh.lang`),
     /// Cyrillic read as the Latin spelling (see [`sh`]).
     pub fn serbo_croatian(self) -> bool {
-        matches!(self, Lang::Sr | Lang::Hr)
+        matches!(self, Lang::Sr | Lang::Hr | Lang::Bs)
     }
 
     /// Languages typed in Latin letters with the habits of romanised Hindi:

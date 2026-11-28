@@ -760,3 +760,17 @@ fn croatian_numbers_money_dates() {
         assert_eq!(norm(Lang::Hr, t), want, "{t}");
     }
 }
+
+#[test]
+fn bosnian_numbers_money_dates() {
+    for (t, want) in [
+        ("21 KM", "dvadeset i jedna marka"),
+        ("2 KM", "dvije marke"),
+        ("2000", "dvije hiljade"),
+        ("5. maja 2024.", "peti maja dvije hiljade dvadeset četvrte."),
+        ("Имам 5 KM.", "Имам пет марака."),
+        ("npr. ovo", "na primjer ovo"),
+    ] {
+        assert_eq!(norm(Lang::Bs, t), want, "{t}");
+    }
+}
