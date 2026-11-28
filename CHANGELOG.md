@@ -5,6 +5,21 @@ All notable changes are listed here. The format follows
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-11-28
+
+Adds 29 languages and one variety (30 new tags; 73 languages in all): Greek `el`, Persian `fa`,
+Indonesian `id`, Malay `ms`, Swahili `sw`, Arabic `ar`, Vietnamese `vi` and its Southern variety
+`vi-vn-x-south`, Russian `ru`, Ukrainian `uk`, Korean `ko`, Mandarin `cmn`, Cantonese `yue`, Hebrew
+`he`, Tagalog `tl`, Thai `th`, Japanese `ja`, Serbian `sr`, Croatian `hr`, Bosnian `bs`, Slovak
+`sk`, Slovenian `sl`, Latvian `lv`, Lithuanian `lt`, Estonian `et`, Icelandic `is`, Georgian `ka`,
+Kazakh `kk`, Welsh `cy` and Luxembourgish `lb`, each with numbers and a normaliser. Engine changes:
+front ends of their own for Arabic, Hebrew, Thai, Japanese (dictionary lattice), Mandarin and
+Cantonese (segmentation dictionaries in new word-table packs), Korean and Persian; the Greek script
+in the rule engine and Cyrillic readers; optional CC BY-SA stress packs for Russian and Ukrainian;
+a pure-Rust model-pack engine (cargo feature `models`) with no model pack published; new
+language-file directives; a smaller WebAssembly core (opt-level "s"). `DATA_LICENSES.md` now names
+the files built from espeak-ng's output.
+
 ### Added
 
 - **Icelandic** (`is`, also `is-is`, `isl`, `ice`, `icelandic`; espeak voice `is`, as the Piper
@@ -161,26 +176,6 @@ All notable changes are listed here. The format follows
   WebAssembly core grows by 27 KB to 2,588,407 bytes. The tap and æ live in `hr.lang`; two clause
   rules joined `sh.lang` (the preposition s stays voiceless, st voices before ž; Serbian's
   held-out PER is unchanged at 0.09 %).
-- **Serbian** (`sr`, also `srp`, `sr-rs`, `sr-latn`, `sr-cyrl`, `sr-latn-rs`, `sr-cyrl-rs`, `sr-me`,
-  `serbian`; espeak voice `sr`, as the Piper `sr_RS` voice uses), in Cyrillic or Latin script:
-  Cyrillic is read as its Latin spelling (`src/sh.rs`), and normalise-only mode writes the words it
-  makes for a Cyrillic text in Cyrillic. Rules in `lang/sh.lang` (to be shared with Croatian and
-  Bosnian) and `lang/sr.lang`, written from descriptions of the standard language: ʎ ɲ dʒ dʑ tɕ,
-  voicing inside words and across words, the velar nasal; improved mode with initial stress, the
-  stress of loanword endings (-ija, -ika, -ički, -ura, -ista), a list of about 50 common words
-  stressed later, syllabic r̩, x for h and unstressed clitics; compatible mode with the reference
-  voice's reduced vowels, open a before r and j, secondary stress and verb forms. Numbers by
-  CLDR's Serbian rules (`lang/numbers/ord-sr.txt`), ordinals with a full stop, dates, clock times,
-  `RSD`, `din.` and `KM` before or after the amount, agreeing currency words, abbreviations in
-  both alphabets. Held-out Tatoeba (2,000 sentences) against espeak-ng 1.52.0: PER 0.09 % (98.9 %
-  identical); improved-mode gold set 44/46 test words; normaliser rows 13/15 held-out; 1.5×
-  espeak-ng's speed. Python, WebAssembly, C and the demo take the new tag; the WebAssembly core
-  grows by 37 KB (2,561,229 bytes with Latvian).
-- A currency code (`currency-code`) is also read after its amount ("100 din.", "50 KM"), and
-  `currency-rules` takes a code as well as a sign.
-- Improved mode reads a number at the end of a sentence after one of the language's ordinal
-  context words as an ordinal, the full stop ending the sentence too ("maja 2024.", German
-  "am 3.").
 - **Georgian** (`ka`, also `ka-ge`, `kat`, `geo`, `georgian`; espeak voice `ka`, as the Piper voice
   `ka_GE-natia-medium`). The alphabetic engine reads the new script `Georgian` (Mkhedruli, Mtavruli
   capitals as Mkhedruli, Asomtavruli and Nuskhuri). Letter rules written from descriptions of the
