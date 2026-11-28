@@ -1,0 +1,36 @@
+# Estonian: written by hand before the Estonian normaliser was written; split fixed then.
+# Cardinals in the written forms (sada, tuhat; kakskümmend üks); ordinals with a full stop,
+# in the case of the word after them; dates in the order d. MMMM y.
+# split	class	input	expected	options
+dev	cardinal	25	kakskümmend viis	
+heldout	cardinal	11	üksteist	
+dev	cardinal	100	sada	
+heldout	cardinal	101	sada üks	
+dev	cardinal	200	kakssada	
+heldout	cardinal	1000	tuhat	
+dev	cardinal	2024	kaks tuhat kakskümmend neli	
+heldout	cardinal	1 500	tuhat viissada || üks tuhat viissada	
+dev	cardinal	1 000 000	üks miljon || miljon	
+heldout	cardinal	3000000	kolm miljonit	
+dev	ordinal	3. mai	kolmas mai	
+heldout	ordinal	21. sajand	kahekümne esimene sajand	
+dev	year	2024. aastal	kahe tuhande kahekümne neljandal aastal	
+heldout	year	1991. aasta	tuhande üheksasaja üheksakümne esimese aasta	
+dev	date	15.03.2024	viieteistkümnes märts kaks tuhat kakskümmend neli	
+heldout	date	24.02.1918	kahekümne neljas veebruar tuhat üheksasada kaheksateist	
+dev	decimal	3,5	kolm koma viis	
+heldout	decimal	0,25	null koma kakskümmend viis	
+dev	percent	15%	viisteist protsenti	
+heldout	percent	2,5%	kaks koma viis protsenti	
+dev	money	5 €	viis eurot	
+heldout	money	1 €	üks euro	
+dev	money	10 $	kümme dollarit	
+heldout	money	2,50 €	kaks eurot ja viiskümmend senti || kaks koma viiskümmend eurot	
+dev	time	10:30	kümme kolmkümmend	
+heldout	time	kell 9.15	kell üheksa viisteist	
+dev	abbreviation	nt	näiteks	
+heldout	abbreviation	jne	ja nii edasi	
+dev	abbreviation	jt	ja teised	
+heldout	abbreviation	s.t	see tähendab	
+dev	measure	5 km	viis kilomeetrit	
+heldout	measure	2 kg	kaks kilogrammi	

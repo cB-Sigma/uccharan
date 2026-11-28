@@ -1200,3 +1200,34 @@ fn slovenian() {
         assert_eq!(got, uccharan::profile::nfd(want), "{text}");
     }
 }
+
+#[test]
+fn estonian() {
+    // Initial stress, õ ä ö ü, the reference voice's quantity marks (an
+    // overlong monosyllable, a long stop after a long vowel or diphthong,
+    // the lax vowel of a Q1 word's second syllable), its ^ and secondary
+    // stress, and its numbers.
+    check(
+        Lang::Et,
+        &[
+            ("tere", "tˈerɛ"),
+            ("õun", "ˈɵun"),
+            ("käsi", "kˈæs^ɪ"),
+            ("kasutada", "kˈasʊtˌada"),
+            ("saab", "sˈaaːb"),
+            ("näiteks", "nˈæitːeks"),
+            ("21", "kˈaks kˌymmendˈykːs"),
+            ("101", "sˌadɑ ˈykːs"),
+        ],
+    );
+    let p = Phonemizer::new();
+    let mut o = Options::new(Lang::Et);
+    o.mode = uccharan::Mode::Improved;
+    for (text, want) in [("kool", "kˈoːːl"), ("saata", "sˈaːtːa"), ("käsi", "kˈæsi")] {
+        assert_eq!(
+            uccharan::profile::nfd(&p.phonemize(text, &o)),
+            uccharan::profile::nfd(want),
+            "{text}"
+        );
+    }
+}

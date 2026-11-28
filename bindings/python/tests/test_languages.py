@@ -310,3 +310,12 @@ def test_slovenian():
     assert uccharan.phonemize("volk", lang="sl") == "ʋˈoːwk"
     assert uccharan.phonemize("otrok", lang="slovenian", improved=True) == "ɔtrˈɔːk"
     assert uccharan.normalize("2 €", "sl").text == "dva evra"
+
+
+def test_estonian():
+    # Quantity marks, õ, ordinals in their case, euro after the amount.
+    assert "et" in uccharan.LANGUAGES
+    assert uccharan.phonemize("saab", lang="et") == "sˈaaːb"
+    assert uccharan.phonemize("kool", lang="estonian", improved=True) == "kˈoːːl"
+    assert uccharan.normalize("2024. aastal", "et").text == "kahe tuhande kahekümne neljandal aastal"
+    assert uccharan.normalize("5 €", "et").text == "viis eurot"

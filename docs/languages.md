@@ -1,6 +1,6 @@
 # Languages
 
-uccharan phonemises 67 language tags. English (US and British) and Hindi have hand-built front
+uccharan phonemises 70 language tags. English (US and British) and Hindi have hand-built front
 ends with their own lexicons, and Arabic, Hebrew, Korean, Mandarin, Cantonese and Thai have their own readers; the others run on two shared engines, one for Brahmic and
 Perso-Arabic scripts and one for alphabets (Latin-script languages, Greek, Russian and Kazakh
 in Cyrillic, and Georgian), each driven by a short language file of letters, rewrite rules, exceptions and number
@@ -79,6 +79,7 @@ Runs on that machine differ by about ±10 %.
 | Swahili | `sw` | `sw` ♢ | FLORES-200, 1,012 sentences | 0.79 % | 0.34 % | 2.0× ♢ | Piper `sw_CD` (1) |
 | Latvian | `lv` | `lv` | FLORES-200, 1,012 sentences | 1.98 % | 1.43 % | 3.7× | Piper `lv_LV` (aivars) |
 | Lithuanian | `lt` | `lt` | FLORES-200, 1,012 sentences | 1.12 % | 0.98 % | 1.8× | none in bolo; Piper `lt_LT` (ingute, reginute1) use Piper's own Lithuanian phonemiser, not espeak-ng |
+| Estonian | `et` | `et` | FLORES-200, 1,012 sentences | 5.09 % | 4.94 % | 1.8× | Piper `et_EE` (news, 4 speakers) |
 | Georgian (Mkhedruli) | `ka` | `ka` ⊕ | Tatoeba, 2,000 sentences; FLORES-200, 1,012 sentences | 0.13 %; 0.41 % | 0.14 %; 0.24 % | 1.5× ⊕ | Piper `ka_GE` (natia) |
 | Kazakh (Cyrillic) | `kk` | `kk` ⊕ | Tatoeba, 2,000 sentences; FLORES-200, 1,012 sentences | 0.25 %; 0.39 % | 0.25 %; 0.30 % | 1.3× ⊕ | Piper `kk_KZ` (issai, iseke, raya) |
 | Arabic (Modern Standard), fully marked text | `ar` | `ar` ✧ | ClArTTS, 1,000 sentences | 0.49 % | 0.49 % | 2.6× ✧ | Piper `ar_JO` (kareem, 2) |
@@ -991,6 +992,34 @@ above and the reference's English words). Improved mode: 30 of 30 hand-written t
 reference 29 of 30). Normalise-only mode: 15 of 17 held-out rows of `tools/eval/gold/norm/sw.tsv`
 (*Sh. 200*, whose full stop ends the sentence before the amount, and *-5*, which the compatible
 normalise-only reading leaves without its minus).
+
+**Estonian** (`et`, also `et-ee`, `est`, `ekk`, `estonian`; espeak voice `et`, as the Piper voice
+`et_EE-news-medium` was trained) is read by letter rules (`crates/uccharan/lang/et.lang`, written
+from the Wikipedia pages "Estonian phonology", "Estonian orthography" and "Help:IPA/Estonian", Erelt
+(ed.) 2003 and Asu and Teras 2009; not from espeak-ng): stress on the first syllable, õ ä ö ü as ɵ
+æ ø y (ɵ as the voices write õ), double letters long. Estonian has three quantity degrees; the
+spelling tells short from long and overlong but not long from overlong, and the voices know only
+the reference's marks for them, so both modes write those: an overlong vowel in a stressed
+monosyllable before a lenis consonant (*saab* sˈaaːb, improved mode sˈaːːb), a long single p t k
+after a long vowel or a diphthong (*näiteks* nˈæitːeks, *saata*), and in compatible mode the lax
+vowel the reference writes for the half-long second syllable of a Q1 word (*oma* ˈomɑ, *nagu*
+nˈaɡʊ). Compatible mode also keeps the reference's ^ on s t d at the start of the second syllable
+before i (*käsi* kˈæs^ɪ), its palatal l and n there (*kuni* kˈuɲɪ), its secondary stress (on the
+syllable before -da, -ta, -ne and -takse in long words, on the third syllable unless the word ends
+in a short closed syllable, on a first syllable au or eu before a stressed loanword vowel:
+*kasutada* kˈasʊtˌada, *euroopa* ˌeurˈoːpːa), loanword stress on a long vowel after a short first
+syllable (*ameerika* amˈeːrika) and its numbers (*kaks kümmend* with the unit joined, *kakssada*,
+*tuhat* unstressed after its count). Improved mode writes the second-syllable vowels plainly and
+leaves out the ^ and the palatal l and n, which the standard descriptions do not give these words.
+Numbers in improved and normalise-only mode by the CLDR rules (*sada*, *tuhat* for one hundred and
+one thousand), ordinals written for uccharan (CLDR has none) with a full stop (*3. mai* kolmas mai)
+and in the case of *aastal*, *aasta* (*2024. aastal* kahe tuhande kahekümne neljandal aastal),
+dates in CLDR's order, the euro, dollar, pound and yen after the amount (*1 €* üks euro, *5 €* viis
+eurot). Held-out FLORES-200: PER 5.09 % (2.65 % without stress), above the other European
+languages: more than half of the errors are the reference's secondary stress, placed by its own
+word list in ways the rules above only approach, the rest mostly its palatal marks and quantity
+marks on words outside the rules. Improved mode: 27 of 30 hand-written test words (the reference
+13 of 30).
 
 **Lithuanian** (`lt`, also `lt-lt`, `lit`, `lithuanian`; espeak voice `lt`) is read by letter rules
 (`crates/uccharan/lang/lt.lang`, written from the Wikipedia pages "Lithuanian phonology",

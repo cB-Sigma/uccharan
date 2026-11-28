@@ -1,0 +1,243 @@
+{
+ "language": "et",
+ "reference": "espeak-ng 1.52.0 voice et (library API)",
+ "set": "heldout",
+ "sentence_level": {
+  "sentences": 1012,
+  "reference_symbols": 155919,
+  "per": 0.05093670431441966,
+  "per_without_stress": 0.0265117686567715,
+  "exact_sentence": 0.040513833992094864,
+  "exact_sentence_without_stress": 0.15316205533596838,
+  "piper_shape_per": 0.05034168996131931,
+  "piper_shape_exact_sentence": 0.040513833992094864,
+  "word_count_mismatch_sentences": 192,
+  "errors_by_class": {
+   "stress": {
+    "count": 4328,
+    "share": 0.5449508939813649,
+    "per_contribution": 0.027758002552607443
+   },
+   "consonant": {
+    "count": 1808,
+    "share": 0.2276504658776127,
+    "per_contribution": 0.011595764467447842
+   },
+   "vowel": {
+    "count": 974,
+    "share": 0.12263913371946612,
+    "per_contribution": 0.006246833291645021
+   },
+   "length": {
+    "count": 454,
+    "share": 0.057164442205993454,
+    "per_contribution": 0.0029117682899454204
+   },
+   "other": {
+    "count": 309,
+    "share": 0.03890707630319819,
+    "per_contribution": 0.0019817982413945705
+   },
+   "word-boundary": {
+    "count": 69,
+    "share": 0.008687987912364643,
+    "per_contribution": 0.00044253747137937006
+   }
+  },
+  "top_confusions": [
+   {
+    "edit": "ˌ→∅",
+    "count": 1057
+   },
+   {
+    "edit": "ˌ→ˈ",
+    "count": 924
+   },
+   {
+    "edit": "∅→ˌ",
+    "count": 726
+   },
+   {
+    "edit": "ˈ→ˌ",
+    "count": 534
+   },
+   {
+    "edit": "ˈ→∅",
+    "count": 530
+   },
+   {
+    "edit": "ː→∅",
+    "count": 451
+   },
+   {
+    "edit": "^→∅",
+    "count": 275
+   },
+   {
+    "edit": "i→∅",
+    "count": 190
+   },
+   {
+    "edit": "ɲ→n",
+    "count": 151
+   },
+   {
+    "edit": "∅→t",
+    "count": 126
+   },
+   {
+    "edit": "ʎ→l",
+    "count": 122
+   },
+   {
+    "edit": "i→ɪ",
+    "count": 121
+   },
+   {
+    "edit": "k→s",
+    "count": 118
+   },
+   {
+    "edit": "p→b",
+    "count": 109
+   },
+   {
+    "edit": "e→ɛ",
+    "count": 109
+   },
+   {
+    "edit": "u→ʊ",
+    "count": 103
+   },
+   {
+    "edit": "ː→o",
+    "count": 100
+   },
+   {
+    "edit": "a→∅",
+    "count": 90
+   },
+   {
+    "edit": "j→∅",
+    "count": 87
+   },
+   {
+    "edit": "a→ɑ",
+    "count": 85
+   },
+   {
+    "edit": "k→ɡ",
+    "count": 85
+   },
+   {
+    "edit": "t→d",
+    "count": 77
+   },
+   {
+    "edit": "e→∅",
+    "count": 70
+   },
+   {
+    "edit": "ɔ→o",
+    "count": 65
+   },
+   {
+    "edit": "ˈ→o",
+    "count": 61
+   }
+  ],
+  "word_error_by_class": {
+   "lexicon": {
+    "words": 13266,
+    "wrong": 2715,
+    "rate": 0.20465852555404795
+   }
+  },
+  "by_subset": {
+   "with-digits": {
+    "sentences": 198,
+    "per": 0.05593834254745499,
+    "exact_sentence": 0.020202020202020204
+   },
+   "no-digits": {
+    "sentences": 814,
+    "per": 0.049395973154362414,
+    "exact_sentence": 0.045454545454545456
+   }
+  },
+  "examples_of_disagreement": [
+   {
+    "id": "flores-devtest-185",
+    "text": "Prantsusmaa on Euroopa Liidu seitsmes riik, kellel viirusega probleeme on; Prantsusmaa järgneb Austriale, Saksamaale, Sloveeniale, Bulgaariale, Kreekale ja Itaaliale.",
+    "reference": "prˌantsusmˈaː on ˌeurˈoːpːa lˈiːdu sˈeitsmes rˈiːk kˈellel vˈiːrusˌeɡa problˈeːme on prˌantsusmˈaː jˈærɡneb ˈaustrˌiale sˌaksamˈaːle slovˈeːniˌale pulɡˈaːriˌale krˈeːkːale ja itˈaːliˌale",
+    "uccharan": "prˈantsusmaː on ˌeurˈoːpːa lˈiːdu sˈeitsmes rˈiːk kˈellel vˈiːrusˌeɡa problˈeːme on prˈantsusmaː jˈærɡneb ˈaustriale sˈaksamˌaːle slovˈeːniale bulɡˈaːriale krˈeːkːale ja itˈaːliale"
+   },
+   {
+    "id": "flores-devtest-536",
+    "text": "Teised biorütmil põhinevad valikud hõlmavad  rohket vedeliku joomist (eriti vett või tuntud diureetikumi teed) enne magamaminekut, et sundida end urineerimiseks üles ärkama.",
+    "reference": "tˈeised pˈiorˌytːmil pˈɵhɪnevad vˈaʎɪkud hˈɵlmavad rˈohket vˈedɛlˌiku jˈoːmist ˈerɪti vˈeit^ː vˌɵiː tˈuntud dˌiurˈeːtːikˌumi tˈeeːd ˈenne mˈaɡɑmˌaminekut ˈet sˈuɲdida ˈend ˌurɪnˈeːrimiseks ˈylɛs ˈærkːama",
+    "uccharan": "tˈeised bˈiorytmil pˈɵhɪnevad vˈaʎɪkud hˈɵlmavad rˈohket vˈedɛlˌiku jˈoːmist ˈerɪti vˈetː vˌɵiː tˈuntud dˈiureːtːˌikumi tˈeeːd ˈenne mˈaɡɑmˌaminekut ˈet sˈuɲdida ˈend ˈurɪnˌeːrimiseks ˈylɛs ˈærkama"
+   },
+   {
+    "id": "flores-devtest-787",
+    "text": "Soolavee krokodillid ei ela täielikult ookeanis, nende peamine elupaik on Rockhamptonist põhjas olevates jõesuudmetes.",
+    "reference": "sˈoːlavˈeː krˈokodˌillid ˌeiː ˈelɑ tˈæijelikult ˈoːkːeanis nˌende pˈeamˌine ˈelʊpaik on rˈokkhamptonist pˈɵhjas ˈolɛvates jˌɵesˈuːdmetes",
+    "uccharan": "sˈoːlaveː krˈokodillid ˌeiː ˈelɑ tˈæielikult ˈoːkːeanis nˌende pˈeamine ˈelʊpaik on rˈotskhamptonist pˈɵhjas ˈolɛvates jˈɵesuːdmetes"
+   },
+   {
+    "id": "flores-devtest-626",
+    "text": "Amazon on ka kõige laiem jõgi maakeral, mis on kohati kuue miili laiune.",
+    "reference": "ˈamɑzon oŋ kˈa kˈɵiɡe lˈaijem jˈɵɡɪ mˈaːkːeral mis oŋ kˈohɑti kˈuːwe mˈiːʎi lˈaijˌune",
+    "uccharan": "ˈamɑson oŋ kˈa kˈɵiɡe lˈaiem jˈɵɡɪ mˈaːkːeral mis oŋ kˈohɑti kˈuːe mˈiːʎi lˈaiune"
+   },
+   {
+    "id": "flores-devtest-274",
+    "text": "Tema esimene oli slaalom, kus ta sai esimesel käigul kirja tulemuse „Ei lõpetanud“. 36 võistlejat 116-st said selles võistluses sama tulemuse.",
+    "reference": "tˌemɑ ˈes^ɪmˌene ˌoʎɪ slˈaːlom kˈus ta sˈaiː ˈes^ɪmesel kˈæiɡul kˈirja tˈulɛmˌuse ˌeiː lˈɵpetanud kˈolm kˌymmendkˈuuːs vˈɵistlejat sˌadɑ kˈuːsteistsˈeeː tˈæhendab sˈaid sˈelles vˈɵistluses sˈamɑ tˈulɛmˌuse",
+    "uccharan": "tˌemɑ ˈes^ɪmˌene ˌoʎɪ slˈaːlom kˈus ta sˈaiː ˈes^ɪmesel kˈæiɡul kˈirja tˈulɛmˌuse ˌeiː lˈɵpɛtanud kˈolm kˌymmendkˈuuːs vˈɵistlejat sˌadɑ kˈuːsteistˈesstˌeeː sˈaid sˈelles vˈɵistluses sˈamɑ tˈulɛmˌuse"
+   },
+   {
+    "id": "flores-devtest-848",
+    "text": "Mäeharjade tippudelt avanevad hingematvad vaated. Mägironijad kõikjalt maailmast rajavad pidevalt uusi radu selle lõputu potentsiaaliga kaljuseinadel.",
+    "reference": "mˈæehˌarjade tˈipːudelt ˈavɑnevad hˈiŋɡemˌatvad vˈaːtːed mˈæɡɪrˌonijad kˈɵikjalt mˈaːilmast rˈajɑvad pˈidɛvalt ˈuːs^i rˈadʊ sˌelle lˈɵputu pˌotentsiˈaːliɡa kˈaʎjusˌeinadel",
+    "uccharan": "mˈæeharjˌade tˈipːudelt ˈavɑnevad hˈiŋɡematvad vˈaːtːed mˈæɡɪrˌonijad kˈɵikjalt mˈaːilmast rˈajɑvad pˈidɛvalt ˈuːs^i rˈadʊ sˌelle lˈɵpʊtu pˈotɛntsˌiaalˌiɡa kˈaʎjusˌeinadel"
+   },
+   {
+    "id": "flores-devtest-834",
+    "text": "Paljudes Saksa pagaritoodetes on ka mandleid, sarapuupähkleid ja muid pähkleid. Populaarsed koogid sobivad sageli hästi tassikese kange kohvi juurde.",
+    "reference": "pˈaʎjudes sˈaksa pˌaɡɑritˈoːdetes oŋ kˈa mˈandleid sˌarɑpˈuːpːæhkleid ja mˈuid pˈæhkleid pˌopulˈaːrsed kˈoːɡid sˈobɪvad sˈaɡɛli hˈæs^ti tˈas^s^ikˌese kˈaŋɡe kˈohvi jˈuːrde",
+    "uccharan": "pˈaʎjudes sˈaksa pˈaɡɑrˌitoːdetes oŋ kˈa mˈandleid sˈarɑpˌuːpːæhkleid ja mˈuid pˈæhkleid pˈopʊlˌaːrsed kˈoːɡid sˈobɪvad sˈaɡɛli hˈæs^ti tˈassikˌese kˈaŋɡe kˈohvi jˈuːrde"
+   },
+   {
+    "id": "flores-devtest-982",
+    "text": "Kaasajale eelsed observatooriumid on tänapäeval tavaliselt vananenud ja jäävad kasutusse muuseumide või õppepaikadena.",
+    "reference": "kˈaːsajˌale ˈeːlsed ˌobservatˈoːriumid on tˈænɑpˌæeval tˈavɑliselt vˈanɑnenud ja jˈæːvad kˈasʊtˌusse mˈuːseˌumide vˌɵiː ˈɵpːepaˌikːadˌena",
+    "uccharan": "kˈaːsajˌale ˈeːlsed ˈobservˌatoːrˌiumid on tˈænɑpˌæeval tˈavɑliselt vˈanɑnenud ja jˈæːvad kˈasʊtˌusse mˈuːseumˌide vˌɵiː ˈɵpːepˌaikːadˌena"
+   },
+   {
+    "id": "flores-devtest-42",
+    "text": "See võimaldab tagasiulatuvat ühilduvust standarditega 802.11a, 802.11b ja 802.11g, eeldusel, et tugijaamal on kaks raadiot.",
+    "reference": "sˌeeː vˈɵimˌaldab tˈaɡɑsˌiulˌatuvat ˈyhɪlduvust stˈandardˌiteɡa kˈaheksasadɑ kˈakːs punkːt ˈyksteist ˈaaː kˈaheksasadɑ kˈakːs punkːt ˈyksteist bˈeeː ja kˈaheksasadɑ kˈakːs punkːt ˈyksteist ɡˈeeː ˈeːldusel ˈet tˌuɡɪjˈaːmal oŋ kˈaks rˈaːd^iot",
+    "uccharan": "sˌeeː vˈɵimaldab tˈaɡɑsˌiulatuvat ˈyhɪlduvust stˈandardˌiteɡa kˈaheksasadɑ kˈakːs punkːt ˈyksteist ˈa kˈaheksasadɑ kˈakːs punkːt ˈyksteist b ja kˈaheksasadɑ kˈakːs punkːt ˈyksteist ɡ ˈeːldusel ˈet tˈuɡɪjˌaːmal oŋ kˈaks rˈaːd^iot"
+   },
+   {
+    "id": "flores-devtest-666",
+    "text": "Tõelise „nähtamatu meeskonna” (Larson ja LaFasto, 1989, lk 109) olemasolu on ka virtuaalse meeskonna ainulaadne komponent.",
+    "reference": "tˈɵelˌise nˈæhtamˌatu mˈeːskonna lˈarson ja lˈa fˈasto tˌuhɑt ˈyheksasadɑ kˈaheksa kˌymmendˈyheksa ˈellkˌaaː sˌadɑ ˈyheksa ˈolɛmˌasolu oŋ kˈa vˌirtuˈaːlse mˈeːskonna ˌainulˈaːdne kˈomponeɲt",
+    "uccharan": "tˈɵelise nˈæhtamˌatu mˈeːskonna lˈarson ja lˈafɑsto tˌuhɑt ˈyheksasadɑ kˈaheksa kˌymmendˈyheksa ˈellkˌaaː sˌadɑ ˈyheksa ˈolɛmˌasolu oŋ kˈa vˈirtuaˌalse mˈeːskonna ˈainulˌaːdne kˈomponent"
+   },
+   {
+    "id": "flores-devtest-598",
+    "text": "Bioloogiline kell on ise ennast töös hoidev võnkesüsteem, mis jätkab vabalt kulgeva tsüklilisusega isegi väliste mõjurite  puudumisel.",
+    "reference": "pˌiolˈoːɡilˌine kˈell on ˌisɛ ˈennast tˈøøːs hˈoidev vˌɵŋkːesystˈeːm mis jˈætkab vˈabɑlt kˈulɡeva tsˈykːlilˌisusˌeɡa ˈisɛɡi vˈæʎɪste mˈɵjʊrˌite pˈuːdumisel",
+    "uccharan": "bˈioloːɡilˌine kˈell on ˈisɛ ˈennast tˈøøːs hˈoidev vˈɵŋkesˌysteːm mis jˈætkab vˈabɑlt kˈulɡeva tsˈyklilˌisusˌeɡa ˈisɛɡi vˈæʎɪste mˈɵjʊrˌite pˈuːdumisel"
+   },
+   {
+    "id": "flores-devtest-309",
+    "text": "Endine Filipiini politseinik hoidis Hongkongi turiste pantvangis, kaaperdades nende bussi Filipiinide pealinnas Manilas.",
+    "reference": "ˈeɲdine fˌiʎɪpˈiːni pˈoʎɪtsˌeinik hˈoidis hˈoŋɡkoŋɡi tˈurɪste pˈantvaŋɡis kˈaːpːerdades nˌende pˈus^s^i fˌiʎɪpˈiːnide pˈealˌinnas mˈaɲɪlas",
+    "uccharan": "ˈeɲdine fˈiʎɪpˌiːni pˈoʎɪtsˌeinik hˈoidis hˈoŋɡkoŋɡi tˈurɪste pˈantvaŋɡis kˈaːpːerdades nˌende bˈussi fˈiʎɪpˌiːnide pˈealinnas mˈaɲɪlas"
+   }
+  ]
+ }
+}

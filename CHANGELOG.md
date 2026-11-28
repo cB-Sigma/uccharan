@@ -7,6 +7,20 @@ All notable changes are listed here. The format follows
 
 ### Added
 
+- **Estonian** (`et`, also `et-ee`, `est`, `ekk`, `estonian`; espeak voice `et`, as the Piper voice
+  `et_EE-news-medium`). Letter rules written from descriptions of the language (not from
+  espeak-ng): initial stress, õ ä ö ü, long letters; of the three quantity degrees the marks the
+  voices know (an overlong monosyllable, a long stop after a long vowel or diphthong); compatible
+  mode with the reference's lax second-syllable vowels, its ^, palatal l and n, secondary stress
+  and loanword stress, and its numbers; improved mode without the voice-only marks. Numbers by the
+  CLDR rules, ordinals written for uccharan (CLDR has none) with a full stop and in the case of
+  *aasta*/*aastal*, dates in CLDR's order, money with the singular or partitive, clock times,
+  abbreviations. Held-out FLORES-200 against espeak-ng 1.52.0: PER 5.09 % (2.65 % without
+  stress; most of the rest is the reference's secondary stress); improved-mode test words 27/30
+  (reference 13/30); normalise-only held-out rows 15/16; 1.8× espeak-ng's throughput on one thread.
+- Rule engine: the right side of an environment is matched before the left, and a one-letter class
+  member is compared directly; the same output for every language, 30 % fewer instructions for
+  Estonian.
 - **Slovenian** (`sl`, also `slv`, `sl-si`, `slovenian`, `slovene`; espeak voice `sl`, as the Piper
   `sl_SI` voice uses), `lang/sl.lang`: stress on the second syllable from the end with long closed
   eː oː by default and a list of about 30 words stressed elsewhere or with open ɛː ɔː; ə, l and v as

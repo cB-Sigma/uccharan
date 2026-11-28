@@ -65,6 +65,7 @@ IMPROVED = [
     ("sw", "Swahili"),
     ("lv", "Latvian"),
     ("lt", "Lithuanian"),
+    ("et", "Estonian"),
     ("vi", "Vietnamese"),
     ("tl", "Tagalog"),
     ("sr", "Serbian"),

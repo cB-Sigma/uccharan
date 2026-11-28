@@ -1,0 +1,30 @@
+# Number words of 'et': the cardinal rule set of Unicode CLDR
+# common/rbnf/et.xml (Unicode License v3, see NOTICE), with sada and tuhat
+# for one hundred and one thousand (CLDR: üksada, üks tuhat).
+point: koma
+minus: miinus
+percent: protsenti
+%spellout-numbering:
+0: =%spellout-cardinal=;
+%spellout-cardinal:
+0: null;
+1: üks;
+2: kaks;
+3: kolm;
+4: neli;
+5: viis;
+6: kuus;
+7: seitse;
+8: kaheksa;
+9: üheksa;
+10: kümme;
+11: >>teist;
+20: <<kümmend[ >>];
+100: sada[ >>];
+200: <<sada[ >>];
+1000: tuhat[ >>];
+2000: << tuhat[ >>];
+1000000: << miljon[ >>];
+2000000: << miljonit[ >>];
+1000000000: << miljard[ >>];
+2000000000: << miljardit[ >>];

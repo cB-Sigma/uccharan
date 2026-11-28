@@ -322,3 +322,11 @@ test("Slovenian: both modes and the normaliser", async () => {
   assert.equal(await uccharan.phonemize("otrok", { lang: "slovenian", improved: true }), "ɔtrˈɔːk");
   assert.equal((await uccharan.normalize("2 €", { lang: "sl" })).text, "dva evra");
 });
+
+test("Estonian: quantity marks, ordinals in their case, euro after the amount", async () => {
+  assert.ok(uccharan.LANGUAGES.includes("et"));
+  assert.equal(await uccharan.phonemize("saab", { lang: "et" }), "sˈaaːb");
+  assert.equal(await uccharan.phonemize("kool", { lang: "estonian", improved: true }), "kˈoːːl");
+  assert.equal((await uccharan.normalize("2024. aastal", { lang: "et" })).text, "kahe tuhande kahekümne neljandal aastal");
+  assert.equal((await uccharan.normalize("5 €", { lang: "et" })).text, "viis eurot");
+});

@@ -264,6 +264,8 @@ languages! {
     Lv "lv" ["lv-lv", "lav", "lvs", "latvian"] Latin, Some(include_str!("../lang/lv.lang"));
     /// Lithuanian (espeak voice `lt`).
     Lt "lt" ["lt-lt", "lit", "lithuanian"] Latin, Some(include_str!("../lang/lt.lang"));
+    /// Estonian (espeak voice `et`).
+    Et "et" ["et-ee", "est", "ekk", "estonian"] Latin, Some(include_str!("../lang/et.lang"));
     /// Serbian in Cyrillic or Latin script (espeak voice `sr`; rules shared
     /// with Croatian and Bosnian, see [`sh`]).
     Sr "sr" ["srp", "sr-rs", "sr-latn", "sr-cyrl", "sr-latn-rs", "sr-cyrl-rs", "sr-me", "serbian"] Latin, Some(concat!(include_str!("../lang/sh.lang"), "\n", include_str!("../lang/sr.lang")));

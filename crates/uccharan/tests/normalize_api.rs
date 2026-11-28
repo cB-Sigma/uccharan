@@ -732,6 +732,28 @@ fn malay_forms() {
     }
 }
 
+/// Estonian: CLDR cardinals, ordinals with a full stop in the case of the
+/// word after them, the day-month-year date, euro after the amount.
+#[test]
+fn estonian_forms() {
+    for (t, want) in [
+        ("Tuli 25 inimest.", "Tuli kakskümmend viis inimest."),
+        ("2024. aastal", "kahe tuhande kahekümne neljandal aastal"),
+        ("3. mai", "kolmas mai"),
+        (
+            "15.03.2024",
+            "viieteistkümnes märts kaks tuhat kakskümmend neli",
+        ),
+        ("5 €", "viis eurot"),
+        ("1 €", "üks euro"),
+        ("kell 10.30", "kell kümme kolmkümmend"),
+    ] {
+        let n = norm(t, Lang::Et);
+        check(t, &n);
+        assert_eq!(n.text, want, "{t}");
+    }
+}
+
 /// Lithuanian: CLDR cardinals with the plural of the scale words, the year
 /// and day before m. and d. as ordinals, money in the amount's form.
 #[test]
@@ -1067,6 +1089,7 @@ fn latin_numbers_round_trip() {
         (Lang::Sw, 1.0),
         (Lang::Lv, 5.0),
         (Lang::Lt, 17.5),
+        (Lang::Et, 6.0),
         (Lang::Vi, 18.0),
         (Lang::Uk, 0.5),
         (Lang::Tl, 0.5),

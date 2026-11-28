@@ -1,0 +1,85 @@
+# Ordinal number words of 'et'. Unicode CLDR has no Estonian ordinal rules;
+# these sets were written for uccharan from Estonian grammar (Erelt (ed.),
+# Estonian Language, 2003, the numeral; Wikipedia "Estonian grammar",
+# numerals): in a compound ordinal the words before the last are cardinals
+# in the genitive (kahekümne esimene, tuhande üheksasaja üheksakümne
+# kaheksas) and the last is an ordinal, here in the nominative, the
+# genitive (2024. aasta) or the adessive (2024. aastal). The cardinal set is
+# that of CLDR common/rbnf/et.xml (Unicode License v3, see NOTICE).
+%spellout-ordinal:
+0: nullis;
+1: esimene;
+2: teine;
+3: kolmas;
+4: neljas;
+5: viies;
+6: kuues;
+7: seitsmes;
+8: kaheksas;
+9: üheksas;
+10: kümnes;
+11: >%%gen>teistkümnes;
+20: <%%gen<kümne[ >>|s];
+100: [saja >>|sajas];
+200: <%%gen<[saja >>|sajas];
+1000: [tuhande >>|tuhandes];
+2000: <%%gen< [tuhande >>|tuhandes];
+1000000: [miljoni >>|miljones];
+2000000: <%%gen< [miljoni >>|miljones];
+%spellout-ordinal-genitive:
+0: =%%stem=;
+1: esimese;
+2: teise;
+3: =%%stem=;
+11: =%%stem=;
+20: <%%gen<kümne[ >>|nda];
+100: [saja >>|sajanda];
+200: <%%gen<[saja >>|sajanda];
+1000: [tuhande >>|tuhandenda];
+2000: <%%gen< [tuhande >>|tuhandenda];
+1000000: [miljoni >>|miljoninda];
+2000000: <%%gen< [miljoni >>|miljoninda];
+%spellout-ordinal-adessive:
+0: =%%stem=l;
+1: esimesel;
+2: teisel;
+3: =%%stem=l;
+11: =%%stem=l;
+20: <%%gen<kümne[ >>|ndal];
+100: [saja >>|sajandal];
+200: <%%gen<[saja >>|sajandal];
+1000: [tuhande >>|tuhandendal];
+2000: <%%gen< [tuhande >>|tuhandendal];
+1000000: [miljoni >>|miljonindal];
+2000000: <%%gen< [miljoni >>|miljonindal];
+# The genitive of an ordinal (kolmanda, viienda); + l is the adessive.
+%%stem:
+0: nullinda;
+3: kolmanda;
+4: neljanda;
+5: viienda;
+6: kuuenda;
+7: seitsmenda;
+8: kaheksanda;
+9: üheksanda;
+10: kümnenda;
+11: >%%gen>teistkümnenda;
+# The genitive of a cardinal (kahe, kolme, kahekümne).
+%%gen:
+0: nulli;
+1: ühe;
+2: kahe;
+3: kolme;
+4: nelja;
+5: viie;
+6: kuue;
+7: seitsme;
+8: kaheksa;
+9: üheksa;
+10: kümne;
+11: >>teistkümne;
+20: <<kümne[ >>];
+100: saja[ >>];
+200: <<saja[ >>];
+1000: tuhande[ >>];
+2000: << tuhande[ >>];

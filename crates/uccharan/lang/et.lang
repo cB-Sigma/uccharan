@@ -1,0 +1,564 @@
+# Estonian. espeak-ng voice "et", as the Piper voice et_EE-news-medium was
+# trained. Written for uccharan from descriptions of the language (Wikipedia
+# "Estonian phonology", "Estonian orthography" and "Help:IPA/Estonian"; Erelt
+# (ed.), Estonian Language, 2003; Asu and Teras, "Estonian", Journal of the
+# IPA 39, 2009), not from espeak-ng. Stress falls on the first syllable, with
+# secondary stress on the third. The vowels are a e i o u õ ä ö ü (õ is the
+# close-mid back unrounded vowel, written ɵ as the reference voice and the
+# Piper voice write it); a double letter is long. Estonian has three
+# quantity degrees: short (Q1), long (Q2) and overlong (Q3). The spelling
+# shows Q1 against Q2/Q3 (a double vowel, a double stop, a double
+# consonant); Q2 and Q3 are not told apart in writing. The reference voice
+# writes an overlong vowel only in a stressed monosyllable (saab saaːb,
+# siis siiːs) and lengthens a single stop after a long vowel or diphthong
+# (näiteks næitːeks); the half-long vowel of the second syllable after a
+# short first syllable (Q1 words: oma, nagu, isegi) is written with the lax
+# vowel (ɑ ɛ ɪ ʊ). Both are written here as the voice writes them, the only
+# quantity marks a voice trained on espeak-ng's phonemes knows.
+#
+# b d g are voiceless lenis stops; the voice writes them b d ɡ.
+
+[meta]
+tag = et
+vowels = a e i o u ɵ æ ø y ɑ ɛ ɪ ʊ
+stress = initial
+secondary = auto
+stress-options = final-no-secondary
+spell-stress = first
+spell-vowels = aeiouõäöüy
+number-rules = yes
+number-join = keep
+
+[classes]
+# Phonemes in [post]: vowels, consonants, the secondary stress mark.
+VP = a e i o u ɵ æ ø y ɑ ɛ ɪ ʊ I E A O U
+CP = b d f ɡ h j k l m n p r s t v z ʃ ʒ ʎ ɲ ŋ ^
+SEC = ˌ
+CAR = ^
+V = a e i o u õ ä ö ü y
+C = b c d f g h j k l m n p q r s š t v w x z ž
+# A short first syllable: one vowel and one consonant before the next vowel.
+SV = a e i o u õ ä ö ü
+# Lenis and sonorant consonants, after which a long monosyllable is overlong.
+LEN = b d g l m n r s v h j
+
+[pre]
+# Secondary stress, as the reference voice places it: on the syllable before
+# the ending of a -da/-ta infinitive, of -ne and of -takse/-akse
+# (kasutada kˈasʊtˌada, esimene ˈes^ɪmˌene, nimetatakse nˈimɛtatˌakse),
+# in words of four syllables or more.
+ada -> ˌada / {V} {C} {C}* {V} {C} {C}* _ #
+ata -> ˌata / {V} {C} {C}* {V} {C} {C}* _ #
+eda -> ˌeda / {V} {C} {C}* {V} {C} {C}* _ #
+eta -> ˌeta / {V} {C} {C}* {V} {C} {C}* _ #
+ene -> ˌene / {V} {C} {C}* {V} {C} {C}* _ #
+ida -> ˌida / {V} {C} {C}* {V} {C} {C}* _ #
+ita -> ˌita / {V} {C} {C}* {V} {C} {C}* _ #
+ine -> ˌine / {V} {C} {C}* {V} {C} {C}* _ #
+uda -> ˌuda / {V} {C} {C}* {V} {C} {C}* _ #
+uta -> ˌuta / {V} {C} {C}* {V} {C} {C}* _ #
+une -> ˌune / {V} {C} {C}* {V} {C} {C}* _ #
+akse -> ˌakse / {V} {C} {C}* {V} {C} {C}* _ #
+# Lax vowel of a second syllable after a short first one (Q1: oma, nagu).
+a -> ɑ / # {C}* {SV} {C} _ {C}* # | # {C}* {SV} {C} _ {C}
+e -> ɛ / # {C}* {SV} {C} _ {C}* # | # {C}* {SV} {C} _ {C}
+i -> ɪ / # {C}* {SV} {C} _ {C}* # | # {C}* {SV} {C} _ {C}
+u -> ʊ / # {C}* {SV} {C} _ {C}* # | # {C}* {SV} {C} _ {C}
+# Long vowels: overlong in a monosyllable, long elsewhere.
+aa -> aaː / # {C}* _ # | # {C}* _ {LEN} #
+ee -> eeː / # {C}* _ # | # {C}* _ {LEN} #
+ii -> iiː / # {C}* _ # | # {C}* _ {LEN} #
+oo -> ooː / # {C}* _ # | # {C}* _ {LEN} #
+uu -> uuː / # {C}* _ # | # {C}* _ {LEN} #
+õõ -> ɵɵː / # {C}* _ # | # {C}* _ {LEN} #
+ää -> ææː / # {C}* _ # | # {C}* _ {LEN} #
+öö -> øøː / # {C}* _ # | # {C}* _ {LEN} #
+üü -> yyː / # {C}* _ # | # {C}* _ {LEN} #
+# Loanwords stress a long vowel after a short first syllable (ameerika,
+# kultuuri, probleeme); a first syllable au or eu has secondary stress (austraalia,
+# euroopa).
+au -> ˌaU / # {C}* _ {C} {C}* a a | # {C}* _ {C} {C}* e e | # {C}* _ {C} {C}* o o | # {C}* _ {C} {C}* i i
+eu -> ˌeU / # {C}* _ {C} {C}* a a | # {C}* _ {C} {C}* e e | # {C}* _ {C} {C}* o o | # {C}* _ {C} {C}* i i
+aa -> ˈaː / # {C}* {SV} {C} {C}* _ | # {C}* e u {C} {C}* _ | # {C}* a u {C} {C}* _
+ee -> ˈeː / # {C}* {SV} {C} {C}* _ | # {C}* e u {C} {C}* _ | # {C}* a u {C} {C}* _
+ii -> ˈiː / # {C}* {SV} {C} {C}* _ | # {C}* e u {C} {C}* _ | # {C}* a u {C} {C}* _
+oo -> ˈoː / # {C}* {SV} {C} {C}* _ | # {C}* e u {C} {C}* _ | # {C}* a u {C} {C}* _
+uu -> ˈuː / # {C}* {SV} {C} {C}* _ | # {C}* e u {C} {C}* _
+aa -> aː
+ee -> eː
+ii -> iː
+oo -> oː
+uu -> uː
+õõ -> ɵː
+ää -> æː
+öö -> øː
+üü -> yː
+õ -> ɵ
+ä -> æ
+ö -> ø
+ü -> y
+# A diphthong ending an open monosyllable is long (kui kuiː, sai saiː).
+ea -> eAː / # {C}* _ #
+ui -> uIː / # {C}* _ #
+ai -> aIː / # {C}* _ #
+ei -> eIː / # {C}* _ #
+õi -> ɵIː / # {C}* _ #
+oi -> oIː / # {C}* _ #
+äi -> æIː / # {C}* _ #
+ao -> aOː
+eo -> eOː
+uua -> uːwa
+eie -> eIje
+ie -> ije / {V} _
+# The second vowel of a diphthong is written with a placeholder while the
+# stress is placed, so that the diphthong counts as one syllable.
+ai -> aI
+ei -> eI
+oi -> oI
+ui -> uI
+õi -> ɵI
+äi -> æI
+öi -> øI
+üi -> yI
+ae -> aE
+au -> aU
+ea -> eA
+eu -> eU
+ia -> iA
+io -> iO
+iu -> iU
+oa -> oA
+oe -> oE
+ou -> oU
+ua -> uA
+ue -> uE
+õe -> ɵE
+õu -> ɵU
+äe -> æE
+äo -> æO
+äu -> æU
+öe -> øE
+üe -> yE
+# Double stops are long; a single stop after a long vowel or a diphthong too.
+kk -> kː
+pp -> pː
+tt -> tː
+k -> kː / {V} {V} _ {V} | {V} {V} _ l
+p -> pː / {V} {V} _ {V}
+t -> tː / {V} {V} _ {V} | {V} {V} _ l | # {C}* {SV} _ l | # {C}* {SV} _ m
+# Soft s, t, d before i and j inside a word (the reference voice's ^).
+s -> s^ / _ t i | # {C}* {SV} _ j | # {C}* {SV} _ i | # {C}* a a _ i | # {C}* e e _ i | # {C}* o o _ i | # {C}* ü ü _ i | # {C}* u u _ i | # {C}* i i _ i
+t -> t^ / # {C}* {SV} _ i | # {C}* a a _ i | # {C}* e e _ i | # {C}* o o _ i | # {C}* ü ü _ i | # {C}* u u _ i | # {C}* i i _ i
+d -> d^ / # {C}* {SV} _ i | # {C}* a a _ i | # {C}* e e _ i | # {C}* o o _ i | # {C}* ü ü _ i | # {C}* u u _ i | # {C}* i i _ i
+# l and n before j are palatal; n before k and g is velar; m before b long.
+l -> ʎ / _ j | # {C}* {SV} _ i | # {C}* a a _ i | # {C}* e e _ i | # {C}* o o _ i | # {C}* ü ü _ i | # {C}* u u _ i | # {C}* i i _ i | # {C}* {SV} _ {C} i
+n -> ɲ / _ j | _ d i | # {C}* {SV} _ i | # {C}* a a _ i | # {C}* e e _ i | # {C}* o o _ i | # {C}* ü ü _ i | # {C}* u u _ i | # {C}* i i _ i
+nk -> ŋk
+ng -> ŋɡ
+mb -> mmb
+g -> ɡ
+š -> ʃ
+ž -> ʒ
+c -> ts
+x -> ks
+w -> v
+q -> k
+y -> i
+z -> s
+
+[post]
+# No secondary stress before a short closed last syllable (inimesed,
+# tavaliselt), as the reference voice reads them.
+{SEC} -> 0 / _ {VP} {CP}* {VP} {CP} {CP}* #
+I -> i
+E -> e
+A -> a
+O -> o
+U -> u
+
+# Improved mode: the half-long vowel of a Q1 word's second syllable is
+# written with its own vowel, an overlong vowel (Q3) as Vːː, and the
+# reference voice's palatal l, n and its ^ are left out (the standard
+# descriptions palatalise only some l n s t before a lost i, which the
+# spelling does not show).
+[post.improved]
+ɑ -> a
+ɛ -> e
+ɪ -> i
+ʊ -> u
+{CAR} -> 0
+ʎ -> l
+ɲ -> n
+lll -> ll
+aaː -> aːː
+eeː -> eːː
+iiː -> iːː
+ooː -> oːː
+uuː -> uːː
+ɵɵː -> ɵːː
+ææː -> æːː
+øøː -> øːː
+yyː -> yːː
+
+[clause]
+# n before k and g in the next word is velar (on kõik).
+n -> ŋ / _ ‿ k | _ ‿ ɡ
+
+[words]
+# Number words as the reference voice reads them (`#`: a word of a number;
+# `2`, `3`: the forms inside a number).
+null# nˈulll
+üks# ˈykːs
+kaks# kˈakːs
+kolm# kˈollm
+neli# nˈelɪ
+viis# vˈiiːs
+kuus# kˈuuːs
+seitse# sˈeitse
+kaheksa# kˈaheksa
+üheksa# ˈyheksa
+kümme# kˈymme
+üksteist# ˈyksteist
+kaksteist# kˈaksteist
+kolmteist# kˈolmteist
+neliteist# nˈeliteist
+viisteist# vˈiːsteist
+kuusteist# kˈuːsteist
+seitseteist# sˈeitsˌeteist
+kaheksateist# kˈaheksˌateist
+üheksateist# ˈyheksˌateist
+kaks2# kˈaks
+kolm2# kˈolm
+viis2# vˈiːs
+kuus2# kˈuːs
+kümmend# kˌymmend
+sada# sˈadɑ
+sada2# sˌadɑ
+kakssada# kˈakːssadɑ
+kolmsada# kˈollmsadɑ
+nelisada2# nˈelɪsadɑ
+nelisada# nˈelɪsˌadɑ
+viissada2# vˈiiːssadɑ
+viissada# vˈiiːssˌadɑ
+kuussada2# kˈuuːssadɑ
+kuussada# kˈuuːssˌadɑ
+seitsesada2# sˈeitsesadɑ
+seitsesada# sˈeitsˌesadɑ
+kaheksasada2# kˈaheksasadɑ
+kaheksasada# kˈaheksˌasadɑ
+üheksasada2# ˈyheksasadɑ
+üheksasada# ˈyheksˌasadɑ
+tuhat# tˈuhɑt
+tuhat2# tˌuhɑt
+tuhat3# tuhɑt
+miljon# mˈiʎjon
+miljon3# miʎjon
+miljard# mˈiʎjard
+miljard3# miʎjard
+koma# komɑ
+punkt# punkːt
+miinus# mˈiːnus
+protsenti# protsˈentːi
+¤eurot# ˈeurot
+¤dollarit# tˈolllarit
+¤naela# nˈaela
+¤jeeni# jˈeːni
+
+[numbers]
+# Compatible mode reads numbers as the reference voice does: tens as two
+# words with the units joined to kümmend (21 kaks kümmendüks), hundreds as
+# one word, tuhat and miljon without stress after their count, the decimal
+# comma said koma, a full stop between digits punkt; it reads no ordinal
+# from a full stop. Improved and normalise-only mode spell cardinals with
+# the CLDR rules of lang/numbers/et.txt and ordinals with
+# lang/numbers/ord-et.txt.
+decimal comma
+point koma#
+minus miinus#
+percent protsenti#
+fraction number
+dot-word punkt#
+group space-improved
+one-before-scale no
+roman off
+0 null#
+1 üks#
+2 kaks#
+3 kolm#
+4 neli#
+5 viis#
+6 kuus#
+7 seitse#
+8 kaheksa#
+9 üheksa#
+10 kümme#
+11 üksteist#
+12 kaksteist#
+13 kolmteist#
+14 neliteist#
+15 viisteist#
+16 kuusteist#
+17 seitseteist#
+18 kaheksateist#
+19 üheksateist#
+20 kaks2# kümmend#
+21 kaks2# kümmend#+üks#
+22 kaks2# kümmend#+kaks#
+23 kaks2# kümmend#+kolm#
+24 kaks2# kümmend#+neli#
+25 kaks2# kümmend#+viis#
+26 kaks2# kümmend#+kuus#
+27 kaks2# kümmend#+seitse#
+28 kaks2# kümmend#+kaheksa#
+29 kaks2# kümmend#+üheksa#
+30 kolm2# kümmend#
+31 kolm2# kümmend#+üks#
+32 kolm2# kümmend#+kaks#
+33 kolm2# kümmend#+kolm#
+34 kolm2# kümmend#+neli#
+35 kolm2# kümmend#+viis#
+36 kolm2# kümmend#+kuus#
+37 kolm2# kümmend#+seitse#
+38 kolm2# kümmend#+kaheksa#
+39 kolm2# kümmend#+üheksa#
+40 neli# kümmend#
+41 neli# kümmend#+üks#
+42 neli# kümmend#+kaks#
+43 neli# kümmend#+kolm#
+44 neli# kümmend#+neli#
+45 neli# kümmend#+viis#
+46 neli# kümmend#+kuus#
+47 neli# kümmend#+seitse#
+48 neli# kümmend#+kaheksa#
+49 neli# kümmend#+üheksa#
+50 viis2# kümmend#
+51 viis2# kümmend#+üks#
+52 viis2# kümmend#+kaks#
+53 viis2# kümmend#+kolm#
+54 viis2# kümmend#+neli#
+55 viis2# kümmend#+viis#
+56 viis2# kümmend#+kuus#
+57 viis2# kümmend#+seitse#
+58 viis2# kümmend#+kaheksa#
+59 viis2# kümmend#+üheksa#
+60 kuus2# kümmend#
+61 kuus2# kümmend#+üks#
+62 kuus2# kümmend#+kaks#
+63 kuus2# kümmend#+kolm#
+64 kuus2# kümmend#+neli#
+65 kuus2# kümmend#+viis#
+66 kuus2# kümmend#+kuus#
+67 kuus2# kümmend#+seitse#
+68 kuus2# kümmend#+kaheksa#
+69 kuus2# kümmend#+üheksa#
+70 seitse# kümmend#
+71 seitse# kümmend#+üks#
+72 seitse# kümmend#+kaks#
+73 seitse# kümmend#+kolm#
+74 seitse# kümmend#+neli#
+75 seitse# kümmend#+viis#
+76 seitse# kümmend#+kuus#
+77 seitse# kümmend#+seitse#
+78 seitse# kümmend#+kaheksa#
+79 seitse# kümmend#+üheksa#
+80 kaheksa# kümmend#
+81 kaheksa# kümmend#+üks#
+82 kaheksa# kümmend#+kaks#
+83 kaheksa# kümmend#+kolm#
+84 kaheksa# kümmend#+neli#
+85 kaheksa# kümmend#+viis#
+86 kaheksa# kümmend#+kuus#
+87 kaheksa# kümmend#+seitse#
+88 kaheksa# kümmend#+kaheksa#
+89 kaheksa# kümmend#+üheksa#
+90 üheksa# kümmend#
+91 üheksa# kümmend#+üks#
+92 üheksa# kümmend#+kaks#
+93 üheksa# kümmend#+kolm#
+94 üheksa# kümmend#+neli#
+95 üheksa# kümmend#+viis#
+96 üheksa# kümmend#+kuus#
+97 üheksa# kümmend#+seitse#
+98 üheksa# kümmend#+kaheksa#
+99 üheksa# kümmend#+üheksa#
+100 sada#
+100+ sada2#
+scale100 sada#
+200 kakssada#
+300 kolmsada#
+400 nelisada#
+400+ nelisada2#
+500 viissada#
+500+ viissada2#
+600 kuussada#
+600+ kuussada2#
+700 seitsesada#
+700+ seitsesada2#
+800 kaheksasada#
+800+ kaheksasada2#
+900 üheksasada#
+900+ üheksasada2#
+1000 tuhat#
+1000+ tuhat2#
+scale1000 tuhat3#
+scale1000+ tuhat3#
+1000000 miljon#
+1000000+ miljon#
+scale1000000 miljon3#
+scale1000000+ miljon3#
+1000000000 miljard#
+1000000000+ miljard#
+scale1000000000 miljard3#
+scale1000000000+ miljard3#
+# Improved and normalise-only mode: a number with a full stop is an ordinal
+# ("3. mai" kolmas mai), in the case of the word for a year after it
+# ("2024. aastal" kahe tuhande kahekümne neljandal aastal).
+ordinal-dot spellout-ordinal
+ordinal-before spellout-ordinal-adessive min=1000 aastal
+ordinal-before spellout-ordinal-genitive min=1000 aasta
+# Money: the reference voice says the sign's word where it stands;
+# improved mode says it after the amount: the singular after one, the
+# partitive after other amounts (viis eurot).
+currency € ¤eurot#
+currency $ ¤dollarit#
+currency £ ¤naela#
+currency ¥ ¤jeeni#
+currency-singular € euro
+currency-plural € eurot
+currency-singular $ dollar
+currency-plural $ dollarit
+currency-singular £ nael
+currency-plural £ naela
+currency-singular ¥ jeen
+currency-plural ¥ jeeni
+cents-and ja
+cents-word € sent senti
+# Clock times (improved and normalise-only mode): "10:30", and "10.30"
+# after kell.
+time colon dot-context
+time-context kell
+
+[dates]
+# Dates written with digits (improved mode, normalise-only mode), in the
+# order of CLDR's long date pattern (d. MMMM y): the day as an ordinal, the
+# month, the year as a cardinal. Month names: Unicode CLDR
+# common/main/et.xml (format, wide).
+pattern D M Y
+day ordinal spellout-ordinal
+month1 jaanuar
+month2 veebruar
+month3 märts
+month4 aprill
+month5 mai
+month6 juuni
+month7 juuli
+month8 august
+month9 september
+month10 oktoober
+month11 november
+month12 detsember
+
+# Abbreviations said as words (improved mode, normalise-only mode).
+[abbreviations]
+nt näiteks
+nt. näiteks
+jne ja nii edasi
+jne. ja nii edasi
+jt ja teised
+jt. ja teised
+s.t see tähendab
+s.t. see tähendab
+st see tähendab
+u umbes
+ca umbes
+lk lehekülg
+lk. lehekülg
+nr number
+nr. number
+hr härra
+hr. härra
+pr proua
+pr. proua
+dr doktor
+dr. doktor
+prof professor
+prof. professor
+km kilomeetrit
+kg kilogrammi
+
+# Words without stress inside a clause (0) or with secondary stress (s),
+# and their stress at the end of a clause.
+[unstressed]
+on 0 0
+ja 0 p
+mis 0 p
+või s p
+see s p
+ei s p
+selle s p
+ning 0 p
+oli s p
+nad 0 p
+mida s p
+ta 0 0
+seda s p
+need s p
+kes 0 p
+olla s s
+nende s p
+mille s p
+olid s p
+neid s p
+teie s p
+ole s s
+te 0 p
+me 0 p
+tema s p
+olnud s s
+ega s p
+aga s p
+milles s p
+olen s p
+meie s p
+veidi s p
+ma 0 p
+ehk 0 p
+olete s p
+neile s p
+neil s p
+kelle s p
+keda s p
+
+[spell]
+a ˈaaː
+b bˈeeː
+c tsˈeeː
+d dˈeeː
+e ˈeeː
+f ˈeff
+g ɡˈeeː
+h hˈaaː
+i ˈiiː
+j jˈotː
+k kˈaaː
+l ˈell
+m ˈemm
+n ˈenn
+o ˈooː
+p pˈeeː
+q kˈuuː
+r ˈerr
+s ˈess
+š ʃˈaaː
+z tsˈetː
+ž ʒˈeeː
+t tˈeeː
+u ˈuː
+v vˈeeː
+w kˈaksisvˌeeː
+õ ˈɵɵː
+ä ˈææː
+ö ˈøøː
+ü ˈyyː
+x ˈikːs
+y ˈiɡrek

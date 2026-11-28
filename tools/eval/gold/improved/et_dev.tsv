@@ -1,0 +1,43 @@
+# Estonian (standard Estonian): improved-mode gold set, dev split.
+# Written by hand before any improved-mode work on the language was measured on
+# it; the dev/test split was fixed when the file was written. Test rows are
+# scored once per change of the language and never used to adjust rules.
+# Sources (standard descriptions; no phonemizer):
+#   Wikipedia, "Estonian phonology" and "Help:IPA/Estonian"; Asu and Teras (2009), "Estonian", JIPA 39; Erelt (ed.) (2003), Estonian Language
+# Notation: stress on the first syllable (loanwords: the long vowel of the stem); õ ɵ (ɤ accepted), ä æ, ö ø, ü y; a double vowel and a double stop long (length is not compared), a single p t k after a long vowel or a diphthong long (saata saːtːa); b d g written b d ɡ; š ž ʃ ʒ; the soft consonants of tali, palk written ʲ.
+# check=ipa: segments must equal one expected form after notational
+# normalisation (stress marks, tie bars, non-syllabic and syllabic marks
+# removed; vowel length not compared; a long consonant written with ː counts
+# as double); the primary stress must fall on the same vowel. Alternatives are
+# separated by |.
+# id	word	expected
+et-d01	tere	tˈere
+et-d02	aitäh	ˈaitæh
+et-d03	kool	kˈoːl
+et-d04	maja	mˈaja
+et-d05	õun	ˈɵun|ˈɤun
+et-d06	jõgi	jˈɵɡi|jˈɤɡi
+et-d07	öö	ˈøː
+et-d08	üks	ˈyks
+et-d09	ämm	ˈæmm
+et-d10	linn	lˈinn
+et-d11	kass	kˈass
+et-d12	koer	kˈoer
+et-d13	lumi	lˈumi
+et-d14	saata	sˈaːtːa
+et-d15	kukk	kˈukk
+et-d16	tuba	tˈuba
+et-d17	tuppa	tˈupːa
+et-d18	keel	kˈeːl
+et-d19	pood	pˈoːd
+et-d20	laud	lˈaud
+et-d21	sõber	sˈɵber|sˈɤber
+et-d22	töö	tˈøː
+et-d23	mööbel	mˈøːbel
+et-d24	küla	kˈyla
+et-d25	jää	jˈæː
+et-d26	raamat	rˈaːmat
+et-d27	õpetaja	ˈɵpetaja|ˈɤpetaja
+et-d28	ülikool	ˈylikoːl
+et-d29	Tallinn	tˈallinn
+et-d30	Eesti	ˈeːsʲti|ˈeːsti

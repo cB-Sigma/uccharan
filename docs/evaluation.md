@@ -718,6 +718,46 @@ phoneme maps). Gold sets `tools/eval/gold/improved/sw_{dev,test}.tsv` (30 words 
 Speed, same machine and method as Indonesian: 28 µs per sentence at the median against 59 µs,
 **2.0×**.
 
+### Estonian (compatible and improved mode)
+
+Sentences: FLORES-200 (`est_Latn`; dev for tuning, devtest held out; `build_lang_sets.py et
+--flores … --min 1000000`). Reference: espeak-ng **1.52.0**, voice `et`, through its library API
+(`espeakng-loader` wheel 0.2.4), the voice the Piper voice `et_EE-news-medium` (Piper 1.5.0, four
+speakers) was trained with; every symbol uccharan writes for the held-out sentences is in its
+phoneme map. bolo lists no Estonian phoneme voice. Gold sets `tools/eval/gold/improved/et_{dev,test}.tsv`
+(30 words each) and `tools/eval/gold/norm/et.tsv` (16 dev, 16 held-out), written before the rules
+were tuned. The held-out sentences and the test words were scored once.
+
+| set | PER | without stress | without digits | identical sentences |
+|---|---|---|---|---|
+| dev (997 sentences) | 4.74 % | 2.54 % | 4.48 % | 6.1 % |
+| held-out (1,012 sentences) | **5.09 %** | 2.65 % | 4.94 % | 4.1 % |
+
+This is above the other European languages. 55 % of the held-out errors are stress, nearly all
+secondary stress, which the reference places from its own word list (compounds and derivatives
+such as *saksamaa* sˌaksamˈaː, *märkimisväärselt*); the rules give it where a pattern shows on
+the development sentences (see languages.md). Consonants are 23 % (its palatal ^, ʎ, ɲ and long
+stops on words outside those patterns), vowels 12 %, length 6 %.
+
+| gold set | reference | compatible | improved |
+|---|---|---|---|
+| words, dev (30) | 40.0 % | 40.0 % | 96.7 % |
+| words, test (30) | 43.3 % | 46.7 % | **90.0 %** |
+| normalise-only rows, dev (16) | | | 15 / 16 |
+| normalise-only rows, held-out (16) | | | **15 / 16** |
+
+The failing normalise-only rows are numbers with spaces between the groups (*1 000 000*, *1 500*),
+read group by group as in Latvian and Czech.
+
+Speed (`tools/bench/compare.py --langs et`, one thread, the same shared 4-vCPU Linux machine;
+[`compare_et.json`](../tools/bench/results/compare_et.json)): 42.6 µs per sentence at the median
+against espeak-ng's 75.4 µs, throughput **1.8×**. The first measurement gave 1.0×: the rules with a
+long left context (`# {C}* {V} _ i`) were tried at every vowel. Two changes to the rule engine
+(`uccharan::rules`), which give the same output for every language: the right side of an
+environment is matched before the left, and a class member of one letter is compared directly
+instead of through a slice comparison; for Estonian they cut the instructions per held-out run by
+30 % (callgrind).
+
 ### Lithuanian (compatible and improved mode)
 
 Sentences: FLORES-200 (`lit_Latn`; dev for tuning, devtest held out; `build_lang_sets.py lt

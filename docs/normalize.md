@@ -174,6 +174,14 @@ Number spans carry `value` (the digits read).
   `Sh`) and units (*5 km* kilomita tano) before the amount, clock times in Swahili time (*9:30*
   saa tatu na nusu, *14:00* saa nane; *saa* is not said twice after "saa"), dates as *tarehe …*
   with Swahili month names, and *n.k.*, *k.m.*, *Bw.*, *Bi.*, *Dkt.*, *Prof.*, *Mhe.*
+- **Estonian** (et): cardinals by the CLDR rules with *sada* and *tuhat* for one hundred and one
+  thousand (*2024* kaks tuhat kakskümmend neli), the decimal comma said *koma*, *protsenti*;
+  ordinals with a full stop (*3. mai* kolmas mai), in the genitive or adessive before *aasta* and
+  *aastal* (*2024. aastal* kahe tuhande kahekümne neljandal aastal), the words before the last in
+  the genitive; dates in CLDR's order (*15.03.2024* viieteistkümnes märts kaks tuhat kakskümmend
+  neli); €, $, £ and ¥ after the amount, the singular after one and the partitive otherwise (*1 €*
+  üks euro, *5 €* viis eurot); clock times *10:30*, and *10.30* after *kell*; *nt*, *jne*, *jt*,
+  *s.t*, *u*, *ca*, *lk*, *nr*, *hr*, *pr*, *dr*, *prof*.
 - **Lithuanian** (lt): cardinals by the CLDR rules, the scale word in the form the count takes
   (*21000* dvidešimt vienas tūkstantis, *2024* du tūkstančiai dvidešimt keturi, *15000*
   penkiolika tūkstančių), the decimal comma said *kablelis*; ordinals with a suffix (*3-iasis*

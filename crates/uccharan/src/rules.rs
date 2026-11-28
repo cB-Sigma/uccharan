@@ -322,8 +322,11 @@ impl RuleSet {
                     {
                         continue;
                     }
+                    // The right side first: it is usually short and decides
+                    // most rules, and a left side with a repeated class
+                    // ("# {C}* {V} _") scans back to the start of the word.
                     let ok = rule.envs.iter().any(|(l, r)| {
-                        match_left(l, input, i, classes) && match_right(r, input, i + n, classes)
+                        match_right(r, input, i + n, classes) && match_left(l, input, i, classes)
                     });
                     if ok {
                         if rule.class.is_some() && rule.out == "=" {
@@ -402,7 +405,15 @@ fn atom_fwd(
                     && k(pos + 1)
             } else {
                 let rest = &input[pos.min(input.len())..];
-                ms.iter().any(|m| rest.starts_with(m) && k(pos + m.len()))
+                // A one-letter member is compared directly (most classes are
+                // letters; `starts_with` calls memcmp).
+                ms.iter().any(|m| {
+                    let hit = match m.as_slice() {
+                        [c] => rest.first() == Some(c),
+                        _ => rest.starts_with(m),
+                    };
+                    hit && k(pos + m.len())
+                })
             }
         }
     }
@@ -427,7 +438,13 @@ fn atom_bwd(
                 end > 0 && !ms.iter().any(|m| m.len() == 1 && m[0] == input[end - 1]) && k(end - 1)
             } else {
                 let head = &input[..end];
-                ms.iter().any(|m| head.ends_with(m) && k(end - m.len()))
+                ms.iter().any(|m| {
+                    let hit = match m.as_slice() {
+                        [c] => head.last() == Some(c),
+                        _ => head.ends_with(m),
+                    };
+                    hit && k(end - m.len())
+                })
             }
         }
     }
