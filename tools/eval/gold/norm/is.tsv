@@ -1,0 +1,34 @@
+# Icelandic: written by hand before the Icelandic normaliser was written; split fixed then.
+# Cardinals in the masculine counting forms, og before the last element; ordinals with a full stop;
+# dates in the order d. MMMM y with the year in the neuter; króna and evra feminine.
+# split	class	input	expected	options
+dev	cardinal	25	tuttugu og fimm	
+heldout	cardinal	11	ellefu	
+dev	cardinal	100	eitt hundrað || hundrað	
+heldout	cardinal	101	eitt hundrað og einn || hundrað og einn	
+dev	cardinal	200	tvö hundruð	
+heldout	cardinal	1000	eitt þúsund || þúsund	
+dev	cardinal	2024	tvö þúsund tuttugu og fjórir || tvö þúsund tuttugu og fjögur	
+heldout	cardinal	1 500	eitt þúsund og fimm hundruð || þúsund og fimm hundruð	
+dev	cardinal	1 000 000	ein milljón	
+heldout	cardinal	3000000	þrjár milljónir	
+dev	ordinal	3. maí	þriðji maí || þriðja maí	
+heldout	ordinal	21. öld	tuttugasti og fyrsti öld || tuttugasta og fyrsta öld	
+dev	date	15.03.2024	fimmtándi mars tvö þúsund tuttugu og fjögur || fimmtánda mars tvö þúsund tuttugu og fjögur	
+heldout	date	17.06.1944	sautjándi júní nítján hundruð fjörutíu og fjögur || sautjándi júní eitt þúsund níu hundruð fjörutíu og fjögur	
+dev	decimal	3,5	þrír komma fimm	
+heldout	decimal	0,25	núll komma tuttugu og fimm	
+dev	percent	15%	fimmtán prósent	
+heldout	percent	2,5%	tveir komma fimm prósent	
+dev	money	5 kr.	fimm krónur	
+heldout	money	1 kr.	ein króna	
+dev	money	21 €	tuttugu og ein evra	
+heldout	money	3 $	þrír dollarar	
+dev	time	10:30	tíu þrjátíu	
+heldout	time	kl. 9.15	klukkan níu fimmtán	
+dev	abbreviation	t.d.	til dæmis	
+heldout	abbreviation	o.s.frv.	og svo framvegis	
+dev	abbreviation	m.a.	meðal annars	
+heldout	abbreviation	þ.e.	það er	
+dev	measure	5 km	fimm kílómetrar	
+heldout	measure	2 kg	tvö kíló	

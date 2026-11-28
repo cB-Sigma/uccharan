@@ -174,6 +174,14 @@ Number spans carry `value` (the digits read).
   `Sh`) and units (*5 km* kilomita tano) before the amount, clock times in Swahili time (*9:30*
   saa tatu na nusu, *14:00* saa nane; *saa* is not said twice after "saa"), dates as *tarehe …*
   with Swahili month names, and *n.k.*, *k.m.*, *Bw.*, *Bi.*, *Dkt.*, *Prof.*, *Mhe.*
+- **Icelandic** (is): cardinals in the masculine counting forms with *og* before the last element
+  (*101* eitt hundrað og einn, *124* eitt hundrað tuttugu og fjórir, *1200* eitt þúsund og tvö
+  hundruð), hundrað and þúsund with neuter counts, milljón with feminine ones; the decimal comma
+  said *komma*, *prósent*; ordinals with a full stop (*3. maí* þriðji maí); dates in CLDR's order
+  with the year in the neuter (*15.03.2024* fimmtándi mars tvö þúsund tuttugu og fjögur);
+  krónur (`kr`, `kr.`, `ISK`), €, $ and £ after the amount in its form and gender (*1 kr.* ein
+  króna, *21 €* tuttugu og ein evra); clock times *10:30*, and *10.30* after *kl.*; *t.d.*,
+  *o.s.frv.*, *þ.e.*, *þ.e.a.s.*, *m.a.*, *u.þ.b.*, *kl.*, *nr.*.
 - **Estonian** (et): cardinals by the CLDR rules with *sada* and *tuhat* for one hundred and one
   thousand (*2024* kaks tuhat kakskümmend neli), the decimal comma said *koma*, *protsenti*;
   ordinals with a full stop (*3. mai* kolmas mai), in the genitive or adessive before *aasta* and

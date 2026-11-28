@@ -1,6 +1,6 @@
 # Languages
 
-uccharan phonemises 71 language tags. English (US and British) and Hindi have hand-built front
+uccharan phonemises 72 language tags. English (US and British) and Hindi have hand-built front
 ends with their own lexicons, and Arabic, Hebrew, Korean, Mandarin, Cantonese and Thai have their own readers; the others run on two shared engines, one for Brahmic and
 Perso-Arabic scripts and one for alphabets (Latin-script languages, Greek, Russian and Kazakh
 in Cyrillic, and Georgian), each driven by a short language file of letters, rewrite rules, exceptions and number
@@ -80,6 +80,7 @@ Runs on that machine differ by about ±10 %.
 | Latvian | `lv` | `lv` | FLORES-200, 1,012 sentences | 1.98 % | 1.43 % | 3.7× | Piper `lv_LV` (aivars) |
 | Lithuanian | `lt` | `lt` | FLORES-200, 1,012 sentences | 1.12 % | 0.98 % | 1.8× | none in bolo; Piper `lt_LT` (ingute, reginute1) use Piper's own Lithuanian phonemiser, not espeak-ng |
 | Estonian | `et` | `et` | FLORES-200, 1,012 sentences | 5.09 % | 4.94 % | 1.8× | Piper `et_EE` (news, 4 speakers) |
+| Icelandic | `is` | `is` | FLORES-200, 1,012 sentences | 2.46 % | 1.73 % | 1.9× | Piper `is_IS` (bui in bolo; salka, steinn, ugla upstream) |
 | Georgian (Mkhedruli) | `ka` | `ka` ⊕ | Tatoeba, 2,000 sentences; FLORES-200, 1,012 sentences | 0.13 %; 0.41 % | 0.14 %; 0.24 % | 1.5× ⊕ | Piper `ka_GE` (natia) |
 | Kazakh (Cyrillic) | `kk` | `kk` ⊕ | Tatoeba, 2,000 sentences; FLORES-200, 1,012 sentences | 0.25 %; 0.39 % | 0.25 %; 0.30 % | 1.3× ⊕ | Piper `kk_KZ` (issai, iseke, raya) |
 | Welsh | `cy` | `cy` ⊕ | Tatoeba, 861 sentences; FLORES-200, 1,012 sentences | 1.02 %; 1.52 % | 0.88 %; 1.42 % | 1.4× ⊕ | Piper `cy_GB` (bu_tts, gwryw_gogleddol) |
@@ -995,6 +996,31 @@ above and the reference's English words). Improved mode: 30 of 30 hand-written t
 reference 29 of 30). Normalise-only mode: 15 of 17 held-out rows of `tools/eval/gold/norm/sw.tsv`
 (*Sh. 200*, whose full stop ends the sentence before the amount, and *-5*, which the compatible
 normalise-only reading leaves without its minus).
+
+**Icelandic** (`is`, also `is-is`, `isl`, `ice`, `icelandic`; espeak voice `is`, as the Piper voices
+`is_IS-bui-medium` (in bolo), `-salka-`, `-steinn-` and `-ugla-medium` were trained) is read by
+letter rules (`crates/uccharan/lang/is.lang`, written from the Wikipedia pages "Icelandic
+phonology", "Icelandic orthography" and "Help:IPA/Icelandic", Árnason 2011 and Einarsson 1945; not
+from espeak-ng): stress on the first syllable, its vowel long before at most one consonant (or
+before p t k s + j v r, or another vowel); á aʊ, é jɛ, í ý i, ó oʊ, ú u, æ aɪ, au øy, ei ey eɪ,
+u ʏ (written y, as the voices write it), the vowels before ng and nk (*ganga* ɡˈaʊŋɡa, *lengur*);
+p t k aspirated only at the start of a word (b d ɡ elsewhere), preaspiration of pp tt kk and of p
+t k before l m n (*ekki* ˈɛhɟɪ, *vatn*), ll as tl or dl, nn after a long vowel or diphthong as dn
+(*einn* ˈeɪdn), rn as rdn, voiceless sonorants before p t k and a final l (*til* tˈɪːl#, *fólk*;
+the reference writes # after them, improved mode l̥ n̥ m̥ r̥), hv kʋ, hj ç, hl hn hr, k and g
+palatal before a front vowel (*kemur* cˈɛːmyr, *geta*), f ʋ between vowels and b before l and n,
+g ɣ between vowels and x at the end, the long -leg- (*líklega*), and secondary stress on the third
+syllable, diphthongs counted once. Compatible mode keeps the reference's epenthetic ə before r
+after a consonant (*frá* fərˈaʊː) and ɾr between vowels; improved mode leaves both out. Numbers:
+compatible mode as the voice (masculine counting forms, *eitt hundrað*, *tvö þúsund*, *ein
+milljón*, tens and units joined by *og*); improved and normalise-only mode by rules written after
+CLDR's with its errors corrected (*sjö*, *milljón*, *hundruð*, og only before the last element:
+*124* eitt hundrað tuttugu og fjórir, *1200* eitt þúsund og tvö hundruð), ordinals written for
+uccharan with a full stop (*3. maí* þriðji maí), dates in CLDR's order with the year in the
+neuter, krónur (`kr`, `ISK`), evrur, dollarar and pund in the amount's form and gender (*1 kr.* ein
+króna, *21 €* tuttugu og ein evra). Held-out FLORES-200: PER 2.46 %, 1.73 % without digits; most of
+the rest is the reference's long vowels and voiceless marks in compounds (*jafnvel*
+jˈabhn#ʋɛːl#). Improved mode: 28 of 30 hand-written test words (the reference 20 of 30).
 
 **Estonian** (`et`, also `et-ee`, `est`, `ekk`, `estonian`; espeak voice `et`, as the Piper voice
 `et_EE-news-medium` was trained) is read by letter rules (`crates/uccharan/lang/et.lang`, written

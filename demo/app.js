@@ -83,6 +83,7 @@ const GROUPS = [
     ["sl", "Slovenian · Slovenščina", ["Sestanek bo 5. maja ob 10:30, vstopnica stane 12 €.", "Otrok je pil mleko in jedel kruh."]],
     ["fi", "Finnish · Suomi", ["Hyvää huomenta, mitä kuuluu?"]],
     ["ca", "Catalan · Català", ["Bon dia, com estàs?"]],
+    ["is", "Icelandic · Íslenska", ["Góðan daginn! Miðinn kostaði 2.500 kr. þann 15.03.2024 og lestin fer kl. 10.30."]],
     ["et", "Estonian · Eesti", ["Tere! 2024. aastal maksis pilet 12,50 €, rong väljub kell 10.30."]],
     ["lt", "Lithuanian · Lietuvių", ["Labas! 2024 m. kovo 15 d. bilietas kainavo 21 €, traukinys išvyksta 10:30."]],
     ["lv", "Latvian · Latviešu", ["Labdien! 2024. gada 15. martā biļete maksāja 12,50 €, vilciens atiet plkst. 10.30."]],

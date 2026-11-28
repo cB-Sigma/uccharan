@@ -66,6 +66,7 @@ IMPROVED = [
     ("lv", "Latvian"),
     ("lt", "Lithuanian"),
     ("et", "Estonian"),
+    ("is", "Icelandic"),
     ("vi", "Vietnamese"),
     ("tl", "Tagalog"),
     ("sr", "Serbian"),

@@ -328,3 +328,12 @@ def test_welsh():
     assert uccharan.phonemize("rhif", lang="welsh", improved=True) == "r̥ˈiːv"
     assert uccharan.normalize("300", "cy").text == "tri chant"
     assert uccharan.normalize("2000", "cy").text == "dwy fil"
+
+
+def test_icelandic():
+    # Preaspiration, voiceless sonorants, og before the last number word, króna.
+    assert "is" in uccharan.LANGUAGES
+    assert uccharan.phonemize("ekki", lang="is") == "ˈɛhɟɪ"
+    assert uccharan.phonemize("til", lang="icelandic", improved=True) == "tˈɪːl̥"
+    assert uccharan.normalize("101", "is").text == "eitt hundrað og einn"
+    assert uccharan.normalize("21 €", "is").text == "tuttugu og ein evra"

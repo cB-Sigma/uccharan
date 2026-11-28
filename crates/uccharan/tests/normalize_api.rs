@@ -732,6 +732,25 @@ fn malay_forms() {
     }
 }
 
+/// Icelandic: masculine counting forms with og before the last element,
+/// ordinals with a full stop, the neuter year, króna and evra feminine.
+#[test]
+fn icelandic_forms() {
+    for (t, want) in [
+        ("Það komu 25 manns.", "Það komu tuttugu og fimm manns."),
+        ("101", "eitt hundrað og einn"),
+        ("3. maí", "þriðji maí"),
+        ("15.03.2024", "fimmtándi mars tvö þúsund tuttugu og fjögur"),
+        ("1 kr.", "ein króna."),
+        ("21 €", "tuttugu og ein evra"),
+        ("kl. 10.30", "klukkan tíu þrjátíu"),
+    ] {
+        let n = norm(t, Lang::Is);
+        check(t, &n);
+        assert_eq!(n.text, want, "{t}");
+    }
+}
+
 /// Estonian: CLDR cardinals, ordinals with a full stop in the case of the
 /// word after them, the day-month-year date, euro after the amount.
 #[test]
@@ -1124,6 +1143,7 @@ fn latin_numbers_round_trip() {
         (Lang::Lv, 5.0),
         (Lang::Lt, 17.5),
         (Lang::Et, 6.0),
+        (Lang::Is, 18.0),
         (Lang::Vi, 18.0),
         (Lang::Uk, 0.5),
         (Lang::Tl, 0.5),

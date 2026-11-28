@@ -1,0 +1,43 @@
+# Icelandic (standard Icelandic): improved-mode gold set, dev split.
+# Written by hand before any improved-mode work on the language was measured on
+# it; the dev/test split was fixed when the file was written. Test rows are
+# scored once per change of the language and never used to adjust rules.
+# Sources (standard descriptions; no phonemizer):
+#   Wikipedia, "Icelandic phonology" and "Help:IPA/Icelandic"; Árnason (2011), The Phonology of Icelandic and Faroese; Einarsson (1945), Icelandic
+# Notation: stress on the first syllable; á aʊ, é jɛ, í ý i, ó oʊ, ú u, æ aɪ, au øy, ei ey eɪ, i y ɪ, u y (ʏ), e ɛ, o ɔ, ö œ; aspirated p t k at the start of a word written p t k (c before a front vowel), unaspirated stops b d ɡ ɟ; preaspiration h before the stop (ekki ɛhcɪ written ɛhɟɪ); voiceless sonorants l̥ n̥ r̥; þ θ, ð ð; f between vowels v (ʋ accepted); g between vowels ɣ.
+# check=ipa: segments must equal one expected form after notational
+# normalisation (stress marks, tie bars, non-syllabic and syllabic marks
+# removed; vowel length not compared; a long consonant written with ː counts
+# as double); the primary stress must fall on the same vowel. Alternatives are
+# separated by |.
+# id	word	expected
+is-d01	hús	hˈuːs
+is-d02	maður	mˈaːðyr
+is-d03	kona	kˈɔːna
+is-d04	barn	bˈardn̥
+is-d05	dagur	dˈaːɣyr
+is-d06	nótt	nˈoʊht
+is-d07	sól	sˈoʊːl̥
+is-d08	vatn	ʋˈahtn̥|vˈahtn̥|ʋˈahdn̥
+is-d09	fjall	fjˈatl̥
+is-d10	hestur	hˈɛstyr|hˈɛsdyr
+is-d11	þakka	θˈahka|θˈahɡa
+is-d12	ekki	ˈɛhcɪ|ˈɛhɟɪ
+is-d13	takk	tˈahk|tˈahɡ
+is-d14	gott	ɡˈɔht|ɡˈɔhd
+is-d15	bók	bˈoʊːk|bˈoʊːɡ
+is-d16	hafa	hˈaːʋa|hˈaːva
+is-d17	segja	sˈɛjja|sˈeɪja
+is-d18	eitt	ˈeɪht|ˈeɪhd
+is-d19	fara	fˈaːra
+is-d20	heima	hˈeɪːma
+is-d21	kaupa	kʰˈøyːpa|kˈøyːpa|kˈøyːba
+is-d22	ég	jˈɛːɣ|jˈɛːx
+is-d23	þú	θˈuː
+is-d24	hann	hˈan
+is-d25	hún	hˈuːn
+is-d26	bær	bˈaɪːr
+is-d27	mjólk	mjˈoʊl̥k|mjˈoʊl̥ɡ
+is-d28	hlaupa	l̥ˈøyːpa|l̥ˈøyːba
+is-d29	hvað	kʋˈaːð|kvˈaːð
+is-d30	Ísland	ˈistland|ˈislant|ˈisland

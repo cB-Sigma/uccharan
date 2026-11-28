@@ -338,3 +338,11 @@ test("Welsh: digraphs, y and w as vowels, decimal numbers with their mutations",
   assert.equal((await uccharan.normalize("300", { lang: "cy" })).text, "tri chant");
   assert.equal((await uccharan.normalize("2000", { lang: "cy" })).text, "dwy fil");
 });
+
+test("Icelandic: preaspiration, voiceless sonorants, og before the last number word", async () => {
+  assert.ok(uccharan.LANGUAGES.includes("is"));
+  assert.equal(await uccharan.phonemize("ekki", { lang: "is" }), "ˈɛhɟɪ");
+  assert.equal(await uccharan.phonemize("til", { lang: "icelandic", improved: true }), "tˈɪːl̥");
+  assert.equal((await uccharan.normalize("101", { lang: "is" })).text, "eitt hundrað og einn");
+  assert.equal((await uccharan.normalize("21 €", { lang: "is" })).text, "tuttugu og ein evra");
+});

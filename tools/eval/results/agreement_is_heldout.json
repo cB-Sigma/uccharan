@@ -1,0 +1,243 @@
+{
+ "language": "is",
+ "reference": "espeak-ng 1.52.0 voice is (library API)",
+ "set": "heldout",
+ "sentence_level": {
+  "sentences": 1012,
+  "reference_symbols": 174761,
+  "per": 0.02459358781421484,
+  "per_without_stress": 0.022397580984702535,
+  "exact_sentence": 0.22529644268774704,
+  "exact_sentence_without_stress": 0.2450592885375494,
+  "piper_shape_per": 0.02449942840326433,
+  "piper_shape_exact_sentence": 0.22430830039525693,
+  "word_count_mismatch_sentences": 170,
+  "errors_by_class": {
+   "consonant": {
+    "count": 1849,
+    "share": 0.43020009306654255,
+    "per_contribution": 0.010580163766515412
+   },
+   "stress": {
+    "count": 812,
+    "share": 0.18892508143322476,
+    "per_contribution": 0.004646345580535703
+   },
+   "length": {
+    "count": 713,
+    "share": 0.16589111214518382,
+    "per_contribution": 0.00407985763414034
+   },
+   "vowel": {
+    "count": 539,
+    "share": 0.1254071661237785,
+    "per_contribution": 0.0030842121525969752
+   },
+   "other": {
+    "count": 224,
+    "share": 0.05211726384364821,
+    "per_contribution": 0.0012817505049753663
+   },
+   "word-boundary": {
+    "count": 161,
+    "share": 0.03745928338762215,
+    "per_contribution": 0.0009212581754510445
+   }
+  },
+  "top_confusions": [
+   {
+    "edit": "ː→∅",
+    "count": 581
+   },
+   {
+    "edit": "ˌ→ˈ",
+    "count": 281
+   },
+   {
+    "edit": "#→∅",
+    "count": 233
+   },
+   {
+    "edit": "ˈ→∅",
+    "count": 166
+   },
+   {
+    "edit": "h→∅",
+    "count": 165
+   },
+   {
+    "edit": "∅→ː",
+    "count": 132
+   },
+   {
+    "edit": "∅→ ",
+    "count": 95
+   },
+   {
+    "edit": "ˈ→ˌ",
+    "count": 94
+   },
+   {
+    "edit": "x→ɡ",
+    "count": 85
+   },
+   {
+    "edit": "r→∅",
+    "count": 82
+   },
+   {
+    "edit": "∅→ˈ",
+    "count": 75
+   },
+   {
+    "edit": "∅→n",
+    "count": 73
+   },
+   {
+    "edit": "ɡ→ɟ",
+    "count": 70
+   },
+   {
+    "edit": "∅→h",
+    "count": 66
+   },
+   {
+    "edit": " →∅",
+    "count": 66
+   },
+   {
+    "edit": "∅→#",
+    "count": 65
+   },
+   {
+    "edit": "ɛ→∅",
+    "count": 63
+   },
+   {
+    "edit": "∅→ə",
+    "count": 63
+   },
+   {
+    "edit": "ˌ→∅",
+    "count": 62
+   },
+   {
+    "edit": "θ→ð",
+    "count": 59
+   },
+   {
+    "edit": "j→∅",
+    "count": 54
+   },
+   {
+    "edit": "∅→s",
+    "count": 49
+   },
+   {
+    "edit": "ɔ→y",
+    "count": 48
+   },
+   {
+    "edit": "∅→ɔ",
+    "count": 45
+   },
+   {
+    "edit": "∅→ɣ",
+    "count": 44
+   }
+  ],
+  "word_error_by_class": {
+   "lexicon": {
+    "words": 16699,
+    "wrong": 1328,
+    "rate": 0.07952572010300019
+   }
+  },
+  "by_subset": {
+   "with-digits": {
+    "sentences": 197,
+    "per": 0.0483890696479683,
+    "exact_sentence": 0.07614213197969544
+   },
+   "no-digits": {
+    "sentences": 815,
+    "per": 0.01732843356935855,
+    "exact_sentence": 0.26134969325153373
+   }
+  },
+  "examples_of_disagreement": [
+   {
+    "id": "flores-devtest-445",
+    "text": "Þýskaland átti von á svipuðum viðbrögðum við ótakmörkuðum stríðsrekstri kafbáta því viðbrögðin voru takmörkuð við þessu bragði.",
+    "reference": "θˈisɡaland ˌaʊhdɪ ʋˈɔːn aʊː sʋˈɪːbyðym ʋˈɪðbərœɣðym ʋɪːð ˈoʊːdaɡhm#ˌœrr#ɡyðym sdərˈiðsərɛxsdərɪ kˈafbaʊda θʋiː ʋˈɪðbərœɣðɪn ʋˌɔːɾry tˈaɡhm#œrr#ɡyð ʋɪːð θˌɛssy bərˈaɣðɪ",
+    "uccharan": "θˈisɡaland ˌaʊhdɪ ʋˈɔːn aʊː sʋˈɪːbyðym ʋˈɪðbərœɣðym ʋɪːð ˈoʊːdaɡmˌœrr#ɡyðym sdərˈiðsərɛɡsdərɪ kˈafbaʊda θʋiː ʋˈɪðbərœɣðɪn ʋˌɔːɾry tˈaɡmœrr#ɡyð ʋɪːð θˌɛssy bərˈaɣðɪ"
+   },
+   {
+    "id": "flores-devtest-367",
+    "text": "Tígrisdýrið er í sömu ættkvísl (Cenus Panthera) og ljón, hlébarðar og jagúar. Þessir fjórir kettir eru þeir einu sem geta öskrað.",
+    "reference": "tˈiɣərɪsdˌiɾrɪð ɛːr iː sˈœːmy ˈaɪhdɡʋisl# sˈɛːnys pˈan#dhɛːɾra ɔːx ljˈoʊːn l#jˈɛːbarðar ɔːx jˈaːɡuar θˌɛssɪr fjˈoʊːɾrɪr cˈɛhdɪr ˌɛːɾry θeɪːr ˈeɪːny sɛːm ɟˌɛːda ˈœsɡərað",
+    "uccharan": "tˈiɣərɪsdˌiɾrɪð ɛːr iː sˈœːmy ˈaɪhdɡʋisl kˈɛːnys pˈan#dhɛɾra ɔːx ljˈoʊːn l#jˈɛːbarðar ɔːx jˈaːɣuar θˈɛssɪr fjˈoʊːɾrɪr cˈɛhdɪr ˌɛːɾry θeɪːr ˈeɪːny sɛːm ɟˌɛːda ˈœsɡərað"
+   },
+   {
+    "id": "flores-devtest-714",
+    "text": "Þó Goma sé nokkuð örugg, skal huga vel að öllum ferðum út fyrir Goma, til að átta sig á hver staða átakanna er sem geysa enn í héraðinu North Kivu.",
+    "reference": "θˈoʊː ɡˈɔːma sjˈɛː nˌɔhɡyð ˌœrˈyɡ sɡˈaːl# hˈyːɣa ʋˈɛːl# aːð ˈœdlym fˈɛrðym ˈuːd fˌɪːɾrɪr ɡˈɔːma tɪːl# aːð ˈaʊhda sˈɪːx aʊː kʋɛːr sdˈaːða ˈaʊːdaɡˌanna ɛːr sɛːm ɟˈeɪːsa ˈɛn iː hjˈɛːɾraðˌɪny nˈɔrr#θ cˈɪːʋy",
+    "uccharan": "θˈoʊː ɡˈɔːma sjˈɛː nˌɔhɡyð ˈœːɾryɡ sɡˈaːl# hˈyːɣa ʋˈɛːl# aːð ˈœdlym fˈɛrðym ˈuːd fˌɪːɾrɪr ɡˈɔːma tɪːl# aːð ˈaʊhda sˈɪːx aʊː kʋɛːr sdˈaːða ˈaʊːdaɡˌanna ɛːr sɛːm ɟˈeɪːsa ˈɛn iː hjˈɛːɾraðˌɪny nˈɔrr#dh cˈɪːʋy"
+   },
+   {
+    "id": "flores-devtest-953",
+    "text": "Vinsamlegast sýndu þá virðingu og alvarleika sem staðurinn á skilið. Ekki grínast með helförina eða nasista.",
+    "reference": "ʋˈɪnsamlˌɛːɣasd sˈindy θaʊː ʋˈɪrðiŋɡy ɔːx ˌalʋˈadleɪɡa sɛːm sdˈaːðyɾrɪn aʊː sɟˈɪːlɪð ˌɛhɟɪ ɡərˈiːnasd mɛːð hˈɛlʋœɾrˌɪna ˌɛːða nˈaːsɪsda",
+    "uccharan": "ʋˈɪnsamlˌɛːɣasd sˈindy θaʊː ʋˈɪrðiŋɡy ɔːx ˈalʋadlˌeɪɡa sɛːm sdˈaːðyɾrɪn aʊː sɟˈɪːlɪð ˌɛhɟɪ ɡərˈiːnasd mɛːð hˈɛlfœɾrˌɪna ˌɛːða nˈaːsɪsda"
+   },
+   {
+    "id": "flores-devtest-590",
+    "text": "Við ættleiðingu afsala foreldrar barnsins réttindum sínum svo að aðrir foreldrar geti alið upp barnið.",
+    "reference": "ʋɪːð ˈaɪhdleɪðˌiŋɡy ˈafsala fˈɔːɾrɛldərar bˈardn#sɪns rjˈɛhdɪndym sˌiːnym sʋˈɔː aːð ˈaðərɪr fˈɔːɾrɛldərar ɟˈɛːdɪ ˌalˈɪːð ˈyhb bˈardn#ɪð",
+    "uccharan": "ʋɪːð ˈaɪhdleɪðˌiŋɡy ˈafsala fˈɔːɾrɛldərar bˈardn#sɪns rjˈɛhdɪndym sˌiːnym sʋˈɔː aːð ˈaðərɪr fˈɔːɾrɛldərar ɟˈɛːdɪ ˈaːlɪð ˈyhb bˈardn#ɪð"
+   },
+   {
+    "id": "flores-devtest-301",
+    "text": "Mótmælin, sem voru stundum með ofbeldi, fóru af stað vegna þess að kosningar voru ekki haldnar, ákveðnar kosningar áttu að fara fram árið 2011.",
+    "reference": "mˈoʊdhm#aɪlɪn sɛːm ʋˌɔːɾry sdˈyndym mɛːð ˈɔfbɛldɪ fˈoʊːɾry aːf sdˈaːð ʋˈɛɡna θɛss aːð kˈɔsniŋɡar ʋˌɔːɾry ˌɛhɟɪ hˈaldnar ˈaʊːɡʋɛðnar kˈɔsniŋɡar ˌaʊhdy aːð fˈaːɾra fəraːm ˈaʊːɾrɪθ tʋˈœː θˈuːsynd ɔːɣ ˈɛdlɛʋˌy",
+    "uccharan": "mˈoʊdhm#aɪlɪn sɛːm ʋˌɔːɾry sdˈyndym mɛːð ˈɔfbɛldɪ fˈoʊːɾry aːf sdˈaːð ʋˈɛɡna θɛss aːð kˈɔsniŋɡar ʋˌɔːɾry ˌɛhɟɪ hˈaldnar ˈaʊːɡʋɛðnar kˈɔsniŋɡar ˈaʊhdy aːð fˈaːɾra fəraːm ˈaʊːɾrɪð tʋˈœː θˈuːsynd ˈɛdlɛʋˌy"
+   },
+   {
+    "id": "flores-devtest-424",
+    "text": "Árið 1624 reisti Hollenska Austur-Indíafélagið búðir í suðvesturhluta Taívan og breytti framleiðsluhefðum innbyggja á hrísgrjónum og réð verkafólk frá Kína til að vinna á hrísgrjóna- og sykurreyrsplantekrum fyrirtækisins.",
+    "reference": "ˈaʊːɾrɪθ ˈeɪhd θˈuːsynd sˈɛːxshˈyndryð tˈyhdyɣˌyɔːɣfjˈoʊːɾrɪrr# rˈeɪsdɪ hˈɔdlɛnsɡa ˈøysdyrˈɪndiˌaʋjɛːlˌajɪð bˈuːðɪr iː sˈyðʋɛsdˌyrr#l#yda tˈaːiʋan ɔːx bərˈeɪhdɪ fərˈamleɪðslˌyhɛfðym ˈɪnbɪɡja aʊː hr#ˈisɡərjoʊnym ɔːx rjˈɛːð ʋˈɛrr#ɡaʋoʊl#ɡ fəraʊː cˈiːna tɪːl# aːð ʋˈɪnna aʊː hr#ˈisɡərjoʊna ɔːx sˈɪːɡyrɾrˌeɪrr#sblan#dˌɛːɡərym fˈɪːɾrɪrr#dˌaɪɟɪsɪns",
+    "uccharan": "ˈaʊːɾrɪð ˈeɪhd θˈuːsynd sˈɛːxs hˈyndəryðɔːɣ tˈyhdyɣˌyɔːɣfjˈoʊːɾrɪrr# rˈeɪsdɪ hˈɔdlɛnsɡa ˈøysdyrˈɪndiˌaʋjɛlˌajɪð bˈuːðɪr iː sˈyðʋɛsdˌyrhl#yda tˈaːiʋan ɔːx bərˈeɪhdɪ fərˈamleɪðslˌyhɛfðym ˈɪnbɪɡja aʊː hr#ˈisɡərjoʊnym ɔːx rjˈɛːð ʋˈɛrr#ɡaʋoʊl#ɡ fəraʊː cˈiːna tɪːl# aːð ʋˈɪnna aʊː hr#ˈisɡərjoʊna ɔːx sˈɪːɡyrɾrˌeɪrr#sblan#dˌɛɡərym fˈɪːɾrɪrr#dˌaɪɟɪsɪns"
+   },
+   {
+    "id": "flores-devtest-693",
+    "text": "Lengra suður eru Níagarafossar og í norður eru heimkynni ósnortnar náttúrufegurðar Muskoka og víðar.",
+    "reference": "lˈeɪŋɡəra sˈyːðyr ˌɛːɾry nˈiːaɣˌaɾraʋˌɔssar ɔːx iː nˈɔrðyr ˌɛːɾry hˈeɪm#ɟɪnnɪ ˈoʊsnɔrr#hdhn#ar nˈaʊhduɾrˌyʋɛːɣˌyrðar mˈysɡɔɡa ɔːx ʋˈiːðar",
+    "uccharan": "lˈeɪŋɡəra sˈyːðyr ˌɛːɾry nˈiːaɣˌaɾraʋˌɔssar ɔːx iː nˈɔrðyr ˌɛːɾry hˈeɪm#ɟɪnnɪ ˈoʊsnɔrr#dnar nˈaʊhduɾrˌyʋɛɣˌyrðar mˈysɡɔɡa ɔːx ʋˈiːðar"
+   },
+   {
+    "id": "flores-devtest-491",
+    "text": "Það var á þessum tímapunkti sem titilinn höfuðborg tískunnar fluttist frá Konstantínópel yfir til Parísar.",
+    "reference": "θaːð ʋaːr aʊː θˌɛssym tˈiːmabˌuŋ#htdɪ sɛːm tˈɪːdɪlɪn hˈœːʋyðbɔrx tˈisɡynnar flˈyhdɪsd fəraʊː kˈɔnsdan#dˌinoʊbɛːl# ˈɪːʋɪr tɪːl# pˈaːɾrisar",
+    "uccharan": "θaːð ʋaːr aʊː θˌɛssym tˈiːmabˌuŋkdɪ sɛːm tˈɪːdɪlɪn hˈœːʋyðbɔrx tˈisɡynnar flˈyhdɪsd fəraʊː kˈɔnsdan#dˌinoʊbɛl# ˈɪːʋɪr tɪːl# pˈaːɾrisar"
+   },
+   {
+    "id": "flores-devtest-835",
+    "text": "Ef þig langar að prófa smágert en bragðgott bakkelsi skaltu prófa bakkelsið sem kallast á heimamáli Berliner, Pfannkuchen eða Krapfen.",
+    "reference": "ɛːf θɪːx lˈaʊŋɡar aːð pərˈoʊːʋa smˈaʊːɡɛrr#d ɛːn bərˈaɣðɡɔhd bˈahɟɛlsɪ sɡˈaldy pərˈoʊːʋa bˈahɟɛlsɪð sɛːm kˈadlasd aʊː hˈeɪːmamˌaʊlɪ bˈɛdlɪnɛːr pfˈanɡykhɛːn ˌɛːða ɡərˈabfɛːn",
+    "uccharan": "ɛːf θɪːx lˈaʊŋɡar aːð pərˈoʊːʋa smˈaʊːɣɛrr#d ɛːn bərˈaɣðɡɔhd bˈahɟɛlsɪ sɡˈal#dy pərˈoʊːʋa bˈahɟɛlsɪð sɛːm kˈadlasd aʊː hˈeɪːmamˌaʊlɪ bˈɛdlɪnɛr pfˈanɡykhɛn ˌɛːða ɡərˈabfɛn"
+   },
+   {
+    "id": "flores-devtest-80",
+    "text": "10. stormurinn á fellibyljatímabilinu í Atlantshafi sem hefur verið nefndur, heittempraði stormurinn Jerry, varð til á Atlantshafi í dag.",
+    "reference": "tˈiːy sdˈɔrmyɾrɪn aʊː fˈɛdlɪbˌɪljadˌimabˌɪlɪny iː ˈahdlan#dshˌaʋɪ sɛːm hˌɛːʋyr ʋˌɛːɾrɪð nˈɛmtyr hˈeɪhdɛm#bərˌaðɪ sdˈɔrmyɾrɪn jˈɛrɾrɪ ʋarð tɪːl# aʊː ˈahdlan#dshˌaʋɪ iː dˈaːx",
+    "uccharan": "tˈiːy sdˈɔrmyɾrɪn aʊː fˈɛdlɪbˌɪljadˌimabˌɪlɪny iː ˈahdlan#dshˌaʋɪ sɛːm hˌɛːʋyr ʋˌɛːɾrɪð nˈɛbhn#dyr hˈeɪhdɛm#bərˌaðɪ sdˈɔrmyɾrɪn jˈɛrɾrɪ ʋarð tɪːl# aʊː ˈahdlan#dshˌaʋɪ iː dˈaːx"
+   },
+   {
+    "id": "flores-devtest-162",
+    "text": "Kosningar í Frakklandi hafa almennt ekki verið mjög tæknilegar: kjósendur bregða sér afsíðis í kjörklefa, merkja við viðeigandi frambjóðanda á útprentað blað og stinga því síðan í umslag.",
+    "reference": "kˈɔsniŋɡar iː fərˈahɡlandɪ hˌaːʋa ˌalmˈɛnd ˌɛhɟɪ ʋˌɛːɾrɪð mjˈœːx tˈaɪɡhn#ɪlˌɛːɣar cjˈoʊːsɛndyr bərˈɛɣða sjˈɛːr ˈafsiðɪs iː cjˈœrr#ɡlɛːʋa mˈɛrr#ca ʋɪːð ʋˈɪːðeɪɣˌandɪ fərˈambjoʊðˌanda aʊː ˈudbərɛn#dað blˈaːð ɔːx sdˈiŋɡa θʋiː sˈiːðan iː ˈymslax",
+    "uccharan": "kˈɔsniŋɡar iː fərˈahɡlandɪ hˌaːʋa ˈalmɛnd ˌɛhɟɪ ʋˌɛːɾrɪð mjˈœːx tˈaɪɡnɪlˌɛːɣar cˈoʊːsɛndyr bərˈɛɣða sjˈɛːr ˈafsiðɪs iː cˈœrr#ɡlɛʋa mˈɛrr#ca ʋɪːð ʋˈɪːðeɪɣˌandɪ fərˈambjoʊðˌanda aʊː ˈudbərɛn#dað blˈaːð ɔːx sdˈiŋɡa θʋiː sˈiːðan iː ˈymslax"
+   }
+  ]
+ }
+}

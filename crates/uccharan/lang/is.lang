@@ -1,0 +1,595 @@
+# Icelandic. espeak-ng voice "is", as the Piper voices is_IS-bui-medium,
+# -salka-medium, -steinn-medium and -ugla-medium were trained. Written for
+# uccharan from descriptions of the language (Wikipedia "Icelandic phonology",
+# "Icelandic orthography" and "Help:IPA/Icelandic"; Árnason, The Phonology of
+# Icelandic and Faroese, 2011; Einarsson, Icelandic: Grammar, Texts,
+# Glossary, 1945), not from espeak-ng. Stress falls on the first syllable;
+# its vowel is long before at most one consonant, or before p t k s with j v
+# r after them. The accented vowels are á aʊ, é jɛ, í ý i, ó oʊ, ú u, æ aɪ,
+# au øy, ei ey eɪ; y and i are ɪ, u is ʏ (written y, as the reference voice
+# and the Piper voices write it), ö œ. p t k are aspirated at the start of a
+# word and written b d ɡ elsewhere; a double pp tt kk, and p t k before
+# l m n, are preaspirated (ekki ɛhcɪ); ll is tl or dl and nn after a long
+# vowel or diphthong dn; l m n r are voiceless before p t k and a final l
+# is voiceless (written with # after it, as the reference voice writes it);
+# hv is kv, hj ç, hl hn hr the voiceless sonorants; k g are palatal c ɟ
+# before a front vowel; f is ʋ between vowels and b before l n; g is ɣ
+# between vowels and x at the end of a word and before t.
+
+[meta]
+tag = is
+vowels = a e i o u y ɛ ɪ ɔ œ ø
+stress = initial
+secondary = auto
+stress-options = final-no-secondary
+spell-stress = first
+spell-vowels = aeiouyáéíóúýæöþð
+number-rules = yes
+number-join = keep
+
+[classes]
+V = a e i o u y á é í ó ú ý æ ö
+C = b d ð f g h j k l m n p r s t v x z þ c q w
+# Front vowels, before which k and g are palatal.
+F = e i í y ý æ j é
+# p t k s, after which j v r keep a vowel long.
+PTKS = p t k s
+JVR = j v r
+VL = p t k f s
+# Phonemes in [post].
+VP = a ɛ ɪ ɔ y œ i u e o ø
+SCHWA = ə
+VLP = p t k s f h θ c
+CP = b d ð f ɡ ɣ h j k l m n p r s t v x θ ʋ c ɟ ç ɾ
+
+[pre]
+# Vowels before ng and nk (ganga, lengur, kringum).
+a -> aU / _ n g | _ n k
+e -> eI / _ n g | _ n k
+i -> i / _ n g | _ n k
+y -> i / _ n g | _ n k
+u -> u / _ n g | _ n k
+ö -> øY / _ n g | _ n k
+# Vowels of the stressed (first) syllable: long before at most one
+# consonant (and before p t k s + j v r).
+á -> aUː / # {C}* _ {C} {V} | # {C}* _ {C} # | # {C}* _ # | # {C}* _ {PTKS} {JVR} | # {C}* _ {V}
+é -> jɛː / # {C}* _ {C} {V} | # {C}* _ {C} # | # {C}* _ # | # {C}* _ {PTKS} {JVR} | # {C}* _ {V}
+í -> iː / # {C}* _ {C} {V} | # {C}* _ {C} # | # {C}* _ # | # {C}* _ {PTKS} {JVR} | # {C}* _ {V}
+ý -> iː / # {C}* _ {C} {V} | # {C}* _ {C} # | # {C}* _ # | # {C}* _ {PTKS} {JVR} | # {C}* _ {V}
+ó -> oUː / # {C}* _ {C} {V} | # {C}* _ {C} # | # {C}* _ # | # {C}* _ {PTKS} {JVR} | # {C}* _ {V}
+ú -> uː / # {C}* _ {C} {V} | # {C}* _ {C} # | # {C}* _ # | # {C}* _ {PTKS} {JVR} | # {C}* _ {V}
+æ -> aIː / # {C}* _ {C} {V} | # {C}* _ {C} # | # {C}* _ # | # {C}* _ {PTKS} {JVR} | # {C}* _ {V}
+au -> øYː / # {C}* _ {C} {V} | # {C}* _ {C} # | # {C}* _ # | # {C}* _ {PTKS} {JVR} | # {C}* _ {V}
+ei -> eIː / # {C}* _ {C} {V} | # {C}* _ {C} # | # {C}* _ # | # {C}* _ {PTKS} {JVR} | # {C}* _ {V}
+ey -> eIː / # {C}* _ {C} {V} | # {C}* _ {C} # | # {C}* _ # | # {C}* _ {PTKS} {JVR} | # {C}* _ {V}
+a -> aː / # {C}* _ {C} {V} | # {C}* _ {C} # | # {C}* _ # | # {C}* _ {PTKS} {JVR} | # {C}* _ {V}
+e -> eIː / # {C}* _ g i
+e -> ɛː / # {C}* _ {C} {V} | # {C}* _ {C} # | # {C}* _ # | # {C}* _ {PTKS} {JVR} | # {C}* _ {V}
+i -> ɪː / # {C}* _ {C} {V} | # {C}* _ {C} # | # {C}* _ # | # {C}* _ {PTKS} {JVR} | # {C}* _ {V}
+y -> ɪː / # {C}* _ {C} {V} | # {C}* _ {C} # | # {C}* _ # | # {C}* _ {PTKS} {JVR} | # {C}* _ {V}
+o -> ɔː / # {C}* _ {C} {V} | # {C}* _ {C} # | # {C}* _ # | # {C}* _ {PTKS} {JVR} | # {C}* _ {V}
+u -> yː / # {C}* _ {C} {V} | # {C}* _ {C} # | # {C}* _ # | # {C}* _ {PTKS} {JVR} | # {C}* _ {V}
+ö -> œː / # {C}* _ {C} {V} | # {C}* _ {C} # | # {C}* _ # | # {C}* _ {PTKS} {JVR} | # {C}* _ {V}
+á -> aU
+é -> jɛ
+í -> i
+ý -> i
+ó -> oU
+ú -> u
+æ -> aI
+au -> øY
+ei -> eI
+ey -> eI
+a -> a
+e -> ɛ
+i -> ɪ
+y -> ɪ
+o -> ɔ
+u -> y
+ö -> œ
+# Consonants.
+þ -> θ
+hv -> kʋ
+hj -> ç
+hl -> l# / # _
+hn -> n# / # _
+hl -> hl#
+hn -> hn#
+hr -> hr#
+fn -> bhn# / {V} _
+tn -> hdhn# / {V} _
+ggj -> ɡj
+dd -> d
+gg -> ɡ
+ff -> f
+pn -> bhn# / {V} _
+tm -> dhm# / {V} _
+k -> x / l _ s
+# The suffix -leg- has a long e (líklega lˈiɡlɛːɣa).
+leg -> lɛːɣ / {V} {C}* _ {V}
+leg -> lɛːx / {V} {C}* _ #
+p -> f / _ t
+kj -> c
+gj -> jj / {V} _
+gj -> ɟ
+kt -> td / {V} _
+ð -> θ / _ k | _ p | _ t | _ f
+mm -> m / _ #
+# Preaspiration of double stops and of p t k before l m n.
+pp -> hb
+tt -> hd
+kk -> hɟ / _ {F}
+kk -> hɡ
+p -> hb / {V} _ l | {V} _ n | {V} _ m
+t -> hd / {V} _ l | {V} _ n | {V} _ m
+# ll and nn.
+ll -> tl# / _ t # | _ #
+ll -> dl
+nn -> dn / á _ | í _ | ó _ | ú _ | ý _ | æ _ | e i _ | e y _ | a u _
+nn -> nn / _ {V}
+nn -> n
+rn -> rdn#
+rl -> dl
+rr -> rɾr
+# Voiceless sonorants before p t k and a final l.
+l -> l# / {V} _ k # | {V} _ p | {V} _ t | {V} _ #
+n -> n# / {V} _ t
+m -> m# / {V} _ t | {V} _ k | {V} _ p
+r -> rr# / {V} _ t | {V} _ k | {V} _ p | {V} _ s | {V} _ f
+nk -> ŋ#hɡ / {V} _ {V}
+nk -> ŋk
+ng -> ɲɟ / _ {F}
+ng -> ŋɡ
+# k and g: palatal before a front vowel; p t k unaspirated after the start.
+k -> ɡ / # _ r | # _ l
+k -> c / # _ {F}
+k -> k / # _
+k -> ɟ / _ {F}
+k -> ɡ
+g -> ɟ / # _ {F}
+g -> ɡ / # _
+g -> x / _ # | _ t | _ s
+n -> n# / g _ #
+g -> j / {V} _ i | {V} _ j
+g -> ɣ / {V} _ {V} | {V} _ ð | {V} _ r
+g -> ɟ / _ {F}
+g -> ɡ
+p -> p / # _
+p -> b
+t -> t / # _
+t -> d
+# f: ʋ between vowels, b before l and n.
+f -> ʋ / {V} _ {V}
+f -> b / {V} _ l | {V} _ n
+f -> f
+v -> ʋ
+# r: an epenthetic ə after a consonant before a vowel (frá fəraUː),
+# ɾr between vowels.
+r -> ɾr / l _ {V}
+r -> ər / {C} _ j
+r -> ər / {C} _ {V}
+r -> ɾr / {V} _ {V}
+r -> r
+j -> j
+x -> ks
+z -> s
+c -> k
+w -> ʋ
+q -> k
+
+# Improved mode: the voiceless sonorants with the IPA mark (l̥ n̥ m̥ r̥ ŋ̊),
+# r between vowels and after r a single r, no epenthetic ə before r.
+[post.improved]
+rr# -> r̥
+r# -> r̥
+l# -> l̥
+n# -> n̥
+m# -> m̥
+ŋ# -> ŋ̊
+hdh -> hd
+ɾr -> r
+{SCHWA} -> 0
+
+[words]
+# Number words as the reference voice reads them (`#`: a word of a number).
+núll# nˈutl#
+einn# ˈeɪdn
+tveir# dʋˈeɪːrr#
+þrír# θr#ˈiːrr#
+fjórir# fjˈoʊːɾrɪrr#
+fimm# fˈɪm
+sex# sˈɛːxs
+sjö# sjˈœː
+átta# ˈaʊhda
+níu# nˈiːy
+tíu# tˈiːy
+ellefu# ˈɛdlɛʋˌy
+tólf# tˈoʊl#f
+þrettán# θr#ˈɛhdaʊn
+fjórtán# fjˈoʊrr#taʊn
+fimmtán# fˈɪmtaʊn
+sextán# sˈɛxsdaʊn
+sautján# sˈøyːdjaʊn
+átján# ˈaʊːdjaʊn
+nítján# nˈiːdjaʊn
+tuttugu# tˈyhdyɣˌy
+þrjátíu# θr#jˈaʊːtiˌy
+fjörutíu# fjˈœːɾrytˌiy
+fimmtíu# fˈɪmtiˌy
+sextíu# sˈɛxsdiˌy
+sjötíu# sjˈœːtiˌy
+áttatíu# ˈaʊhdatˌiy
+níutíu# nˈiːytˌiy
+og# ɔːɣ
+eitt# ˈeɪhd
+tvö# tʋˈœː
+þrjú# θr#jˈuː
+fjögur# fjˈœːɣyrr#
+ein# eɪːn
+tvær# tʋˈaɪːrr#
+þrjár# θr#jˈaʊːrr#
+fjórar# fjˈoʊːɾrar
+hundrað# hˈyndərað
+hundruð# hˈyndəryð
+þúsund# θˈuːsynd
+milljón# mˈɪdljoʊn
+komma# kˌɔmma
+punktur# pˈuŋ#hɡdyrr#
+prósent# pəsˈɛnt
+¤dollar# dˈɔllar
+
+[post]
+# Diphthongs were written with placeholders for their second part while the
+# stress was placed (one syllable each).
+U -> ʊ
+I -> ɪ
+Y -> y
+
+[numbers]
+# Compatible mode reads numbers as the reference voice does: counting forms
+# in the masculine, eitt hundrað, tvö hundruð, eitt þúsund, ein milljón, tens
+# and units joined by og as one word (tuttuguogeinn), the decimal comma said
+# komma, a full stop between digits punktur; it says no word for a minus
+# sign or for €, and reads no ordinal from a full stop. Improved and
+# normalise-only mode spell cardinals with lang/numbers/is.txt and ordinals
+# with lang/numbers/ord-is.txt.
+decimal comma
+point komma#
+minus minus#
+minus-compat no
+percent prósent#
+fraction number
+dot-word punktur#
+group space-improved
+roman off
+0 núll#
+1 einn#
+2 tveir#
+3 þrír#
+4 fjórir#
+5 fimm#
+6 sex#
+7 sjö#
+8 átta#
+9 níu#
+10 tíu#
+11 ellefu#
+12 tólf#
+13 þrettán#
+14 fjórtán#
+15 fimmtán#
+16 sextán#
+17 sautján#
+18 átján#
+19 nítján#
+20 tuttugu#
+21 tuttugu#+og#+einn#
+22 tuttugu#+og#+tveir#
+23 tuttugu#+og#+þrír#
+24 tuttugu#+og#+fjórir#
+25 tuttugu#+og#+fimm#
+26 tuttugu#+og#+sex#
+27 tuttugu#+og#+sjö#
+28 tuttugu#+og#+átta#
+29 tuttugu#+og#+níu#
+30 þrjátíu#
+31 þrjátíu#+og#+einn#
+32 þrjátíu#+og#+tveir#
+33 þrjátíu#+og#+þrír#
+34 þrjátíu#+og#+fjórir#
+35 þrjátíu#+og#+fimm#
+36 þrjátíu#+og#+sex#
+37 þrjátíu#+og#+sjö#
+38 þrjátíu#+og#+átta#
+39 þrjátíu#+og#+níu#
+40 fjörutíu#
+41 fjörutíu#+og#+einn#
+42 fjörutíu#+og#+tveir#
+43 fjörutíu#+og#+þrír#
+44 fjörutíu#+og#+fjórir#
+45 fjörutíu#+og#+fimm#
+46 fjörutíu#+og#+sex#
+47 fjörutíu#+og#+sjö#
+48 fjörutíu#+og#+átta#
+49 fjörutíu#+og#+níu#
+50 fimmtíu#
+51 fimmtíu#+og#+einn#
+52 fimmtíu#+og#+tveir#
+53 fimmtíu#+og#+þrír#
+54 fimmtíu#+og#+fjórir#
+55 fimmtíu#+og#+fimm#
+56 fimmtíu#+og#+sex#
+57 fimmtíu#+og#+sjö#
+58 fimmtíu#+og#+átta#
+59 fimmtíu#+og#+níu#
+60 sextíu#
+61 sextíu#+og#+einn#
+62 sextíu#+og#+tveir#
+63 sextíu#+og#+þrír#
+64 sextíu#+og#+fjórir#
+65 sextíu#+og#+fimm#
+66 sextíu#+og#+sex#
+67 sextíu#+og#+sjö#
+68 sextíu#+og#+átta#
+69 sextíu#+og#+níu#
+70 sjötíu#
+71 sjötíu#+og#+einn#
+72 sjötíu#+og#+tveir#
+73 sjötíu#+og#+þrír#
+74 sjötíu#+og#+fjórir#
+75 sjötíu#+og#+fimm#
+76 sjötíu#+og#+sex#
+77 sjötíu#+og#+sjö#
+78 sjötíu#+og#+átta#
+79 sjötíu#+og#+níu#
+80 áttatíu#
+81 áttatíu#+og#+einn#
+82 áttatíu#+og#+tveir#
+83 áttatíu#+og#+þrír#
+84 áttatíu#+og#+fjórir#
+85 áttatíu#+og#+fimm#
+86 áttatíu#+og#+sex#
+87 áttatíu#+og#+sjö#
+88 áttatíu#+og#+átta#
+89 áttatíu#+og#+níu#
+90 níutíu#
+91 níutíu#+og#+einn#
+92 níutíu#+og#+tveir#
+93 níutíu#+og#+þrír#
+94 níutíu#+og#+fjórir#
+95 níutíu#+og#+fimm#
+96 níutíu#+og#+sex#
+97 níutíu#+og#+sjö#
+98 níutíu#+og#+átta#
+99 níutíu#+og#+níu#
+one-before-scale yes
+scale100 hundruð#
+scale100+ hundruð#+og#
+100 eitt# hundrað#
+100+ eitt# hundrað#+og#
+scale1000 þúsund#
+scale1000+ þúsund#
+1000000 ein# milljón#
+1000000+ ein# milljón#
+scale1000000 milljón#
+scale1000000+ milljón#
+count-form 100 einn# eitt#
+count-form 100 tveir# tvö#
+count-form 100 þrír# þrjú#
+count-form 100 fjórir# fjögur#
+count-form 1000 einn# eitt#
+count-form 1000 tveir# tvö#
+count-form 1000 þrír# þrjú#
+count-form 1000 fjórir# fjögur#
+count-form 1000 *einn# eitt#
+count-form 1000 *tveir# tvö#
+count-form 1000 *þrír# þrjú#
+count-form 1000 *fjórir# fjögur#
+count-form 1000000 tveir# tvær#
+count-form 1000000 þrír# þrjár#
+count-form 1000000 fjórir# fjórar#
+# Improved and normalise-only mode: a number with a full stop is an ordinal
+# (3. maí þriðji maí).
+ordinal-dot spellout-ordinal-masculine
+# Money: improved mode says the word after the amount, the singular after
+# an amount ending in 1 (not 11), the plural otherwise; króna and evra are
+# feminine, pund neuter.
+currency $ ¤dollar#
+currency € evrur
+currency-code kr krónur
+currency-code ISK krónur
+plural baltic
+currency-singular kr króna
+currency-plural kr krónur
+currency-singular € evra
+currency-plural € evrur
+currency-singular $ dollari
+currency-plural $ dollarar
+currency-singular £ pund
+currency-plural £ pund
+currency-rules kr spellout-cardinal-feminine
+currency-rules € spellout-cardinal-feminine
+currency-rules £ spellout-cardinal-neuter
+time colon dot-context
+time-context klukkan kl kl.
+
+[dates]
+# Dates written with digits (improved mode, normalise-only mode), in the
+# order of CLDR's long date pattern (d. MMMM y): the day as an ordinal, the
+# month, the year in the neuter. Month names: Unicode CLDR
+# common/main/is.xml (format, wide).
+pattern D M Y
+day ordinal spellout-ordinal-masculine
+year ordinal spellout-cardinal-neuter
+month1 janúar
+month2 febrúar
+month3 mars
+month4 apríl
+month5 maí
+month6 júní
+month7 júlí
+month8 ágúst
+month9 september
+month10 október
+month11 nóvember
+month12 desember
+
+# Abbreviations said as words (improved mode, normalise-only mode).
+[abbreviations]
+t.d. til dæmis
+o.s.frv. og svo framvegis
+þ.e. það er
+þ.e.a.s. það er að segja
+m.a. meðal annars
+u.þ.b. um það bil
+kl. klukkan
+nr. númer
+km kílómetrar
+kg kíló
+
+[clause]
+
+[spell]
+a ˈaː
+á ˈaʊː
+b bjˈɛː
+d djˈɛː
+ð ˈɛːð
+e ˈɛː
+é jˈɛː
+f ˈɛf
+g ɡjˈɛː
+h hˈaʊː
+i ˈɪː
+í ˈiː
+j jˈɔːð
+k kˈaʊː
+l ˈɛtl#
+m ˈɛm
+n ˈɛn
+o ˈɔː
+ó ˈoʊː
+p pjˈɛː
+r ˈɛrr#
+s ˈɛs
+t tjˈɛː
+u ˈyː
+ú ˈuː
+v ʋˈaf
+x ˌɛːxssˈɛːta
+y ˈyfsilɔnˌɪː
+ý ˈyfsilɔnˌiː
+þ θˈɔrdn#
+æ ˈaɪː
+ö ˈœː
+c sjˈɛː
+q kˈuː
+w tʋˈœːʋaldʋˌaf
+z sˈɛːta
+
+# Words without stress inside a clause (0) or with secondary stress (s),
+# and their stress at the end of a clause.
+[unstressed]
+að 0 p
+og 0 p
+í 0 p
+á 0 p
+er 0 0
+sem 0 p
+til 0 p
+eru s p
+með 0 p
+við 0 p
+fyrir s p
+af 0 p
+eða s p
+en 0 p
+um 0 p
+var 0 p
+ekki s p
+það 0 p
+því 0 p
+frá 0 p
+þú 0 p
+hann 0 0
+hafa s p
+ef 0 p
+þetta s p
+eftir s p
+þess 0 p
+þeir 0 p
+úr 0 p
+verið s p
+hefur s p
+getur s p
+vera s p
+verður s p
+voru s p
+geta s p
+fram 0 p
+hún 0 p
+þau 0 p
+hins 0 p
+þá 0 p
+þeirra s p
+hjá 0 p
+án 0 p
+verða s p
+mun 0 p
+þeim 0 p
+undir s p
+sínum s p
+þær 0 p
+þig 0 p
+þessum s p
+hafði s p
+þessu s p
+þessi s p
+ég 0 p
+varð 0 p
+myndir s p
+höfðu s p
+átti s p
+átt 0 p
+þessar s p
+þeirri s p
+sína s p
+sinn 0 p
+okkur s p
+nokkuð s p
+eiga s p
+þínum s p
+þessa s p
+þann 0 p
+sá 0 p
+sitt 0 p
+munu s p
+minna s p
+hver 0 p
+þína s p
+þín 0 p
+nokkrar s p
+myndi s p
+hinn 0 p
+hana s p
+verð 0 p
+urðu s p
+sínar s p
+sín 0 p
+nokkur s p
+munum s p
+hið 0 p
+gat 0 p
+fékk 0 p
+þitt 0 p
+sú 0 p
+nokkurn s p
+nokkrir s p
+nokkra s p
+myndu s p
+munt 0 p
+muni s p
+minni s p
+hinum s p
+gátu s p
+ert 0 p

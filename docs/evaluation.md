@@ -718,6 +718,41 @@ phoneme maps). Gold sets `tools/eval/gold/improved/sw_{dev,test}.tsv` (30 words 
 Speed, same machine and method as Indonesian: 28 µs per sentence at the median against 59 µs,
 **2.0×**.
 
+### Icelandic (compatible and improved mode)
+
+Sentences: FLORES-200 (`isl_Latn`; dev for tuning, devtest held out; `build_lang_sets.py is
+--flores … --min 1000000`). Reference: espeak-ng **1.52.0**, voice `is`, through its library API
+(`espeakng-loader` wheel 0.2.4), the voice the four Piper voices `is_IS-bui`, `-salka`, `-steinn`
+and `-ugla-medium` (Piper 0.2.0) were trained with; bolo lists `is_IS-bui-medium`. Of the 52
+symbols uccharan writes for the held-out sentences, all are in bui's phoneme map but the `#` the
+reference writes after a voiceless sonorant (Piper leaves it out of the reference's output too)
+and two combining marks of foreign names. Gold sets `tools/eval/gold/improved/is_{dev,test}.tsv` (30
+words each) and `tools/eval/gold/norm/is.tsv` (15 dev, 15 held-out), written before the rules were
+tuned. The held-out sentences and the test words were scored once.
+
+| set | PER | without stress | without digits | identical sentences |
+|---|---|---|---|---|
+| dev (997 sentences) | 2.28 % | 2.11 % | 1.57 % | 24.4 % |
+| held-out (1,012 sentences) | **2.46 %** | 2.24 % | 1.73 % | 22.5 % |
+
+Held-out errors: consonants 43 % (the voiceless marks and stops in compounds and names), stress
+19 %, length 17 % (the long first vowel of a compound's second part, *jafnvel* jˈabhn#ʋɛːl#),
+vowels 13 %. Sentences with digits: 4.84 % (the reference's *og* after hundreds differs by case).
+
+| gold set | reference | compatible | improved |
+|---|---|---|---|
+| words, dev (30) | 56.7 % | 70.0 % | 90.0 % |
+| words, test (30) | 66.7 % | 70.0 % | **93.3 %** |
+| normalise-only rows, dev (15) | | | 14 / 15 |
+| normalise-only rows, held-out (15) | | | **13 / 15** |
+
+The failing normalise-only rows: numbers with spaces between the groups (as in Latvian, Czech and
+Estonian), and *2 kg* (tveir kíló: the unit's gender is not given to the count).
+
+Speed (`tools/bench/compare.py --langs is`, one thread, the same shared 4-vCPU Linux machine;
+[`compare_is.json`](../tools/bench/results/compare_is.json)): 39.9 µs per sentence at the median
+against espeak-ng's 74.8 µs, throughput **1.9×**.
+
 ### Estonian (compatible and improved mode)
 
 Sentences: FLORES-200 (`est_Latn`; dev for tuning, devtest held out; `build_lang_sets.py et

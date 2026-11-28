@@ -1267,3 +1267,35 @@ fn estonian() {
         );
     }
 }
+
+#[test]
+fn icelandic() {
+    // Initial stress, long vowels before one consonant, preaspiration, ll
+    // and nn, voiceless sonorants (the reference voice's #), palatal k and
+    // g, f and g between vowels, the epenthetic ə before r, and numbers in
+    // the counting forms with og.
+    check(
+        Lang::Is,
+        &[
+            ("til", "tˈɪːl#"),
+            ("fólk", "fˈoʊl#ɡ"),
+            ("ekki", "ˈɛhɟɪ"),
+            ("einn", "ˈeɪdn"),
+            ("frá", "fərˈaʊː"),
+            ("allt", "ˈatl#d"),
+            ("hafa", "hˈaːʋa"),
+            ("kemur", "cˈɛːmyr"),
+            ("21", "tˈyhdyɣˌyɔːɣˈeɪdn"),
+        ],
+    );
+    let p = Phonemizer::new();
+    let mut o = Options::new(Lang::Is);
+    o.mode = uccharan::Mode::Improved;
+    for (text, want) in [("til", "tˈɪːl̥"), ("fólk", "fˈoʊl̥ɡ"), ("frá", "frˈaʊː")] {
+        assert_eq!(
+            uccharan::profile::nfd(&p.phonemize(text, &o)),
+            uccharan::profile::nfd(want),
+            "{text}"
+        );
+    }
+}

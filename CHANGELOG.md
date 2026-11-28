@@ -7,6 +7,18 @@ All notable changes are listed here. The format follows
 
 ### Added
 
+- **Icelandic** (`is`, also `is-is`, `isl`, `ice`, `icelandic`; espeak voice `is`, as the Piper
+  voices `is_IS-bui`, `-salka`, `-steinn`, `-ugla-medium`). Letter rules written from descriptions
+  of the language (not from espeak-ng): initial stress, vowel length, the accented vowels and the
+  vowels before ng/nk, preaspiration, ll and nn, voiceless sonorants, palatal k and g, f and g
+  between vowels, secondary stress with diphthongs counted once; compatible mode with the
+  reference's # marks, epenthetic ə and ɾr and its numbers, improved mode in IPA. Numbers by rules
+  written after CLDR's with its errors corrected (sjö, milljón, hundruð, og before the last
+  element), ordinals written for uccharan with a full stop, dates in CLDR's order, krónur and the
+  other currencies in the amount's form and gender, clock times, abbreviations. Held-out
+  FLORES-200 against espeak-ng 1.52.0: PER 2.46 % (1.73 % without digits); improved-mode test words
+  28/30 (reference 20/30); normalise-only held-out rows 13/15; 1.9× espeak-ng's throughput on one
+  thread.
 - **Estonian** (`et`, also `et-ee`, `est`, `ekk`, `estonian`; espeak voice `et`, as the Piper voice
   `et_EE-news-medium`). Letter rules written from descriptions of the language (not from
   espeak-ng): initial stress, õ ä ö ü, long letters; of the three quantity degrees the marks the
