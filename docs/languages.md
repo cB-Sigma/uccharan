@@ -83,6 +83,7 @@ Runs on that machine differ by about ±10 %.
 | Vietnamese (Northern) | `vi` | `vi` | FLORES-200, 1,012 sentences | 1.39 % ‖ | 1.17 % | 3.1× ‖ | Piper `vi_VN` (3) |
 | Vietnamese (Southern) | `vi-vn-x-south` | `vi-vn-x-south` | FLORES-200, 1,012 sentences ✦ | 1.48 % ‖ | 1.24 % | 2.8× ‖ | none |
 | Ukrainian ⁂ | `uk` | `uk` | Tatoeba, 2,000 sentences | 5.14 % | 5.07 % | 1.1× | Piper `uk_UA` (lada, mykyta, oleksa, tetiana; `ukrainian_tts` reads letters, not phonemes) |
+| Serbian | `sr` | `sr` | Tatoeba, 2,000 sentences (84 % Cyrillic, 16 % Latin) | 0.09 % | 0.06 % | 1.5× † | Piper `sr_RS` (serbski_institut, 2 speakers) |
 | Korean (Hangul) | `ko` | `ko` ❖ | Tatoeba, 2,000 sentences; FLORES-200, 1,012 sentences | 0.13 %; 0.45 % | 0.13 %; 0.35 % | 2.6× ❖ | Piper `ko_KR` (kss), Kitten TTS 2 Mini (3 Korean voices) |
 | Mandarin Chinese (simplified and traditional characters) | `cmn` (`zh`) | `cmn` ✧ | Tatoeba, 2,000 sentences | 0.41 % | 0.37 % | 2.7× ✧ | Piper `zh_CN` (huayan); Kokoro's Chinese voices take misaki's own phonemes (see below) |
 | Cantonese (traditional and simplified characters) | `yue` (`zh-hk`) | `yue` ✧ | Tatoeba, 2,000 sentences | 0.26 % | 0.26 % | 1.8× ✧ | none (no open voice reads espeak-ng's `yue` phonemes; see below) |
@@ -1151,6 +1152,28 @@ with ordinals written with a hyphen (`1-й`, `21-го`, `3-тя`), dates (`5 т�
 (`і т. д.`, `т. п.`, `грн`, `тис.`, `млн`) in improved and normalise-only mode. Known gaps: stress of
 words outside the list without the pack, loanwords, and the words that espeak-ng's own list
 stresses otherwise in compatible mode.
+
+**Serbian** (`sr`, also `srp`, `sr-rs`, `sr-latn`, `sr-cyrl`, `sr-me`; espeak voice `sr`, as the
+Piper `sr_RS` voice uses) is read in either alphabet: Cyrillic is read as the Latin spelling it
+transliterates to letter for letter (`src/sh.rs`; љ lj, њ nj, џ dž, ђ đ, ћ ć), so both give the
+same phonemes. The rules (`lang/sh.lang`, shared with Croatian and Bosnian, and `lang/sr.lang`) are
+written from descriptions of the standard language: ʎ ɲ dʒ dʑ tɕ tʃ ʃ ʒ ts, regressive voicing
+inside a word and across words in a clause (v devoiced but voicing nothing), the velar nasal before
+k and g. Pitch accent and length are not written: improved mode stresses the first syllable, as
+the Neo-Shtokavian accent mostly does, the syllable before -ija, -ika and -ički in loanwords
+(istòrija, polìtika), -ura and -ista (kultùra, turìsta), and about 50 common words of
+`[respell.improved]` after the first syllable (gospòdin, profèsor, razùmem, pedèset); it reads
+syllabic r as r̩ (crn, prst, Srbija), h as x, and the clitics without stress. **Compatible mode**
+follows the espeak-ng 1.52 voice: unstressed a ɐ, i ɪ, u ʊ, e ɛ except after a palatal or before j,
+a as ɑ before r and j, secondary stress on the third syllable of longer words, x for h only at
+the start of a word, and its habits for a few verb forms (ˌɪmɐ, nˌɪje, bˌɪlo). Numbers: CLDR's
+Serbian rules (`lang/numbers/ord-sr.txt`: dve hiljade, dvadeset jedna marka), ordinals written
+with a full stop (`21. maja` dvadeset prvog maja; a year after a month name as the feminine
+genitive ordinal, godine understood), dates, clock times, `€ $ £ ¥ ₹ ¢`, `RSD`, `din.` and `KM`
+before or after the amount, decimals with zarez, and abbreviations in both alphabets, in improved
+and normalise-only mode; normalise-only mode writes the words in Cyrillic for a Cyrillic text.
+Known gaps: the place of the stress in native words with a rising accent outside the list
+(pšènica, rečènica), and length.
 
 **Spanish** (`es`) is the first language on the Latin-script engine (`crates/uccharan/src/latin.rs`):
 letter rules, the Spanish stress rule with written accents, secondary stress on alternate syllables,

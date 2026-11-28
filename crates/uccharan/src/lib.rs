@@ -57,6 +57,7 @@ pub mod rbnf;
 pub mod respell;
 pub mod rules;
 pub mod sat;
+pub mod sh;
 pub mod soundalike;
 pub mod text;
 pub mod th;
@@ -256,6 +257,9 @@ languages! {
     Ja "ja" ["jpn", "ja-jp", "japanese"] Brahmic(0x3040), None;
     /// Latvian (espeak voice `lv`).
     Lv "lv" ["lv-lv", "lav", "lvs", "latvian"] Latin, Some(include_str!("../lang/lv.lang"));
+    /// Serbian in Cyrillic or Latin script (espeak voice `sr`; rules shared
+    /// with Croatian and Bosnian, see [`sh`]).
+    Sr "sr" ["srp", "sr-rs", "sr-latn", "sr-cyrl", "sr-latn-rs", "sr-cyrl-rs", "sr-me", "serbian"] Latin, Some(concat!(include_str!("../lang/sh.lang"), "\n", include_str!("../lang/sr.lang")));
 }
 
 impl Lang {
@@ -297,6 +301,12 @@ impl Lang {
     /// no open voice was trained on its phonemes.
     pub fn no_reference(self) -> bool {
         matches!(self, Lang::Sat | Lang::Mni | Lang::Ks | Lang::Tl | Lang::Th)
+    }
+
+    /// Serbian, Croatian and Bosnian: one set of rules (`lang/sh.lang`),
+    /// Cyrillic read as the Latin spelling (see [`sh`]).
+    pub fn serbo_croatian(self) -> bool {
+        matches!(self, Lang::Sr)
     }
 
     /// Languages typed in Latin letters with the habits of romanised Hindi:
@@ -906,6 +916,21 @@ impl Phonemizer {
             Some(t) => {
                 owned_kashmiri = t;
                 owned_kashmiri.as_str()
+            }
+            None => text,
+        };
+        // Serbian (and Bosnian) in Cyrillic is read as the Latin spelling of
+        // the same words.
+        let owned_serbian;
+        let text = match opt
+            .lang
+            .serbo_croatian()
+            .then(|| sh::to_latin(text))
+            .flatten()
+        {
+            Some(t) => {
+                owned_serbian = t;
+                owned_serbian.as_str()
             }
             None => text,
         };

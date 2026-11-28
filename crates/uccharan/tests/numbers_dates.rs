@@ -713,3 +713,28 @@ fn amounts_with_spaced_thousands_and_a_currency_sign() {
         ipa(Lang::Fr, Mode::Improved, "Ça coûte 1250,50 €.")
     );
 }
+
+#[test]
+fn serbian_numbers_money_dates_in_both_scripts() {
+    for (t, want) in [
+        ("21 €", "dvadeset jedan evro"),
+        ("2 KM", "dve marke"),
+        ("21 KM", "dvadeset jedna marka"),
+        ("50 KM", "pedeset maraka"),
+        ("100 din.", "sto dinara."),
+        ("1.500 RSD", "hiljada petsto dinara"),
+        (
+            "21. maja 2024.",
+            "dvadeset prvog maja dve hiljade dvadeset četvrte.",
+        ),
+        ("12.5.2024.", "dvanaesti maj dve hiljade dvadeset četvrte."),
+        ("u 10:30", "u deset trideset"),
+        ("3,5 %", "tri zarez pet posto"),
+        ("npr. ovo", "na primer ovo"),
+        ("Имам 5 €.", "Имам пет евра."),
+        ("21. маја", "двадесет првог маја"),
+        ("100 дин. и 2 KM", "сто динара и две марке"),
+    ] {
+        assert_eq!(norm(Lang::Sr, t), want, "{t}");
+    }
+}

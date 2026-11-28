@@ -1,0 +1,34 @@
+# Serbian (Latin and Cyrillic): written by hand before the Serbian normaliser
+# was measured; split fixed then. Defaults: masculine cardinals (CLDR
+# spellout-numbering), ordinals written with a full stop as masculine
+# ordinals (genitive before a month name in the genitive), years after a
+# month name as feminine genitive ordinals (godine understood), the
+# currency word agreeing with the amount, words in Cyrillic for a Cyrillic
+# text.
+# split	class	input	expected	options
+dev	cardinal	5	pet
+heldout	cardinal	21	dvadeset jedan
+dev	cardinal	2000	dve hiljade
+heldout	cardinal	1000	hiljada || hiljadu
+heldout	cardinal	3456	tri hiljade četiristo pedeset šest
+dev	ordinal	21. maja	dvadeset prvog maja
+heldout	ordinal	5. maja	petog maja
+heldout	ordinal	3. razred	treći razred
+dev	decimal	3,5	tri zarez pet
+heldout	decimal	12,75	dvanaest zarez sedamdeset pet
+dev	money	100 din.	sto dinara
+heldout	money	21 €	dvadeset jedan evro
+heldout	money	50 KM	pedeset maraka
+dev	money	1.500 RSD	hiljadu petsto dinara || hiljada petsto dinara
+heldout	money	2 KM	dve marke
+dev	date	12.5.2024.	dvanaesti maj dve hiljade dvadeset četvrte
+heldout	date	3.10.1999.	treći oktobar hiljadu devetsto devedeset devete || treći oktobar hiljada devetsto devedeset devete
+dev	time	10:30	deset trideset
+heldout	time	21:45	dvadeset jedan četrdeset pet
+dev	percent	5%	pet posto
+heldout	percent	50 %	pedeset posto
+dev	abbreviation	npr.	na primer
+heldout	abbreviation	tj.	to jest
+heldout	plain	Имам 5 €	Имам пет евра
+dev	ordinal	21. маја	двадесет првог маја
+heldout	year	u maju 2024.	u maju dve hiljade dvadeset četvrte

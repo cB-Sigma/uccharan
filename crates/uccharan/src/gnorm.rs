@@ -71,7 +71,9 @@ pub fn join_currency(chunks: &[Chunk], nums: &Numbers) -> Vec<Chunk> {
                 prev.dot = c.dot;
                 continue;
             }
-            if is_currency_sign(&c.text, nums)
+            // A code after its amount ("100 din.", "50 KM"): its sign.
+            let sign = nums.code_sign(&c.text).map(String::from);
+            if (sign.is_some() || is_currency_sign(&c.text, nums))
                 && !prev.dot
                 && prev.text.starts_with(|x: char| x.is_ascii_digit())
                 && prev
@@ -79,7 +81,8 @@ pub fn join_currency(chunks: &[Chunk], nums: &Numbers) -> Vec<Chunk> {
                     .chars()
                     .all(|x| x.is_ascii_digit() || matches!(x, ',' | '.' | GROUPED))
             {
-                prev.text.push_str(&c.text);
+                prev.text.push_str(sign.as_deref().unwrap_or(&c.text));
+                // (the full stop of "din." belongs to the code)
                 continue;
             }
         }

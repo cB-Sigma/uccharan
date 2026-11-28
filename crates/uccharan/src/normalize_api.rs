@@ -233,6 +233,16 @@ pub fn normalize(ph: &Phonemizer, text: &str, lang: Lang, opt: &NormOptions) -> 
     if lang == Lang::Ja {
         return japanese(text);
     }
+    // Serbian and Bosnian in Cyrillic: the Latin spelling is normalised (the
+    // language files are written in it), the input is kept, and the words
+    // made for numbers, dates and abbreviations are written in Cyrillic
+    // where the text is.
+    if lang.serbo_croatian() {
+        if let Some((latin, map)) = crate::sh::to_latin_mapped(text) {
+            let n = normalize(ph, &latin, lang, opt);
+            return cyrillic_spans(text, &latin, &map, n);
+        }
+    }
     let mut cx = Cx {
         ph,
         lang,
@@ -292,6 +302,54 @@ pub fn normalize(ph: &Phonemizer, text: &str, lang: Lang, opt: &NormOptions) -> 
         }
     }
     assemble(text, pieces, &breaks)
+}
+
+/// The result of normalising `latin`, the Latin spelling of the Serbian
+/// Cyrillic text `orig` (`map`: the byte of `orig` each byte boundary of
+/// `latin` comes from), as the result for `orig`: unchanged spans copy the
+/// input, and the words made for a span are in Cyrillic when the text is
+/// mostly Cyrillic, or the span itself is.
+fn cyrillic_spans(orig: &str, latin: &str, map: &[usize], n: Normalized) -> Normalized {
+    let cyr = crate::sh::writes_cyrillic(orig);
+    let mut out = Normalized::default();
+    // Old output offsets at span ends, and the new ones.
+    let mut ends: Vec<(usize, usize)> = vec![(0, 0)];
+    for sp in n.spans {
+        let src = map[sp.src.start]..map[sp.src.end];
+        let made = &n.text[sp.out.clone()];
+        let piece = if made == &latin[sp.src.clone()] {
+            orig[src.clone()].to_string()
+        } else if cyr || crate::sh::has_cyrillic(&orig[src.clone()]) {
+            crate::sh::to_cyrillic(made)
+        } else {
+            made.to_string()
+        };
+        let start = out.text.len();
+        out.text.push_str(&piece);
+        ends.push((sp.out.end, out.text.len()));
+        out.spans.push(Span {
+            src,
+            out: start..out.text.len(),
+            ..sp
+        });
+    }
+    let at = |old: usize| -> usize {
+        match ends.binary_search_by_key(&old, |e| e.0) {
+            Ok(k) => ends[k].1,
+            // Inside a span: as far into its new text as into the old.
+            Err(k) => {
+                let (o0, n0) = ends[k - 1];
+                let n1 = ends.get(k).map_or(out.text.len(), |e| e.1);
+                let mut b = (n0 + (old - o0)).min(n1);
+                while !out.text.is_char_boundary(b) {
+                    b -= 1;
+                }
+                b
+            }
+        }
+    };
+    out.sentences = n.sentences.iter().map(|r| at(r.start)..at(r.end)).collect();
+    out
 }
 
 /// Mandarin and Cantonese: numbers, dates, times, money and percentages in
@@ -958,9 +1016,16 @@ impl Cx<'_> {
         }
         // "25,50 €": an amount and its currency sign.
         if let (Some(lat), Some(sign)) = (dl.latin(), next) {
-            if is_number(t) && crate::gnorm::is_currency_sign(sign, &lat.numbers) && !ch.dot {
+            let code = lat.numbers.code_sign(sign);
+            if is_number(t)
+                && (code.is_some() || crate::gnorm::is_currency_sign(sign, &lat.numbers))
+                && !ch.dot
+            {
                 let c = Chunk {
-                    text: format!("{t}{sign}"),
+                    text: match code {
+                        Some(c) => format!("{t}{c}"),
+                        None => format!("{t}{sign}"),
+                    },
                     dot: false,
                     tight: false,
                 };

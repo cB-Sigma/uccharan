@@ -237,3 +237,15 @@ def test_latvian():
     assert uccharan.phonemize("gandrīz", lang="latvian", improved=True) == "ɡˈandriːz"
     assert uccharan.normalize("1998. gadā", "lv").text == "tūkstoš deviņsimt deviņdesmit astotajā gadā"
     assert uccharan.normalize("5 €", "lv").text == "pieci eiro"
+
+
+def test_serbian():
+    # Both alphabets; compatible mode in the reference voice's reduced
+    # vowels, improved mode unreduced with syllabic r; the normaliser writes
+    # a Cyrillic text's numbers in Cyrillic.
+    assert "sr" in uccharan.LANGUAGES
+    assert uccharan.phonemize("Добар дан", lang="sr") == "dˈobɑr dˈan"
+    assert uccharan.phonemize("Dobar dan", lang="sr-Latn") == "dˈobɑr dˈan"
+    assert uccharan.phonemize("Србија", lang="serbian", improved=True) == "sˈr̩bija"
+    assert uccharan.normalize("21 KM", "sr").text == "dvadeset jedna marka"
+    assert uccharan.normalize("Имам 5 €.", "sr").text == "Имам пет евра."

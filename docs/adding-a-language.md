@@ -264,7 +264,8 @@ roman6 si#                  ; a compatible-mode reading of one Roman numeral (Fr
 group space-improved        ; "1 500" is one number in improved mode only (`group space`:
                             ; in both modes, compatible mode across a plain space only)
 currency-code Rp rupiah     ; a currency written with letters before the amount ("Rp
-                            ; 15.000", "RM50", "KSh 1,000", also "Rp15.000,-"): read like a
+                            ; 15.000", "RM50", "KSh 1,000", also "Rp15.000,-") or after it
+                            ; ("100 din.", "50 KM"): read like a
                             ; sign in improved and normalise-only mode, its word after the
                             ; amount; compatible mode reads the letters as written
 currency-before yes         ; improved mode keeps a currency word before the amount

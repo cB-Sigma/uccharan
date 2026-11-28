@@ -263,3 +263,10 @@ test("Latvian: palatals, ordinals in their case, euro after the amount", async (
   assert.equal((await uccharan.normalize("1998. gadā", { lang: "lv" })).text, "tūkstoš deviņsimt deviņdesmit astotajā gadā");
   assert.equal((await uccharan.normalize("5 €", { lang: "lv" })).text, "pieci eiro");
 });
+
+test("Serbian: both alphabets, both modes and the normaliser", async () => {
+  assert.ok(uccharan.LANGUAGES.includes("sr"));
+  assert.equal(await uccharan.phonemize("Добар дан", { lang: "sr" }), "dˈobɑr dˈan");
+  assert.equal(await uccharan.phonemize("Србија", { lang: "sr-Latn", improved: true }), "sˈr̩bija");
+  assert.equal((await uccharan.normalize("Имам 5 €.", { lang: "sr" })).text, "Имам пет евра.");
+});

@@ -10,7 +10,10 @@ the language file).
 Kept: the named public sets and every set they use (cardinal sets
 included). Left out: rules for negative numbers, fractions and numbers
 written with digits (``-x``, ``x.x``, ``=#,##0=``), which the engine does
-not read. Norwegian Bokmål reads ``no.xml``.
+not read. Norwegian Bokmål reads ``no.xml``, Serbian ``sr_Latn.xml`` (the
+language file reads the Latin spelling). A language in ``HEADER`` also gets
+the words for the decimal sign, the minus sign and the percent sign, so that
+the file serves as its number rule file too (``number-rules = yes``).
 """
 
 from __future__ import annotations
@@ -22,8 +25,12 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 URL = "https://raw.githubusercontent.com/unicode-org/cldr/main/common/rbnf/{}.xml"
-FILE = {"nb": "no"}
-EAST_SLAVIC = {"ru", "uk"}
+FILE = {"nb": "no", "sr": "sr_Latn"}
+# Languages whose plural "one" covers 21, 31, ... and "few" 22-24, ...
+# (Russian, Ukrainian, Serbian, Croatian, Bosnian).
+EAST_SLAVIC = {"ru", "uk", "sr", "hr", "bs"}
+# point, minus and percent words (Pravopis / Hrvatski pravopis usage).
+HEADER = {"sr": ("zarez", "minus", "posto"), "hr": ("zarez", "minus", "posto"), "bs": ("zarez", "minus", "posto")}
 
 
 def sets_of(rules: str) -> dict[str, list[str]]:
@@ -64,6 +71,8 @@ def main() -> int:
             f"# common/rbnf/{FILE.get(lang, lang)}.xml (Unicode License v3, see NOTICE), written out by",
             "# tools/cldr_ordinals.py.",
         ]
+        if lang in HEADER:
+            out += [f"point: {HEADER[lang][0]}", f"minus: {HEADER[lang][1]}", f"percent: {HEADER[lang][2]}"]
         if lang in EAST_SLAVIC:
             # $(cardinal,one{…})$ takes the "one" form for 21, 31, … too.
             out.append("plural: east-slavic")

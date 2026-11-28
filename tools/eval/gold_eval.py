@@ -66,6 +66,7 @@ IMPROVED = [
     ("lv", "Latvian"),
     ("vi", "Vietnamese"),
     ("tl", "Tagalog"),
+    ("sr", "Serbian"),
     ("th", "Thai"),
 ]
 SYSTEMS = ["reference", "uccharan-compatible", "uccharan-default", "uccharan-improved", "uccharan-improved+wikipron"]

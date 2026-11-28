@@ -1,0 +1,239 @@
+{
+ "language": "sr",
+ "reference": "espeak-ng 1.52.0 voice sr (library API)",
+ "set": "heldout",
+ "sentence_level": {
+  "sentences": 2000,
+  "reference_symbols": 67707,
+  "per": 0.0009452493833724726,
+  "per_without_stress": 0.0007663636046957188,
+  "exact_sentence": 0.9885,
+  "exact_sentence_without_stress": 0.991,
+  "piper_shape_per": 0.0009722202364782752,
+  "piper_shape_exact_sentence": 0.9865,
+  "word_count_mismatch_sentences": 10,
+  "errors_by_class": {
+   "consonant": {
+    "count": 22,
+    "share": 0.34375,
+    "per_contribution": 0.00032492947553428746
+   },
+   "stress": {
+    "count": 20,
+    "share": 0.3125,
+    "per_contribution": 0.0002953904323038977
+   },
+   "vowel": {
+    "count": 16,
+    "share": 0.25,
+    "per_contribution": 0.00023631234584311814
+   },
+   "word-boundary": {
+    "count": 3,
+    "share": 0.046875,
+    "per_contribution": 4.430856484558465e-05
+   },
+   "other": {
+    "count": 2,
+    "share": 0.03125,
+    "per_contribution": 2.9539043230389767e-05
+   },
+   "diacritic": {
+    "count": 1,
+    "share": 0.015625,
+    "per_contribution": 1.4769521615194884e-05
+   }
+  },
+  "top_confusions": [
+   {
+    "edit": "ˈ→∅",
+    "count": 6
+   },
+   {
+    "edit": "∅→ˌ",
+    "count": 5
+   },
+   {
+    "edit": "d→t",
+    "count": 4
+   },
+   {
+    "edit": "a→ɐ",
+    "count": 4
+   },
+   {
+    "edit": "d→∅",
+    "count": 4
+   },
+   {
+    "edit": "ˌ→ˈ",
+    "count": 4
+   },
+   {
+    "edit": "ɪ→i",
+    "count": 4
+   },
+   {
+    "edit": "ˌ→∅",
+    "count": 4
+   },
+   {
+    "edit": "ʑ→z",
+    "count": 3
+   },
+   {
+    "edit": " →∅",
+    "count": 3
+   },
+   {
+    "edit": "z→∅",
+    "count": 2
+   },
+   {
+    "edit": "v→∅",
+    "count": 2
+   },
+   {
+    "edit": "o→∅",
+    "count": 2
+   },
+   {
+    "edit": "t→∅",
+    "count": 2
+   },
+   {
+    "edit": "ɐ→s",
+    "count": 2
+   },
+   {
+    "edit": "ʃ→∅",
+    "count": 2
+   },
+   {
+    "edit": "k→∅",
+    "count": 2
+   },
+   {
+    "edit": "ɐ→∅",
+    "count": 2
+   },
+   {
+    "edit": "ə→∅",
+    "count": 2
+   },
+   {
+    "edit": "e→ɛ",
+    "count": 1
+   },
+   {
+    "edit": "ˈ→ˌ",
+    "count": 1
+   },
+   {
+    "edit": "i→ɪ",
+    "count": 1
+   },
+   {
+    "edit": "̩→∅",
+    "count": 1
+   },
+   {
+    "edit": "s→z",
+    "count": 1
+   }
+  ],
+  "word_error_by_class": {
+   "lexicon": {
+    "words": 10813,
+    "wrong": 19,
+    "rate": 0.0017571441783038935
+   }
+  },
+  "by_subset": {
+   "with-digits": {
+    "sentences": 15,
+    "per": 0.022804054054054054,
+    "exact_sentence": 0.8
+   },
+   "no-digits": {
+    "sentences": 1985,
+    "per": 0.0005561986080002405,
+    "exact_sentence": 0.9899244332493703
+   }
+  },
+  "examples_of_disagreement": [
+   {
+    "id": "3425109",
+    "text": "Da li imamo više neodgovorenih pisama?",
+    "reference": "dˈa lɪ ˌɪmɐmo vˈiʃɛ nˈɛodɡˌovorˌɛnɪh pˈisɐmɐ",
+    "uccharan": "dˈa lɪ ˈimɐmo vˈiʃɛ nˈɛodɡˌovorˌɛnɪh pˈisɐmɐ"
+   },
+   {
+    "id": "5024376",
+    "text": "Moj motocikl je nov.",
+    "reference": "mˈoj mˈototsˌɪkl̩ je nˈov",
+    "uccharan": "mˈoj mˈototsɪkl̩ je nˈov"
+   },
+   {
+    "id": "4248793",
+    "text": "Je l' tačno da Tom ne ume da čita i piše?",
+    "reference": "je lˈə tˈatʃno dˈa tˈom nˈɛ ˈumɛ dˈa tʃˈitɐ ɪ pˈiʃɛ",
+    "uccharan": "je l tˈatʃno dˈa tˈom nˈɛ ˈumɛ dˈa tʃˈitɐ ɪ pˈiʃɛ"
+   },
+   {
+    "id": "7153936",
+    "text": "Множина од \"коњ\" је \"коњи\".",
+    "reference": "mnˈoʒɪnɐ ˈod kˈoɲ je kˈoɲɪ",
+    "uccharan": "mnˈoʒɪnɐ ˈot kˈoɲ je kˈoɲɪ"
+   },
+   {
+    "id": "8823209",
+    "text": "Нисам добар с бројевима.",
+    "reference": "nˌɪsɐm dˈobɑr s brˈojevˌɪmɐ",
+    "uccharan": "nˌɪsɐm dˈobɑr z brˈojevˌɪmɐ"
+   },
+   {
+    "id": "8906313",
+    "text": "Чуо сам да је Том извршио самоубиство, али нисам поверовао у то.",
+    "reference": "tʃˈuo sɐm dˈa je tˈom ˈizvrʃɪo sˈamoʊbˌɪstvo ˈalɪ nˌɪsɐm pˈovɛrˌovɐo ʊ tˈo",
+    "uccharan": "tʃˈuo sɐm dˈa je tˈom ˈizvrʃɪo sˈamoˌʊbɪstvo ˈalɪ nˌɪsɐm pˈovɛrˌovɐo ʊ tˈo"
+   },
+   {
+    "id": "11661716",
+    "text": "Strah je nedostatak samopouzdanja.",
+    "reference": "strˈah je nˈɛdostˌɐtɐk sˈamopˌoʊzdɐɲɐ",
+    "uccharan": "strˈah je nˈɛdostˌɐtɐk sˈamopˌoʊzdˌɐɲɐ"
+   },
+   {
+    "id": "6872341",
+    "text": "Имати велику снагу, физичку или моралну, а не злоупотребити је бар понекад, тешко је, готово немогуће.",
+    "reference": "ˈimɐtɪ vˈɛlɪkʊ snˈaɡʊ fˈizɪtʃkʊ ˌɪlɪ mˈorɐlnʊ ɐ nˈɛ zlˈoʊpotrˌɛbɪtɪ je bˈɑr pˈonɛkɐd tˈɛʃko je ɡˈotovo nˈɛmoɡˌʊtɕɛ",
+    "uccharan": "ˈimɐtɪ vˈɛlɪkʊ snˈaɡʊ fˈizɪtʃkʊ ˌɪlɪ mˈorɐlnʊ ɐ nˈɛ zlˈoʊpˌotrɛbˌɪtɪ je bˈɑr pˈonɛkɐd tˈɛʃko je ɡˈotovo nˈɛmoɡˌʊtɕɛ"
+   },
+   {
+    "id": "396704",
+    "text": "Сендвич без пршуте није сендвич.",
+    "reference": "sˈɛndvɪdʒ bˈɛs prʃˈutɛ nˌɪje sˈɛndvɪtʃ",
+    "uccharan": "sˈɛndvɪtʒ bˈɛs prʃˈutɛ nˌɪje sˈɛndvɪtʃ"
+   },
+   {
+    "id": "12402413",
+    "text": "У последњих месец дана сам купио три игрице а ниједну нисам ни покренуо.",
+    "reference": "ʊ pˈoslɛdɲɪh mˈɛsɛdʑ dˈanɐ sɐm kˈupɪo trˈi ˈiɡrɪtsɛ ɐ nˈijednʊ nˌɪsɐm nˈi pˈokrɛnˌʊo",
+    "uccharan": "ʊ pˈoslɛdɲɪh mˈɛsɛtz dˈanɐ sɐm kˈupɪo trˈi ˈiɡrɪtsɛ ɐ nˈijednʊ nˌɪsɐm nˈi pˈokrɛnˌʊo"
+   },
+   {
+    "id": "1051570",
+    "text": "Да ли ви случајно ѕнате где она живи.",
+    "reference": "dˈa lɪ vˈi slˈutʃɑjno dʑnˈatɛ ɡdˈɛ ˈonɐ ʒˈivɪ",
+    "uccharan": "dˈa lɪ vˈi slˈutʃɑjno dznˈatɛ ɡdˈɛ ˈonɐ ʒˈivɪ"
+   },
+   {
+    "id": "3368888",
+    "text": "Pisac knjige \"Poslednji mohikanac\", Džejms Fenimor Kuper je bio prvi borac za zaštitu prirode.",
+    "reference": "pˈisɐts kɲˈiɡɛ pˈoslɛdɲɪ mˈohɪkˌɐnɐts dʒˈejms fˈɛnɪmor kˈupɛr je bˌɪo prvˈi bˈorɐdʑ zˈa zˈaʃtɪtʊ prˈirodɛ",
+    "uccharan": "pˈisɐts kɲˈiɡɛ pˈoslɛdɲɪ mˈohɪkˌɐnɐts dʒˈejms fˈɛnɪmor kˈupɛr je bˌɪo prvˈi bˈorɐtz zˈa zˈaʃtɪtʊ prˈirodɛ"
+   }
+  ]
+ }
+}

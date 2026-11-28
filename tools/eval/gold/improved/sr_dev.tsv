@@ -1,0 +1,55 @@
+# Serbian (ekavian standard): improved-mode gold set, dev split (rules may be
+# adjusted on it). Written by hand with the test split; split fixed then.
+# Sources (standard descriptions; no phonemizer): Kordić (2006),
+#   Serbo-Croatian, ch. 1 (accent); Landau et al. (1999), "Croatian", in the
+#   Handbook of the IPA; Wikipedia, "Serbo-Croatian phonology" and
+#   "Help:IPA/Serbo-Croatian"; Rečnik srpskoga jezika (Matica srpska 2007)
+#   for the place of the accent.
+# Notation: improved mode. Vowels a e i o u unreduced; h is x; r̩ is
+# syllabic r; ŋ before k and g; regressive voicing inside a word; long
+# vowels and pitch accents are not marked, only the place of the stress.
+# check=ipa: segments must equal one expected form after notational
+# normalisation (stress marks, tie bars, non-syllabic and syllabic marks
+# removed); the primary stress must fall on the same vowel. Alternatives are
+# separated by |.
+# id	word	expected
+sr-d01	ćuprija	ˈtɕuprija
+sr-d02	ljudi	ˈʎudi
+sr-d03	konj	ˈkoɲ
+sr-d04	džak	ˈdʒak
+sr-d05	međa	ˈmedʑa
+sr-d06	hvala	ˈxvala
+sr-d07	Мирослав	ˈmiroslav
+sr-d08	прст	ˈpr̩st
+sr-d09	crn	ˈtsr̩n
+sr-d10	шест	ˈʃest
+sr-d11	Engleska	ˈeŋɡleska
+sr-d12	podseća	ˈpotsetɕa
+sr-d13	istorija	isˈtorija
+sr-d14	politika	poˈlitika
+sr-d15	kultura	kulˈtura
+sr-d16	turista	tuˈrista
+sr-d17	Italija	iˈtalija
+sr-d18	politički	poˈlititʃki
+sr-d19	gospodin	ɡosˈpodin
+sr-d20	profesor	proˈfesor
+sr-d21	Evropa	evˈropa
+sr-d22	razumem	raˈzumem
+sr-d23	izvinite	izˈvinite
+sr-d24	žena	ˈʒena
+sr-d25	vreme	ˈvreme
+sr-d26	ponedeljak	poneˈdeʎak
+sr-d27	jedanaest	jeˈdanaest
+sr-d28	pedeset	peˈdeset
+sr-d29	devojka	ˈdevojka
+sr-d30	prijatelj	ˈprijateʎ
+sr-d31	zadatak	zaˈdatak
+sr-d32	lepota	leˈpota
+sr-d33	univerzitet	univerˈzitet
+sr-d34	restoran	resˈtoran
+sr-d35	milion	miˈlion
+sr-d36	kompjuter	komˈpjuter
+sr-d37	Australija	austˈralija
+sr-d38	republika	reˈpublika
+sr-d39	Rusija	ˈrusija
+sr-d40	sto	ˈsto

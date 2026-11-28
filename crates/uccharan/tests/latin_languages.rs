@@ -934,3 +934,39 @@ fn latvian() {
         );
     }
 }
+
+#[test]
+fn serbian() {
+    // Compatible mode: the reference voice's reduced unstressed vowels,
+    // secondary stress on the third syllable, voicing across words; the
+    // same reading for Cyrillic and Latin.
+    check(
+        Lang::Sr,
+        &[
+            ("Добар дан", "dˈobɑr dˈan"),
+            ("Dobar dan", "dˈobɑr dˈan"),
+            ("Ђорђе једе џем", "dʑˈordʑɛ jˈedɛ dʒˈɛm"),
+            ("љубав и њива", "ʎˈubɐv ɪ ɲˈivɐ"),
+            ("покушајима", "pˈokʊʃˌɑjɪmɐ"),
+            ("уз тебе", "ˈus tˈɛbɛ"),
+            ("хлеб", "xlˈɛb"),
+        ],
+    );
+    let p = Phonemizer::new();
+    let mut opt = Options::new(Lang::Sr);
+    opt.mode = uccharan::Mode::Improved;
+    for (text, want) in [
+        ("Добар дан", "dˈobar dˈan"),
+        ("crn prst", "tsˈr̩n pˈr̩st"),
+        ("Србија", "sˈr̩bija"),
+        ("политика", "polˈitika"),
+        ("istorija", "istˈorija"),
+        ("kultura", "kultˈura"),
+        ("gospodin", "ɡospˈodin"),
+        ("banka", "bˈaŋka"),
+        ("hvala", "xvˈala"),
+    ] {
+        let got = uccharan::profile::nfd(&p.phonemize(text, &opt));
+        assert_eq!(got, uccharan::profile::nfd(want), "{text}");
+    }
+}

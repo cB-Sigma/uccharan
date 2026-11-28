@@ -7,6 +7,26 @@ All notable changes are listed here. The format follows
 
 ### Added
 
+- **Serbian** (`sr`, also `srp`, `sr-rs`, `sr-latn`, `sr-cyrl`, `sr-latn-rs`, `sr-cyrl-rs`, `sr-me`,
+  `serbian`; espeak voice `sr`, as the Piper `sr_RS` voice uses), in Cyrillic or Latin script:
+  Cyrillic is read as its Latin spelling (`src/sh.rs`), and normalise-only mode writes the words it
+  makes for a Cyrillic text in Cyrillic. Rules in `lang/sh.lang` (to be shared with Croatian and
+  Bosnian) and `lang/sr.lang`, written from descriptions of the standard language: ʎ ɲ dʒ dʑ tɕ,
+  voicing inside words and across words, the velar nasal; improved mode with initial stress, the
+  stress of loanword endings (-ija, -ika, -ički, -ura, -ista), a list of about 50 common words
+  stressed later, syllabic r̩, x for h and unstressed clitics; compatible mode with the reference
+  voice's reduced vowels, open a before r and j, secondary stress and verb forms. Numbers by
+  CLDR's Serbian rules (`lang/numbers/ord-sr.txt`), ordinals with a full stop, dates, clock times,
+  `RSD`, `din.` and `KM` before or after the amount, agreeing currency words, abbreviations in
+  both alphabets. Held-out Tatoeba (2,000 sentences) against espeak-ng 1.52.0: PER 0.09 % (98.9 %
+  identical); improved-mode gold set 44/46 test words; normaliser rows 13/15 held-out; 1.5×
+  espeak-ng's speed. Python, WebAssembly, C and the demo take the new tag; the WebAssembly core
+  grows by 37 KB (2,561,229 bytes with Latvian).
+- A currency code (`currency-code`) is also read after its amount ("100 din.", "50 KM"), and
+  `currency-rules` takes a code as well as a sign.
+- Improved mode reads a number at the end of a sentence after one of the language's ordinal
+  context words as an ordinal, the full stop ending the sentence too ("maja 2024.", German
+  "am 3.").
 - **Latvian** (`lv`, also `lv-lv`, `lav`, `lvs`, `latvian`; espeak voice `lv`, as the Piper voice
   `lv_LV-aivars-medium`). Letter rules written from descriptions of the language (not from
   espeak-ng): initial stress, the macron vowels, ķ ģ ļ ņ, the affricates, o as uo or o, the open

@@ -437,7 +437,8 @@ pub struct Numbers {
     /// sign stands (compatible mode) or after the amount (improved mode).
     pub currency: Vec<(char, Vec<String>)>,
     /// `currency-code Rp ¤rupiah#`: a currency written with letters before
-    /// the amount ("Rp 15.000", "RM50", "KSh 1,000"), read in improved mode
+    /// the amount ("Rp 15.000", "RM50", "KSh 1,000") or after it ("100
+    /// din.", "50 KM"), read in improved mode
     /// and normalise-only mode like a sign (compatible mode reads the
     /// letters as written); each code stands for a private-use sign in
     /// `currency`, and the `currency-…` lines name it by its code.
@@ -830,7 +831,7 @@ impl Numbers {
                 }
                 "currency-rules" => {
                     if let [sign, set] = words.as_slice() {
-                        if let Some(c) = sign.chars().next() {
+                        if let Some(c) = n.sign_of(sign) {
                             n.currency_sets.push((c, set.clone()));
                         }
                     }
@@ -998,8 +999,14 @@ impl Numbers {
 
     /// True when `text` is a currency code (with or without a full stop).
     pub fn is_code(&self, text: &str) -> bool {
+        self.code_sign(text).is_some()
+    }
+
+    /// The private-use sign of a currency code (with or without a full
+    /// stop), for a code written after its amount ("100 din.", "50 KM").
+    pub fn code_sign(&self, text: &str) -> Option<char> {
         let t = text.strip_suffix('.').unwrap_or(text);
-        self.codes.iter().any(|c| c.0 == t)
+        self.codes.iter().find(|c| c.0 == t).map(|c| c.1)
     }
 
     /// True when groups of three digits after a space continue a number

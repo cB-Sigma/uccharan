@@ -432,7 +432,10 @@ pub fn clauses_with(text: &str, ordinal_context: &OrdinalContext) -> Vec<RawClau
                     && !in_context(prev, &ordinal_context.before)
                     && !in_context(next, &ordinal_context.after)
                     && next.is_some_and(|n| n.chars().next().is_some_and(char::is_uppercase));
-                if ends {
+                // The last word of the sentence after a context word ("maja
+                // 2024.", "am 3."): the full stop is the ordinal's and ends
+                // the sentence too.
+                if ends || (next.is_none() && digits && in_context(prev, &ordinal_context.before)) {
                     dot = true;
                 } else if next.is_some()
                     && (ordinal

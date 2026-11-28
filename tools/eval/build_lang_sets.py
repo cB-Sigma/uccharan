@@ -163,6 +163,12 @@ LANGS: dict[str, tuple[str, str, str]] = {
     # Latvian: Latin letters with the macron vowels and the comma-below
     # consonants (Tatoeba's code for standard Latvian is lvs).
     "lv": ("lvs", "lv", r"[a-zāčēģīķļņšūž]"),
+    # Serbian in Cyrillic or Latin script (Tatoeba has both).
+    "sr": ("srp", "sr", r"[a-zčćđšžа-шђјљњћџ]"),
+    "hr": ("hrv", "hr", r"[a-zčćđšž]"),
+    "bs": ("bos", "bs", r"[a-zčćđšž]"),
+    "sk": ("slk", "sk", r"[a-záäčďéíĺľňóôŕšťúýž]"),
+    "sl": ("slv", "sl", r"[a-zčšž]"),
 }
 
 

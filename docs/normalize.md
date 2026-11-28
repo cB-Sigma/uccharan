@@ -220,6 +220,14 @@ Number spans carry `value` (the digits read).
   травня дві тисячі двадцять четвертого року), decimals with a comma (три кома п'ять), `₴` and the
   other signs agreeing with the amount (двадцять одна гривня, дві гривні, п'ять гривень), `грн`, and
   the abbreviations of its language file (`і т. д.` і так далі, `т. п.`, `тис.`, `млн`, `напр.`).
+- **Serbian** (sr): CLDR's Serbian rules (dve hiljade, dvadeset jedna hiljada), ordinals with a
+  full stop (`21. maja` dvadeset prvog maja, `3. razred` treći razred; `maja 2024.` dve hiljade
+  dvadeset četvrte, godine understood), dates (`12.5.2024.` dvanaesti maj dve hiljade dvadeset
+  četvrte), clock times, decimals with zarez, `€ $ £` and the codes `RSD`, `din.` and `KM` written
+  before or after the amount, agreeing with it (dvadeset jedna marka, dve marke, pedeset maraka),
+  `%` as posto, abbreviations (`npr.`, `tj.`, `itd.`, `br.`, `dr.`, …). A text written in Cyrillic
+  is normalised through its Latin spelling and its spans are kept; the words made for it are
+  written in Cyrillic (`Имам 5 €.` Имам пет евра.). Gold set: `tools/eval/gold/norm/sr.tsv`.
 - **Other Indian languages** (bn, mr, ne, gu, pa, or, te, kn, ta, ml, as, kok, si, sd, ur): numbers in
   any of the Indic digit blocks or ASCII, with the language's number words, `%` and `₹`. Dates,
   times and phone numbers are read part by part. For bn, gu, kn, ml, mr, ne, or, pa, ta, te and ur the number words are the standard written

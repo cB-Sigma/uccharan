@@ -1,0 +1,490 @@
+# Serbian (ekavian standard), Cyrillic or Latin script. espeak-ng voice
+# "sr", as the Piper sr_RS voice uses. Read after lang/sh.lang, which has
+# the letter rules the three languages share.
+
+[meta]
+tag = sr
+caps-words = je i a u o
+respell-suffixes = a u e i om ima ama
+
+[post.compat]
+# Unstressed (and secondary-stressed) a is ɐ in the reference voice.
+a -> ɐ / {!Pri} _ | # _
+
+# Words the reference voice reads without stress (0) or with secondary
+# stress at most (s), inside a clause and at its end (p: primary).
+[unstressed.compat]
+je 0 0
+sam 0 0
+si 0 0
+smo 0 0
+ste 0 0
+su 0 0
+li 0 0
+a 0 0
+i 0 0
+u 0 0
+o 0 0
+šta 0 0
+što 0 0
+ili s p
+nije s p
+nisam s p
+nisi s p
+nismo s p
+niste s p
+ima s p
+imam s p
+imaš s p
+imate s p
+imaju s p
+nemaš s p
+nemaju s p
+nema s p
+nemam s p
+nemamo s p
+nemate s p
+nisu s p
+bile s p
+bio s s
+bila s s
+bilo s s
+bili s s
+
+[numbers]
+0 nula#
+1 jedan#
+2 dva#
+3 tri#
+4 četiri#
+5 pet#
+6 šest#
+7 sedam#
+8 osam#
+9 devet#
+10 deset#
+11 jedanaest#
+12 dvanaest#
+13 trinaest#
+14 četrnaest#
+15 petnaest#
+16 šesnaest#
+17 sedamnaest#
+18 osamnaest#
+19 devetnaest#
+20 dvadeset#
+21 dvadeset-jedan#
+22 dvadeset-dva#
+23 dvadeset-tri#
+24 dvadeset-četiri#
+25 dvadeset-pet#
+26 dvadeset-šest#
+27 dvadeset-sedam#
+28 dvadeset-osam#
+29 dvadeset-devet#
+30 trideset#
+31 trideset-jedan#
+32 trideset-dva#
+33 trideset-tri#
+34 trideset-četiri#
+35 trideset-pet#
+36 trideset-šest#
+37 trideset-sedam#
+38 trideset-osam#
+39 trideset-devet#
+40 četrdeset#
+41 četrdeset-jedan#
+42 četrdeset-dva#
+43 četrdeset-tri#
+44 četrdeset-četiri#
+45 četrdeset-pet#
+46 četrdeset-šest#
+47 četrdeset-sedam#
+48 četrdeset-osam#
+49 četrdeset-devet#
+50 pedeset#
+51 pedeset-jedan#
+52 pedeset-dva#
+53 pedeset-tri#
+54 pedeset-četiri#
+55 pedeset-pet#
+56 pedeset-šest#
+57 pedeset-sedam#
+58 pedeset-osam#
+59 pedeset-devet#
+60 šezdeset#
+61 šezdeset-jedan#
+62 šezdeset-dva#
+63 šezdeset-tri#
+64 šezdeset-četiri#
+65 šezdeset-pet#
+66 šezdeset-šest#
+67 šezdeset-sedam#
+68 šezdeset-osam#
+69 šezdeset-devet#
+70 sedamdeset#
+71 sedamdeset-jedan#
+72 sedamdeset-dva#
+73 sedamdeset-tri#
+74 sedamdeset-četiri#
+75 sedamdeset-pet#
+76 sedamdeset-šest#
+77 sedamdeset-sedam#
+78 sedamdeset-osam#
+79 sedamdeset-devet#
+80 osamdeset#
+81 osamdeset-jedan#
+82 osamdeset-dva#
+83 osamdeset-tri#
+84 osamdeset-četiri#
+85 osamdeset-pet#
+86 osamdeset-šest#
+87 osamdeset-sedam#
+88 osamdeset-osam#
+89 osamdeset-devet#
+90 devedeset#
+91 devedeset-jedan#
+92 devedeset-dva#
+93 devedeset-tri#
+94 devedeset-četiri#
+95 devedeset-pet#
+96 devedeset-šest#
+97 devedeset-sedam#
+98 devedeset-osam#
+99 devedeset-devet#
+100 sto#
+200 dvesta#
+300 trista#
+400 četiristo#
+500 petsto#
+600 šeststo#
+700 sedamsto#
+800 osamsto#
+900 devetsto#
+scale100 sto#
+count-form 1000 *dva# dve#
+count-form 1000000000 *dva# dve#
+1000 hiljadu#
+1000+ hiljadu#
+scale1000 hiljade#
+scale1000+ hiljade#
+many1000 hiljada#
+1000000 milion#
+1000000+ milion#
+scale1000000 miliona#
+scale1000000+ miliona#
+many1000000 miliona#
+1000000000 milijardu#
+1000000000+ milijardu#
+scale1000000000 milijarde#
+scale1000000000+ milijarde#
+many1000000000 milijardi#
+
+decimal comma
+point zarez#
+minus minus#
+fraction number
+dot-word tačka#
+dot-groups no
+group space-improved
+percent posto#
+roman-before rimsko#
+ordinal-dot spellout-ordinal-masculine
+# "maja 2024.": a year after a month name (godine understood).
+ordinal-dot-after spellout-ordinal-feminine-genitive januar januara februar februara mart marta april aprila maj maja jun juna jul jula avgust avgusta septembar septembra oktobar oktobra novembar novembra decembar decembra
+# "5. maja", "2024. godine": ordinals before a month name and a year word
+# (improved and normalise-only mode).
+ordinal-before spellout-ordinal-masculine-genitive max=31 januara februara marta aprila maja juna jula avgusta septembra oktobra novembra decembra
+ordinal-before spellout-ordinal-feminine-genitive min=1000 godine
+ordinal-before spellout-ordinal-feminine min=1000 godina
+currency € ¤evro#
+currency $ ¤dolar#
+currency £ ¤funta#
+currency ¥ ¤jen#
+currency ₹ ¤rupija#
+currency ¢ ¤cent#
+# Codes written before or after the amount ("100 din.", "50 KM").
+currency-code RSD dinar
+currency-code din dinar
+currency-code KM marka
+currency-plural RSD dinara
+currency-many RSD dinara
+currency-plural din dinara
+currency-many din dinara
+currency-plural KM marke
+currency-many KM maraka
+currency-rules KM spellout-cardinal-feminine
+plural east-slavic
+currency-rules £ spellout-cardinal-feminine
+currency-rules ₹ spellout-cardinal-feminine
+currency-plural € evra
+currency-many € evra
+currency-plural $ dolara
+currency-many $ dolara
+currency-plural £ funte
+currency-many £ funti
+currency-plural ¥ jena
+currency-many ¥ jena
+currency-plural ₹ rupije
+currency-many ₹ rupija
+currency-plural ¢ centa
+currency-many ¢ centi
+time colon dot
+time-hour sat sata
+time-after h č
+
+[words]
+nula# nˈulɐ
+jedan# jˈedɐn
+dva# dvˈa
+tri# trˈi
+četiri# tʃˈɛtɪrɪ
+pet# pˈɛt
+šest# ʃˈɛst
+sedam# sˈɛdɐm
+osam# ˈosɐm
+devet# dˈɛvɛt
+deset# dˈɛsɛt
+jedanaest# jˈedɐnˌaɛst
+dvanaest# dvˈanaɛst
+trinaest# trˈinaɛst
+četrnaest# tʃˈɛtr̩nˌaɛst
+petnaest# pˈɛtnaɛst
+šesnaest# ʃˈɛsnaɛst
+sedamnaest# sˈɛdɐmnˌaɛst
+osamnaest# ˈosɐmnˌaɛst
+devetnaest# dˈɛvɛtnˌaɛst
+dvadeset# dvˈadɛsɛt
+dvadeset-jedan# dvˌadɛsɛtjˈedɐn
+dvadeset-dva# dvˌadɛsɛddvˈa
+dvadeset-tri# dvˌadɛsɛttrˈi
+dvadeset-četiri# dvˌadɛsɛttʃˈɛtɪrɪ
+dvadeset-pet# dvˌadɛsɛtpˈɛt
+dvadeset-šest# dvˌadɛsɛtʃˈɛst
+dvadeset-sedam# dvˌadɛsɛtsˈɛdɐm
+dvadeset-osam# dvˌadɛsɛtˈosɐm
+dvadeset-devet# dvˌadɛsɛddˈɛvɛt
+trideset# trˈidɛsɛt
+trideset-jedan# trˌidɛsɛtjˈedɐn
+trideset-dva# trˌidɛsɛddvˈa
+trideset-tri# trˌidɛsɛttrˈi
+trideset-četiri# trˌidɛsɛttʃˈɛtɪrɪ
+trideset-pet# trˌidɛsɛtpˈɛt
+trideset-šest# trˌidɛsɛtʃˈɛst
+trideset-sedam# trˌidɛsɛtsˈɛdɐm
+trideset-osam# trˌidɛsɛtˈosɐm
+trideset-devet# trˌidɛsɛddˈɛvɛt
+četrdeset# tʃˈɛtr̩dˌɛsɛt
+četrdeset-jedan# tʃˌɛtr̩dˌɛsɛtjˈedɐn
+četrdeset-dva# tʃˌɛtr̩dˌɛsɛddvˈa
+četrdeset-tri# tʃˌɛtr̩dˌɛsɛttrˈi
+četrdeset-četiri# tʃˌɛtr̩dˌɛsɛttʃˈɛtɪrɪ
+četrdeset-pet# tʃˌɛtr̩dˌɛsɛtpˈɛt
+četrdeset-šest# tʃˌɛtr̩dˌɛsɛtʃˈɛst
+četrdeset-sedam# tʃˌɛtr̩dˌɛsɛtsˈɛdɐm
+četrdeset-osam# tʃˌɛtr̩dˌɛsɛtˈosɐm
+četrdeset-devet# tʃˌɛtr̩dˌɛsɛddˈɛvɛt
+pedeset# pˈɛdɛsɛt
+pedeset-jedan# pˌɛdɛsɛtjˈedɐn
+pedeset-dva# pˌɛdɛsɛddvˈa
+pedeset-tri# pˌɛdɛsɛttrˈi
+pedeset-četiri# pˌɛdɛsɛttʃˈɛtɪrɪ
+pedeset-pet# pˌɛdɛsɛtpˈɛt
+pedeset-šest# pˌɛdɛsɛtʃˈɛst
+pedeset-sedam# pˌɛdɛsɛtsˈɛdɐm
+pedeset-osam# pˌɛdɛsɛtˈosɐm
+pedeset-devet# pˌɛdɛsɛddˈɛvɛt
+šezdeset# ʃˈɛzdɛsɛt
+šezdeset-jedan# ʃˌɛzdɛsɛtjˈedɐn
+šezdeset-dva# ʃˌɛzdɛsɛddvˈa
+šezdeset-tri# ʃˌɛzdɛsɛttrˈi
+šezdeset-četiri# ʃˌɛzdɛsɛttʃˈɛtɪrɪ
+šezdeset-pet# ʃˌɛzdɛsɛtpˈɛt
+šezdeset-šest# ʃˌɛzdɛsɛtʃˈɛst
+šezdeset-sedam# ʃˌɛzdɛsɛtsˈɛdɐm
+šezdeset-osam# ʃˌɛzdɛsɛtˈosɐm
+šezdeset-devet# ʃˌɛzdɛsɛddˈɛvɛt
+sedamdeset# sˈɛdɐmdˌɛsɛt
+sedamdeset-jedan# sˌɛdɐmdˌɛsɛtjˈedɐn
+sedamdeset-dva# sˌɛdɐmdˌɛsɛddvˈa
+sedamdeset-tri# sˌɛdɐmdˌɛsɛttrˈi
+sedamdeset-četiri# sˌɛdɐmdˌɛsɛttʃˈɛtɪrɪ
+sedamdeset-pet# sˌɛdɐmdˌɛsɛtpˈɛt
+sedamdeset-šest# sˌɛdɐmdˌɛsɛtʃˈɛst
+sedamdeset-sedam# sˌɛdɐmdˌɛsɛtsˈɛdɐm
+sedamdeset-osam# sˌɛdɐmdˌɛsɛtˈosɐm
+sedamdeset-devet# sˌɛdɐmdˌɛsɛddˈɛvɛt
+osamdeset# ˈosɐmdˌɛsɛt
+osamdeset-jedan# ˌosɐmdˌɛsɛtjˈedɐn
+osamdeset-dva# ˌosɐmdˌɛsɛddvˈa
+osamdeset-tri# ˌosɐmdˌɛsɛttrˈi
+osamdeset-četiri# ˌosɐmdˌɛsɛttʃˈɛtɪrɪ
+osamdeset-pet# ˌosɐmdˌɛsɛtpˈɛt
+osamdeset-šest# ˌosɐmdˌɛsɛtʃˈɛst
+osamdeset-sedam# ˌosɐmdˌɛsɛtsˈɛdɐm
+osamdeset-osam# ˌosɐmdˌɛsɛtˈosɐm
+osamdeset-devet# ˌosɐmdˌɛsɛddˈɛvɛt
+devedeset# dˈɛvɛdˌɛsɛt
+devedeset-jedan# dˌɛvɛdˌɛsɛtjˈedɐn
+devedeset-dva# dˌɛvɛdˌɛsɛddvˈa
+devedeset-tri# dˌɛvɛdˌɛsɛttrˈi
+devedeset-četiri# dˌɛvɛdˌɛsɛttʃˈɛtɪrɪ
+devedeset-pet# dˌɛvɛdˌɛsɛtpˈɛt
+devedeset-šest# dˌɛvɛdˌɛsɛtʃˈɛst
+devedeset-sedam# dˌɛvɛdˌɛsɛtsˈɛdɐm
+devedeset-osam# dˌɛvɛdˌɛsɛtˈosɐm
+devedeset-devet# dˌɛvɛdˌɛsɛddˈɛvɛt
+sto# stˈɔ
+dvesta# dvˈestˈa
+trista# trˈistˈa
+četiristo# tʃetrˈistˈo
+petsto# pˈɛtstˈɔ
+šeststo# ʃˈɛstˈo
+sedamsto# sˈɛdɐmstˈɔ
+osamsto# ˈosɐmstˈɔ
+devetsto# dˈɛvɛtstˈɔ
+dve# dvˈɛ
+dvadeset-dve# dvˌadɛsɛddvˈɛ
+trideset-dve# trˌidɛsɛddvˈɛ
+četrdeset-dve# tʃˌɛtr̩dˌɛsɛddvˈɛ
+pedeset-dve# pˌɛdɛsɛddvˈɛ
+šezdeset-dve# ʃˌɛzdɛsɛddvˈɛ
+sedamdeset-dve# sˌɛdɐmdˌɛsɛddvˈɛ
+osamdeset-dve# ˌosɐmdˌɛsɛddvˈɛ
+devedeset-dve# dˌɛvɛdˌɛsɛddvˈɛ
+hiljadu# hˈiʎˌɐdʊ
+hiljade# hˈiʎˌɐde
+hiljada# hˈiʎˌɐdɐ
+milion# mˈilijɔːn
+miliona# mˈilijˌɔːna
+milijardu# mˈilijˌɑːrdʊ
+milijarde# milˌijɑːrde
+milijardi# milˌijɑːrdɪ
+zarez# zˈaɾɛz
+minus# mˈinʊs
+tačka# tˈatʃkɐ
+posto# pˈosto
+rimsko# rˈimsko
+¤evro# ˈevro
+¤dolar# dˈolɑr
+¤funta# fˈuntɐ
+¤jen# jˈɛn
+¤rupija# rˈupɪjɐ
+¤cent# tsˈɛnt
+ja jˈaː | jˈa
+
+[dates]
+# Dates written with digits (improved and normalise-only mode). Month
+# names: Unicode CLDR common/main/sr_Latn.xml (format, wide), genitive as
+# said after an ordinal day.
+pattern D M Y
+day ordinal spellout-ordinal-masculine
+year ordinal spellout-ordinal-feminine-genitive
+month1 januar
+month2 februar
+month3 mart
+month4 april
+month5 maj
+month6 jun
+month7 jul
+month8 avgust
+month9 septembar
+month10 oktobar
+month11 novembar
+month12 decembar
+
+[abbreviations]
+# Written abbreviations and what is said for them (improved and
+# normalise-only mode), in both alphabets.
+npr. na primer
+нпр. на пример
+tj. to jest
+тј. то јест
+itd. i tako dalje
+итд. и тако даље
+br. broj
+бр. број
+god. godine
+год. године
+str. strana
+стр. страна
+ul. ulica
+ул. улица
+dr. doktor
+др. доктор
+mr. magistar
+мр. магистар
+prof. profesor
+проф. професор
+tzv. takozvani
+тзв. такозвани
+v.d. vršilac dužnosti
+в.д. вршилац дужности
+mil. miliona
+мил. милиона
+млрд. милијарди
+mlrd. milijardi
+hilj. hiljada
+хиљ. хиљада
+min. minuta
+мин. минута
+sek. sekundi
+km kilometara
+км километара
+kg kilograma
+кг килограма
+
+[respell.improved]
+# Common words stressed after the first syllable (rising accents of the
+# standard language, as given in Rečnik srpskoga jezika, Matica srpska
+# 2007, and in the accent tables of Kordić 2006): the word as if written
+# with its stress.
+gospodin gospˈodin
+gospodina gospˈodina
+lepota lepˈota
+lepotu lepˈotu
+jedanaest jedˈanaest
+sedamnaest sedˈamnaest
+osamnaest osˈamnaest
+devetnaest devˈetnaest
+pedeset pedˈeset
+šezdeset šezdˈeset
+sedamdeset sedamdˈeset
+osamdeset osamdˈeset
+devedeset devedˈeset
+milion milˈion
+miliona milˈiona
+milijarda milijˈarda
+milijarde milijˈarde
+milijardi milijˈardi
+milijardu milijˈardu
+razumem razˈumem
+razumeš razˈumeš
+razume razˈume
+razumemo razˈumemo
+razumete razˈumete
+razumeju razˈumeju
+razumeti razˈumeti
+govoriti govˈoriti
+napisati napˈisati
+uraditi urˈaditi
+ponedeljak ponedˈeljak
+profesor profˈesor
+profesora profˈesora
+kompjuter kompjˈuter
+restoran restˈoran
+restorana restˈorana
+univerzitet univerzˈitet
+univerziteta univerzˈiteta
+Evropa evrˈopa
+evropa evrˈopa
+evrope evrˈope
+evropi evrˈopi
+evropu evrˈopu
+izvinite izvˈinite
+izvini izvˈini
+zadatak zadˈatak
+zanimljiv zanˈimljiv
+zanimljivo zanˈimljivo
+zanimljiva zanˈimljiva
+austrija ˈaustrija

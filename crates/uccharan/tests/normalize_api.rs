@@ -972,6 +972,7 @@ fn latin_numbers_round_trip() {
         (Lang::Vi, 18.0),
         (Lang::Uk, 0.5),
         (Lang::Tl, 0.5),
+        (Lang::Sr, 7.0),
     ];
     for &(l, bound) in bounds {
         for mode in [Mode::Compatible, Mode::Improved] {

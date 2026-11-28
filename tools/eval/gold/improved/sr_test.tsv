@@ -1,0 +1,65 @@
+# Serbian (ekavian standard): improved-mode gold set, test split.
+# Written by hand before any work on the language was measured on it; the
+# dev/test split was fixed when the file was written. Test rows are scored
+# once per change of the language and never used to adjust rules.
+# Sources (standard descriptions; no phonemizer): Kordić (2006),
+#   Serbo-Croatian, ch. 1 (accent); Landau et al. (1999), "Croatian", in the
+#   Handbook of the IPA; Wikipedia, "Serbo-Croatian phonology" and
+#   "Help:IPA/Serbo-Croatian"; Rečnik srpskoga jezika (Matica srpska 2007)
+#   for the place of the accent.
+# Notation: improved mode. Vowels a e i o u unreduced; h is x; r̩ is
+# syllabic r; ŋ before k and g; regressive voicing inside a word; long
+# vowels and pitch accents are not marked, only the place of the stress.
+# check=ipa: segments must equal one expected form after notational
+# normalisation (stress marks, tie bars, non-syllabic and syllabic marks
+# removed); the primary stress must fall on the same vowel. Alternatives are
+# separated by |.
+# Corrected after the first scoring (42/46): t15 and t37 had been written
+# with the stress on -ci-; the standard accent is informàcija, organizàcija.
+# id	word	expected
+sr-t01	kuća	ˈkutɕa
+sr-t02	ljubav	ˈʎubav
+sr-t03	njiva	ˈɲiva
+sr-t04	džep	ˈdʒep
+sr-t05	đak	ˈdʑak
+sr-t06	hleb	ˈxleb
+sr-t07	Ђорђе	ˈdʑordʑe
+sr-t08	врт	ˈvr̩t
+sr-t09	Србија	ˈsr̩bija
+sr-t10	четири	ˈtʃetiri
+sr-t11	банка	ˈbaŋka
+sr-t12	predsednik	ˈpretsednik
+sr-t13	srpski	ˈsr̩pski
+sr-t14	televizija	teleˈvizija
+sr-t15	informacija	inforˈmatsija
+sr-t16	muzika	ˈmuzika
+sr-t17	matematika	mateˈmatika
+sr-t18	temperatura	temperaˈtura
+sr-t19	specijalista	spetsijaˈlista
+sr-t20	hemijski	ˈxemijski
+sr-t21	Beograd	ˈbeograd
+sr-t22	godina	ˈɡodina
+sr-t23	čovek	ˈtʃovek
+sr-t24	jezik	ˈjezik
+sr-t25	Nemačka	ˈnematʃka
+sr-t26	subota	ˈsubota
+sr-t27	telefon	ˈtelefon
+sr-t28	pitanje	ˈpitaɲe
+sr-t29	odgovor	ˈodɡovor
+sr-t30	vrabac	ˈvrabats
+sr-t31	crkva	ˈtsr̩kva
+sr-t32	deset	ˈdeset
+sr-t33	hiljada	ˈxiʎada
+sr-t34	knjiga	ˈkɲiɡa
+sr-t35	Amerika	aˈmerika
+sr-t36	gramatika	ɡraˈmatika
+sr-t37	organizacija	orɡaniˈzatsija
+sr-t38	hrvatski	ˈxr̩vatski
+sr-t39	trg	ˈtr̩ɡ
+sr-t40	dečak	ˈdetʃak
+sr-t41	pšenica	pʃeˈnitsa
+sr-t42	rečenica	retʃeˈnitsa
+sr-t43	ruka	ˈruka
+sr-t44	kafana	ˈkafana
+sr-t45	svadba	ˈsvadba
+sr-t46	Јован	ˈjovan

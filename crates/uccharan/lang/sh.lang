@@ -1,0 +1,250 @@
+# Serbian, Croatian and Bosnian: the rules the three languages share,
+# read before the file of each language (lang/sr.lang, hr.lang, bs.lang).
+# Cyrillic text is read as its Latin spelling (src/sh.rs).
+#
+# Written for uccharan from descriptions of the standard languages:
+# Landau, Lončarić, Horga and Škarić, "Croatian" (Handbook of the IPA,
+# 1999); Kordić, Serbo-Croatian (Lincom 2006); Wikipedia's
+# "Serbo-Croatian phonology" and "Help:IPA/Serbo-Croatian"; Pravopis
+# srpskoga jezika (Matica srpska 2010). The compatible-mode habits (the
+# reduced unstressed vowels, the secondary stress on the third syllable,
+# the open a before r and j) were found by comparing outputs with the
+# reference voice on the development sentences; espeak-ng's own rules
+# were not used.
+
+[meta]
+vowels = a e i o u ɐ ɛ ɪ ʊ ɑ æ ṛ
+stress = initial
+secondary = auto
+stress-options = final-no-secondary
+spell-vowels = aeiouráéíóúàèìòùȁȅȉȍȕâêîôûāēīōū
+spell-stress = first
+number-rules = yes
+
+[classes]
+V = a e i o u
+# Consonant phonemes by their characters (ts, tʃ, tɕ, dʒ, dʑ end in s ʃ ɕ ʒ ʑ).
+C = b d f ɡ h j k l ʎ m n ɲ p r s ʃ t v z ʒ ɕ ʑ x
+Str = ˈ ˌ
+Pal = j ʎ ɲ
+VL = p t k f s ʃ x h
+VO = b d ɡ z ʒ
+# Across words ʒ voices nothing in the reference voice (dok živim).
+VOW = b d ɡ z
+Sec = ˌ
+Pri = ˈ
+# Case endings of the stressed loanword suffixes (-ija, -iji, -iju, -ijom).
+End = a e i u o
+Adj = i a o e
+# Consonants before -ika whose words keep the stress before it.
+Ik = t z r f m s l
+J = j
+
+[letters.compat]
+# The reference voice reads lj after v as two letters (zabavljamo).
+vlj -> vlǰ
+# … and h at the start of a word as x (number words keep their h).
+h -> ʜ / # _
+
+[pre]
+ǰ -> j
+ʜ -> x
+# Gaj's Latin letters; accented vowels of dictionary texts as plain ones.
+lj -> ʎ
+nj -> ɲ
+dž -> dʒ
+đ -> dʑ
+ć -> tɕ
+č -> tʃ
+š -> ʃ
+ž -> ʒ
+c -> ts
+g -> ɡ
+q -> k
+w -> v
+x -> ks
+y -> i
+ä -> e
+ö -> e
+ü -> i
+é -> e
+á -> a
+í -> i
+ó -> o
+ú -> u
+
+[spell]
+# Letter names (Pravopis): vowels by their sound, consonants with ə.
+a ˈa
+b bˈə
+c tsˈə
+č tʃˈə
+ć tɕˈə
+d dˈə
+đ dʑˈə
+e ˈe
+f fˈə
+g ɡˈə
+h xˈə
+i ˈi
+j jˈə
+k kˈə
+l lˈə
+m mˈə
+n nˈə
+o ˈo
+p pˈə
+r rˈə
+s sˈə
+š ʃˈə
+t tˈə
+u ˈu
+v vˈə
+z zˈə
+ž ʒˈə
+q kvˈə
+w dˈuplo vˈə
+x ˈiks
+y ˈipsilon
+
+[pre.improved]
+# Syllabic r: between consonants, or before a consonant at the start of a
+# word (crn, prst, rđa, Srbija). Read as a vowel by the stress rule.
+r -> ṛ / {C} _ {C} | # _ {C} | {C} _ #
+
+[pre.improved.2]
+# Stress is not written. Native words are stressed on the first syllable
+# far more often than not (the Neo-Shtokavian retraction leaves the stress
+# on the first syllable or on the second at most); loanwords keep theirs
+# before -ija, -ika and -ički (Itàlija, polìtika, amèrički), and on -ura and
+# -ista (kultùra, turìsta). Words outside these patterns are in
+# [respell.improved] of each language.
+a -> ˈa / _ {C}* ij{End} # | _ {C}* ijom # | _ {C}* ijsk{Adj} #
+e -> ˈe / _ {C}* ij{End} # | _ {C}* ijom # | _ {C}* ijsk{Adj} #
+i -> ˈi / _ {C}* ij{End} # | _ {C}* ijom # | _ {C}* ijsk{Adj} #
+o -> ˈo / _ {C}* ij{End} # | _ {C}* ijom # | _ {C}* ijsk{Adj} #
+u -> ˈu / _ {C}* ij{End} # | _ {C}* ijom # | _ {C}* ijsk{Adj} #
+ṛ -> ˈṛ / _ {C}* ij{End} # | _ {C}* ijom # | _ {C}* ijsk{Adj} #
+a -> ˈa / {V} {C}* _ {C}* {Ik} ik{End} # | {V} {C}* _ {C}* {Ik} itʃk{Adj} #
+e -> ˈe / {V} {C}* _ {C}* {Ik} ik{End} # | {V} {C}* _ {C}* {Ik} itʃk{Adj} #
+i -> ˈi / {V} {C}* _ {C}* {Ik} ik{End} # | {V} {C}* _ {C}* {Ik} itʃk{Adj} #
+o -> ˈo / {V} {C}* _ {C}* {Ik} ik{End} # | {V} {C}* _ {C}* {Ik} itʃk{Adj} #
+u -> ˈu / {V} {C}* _ {C}* {Ik} ik{End} # | {V} {C}* _ {C}* {Ik} itʃk{Adj} #
+u -> ˈu / {V} {C}* _ r{End} # | {V} {C}* _ rom #
+i -> ˈi / {V} {C}* _ st{End} # | {V} {C}* _ stom #
+
+[post]
+# Voicing: an obstruent takes the voicing of the obstruent after it (v is
+# devoiced to f but voices nothing).
+b -> p / _ {VL}
+d -> t / _ {VL}
+ɡ -> k / _ {VL}
+z -> s / _ {VL}
+ʒ -> ʃ / _ {VL}
+v -> f / _ {VL}
+dʒ -> tʃ / _ {VL}
+dʑ -> tɕ / _ {VL}
+p -> b / _ {VO}
+t -> d / _ {VO}
+k -> ɡ / _ {VO}
+s -> z / _ {VO}
+ʃ -> ʒ / _ {VO}
+
+[clause]
+# The same across a word boundary.
+p -> b / _ ‿ {VOW}
+b -> p / _ ‿ {VL}
+t -> d / _ ‿ {VOW}
+d -> t / _ ‿ {VL}
+tɕ -> dʑ / _ ‿ {VOW}
+st -> zd / _ ‿ {VOW}
+ɡ -> k / _ ‿ {VL}
+s -> z / _ ‿ {VOW}
+z -> s / _ ‿ {VL}
+ʃ -> ʒ / _ ‿ {VOW}
+ʒ -> ʃ / _ ‿ {VL}
+v -> f / _ ‿ {VL}
+
+[post.compat]
+# The reference voice: unstressed (and secondary-stressed) i and u are
+# lax, e is open except after a palatal, a is open before r and j (the a
+# of each language follows in its own file).
+jˈe -> jˈe
+jˌe -> jˌe
+je -> je
+ʎˈe -> ʎˈe
+ʎˌe -> ʎˌe
+ʎe -> ʎe
+ɲˈe -> ɲˈe
+ɲˌe -> ɲˌe
+ɲe -> ɲe
+e -> ɛ / _ {!J} | _ #
+a -> ɑ / _ r | _ j
+ˈi -> ˈi
+i -> ɪ
+ˈu -> ˈu
+u -> ʊ
+n -> ŋ / _ ɡ | _ k
+l -> l̩ / {C} _ #
+
+[unstressed.improved]
+# Clitics: the enclitic forms of biti and htjeti, the short pronouns, li;
+# the proclitic prepositions and conjunctions.
+je 0 0
+sam 0 0
+si 0 0
+smo 0 0
+ste 0 0
+su 0 0
+ću 0 0
+ćeš 0 0
+će 0 0
+ćemo 0 0
+ćete 0 0
+bih 0 0
+bi 0 0
+bismo 0 0
+biste 0 0
+me 0 0
+te 0 0
+se 0 0
+ga 0 0
+mu 0 0
+joj 0 0
+nam 0 0
+vam 0 0
+ih 0 0
+im 0 0
+mi 0 0
+ti 0 0
+li 0 0
+i 0 0
+a 0 0
+u 0 0
+o 0 0
+na 0 0
+za 0 0
+od 0 0
+do 0 0
+iz 0 0
+sa 0 0
+s 0 0
+k 0 0
+ka 0 0
+uz 0 0
+po 0 0
+pod 0 0
+nad 0 0
+pred 0 0
+kroz 0 0
+bez 0 0
+ne 0 0
+da 0 0
+
+[post.improved]
+# Improved mode: the five vowels unreduced, x for h, syllabic r, the velar
+# nasal before k and g, no secondary stress.
+h -> x
+ṛ -> r̩
+n -> ŋ / _ ɡ | _ k
+{Sec} -> 0
