@@ -1,0 +1,7 @@
+# Readings preferred over the dictionary's cheaper variant of the same word
+# (same part of speech), chosen by hand where the common reading in
+# present-day text is the other one: surface<TAB>pronunciation in katakana.
+# Written for uccharan (Apache-2.0); tools/lexgen/src/ja.rs gives the listed
+# variant a cost one below its cheapest sibling.
+日本	ニホン
+辺	ヘン

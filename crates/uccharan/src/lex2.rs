@@ -557,15 +557,11 @@ pub fn encode(
     if !(1..=1024).contains(&block) {
         return Err(DataError("bad block size"));
     }
-    let mut symbols: Vec<char> = Vec::new();
+    let mut seen = std::collections::BTreeSet::new();
     for (_, v) in entries {
-        for c in v.chars() {
-            if c != '|' && !symbols.contains(&c) {
-                symbols.push(c);
-            }
-        }
+        seen.extend(v.chars().filter(|&c| c != '|'));
     }
-    symbols.sort_unstable();
+    let symbols: Vec<char> = seen.into_iter().collect();
     let nsym = symbols.len();
     // Split every entry into (prefix length, key suffix, value ids).
     let mut items: Vec<(usize, &[u8], Vec<u16>)> = Vec::with_capacity(entries.len());

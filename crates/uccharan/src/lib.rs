@@ -36,6 +36,7 @@ pub mod he;
 pub mod hi;
 pub mod indic;
 pub mod ipa;
+pub mod ja;
 pub mod kaithi;
 pub mod known;
 pub mod ko;
@@ -246,6 +247,10 @@ languages! {
     /// `th` pack. espeak-ng's voice `th` reads Thai letter by letter (see
     /// [`Lang::no_reference`]).
     Th "th" ["tha", "th-th", "thai"] Brahmic(0x0e00), None;
+    /// Japanese in kana and kanji (espeak voice `ja`, which reads kana
+    /// only); words and readings come from the `ja` dictionary pack (see
+    /// [`ja`]).
+    Ja "ja" ["jpn", "ja-jp", "japanese"] Brahmic(0x3040), None;
 }
 
 impl Lang {
@@ -508,6 +513,8 @@ pub struct Phonemizer {
     auto: bool,
     /// Languages whose pack was looked for and not found (rules fallback only).
     looked: [std::sync::OnceLock<()>; LANGS],
+    /// The Japanese analyser's tables, read from the `ja` pack on first use.
+    ja: std::sync::OnceLock<Option<std::sync::Arc<ja::dict::Dict>>>,
 }
 
 impl Default for Phonemizer {
@@ -523,6 +530,7 @@ impl Default for Phonemizer {
             rules_fallback: false,
             auto: true,
             looked: std::array::from_fn(|_| std::sync::OnceLock::new()),
+            ja: std::sync::OnceLock::new(),
         }
     }
 }
@@ -805,6 +813,9 @@ impl Phonemizer {
     pub fn analyze(&self, text: &str, opt: &Options) -> Vec<Sentence> {
         let compat = opt.mode == Mode::Compatible && !opt.lang.no_reference();
         self.want(opt.lang, true);
+        if opt.lang == Lang::Ja {
+            return ja::analyze(self, text, opt);
+        }
         // Decomposed Latin and Greek letters (Vietnamese tone marks typed
         // as combining marks) are read as the precomposed letters.
         let owned_composed;
@@ -1758,6 +1769,14 @@ impl Phonemizer {
             if let Some(k) = self.kokoro_english(text, opt.lang) {
                 return k;
             }
+        }
+        if prof == profile::Profile::Kokoro && opt.lang == Lang::Ja {
+            // misaki's Japanese front end, as the Kokoro Japanese voices were trained.
+            self.want(Lang::Ja, true);
+            return profile::nfd(&ja::kokoro(self, text))
+                .chars()
+                .filter(|c| profile::KOKORO_VOCAB.iter().any(|v| v.0 == *c))
+                .collect();
         }
         let sentences = self.analyze(text, opt);
         match prof {

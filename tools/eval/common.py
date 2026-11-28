@@ -12,10 +12,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 # The word tables are packs; inside the repository they are read from the source tree.
-os.environ.setdefault("UCCHARAN_DATA_DIR", os.pathsep.join(str(ROOT / "crates" / d / "data") for d in ("uccharan", "uccharan-data")))
+# The Japanese dictionary is a pack of its own in data/packs.
+os.environ.setdefault("UCCHARAN_DATA_DIR", os.pathsep.join([*(str(ROOT / "crates" / d / "data") for d in ("uccharan", "uccharan-data")), str(ROOT / "data" / "packs")]))
 sys.path.insert(0, str(ROOT / "tools" / "oracle"))
 
-VOICES = {"bho": "hi", "mai": "hi", "mag": "hi", "doi": "hi", "brx": "hi", "en-us": "en-us", "en-gb": "en-gb-x-rp", "hi": "hi", "bn": "bn", "mr": "mr", "te": "te", "ne": "ne", "kn": "kn", "ta": "ta", "ml": "ml", "as": "as", "gu": "gu", "pa": "pa", "or": "or", "kok": "kok", "si": "si", "sa": "hi", "ur": "ur", "sd": "sd", "fa": "fa", "es": "es", "da": "da", "nb": "nb", "fi": "fi", "hu": "hu", "ro": "ro", "ca": "ca", "sv": "sv", "cs": "cs", "tr": "tr", "pl": "pl", "pt": "pt", "pt-br": "pt-br", "it": "it", "fr": "fr", "de": "de", "nl": "nl", "fr-be": "fr-be", "fr-ch": "fr-ch", "ar": "ar", "el": "el", "id": "id", "ms": "ms", "sw": "sw", "ru": "ru", "uk": "uk", "vi": "vi", "vi-vn-x-south": "vi-vn-x-south", "ko": "ko", "cmn": "cmn", "he": "he", "th": "th"}
+VOICES = {"bho": "hi", "mai": "hi", "mag": "hi", "doi": "hi", "brx": "hi", "en-us": "en-us", "en-gb": "en-gb-x-rp", "hi": "hi", "bn": "bn", "mr": "mr", "te": "te", "ne": "ne", "kn": "kn", "ta": "ta", "ml": "ml", "as": "as", "gu": "gu", "pa": "pa", "or": "or", "kok": "kok", "si": "si", "sa": "hi", "ur": "ur", "sd": "sd", "fa": "fa", "es": "es", "da": "da", "nb": "nb", "fi": "fi", "hu": "hu", "ro": "ro", "ca": "ca", "sv": "sv", "cs": "cs", "tr": "tr", "pl": "pl", "pt": "pt", "pt-br": "pt-br", "it": "it", "fr": "fr", "de": "de", "nl": "nl", "fr-be": "fr-be", "fr-ch": "fr-ch", "ar": "ar", "el": "el", "id": "id", "ms": "ms", "sw": "sw", "ru": "ru", "uk": "uk", "vi": "vi", "vi-vn-x-south": "vi-vn-x-south", "ko": "ko", "cmn": "cmn", "he": "he", "th": "th", "ja": "ja"}
 STRESS = "ˈˌ"
 VOWELS = set("aeiouyæɑɒɐɔəɚɛɜɝɪʊʌᵻɨøœɵãẽĩõũ")
 MARKS = set("ː̩̪̯̃")

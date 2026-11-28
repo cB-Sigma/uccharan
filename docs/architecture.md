@@ -19,6 +19,7 @@ text ──► segment ──► normalise ──► route per word ──► wo
 | English words | `en/mod.rs` | Lexicon lookup → morphology (plural, possessive, -ed, -ing, -ly, -er, -est, -ness …) → compound splitting → letter-to-sound tables → spelling out. Homographs are chosen by a part-of-speech hint from the previous word (compatible) or by clause-wide cues (`en/improve.rs`, improved). |
 | English clause pass | `en/mod.rs`, `en/fw.rs` | Function words get their weak or strong form and stress level from a hand-written table; a few pairs fuse into one word as the reference prints them ("of the" → `ʌvðə`); "the" before a vowel, flapped "it/at", linking r. |
 | Hindi words | `hi/mod.rs` | Devanagari → underlying sounds (conjuncts, nukta letters, anusvara, chandrabindu, visarga), gemination, weight-based stress, inherent-vowel deletion, allophones, then symbols. Two deletion algorithms: the compatible one reproduces the reference's stress-driven behaviour; the improved one is the standard right-to-left V C _ C V rule with morpheme seams. |
+| Japanese | `ja/` | Splits a clause into words with the `ja` dictionary pack (a lattice of dictionary and unknown words, searched for the cheapest path with the dictionary's connection costs), reads numbers with their counters (`ja/num.rs`), groups words into phrases with an accent, and writes the dictionary's kana in the reference voice's symbols, broad IPA, or misaki's symbols for the Kokoro profile (`ja/kana.rs`). |
 | Kokoro English | `kokoro.rs` | A port of misaki's English G2P (lookup in misaki's gold and silver dictionaries, stress, suffixes, numbers, sub-word splitting) with a rule-based tagger instead of spaCy. Used for the `kokoro` profile for English; misaki 0.9.4's dictionaries are compiled in (`kokoro-en-*.ucd`, `embed-kokoro` feature) and can be replaced with `Phonemizer::load_misaki`. |
 | Render | `profile.rs` | Pure functions from the analysed sentences to each consumer's shape: one IPA string, Piper sentence strings and ids, sherpa-onnx codepoint lists, Kokoro tokens and ids, Kitten and Matcha ids. |
 
@@ -72,6 +73,18 @@ tables, a spelling lexicon, hashed word and word-pair counts), loaded with
 `Phonemizer::load_pack` into its own slot and never compiled in. It uses the Hindi and
 English front ends and the sound-alike matcher's phoneme distance to compare how a romanised
 word and a native-script candidate sound. The packs are built by `lexgen xlit`.
+
+## The Japanese dictionary pack
+
+`ja.ucd` is a `.ucd` image like a word table, read by `ja/dict.rs`: its `LEX2` section maps each
+surface form to its dictionary entries (context id, word cost, accent type, accent chain rule,
+pronunciation in katakana stored as the part the surface does not already spell), behind a
+`BLM1` key filter; `JMAT` is the connection-cost matrix as a second `LEX2` body (one row per
+right context id, costs divided by 8, entropy-coded); `JPOS` the parts of speech of the context
+ids, `JCHN` the accent chain rules, `JUNK` the unknown-word classes. The matrix is expanded once,
+at first use, into 3.8 MB of 16-bit costs (about 50 ms). The pack is built by `lexgen ja` from the
+Open JTalk dictionary (`tools/ja_dict.py`); it is a pack and not compiled in, so the WebAssembly
+core carries only the code (about 80 KB).
 
 ## Model packs
 

@@ -4,7 +4,8 @@ The wheel carries American English and Hindi. Everything else is a pack, a
 ``.ucd`` file attached to the GitHub release of the same version: British
 English (``en-gb``), the word tables of the other languages (``de``, ``fr``,
 ``ur``, ``sd`` … one per language tag) and
-the Kokoro English dictionaries (``kokoro-en-us``, ``kokoro-en-gb``). A pack
+the Kokoro English dictionaries (``kokoro-en-us``, ``kokoro-en-gb``) and the
+Japanese dictionary (``ja``, BSD-3-Clause, 8.4 MB). A pack
 is fetched the first time its language is used, checked against the SHA-256
 sums below (which are part of the wheel), and kept in a cache directory, so
 each is downloaded once.
@@ -92,6 +93,7 @@ PACKS: dict[str, tuple[str, int]] = {
     "ur": ("acd79fd0c91e2feb76d64115ae24f5e68fc841866381185bc6dfeb36af9f7936", 542615),
     "diac-ar": ("fcc04c41db0b1c766d301c6e97198e412a11544eb8a7fe7e2fbdbfbfcf9637a2", 2328424),
     "diac-he": ("17a30e96eec42d4a3fecc7cd9165147d2a2524ad03a38ead274f6afe13b1f56e", 10628552),
+    "ja": ("5f37d145cdd39bbaf6515a262755305074f3b8aca3035fcc0b637edf963d7a06", 8446227),
     "stress-ru": ("20eb24d983ce75ffe6bef09a872d777ae74a4f3ec5987ae241e750e512530daa", 5523390),
     "stress-uk": ("53d85a232af9da0391529742a3648e15175e043f8285dfd4f9cc4f64d1607b89", 2139316),
     "wikipron-en-gb": ("04683c84c64aa3daefe99ab66582e541995cc3cfa2d2e58193c36bf0fdaefb61", 728103),

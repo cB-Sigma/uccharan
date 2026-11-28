@@ -1,4 +1,6 @@
 # Inside this repository the word tables are read from the source tree, so
 # tests, examples and tools need neither a download nor the `bundle` feature.
+# The second directory is the optional packs' (the Japanese dictionary),
+# relative to the package being tested (crates/<name>, bindings/<name>).
 [env]
-UCCHARAN_DATA_DIR = { value = "crates/uccharan-data/data", relative = true }
+UCCHARAN_DATA_DIR = { value = "crates/uccharan-data/data:../../data/packs", relative = true }

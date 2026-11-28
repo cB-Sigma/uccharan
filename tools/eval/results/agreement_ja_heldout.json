@@ -1,0 +1,16 @@
+{
+ "set": "heldout",
+ "sentences": 2000,
+ "readings": {
+  "sentences": 1987,
+  "left_out_with_latin_letters": 13,
+  "kana_error_rate": 0.007904500725923537,
+  "exact_sentence": 0.9270256668344238
+ },
+ "compatible_vs_reference": {
+  "reference": "espeak-ng 1.51 voice ja, reading uccharan's kana",
+  "per": 0.003432872140721685,
+  "per_without_stress": 0.003150999473176744,
+  "exact_sentence": 0.984
+ }
+}

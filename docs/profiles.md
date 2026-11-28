@@ -58,6 +58,13 @@ and `ᵊ` for the reduced vowel before a syllabic consonant.
   end (pypinyin readings turned into IPA with tone arrows), not on espeak-ng; the `kokoro` profile
   maps uccharan's compatible-mode Mandarin into the vocabulary, which those voices did not learn.
   The Piper `zh_CN` voices read espeak-ng `cmn`, which is compatible mode.
+- **Japanese**: Kokoro's Japanese voices (`jf_alpha`, `jf_gongitsune`, `jf_nezumi`,
+  `jf_tebukuro`, `jm_kumo`) were trained on misaki's Japanese front end, which writes kana in
+  its own symbols, not on espeak-ng. The profile writes those symbols (misaki's table, with its
+  rules for ん, っ and ー) from the readings of uccharan's Japanese dictionary, one group per
+  dictionary word, punctuation as misaki writes it; Kitten's Japanese takes the same symbols.
+  misaki splits words with UniDic, so the spaces between words can differ from its output. See
+  [languages.md](languages.md#japanese).
 
 Anything outside the vocabulary is dropped, as the model's tokenizer does. `kokoro_ids` wraps the
 ids in the pad id 0 and stops at 510 symbols.

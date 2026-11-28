@@ -1407,6 +1407,64 @@ Russian): 14.2 µs per sentence at the median against 16.0 µs (1.1×), 312 k wo
 sentences, so the margin is small. No voice or speech recogniser for Ukrainian has been tried end to
 end.
 
+### Japanese
+
+espeak-ng's Japanese voice (1.51, the version on the measuring machine) reads kana only: for a
+kanji it says "Chinese letter" in English. It cannot read the test sentences as written, so the
+Japanese figures are of two kinds, on Tatoeba sentences whose furigana a Tatoeba member wrote or
+reviewed (`tools/eval/build_ja_sets.py`; machine-made transcriptions are left out because they
+come from a morphological analyser), split by a hash of the sentence id, the held-out half never
+used for tuning (`tools/eval/ja_eval.py`):
+
+- **Readings** (segmentation, dictionary, numbers): uccharan's kana of the sentence (`-p kana`)
+  against the reading of its furigana, both in one spelling (hiragana; ー, う after o and い after
+  e as the vowel before them; は へ を as わ え お), sentences with Latin letters left out since
+  English reads those;
+- **Compatible mode** (the kana layer): uccharan's compatible-mode phonemes for the sentence as
+  written against espeak-ng reading uccharan's kana of it, phrase by phrase (phonemes, stress
+  marks and word boundaries all count).
+
+| Tatoeba | sentences | kana error rate | exact readings | compatible PER | without stress | identical |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| dev | 1,000 (995 read in kana) | 0.53 % | 94.7 % | 0.32 % | 0.29 % | 98.1 % |
+| **held-out** | 2,000 (1,987) | **0.79 %** | **92.7 %** | **0.34 %** | 0.32 % | **98.4 %** |
+
+The reading errors are mostly the dictionary's choice between readings of one spelling (間 あいだ
+or ま, 他 ほか or た, 市場 しじょう or いちば, この辺 このへん or このあたり, 開いて あいて or ひらいて)
+and words it does not have; the dev set was used to choose the two preferred readings of
+`data/sources/ja/prefer.tsv` and to add the counter 歩. The compatible-mode differences are
+espeak-ng's own irregularities on a few kana sequences (っ before a vowel, リャ, ツィ). Leaving out
+Open JTalk's UniDic-CSJ entries changed neither figure on the dev set (0.53 % both, 94.7 % against
+94.8 % exact) and made the pack 3.5 MB smaller (8.4 MB against 11.4 MB, with the same block size
+and key filter).
+
+**Improved mode** on the hand-written gold set `tools/eval/gold/ja/gold.tsv` (82 items written
+before the improved-mode output was run on them: readings, rendaku, counters, numbers, devoicing,
+the moraic nasal, geminates, particles, long vowels, accent nuclei; alternate items held out):
+
+| | dev (41) | **held-out (41)** |
+| --- | ---: | ---: |
+| first run | 38 (92.7 %) | 37 (90.2 %) |
+| after correcting six gold items to the set's own written conventions | 41 (100 %) | **40 (97.6 %)** |
+
+The six corrected items (人々, 4時, 9時, 7時, 六匹, 切手) broke the conventions stated in the file's
+header (a devoiced vowel between voiceless consonants, ʑ between vowels) and were rewritten to
+them; the rules were not changed for them. The held-out miss is 機会: the dictionary gives it
+accent type 1 and improved mode does not devoice an accented mora (きꜜかい).
+
+**Speed** ([`speed_ja.json`](../tools/eval/results/speed_ja.json)): uccharan's C library on the
+2,000 held-out sentences as written, compatible mode, one thread: 18.7 k sentences per second;
+espeak-ng 1.51's library reading uccharan's kana of the same sentences: 12.8 k (1.46×; 1.44× and
+1.48× in two more runs, on a shared 4-vCPU container while other builds ran). espeak-ng does less here (it
+reads kana that uccharan has already segmented and read), so the comparison flatters it. Loading
+the dictionary pack takes about 50 ms (the connection matrix is expanded into memory) and holds
+about 12 MB (the 8.4 MB image and the 3.8 MB matrix).
+
+**Size.** The pack is 8.4 MB (486,757 entries; the lexicon 5.6 MB, the connection matrix 2.3 MB,
+the key filter 0.5 MB). The WebAssembly core grew by 79 KB with the Japanese reader
+(2,406,925 to 2,485,526 bytes, built with `opt-level = "s"`; 100 KB at `opt-level = 3`): the lattice, the kana writers of the three phone sets, the number
+reader and the accent rules; the dictionary, connection costs and accent types are all in the pack.
+
 ## 5. Speed, start-up, memory and size
 
 ```sh
@@ -1573,7 +1631,7 @@ on the opt-level "s" build, about 80 KB less.
 | Lexicon path > 100 k words/s | 0.58 M words/s through ctypes | yes |
 | WebAssembly within 2–3× of native | 14.6 µs vs 11.8 µs p50 for en-US (1.2×) | yes |
 | Per-language data < 5 MB | en 0.73 MB (+ 1.9 MB for Kokoro English), hi 3 KB | yes |
-| WebAssembly core < 3 MB (2.5 MB until 53 languages, 2 MB until 44) | 2.30 MiB with 58 languages (2,406,925 bytes, Thai's reader and number reader added, 43 KB; its dictionary is the `th` pack; 2.25 MiB with 57, 2,363,760 bytes, built with opt-level "s" since the `wasm-release` profile; 2.73 MiB, 2,863,738 bytes, at opt-level 3 with Hebrew's reader added, 61 KB; its word list is a pack; 2.67 MiB with 56, 2,802,173 bytes, Tagalog added; 2.64 MiB with 55 (2,767,398 bytes, Mandarin's reader added; its tables are the `cmn` pack); 2.58 MiB with 54 (2,700,848 bytes, Korean added with its hanja table), 2.45 MiB with 53, 2.42 MiB with 52, 2.33 MiB with 49, 439 KiB with two; the French and Vietnamese accents keep one copy of their base language file) | yes |
+| WebAssembly core < 3 MB (2.5 MB until 53 languages, 2 MB until 44) | 2.37 MiB with 59 languages (2,485,526 bytes, Japanese's reader added, 79 KB; its dictionary is the `ja` pack; 2.30 MiB with 58 (2,406,925 bytes, Thai's reader and number reader added, 43 KB; its dictionary is the `th` pack; 2.25 MiB with 57, 2,363,760 bytes, built with opt-level "s" since the `wasm-release` profile; 2.73 MiB, 2,863,738 bytes, at opt-level 3 with Hebrew's reader added, 61 KB; its word list is a pack; 2.67 MiB with 56, 2,802,173 bytes, Tagalog added; 2.64 MiB with 55 (2,767,398 bytes, Mandarin's reader added; its tables are the `cmn` pack); 2.58 MiB with 54 (2,700,848 bytes, Korean added with its hanja table), 2.45 MiB with 53, 2.42 MiB with 52, 2.33 MiB with 49, 439 KiB with two; the French and Vietnamese accents keep one copy of their base language file) | yes |
 | en-US sentence PER ≤ 5 % vs reference | 1.16 % | yes |
 | Hindi PER ≤ 5 % vs reference | 0.09 % | yes |
 | End-to-end WER within +0.5 (en) / +1.0 (hi) on two Piper voices per language | en-US: amy-low +0.02 (0.2.0; earlier 0.2.0 builds +0.21 and +0.30), lessac −0.09 (0.1.0); en-GB: one voice, +0.11 (interval up to +0.77); hi: one voice, −0.12 | en-US yes; en-GB and Hindi on one voice only |

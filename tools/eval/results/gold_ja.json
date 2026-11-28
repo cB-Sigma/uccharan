@@ -1,0 +1,112 @@
+{
+ "dev": {
+  "items": 41,
+  "right": 41,
+  "accuracy": 1.0
+ },
+ "dev/accent": {
+  "items": 4,
+  "right": 4,
+  "accuracy": 1.0
+ },
+ "dev/counter": {
+  "items": 10,
+  "right": 10,
+  "accuracy": 1.0
+ },
+ "dev/devoicing": {
+  "items": 4,
+  "right": 4,
+  "accuracy": 1.0
+ },
+ "dev/geminate": {
+  "items": 2,
+  "right": 2,
+  "accuracy": 1.0
+ },
+ "dev/long": {
+  "items": 2,
+  "right": 2,
+  "accuracy": 1.0
+ },
+ "dev/nasal": {
+  "items": 4,
+  "right": 4,
+  "accuracy": 1.0
+ },
+ "dev/number": {
+  "items": 3,
+  "right": 3,
+  "accuracy": 1.0
+ },
+ "dev/particle": {
+  "items": 2,
+  "right": 2,
+  "accuracy": 1.0
+ },
+ "dev/reading": {
+  "items": 6,
+  "right": 6,
+  "accuracy": 1.0
+ },
+ "dev/rendaku": {
+  "items": 4,
+  "right": 4,
+  "accuracy": 1.0
+ },
+ "heldout": {
+  "items": 41,
+  "right": 40,
+  "accuracy": 0.975609756097561
+ },
+ "heldout/accent": {
+  "items": 4,
+  "right": 4,
+  "accuracy": 1.0
+ },
+ "heldout/counter": {
+  "items": 10,
+  "right": 10,
+  "accuracy": 1.0
+ },
+ "heldout/devoicing": {
+  "items": 4,
+  "right": 3,
+  "accuracy": 0.75
+ },
+ "heldout/geminate": {
+  "items": 2,
+  "right": 2,
+  "accuracy": 1.0
+ },
+ "heldout/long": {
+  "items": 2,
+  "right": 2,
+  "accuracy": 1.0
+ },
+ "heldout/nasal": {
+  "items": 4,
+  "right": 4,
+  "accuracy": 1.0
+ },
+ "heldout/number": {
+  "items": 3,
+  "right": 3,
+  "accuracy": 1.0
+ },
+ "heldout/particle": {
+  "items": 2,
+  "right": 2,
+  "accuracy": 1.0
+ },
+ "heldout/reading": {
+  "items": 6,
+  "right": 6,
+  "accuracy": 1.0
+ },
+ "heldout/rendaku": {
+  "items": 4,
+  "right": 4,
+  "accuracy": 1.0
+ }
+}

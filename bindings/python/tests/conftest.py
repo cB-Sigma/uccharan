@@ -6,5 +6,6 @@ from pathlib import Path
 _CRATES = Path(__file__).resolve().parents[3] / "crates"
 _DATA = _CRATES / "uccharan" / "data"
 _TABLES = _CRATES / "uccharan-data" / "data"
-os.environ.setdefault("UCCHARAN_DATA_DIR", os.pathsep.join([str(_DATA), str(_TABLES)]))
+_PACKS = _CRATES.parent / "data" / "packs"  # the Japanese dictionary
+os.environ.setdefault("UCCHARAN_DATA_DIR", os.pathsep.join([str(_DATA), str(_TABLES), str(_PACKS)]))
 os.environ["UCCHARAN_OFFLINE"] = "1"

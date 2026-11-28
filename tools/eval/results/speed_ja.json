@@ -1,0 +1,14 @@
+{
+ "sentences": 2000,
+ "characters": 33518,
+ "uccharan": {
+  "seconds": 0.10708010900088993,
+  "sentences_per_second": 18677.60519354139
+ },
+ "reference": {
+  "seconds": 0.1561272580001969,
+  "sentences_per_second": 12810.062929546088
+ },
+ "speedup": 1.4580416424389269,
+ "machine": "shared 4-vCPU Linux container (x86-64), other builds running"
+}

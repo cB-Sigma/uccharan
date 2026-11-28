@@ -366,7 +366,8 @@ impl Data {
     }
 
     /// The body of a section by its tag (a section this module does not
-    /// read itself, such as the Mandarin tables of `zh`), or `None`.
+    /// read itself, such as the Mandarin tables of `zh` or the Japanese
+    /// dictionary's `JMAT`), or `None`.
     pub fn section(&self, tag: &[u8; 4]) -> Option<&[u8]> {
         let b: &[u8] = &self.bytes;
         let n = rd_u32(b, 4).ok()? as usize;

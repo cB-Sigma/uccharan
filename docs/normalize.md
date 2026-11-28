@@ -322,6 +322,16 @@ Number spans carry `value` (the digits read).
   แปดนาฬิกา); telephone numbers digit by digit; ranges with ถึง; พ.ศ., ค.ศ., กม., ดร., ฯลฯ and
   other abbreviations; ๆ written out as the word before it (*จริงๆ* จริงจริง, with the `th` pack).
 
+- **Japanese** (`ja`): numbers in ASCII or full-width digits written as their reading in
+  hiragana, with the sound changes counters cause (3本 さんぼん, 6本 ろっぽん, 1杯 いっぱい, 10分
+  じゅっぷん, 3階 さんがい, 2人 ふたり, 4時 よじ, 9時 くじ, 4月 しがつ, 20日 はつか, 20歳 はたち),
+  dates (2024年3月1日 にせんにじゅうよねんさんがつついたち: 1日 after a month is ついたち), clock
+  times (10:30 じゅうじさんじゅっぷん), money before or after the amount (¥1,500 せんごひゃくえん,
+  $5 ごどる, 1,000円 せんえん), decimals (3.14 さんてんいちよん), percent, ordinals after 第,
+  `万` and `億` after digits (3万円 さんまんえん), digit strings with a leading zero or hyphens one
+  digit at a time (`crates/uccharan/src/ja/num.rs`). The rest of the text, kanji numerals
+  included, is left as written: their reading needs the dictionary, which the phonemiser uses.
+
 ## Accuracy
 
 Hand-written gold sets in `tools/eval/gold/norm/` (input, accepted spoken forms, class), split

@@ -16,6 +16,8 @@ mkdirSync(join(site, "pkg"), { recursive: true });
 for (const f of ["index.html", "style.css", "app.js"]) cpSync(join(here, f), join(site, f));
 const pkg = join(root, "bindings", "wasm");
 for (const f of ["index.js", "packs.js", "dist", "data"]) cpSync(join(pkg, f), join(site, "pkg", f), { recursive: true });
+// The Japanese dictionary (BSD-3-Clause) is not in the npm package (8 MB): the site serves it.
+cpSync(join(root, "data", "packs", "ja.ucd"), join(site, "pkg", "data", "ja.ucd"));
 const brand = join(root, "docs", "assets", "brand");
 cpSync(join(brand, "logo-mark.svg"), join(site, "logo-mark.svg"));
 cpSync(join(brand, "favicon", "favicon.svg"), join(site, "favicon.svg"));

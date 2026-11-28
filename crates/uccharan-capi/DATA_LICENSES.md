@@ -180,6 +180,28 @@ library itself contains none of this data: without a pack it converts by rule.
 If you redistribute a transliteration pack, or a model built with one, the
 share-alike terms of CC BY-SA 4.0 apply to it.
 
+## Japanese dictionary pack (not in the packages; fetched the first time Japanese is used)
+
+The words, readings and accent types Japanese is read with. The pack is a
+separate `.ucd` asset of each GitHub release, fetched like a word table the
+first time Japanese is used (wheel; Rust with the `download` feature) or
+passed in by the application (npm: `loadLanguage("ja", bytes)`, or the file
+served as `data/ja.ucd`); it is kept out of the packages for its size (8.4 MB),
+not for its licence, which is permissive (BSD-3-Clause, notices in `NOTICE`).
+
+| File | What it is | Source | Licence |
+| --- | --- | --- | --- |
+| `data/packs/ja.ucd` (486,757 entries, 8.4 MB) | The Japanese dictionary: words with their part of speech, word cost, pronunciation in katakana, accent type and accent chain rule; the connection-cost matrix (costs divided by 8); unknown-word classes | The dictionary of Open JTalk 1.11 (`mecab-naist-jdic/naist-jdic.csv`, `matrix.def`, `_left-id.def`, `char.def`, `unk.def`), from the source release `open_jtalk-1.11.tar.gz` (SHA-256 `20fdc6ae…de71f`), built by `tools/ja_dict.py` and `lexgen ja`. It is NAIST-jdic 0.6.3b (Nara Institute of Science and Technology) with the pronunciation and accent fields Open JTalk's authors (HTS Working Group, Nagoya Institute of Technology) added. The UniDic-CSJ entries of the same directory (`unidic-csj.csv`, The UniDic Consortium, BSD-3-Clause) are left out | **BSD-3-Clause** (NAIST, 2009; Nagoya Institute of Technology, 2008-2016) |
+| `data/sources/ja/prefer.tsv` | Two readings preferred over the dictionary's cheaper variant of the same word (日本 ニホン, 辺 ヘン) | Written for this project | Apache-2.0 |
+
+Licence decisions: of the candidate dictionaries, UniDic is triple-licensed
+(GPL-2.0, LGPL-2.1, BSD-3-Clause; the BSD option would allow it) but its
+connection matrix alone is far larger than a pack can be; IPAdic carries no
+pronunciation or accent fields; the Open JTalk dictionary (NAIST-jdic with
+pronunciations and accents) is BSD-3-Clause throughout and is the one used.
+Nothing is taken from espeak-ng, whose Japanese voice is only run as a
+reference on kana.
+
 ## Model packs (not in the packages; downloaded on request)
 
 Small neural models run by uccharan's own Rust code (cargo feature `models`;
@@ -249,6 +271,8 @@ Piper `phoneme_id_map`s are not stored; they are read from the voice's own
 | `tools/eval/gold/ru/gold.tsv` | Russian improved-mode gold set: 100 words and 22 sentences with hand-written pronunciations | Written by hand for this project from descriptions of standard Russian pronunciation | Apache-2.0 |
 | `tools/eval/data/uk_dev.tsv`, `uk_heldout.tsv` | Ukrainian sentences | Tatoeba sentence export | CC BY 2.0 FR |
 | `tools/eval/gold/uk/gold.tsv` | Ukrainian improved-mode gold set: 60 words and 14 sentences with hand-written pronunciations | Written by hand for this project from descriptions of standard Ukrainian pronunciation | Apache-2.0 |
+| `tools/eval/data/ja_dev.tsv`, `ja_heldout.tsv`, `ja_reading_dev.tsv`, `ja_reading_heldout.tsv` | Japanese sentences (1,000 and 2,000) and, for the reading sets, their readings in kana from the furigana Tatoeba members wrote or reviewed | Tatoeba sentence and transcription exports, https://tatoeba.org (`tools/eval/build_ja_sets.py`) | CC BY 2.0 FR |
+| `tools/eval/gold/ja/gold.tsv` | Japanese improved-mode gold set: 82 items (readings, rendaku, counters, numbers, devoicing, the moraic nasal, geminates, particles, long vowels, accent) with hand-written pronunciations | Written by hand for this project from descriptions of standard Japanese pronunciation | Apache-2.0 |
 | `tools/eval/data/en_prose.tsv` | Sentences from "The Adventures of Sherlock Holmes" | Project Gutenberg #1661 | Public domain in the USA |
 | `tools/eval/data/en_words_*.txt`, `hi_words_heldout.txt` | Word lists derived from the files above and from CMUdict's word list | as above | as above |
 | `tools/eval/gold/**/*.tsv` | Hand-curated gold sets | Written by hand for this project; expected forms follow CMUdict variants and standard descriptions of English and Hindi phonology | Apache-2.0 |

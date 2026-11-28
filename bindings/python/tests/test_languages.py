@@ -214,3 +214,12 @@ def test_thai():
     assert uccharan.normalize("฿12.50", "th").text == "สิบสองบาทห้าสิบสตางค์"
     assert uccharan.normalize("14:30", "th").text == "สิบสี่นาฬิกาสามสิบนาที"
 
+def test_japanese():
+    # Words and readings from the ja dictionary pack (fetched like a word
+    # table); the reference voice's symbols, broad IPA with the accent
+    # nucleus, misaki's symbols for Kokoro; numbers with their counters.
+    assert "ja" in uccharan.LANGUAGES
+    assert uccharan.phonemize("私は学生です。", lang="ja") == "wˌätäɕˈiwä ɡˌäkɯᵝse̞e̞dˈe̞sɯᵝ."
+    assert uccharan.phonemize("3本", lang="jpn", improved=True) == "samboɴ"
+    assert uccharan.phonemize("私は学生です。", lang="ja", profile="kokoro") == "βataɕi βa ɡakɯseː desɨ."
+    assert uccharan.normalize("3月1日に6本", "ja").text == "さんがつついたちにろっぽん"

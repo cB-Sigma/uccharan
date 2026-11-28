@@ -118,6 +118,24 @@ All notable changes are listed here. The format follows
   similar counters, 유월 시월, ordinals (번째, 제), decimals, ₩ $ € and 원 amounts, dates, clock
   times with native hours and Sino-Korean minutes, ranges, fractions, telephone numbers. Python,
   WebAssembly, C and the demo take the new tag; evaluation sets `tools/eval/data/ko_*.tsv`.
+- **Japanese** (`ja`, also `jpn`, `ja-jp`, `japanese`; espeak-ng voice `ja`, which reads kana
+  only). Its own front end (`src/ja/`): a lattice segmenter (Viterbi over word and connection
+  costs, MeCab-style unknown words) reading the new `ja` dictionary pack, the Open JTalk 1.11
+  dictionary (NAIST-jdic with pronunciations and accent types; BSD-3-Clause; 487 k words,
+  8.4 MB, built by `tools/ja_dict.py` and `lexgen ja`), fetched like a word table and not
+  compiled in. Kana to phonemes with long vowels, っ, ん by place, small kana and the particles
+  は へ を; compatible mode in the espeak-ng voice's symbols and stress; improved mode in broad
+  IPA with devoiced high vowels and the accent nucleus (ꜜ) from the dictionary's accent types
+  and chain rules. Numbers in digits and kanji with the counters' sound changes (一本 いっぽん,
+  三本 さんぼん, 六本 ろっぽん; 匹 杯 分 階 個 回 人 日 and more), ordinals with 第, decimals, ¥ $ € £
+  and 円, dates (一日 ついたち, 二十日 はつか), clock times (4時 よじ, 9時 くじ, 10:30), in every mode;
+  normalise-only mode writes them in hiragana. The `kokoro` profile writes misaki's Japanese
+  symbols, as Kokoro's Japanese voices were trained. Held-out Tatoeba sentences: readings 0.79 %
+  kana error rate against member-checked furigana (92.7 % of sentences exact); compatible mode
+  0.34 % PER against espeak-ng 1.51 reading the same kana; improved-mode gold set 40 of 41;
+  1.46× espeak-ng's speed. `-p kana` on the command line prints the kana of a line. Python,
+  WebAssembly (the dictionary is passed to `loadLanguage("ja", bytes)` or served as
+  `data/ja.ucd`; the demo serves it), C and the demo take the new tag.
 - **Greek** (`el`, also `el-gr`, `ell`, `gre`, `greek`; Modern Greek in the Greek alphabet;
   espeak-ng voice `el`). Read by the Latin-script engine with the new script `Greek`, from letter
   rules written from Greek grammars and phonetic descriptions (`lang/el.lang`): stress from the

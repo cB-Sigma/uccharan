@@ -21,6 +21,8 @@
 //! `-p diacritised` prints each line with its short-vowel marks restored by
 //! the diacritisation model given with `--pack diac-ar.ucd` (cargo feature
 //! `models`).
+//! `-p kana` prints the pronunciation of each Japanese line in katakana,
+//! one phrase per word (from the `ja` dictionary pack).
 //! `--match-terms FILE` corrects each line against a vocabulary (a word list,
 //! a JSON array of terms, or one term per line) by sound and prints one JSON
 //! object per line with the new text, the changes and the candidates;
@@ -126,7 +128,7 @@ fn main() {
             }
             "-h" | "--help" => {
                 println!(
-                    "usage: uccharan [-l en-us|en-gb|hi] [-p espeak-ipa|piper|kokoro|kitten|matcha|sherpa-onnx]\n                [--normalize natural|espeak|off] [--improved] [--hinglish] [--no-punctuation]\n                [--ids [--voice-config FILE]] [--threads N] [--misaki DIR] [--pack FILE.ucd]... [TEXT...]\n                [--packs] [--download NAME...]\n                [--match-terms FILE [--match-options JSON] [--index-options JSON] [--match-stats]]\n                [-p native|native-json --pack xlit-LANG.ucd [--translit-options JSON]]\n                [-p diacritised --pack diac-LANG.ucd]\n\nReads lines from standard input when no TEXT is given."
+                    "usage: uccharan [-l en-us|en-gb|hi] [-p espeak-ipa|piper|kokoro|kitten|matcha|sherpa-onnx]\n                [--normalize natural|espeak|off] [--improved] [--hinglish] [--no-punctuation]\n                [--ids [--voice-config FILE]] [--threads N] [--misaki DIR] [--pack FILE.ucd]... [TEXT...]\n                [--packs] [--download NAME...]\n                [--match-terms FILE [--match-options JSON] [--index-options JSON] [--match-stats]]\n                [-p native|native-json --pack xlit-LANG.ucd [--translit-options JSON]]\n                [-p diacritised --pack diac-LANG.ucd] [-p kana]\n\nReads lines from standard input when no TEXT is given."
                 );
                 return;
             }
@@ -267,6 +269,29 @@ fn main() {
         }
         return;
     }
+    if prof == "kana" {
+        let p = Phonemizer::new();
+        for f in &packs {
+            let bytes = std::fs::read(f).unwrap_or_else(|e| die(&format!("{f}: {e}")));
+            p.load_pack(bytes)
+                .unwrap_or_else(|e| die(&format!("{f}: {e}")));
+        }
+        if let Err(e) = p.ensure(Lang::Ja) {
+            die(&e.to_string());
+        }
+        let lines: Vec<String> = if texts.is_empty() {
+            stdin_lines()
+                .collect::<Result<_, _>>()
+                .unwrap_or_else(|e| die(&e))
+        } else {
+            texts.clone()
+        };
+        let mut out = std::io::BufWriter::new(std::io::stdout().lock());
+        for line in &lines {
+            let _ = writeln!(out, "{}", uccharan::ja::kana_text(&p, line));
+        }
+        return;
+    }
     let Some(kind) = profile::Profile::parse(&prof) else {
         die(&format!("unknown profile '{prof}'"))
     };
@@ -337,6 +362,10 @@ fn main() {
                     .map(|s| join(&map.ids(s).0))
                     .collect::<Vec<_>>()
                     .join(" | ")
+            }
+            // Japanese: misaki's Japanese symbols, not the espeak mapping.
+            profile::Profile::Kokoro if lang == Lang::Ja => {
+                join(&profile::kokoro_ids(&p.render(line, &opt, kind, true)))
             }
             profile::Profile::Kokoro => join(&profile::kokoro_ids(&profile::kokoro_tokens(
                 &sentences, lang,

@@ -22,6 +22,7 @@ mod cmudict;
 mod en;
 mod g2p;
 mod hi;
+mod ja;
 mod lts;
 mod stress;
 mod th;
@@ -600,6 +601,19 @@ fn main() {
             }
         }
         "xlit" | "xlit-toy" | "xlit-check" => xlit::run(&root, cmd, &args[2..]),
+        "ja" => {
+            // The Japanese dictionary pack from an unpacked mecab-naist-jdic
+            // directory of Open JTalk (tools/ja_dict.py).
+            let Some(src) = args.get(2) else {
+                eprintln!("usage: ja <mecab-naist-jdic directory>");
+                std::process::exit(2);
+            };
+            let (bytes, n) = ja::build(Path::new(src));
+            let dir = root.join("data/packs");
+            std::fs::create_dir_all(&dir).unwrap();
+            std::fs::write(dir.join("ja.ucd"), &bytes).unwrap();
+            println!("ja.ucd: {n} entries, {} bytes", bytes.len());
+        }
         "stress" => {
             // Optional CC BY-SA stress packs (Russian, Ukrainian) from a TSV
             // written by tools/stress/kaikki_stress.py.

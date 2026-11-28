@@ -120,6 +120,13 @@ Tagalog model, which reads letters, is not in bolo's list. Speed (`tools/bench/c
 --rounds 15 --threads 1`, uccharan alone, a shared 4-vCPU Linux machine busy with other builds;
 [`compare_tl.json`](../tools/bench/results/compare_tl.json)): 12.3 µs per sentence at the median
 on the 2,000 held-out Tatoeba sentences, 0.39 million words per second on one thread.
+| Japanese ⧫ | `ja` | `ja` (reads kana only) | Tatoeba, 2,000 sentences | 0.34 % ⧫ | — | 1.4× ⧫ | Kokoro `jf_alpha`, `jf_gongitsune`, `jf_nezumi`, `jf_tebukuro`, `jm_kumo` (through the `kokoro` profile); no Piper voice |
+
+⧫ espeak-ng's Japanese voice reads kana only (a kanji is "Chinese letter"), so the reference reads
+uccharan's own kana of each sentence, phrase by phrase: the figure is the agreement of the kana
+layer (phonemes, stress marks and word boundaries) with the voice, measured with espeak-ng
+**1.51**. The readings themselves are measured against hand-checked furigana instead (see
+[Japanese](#japanese)); speed is uccharan on the text as written against espeak-ng on the kana.
 
 ⌘ Hebrew is measured against **Piper's Hebrew phonemiser** (piper1-gpl 1.6, `phoneme_type:
 hebrew`), not espeak-ng: the only Piper Hebrew voice, `he_IL-saspeech-medium`, was trained on its
@@ -1397,3 +1404,80 @@ pipeline that sends it espeak-ng's phonemes gets the wrong ones. Phonikud's voic
 (`Phonikud/phonikud-tts-checkpoints`, `Phoonnx/vits-he_il-*-phonikud`) are trained on Phonikud's
 phonemes, which mark stress and vocal shva from a larger model; they are not in bolo's catalogue and
 uccharan does not target them.
+### Japanese
+
+**Japanese** (`ja`, also `jpn`, `ja-jp`, `japanese`; espeak voice `ja`) is read in kana and kanji,
+with its own front end, `crates/uccharan/src/ja/`. Japanese is written without spaces and a kanji
+has several readings (on and kun readings, voiced in compounds by rendaku: 人々 ひとびと, 本棚
+ほんだな), so the words and their readings come from a dictionary, not from rules:
+
+1. **Dictionary and segmentation** (`ja/dict.rs`). The `ja` pack (8.4 MB; BSD-3-Clause) is the
+   dictionary of Open JTalk 1.11: NAIST-jdic's 487 k words with their part of speech, word cost,
+   pronunciation in katakana and accent type, and its 1,377 × 1,377 connection-cost matrix. Each
+   clause is read as a lattice of the dictionary words that start at each letter, plus MeCab-style
+   unknown words for runs of kanji, kana and katakana, and the path of least word and connection
+   cost wins (Viterbi). The full lattice was kept: a longest-match reader would need no matrix
+   (2.3 MB of the pack) but cannot tell は the particle from は in はし, nor 日本 from the 日 of 日本語.
+   The pack is fetched like a word table the first time Japanese is used (Python; Rust with the
+   `download` feature) and is not in the npm package (pass its bytes to `loadLanguage("ja", bytes)`
+   or serve it as `data/ja.ucd`). It is built by `tools/ja_dict.py`, which downloads the Open JTalk
+   source release, checks its SHA-256 and runs `lexgen ja`; two readings the dictionary ranks below
+   a rarer one are preferred by hand (`data/sources/ja/prefer.tsv`: 日本 にほん, 辺 へん). The
+   UniDic-CSJ entries Open JTalk adds (302 k, mostly rare inflected forms and names) are left
+   out: with them the pack is 11.4 MB and the readings of the dev set are unchanged (kana error
+   rate 0.53 % either way).
+2. **Kana to phonemes** (`ja/kana.rs`). The dictionary's pronunciation already has the long vowels
+   (東京 トーキョー, 学生 ガクセー) and the particles は へ を as ワ エ オ; the volitional う after an
+   o is lengthened (ましょう). Morae are read with the small kana (きゃ, ファ, ティ), the geminate ッ
+   and the moraic nasal ン by what follows. **Compatible mode** writes what espeak-ng's `ja` voice
+   says for that kana, found by running it as a black box: ä e̞ i o̞ ɯᵝ, ɽ, kʲ for きゃ, ン as ŋ n
+   m ɴ or a nasal vowel ũ by the next sound, ッ as a doubled consonant (ʔ before a vowel), ー as the
+   vowel written again (iː for i), primary stress on the second-last syllable and secondary stress
+   on every other syllable from the first that is not next to it. Phrases (a content word with the
+   particles and auxiliaries after it, compound nouns joined) are its words. **Improved mode**
+   writes broad IPA after Vance 2008 (*The Sounds of Japanese*), Labrune 2012 (*The Phonology of
+   Japanese*) and Wikipedia's Help:IPA/Japanese: a i ɯ e o, ː, ɕ tɕ ts, z ʑ between vowels and
+   dz dʑ elsewhere, ɲ ç before i, ɸ, ɾ, ɰ, the moraic nasal by place (m n ŋ ɲ, ɰ̃ before a vowel,
+   approximant or fricative, ɴ at the end), geminates, and devoiced high vowels between voiceless
+   consonants and in です, ます at the end of a clause (学生 ɡakɯ̥seː, です desɯ̥).
+3. **Pitch accent** (improved mode). The accent nucleus is written ꜜ after the accented mora
+   (箸が haꜜɕiɡa, 橋が haɕiꜜɡa, 端が haɕiɡa): the first word's accent type, then the dictionary's
+   accent chain rules for each word joined to the phrase (compounds: kept, on the first mora of
+   the second part, on the last mora of the first, flat; particles and auxiliaries: kept, or moved
+   to them after a flat or an accented word), in the notation of Open JTalk's dictionary. Numbers
+   read by the normaliser carry no accent, and phrases are not split further into accent phrases
+   (a long compound or a sentence-final particle may want its own).
+
+**Numbers** (`ja/num.rs`), in ASCII or full-width digits and in kanji (三百二十, 二〇二四),
+in every mode: cardinals into the 京 (10¹⁶) (300 さんびゃく, 600 ろっぴゃく, 3000 さんぜん, 8000 はっせん, 1000万
+いっせんまん, 1兆 いっちょう), with the sound changes counters cause: 本 匹 杯 (1 いっぽん, 3 さんぼん,
+6 ろっぽん, 8 はっぽん, 10 じゅっぽん, 100 ひゃっぽん, 1000 せんぼん), 分 and 歩 (いっぷん, さんぷん,
+よんぷん), 個 回 か月 件 (いっこ, ろっかい), 階 軒 (さんがい), 冊 歳 点 頭 (いっさつ, はっさい), 人
+(ひとり, ふたり, よにん, しちにん; 21人 にじゅういちにん), 日 (ついたち after a month, else いちにち;
+ふつか … とおか, じゅうよっか, はつか, にじゅうよっか), 月 (しがつ, しちがつ, くがつ), 時 (よじ,
+しちじ, くじ), 年 (よねん), 円 (よえん), 歳 (はたち), %, ページ and the other counters of `ja/num.rs`; ordinals with 第 (第1回
+だいいっかい); decimals (3.14 さんてんいちよん); ¥ $ € £ before an amount and 円 after it (¥1,500
+せんごひゃくえん); dates (2024年3月1日); clock times (10:30 じゅうじさんじゅっぷん, 4時 よじ);
+telephone-style digit strings digit by digit. Normalise-only mode writes these numbers in hiragana
+and leaves the rest of the text as written (kanji numerals included).
+
+**Voices.** bolo's Japanese voices are Kokoro's (`jf_alpha`, `jf_gongitsune`, `jf_nezumi`,
+`jf_tebukuro`, `jm_kumo`), which were trained on misaki's Japanese front end (kana from UniDic
+through fugashi, written in misaki's own symbols); Kitten's Japanese takes the same symbols. The
+`kokoro` profile writes those symbols (ɕ ʨ ʥ ʦ ʣ, ɯ, ɨ after a sibilant or palatal onset, kʲi,
+βa for わ, ʔ for っ, ɴ m ŋ ɲ n for ん, ː, one group per dictionary word) from this dictionary's
+readings; misaki's tokens come from UniDic, so the spaces between words can differ. espeak-ng's
+`ja` voice has no open voice trained on it that bolo uses, and the official Piper voice list has no
+`ja_JP` voice; compatible mode follows espeak-ng as the reference all the same.
+
+**Measured** (held-out halves, never used for tuning; details in
+[evaluation.md](evaluation.md#japanese)). Readings against the furigana Tatoeba members wrote or
+reviewed: 0.79 % kana error rate, 92.7 % of 1,987 sentences exact. Compatible mode against
+espeak-ng 1.51 reading the same kana: 0.34 % PER (0.32 % without stress), 98.4 % of 2,000
+sentences identical. Improved mode on the hand-written gold set: 40 of 41 items (97.6 %). Speed:
+1.4× espeak-ng on one thread (uccharan on the text, espeak-ng on its kana).
+
+**What is not there.** Words the dictionary does not have are read by their kanji one at a time
+(unknown names, new words), and the dictionary's choice between readings of the same spelling
+(間 あいだ or ま, 他 ほか or た, 市場 しじょう or いちば) is right most of the time, not always. Pitch
+accent is a first version (above). Kanji numerals are not rewritten in normalise-only mode.

@@ -99,7 +99,7 @@ _SCRIPT = {
     "MEETEI": ("mni",),
     "GREEK": ("el",),
     "CYRILLIC": ("ru", "uk"),
-    "CJK": ("ko", "cmn"),
+    "CJK": ("ko", "cmn", "ja"),
     "HEBREW": ("he",),
     "THAI": ("th",),
     "LATIN": ("en", "en-us", "en-gb", "es", "de", "nl", "fr", "it", "pt", "pt-br", "pl", "tr", "cs", "sv", "ca", "ro", "hu", "fi", "nb", "da", "fr-be", "fr-ch", "id", "ms", "sw", "vi", "vi-vn-x-south", "tl"),

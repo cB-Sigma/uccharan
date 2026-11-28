@@ -230,6 +230,9 @@ struct Cx<'a> {
 
 /// Normalise `text` read in language `lang`.
 pub fn normalize(ph: &Phonemizer, text: &str, lang: Lang, opt: &NormOptions) -> Normalized {
+    if lang == Lang::Ja {
+        return japanese(text);
+    }
     let mut cx = Cx {
         ph,
         lang,
@@ -372,6 +375,67 @@ fn zh_segment(
             breaks.push(base + i + c.len_utf8());
         }
     }
+}
+
+/// Japanese: numbers, dates, clock times and money in hiragana (see
+/// [`crate::ja::normalize_pieces`]), the rest as written.
+fn japanese(text: &str) -> Normalized {
+    let mut pieces = Vec::new();
+    let mut breaks = Vec::new();
+    for (src, out, read) in crate::ja::normalize_pieces(text) {
+        if read {
+            let t = &text[src.clone()];
+            let kind = if t.contains(['¥', '￥', '$', '€', '£', '円']) {
+                SpanKind::Money
+            } else if t.contains([':', '時', '分']) {
+                SpanKind::Time
+            } else if t.contains(['年', '月', '日']) {
+                SpanKind::Date
+            } else if t.contains('.') {
+                SpanKind::Decimal
+            } else {
+                SpanKind::Number
+            };
+            let value: String = t.chars().filter(char::is_ascii_digit).collect();
+            pieces.push(Piece {
+                src,
+                out,
+                kind,
+                lang: Lang::Ja,
+                entry: None,
+                value: Some(value),
+            });
+            continue;
+        }
+        // Plain text, cut after each sentence end.
+        let mut from = src.start;
+        for (k, c) in out.char_indices() {
+            if matches!(c, '。' | '！' | '？' | '!' | '?') {
+                let end = src.start + k + c.len_utf8();
+                pieces.push(Piece {
+                    src: from..end,
+                    out: text[from..end].to_string(),
+                    kind: SpanKind::Text,
+                    lang: Lang::Ja,
+                    entry: None,
+                    value: None,
+                });
+                breaks.push(end);
+                from = end;
+            }
+        }
+        if from < src.end {
+            pieces.push(Piece {
+                src: from..src.end,
+                out: text[from..src.end].to_string(),
+                kind: SpanKind::Text,
+                lang: Lang::Ja,
+                entry: None,
+                value: None,
+            });
+        }
+    }
+    assemble(text, pieces, &breaks)
 }
 
 fn assemble(text: &str, pieces: Vec<Piece>, breaks: &[usize]) -> Normalized {

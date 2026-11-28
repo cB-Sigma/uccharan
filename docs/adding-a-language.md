@@ -402,6 +402,14 @@ cargo run --release -p uccharan-lexgen -- g2p-eval <tag> words.tsv 1  # every te
 found up to date with unchanged inputs (`LEXGEN_NO_CACHE=1` to check afresh). Report held-out
 results in three groups: words in the table, other listed words, words outside the list.
 
+### A dictionary pack
+
+Where the reading of a word cannot be derived from its spelling at all (Japanese kanji), the
+language reads with a dictionary pack named after its tag (`ja.ucd` in `data/packs`, fetched like a
+word table): see `crates/uccharan/src/ja/` and [architecture.md](architecture.md#the-japanese-dictionary-pack).
+Its build script downloads the source, checks its SHA-256 and runs `lexgen`; record the licence
+of every source in `DATA_LICENSES.md` and its notice in `NOTICE`.
+
 ### A model pack
 
 Where a step needs a statistical model that rules cannot replace (Arabic restores its unwritten

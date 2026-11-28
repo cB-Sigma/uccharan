@@ -116,6 +116,10 @@ export const PACKS = Object.freeze({
   "sha256": "17a30e96eec42d4a3fecc7cd9165147d2a2524ad03a38ead274f6afe13b1f56e",
   "size": 10628552
  },
+ "ja": {
+  "sha256": "5f37d145cdd39bbaf6515a262755305074f3b8aca3035fcc0b637edf963d7a06",
+  "size": 8446227
+ },
  "stress-ru": {
   "sha256": "20eb24d983ce75ffe6bef09a872d777ae74a4f3ec5987ae241e750e512530daa",
   "size": 5523390

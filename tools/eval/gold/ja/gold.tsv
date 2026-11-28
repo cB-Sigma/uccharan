@@ -1,0 +1,98 @@
+# Japanese gold set for improved mode, written 2026-11-28 by hand before the
+# improved-mode output was run on these items. Pronunciations of standard
+# (Tokyo) Japanese after Vance 2008 (The Sounds of Japanese), Labrune 2012
+# (The Phonology of Japanese) and the NHK accent dictionary's conventions,
+# for the item said alone. Broad IPA with uccharan's conventions: a i ɯ e o,
+# ː for a long vowel, ɕ tɕ ts, z ʑ between vowels and dz dʑ elsewhere, ɲ ç
+# before i, ɸ, ɾ, ɰ for わ, the moraic nasal by place (m n ŋ ɲ, ɰ̃ before a
+# vowel, approximant or fricative, ɴ at the end), a geminate written twice,
+# ̥ on a devoiced vowel (a high vowel between voiceless consonants, and the
+# final す of です and ます). The accent (ꜜ) is scored only in the category
+# accent; elsewhere it is removed before comparing.
+# After the first run, six items that broke these written conventions were
+# corrected to them (d01, c13, c14, c15, c18, q02: a devoiced vowel or an
+# intervocalic ʑ the first version left out); scores before the correction
+# are in docs/evaluation.md.
+# Columns: id, text, expected, category, split.
+r01	東京	toːkʲoː	reading	dev
+r02	学生	ɡakɯ̥seː	reading	heldout
+r03	日本語	ɲihoŋɡo	reading	dev
+r04	今日	kʲoː	reading	heldout
+r05	明日	aɕi̥ta	reading	dev
+r06	大人	otona	reading	heldout
+r07	一人	çi̥toɾi	reading	dev
+r08	時計	tokeː	reading	heldout
+r09	昨日	kinoː	reading	dev
+r10	水	mizɯ	reading	heldout
+r11	山	jama	reading	dev
+r12	昨年	sakɯneɴ	reading	heldout
+d01	人々	çi̥tobito	rendaku	dev
+d02	本棚	hondana	rendaku	heldout
+d03	手紙	teɡami	rendaku	dev
+d04	雨傘	amaɡasa	rendaku	heldout
+d05	三日月	mikazɯki	rendaku	dev
+d06	花火	hanabi	rendaku	heldout
+d07	時々	tokidoki	rendaku	dev
+d08	株式会社	kabɯɕi̥kiɡaiɕa	rendaku	heldout
+c01	1本	ippoɴ	counter	dev
+c02	3本	samboɴ	counter	heldout
+c03	6本	ɾoppoɴ	counter	dev
+c04	3匹	sambiki	counter	heldout
+c05	1杯	ippai	counter	dev
+c06	10分	dʑɯppɯɴ	counter	heldout
+c07	3階	saŋɡai	counter	dev
+c08	8個	hakko	counter	heldout
+c09	1回	ikkai	counter	dev
+c10	2人	ɸɯ̥taɾi	counter	heldout
+c11	4人	joɲiɴ	counter	dev
+c12	20日	hatsɯ̥ka	counter	heldout
+c13	4時	joʑi	counter	dev
+c14	9時	kɯʑi	counter	heldout
+c15	7時	ɕi̥tɕiʑi	counter	dev
+c16	100円	çakɯeɴ	counter	heldout
+c17	三本	samboɴ	counter	dev
+c18	六匹	ɾoppi̥ki	counter	heldout
+c19	四月	ɕiɡatsɯ	counter	dev
+c20	九月	kɯɡatsɯ	counter	heldout
+n01	3.5	santeŋɡo	number	dev
+n02	2024年	ɲiseɲɲiʑɯːjoneɴ	number	heldout
+n03	300	sambʲakɯ	number	dev
+n04	8000	hasseɴ	number	heldout
+n05	10000	itɕimaɴ	number	dev
+n06	600	ɾoppʲakɯ	number	heldout
+v01	です	desɯ̥	devoicing	dev
+v02	します	ɕimasɯ̥	devoicing	heldout
+v03	好き	sɯ̥ki	devoicing	dev
+v04	北	ki̥ta	devoicing	heldout
+v05	菊	ki̥kɯ	devoicing	dev
+v06	下	ɕi̥ta	devoicing	heldout
+v07	靴下	kɯ̥tsɯɕi̥ta	devoicing	dev
+v08	機会	ki̥kai	devoicing	heldout
+m01	新聞	ɕimbɯɴ	nasal	dev
+m02	先生	seɰ̃seː	nasal	heldout
+m03	本屋	hoɰ̃ja	nasal	dev
+m04	案内	annai	nasal	heldout
+m05	漫画	maŋɡa	nasal	dev
+m06	金曜日	kiɰ̃joːbi	nasal	heldout
+m07	三月	saŋɡatsɯ	nasal	dev
+m08	電話	deɰ̃ɰa	nasal	heldout
+q01	学校	ɡakkoː	geminate	dev
+q02	切手	ki̥tte	geminate	heldout
+q03	雑誌	dzaɕɕi	geminate	dev
+q04	一緒	iɕɕo	geminate	heldout
+p01	私は	ɰataɕiɰa	particle	dev
+p02	駅へ	ekie	particle	heldout
+p03	本を	hoɰ̃o	particle	dev
+p04	水を	mizɯo	particle	heldout
+l01	お母さん	okaːsaɴ	long	dev
+l02	映画	eːɡa	long	heldout
+l03	空気	kɯːki	long	dev
+l04	コーヒー	koːçiː	long	heldout
+a01	箸が	haꜜɕiɡa	accent	dev
+a02	橋が	haɕiꜜɡa	accent	heldout
+a03	端が	haɕiɡa	accent	dev
+a04	雨が	aꜜmeɡa	accent	heldout
+a05	飴が	ameɡa	accent	dev
+a06	東京大学	toːkʲoːdaꜜiɡakɯ	accent	heldout
+a07	学生です	ɡakɯ̥seːdeꜜsɯ̥	accent	dev
+a08	日本語	ɲihoŋɡo	accent	heldout

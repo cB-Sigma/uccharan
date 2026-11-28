@@ -238,3 +238,13 @@ test("Thai: segmentation from the th pack, tone rules, numbers in Thai words", a
   assert.equal((await uccharan.normalize("14:30", { lang: "th" })).text, "สิบสี่นาฬิกาสามสิบนาที");
 });
 
+test("Japanese: the dictionary pack, counters, the Kokoro profile", async () => {
+  // The dictionary (8 MB, BSD-3-Clause) is not in the npm package: pass its bytes, or serve it as data/ja.ucd.
+  const { readFile } = await import("node:fs/promises");
+  await uccharan.loadLanguage("ja", await readFile(new URL("../../../data/packs/ja.ucd", import.meta.url)));
+  assert.ok(uccharan.LANGUAGES.includes("ja"));
+  assert.equal(await uccharan.phonemize("私は学生です。", { lang: "ja" }), "wˌätäɕˈiwä ɡˌäkɯᵝse̞e̞dˈe̞sɯᵝ.");
+  assert.equal(await uccharan.phonemize("3本", { lang: "ja", improved: true }), "samboɴ");
+  assert.equal(await uccharan.phonemize("私は学生です。", { lang: "ja", profile: "kokoro" }), "βataɕi βa ɡakɯseː desɨ.");
+  assert.equal((await uccharan.normalize("3月1日に6本", { lang: "ja" })).text, "さんがつついたちにろっぽん");
+});
