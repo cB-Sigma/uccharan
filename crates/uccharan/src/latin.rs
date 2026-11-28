@@ -120,6 +120,10 @@ pub struct Latin {
     secondary: bool,
     /// `elision = yes`: `l'`, `qu'` and the like are read with the next word.
     elision: bool,
+    /// `hyphen-glottal = yes`: a word written with a hyphen between a
+    /// consonant and a vowel is one word, the hyphen a glottal stop for the
+    /// letter rules (Tagalog mag-aral, pag-asa, araw-araw).
+    hyphen_glottal: bool,
     /// `sandhi-block = h`: words that begin with one of these letters, and
     /// numbers written in digits, take no part in the `[clause]` rules
     /// with the word before them.
@@ -376,6 +380,7 @@ impl Latin {
             stress,
             secondary: meta.get("secondary").is_some_and(|v| v == "alternate"),
             elision: meta.get("elision").is_some_and(|v| v == "yes"),
+            hyphen_glottal: meta.get("hyphen-glottal").is_some_and(|v| v == "yes"),
             sandhi_block: meta.get("sandhi-block").cloned(),
             polytonic: meta.get("polytonic").is_some_and(|v| v == "fold"),
             native: meta.get("native-onsets").map(|o| {
@@ -609,6 +614,14 @@ impl Latin {
         }
         rest = &rest[nucleus..];
         !(rest.is_empty() || codas.iter().any(|c| c == rest))
+    }
+
+    /// True when the language file lists the lower-cased word (`[words]`,
+    /// `[respell]` or `[unstressed]`).
+    pub fn is_listed(&self, lower: &str) -> bool {
+        self.words.contains_key(lower)
+            || self.respell.contains_key(lower)
+            || self.unstressed.contains_key(lower)
     }
 
     /// The number words of a mode: the reference voice's in compatible
@@ -1596,6 +1609,36 @@ impl Latin {
             }
             if let Some(j) = best {
                 end = j;
+            }
+            // Tagalog: a hyphen between a consonant and a vowel joins the
+            // parts into one word (mag-aral).
+            if self.hyphen_glottal {
+                let consonant_end = |t: &str| {
+                    t.chars().last().is_some_and(|c| {
+                        c.is_alphabetic()
+                            && !self
+                                .spell_vowels
+                                .contains(c.to_lowercase().next().unwrap_or(c))
+                    })
+                };
+                let vowel_start = |t: &str| {
+                    t.chars().next().is_some_and(|c| {
+                        self.spell_vowels
+                            .contains(c.to_lowercase().next().unwrap_or(c))
+                    })
+                };
+                while let Some(x) = items.get(end + 1) {
+                    if x.hyphen
+                        && !x.generated
+                        && !items[end].generated
+                        && consonant_end(&items[end].text)
+                        && vowel_start(&x.text)
+                    {
+                        end += 1;
+                    } else {
+                        break;
+                    }
+                }
             }
             let mut it = items[i].clone();
             if end > i {

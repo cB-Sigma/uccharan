@@ -288,6 +288,17 @@ Number spans carry `value` (the digits read).
   by digit (2024年3月5日, 2024-03-05, 15/08/2024 二零二四年三月五日); clock times (3:05 三点零五分, 2:00
   两点); telephone numbers digit by digit (138-1234-5678, 11-digit mobiles, numbers starting with 0),
   with 幺 for 1 in improved mode (幺三八…) and 一 otherwise. Sentences end after 。！？.
+- **Tagalog** (`tl`; `crates/uccharan/src/tl.rs`): Tagalog numbers (*21* dalawampu't isa, *400*
+  apat na raan, *1,525* isang libo limang daan at dalawampu't lima) with the linker before a
+  counted word (*3 aso* tatlong aso); ordinals with ika- (*ika-3* ikatlo); decimals with punto and
+  the digits one by one; per cent (*50%* limampung porsiyento); money in the Spanish-derived
+  numbers below a thousand pesos and in Tagalog from a thousand on (*₱50* singkuwenta pesos, *₱12.50*
+  dose pesos at singkuwenta sentimos, *PHP 300*, *P20*, *₱1,250* isang libo dalawang daan at
+  limampung piso; *$5* limang dolyar); clock times in the Spanish-derived numbers with the time of
+  day (*3:30* alas tres y medya, *14:00* alas dos ng hapon, *7:45 PM*, *alas-3*); dates as
+  month/day/year (*12/25/2024* ikadalawampu't lima ng Disyembre …; *14 Hulyo* ikalabing-apat ng
+  Hulyo); ranges (*5-10* lima hanggang sampu); a few fractions (*1/2* kalahati); telephone numbers
+  digit by digit; *Gng.*, *Bb.*, *Dr.*, *atbp.*, *Blg.*, *n.u.*, *n.h.*, *n.g.*
 
 ## Accuracy
 

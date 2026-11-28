@@ -1,6 +1,6 @@
 # Languages
 
-uccharan phonemises 55 language tags. English (US and British) and Hindi have hand-built front
+uccharan phonemises 56 language tags. English (US and British) and Hindi have hand-built front
 ends with their own lexicons, and Arabic, Korean and Mandarin have their own readers; the others run on two shared engines, one for Brahmic and
 Perso-Arabic scripts and one for alphabets (Latin-script languages, Greek, and Russian in
 Cyrillic), each driven by a short language file of letters, rewrite rules, exceptions and number
@@ -84,6 +84,7 @@ Runs on that machine differ by about ±10 %.
 | Ukrainian ⁂ | `uk` | `uk` | Tatoeba, 2,000 sentences | 5.14 % | 5.07 % | 1.1× | Piper `uk_UA` (lada, mykyta, oleksa, tetiana; `ukrainian_tts` reads letters, not phonemes) |
 | Korean (Hangul) | `ko` | `ko` ❖ | Tatoeba, 2,000 sentences; FLORES-200, 1,012 sentences | 0.13 %; 0.45 % | 0.13 %; 0.35 % | 2.6× ❖ | Piper `ko_KR` (kss), Kitten TTS 2 Mini (3 Korean voices) |
 | Mandarin Chinese (simplified and traditional characters) | `cmn` (`zh`) | `cmn` ✧ | Tatoeba, 2,000 sentences | 0.41 % | 0.37 % | 2.7× ✧ | Piper `zh_CN` (huayan); Kokoro's Chinese voices take misaki's own phonemes (see below) |
+| Tagalog (Filipino) | `tl` | none ✱ | Tatoeba, 2,000 sentences; FLORES-200, 1,012 sentences | — ✱ | — | — ✱ | none |
 
 ✧ Mandarin: espeak-ng 1.52.0 (library API, `espeakng-loader` wheel); the system espeak-ng 1.51
 of the measuring machine reads most characters through its English voice and was not used. 91.1 %
@@ -106,6 +107,16 @@ median against 17.5 µs. The Korean voices bolo lists that read espeak-ng phonem
 Mini's (its Korean front end runs espeak-ng `ko` through misaki's conversion); the Piper voice
 `ko_KR-kss-medium` (espeak voice `ko`, piper 1.5.0) reads the same phonemes. The server voices with
 Korean (Chatterbox, Qwen3-TTS, LFM, Zonos) take text, not phonemes.
+
+✱ Tagalog: espeak-ng 1.51 has no Tagalog voice (nor 1.52), so both modes give uccharan's reading,
+checked on hand-written gold sets: improved-mode words 30 of 30 (dev) and 28 of 30 (test),
+normalise-only rows 20 of 20 (dev) and 19 of 19 (held-out). None of the voices bolo lists reads
+phonemes for Tagalog: the server voices with Tagalog (VoxCPM2, MOSS-TTS) and the cloud ones take
+text, which the normaliser serves; Piper, Kokoro and Kitten have no Tagalog voice, and MMS-TTS's
+Tagalog model, which reads letters, is not in bolo's list. Speed (`tools/bench/compare.py --langs tl
+--rounds 15 --threads 1`, uccharan alone, a shared 4-vCPU Linux machine busy with other builds;
+[`compare_tl.json`](../tools/bench/results/compare_tl.json)): 12.3 µs per sentence at the median
+on the 2,000 held-out Tatoeba sentences, 0.39 million words per second on one thread.
 
 ‖ Greek and Vietnamese were measured against espeak-ng **1.51** (the system library of a shared
 4-vCPU Linux container), not 1.52.0 as the other rows, with letter rules alone (neither has a word
@@ -915,6 +926,49 @@ above and the reference's English words). Improved mode: 30 of 30 hand-written t
 reference 29 of 30). Normalise-only mode: 15 of 17 held-out rows of `tools/eval/gold/norm/sw.tsv`
 (*Sh. 200*, whose full stop ends the sentence before the amount, and *-5*, which the compatible
 normalise-only reading leaves without its minus).
+
+**Tagalog (Filipino)** (`tl`, also `tgl`, `fil`, `tl-ph`, `fil-ph`, `tagalog`, `filipino`) is read
+by `crates/uccharan/lang/tl.lang`, written from Schachter and Otanes, *Tagalog Reference Grammar*
+(1972), the Komisyon sa Wikang Filipino's *Ortograpiyang Pambansa* (2013) and the Wikipedia pages
+"Tagalog phonology" and "Help:IPA/Tagalog"; espeak-ng has no Tagalog voice, so there is nothing to
+be compatible with and both modes read the same (`Lang::no_reference`). The spelling is close to
+phonemic: a ɛ i o u, ng as ŋ (*ngayon* ŋajˈon), r as ɾ, y and w as glides (*bahay* bˈahaj),
+ts as tʃ (*tsinelas*), dy as dʒ (*dyip*). What the spelling leaves out is stress (on the penult or
+on the last syllable) and a glottal stop after a final vowel. The dictionary spelling writes them
+with accent marks, which are read when they are typed: á stress (*akó*), à a final glottal stop
+after a stressed penult (*batà* bˈataʔ), â stress and a final glottal stop (*hindî* hindˈiʔ). Text
+is rarely typed with them, so a list of about 290 frequent words written for uccharan gives the
+marked spelling of every word whose stress is final or that ends in a glottal stop (pronouns,
+question words, particles, the numbers, common nouns, adjectives and verb forms: *ako* akˈo,
+*wala* walˈaʔ, *maganda* maɡandˈa); a word written with 'y, 't or the linker -ng keeps its
+stress (*ako'y*, *dalawampu't*, *isang*), as do words after *pinaka-* and *napaka-*. Other words
+take the penult. Two vowels next to each other are two syllables with a glottal stop between them
+(*tao* tˈaʔo, *kain* kˈaʔin, *doon* doʔˈon), as is a vowel after a hyphen that follows a consonant
+(*mag-aral* maɡʔˈaɾal, *araw-araw*; the language-file option `hyphen-glottal`); i and u before
+another vowel in names and loanwords glide into it (*Maria* maɾˈija). No glottal stop is written
+before a vowel at the start of a word. *ng* is naŋ, *mga* maŋa, and the particles (*ang*, *ng*,
+*sa*, *si*, *ay*, *na*, *pa*, *po*, *ko*, *mo*, …) are unstressed. Names in Spanish spelling are
+read as Filipinos say them (c, qu, j, ll, ñ, z: *Jose* hosˈɛ, *Quezon* kˈɛson), with final stress
+where Spanish has it (*Rizal*, *Miguel*). English words in Taglish text are read by American
+English (Philippine English follows it): a word the English lexicon knows and whose spelling has
+something Tagalog spelling does not write (th, sh, ph, ck, ee, ou, a doubled consonant, y after a
+consonant, c f j q v x z in a word not shaped like a Spanish one) — *Jonathan*, *switch*,
+*computer*, but not *teatro*, *Tokyo* or *Teresa*. Acronyms are spelled with the English letter
+names of the Filipino alphabet.
+Numbers (`crates/uccharan/src/tl.rs`): Filipinos count in two systems, and uccharan says each
+where most speakers do. Counting numbers, ordinals, percentages, decimals, years and dates are in
+Tagalog (*isa*, *dalawampu't isa*, *apat na raan*, *isang libo limang daan at dalawampu't lima*),
+with the linker before a word the number counts (*3 aso* tatlong aso, *6 na tao* anim na tao; not
+before a particle, a month name, a year after *noong* or *ng*, or a number after a capitalised
+word such as *Type 1*); ordinals with ika- (*ika-3* ikatlo, *ika-25* ikadalawampu't lima, *ika-1*
+una). Money and clock times are in the Spanish-derived numbers: *₱50* singkuwenta pesos, *₱12.50*
+dose pesos at singkuwenta sentimos, *₱1* isang piso; from a thousand pesos on, Tagalog (*₱1,250*
+isang libo dalawang daan at limampung piso), which is how large amounts are usually said; *3:30*
+alas tres y medya, *1:00* ala una, *10:15* alas diyes kinse, with the time of day from a 24-hour
+time or AM/PM (*14:00* alas dos ng hapon, *7:45 PM* alas siyete kuwarenta'y singko ng gabi).
+Dates written with digits are month/day/year, as in the Philippines (a first number above 12 is
+the day): *12/25/2024* ikadalawampu't lima ng Disyembre dalawang libo at dalawampu't apat. The
+colloquial a- dates (*a-singko ng Mayo*) are not used.
 
 **Vietnamese** (`vi`, also `vi-vn`, `vie`, `vietnamese`: the Northern, Hanoi standard; and
 `vi-vn-x-south`, also `vi-south`: the Southern, Saigon variety) runs on the Latin-script engine from

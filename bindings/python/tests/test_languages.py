@@ -182,3 +182,14 @@ def test_mandarin() -> None:
     assert uccharan.phonemize("你好，世界！", lang="zh") == "ni2χˈɑu2, s.ˈi.5 tɕˈiɛ5!"
     assert uccharan.phonemize("你好", lang="cmn", improved=True) == "ni˧˥xau˨˩˦"
     assert uccharan.normalize("我有2个苹果。", "cmn").text == "我有两个苹果。"
+
+
+def test_tagalog():
+    # Stress and glottal stop from the word list, linker, Spanish-derived
+    # numbers for money and time.
+    assert "tl" in uccharan.LANGUAGES
+    assert uccharan.phonemize("hindi", lang="tl") == "hindˈiʔ"
+    assert uccharan.phonemize("mag-aral", lang="filipino", improved=True) == "maɡʔˈaɾal"
+    assert uccharan.normalize("May 3 aso.", "tl").text == "May tatlong aso."
+    assert uccharan.normalize("₱50", "tl").text == "singkuwenta pesos"
+    assert uccharan.normalize("3:30", "tl").text == "alas tres y medya"

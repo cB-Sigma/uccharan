@@ -9,7 +9,7 @@
 <h3 align="center">Phonemiser, text normaliser, transliterator and pronunciation engine.</h3>
 
 <p align="center">
-  The text side of text-to-speech and speech recognition in one library: 55 languages,
+  The text side of text-to-speech and speech recognition in one library: 56 languages,
   in Rust, Python, JavaScript and C. Apache-2.0.
 </p>
 
@@ -33,7 +33,7 @@
 and behind a speech recogniser:
 
 - **Phonemiser**: text into the phonemes that Piper, Kokoro, Kitten TTS, Matcha-TTS and
-  sherpa-onnx voices were trained on, in 55 languages, measured against espeak-ng's output.
+  sherpa-onnx voices were trained on, in 56 languages, measured against espeak-ng's output.
 - **Text normaliser**: the spoken form of numbers, money, dates, times and URLs for voices that
   read plain text, with every change aligned to the input.
 - **Transliterator**: romanised Hindi, Marathi, Bengali, Tamil, Telugu, Gujarati, Punjabi,
@@ -291,8 +291,8 @@ What a listener hears in each mode:
 | Persian ezafe and stress | کتاب من ("my book") | "KE-taab man": no link between the words | "ke-TAA-be man", with the ezafe that links them |
 | The rupee sign in Marathi, Bengali, Urdu and the other languages with their own script rules | ₹500 | left out | said: रुपये, টাকা, روپے |
 
-Santali, Manipuri and Kashmiri read the same in both modes: espeak-ng cannot read them, so there is
-no reference to be compatible with. The full list per language is in
+Santali, Manipuri, Kashmiri and Tagalog read the same in both modes: espeak-ng cannot read them or
+has no voice for them, so there is no reference to be compatible with. The full list per language is in
 [docs/improved-mode.md](docs/improved-mode.md).
 
 **How much better.** On hand-written sets whose expected pronunciations come from dictionaries and
@@ -368,7 +368,7 @@ improved mode uses each language's own number words.
 
 | | What it does | Guide |
 | --- | --- | --- |
-| [Phonemiser](#languages) | text to phonemes in 55 languages, in the shape each voice family expects | [profiles](docs/profiles.md), [languages](docs/languages.md) |
+| [Phonemiser](#languages) | text to phonemes in 56 languages, in the shape each voice family expects | [profiles](docs/profiles.md), [languages](docs/languages.md) |
 | [Normalise-only mode](#normalise-only-mode) | the spoken form of a text, with typed spans, for voices that read text | [normalize](docs/normalize.md) |
 | [Pronunciation word lists](#pronunciation-word-lists) | your pronunciations as TSV, PLS or JSON, applied to phoneme and text voices alike | [word lists](docs/wordlists.md) |
 | [Sound-alike matching](#sound-alike-matching) | corrects a recogniser's transcript against your vocabulary by sound | [soundalike](docs/soundalike.md) |
@@ -393,7 +393,7 @@ espeak-ng's text-to-phoneme front end; the neural voice still does the speaking.
 | South Indian | Tamil `ta`, Telugu `te`, Kannada `kn`, Malayalam `ml` |
 | West Asian | Persian `fa` (Iran), Modern Standard Arabic `ar` (with or without its short-vowel marks; an optional model pack, `diac-ar`, restores them) |
 | European | Spanish `es`, German `de`, Dutch `nl`, French `fr` (also `fr-be`, `fr-ch`), Italian `it`, Portuguese `pt-br` and `pt`, Polish `pl`, Turkish `tr`, Czech `cs`, Swedish `sv`, Catalan `ca`, Romanian `ro`, Hungarian `hu`, Finnish `fi`, Norwegian Bokmål `nb`, Danish `da`, Greek `el`, Russian `ru`, Ukrainian `uk` |
-| Southeast Asian | Indonesian `id`, Malay `ms`, Vietnamese `vi` (Northern; also `vi-vn-x-south`, Southern) |
+| Southeast Asian | Indonesian `id`, Malay `ms`, Vietnamese `vi` (Northern; also `vi-vn-x-south`, Southern), Tagalog (Filipino) `tl` |
 | African | Swahili `sw` |
 | East Asian | Korean `ko` (Hangul; Chinese characters read in Hangul in improved mode), Mandarin Chinese `cmn` / `zh` (simplified and traditional characters; segmentation, polyphones, tone sandhi, erhua) |
 
@@ -419,6 +419,7 @@ to write rules or build tables) and **speed** (one thread, both called as librar
 | Ukrainian | 5.14 % (2,000 sentences; mostly the voice's own stresses) | 1.1× |
 | Korean | 0.13 % (Tatoeba, 2,000 sentences); 0.45 % (FLORES-200, 1,012 sentences; 0.02 % without Latin letters) | 2.6× |
 | Mandarin | 0.41 % (Tatoeba, 2,000 sentences); improved mode: 2.8 % of syllables wrong on a hand-written gold set, against espeak-ng's 10.9 % of tones | 2.7× |
+| Tagalog | no espeak-ng voice to compare with; hand-written gold set: 28 of 30 held-out words, 19 of 19 held-out number rows | — (12 µs per sentence) |
 
 In absolute terms American English takes 11.8 µs per sentence against espeak-ng's 62.1 µs (p50),
 580 k words per second on one thread against 114 k, and starts in 0.65 ms against 4.0 ms. Where

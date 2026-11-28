@@ -695,6 +695,23 @@ impl Cx<'_> {
                 );
             }
         }
+        // Tagalog: numbers, money, clock times and dates (tl.rs).
+        if dl == Lang::Tl {
+            let texts: Vec<&str> = v.iter().map(|x| x.1.text.as_str()).collect();
+            if let Some(r) = crate::tl::read(&texts, i) {
+                let used = r.used.clamp(1, v.len() - i);
+                return (
+                    used,
+                    self.piece(
+                        src.start..end_of(i + used - 1),
+                        r.words,
+                        r.kind,
+                        dl,
+                        r.value.as_deref(),
+                    ),
+                );
+            }
+        }
         // "Rs. 250", "रु. 250", "INR 900": a currency word before a number.
         if CURRENCY_WORDS.contains(&t.to_lowercase().as_str())
             && next.is_some_and(is_number)

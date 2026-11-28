@@ -757,6 +757,40 @@ fn swahili_forms() {
     }
 }
 
+/// Tagalog: Tagalog numbers with the linker, Spanish-derived numbers for
+/// money and clock times, ordinals with ika-, month/day/year dates.
+#[test]
+fn tagalog_forms() {
+    for (t, want) in [
+        ("May 3 aso.", "May tatlong aso."),
+        ("6 na tao", "anim na tao"),
+        ("1,525", "isang libo limang daan at dalawampu't lima"),
+        ("400", "apat na raan"),
+        ("₱50", "singkuwenta pesos"),
+        ("₱1,250", "isang libo dalawang daan at limampung piso"),
+        ("₱12.50", "dose pesos at singkuwenta sentimos"),
+        ("PHP 300", "tres siyentos pesos"),
+        ("3:30", "alas tres y medya"),
+        ("7:45 PM", "alas siyete kuwarenta'y singko ng gabi"),
+        ("14:00", "alas dos ng hapon"),
+        ("1:00", "ala una"),
+        ("ika-3 araw", "ikatlong araw"),
+        ("50%", "limampung porsiyento"),
+        ("3.5", "tatlo punto lima"),
+        (
+            "12/25/2024",
+            "ikadalawampu't lima ng Disyembre dalawang libo at dalawampu't apat",
+        ),
+        ("noong 2020 ay", "noong dalawang libo at dalawampu ay"),
+        ("Gng. Santos", "Ginang Santos"),
+        ("atbp.", "at iba pa."),
+    ] {
+        let n = norm(t, Lang::Tl);
+        check(t, &n);
+        assert_eq!(n.text, want, "{t}");
+    }
+}
+
 /// Numbers written in groups of three digits, decimals, percentages and
 /// currency signs, as the phonemiser reads them in each mode.
 #[test]
@@ -911,6 +945,7 @@ fn latin_numbers_round_trip() {
         (Lang::Sw, 1.0),
         (Lang::Vi, 18.0),
         (Lang::Uk, 0.5),
+        (Lang::Tl, 0.5),
     ];
     for &(l, bound) in bounds {
         for mode in [Mode::Compatible, Mode::Improved] {

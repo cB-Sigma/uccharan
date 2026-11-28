@@ -1,0 +1,46 @@
+# Tagalog (Filipino): written by hand before the Tagalog normaliser was written; split fixed then.
+# Defaults: counting numbers, ordinals (ika-), percentages, decimals and years
+# in Tagalog; amounts of money (₱, PHP, P) and clock times in the
+# Spanish-derived numbers, as most Filipinos say them (singkuwenta pesos,
+# alas tres y medya); a number before a word takes the linker (tatlong aso).
+# Dates written with digits are month/day/year, as in the Philippines.
+# split	class	input	expected	options
+dev	cardinal	5	lima
+heldout	cardinal	11	labing-isa
+dev	cardinal	21	dalawampu't isa
+heldout	cardinal	100	isang daan || sandaan
+dev	cardinal	101	isang daan at isa || sandaan at isa
+heldout	cardinal	400	apat na raan
+dev	cardinal	1,500	isang libo at limang daan || isang libo limang daan || isang libo't limang daan
+heldout	cardinal	2,024	dalawang libo at dalawampu't apat || dalawang libo dalawampu't apat
+dev	cardinal	1,000,000	isang milyon
+heldout	cardinal	May 3 aso.	May tatlong aso.
+dev	cardinal	May 5 bata sa labas.	May limang bata sa labas.
+heldout	cardinal	6 na tao	anim na tao
+dev	decimal	3.5	tatlo punto lima
+heldout	decimal	2.75	dalawa punto pito lima || dalawa punto pitumpu't lima
+dev	percent	50%	limampung porsiyento || singkuwenta porsiyento
+heldout	percent	25%	dalawampu't limang porsiyento || beinte singko porsiyento
+dev	money	₱50	singkuwenta pesos || limampung piso
+heldout	money	₱1,250	mil dos siyentos singkuwenta pesos || isang libo dalawang daan at limampung piso
+dev	money	₱12.50	dose pesos at singkuwenta sentimos || dose singkuwenta
+heldout	money	PHP 300	tres siyentos pesos || tatlong daang piso
+dev	money	₱1	isang piso || uno pesos
+heldout	money	P20	beinte pesos || dalawampung piso
+dev	time	3:30	alas tres y medya || alas tres treinta
+heldout	time	10:15	alas diyes kinse || alas diyes y kinse
+dev	time	1:00	ala una
+heldout	time	7:45 PM	alas siyete kuwarenta'y singko ng gabi || alas siyete kuwarenta y singko ng gabi
+dev	time	14:00	alas dos ng hapon
+heldout	time	12:00	alas dose ng tanghali || alas dose
+dev	ordinal	ika-3	ikatlo
+heldout	ordinal	ika-2	ikalawa
+dev	ordinal	ika-10	ikasampu
+heldout	ordinal	ika-25	ikadalawampu't lima
+dev	date	06/12/1898	ikalabindalawa ng Hunyo isang libo walong daan at siyamnapu't walo || ikalabindalawa ng Hunyo isang libo at walong daan at siyamnapu't walo
+heldout	date	12/25/2024	ikadalawampu't lima ng Disyembre dalawang libo at dalawampu't apat || ikadalawampu't lima ng Disyembre dalawang libo dalawampu't apat
+dev	year	noong 2020	noong dalawang libo at dalawampu || noong dalawang libo't dalawampu
+dev	abbreviation	Gng. Santos	Ginang Santos
+heldout	abbreviation	atbp.	at iba pa
+dev	abbreviation	Dr. Cruz	Doktor Cruz
+heldout	abbreviation	Bb. Reyes	Binibini Reyes

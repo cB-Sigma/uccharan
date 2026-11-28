@@ -57,6 +57,7 @@ pub mod rules;
 pub mod sat;
 pub mod soundalike;
 pub mod text;
+pub mod tl;
 pub mod translit;
 pub mod wiki;
 pub mod wordlist;
@@ -234,6 +235,9 @@ languages! {
     /// Mandarin Chinese in simplified or traditional characters (espeak
     /// voice `cmn`); its tables are the `cmn` pack.
     Cmn "cmn" ["zh", "zh-cn", "zh-hans", "zh-sg", "zh-tw", "zh-hant", "zho", "chi", "cmn-hans", "cmn-hant", "mandarin", "chinese"] Han, None;
+    /// Tagalog (Filipino). espeak-ng has no voice for it: both modes give
+    /// the language file's reading.
+    Tl "tl" ["tgl", "fil", "tl-ph", "fil-ph", "tagalog", "filipino"] Latin, Some(include_str!("../lang/tl.lang"));
 }
 
 impl Lang {
@@ -268,9 +272,10 @@ impl Lang {
     /// reproduce, so compatible mode gives the improved reading (Manipuri in
     /// Bengali script too: espeak-ng has no Meitei voice). Kashmiri too:
     /// espeak-ng has no Kashmiri voice, and no voice of its script writes
-    /// the Kashmiri vowels.
+    /// the Kashmiri vowels. Tagalog: espeak-ng has no Tagalog voice, and no
+    /// open voice reads espeak-ng's phonemes of a related language for it.
     pub fn no_reference(self) -> bool {
-        matches!(self, Lang::Sat | Lang::Mni | Lang::Ks)
+        matches!(self, Lang::Sat | Lang::Mni | Lang::Ks | Lang::Tl)
     }
 
     /// Languages typed in Latin letters with the habits of romanised Hindi:
@@ -416,7 +421,12 @@ impl Options {
             mode: Mode::Compatible,
             hinglish: false,
             keep_language_flags: false,
-            embedded_english: Lang::EnGb,
+            // Filipinos speak American English.
+            embedded_english: if lang == Lang::Tl {
+                Lang::EnUs
+            } else {
+                Lang::EnGb
+            },
         }
     }
 }
@@ -978,6 +988,12 @@ impl Phonemizer {
             } else {
                 Vec::new()
             };
+            // Tagalog: numbers, money, clock times and dates (tl.rs).
+            let tl_texts: Vec<&str> = if opt.lang == Lang::Tl {
+                chunks.iter().map(|c| c.text.as_str()).collect()
+            } else {
+                Vec::new()
+            };
             let ar_style = match (compat, opt.normalize) {
                 (false, _) => ar::norm::Style::Full,
                 (true, Normalize::EspeakLike) => ar::norm::Style::Plain,
@@ -1051,6 +1067,13 @@ impl Phonemizer {
                             skip = k - 1;
                             continue;
                         }
+                    }
+                }
+                if opt.lang == Lang::Tl && opt.normalize != Normalize::Off {
+                    if let Some(r) = tl::read(&tl_texts, ci) {
+                        items.extend(r.words.split(' ').map(norm::Item::word));
+                        skip = r.used.saturating_sub(1);
+                        continue;
                     }
                 }
                 let next = chunks.get(ci + 1).map(|c| c.text.as_str());
@@ -1263,6 +1286,20 @@ impl Phonemizer {
 
     /// Route each item to a language front end, span by span.
     fn clause_words(&self, items: &[norm::Item], opt: &Options, compat: bool) -> Vec<WordOut> {
+        // English words in Tagalog text (Taglish) are read by English.
+        let tl_english = (opt.lang == Lang::Tl)
+            .then(|| self.english(opt.embedded_english))
+            .flatten();
+        let is_tl_english = |it: &norm::Item| -> bool {
+            match (&tl_english, Lang::Tl.latin()) {
+                (Some(e), Some(l)) if !it.generated => tl::is_english(
+                    &it.text,
+                    |w| l.is_listed(w),
+                    |w| e.knows(w) || e.in_lexicon(&format!("^{w}")),
+                ),
+                _ => false,
+            }
+        };
         let route = |it: &norm::Item| -> Lang {
             let script = it
                 .text
@@ -1274,6 +1311,7 @@ impl Phonemizer {
                 // Foreign words in Vietnamese text are read by English.
                 match opt.lang.latin() {
                     Some(l) if !it.generated && l.is_foreign(&it.text) => opt.embedded_english,
+                    Some(_) if is_tl_english(it) => opt.embedded_english,
                     _ => opt.lang,
                 }
             } else if script == text::Script::Latin {

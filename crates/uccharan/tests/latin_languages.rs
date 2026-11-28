@@ -609,6 +609,45 @@ fn swahili() {
     }
 }
 
+#[test]
+fn tagalog() {
+    // Stress and the final glottal stop from the word list and the accent
+    // marks, the glottal stop of two vowels and of a hyphen, ng and mga,
+    // Spanish names, English words read by American English, and numbers
+    // with the linker. No reference voice: both modes read the same.
+    let pairs = [
+        ("salamat", "salˈamat"),
+        ("hindi", "hindˈiʔ"),
+        ("batà", "bˈataʔ"),
+        ("hindî", "hindˈiʔ"),
+        ("tao", "tˈaʔo"),
+        ("mag-aral", "maɡʔˈaɾal"),
+        ("ngayon", "ŋajˈon"),
+        ("ng mga bata", "naŋ maŋa bˈataʔ"),
+        ("ako'y", "akˈoj"),
+        ("Jose", "hosˈɛ"),
+        ("Quezon", "kˈɛson"),
+        ("tsinelas", "tʃinˈɛlas"),
+        ("Jonathan", "dʒˈɑːnəθən"),
+        ("3 aso", "tatlˈoŋ ˈaso"),
+        ("₱50", "siŋkuwˈɛnta pˈɛsos"),
+    ];
+    check(Lang::Tl, &pairs);
+    let p = Phonemizer::new();
+    let mut o = Options::new(Lang::Tl);
+    o.mode = uccharan::Mode::Improved;
+    for (text, want) in pairs {
+        assert_eq!(
+            uccharan::profile::nfd(&p.phonemize(text, &o)),
+            uccharan::profile::nfd(want),
+            "{text}"
+        );
+    }
+    for tag in ["tgl", "fil", "tl-ph", "fil-ph", "filipino", "tagalog"] {
+        assert_eq!(Lang::parse(tag), Some(Lang::Tl), "{tag}");
+    }
+}
+
 /// Roman numerals and short capitals follow each voice in compatible mode:
 /// cardinals (Spanish, Portuguese, Czech), "römisch" and "romain" (German,
 /// French), ordinals (Italian, Danish), or letters (Swedish, Dutch, Finnish

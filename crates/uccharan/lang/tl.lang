@@ -1,0 +1,555 @@
+# Tagalog (Filipino, the standard language of the Philippines). espeak-ng
+# has no Tagalog voice, so there is no reference reading to reproduce: both
+# modes give this file's reading. Written for uccharan from descriptions of
+# the language: Schachter and Otanes, Tagalog Reference Grammar (1972), ch.
+# 1; Wikipedia "Tagalog phonology" and "Help:IPA/Tagalog"; Komisyon sa
+# Wikang Filipino, Ortograpiyang Pambansa (2013) for the alphabet and the
+# accent marks. Not derived from any phonemiser's rules or lists.
+#
+# The spelling is close to phonemic: five vowels (e as ɛ), r as the tap ɾ,
+# ng as ŋ, the glides y and w. Two things are not written in ordinary
+# spelling: stress, which falls on the penult or on the last syllable, and
+# a glottal stop after a final vowel. The dictionary spelling writes them
+# with accent marks, which this file reads: á (pahilís) stress, à (paiwà) a
+# final glottal stop after a stressed penult, â (pakupyâ) stress and a final
+# glottal stop. Words typed without marks are looked up in [respell], a
+# list written for uccharan of frequent words whose stress is final or
+# whose last vowel ends in a glottal stop; other words take the penult.
+# Two vowels next to each other are two syllables with a glottal stop
+# between them (tao ˈtaʔo, kain ˈkaʔin), as is a vowel after a hyphen that
+# follows a consonant (mag-aral maɡˈʔaɾal); i and u before another vowel in
+# loanwords and names are followed by the glide (Maria maˈɾija). No glottal
+# stop is written before a vowel at the start of a word.
+#
+# Loanwords: Spanish ones mostly come respelled (kotse, tsinelas, trabaho)
+# and are read by these rules; names in Spanish spelling are read with c, qu,
+# j, ll, ñ, z as Filipinos say them (Jose hoˈsɛ, Quezon ˈkɛson). English
+# words in Taglish text are read by American English when the English
+# lexicon knows them and their spelling is not Tagalog (src/tl.rs).
+
+[meta]
+tag = tl
+vowels = a ɛ i o u
+stress = penult
+secondary = none
+letter-names = yes
+spell-vowels = aeiouáéíóúàèìòùâêîôû
+# A hyphen between a consonant and a vowel is a glottal stop inside one word
+# (mag-aral, pag-asa, araw-araw).
+hyphen-glottal = yes
+# The contracted ay and at ('y, 't) and the linker -ng keep the stress of
+# the word they are written on (ako'y, dalawampu't, isang).
+respell-suffixes = 'y 't ’y ’t ng
+respell-prefixes = pinaka napaka
+caps-words = *
+
+[classes]
+V = a e i o u á é í ó ú à è ì ò ù â ê î ô û
+NI = a e o u á é ó ú à è ò ù â ê ô û
+NU = a e i á é í à è ì â ê î
+C = b c d f g h j k l m n ñ p q r s t v w x y z
+FV = e i é í è ì ê î
+
+[pre]
+# The marks of the dictionary spelling: stress, and a final glottal stop
+# (lost before a contracted 'y or 't: batà'y, dalawampû't). An accented
+# vowel before another vowel is followed by the glottal stop of the hiatus.
+á -> ˈaʔ / _ {V}
+é -> ˈɛʔ / _ {V}
+í -> ˈiʔ / _ {V}
+ó -> ˈoʔ / _ {V}
+ú -> ˈuʔ / _ {V}
+á -> ˈa
+é -> ˈɛ
+í -> ˈi
+ó -> ˈo
+ú -> ˈu
+à -> aʔ / _ #
+è -> ɛʔ / _ #
+ì -> iʔ / _ #
+ò -> oʔ / _ #
+ù -> uʔ / _ #
+à -> a
+è -> ɛ
+ì -> i
+ò -> o
+ù -> u
+â -> ˈaʔ / _ #
+ê -> ˈɛʔ / _ #
+î -> ˈiʔ / _ #
+ô -> ˈoʔ / _ #
+û -> ˈuʔ / _ #
+â -> ˈa
+ê -> ˈɛ
+î -> ˈi
+ô -> ˈo
+û -> ˈu
+' -> 0
+’ -> 0
+# A hyphen after a consonant and before a vowel.
+- -> ʔ / {C} _ {V}
+- -> 0
+# Two vowels: two syllables with a glottal stop between them; i and u
+# before another vowel (names, unrespelled loanwords) glide into it.
+a -> aʔ / _ {V}
+e -> ɛʔ / _ {V}
+o -> oʔ / _ {V}
+i -> iʔ / _ i | _ í | _ ì | _ î
+u -> uʔ / _ u | _ ú | _ ù | _ û | _ o | _ ó | _ ò | _ ô
+i -> ij / {C} _ {NI}
+u -> uw / {C} _ {NU}
+i -> iʔ / _ {V}
+u -> uʔ / _ {V}
+e -> ɛ
+# Consonants.
+ng -> ŋ
+ts -> tʃ
+ch -> tʃ
+sh -> ʃ
+ph -> f
+th -> t
+dy -> dʒ / _ {V}
+sy -> ʃ / # _ {V}
+ñ -> ɲ
+ll -> lj / {V} _ {V}
+ll -> l
+rr -> r
+r -> ɾ
+qu -> k / _ {FV}
+gu -> ɡ / _ {FV}
+q -> k
+c -> s / _ {FV}
+c -> k
+g -> ɡ
+j -> h
+z -> s
+x -> ks
+ck -> k
+h -> 0 / {V} _ # | {V} _ {C}
+y -> i / {C} _ # | {C} _ {C} | # _ {C}
+y -> j
+# A letter written twice is said once (names: Jenny, Russell).
+bb -> b
+dd -> d
+ff -> f
+kk -> k
+mm -> m
+nn -> n
+pp -> p
+ss -> s
+tt -> t
+
+# Particles and other words without stress inside a clause.
+[unstressed]
+ang 0 0
+ng 0 0
+mga 0 0
+sa 0 0
+si 0 0
+sina 0 0
+ni 0 0
+nina 0 0
+kay 0 0
+kina 0 0
+ay 0 0
+at 0 0
+na 0 0
+pa 0 0
+ba 0 0
+po 0 0
+ho 0 0
+din 0 0
+rin 0 0
+daw 0 0
+raw 0 0
+ko 0 0
+mo 0 0
+ka 0 0
+ta 0 0
+nang 0 0
+kung 0 0
+o 0 0
+man 0 0
+nga 0 0
+lang 0 0
+may 0 0
+naman s s
+lamang s s
+pala s s
+kasi s s
+muna s s
+yata s s
+sana s s
+para s s
+
+# The particles written as abbreviations of whole words.
+[words]
+ng naŋ
+mga maˈŋa
+
+# Words whose stress is not on the penult, or whose last vowel ends in a
+# glottal stop, in the accented dictionary spelling. Written for uccharan
+# from the descriptions named at the top; frequent words only.
+[respell]
+# Names in Spanish spelling whose stress is final.
+jose josé
+jesus jesús
+ramon ramón
+andres andrés
+tomas tomás
+nicolas nicolás
+martin martín
+joaquin joaquín
+agustin agustín
+ines inés
+sebastian sebastián
+julian julián
+adrian adrián
+manuel manuél
+miguel miguél
+gabriel gabriél
+daniel daniél
+isabel isabél
+maribel maribél
+rafael rafaél
+rizal rizál
+luzon luzón
+cebu cebú
+davao dabáw
+mindanao mindanáw
+bulacan bulacán
+magsaysay magsaysáy
+# Pronouns, demonstratives, question words.
+ako akó
+ikaw ikáw
+siya siyá
+kami kamí
+kayo kayó
+sila silá
+niya niyá
+ninyo ninyó
+nila nilá
+iyo iyó
+inyo inyó
+kanya kanyá
+kaniya kaniyá
+kanila kanilá
+ito itó
+iyan iyán
+iyon iyón
+yan yán
+yon yón
+nito nitó
+niyan niyán
+niyon niyón
+diyan diyán
+doon doón
+roon roón
+dun dún
+ganito ganitó
+ganyan ganyán
+ganoon ganoón
+ano anó
+sino sinó
+saan saán
+kailan kailán
+ilan ilán
+alin alín
+nasaan nasaán
+# Particles and conjunctions.
+hindi hindî
+wala walâ
+huwag huwág
+oo oó
+naman namán
+talaga talagá
+pala palá
+kasi kasí
+baka bakâ
+yata yatà
+kaya kayâ
+kahit kahít
+dahil dahíl
+kapag kapág
+noon noón
+ngayon ngayón
+lahat lahát
+iba ibá
+pati patí
+kaunti kauntî
+konti kontî
+sigurado sigurádo
+tuloy tulóy
+agad agád
+uli ulî
+ulit ulít
+lagi lagì
+palagi palagì
+siguro sigúro
+# Numbers.
+isa isá
+dalawa dalawá
+tatlo tatló
+lima limá
+pito pitó
+walo waló
+siyam siyám
+sampu sampû
+labing-isa labing-isá
+labindalawa labindalawá
+labintatlo labintatló
+labinlima labinlimá
+labimpito labimpitó
+labingwalo labingwaló
+labinsiyam labinsiyám
+dalawampu dalawampû
+tatlumpu tatlumpû
+apatnapu apatnapû
+limampu limampû
+animnapu animnapû
+pitumpu pitumpû
+walumpu walumpû
+siyamnapu siyamnapû
+daan daán
+raan raán
+sandaan sandaán
+milyon milyón
+bilyon bilyón
+una úna
+ikalawa ikalawá
+ikatlo ikatló
+ikalima ikalimá
+ikapito ikapitó
+ikawalo ikawaló
+ikasiyam ikasiyám
+ikasampu ikasampû
+kalahati kalahatì
+# Spanish-derived numbers and words of money and time.
+sais sáys
+beinte béynte
+treinta tréynta
+disisais disisáys
+singko síngko
+porsiyento porsiyénto
+sentimo séntimo
+# Time.
+gabi gabí
+tanghali tanghalì
+hatinggabi hatinggabí
+madaling-araw madalíng-áraw
+taon taón
+buwan buwán
+linggo linggó
+bukas búkas
+kahapon kahápon
+sabado sábado
+miyerkules miyérkules
+miyerkoles miyérkoles
+abril abríl
+# People and the body.
+anak anák
+ama amá
+ina iná
+kapatid kapatíd
+bata batà
+matanda matandâ
+apo apó
+mata matá
+ilong ilóng
+bibig bibíg
+kamay kamáy
+paa paá
+buhok buhók
+katawan katawán
+tiyan tiyán
+dugo dugô
+# Things and places.
+salita salitâ
+wika wikà
+bansa bansâ
+lungsod lungsód
+lupa lupà
+isda isdâ
+manok manók
+itlog itlóg
+asin asín
+kape kapé
+tsaa tsaá
+pinto pintô
+bintana bintanà
+silid silíd
+kusina kusinà
+upuan upuán
+damit damít
+sapatos sapátos
+bigas bigás
+ulan ulán
+hangin hangín
+dagat dágat
+langit lángit
+bundok bundók
+ilog ílog
+gubat gúbat
+puno punò
+sulat sulát
+aklat aklát
+papel papél
+lapis lápis
+paaralan paaralán
+simbahan simbahán
+palengke paléngke
+ospital ospitál
+gobyerno gobyérno
+pulis pulís
+sundalo sundálo
+doktor dóktor
+# Adjectives.
+maganda magandá
+ganda gandá
+malaki malakí
+laki lakí
+maliit maliít
+liit liít
+masaya masayá
+saya sayá
+malungkot malungkót
+mahal mahál
+mabilis mabilís
+bilis bilís
+mabagal mabagál
+masarap masaráp
+sarap saráp
+madali madalî
+mabait mabaít
+bait baít
+marami marámi
+dami dámi
+malamig malamíg
+lamig lamíg
+marumi marumí
+mataas mataás
+taas taás
+mababa mababà
+malayo malayò
+layo layò
+malapit malapít
+totoo totoó
+tama tamà
+mali malî
+luma lumà
+basa basâ
+sira sirâ
+sariwa sariwà
+hinog hinóg
+pula pulá
+puti putî
+itim itím
+asul asúl
+berde bérde
+dilaw diláw
+# Verbs and their roots.
+alis alís
+umalis umalís
+aalis aalís
+bili bilí
+bumili bumilí
+bibili bibilí
+dala dalá
+magdala magdalá
+takbo takbó
+tumakbo tumakbó
+upo upô
+umupo umupô
+tumayo tumayô
+uwi uwî
+umuwi umuwî
+uuwi uuwî
+turo turò
+magturo magturò
+laro laró
+maglaro maglaró
+naglaro naglaró
+ligo ligò
+maligo maligò
+naligo naligò
+bigay bigáy
+ibigay ibigáy
+binigay binigáy
+dating datíng
+tingin tingín
+tumingin tumingín
+sagot sagót
+sumagot sumagót
+tanong tanóng
+alam alám
+nalaman nalamán
+balik balík
+bumalik bumalík
+babalik babalík
+gawa gawâ
+ginawa ginawâ
+gagawa gagawâ
+gumawa gumawâ
+mahal mahál
+kita kitá
+punta púnta
+salamat salámat
+paalam paálam
+
+# Letter names of the Filipino alphabet (Ortograpiyang Pambansa: the English
+# names, with ñ and ng), for abbreviations and words without vowels.
+[spell]
+a ˈej
+b bˈi
+c sˈi
+d dˈi
+e ˈi
+f ˈɛf
+g dʒˈi
+h ˈejtʃ
+i ˈaj
+j dʒˈej
+k kˈej
+l ˈɛl
+m ˈɛm
+n ˈɛn
+ñ ˈɛnjɛ
+o ˈo
+p pˈi
+q kjˈu
+r ˈaɾ
+s ˈɛs
+t tˈi
+u jˈu
+v vˈi
+w dˈabɔljˌu
+x ˈɛks
+y wˈaj
+z zˈi
+
+# Abbreviations said as words (improved mode, normalise-only mode). They
+# are found with or without their full stop, so none is also a word
+# (pang., sen., hen. are left out).
+[abbreviations]
+Gng. Ginang
+Bb. Binibini
+Dr. Doktor
+Dra. Doktora
+atbp. at iba pa
+Sta. Santa
+Sto. Santo
+Kgg. Kagalang-galang
+Blg. Bilang
+blg. bilang
+n.u. ng umaga
+n.t. ng tanghali
+n.h. ng hapon
+n.g. ng gabi
+km kilometro
+kg kilo
+cm sentimetro
+mm milimetro
+
+# Numbers are read by src/tl.rs; Roman numerals are not numbers.
+[numbers]
+roman off

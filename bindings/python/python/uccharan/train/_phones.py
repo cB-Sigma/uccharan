@@ -100,7 +100,7 @@ _SCRIPT = {
     "GREEK": ("el",),
     "CYRILLIC": ("ru", "uk"),
     "CJK": ("ko", "cmn"),
-    "LATIN": ("en", "en-us", "en-gb", "es", "de", "nl", "fr", "it", "pt", "pt-br", "pl", "tr", "cs", "sv", "ca", "ro", "hu", "fi", "nb", "da", "fr-be", "fr-ch", "id", "ms", "sw", "vi", "vi-vn-x-south"),
+    "LATIN": ("en", "en-us", "en-gb", "es", "de", "nl", "fr", "it", "pt", "pt-br", "pl", "tr", "cs", "sv", "ca", "ro", "hu", "fi", "nb", "da", "fr-be", "fr-ch", "id", "ms", "sw", "vi", "vi-vn-x-south", "tl"),
 }
 _LANG_SCRIPT = {lang: script for script, langs in _SCRIPT.items() for lang in langs}
 # Scripts read as the language's own besides the main one.

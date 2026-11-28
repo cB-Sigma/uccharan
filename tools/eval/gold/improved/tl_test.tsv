@@ -1,0 +1,48 @@
+# Tagalog (Filipino, Manila standard): improved-mode gold set, test split.
+# Written by hand before any work on the language was measured on it; the
+# dev/test split was fixed when the file was written. Test rows are scored
+# once per change of the language and never used to adjust rules.
+# Sources (standard descriptions; no phonemizer):
+#   Schachter and Otanes (1972), Tagalog Reference Grammar, ch. 1; Wikipedia,
+#   "Tagalog phonology" and "Help:IPA/Tagalog"; Komisyon sa Wikang Filipino,
+#   Ortograpiyang Pambansa (2013), on the accent marks (pahilís, paiwà,
+#   pakupyâ) that write stress and the final glottal stop.
+# Notation: vowels a ɛ i o u; r is ɾ; ng is ŋ; ts is tʃ, dy dʒ; the glottal
+# stop ʔ is written word-finally where the accented spelling marks it (batà,
+# hindî), between two vowels (tao, kain) and after a hyphen (mag-aral), not
+# before a vowel at the start of a word.
+# check=ipa: segments must equal one expected form after notational
+# normalisation (stress marks, tie bars, non-syllabic and syllabic marks
+# removed); the primary stress must fall on the same vowel. Alternatives are
+# separated by |.
+# id	word	expected
+tl-t01	wala	waˈlaʔ
+tl-t02	siya	siˈja
+tl-t03	lima	liˈma
+tl-t04	aklat	akˈlat
+tl-t05	dyip	ˈdʒip
+tl-t06	Quezon	ˈkɛson
+tl-t07	gabi	ɡaˈbi
+tl-t08	lalaki	laˈlaki
+tl-t09	kailangan	kaʔiˈlaŋan
+tl-t10	bakit	ˈbakit
+tl-t11	wika	wiˈkaʔ
+tl-t12	puso	ˈpuso
+tl-t13	trabaho	tɾaˈbaho
+tl-t14	ninyo	ninˈjo
+tl-t15	maraming	maˈɾamiŋ
+tl-t16	tanghali	taŋˈhaliʔ
+tl-t17	pagkain	paɡˈkaʔin
+tl-t18	bigas	biˈɡas
+tl-t19	mahal	maˈhal
+tl-t20	ganoon	ɡanoˈʔon
+tl-t21	pag-asa	paɡˈʔasa
+tl-t22	baboy	ˈbaboj
+tl-t23	bayan	ˈbajan
+tl-t24	Hulyo	ˈhuljo
+tl-t25	litrato	liˈtɾato
+tl-t26	bata	ˈbataʔ
+tl-t27	kain	ˈkaʔin
+tl-t28	opo	ˈopo
+tl-t29	mga	maˈŋa
+tl-t30	labindalawa	labindalaˈwa

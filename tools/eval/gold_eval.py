@@ -64,6 +64,7 @@ IMPROVED = [
     ("ms", "Malay"),
     ("sw", "Swahili"),
     ("vi", "Vietnamese"),
+    ("tl", "Tagalog"),
 ]
 SYSTEMS = ["reference", "uccharan-compatible", "uccharan-default", "uccharan-improved", "uccharan-improved+wikipron"]
 PACKS = ROOT / "data" / "packs"
@@ -95,6 +96,8 @@ class Systems:
 
     def run(self, system: str, lang: str, texts: list[str], hinglish: bool = False) -> list[str]:
         if system == "reference":
+            if lang not in VOICES:  # espeak-ng has no voice for the language (Tagalog)
+                return ["" for _ in texts]
             return [" ".join(re.sub(r"\([a-z-]+\)", "", self.oracle.phonemize(t, VOICES[lang])).split()) for t in texts]
         if system == "uccharan-compatible":
             return run_uccharan(texts, lang, normalize="espeak", binary=self.binary)

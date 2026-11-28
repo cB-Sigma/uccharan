@@ -216,3 +216,13 @@ test("Ukrainian: both modes and the normaliser", async () => {
   assert.equal(await uccharan.phonemize("молоко", { lang: "ukrainian", improved: true }), "mɔlɔkˈɔ");
   assert.equal((await uccharan.normalize("21 ₴", { lang: "uk" })).text, "двадцять одна гривня");
 });
+
+test("Tagalog: stress list, glottal stop, linker, Spanish-derived money and time", async () => {
+  assert.ok(uccharan.LANGUAGES.includes("tl"));
+  assert.equal(await uccharan.phonemize("hindi", { lang: "tl" }), "hindˈiʔ");
+  assert.equal(await uccharan.phonemize("mag-aral", { lang: "filipino", improved: true }), "maɡʔˈaɾal");
+  assert.equal((await uccharan.normalize("May 3 aso.", { lang: "tl" })).text, "May tatlong aso.");
+  assert.equal((await uccharan.normalize("₱50", { lang: "tl" })).text, "singkuwenta pesos");
+  assert.equal((await uccharan.normalize("3:30", { lang: "tl" })).text, "alas tres y medya");
+});
+

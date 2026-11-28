@@ -14,8 +14,8 @@ espeak-ng version. Install that espeak-ng yourself and pin the version in your n
 A language espeak-ng has no voice for is usually read in compatible mode with the voice of a related
 language (Sanskrit, Dogri and Bodo with the Hindi voice). Where espeak-ng cannot read the script at
 all (Santali in Ol Chiki, Manipuri in Meetei Mayek: it says the code point of each letter), or has no
-voice and no related voice that writes the language's letters (Kashmiri), there is nothing to be compatible
-with: list the language in `Lang::no_reference` (`crates/uccharan/src/lib.rs`), so that both modes
+voice and no related voice that writes the language's letters (Kashmiri), or no voice of the language that an open voice was trained on (Tagalog), there is
+nothing to be compatible with: list the language in `Lang::no_reference` (`crates/uccharan/src/lib.rs`), so that both modes
 give the language file's reading, leave it out of `VOICES` (the speed tool then times uccharan
 alone), and check the reading on a hand-written gold set.
 
@@ -135,6 +135,9 @@ respell-prefixes = di ke ber ; [respell] words are also found after these prefix
 respell-suffixes = nya kan  ; … and before these suffixes (Indonesian mejanya)
 suffix = mente mˈente       ; a suffix read apart from its stem
 elision = yes               ; l', qu', … are read with the next word
+hyphen-glottal = yes        ; a hyphen between a consonant and a vowel joins the parts
+                            ; into one word and is a glottal stop for the letter rules
+                            ; (Tagalog mag-aral)
 spell-vowels = aeiouyáéíóúůýě   ; a word without one of these letters is spelled out
 spell-close-e = no
 sandhi-block = h            ; no clause rule reaches into a word that starts with one of these

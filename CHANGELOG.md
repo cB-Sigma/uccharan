@@ -30,6 +30,24 @@ All notable changes are listed here. The format follows
   tag; `Data::section`; evaluation sets `tools/eval/data/cmn_*.tsv`, `tools/eval/zh_gold.py`;
   `tools/zh_lexicon.py` and `lexgen` build the pack. Not yet: a polyphone model, CC-CEDICT readings
   (share-alike, would be a separate pack), Kokoro's Chinese phonemes.
+- **Tagalog (Filipino)** (`tl`, also `tgl`, `fil`, `tl-ph`, `fil-ph`, `tagalog`, `filipino`).
+  espeak-ng 1.51 has no Tagalog voice and no open voice reads espeak-ng phonemes for Tagalog, so
+  both modes give uccharan's reading (`crates/uccharan/lang/tl.lang`, written from Schachter and
+  Otanes 1972, the Komisyon sa Wikang Filipino's Ortograpiyang Pambansa and Wikipedia's Tagalog
+  phonology pages): five vowels, ng as ŋ, r as ɾ, the dictionary accent marks for stress and the
+  final glottal stop (á, à, â), a list written for uccharan of about 290 frequent words whose
+  stress is final or that end in a glottal stop (penult stress otherwise), the glottal stop of
+  two vowels (tao, kain) and of a hyphen after a consonant (mag-aral; new language-file option
+  `hyphen-glottal`), ng and mga, the contractions 'y and 't, names in Spanish spelling (Jose,
+  Quezon) and English words in Taglish text read by American English when the English lexicon
+  knows them and their spelling is not Tagalog. Numbers (`crates/uccharan/src/tl.rs`): Tagalog
+  numbers with the linker before a counted word (*3 aso* tatlong aso), ordinals with ika-,
+  percentages, decimals, years and month/day/year dates in Tagalog; amounts of money (₱, P, PHP)
+  below a thousand and clock times in the Spanish-derived numbers most Filipinos use for them
+  (*₱50* singkuwenta pesos, *3:30* alas tres y medya, *14:00* alas dos ng hapon). Hand-written
+  gold sets: improved-mode words 30/30 (dev) and 28/30 (test); normalise-only rows 39/39. 12 µs
+  per sentence at the median on one thread. Python, WebAssembly, C and the demo take the new tag;
+  evaluation sets `tools/eval/data/tl_*.tsv`.
 - **Korean** (`ko`, also `ko-kr`, `kor`, `korean`; Hangul; espeak-ng voice `ko`, which the Piper
   voice `ko_KR-kss-medium` and Kitten TTS 2 Mini's Korean voices read). Its own front end,
   `crates/uccharan/src/ko.rs`. Compatible mode reproduces the reference as measured by running

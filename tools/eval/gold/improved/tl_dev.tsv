@@ -1,0 +1,48 @@
+# Tagalog (Filipino, Manila standard): improved-mode gold set, dev split.
+# Written by hand before any work on the language was measured on it; the
+# dev/test split was fixed when the file was written. Test rows are scored
+# once per change of the language and never used to adjust rules.
+# Sources (standard descriptions; no phonemizer):
+#   Schachter and Otanes (1972), Tagalog Reference Grammar, ch. 1; Wikipedia,
+#   "Tagalog phonology" and "Help:IPA/Tagalog"; Komisyon sa Wikang Filipino,
+#   Ortograpiyang Pambansa (2013), on the accent marks (pahilís, paiwà,
+#   pakupyâ) that write stress and the final glottal stop.
+# Notation: vowels a ɛ i o u; r is ɾ; ng is ŋ; ts is tʃ, dy dʒ; the glottal
+# stop ʔ is written word-finally where the accented spelling marks it (batà,
+# hindî), between two vowels (tao, kain) and after a hyphen (mag-aral), not
+# before a vowel at the start of a word.
+# check=ipa: segments must equal one expected form after notational
+# normalisation (stress marks, tie bars, non-syllabic and syllabic marks
+# removed); the primary stress must fall on the same vowel. Alternatives are
+# separated by |.
+# id	word	expected
+tl-d01	salamat	saˈlamat
+tl-d02	bahay	ˈbahaj
+tl-d03	hindi	hinˈdiʔ
+tl-d04	ako	aˈko
+tl-d05	ngayon	ŋaˈjon
+tl-d06	maganda	maɡanˈda
+tl-d07	tubig	ˈtubiɡ
+tl-d08	tao	ˈtaʔo
+tl-d09	doon	doˈʔon
+tl-d10	mag-aral	maɡˈʔaɾal
+tl-d11	kumain	kuˈmaʔin
+tl-d12	tatlo	tatˈlo
+tl-d13	sampu	samˈpuʔ
+tl-d14	kotse	ˈkotʃɛ
+tl-d15	tsinelas	tʃiˈnɛlas
+tl-d16	Jose	hoˈsɛ
+tl-d17	paaralan	paʔaɾaˈlan
+tl-d18	araw	ˈaɾaw
+tl-d19	babae	baˈbaʔɛ
+tl-d20	paano	paˈʔano
+tl-d21	bansa	banˈsaʔ
+tl-d22	talaga	talaˈɡa
+tl-d23	pamilya	paˈmilja
+tl-d24	Pilipinas	piliˈpinas
+tl-d25	umaga	uˈmaɡa
+tl-d26	masaya	masaˈja
+tl-d27	oo	oˈʔo
+tl-d28	nag-iisa	naɡʔiˈʔisa
+tl-d29	Maynila	majˈnila
+tl-d30	kuwento	kuˈwɛnto
