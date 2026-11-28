@@ -151,6 +151,8 @@ LANGS: dict[str, tuple[str, str, str]] = {
     "ko": ("kor", "ko", r"[가-힣]"),
     # Mandarin in Han characters (simplified and traditional; CJK Unified Ideographs).
     "cmn": ("cmn", "zh", r"[\u4e00-\u9fff]"),
+    # Cantonese in Han characters (mostly traditional).
+    "yue": ("yue", "zh-yue", r"[\u4e00-\u9fff]"),
     # Tagalog (Filipino): Latin letters, ñ and the accent marks of the
     # dictionary spelling.
     "tl": ("tgl", "tl", r"[a-zñáéíóúàèìòùâêîôû]"),

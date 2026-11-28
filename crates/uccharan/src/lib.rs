@@ -238,6 +238,9 @@ languages! {
     /// Mandarin Chinese in simplified or traditional characters (espeak
     /// voice `cmn`); its tables are the `cmn` pack.
     Cmn "cmn" ["zh", "zh-cn", "zh-hans", "zh-sg", "zh-tw", "zh-hant", "zho", "chi", "cmn-hans", "cmn-hant", "mandarin", "chinese"] Han, None;
+    /// Cantonese (Hong Kong) in traditional or simplified characters
+    /// (espeak voice `yue`); its tables are the `yue` pack.
+    Yue "yue" ["yue-hk", "zh-hk", "zh-yue", "yue-hant", "yue-hans", "zh-mo", "cantonese"] Han, None;
     /// Tagalog (Filipino). espeak-ng has no voice for it: both modes give
     /// the language file's reading.
     Tl "tl" ["tgl", "fil", "tl-ph", "fil-ph", "tagalog", "filipino"] Latin, Some(include_str!("../lang/tl.lang"));
@@ -931,11 +934,11 @@ impl Phonemizer {
         };
         // Persian: Arabic letter forms as Persian ones; compatible mode says
         // the punctuation written straight before a letter, as the reference.
-        // Mandarin: numbers in characters, Chinese punctuation as clause
+        // Mandarin and Cantonese: numbers in characters, Chinese punctuation as clause
         // signs, words of other scripts set apart.
         let owned_mandarin;
-        let text = if opt.lang == Lang::Cmn {
-            owned_mandarin = zh::prepare(text, compat, opt.normalize);
+        let text = if matches!(opt.lang, Lang::Cmn | Lang::Yue) {
+            owned_mandarin = zh::prepare(text, compat, opt.normalize, opt.lang == Lang::Yue);
             owned_mandarin.as_str()
         } else {
             text
@@ -1084,7 +1087,7 @@ impl Phonemizer {
                     skip -= 1;
                     continue;
                 }
-                if opt.lang == Lang::Cmn {
+                if matches!(opt.lang, Lang::Cmn | Lang::Yue) {
                     if chunk.text.chars().any(zh::is_han) {
                         // A number word of the reference voice is marked
                         // by zh::prepare.
@@ -1515,10 +1518,10 @@ impl Phonemizer {
             match lang {
                 Lang::Hi => out.extend(hi.span(span, last, compat)),
                 Lang::Ar => out.extend(ar::span(span, last, compat, lang)),
-                Lang::Cmn => {
-                    self.want(Lang::Cmn, false);
-                    let d = self.data[Lang::Cmn.index()].get();
-                    out.extend(zh::span(span, last, compat, d));
+                Lang::Cmn | Lang::Yue => {
+                    self.want(lang, false);
+                    let d = self.data[lang.index()].get();
+                    out.extend(zh::span(span, last, compat, d, lang));
                 }
                 Lang::He => out.extend(he::span(
                     span,

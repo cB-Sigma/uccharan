@@ -1,0 +1,237 @@
+{
+ "language": "yue",
+ "reference": "espeak-ng 1.52.0 voice yue (library API)",
+ "set": "heldout",
+ "sentence_level": {
+  "sentences": 2000,
+  "reference_symbols": 660783,
+  "per": 0.002613566026971033,
+  "per_without_stress": 0.0025855971592713416,
+  "exact_sentence": 0.8865,
+  "exact_sentence_without_stress": 0.89,
+  "piper_shape_per": 0.012760779802007632,
+  "piper_shape_exact_sentence": 0.2655,
+  "word_count_mismatch_sentences": 2000,
+  "errors_by_class": {
+   "vowel": {
+    "count": 789,
+    "share": 0.4568616097278518,
+    "per_contribution": 0.001194037982212012
+   },
+   "consonant": {
+    "count": 328,
+    "share": 0.1899247249565721,
+    "per_contribution": 0.0004963808088283143
+   },
+   "stress": {
+    "count": 293,
+    "share": 0.1696583671105964,
+    "per_contribution": 0.0004434133444716344
+   },
+   "word-boundary": {
+    "count": 132,
+    "share": 0.07643312101910828,
+    "per_contribution": 0.00019976300843090698
+   },
+   "other": {
+    "count": 124,
+    "share": 0.07180081065431385,
+    "per_contribution": 0.00018765615943509443
+   },
+   "length": {
+    "count": 61,
+    "share": 0.03532136653155762,
+    "per_contribution": 9.231472359307065e-05
+   }
+  },
+  "top_confusions": [
+   {
+    "edit": "a→æ",
+    "count": 275
+   },
+   {
+    "edit": " →∅",
+    "count": 83
+   },
+   {
+    "edit": "ˈ→∅",
+    "count": 82
+   },
+   {
+    "edit": "∅→ˈ",
+    "count": 67
+   },
+   {
+    "edit": "ˈ→ˌ",
+    "count": 59
+   },
+   {
+    "edit": "ə→ɐ",
+    "count": 54
+   },
+   {
+    "edit": "∅→ ",
+    "count": 49
+   },
+   {
+    "edit": "ɪ→∅",
+    "count": 38
+   },
+   {
+    "edit": "∅→a",
+    "count": 36
+   },
+   {
+    "edit": "i→ɪ",
+    "count": 33
+   },
+   {
+    "edit": "∅→i",
+    "count": 32
+   },
+   {
+    "edit": "ː→∅",
+    "count": 31
+   },
+   {
+    "edit": "a→∅",
+    "count": 31
+   },
+   {
+    "edit": "∅→ː",
+    "count": 30
+   },
+   {
+    "edit": "ˌ→∅",
+    "count": 28
+   },
+   {
+    "edit": "t→∅",
+    "count": 27
+   },
+   {
+    "edit": "l→∅",
+    "count": 25
+   },
+   {
+    "edit": "ə→∅",
+    "count": 25
+   },
+   {
+    "edit": "k→∅",
+    "count": 23
+   },
+   {
+    "edit": "e→∅",
+    "count": 20
+   },
+   {
+    "edit": "ɛ→∅",
+    "count": 20
+   },
+   {
+    "edit": "ˌ→ˈ",
+    "count": 18
+   },
+   {
+    "edit": "e→a",
+    "count": 18
+   },
+   {
+    "edit": "j→∅",
+    "count": 17
+   },
+   {
+    "edit": "i→∅",
+    "count": 17
+   }
+  ],
+  "word_error_by_class": {},
+  "by_subset": {
+   "with-digits": {
+    "sentences": 229,
+    "per": 0.006614451701156904,
+    "exact_sentence": 0.7161572052401747
+   },
+   "no-digits": {
+    "sentences": 1771,
+    "per": 0.0017267708645316827,
+    "exact_sentence": 0.9085262563523433
+   }
+  },
+  "examples_of_disagreement": [
+   {
+    "id": "12965865",
+    "text": "喺個 vate 好心噉 / 講咗呢啲說話之後，佢就下令帶去船上 / 好多金同雕刻象牙嘅禮物， / 留低我哋嘅地窖充滿咗 / 精緻嘅銀器同青銅花瓶 / 嚟自多多納； 部分批仲係部分 / 用三重絲織成，金色鏈甲 / 同埋一個頭盔，上面裝飾住一個顯眼嘅 / 同冠冕嘅頂部 – 吡咯式安全帶。",
+    "reference": "hˈai2 ɡˈoɜ vˈeɪt hˈou2 sˈa1m ɡˈa2m slˈaʃ ɡˈonɡ2 zˈo2 nˈe1 dˈi1 sˈyuɜt wˈaa6 zˈi1 hˈau6 kˈeoi5 zˈau6 hˈaa6 lˈinɡ6 dˈaaiɜ hˈeoiɜ syu4nsˈoenɡ6 slˈaʃ hˈou2 dˈo1 ɡˈa1m tˈunɡ4 dˈiu1 hˈa1k zˈoenɡ6 ŋˈaa4 ɡˈeɜ lˈai5 mˈa6t slˈaʃ lˈau4 dˈai1 ŋˈo5 dˈei2 ɡˈeɜ dˈei6 ɡˈaauɜ cˈunɡ1 mˈu5n zˈo2 slˈaʃ zˈinɡ1 zˈiɜ ɡˈeɜ ŋˈa4n hˈeiɜ tˈunɡ4 cˈinɡ1 tˈunɡ4 fˈaa1 pˈinɡ4 slˈaʃ lˈai4 zˈi6 dˈo1 dˈo1 nˈaa6p bou6fˈa6n pˈai1 zˈunɡ6 hˈai6 bou6fˈa6n slˈaʃ jˈunɡ6 saa1mcˈunɡ4 sˈi1 zˈi1k sˈinɡ4 ɡˈa1m sˈi1k lˈi2n ɡˈaaɜp slˈaʃ tˈunɡ4 mˈaai4 jˈa1t ɡˈoɜ tˈau4 kwˈai1 soenɡ6mˈi6n zˈonɡ1 sˈi1k zˈyu6 jˈa1t ɡˈoɜ hˈi2n ŋˈaa5n ɡˈeɜ slˈaʃ tˈunɡ4 ɡˈu1n mˈi5n ɡˈeɜ dˈinɡ2 bˈou6 bˈei1 ɡˈaaɜk sˈi1k ŋˈo1n cˈyu4n dˈaaiɜ",
+    "uccharan": "hˈai2 ɡˈoɜ vˈeɪt hˈou2 sˈa1m ɡˈa2m slˈæʃ ɡˈonɡ2 zˈo2 nˈe1 dˈi1 sˈyuɜt wˈaa6 zˈi1 hˈau6 kˈeoi5 zˈau6 hˈaa6 lˈinɡ6 dˈaaiɜ hˈeoiɜ syu4nsˈoenɡ6 slˈæʃ hˈou2 dˈo1 ɡˈa1m tˈunɡ4 dˈiu1 hˈa1k zˈoenɡ6 ŋˈaa4 ɡˈeɜ lˈai5 mˈa6t slˈæʃ lˈau4 dˈai1 ŋˈo5 dˈei2 ɡˈeɜ dˈei6 ɡˈaauɜ cˈunɡ1 mˈu5n zˈo2 slˈæʃ zˈinɡ1 zˈiɜ ɡˈeɜ ŋˈa4n hˈeiɜ tˈunɡ4 cˈinɡ1 tˈunɡ4 fˈaa1 pˈinɡ4 slˈæʃ lˈai4 zˈi6 dˈo1 dˈo1 nˈaa6p bou6fˈa6n pˈai1 zˈunɡ6 hˈai6 bou6fˈa6n slˈæʃ jˈunɡ6 saa1mcˈunɡ4 sˈi1 zˈi1k sˈinɡ4 ɡˈa1m sˈi1k lˈi2n ɡˈaaɜp slˈæʃ tˈunɡ4 mˈaai4 jˈa1t ɡˈoɜ tˈau4 kwˈai1 soenɡ6mˈi6n zˈonɡ1 sˈi1k zˈyu6 jˈa1t ɡˈoɜ hˈi2n ŋˈaa5n ɡˈeɜ slˈæʃ tˈunɡ4 ɡˈu1n mˈi5n ɡˈeɜ dˈinɡ2 bˈou6 bˈei1 ɡˈaaɜk sˈi1k ŋˈo1n cˈyu4n dˈaaiɜ"
+   },
+   {
+    "id": "12961045",
+    "text": "然後金星講咗句； 然後個仔： / 「我冇見過任何人，你啲姊妹都冇 / 我甚至聽到，哦 ... 我會點叫你？ / 少女？ 你嘅面孔冇乜嘢 / 簡單嘅凡人，亦冇人類嘅音色 / 有你把聲，哦女神 – 因為神聖 / 你一定係。 你會唔會唔係阿波羅嘅妹妹， / 定係你係由仙女嘅血所生？」",
+    "reference": "jˈi4n hˈau6 ɡˈa1m sˈinɡ1 ɡˈonɡ2 zˈo2 ɡˈeoiɜ jˈi4n hˈau6 ɡˈoɜ zˈai2 slˈaʃ ŋˈo5 mˈou5 ɡˈiɜn ɡwˈoɜ jˈa6m hˈo4 jˈa4n nˈei5 dˈi1 zˈi2 mˈui6 dˈou1 mˈou5 slˈaʃ ŋˈo5 sˈa6m zˈiɜ tˈinɡɜ dˈouɜ ŋˈo4 ŋˈo5 wˈui2 dˈi2m ɡˈiuɜ nˈei5 slˈaʃ siuɜnˈeoi5 nˈei5 ɡˈeɜ mˈi6n hˈunɡ2 mˈou5 mˈa1t jˈe5 slˈaʃ ɡˈaa2n dˈaa1n ɡˈeɜ fˈaa4n jˈa4n jˈi6k mˈou5 jˈa4n lˈeoi6 ɡˈeɜ jˈa1m sˈi1k slˈaʃ jˈau5 nˈei5 bˈaa2 sˈenɡ7 ŋˈo4 nˈeoi5 sˈa4n ja1nwˈai6 sˈa4n sˈinɡɜ slˈaʃ nˈei5 jˈa1t dˈinɡ6 hˈai6 nei5wˈui6 ˈnɡ4 wˈui2 ˈnɡ4 hˈai6 ˈaaɜ bˈo1 lˈo4 ɡˈeɜ mˈui6 mˈui6 slˈaʃ dˈinɡ6 hˈai6 nˈei5 hˈai6 jˈau4 si1nnˈeoi2 ɡˈeɜ hˈyuɜt sˈo2 sˈaanɡ7",
+    "uccharan": "jˈi4n hˈau6 ɡˈa1m sˈinɡ1 ɡˈonɡ2 zˈo2 ɡˈeoiɜ jˈi4n hˈau6 ɡˈoɜ zˈai2 slˈæʃ ŋˈo5 mˈou5 ɡˈiɜn ɡwˈoɜ jˈa6m hˈo4 jˈa4n nˈei5 dˈi1 zˈi2 mˈui6 dˈou1 mˈou5 slˈæʃ ŋˈo5 sˈa6m zˈiɜ tˈinɡɜ dˈouɜ ŋˈo4 ŋˈo5 wˈui2 dˈi2m ɡˈiuɜ nˈei5 slˈæʃ siuɜnˈeoi5 nˈei5 ɡˈeɜ mˈi6n hˈunɡ2 mˈou5 mˈa1t jˈe5 slˈæʃ ɡˈaa2n dˈaa1n ɡˈeɜ fˈaa4n jˈa4n jˈi6k mˈou5 jˈa4n lˈeoi6 ɡˈeɜ jˈa1m sˈi1k slˈæʃ jˈau5 nˈei5 bˈaa2 sˈenɡ7 ŋˈo4 nˈeoi5 sˈa4n ja1nwˈai6 sˈa4n sˈinɡɜ slˈæʃ nˈei5 jˈa1t dˈinɡ6 hˈai6 nei5wˈui6 ˈnɡ4 wˈui2 ˈnɡ4 hˈai6 ˈaaɜ bˈo1 lˈo4 ɡˈeɜ mˈui6 mˈui6 slˈæʃ dˈinɡ6 hˈai6 nˈei5 hˈai6 jˈau4 si1nnˈeoi2 ɡˈeɜ hˈyuɜt sˈo2 sˈaanɡ7"
+   },
+   {
+    "id": "12961520",
+    "text": "呢個令佢哋更加興奮。 好似貪婪嘅 / 狼，佢哋因為難以忍受嘅飢餓而盲目， / 喺夜霧入面，獵殺佢哋嘅獵物， / 留低佢哋嘅幼崽，餓喺佢哋嘅喉嚨， / 喺佢哋嘅巢穴等待； 所以我哋破咗 / 喺敵人嘅箭之間，肯定 / 向死亡方向前進，穿越 / 整個特洛伊中心，喺陰影下 / 包圍住夜晚嘅翼。",
+    "reference": "nˈe1 ɡˈoɜ lˈinɡ6 kˈeoi5 dˈei2 ɡˈanɡɜ ɡˈaa1 hˈinɡ1 fˈa5n hˈou2 cˈi5 tˈaa1m lˈaa4m ɡˈeɜ slˈaʃ lˈonɡ4 kˈeoi5 dˈei2 ja1nwˈai6 nˈaa4n jˈi5 jˈa2n sˈau6 ɡˈeɜ ɡˈei1 ŋˈo6 jˈi4 mˈaanɡ4 mˈu6k slˈaʃ hˈai2 jˈe6 mˈou6 jˈa6p mˈi6n lˈi6p sˈaaɜt kˈeoi5 dˈei2 ɡˈeɜ lˈi6p mˈa6t slˈaʃ lˈau4 dˈai1 kˈeoi5 dˈei2 ɡˈeɜ jˈauɜ zˈoi2 ŋˈo6 hˈai2 kˈeoi5 dˈei2 ɡˈeɜ hˈau4 lˈunɡ4 slˈaʃ hˈai2 kˈeoi5 dˈei2 ɡˈeɜ cˈaau4 jˈyu6t dˈanɡ2 dˈoi6 sˈo2 jˈi5 ŋˈo5 dˈei2 pˈoɜ zˈo2 slˈaʃ hˈai2 dˈi6k jˈa4n ɡˈeɜ zˈiɜn zˈi1 ɡˈaa1n hˈanɡ2 dˈinɡ6 slˈaʃ hˈoenɡɜ sˈei2 mˈonɡ4 fˈonɡ1 hˈoenɡɜ cˈi4n zˈeoɜn cˈyu1n jˈyu6t slˈaʃ zˈinɡ2 ɡˈoɜ dˈa6k lˈo6k jˈi1 zˈunɡ1 sˈa1m hˈai2 jˈa1m jˈinɡ2 hˈaa6 slˈaʃ bˈaau1 wˈai4 zˈyu6 jˈe6 mˈaa5n ɡˈeɜ jˈi6k",
+    "uccharan": "nˈe1 ɡˈoɜ lˈinɡ6 kˈeoi5 dˈei2 ɡˈanɡɜ ɡˈaa1 hˈinɡ1 fˈa5n hˈou2 cˈi5 tˈaa1m lˈaa4m ɡˈeɜ slˈæʃ lˈonɡ4 kˈeoi5 dˈei2 ja1nwˈai6 nˈaa4n jˈi5 jˈa2n sˈau6 ɡˈeɜ ɡˈei1 ŋˈo6 jˈi4 mˈaanɡ4 mˈu6k slˈæʃ hˈai2 jˈe6 mˈou6 jˈa6p mˈi6n lˈi6p sˈaaɜt kˈeoi5 dˈei2 ɡˈeɜ lˈi6p mˈa6t slˈæʃ lˈau4 dˈai1 kˈeoi5 dˈei2 ɡˈeɜ jˈauɜ zˈoi2 ŋˈo6 hˈai2 kˈeoi5 dˈei2 ɡˈeɜ hˈau4 lˈunɡ4 slˈæʃ hˈai2 kˈeoi5 dˈei2 ɡˈeɜ cˈaau4 jˈyu6t dˈanɡ2 dˈoi6 sˈo2 jˈi5 ŋˈo5 dˈei2 pˈoɜ zˈo2 slˈæʃ hˈai2 dˈi6k jˈa4n ɡˈeɜ zˈiɜn zˈi1 ɡˈaa1n hˈanɡ2 dˈinɡ6 slˈæʃ hˈoenɡɜ sˈei2 mˈonɡ4 fˈonɡ1 hˈoenɡɜ cˈi4n zˈeoɜn cˈyu1n jˈyu6t slˈæʃ zˈinɡ2 ɡˈoɜ dˈa6k lˈo6k jˈi1 zˈunɡ1 sˈa1m hˈai2 jˈa1m jˈinɡ2 hˈaa6 slˈæʃ bˈaau1 wˈai4 zˈyu6 jˈe6 mˈaa5n ɡˈeɜ jˈi6k"
+   },
+   {
+    "id": "13065787",
+    "text": "喺2023年6月30號，聯合國（ UN ）安理會一致批准咗第2690號決議（2023），基於呢個決議，維和特派團成員，通常稱為英文縮寫 MINUSMA ，將會開始撤出馬里國嘅領土。",
+    "reference": "hˈai2 jˌi6 ci1n jˌi6sa6p sˈaa7m nˈi4n lˈu6k jˈyu6t saa7msˈa6p hˈou6 lˈyu4n hˈa6p ɡwˈoɜk jˈuː ˈɛn ŋˈo1n lei5wˈui6 jˈa1t zˈiɜ pˈai1 zˈeo2n zˈo2 dˈai6 jˌi6 ci1n lˌu6k baaɜk ɡau2sˈa6p hˈou6 kˈyuɜt jˈi5 jˌi6 ci1n jˌi6sa6p sˈaa7m ɡˈei1 jˈyu1 nˈe1 ɡˈoɜ kˈyuɜt jˈi5 wˈai4 wˈo4 dˈa6k pˈaaiɜ tˈyu4n sˈinɡ4 jˈyu4n tˈunɡ1 sˈoenɡ4 cˈinɡ1 wˈai4 jˈinɡ1 mˈa4n sˈu1k sˈe2 mˈɪnʌsmə zoenɡ1wˈuiɜ hˈoi1 cˈi2 cˈiɜt cˈeo1t maa5lˈeoi5 ɡwˈoɜk ɡˈeɜ lˈinɡ5 tˈou2",
+    "uccharan": "hˈai2 jˌi6 ci1n jˌi6sa6p sˈaa7m nˈi4n lˈu6k jˈyu6t saa7msˈa6p hˈou6 lˈyu4n hˈa6p ɡwˈoɜk jˌuːˈɛn ŋˈo1n lei5wˈui6 jˈa1t zˈiɜ pˈai1 zˈeo2n zˈo2 dˈai6 jˌi6 ci1n lˌu6k baaɜk ɡau2sˈa6p hˈou6 kˈyuɜt jˈi5 jˌi6 ci1n jˌi6sa6p sˈaa7m ɡˈei1 jˈyu1 nˈe1 ɡˈoɜ kˈyuɜt jˈi5 wˈai4 wˈo4 dˈa6k pˈaaiɜ tˈyu4n sˈinɡ4 jˈyu4n tˈunɡ1 sˈoenɡ4 cˈinɡ1 wˈai4 jˈinɡ1 mˈa4n sˈu1k sˈe2 mˈaɪnəsmɐ zoenɡ1wˈuiɜ hˈoi1 cˈi2 cˈiɜt cˈeo1t maa5lˈeoi5 ɡwˈoɜk ɡˈeɜ lˈinɡ5 tˈou2"
+   },
+   {
+    "id": "12941367",
+    "text": "我唔知當時有咩唔好彩令我 / 震驚同失去晒所有理解， / 因為跑步嘅時候我會搵窄街， / 偏離返主要街道， / 可憐嘅我，我老婆克雷薩， / 消失咗：我從來都唔知係咪因為致命事件、因為疲勞、 / 或者因為途中迷路而被拘留。",
+    "reference": "ŋˈo5 ˈnɡ4 zˈi1 dˈonɡ1 sˈi4 jˈau5 mˈe1 ˈnɡ4 hˈou2 cˈoi2 lˈinɡ6 ŋˈo5 slˈaʃ zˈaɜn ɡˈinɡ1 tˈunɡ4 sˈa1t hˈeoiɜ sˈaaiɜ sˈo2 jˈau5 lˈei5 ɡˈaai2 slˈaʃ ja1nwˈai6 pˈaau2 bˈou6 ɡˈeɜ sˈi4 hˈau6 ŋˈo5 wˈui2 wˈa2n zˈaaɜk ɡˈaai1 slˈaʃ pˈi1n lˈei4 fˈaa2n zˈyu2 jˈiuɜ ɡˈaai1 dˈou6 slˈaʃ hˈo2 lˈi4n ɡˈeɜ ŋˈo5 ŋˈo5 lˈou5 pˈo4 hˈa1k lˈeoi4 sˈaaɜt slˈaʃ sˈiu1 sˈa1t zˈo2 ŋˈo5 cˈunɡ4 lˈoi4 dˈou1 ˈnɡ4 zˈi1 hˈai6 mˈi1 ja1nwˈai6 zˈiɜ mˈinɡ6 sˈi6 ɡˈi6n ja1nwˈai6 pˈei4 lˈou4 slˈaʃ wˈaa6k zˈe2 ja1nwˈai6 tˈou4 zˈunɡ1 mˈai4 lˈou6 jˈi4 bˈei6 kˈeoi1 lˈau4",
+    "uccharan": "ŋˈo5 ˈnɡ4 zˈi1 dˈonɡ1 sˈi4 jˈau5 mˈe1 ˈnɡ4 hˈou2 cˈoi2 lˈinɡ6 ŋˈo5 slˈæʃ zˈaɜn ɡˈinɡ1 tˈunɡ4 sˈa1t hˈeoiɜ sˈaaiɜ sˈo2 jˈau5 lˈei5 ɡˈaai2 slˈæʃ ja1nwˈai6 pˈaau2 bˈou6 ɡˈeɜ sˈi4 hˈau6 ŋˈo5 wˈui2 wˈa2n zˈaaɜk ɡˈaai1 slˈæʃ pˈi1n lˈei4 fˈaa2n zˈyu2 jˈiuɜ ɡˈaai1 dˈou6 slˈæʃ hˈo2 lˈi4n ɡˈeɜ ŋˈo5 ŋˈo5 lˈou5 pˈo4 hˈa1k lˈeoi4 sˈaaɜt slˈæʃ sˈiu1 sˈa1t zˈo2 ŋˈo5 cˈunɡ4 lˈoi4 dˈou1 ˈnɡ4 zˈi1 hˈai6 mˈi1 ja1nwˈai6 zˈiɜ mˈinɡ6 sˈi6 ɡˈi6n ja1nwˈai6 pˈei4 lˈou4 slˈæʃ wˈaa6k zˈe2 ja1nwˈai6 tˈou4 zˈunɡ1 mˈai4 lˈou6 jˈi4 bˈei6 kˈeoi1 lˈau4"
+   },
+   {
+    "id": "12073468",
+    "text": "下個月有新 iPhone 出，而家買好似笨咗啲。",
+    "reference": "hˈaa6 ɡˈoɜ jˈyu6t jˈau5 sˈa1n ˈaɪ fˈəʊn cˈeo1t jˈi4 ɡˈaa1 mˈaai5 hˈou2 cˈi5 bˈa6n zˈo2 dˈi1",
+    "uccharan": "hˈaa6 ɡˈoɜ jˈyu6t jˈau5 sˈa1n aɪ fˈəʊn cˈeo1t jˈi4 ɡˈaa1 mˈaai5 hˈou2 cˈi5 bˈa6n zˈo2 dˈi1"
+   },
+   {
+    "id": "13814368",
+    "text": "Hans而家真係有啲衰（不過有啲人可能會話係好彩），就係畀個精靈女王／仙后留意到，仲有少少愛上咗佢。但佢明知如果直接用最靚最有威力嘅樣出現，Hans 一定會畀閃到傻咗眼，之後同佢相處就唔自然晒。於是佢就變咗樣——好似希臘神話嘅 Hera 咁——變成一個好醜嘅乞丐婆。",
+    "reference": "hˈanz jˈi4 ɡˈaa1 zˈa1n hˈai6 jˈau5 dˈi1 sˈeoi1 bˈa1t ɡwˈoɜ jˈau5 dˈi1 jˈa4n hˈo2 nˈanɡ4 wˈui2 wˈaa6 hˈai6 hˈou2 cˈoi2 zˈau6 hˈai6 bˈei2 ɡˈoɜ zˈinɡ1 lˈinɡ4 nˈeoi5 wˈonɡ4 sˈi1n hˈau6 lˈau4 jˈiɜ dˈouɜ zˈunɡ6 jˈau5 sˈiu2 sˈiu2 ŋˈoiɜ sˈoenɡ5 zˈo2 kˈeoi5 dˈaa6n kˈeoi5 mˈinɡ4 zˈi1 jˈyu4 ɡwˈo2 zˈi6k zˈiɜp jˈunɡ6 zˈeoiɜ lˈenɡɜ zˈeoiɜ jˈau5 wˈai1 lˈi6k ɡˈeɜ jˈoenɡ6 cˈeo1t jˈi6n hˈanz jˌa1tdinɡ6wˈui6 bˈei2 sˈi2m dˈouɜ sˈo4 zˈo2 ŋˈaa5n zˈi1 hˈau6 tˈunɡ4 kˈeoi5 soenɡ1cˈyu2 zˈau6 ˈnɡ4 zˈi6 jˈi4n sˈaaiɜ jˈyu1 sˈi6 kˈeoi5 zˈau6 bˈiɜn zˈo2 jˈoenɡ6 hˈou2 cˈi5 hˈei1 lˈaa6p sa4nwˈaa2 ɡˈeɜ hˈiəɹə ɡˈaɜm bˈiɜn sˈinɡ4 jˈa1t ɡˈoɜ hˈou2 cˈau2 ɡˈeɜ hˈa1t kˈoiɜ pˈo4",
+    "uccharan": "hˈɑːns jˈi4 ɡˈaa1 zˈa1n hˈai6 jˈau5 dˈi1 sˈeoi1 bˈa1t ɡwˈoɜ jˈau5 dˈi1 jˈa4n hˈo2 nˈanɡ4 wˈui2 wˈaa6 hˈai6 hˈou2 cˈoi2 zˈau6 hˈai6 bˈei2 ɡˈoɜ zˈinɡ1 lˈinɡ4 nˈeoi5 wˈonɡ4 sˈi1n hˈau6 lˈau4 jˈiɜ dˈouɜ zˈunɡ6 jˈau5 sˈiu2 sˈiu2 ŋˈoiɜ sˈoenɡ5 zˈo2 kˈeoi5 dˈaa6n kˈeoi5 mˈinɡ4 zˈi1 jˈyu4 ɡwˈo2 zˈi6k zˈiɜp jˈunɡ6 zˈeoiɜ lˈenɡɜ zˈeoiɜ jˈau5 wˈai1 lˈi6k ɡˈeɜ jˈoenɡ6 cˈeo1t jˈi6n hˈɑːns jˌa1tdinɡ6wˈui6 bˈei2 sˈi2m dˈouɜ sˈo4 zˈo2 ŋˈaa5n zˈi1 hˈau6 tˈunɡ4 kˈeoi5 soenɡ1cˈyu2 zˈau6 ˈnɡ4 zˈi6 jˈi4n sˈaaiɜ jˈyu1 sˈi6 kˈeoi5 zˈau6 bˈiɜn zˈo2 jˈoenɡ6 hˈou2 cˈi5 hˈei1 lˈaa6p sa4nwˈaa2 ɡˈeɜ hˈiəɹɐ ɡˈaɜm bˈiɜn sˈinɡ4 jˈa1t ɡˈoɜ hˈou2 cˈau2 ɡˈeɜ hˈa1t kˈoiɜ pˈo4"
+   },
+   {
+    "id": "12970523",
+    "text": "噉樣得到嗰個意想不到嘅庇護， / 我哋首先為咗敬拜木星而淨化自己； 喺祭壇上燒 / 祭品同香之後，我哋就宣傳 / 喺阿克蒂姆河岸，以紀念阿波羅，即係 / 伊利亞克遊戲。 帶住裸露嘅身體搽油， / 好似喺特洛伊噉，去到爭端同戰鬥 / 年輕人嚟，為咗 / 留低咗咁多個希臘城市而歡呼， / 安全噉經過敵人嘅領土。",
+    "reference": "ɡˈa2m jˈoenɡ6 dˈa1k dˈouɜ ɡˈo2 ɡˈoɜ jˈiɜ sˈoenɡ2 bˈa1t dˈouɜ ɡˈeɜ bˈeiɜ wˈu6 slˈaʃ ŋˈo5 dˈei2 sˈau2 sˈi1n wai6zˈo2 ɡˈinɡɜ bˈaaiɜ mˈu6k sˈinɡ1 jˈi4 zˈinɡ6 fˈaaɜ zˈi6 ɡˈei2 hˈai2 zˈaiɜ tˈaa4n sˈoenɡ5 sˈiu1 slˈaʃ zˈaiɜ bˈa2n tˈunɡ4 hˈoenɡ1 zˈi1 hˈau6 ŋˈo5 dˈei2 zˈau6 sˈyu1n cˈyu4n slˈaʃ hˈai2 ˈaaɜ hˈa1k dˈaiɜ mˈou5 hˈo4 ŋˈo6n jˈi5 ɡˈei2 nˈi6m ˈaaɜ bˈo1 lˈo4 zˈi1k hˈai6 slˈaʃ jˈi1 lˈei6 ŋˈaaɜ hˈa1k jˈau4 hˈeiɜ dˈaaiɜ zˈyu6 lˈo2 lˈou6 ɡˈeɜ sˈa1n tˈai2 cˈaa4 jˈau4 slˈaʃ hˈou2 cˈi5 hˈai2 dˈa6k lˈo6k jˈi1 ɡˈa2m hˈeoiɜ dˈouɜ zˈanɡ1 dˈyu1n tˈunɡ4 zˈiɜn dˈauɜ slˈaʃ ni4nhˈenɡ1 jˈa4n lˈai4 wai6zˈo2 slˈaʃ lˈau4 dˈai1 zˈo2 ɡˈaɜm dˈo1 ɡˈoɜ hˈei1 lˈaa6p sˈinɡ4 sˈi5 jˈi4 fˈu1n fˈu1 slˈaʃ ŋˈo1n cˈyu4n ɡˈa2m ɡˈinɡ1 ɡwˈoɜ dˈi6k jˈa4n ɡˈeɜ lˈinɡ5 tˈou2",
+    "uccharan": "ɡˈa2m jˈoenɡ6 dˈa1k dˈouɜ ɡˈo2 ɡˈoɜ jˈiɜ sˈoenɡ2 bˈa1t dˈouɜ ɡˈeɜ bˈeiɜ wˈu6 slˈæʃ ŋˈo5 dˈei2 sˈau2 sˈi1n wai6zˈo2 ɡˈinɡɜ bˈaaiɜ mˈu6k sˈinɡ1 jˈi4 zˈinɡ6 fˈaaɜ zˈi6 ɡˈei2 hˈai2 zˈaiɜ tˈaa4n sˈoenɡ5 sˈiu1 slˈæʃ zˈaiɜ bˈa2n tˈunɡ4 hˈoenɡ1 zˈi1 hˈau6 ŋˈo5 dˈei2 zˈau6 sˈyu1n cˈyu4n slˈæʃ hˈai2 ˈaaɜ hˈa1k dˈaiɜ mˈou5 hˈo4 ŋˈo6n jˈi5 ɡˈei2 nˈi6m ˈaaɜ bˈo1 lˈo4 zˈi1k hˈai6 slˈæʃ jˈi1 lˈei6 ŋˈaaɜ hˈa1k jˈau4 hˈeiɜ dˈaaiɜ zˈyu6 lˈo2 lˈou6 ɡˈeɜ sˈa1n tˈai2 cˈaa4 jˈau4 slˈæʃ hˈou2 cˈi5 hˈai2 dˈa6k lˈo6k jˈi1 ɡˈa2m hˈeoiɜ dˈouɜ zˈanɡ1 dˈyu1n tˈunɡ4 zˈiɜn dˈauɜ slˈæʃ ni4nhˈenɡ1 jˈa4n lˈai4 wai6zˈo2 slˈæʃ lˈau4 dˈai1 zˈo2 ɡˈaɜm dˈo1 ɡˈoɜ hˈei1 lˈaa6p sˈinɡ4 sˈi5 jˈi4 fˈu1n fˈu1 slˈæʃ ŋˈo1n cˈyu4n ɡˈa2m ɡˈinɡ1 ɡwˈoɜ dˈi6k jˈa4n ɡˈeɜ lˈinɡ5 tˈou2"
+   },
+   {
+    "id": "12893904",
+    "text": "講男人嗰陣會用到「利」同「利亞」呢兩個字。 「ŝi」同「ŝia」呢兩個字係講女人嗰陣用嘅。 當我哋講緊一個唔知性別嘅人，或者講緊一個一般人，唔理性別，咁通常都係用「里」呢個字。 所以，「理」呢個字有兩個意思：「人」。",
+    "reference": "ɡˈonɡ2 naa4mjˈa2n ɡˈo2 zˈa6n wˈui2 jˈunɡ6 dˈouɜ lˈei6 tˈunɡ4 lˈei6 ŋˈaaɜ nˈe1 lˈoenɡ5 ɡˈoɜ zˈi6 sˈaɪ tˈunɡ4 zˈiə nˈe1 lˈoenɡ5 ɡˈoɜ zˈi6 hˈai6 ɡˈonɡ2 neoi5jˈa2n ɡˈo2 zˈa6n jˈunɡ6 ɡˈeɜ dˈonɡ1 ŋˈo5 dˈei2 ɡˈonɡ2 ɡˈa2n jˈa1t ɡˈoɜ ˈnɡ4 zˈi1 sˈinɡɜ bˈi6t ɡˈeɜ jˈa4n wˈaa6k zˈe2 ɡˈonɡ2 ɡˈa2n jˈa1t ɡˈoɜ jˈa1t bˈu1n jˈa4n ˈnɡ4 lˈei5 sˈinɡɜ bˈi6t ɡˈaɜm tˈunɡ1 sˈoenɡ4 dˈou1 hˈai6 jˈunɡ6 lˈei5 nˈe1 ɡˈoɜ zˈi6 sˈo2 jˈi5 lˈei5 nˈe1 ɡˈoɜ zˈi6 jˈau5 lˈoenɡ5 ɡˈoɜ jˈiɜ sˈi1 jˈa4n",
+    "uccharan": "ɡˈonɡ2 naa4mjˈa2n ɡˈo2 zˈa6n wˈui2 jˈunɡ6 dˈouɜ lˈei6 tˈunɡ4 lˈei6 ŋˈaaɜ nˈe1 lˈoenɡ5 ɡˈoɜ zˈi6 sˈiː tˈunɡ4 sˈɐ nˈe1 lˈoenɡ5 ɡˈoɜ zˈi6 hˈai6 ɡˈonɡ2 neoi5jˈa2n ɡˈo2 zˈa6n jˈunɡ6 ɡˈeɜ dˈonɡ1 ŋˈo5 dˈei2 ɡˈonɡ2 ɡˈa2n jˈa1t ɡˈoɜ ˈnɡ4 zˈi1 sˈinɡɜ bˈi6t ɡˈeɜ jˈa4n wˈaa6k zˈe2 ɡˈonɡ2 ɡˈa2n jˈa1t ɡˈoɜ jˈa1t bˈu1n jˈa4n ˈnɡ4 lˈei5 sˈinɡɜ bˈi6t ɡˈaɜm tˈunɡ1 sˈoenɡ4 dˈou1 hˈai6 jˈunɡ6 lˈei5 nˈe1 ɡˈoɜ zˈi6 sˈo2 jˈi5 lˈei5 nˈe1 ɡˈoɜ zˈi6 jˈau5 lˈoenɡ5 ɡˈoɜ jˈiɜ sˈi1 jˈa4n"
+   },
+   {
+    "id": "13073120",
+    "text": "當佢哋實行佢哋嘅計劃嗰陣，緊張情勢上升，同時透過呢啲聯盟獲得力量，同時努力解決信任問題，因為佢哋意識到背叛可以喺每個角落潛伏，而隨住佢哋嘅行動展開，Yo-hwan 必須保持領先三步，以維持控制，最終確保佢嘅霸權。",
+    "reference": "dˈonɡ1 kˈeoi5 dˈei2 sˈa6t hˈanɡ4 kˈeoi5 dˈei2 ɡˈeɜ ɡˈaiɜ wˈaa6k ɡˈo2 zˈa6n ɡˈa2n zˈoenɡ1 cˈinɡ4 sˈaiɜ soenɡ6sˈinɡ1 tˈunɡ4 sˈi4 tˈauɜ ɡwˈoɜ nˈe1 dˈi1 lˈyu4n mˈanɡ4 wˈo6k dˈa1k lˈi6k lˈoenɡ6 tˈunɡ4 sˈi4 nˈou5 lˈi6k ɡˈaai2 kˈyuɜt sˈeoɜn jˈa6m mˈa6n tˈai4 ja1nwˈai6 kˈeoi5 dˈei2 jˈiɜ sˈi1k dˈouɜ bˈuiɜ bˈu6n hˈo2 jˈi5 hˈai2 mˈui5 ɡˈoɜ ɡˈoɜk lˈo6k cˈi4m fˈu6k jˈi4 cˈeoi4 zˈyu6 kˈeoi5 dˈei2 ɡˈeɜ hˈanɡ4 dˈunɡ6 zˈi2n hˈoi1 jˈəʊˈeɪtʃwˈan bˈi1t sˈeoi1 bˈou2 cˈi4 lˈinɡ5 sˈi1n saa1mbˈou6 jˈi5 wˈai4 cˈi4 hˈunɡɜ zˈaiɜ zˈeoiɜ zˈunɡ1 kˈoɜk bˈou2 kˈeoi5 ɡˈeɜ bˈaaɜ kˈyu4n",
+    "uccharan": "dˈonɡ1 kˈeoi5 dˈei2 sˈa6t hˈanɡ4 kˈeoi5 dˈei2 ɡˈeɜ ɡˈaiɜ wˈaa6k ɡˈo2 zˈa6n ɡˈa2n zˈoenɡ1 cˈinɡ4 sˈaiɜ soenɡ6sˈinɡ1 tˈunɡ4 sˈi4 tˈauɜ ɡwˈoɜ nˈe1 dˈi1 lˈyu4n mˈanɡ4 wˈo6k dˈa1k lˈi6k lˈoenɡ6 tˈunɡ4 sˈi4 nˈou5 lˈi6k ɡˈaai2 kˈyuɜt sˈeoɜn jˈa6m mˈa6n tˈai4 ja1nwˈai6 kˈeoi5 dˈei2 jˈiɜ sˈi1k dˈouɜ bˈuiɜ bˈu6n hˈo2 jˈi5 hˈai2 mˈui5 ɡˈoɜ ɡˈoɜk lˈo6k cˈi4m fˈu6k jˈi4 cˈeoi4 zˈyu6 kˈeoi5 dˈei2 ɡˈeɜ hˈanɡ4 dˈunɡ6 zˈi2n hˈoi1 jˈəʊhwˈɒn bˈi1t sˈeoi1 bˈou2 cˈi4 lˈinɡ5 sˈi1n saa1mbˈou6 jˈi5 wˈai4 cˈi4 hˈunɡɜ zˈaiɜ zˈeoiɜ zˈunɡ1 kˈoɜk bˈou2 kˈeoi5 ɡˈeɜ bˈaaɜ kˈyu4n"
+   },
+   {
+    "id": "12954826",
+    "text": "「但如果你冇得救，最好嘅人啊， / 如果利比亞嘅海吞噬咗你，如果尤魯斯代表 / 為木馬國家嘅希望熄滅咗，噉我哋至少可以 / 到達西西里嘅海域 /同埋嗰個好客嘅地方，我哋係由嗰度 / 帶嚟呢度嘅；",
+    "reference": "dˈaa6n jˈyu4 ɡwˈo2 nˈei5 mˈou5 dˈa1k ɡˈauɜ zˈeoiɜ hˈou2 ɡˈeɜ jˈa4n ˈaa1 slˈaʃ jˈyu4 ɡwˈo2 lˈei6 bˈei2 ŋˈaaɜ ɡˈeɜ hˈoi2 tˈa1n sˈai6 zˈo2 nˈei5 jˈyu4 ɡwˈo2 jˈau4 lˈou5 sˈi1 dˈoi6 bˈiu2 slˈaʃ wˈai4 mˈu6k mˈaa5 ɡwˈoɜk ɡˈaa1 ɡˈeɜ hˈei1 mˈonɡ6 sˈi1k mˈi6t zˈo2 ɡˈa2m ŋˈo5 dˈei2 zˈiɜ sˈiu2 hˈo2 jˈi5 slˈaʃ dˈouɜ dˈaa6t sˌai1sai1lˈeoi5 ɡˈeɜ hˈoi2 wˈi6k slˈaʃ tˈunɡ4 mˈaai4 ɡˈo2 ɡˈoɜ houɜhˈaaɜk ɡˈeɜ dˈei6 fˈonɡ1 ŋˈo5 dˈei2 hˈai6 jˈau4 ɡˈo2 dˈou6 slˈaʃ dˈaaiɜ lˈai4 lei1dˈou6 ɡˈeɜ",
+    "uccharan": "dˈaa6n jˈyu4 ɡwˈo2 nˈei5 mˈou5 dˈa1k ɡˈauɜ zˈeoiɜ hˈou2 ɡˈeɜ jˈa4n ˈaa1 slˈæʃ jˈyu4 ɡwˈo2 lˈei6 bˈei2 ŋˈaaɜ ɡˈeɜ hˈoi2 tˈa1n sˈai6 zˈo2 nˈei5 jˈyu4 ɡwˈo2 jˈau4 lˈou5 sˈi1 dˈoi6 bˈiu2 slˈæʃ wˈai4 mˈu6k mˈaa5 ɡwˈoɜk ɡˈaa1 ɡˈeɜ hˈei1 mˈonɡ6 sˈi1k mˈi6t zˈo2 ɡˈa2m ŋˈo5 dˈei2 zˈiɜ sˈiu2 hˈo2 jˈi5 slˈæʃ dˈouɜ dˈaa6t sˌai1sai1lˈeoi5 ɡˈeɜ hˈoi2 wˈi6k slˈæʃ tˈunɡ4 mˈaai4 ɡˈo2 ɡˈoɜ houɜhˈaaɜk ɡˈeɜ dˈei6 fˈonɡ1 ŋˈo5 dˈei2 hˈai6 jˈau4 ɡˈo2 dˈou6 slˈæʃ dˈaaiɜ lˈai4 lei1dˈou6 ɡˈeɜ"
+   },
+   {
+    "id": "12970143",
+    "text": "聖地存在於海洋中間， / 最感激海王星埃吉斯同多麗絲， / 尼雷德人嘅母親； 佢曾經係一個流浪嘅島嶼， / 隨住水流由一個海岸移動到另一個海岸， / 直到阿波羅，帶住銀弓嘅神， / 出於孝順，將佢附喺吉亞拉 / 決定同上米科諾斯島，所以 / 令到佢我終於可以笑住啲風。",
+    "reference": "sˈinɡɜ dˈei6 cˈyu4n zˈoi6 jˈyu1 hˈoi2 jˈoenɡ4 zˈunɡ1 ɡˈaa1n slˈaʃ zˈeoiɜ ɡˈa2m ɡˈi1k hˈoi2 wˈonɡ4 sˈinɡ1 ˈaai1 ɡˈa1t sˈi1 tˈunɡ4 dˈo1 lˈai6 sˈi1 slˈaʃ nˈei4 lˈeoi4 dˈa1k jˈa4n ɡˈeɜ mˈou5 cˈa1n kˈeoi5 cˈanɡ4 ɡˈinɡ1 hˈai6 jˈa1t ɡˈoɜ lˈau4 lˈonɡ6 ɡˈeɜ dou2zˈeoi6 slˈaʃ cˈeoi4 zˈyu6 sˈeoi2 lˈau4 jˈau4 jˈa1t ɡˈoɜ hˈoi2 ŋˈo6n jˈi4 dˈunɡ6 dˈouɜ lˈinɡ6 jˈa1t ɡˈoɜ hˈoi2 ŋˈo6n slˈaʃ zˈi6k dˈouɜ ˈaaɜ bˈo1 lˈo4 dˈaaiɜ zˈyu6 ŋˈa4n ɡˈunɡ1 ɡˈeɜ sˈa4n slˈaʃ cˈeo1t jˈyu1 hˈaauɜ sˈeo6n zˈoenɡɜ kˈeoi5 fˈu6 hˈai2 ɡˈa1t ŋˈaaɜ lˈaai1 slˈaʃ kˈyuɜt dˈinɡ6 tunɡ4sˈoenɡ6 mˈai5 fˈo1 nˈo6k sˈi1 dˈou2 sˈo2 jˈi5 slˈaʃ lˈinɡ6 dˈouɜ kˈeoi5 ŋˈo5 zˈunɡ1 jˈyu1 hˈo2 jˈi5 sˈiuɜ zˈyu6 dˈi1 fˈunɡ1",
+    "uccharan": "sˈinɡɜ dˈei6 cˈyu4n zˈoi6 jˈyu1 hˈoi2 jˈoenɡ4 zˈunɡ1 ɡˈaa1n slˈæʃ zˈeoiɜ ɡˈa2m ɡˈi1k hˈoi2 wˈonɡ4 sˈinɡ1 ˈaai1 ɡˈa1t sˈi1 tˈunɡ4 dˈo1 lˈai6 sˈi1 slˈæʃ nˈei4 lˈeoi4 dˈa1k jˈa4n ɡˈeɜ mˈou5 cˈa1n kˈeoi5 cˈanɡ4 ɡˈinɡ1 hˈai6 jˈa1t ɡˈoɜ lˈau4 lˈonɡ6 ɡˈeɜ dou2zˈeoi6 slˈæʃ cˈeoi4 zˈyu6 sˈeoi2 lˈau4 jˈau4 jˈa1t ɡˈoɜ hˈoi2 ŋˈo6n jˈi4 dˈunɡ6 dˈouɜ lˈinɡ6 jˈa1t ɡˈoɜ hˈoi2 ŋˈo6n slˈæʃ zˈi6k dˈouɜ ˈaaɜ bˈo1 lˈo4 dˈaaiɜ zˈyu6 ŋˈa4n ɡˈunɡ1 ɡˈeɜ sˈa4n slˈæʃ cˈeo1t jˈyu1 hˈaauɜ sˈeo6n zˈoenɡɜ kˈeoi5 fˈu6 hˈai2 ɡˈa1t ŋˈaaɜ lˈaai1 slˈæʃ kˈyuɜt dˈinɡ6 tunɡ4sˈoenɡ6 mˈai5 fˈo1 nˈo6k sˈi1 dˈou2 sˈo2 jˈi5 slˈæʃ lˈinɡ6 dˈouɜ kˈeoi5 ŋˈo5 zˈunɡ1 jˈyu1 hˈo2 jˈi5 sˈiuɜ zˈyu6 dˈi1 fˈunɡ1"
+   }
+  ]
+ }
+}

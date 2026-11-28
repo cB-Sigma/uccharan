@@ -226,7 +226,8 @@ impl<'a> Tables<'a> {
 
     /// The compatible-mode reading of a character or word.
     pub fn compat(&self, key: &str, out: &mut String) -> bool {
-        self.data.lookup(key, out)
+        // Most keys tried are not words: the key filter answers first.
+        self.data.may_have(key) && self.data.lookup(key, out)
     }
 }
 

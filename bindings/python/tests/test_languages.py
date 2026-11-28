@@ -223,3 +223,8 @@ def test_japanese():
     assert uccharan.phonemize("3本", lang="jpn", improved=True) == "samboɴ"
     assert uccharan.phonemize("私は学生です。", lang="ja", profile="kokoro") == "βataɕi βa ɡakɯseː desɨ."
     assert uccharan.normalize("3月1日に6本", "ja").text == "さんがつついたちにろっぽん"
+def test_cantonese() -> None:
+    assert "yue" in uccharan.LANGUAGES
+    assert uccharan.phonemize("你好，香港！", lang="zh-hk") == "nˈei5 hˈou2, hˈoenɡ1 ɡˈonɡ2!"
+    assert uccharan.phonemize("廣東話", lang="yue", improved=True) == "kʷɔːŋ˧˥tʊŋ˥waː˧˥"
+    assert uccharan.normalize("我有2個蘋果，HK$12.50。", "yue").text == "我有兩個蘋果，十二港元五角。"

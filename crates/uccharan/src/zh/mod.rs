@@ -1,5 +1,7 @@
-//! Mandarin Chinese (`cmn`): word segmentation, readings, tone sandhi and
-//! erhua, read from the `cmn` pack.
+//! Mandarin Chinese (`cmn`) and Cantonese (`yue`): word segmentation,
+//! readings, tone sandhi and erhua, read from the `cmn` and `yue` packs (the
+//! same tables: a dictionary of words with their frequencies and readings,
+//! each character's readings, and the reference voice's readings).
 //!
 //! * **Segmentation**: the most probable path through the graph of the
 //!   dictionary words of a run of characters (the method of jieba; its
@@ -26,8 +28,21 @@
 //! reads as one, with its reading of each word and character from the
 //! pack; 不 before a fourth tone is joined to the next word with a rising
 //! tone, as it does.
+//!
+//! Cantonese is read by the same segmentation from the `yue` pack (words
+//! from rime-cantonese, in traditional characters, with their readings as
+//! said, changed tones included; simplified characters and the variant
+//! forms of Hong Kong text looked up by their standard traditional forms),
+//! with its own context rules (Matthews and Yip, *Cantonese: A
+//! Comprehensive Grammar*, 2011, on changed tones): the high rising changed
+//! tone of a one-syllable name after 阿 (阿陳) and of the second syllable of
+//! a reduplicated adjective before 哋 (慢慢哋, 紅紅哋), 吓 after a verb, 隻
+//! written 只 after a numeral. No tone sandhi of the Mandarin kind. Jyutping
+//! to IPA is `jyutping.rs`; compatible mode reproduces espeak-ng's `yue`
+//! voice the way it does `cmn`, with its number readings in stretches.
 
 pub mod dict;
+pub mod jyutping;
 pub mod norm;
 pub mod pinyin;
 
@@ -60,21 +75,28 @@ fn fullwidth(c: char) -> char {
 /// it, and a space between Chinese characters and other letters or digits.
 /// `compat`: compatible mode (the reference voice's number readings with
 /// `Normalize::EspeakLike`).
-pub fn prepare(text: &str, compat: bool, normalize: Normalize) -> String {
-    let wide: String = text.chars().map(fullwidth).collect();
+/// `yue`: Cantonese.
+pub fn prepare(text: &str, compat: bool, normalize: Normalize, yue: bool) -> String {
+    let mut wide: String = text.chars().map(fullwidth).collect();
+    if yue && !compat && wide.contains('卅') {
+        // The colloquial 卅 of the thirties (卅一) is read as 三十.
+        wide = wide.replace('卅', "三十");
+    }
     let mut s = String::with_capacity(wide.len() + 16);
     if normalize == Normalize::Off {
         s = wide;
     } else {
-        let style = if compat && normalize == Normalize::EspeakLike {
-            norm::Style::Espeak
-        } else {
-            norm::Style::Natural { yao: !compat }
+        let espeak = compat && normalize == Normalize::EspeakLike;
+        let style = match (yue, espeak) {
+            (false, true) => norm::Style::Espeak,
+            (false, false) => norm::Style::Natural { yao: !compat },
+            (true, true) => norm::Style::YueEspeak,
+            (true, false) => norm::Style::Yue { spoken: true },
         };
         let mut at = 0;
         for p in norm::pieces(&wide, style) {
             s.push_str(&wide[at..p.range.start]);
-            if style == norm::Style::Espeak {
+            if espeak {
                 for w in p.words.split(' ') {
                     s.push(' ');
                     if w.chars().any(is_han) {
@@ -116,6 +138,8 @@ pub fn prepare(text: &str, compat: bool, normalize: Normalize) -> String {
             let (a, b) = (is_han(p), is_han(c));
             if a != b
                 && p != NUMBER_MARK
+                && p != norm::JOIN
+                && c != norm::JOIN
                 && !p.is_whitespace()
                 && !c.is_whitespace()
                 && (p.is_alphanumeric() || c.is_alphanumeric())
@@ -443,7 +467,7 @@ fn is_espeak_vowel(c: char) -> bool {
 }
 
 /// The pack's compatible reading of a character, or its rendering.
-fn compat_char(t: &Tables, c: char, s: &mut String) -> bool {
+fn compat_char(t: &Tables, c: char, s: &mut String, lang: Lang) -> bool {
     let mut b = [0u8; 4];
     if t.compat(c.encode_utf8(&mut b), s) {
         return true;
@@ -453,13 +477,87 @@ fn compat_char(t: &Tables, c: char, s: &mut String) -> bool {
         return true;
     }
     if let Some((alone, _)) = t.char_readings(c) {
-        *s = pinyin::espeak(t.syllable(alone), (alone & 7) as u8);
+        let (syl, tone) = (t.syllable(alone), (alone & 7) as u8);
+        *s = if lang == Lang::Yue {
+            jyutping::espeak(syl, tone)
+        } else {
+            pinyin::espeak(syl, tone)
+        };
         return !s.is_empty();
     }
     false
 }
 
-fn span_compat(t: &Tables, it: &Item) -> Vec<WordOut> {
+/// The syllables of a reading of the Cantonese reference voice (without
+/// stress marks): each ends after its tone symbol and a final m n p t k.
+fn yue_syllables(s: &str, out: &mut Vec<String>) {
+    let cs: Vec<char> = s.chars().filter(|&c| c != 'ˈ' && c != 'ˌ').collect();
+    let vowel = |c: Option<&char>| c.is_some_and(|c| "aeiouy".contains(*c));
+    let mut cur = String::new();
+    let mut k = 0;
+    while k < cs.len() {
+        let c = cs[k];
+        cur.push(c);
+        k += 1;
+        if c.is_ascii_digit() || c == 'ɜ' {
+            if cs.get(k).is_some_and(|x| "mnptk".contains(*x)) && !vowel(cs.get(k + 1)) {
+                cur.push(cs[k]);
+                k += 1;
+            }
+            out.push(std::mem::take(&mut cur));
+        }
+    }
+    if !cur.is_empty() {
+        out.push(cur);
+    }
+}
+
+/// One stretch of the Cantonese reference voice's number words: primary
+/// stress on the last syllable, secondary on every other syllable from the
+/// first when there are three or more (before the vowel, or before a
+/// syllabic nasal).
+fn yue_stretch(t: &Tables, text: &str) -> Vec<WordOut> {
+    let mut words: Vec<(String, Vec<String>)> = Vec::new();
+    let mut s = String::new();
+    for w in text.split(norm::JOIN).filter(|w| !w.is_empty()) {
+        let mut syls = Vec::new();
+        for c in w.chars() {
+            if t.compat(&format!("={c}"), &mut s) || compat_char(t, c, &mut s, Lang::Yue) {
+                yue_syllables(&s, &mut syls);
+            }
+        }
+        words.push((w.to_string(), syls));
+    }
+    let n: usize = words.iter().map(|w| w.1.len()).sum();
+    let mut k = 0;
+    let mut out = Vec::with_capacity(words.len());
+    for (w, syls) in words {
+        let mut ipa = String::new();
+        for syl in syls {
+            let mark = if k + 1 == n {
+                Some('ˈ')
+            } else if n >= 3 && k % 2 == 0 && k + 2 < n {
+                Some('ˌ')
+            } else {
+                None
+            };
+            let at = syl.find(|c: char| "aeiouy".contains(c)).unwrap_or(0);
+            ipa.push_str(&syl[..at]);
+            if let Some(m) = mark {
+                ipa.push(m);
+            }
+            ipa.push_str(&syl[at..]);
+            k += 1;
+        }
+        out.push(WordOut::new(&w, ipa, Lang::Yue, false));
+    }
+    out
+}
+
+fn span_compat(t: &Tables, it: &Item, lang: Lang) -> Vec<WordOut> {
+    if lang == Lang::Yue && it.generated {
+        return yue_stretch(t, &it.text);
+    }
     let chars: Vec<char> = it.text.chars().filter(|&c| is_han(c)).collect();
     let simp: Vec<char> = chars.iter().map(|&c| t.simplified(c)).collect();
     let mut toks: Vec<(String, String)> = Vec::new();
@@ -472,7 +570,7 @@ fn span_compat(t: &Tables, it: &Item) -> Vec<WordOut> {
         }
         let mut parts: Vec<String> = Vec::new();
         for &c in &chars {
-            if compat_char(t, c, &mut s) {
+            if compat_char(t, c, &mut s, lang) {
                 parts.push(s.clone());
             }
         }
@@ -485,12 +583,18 @@ fn span_compat(t: &Tables, it: &Item) -> Vec<WordOut> {
     }
     let n = chars.len();
     let mut i = 0;
+    let (mut key, mut skey) = (String::new(), String::new());
     while i < n {
         let mut done = false;
         for len in (2..=(n - i).min(8)).rev() {
-            let key: String = chars[i..i + len].iter().collect();
-            let skey: String = simp[i..i + len].iter().collect();
-            if t.compat(&key, &mut s) || (skey != key && t.compat(&skey, &mut s)) {
+            key.clear();
+            key.extend(&chars[i..i + len]);
+            let same = chars[i..i + len] == simp[i..i + len];
+            if !same {
+                skey.clear();
+                skey.extend(&simp[i..i + len]);
+            }
+            if t.compat(&key, &mut s) || (!same && t.compat(&skey, &mut s)) {
                 toks.push((chars[i..i + len].iter().collect(), s.clone()));
                 i += len;
                 done = true;
@@ -498,10 +602,25 @@ fn span_compat(t: &Tables, it: &Item) -> Vec<WordOut> {
             }
         }
         if !done {
-            if compat_char(t, chars[i], &mut s) {
+            if compat_char(t, chars[i], &mut s, lang) {
                 toks.push((chars[i].to_string(), s.clone()));
             }
             i += 1;
+        }
+    }
+    // Cantonese: a syllabic ng (唔, 五) before ŋ or another syllabic ng is
+    // said ŋ, without stress (as the reference voice does).
+    if lang == Lang::Yue {
+        for k in 1..toks.len() {
+            let next = toks[k].1.trim_start_matches(['ˈ', 'ˌ']);
+            let prev = &toks[k - 1].1;
+            if (next.starts_with('ŋ') || next.starts_with("nɡ"))
+                && prev.starts_with("ˈnɡ")
+                && prev.chars().count() == 4
+            {
+                let tone = prev.chars().last().unwrap_or('4');
+                toks[k - 1].1 = format!("ŋ{tone}");
+            }
         }
     }
     // 不 before a fourth tone: one word with the next, 不 rising.
@@ -509,7 +628,7 @@ fn span_compat(t: &Tables, it: &Item) -> Vec<WordOut> {
     let mut k = 0;
     while k < toks.len() {
         let (text, ipa) = &toks[k];
-        if text == "不" && k + 1 < toks.len() {
+        if text == "不" && k + 1 < toks.len() && lang == Lang::Cmn {
             let next_first = toks[k + 1].0.chars().next().unwrap_or(' ');
             let tone4 = t.char_readings(next_first).is_some_and(|(a, b)| {
                 (if toks[k + 1].0.chars().count() == 1 {
@@ -532,14 +651,21 @@ fn span_compat(t: &Tables, it: &Item) -> Vec<WordOut> {
                 continue;
             }
         }
-        out.push(WordOut::new(text, ipa.clone(), Lang::Cmn, false));
+        out.push(WordOut::new(text, ipa.clone(), lang, false));
         k += 1;
     }
     out
 }
 
-/// Read a span of items written in Chinese characters.
-pub fn span(items: &[Item], last: bool, compat: bool, pack: Option<&Data>) -> Vec<WordOut> {
+/// Read a span of items written in Chinese characters (`lang`: `Cmn` or
+/// `Yue`).
+pub fn span(
+    items: &[Item],
+    last: bool,
+    compat: bool,
+    pack: Option<&Data>,
+    lang: Lang,
+) -> Vec<WordOut> {
     let Some(t) = pack.and_then(Tables::new) else {
         // Without the pack there is nothing to read characters with.
         return Vec::new();
@@ -547,7 +673,7 @@ pub fn span(items: &[Item], last: bool, compat: bool, pack: Option<&Data>) -> Ve
     let mut out = Vec::new();
     if compat {
         for it in items {
-            out.extend(span_compat(&t, it));
+            out.extend(span_compat(&t, it, lang));
         }
         return out;
     }
@@ -560,8 +686,78 @@ pub fn span(items: &[Item], last: bool, compat: bool, pack: Option<&Data>) -> Ve
             words.extend(words_of(&t, &chars));
         }
     }
+    if lang == Lang::Yue {
+        context_yue(&t, &mut words);
+        for w in &words {
+            let mut ipa = String::new();
+            for s in &w.syls {
+                jyutping::ipa(t.syllable(s.id), s.tone(), &mut ipa);
+            }
+            out.push(WordOut::new(&w.text, ipa, Lang::Yue, false));
+        }
+        return out;
+    }
     context(&t, &mut words);
     third_tone(&t, &mut words);
     out.extend(render_improved(&t, &words, last));
     out
+}
+
+/// Cantonese context rules: changed tones, 吓 after a verb, 只 as 隻.
+fn context_yue(t: &Tables, words: &mut [Word]) {
+    let n = words.len();
+    for i in 0..n {
+        if words[i].chars.len() != 1 || words[i].syls.is_empty() {
+            continue;
+        }
+        let c = words[i].chars[0];
+        let prev = (i > 0).then(|| words[i - 1].chars.clone());
+        let prev_last = prev.as_ref().and_then(|p| p.last().copied());
+        let mono_next = words.get(i + 1).filter(|w| w.syls.len() == 1).is_some();
+        match c {
+            // 阿 before a one-syllable name: high rising (阿陳 aa3 can2).
+            '阿' if mono_next && words[i + 1].syls[0].tone() == 4 => {
+                set(t, &mut words[i], 0, "aa", 3);
+                words[i + 1].syls[0].set_tone(2);
+            }
+            // 呢 before another word of the clause is "this" (ni1), at the
+            // end the particle (ne1).
+            '呢' if i + 1 < n => set(t, &mut words[i], 0, "ni", 1),
+            '吓' if prev.is_some() => set(t, &mut words[i], 0, "haa", 5),
+            // The delimitative 下 after a one-syllable verb (睇下 a look).
+            '下' if prev.as_ref().is_some_and(|p| {
+                p.len() == 1 && !"上之底中一兩幾天地樓鄉".contains(p[0]) && is_han(p[0])
+            }) && !words
+                .get(i + 1)
+                .and_then(|w| w.chars.first())
+                .is_some_and(|c| "年晝次個午週星月班屆面邊去嚟來降半".contains(*c)) =>
+            {
+                set(t, &mut words[i], 0, "haa", 5)
+            }
+            '只' if prev_last
+                .is_some_and(|p| "一二兩三四五六七八九十幾呢嗰邊每這那哪".contains(p)) =>
+            {
+                set(t, &mut words[i], 0, "zek", 3)
+            }
+            _ => {}
+        }
+    }
+    // A reduplicated syllable before 哋 or 地 rises (慢慢哋, 紅紅哋).
+    let flat: Vec<(usize, usize, char)> = words
+        .iter()
+        .enumerate()
+        .flat_map(|(wi, w)| {
+            w.chars
+                .iter()
+                .enumerate()
+                .filter(move |(k, _)| *k < w.syls.len())
+                .map(move |(k, &c)| (wi, k, c))
+        })
+        .collect();
+    for x in flat.windows(3) {
+        if x[0].2 == x[1].2 && matches!(x[2].2, '哋' | '地') && is_han(x[0].2) {
+            words[x[1].0].syls[x[1].1].set_tone(2);
+            set(t, &mut words[x[2].0], x[2].1, "dei", 2);
+        }
+    }
 }

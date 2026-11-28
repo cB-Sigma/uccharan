@@ -1,6 +1,6 @@
 [package]
 name = "uccharan"
-description = "Phonemiser, text normaliser, transliterator and pronunciation engine for text-to-speech and speech recognition: 59 languages, Apache-2.0."
+description = "Phonemiser, text normaliser, transliterator and pronunciation engine for text-to-speech and speech recognition: 60 languages, Apache-2.0."
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
@@ -25,7 +25,7 @@ embed-hi = []
 embed-kokoro = []
 # Every word table compiled in (from the uccharan-data crate): nothing is
 # looked for on disk or fetched.
-bundle = ["embed-ur", "embed-sd", "embed-fa", "embed-cmn", "embed-he", "embed-th", "embed-de", "embed-nl", "embed-fr", "embed-it", "embed-pt-br", "embed-pt", "embed-pl", "embed-tr", "embed-cs", "embed-sv", "embed-ca", "embed-ro", "embed-hu", "embed-fi", "embed-nb", "embed-da"]
+bundle = ["embed-ur", "embed-sd", "embed-fa", "embed-cmn", "embed-yue", "embed-he", "embed-th", "embed-de", "embed-nl", "embed-fr", "embed-it", "embed-pt-br", "embed-pt", "embed-pl", "embed-tr", "embed-cs", "embed-sv", "embed-ca", "embed-ro", "embed-hu", "embed-fi", "embed-nb", "embed-da"]
 # Model packs (`diac-ar`): small neural models run by a pure-Rust forward pass
 # (no runtime, works in WebAssembly). Without it model packs are refused and
 # Arabic is read by its rule layer alone.
@@ -41,6 +41,7 @@ embed-fa = ["tables", "uccharan-data/fa"]
 embed-cmn = ["tables", "uccharan-data/cmn"]
 embed-he = ["tables", "uccharan-data/he"]
 embed-th = ["tables", "uccharan-data/th"]
+embed-yue = ["tables", "uccharan-data/yue"]
 embed-de = ["tables", "uccharan-data/de"]
 embed-nl = ["tables", "uccharan-data/nl"]
 embed-fr = ["tables", "uccharan-data/fr"]

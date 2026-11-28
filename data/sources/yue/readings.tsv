@@ -1,0 +1,127 @@
+# Cantonese readings written by hand for uccharan (Apache-2.0), from Hong Kong usage as described
+# in S. Matthews and V. Yip, Cantonese: A Comprehensive Grammar (2nd ed., 2011): the colloquial
+# reading of characters standing alone as words, sentence-final particles, the changed tone of
+# words that name places and people (呢邊, 呢位), and verbs with the delimitative 下 (睇下).
+# Jyutping with numeric tones, as said.
+#   word<TAB>reading       the reading of a word (overrides every other source)
+#   !c<TAB>reading         the reading of character c standing alone as a word
+#   @c<TAB>reading         the reading of character c inside words without a reading of their own
+# Characters standing alone: the colloquial reading.
+!返	faan1
+!驚	geng1
+!聲	seng1
+!平	peng4
+!爭	zaang1
+!使	sai2
+!重	cung5
+!碟	dip2
+!到	dou3
+!為	wai6
+!爲	wai6
+!揾	wan2
+# Sentence-final particles.
+!嗎	maa3
+!咪	mai6
+!囖	lo1
+!嚹	laa3
+!嘞	laak3
+!嘩	waa3
+!啩	gwaa3
+!喎	wo3
+!咩	me1
+!啫	ze1
+!嘅	ge3
+!㗎	gaa3
+!呀	aa3
+# Words.
+都會	dou1 wui5
+唔會	m4 wui5
+行長	hong4 zoeng2
+呢邊	ni1 bin6
+嗰邊	go2 bin6
+左邊	zo2 bin6
+右邊	jau6 bin6
+前邊	cin4 bin6
+後邊	hau6 bin6
+上邊	soeng6 bin6
+下邊	haa6 bin6
+裏邊	leoi5 bin6
+出邊	ceot1 bin6
+入邊	jap6 bin6
+外邊	ngoi6 bin6
+呢位	ni1 wai2
+嗰位	go2 wai2
+邊位	bin1 wai2
+呢度	ni1 dou6
+嗰度	go2 dou6
+邊度	bin1 dou6
+睇下	tai2 haa5
+試下	si3 haa5
+等下	dang2 haa5
+諗下	lam2 haa5
+問下	man6 haa5
+講下	gong2 haa5
+傾下	king1 haa5
+玩下	waan2 haa5
+坐下	co5 haa5
+食下	sik6 haa5
+聽下	teng1 haa5
+搵下	wan2 haa5
+學下	hok6 haa5
+做下	zou6 haa5
+想下	soeng2 haa5
+望下	mong6 haa5
+幫下	bong1 haa5
+休息下	jau1 sik1 haa5
+介紹下	gaai3 siu6 haa5
+研究下	jin4 gau3 haa5
+考慮下	haau2 leoi6 haa5
+# The resultative 到 after a verb (搵到 found, 唔到 cannot).
+唔到	m4 dou2
+見到	gin3 dou2
+搵到	wan2 dou2
+揾到	wan2 dou2
+聽到	teng1 dou2
+睇到	tai2 dou2
+攞到	lo2 dou2
+收到	sau1 dou2
+諗到	lam2 dou2
+學到	hok6 dou2
+賺到	zaan6 dou2
+捉到	zuk1 dou2
+撞到	zong6 dou2
+買到	maai5 dou2
+拎到	ling1 dou2
+搶到	coeng2 dou2
+遇到	jyu6 dou2
+碰到	pung3 dou2
+感覺到	gam2 gok3 dou2
+認到	jing6 dou2
+估到	gu2 dou2
+# 呢 as "this" (ni1) before a classifier; ne1 is the particle.
+呢個	ni1 go3
+呢啲	ni1 di1
+呢樣	ni1 joeng6
+呢排	ni1 paai4
+呢次	ni1 ci3
+呢間	ni1 gaan1
+呢隻	ni1 zek3
+呢件	ni1 gin6
+呢條	ni1 tiu4
+呢本	ni1 bun2
+!講	gong2
+# Languages: the changed tone of 文 (英文 jing1 man2).
+中文	zung1 man2
+英文	jing1 man2
+日文	jat6 man2
+韓文	hon4 man2
+法文	faat3 man2
+德文	dak1 man2
+# Years: the changed tone of 年.
+今年	gam1 nin2
+出年	ceot1 nin2
+# 里 written for 裏 in simplified text.
+这里	ze5 leoi5
+那里	naa5 leoi5
+哪里	naa5 leoi5
+講乜	gong2 mat1

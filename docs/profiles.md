@@ -65,6 +65,9 @@ and `ᵊ` for the reduced vowel before a syllabic consonant.
   dictionary word, punctuation as misaki writes it; Kitten's Japanese takes the same symbols.
   misaki splits words with UniDic, so the spaces between words can differ from its output. See
   [languages.md](languages.md#japanese).
+- **Cantonese**: no open voice reads espeak-ng's `yue` phonemes yet (Piper has no Cantonese voice;
+  Kokoro none). The `espeak-ipa` and `piper` profiles give compatible mode for voices trained on
+  espeak-ng `yue`; improved mode gives IPA with Chao tone letters for new voices.
 
 Anything outside the vocabulary is dropped, as the model's tokenizer does. `kokoro_ids` wraps the
 ids in the pad id 0 and stops at 510 symbols.

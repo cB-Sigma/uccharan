@@ -248,8 +248,8 @@ pub fn normalize(ph: &Phonemizer, text: &str, lang: Lang, opt: &NormOptions) -> 
     let mut pos = 0;
     for h in &hits {
         if h.start > pos {
-            if lang == Lang::Cmn {
-                zh_segment(text, pos..h.start, opt, &mut pieces, &mut breaks);
+            if matches!(lang, Lang::Cmn | Lang::Yue) {
+                zh_segment(text, pos..h.start, lang, opt, &mut pieces, &mut breaks);
             } else {
                 cx.segment(text, pos..h.start, &mut pieces, &mut breaks);
             }
@@ -267,8 +267,8 @@ pub fn normalize(ph: &Phonemizer, text: &str, lang: Lang, opt: &NormOptions) -> 
         pos = h.end;
     }
     if pos < text.len() || text.is_empty() {
-        if lang == Lang::Cmn {
-            zh_segment(text, pos..text.len(), opt, &mut pieces, &mut breaks);
+        if matches!(lang, Lang::Cmn | Lang::Yue) {
+            zh_segment(text, pos..text.len(), lang, opt, &mut pieces, &mut breaks);
         } else {
             cx.segment(text, pos..text.len(), &mut pieces, &mut breaks);
         }
@@ -294,20 +294,26 @@ pub fn normalize(ph: &Phonemizer, text: &str, lang: Lang, opt: &NormOptions) -> 
     assemble(text, pieces, &breaks)
 }
 
-/// Mandarin: numbers, dates, times, money and percentages in Chinese
-/// characters (`zh::norm`); the rest is copied (Chinese text has no spaces
-/// to split it at). Sentences end after 。！？ and their ASCII forms.
+/// Mandarin and Cantonese: numbers, dates, times, money and percentages in
+/// Chinese characters (`zh::norm`; Cantonese in its written forms); the
+/// rest is copied (Chinese text has no spaces to split it at). Sentences
+/// end after 。！？ and their ASCII forms.
 fn zh_segment(
     full: &str,
     range: Range<usize>,
+    lang: Lang,
     opt: &NormOptions,
     pieces: &mut Vec<Piece>,
     breaks: &mut Vec<usize>,
 ) {
     let base = range.start;
     let sub = &full[range];
-    let style = crate::zh::norm::Style::Natural {
-        yao: opt.mode == Mode::Improved,
+    let style = if lang == Lang::Yue {
+        crate::zh::norm::Style::Yue { spoken: false }
+    } else {
+        crate::zh::norm::Style::Natural {
+            yao: opt.mode == Mode::Improved,
+        }
     };
     let copy = |from: usize, to: usize, pieces: &mut Vec<Piece>| {
         // Runs of letters and of everything else.
@@ -324,7 +330,7 @@ fn zh_segment(
                     } else {
                         SpanKind::Punct
                     },
-                    lang: Lang::Cmn,
+                    lang,
                     entry: None,
                     value: None,
                 });
@@ -341,7 +347,7 @@ fn zh_segment(
                 } else {
                     SpanKind::Punct
                 },
-                lang: Lang::Cmn,
+                lang,
                 entry: None,
                 value: None,
             });
@@ -356,7 +362,7 @@ fn zh_segment(
             src: base + p.range.start..base + p.range.end,
             out: p.words,
             kind: p.kind,
-            lang: Lang::Cmn,
+            lang,
             entry: None,
             value: (p.kind == SpanKind::Number).then(|| {
                 sub[p.range.clone()]

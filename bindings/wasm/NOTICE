@@ -239,6 +239,25 @@ come from the Unicode Han Database (Unihan: Unihan_Readings.txt,
 Unihan_Variants.txt), Copyright © 1991-2026 Unicode, Inc., under the
 Unicode License v3 reproduced above.
 
+Cantonese data (crates/uccharan-data/data/yue.ucd, data/sources/yue)
+--------------------------------------------------------------------
+
+The Cantonese word list, frequency list and character readings come from
+rime-cantonese (https://github.com/rime/rime-cantonese:
+jyut6ping3.words.dict.yaml, jyut6ping3.chars.dict.yaml, essay-cantonese.txt)
+and rime-cantonese-upstream (https://github.com/CanCLID/rime-cantonese-upstream:
+char.csv), by the Cantonese Computational Linguistics Infrastructure
+Development Workgroup (CanCLID) and contributors, licensed under the Creative
+Commons Attribution 4.0 International License
+(https://creativecommons.org/licenses/by/4.0/). uccharan selects and converts
+them (one reading per word and character, frequencies as segmentation costs)
+and adds readings of its own.
+
+The Cantonese character readings the rime lists lack (kCantonese) and the
+simplified-to-traditional and variant mappings come from the Unicode Han
+Database, Copyright © 1991-2026 Unicode, Inc., under the Unicode License v3
+reproduced above.
+
 Optional model pack: Hebrew diacritisation (diac-he.ucd)
 --------------------------------------------------------
 

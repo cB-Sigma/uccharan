@@ -29,6 +29,30 @@ All notable changes are listed here. The format follows
   นาที; not the colloquial six-hour one), telephone numbers, ranges, abbreviations (พ.ศ., ค.ศ.,
   กม., ดร., …), ๆ written out. Python, WebAssembly, C and the demo take the new tag; evaluation
   sets `tools/eval/data/th_*.tsv`; `tools/th_lexicon.py` and `lexgen` build the pack.
+- **Cantonese** (`yue`, also `yue-hk`, `zh-hk`, `zh-yue`, `zh-mo`, `yue-hant`, `yue-hans`,
+  `cantonese`; Hong Kong Cantonese in traditional characters, simplified ones read by their
+  traditional forms; espeak-ng voice `yue`). Read by the Mandarin front end with its segmentation
+  and tables, plus `zh/jyutping.rs` and Cantonese context rules: the WebAssembly core grows by
+  20 KB and every table is in the `yue` pack (1.3 MB, fetched on first use or compiled in with
+  `bundle`): rime-cantonese's word list with readings as said and changed tones, its frequency
+  list, rime-cantonese-upstream's ranking of each character's readings (all CC BY 4.0), the Unicode
+  Han Database's `kCantonese` readings and variant mappings, about 110 readings written for
+  uccharan (colloquial readings of characters standing alone, particles, 呢 ni1, 到 dou2, 下 haa5),
+  and the reference voice's readings for compatible mode. Improved mode: IPA with Chao tone letters
+  (six tones, checked syllables with unreleased stops), colloquial against literary readings (成日
+  seng4 jat6, 生活 sang1 wut6), changed tones from the word list and by rule (阿陳 aa3 can2, 紅紅哋
+  hung4 hung2 dei2). Compatible mode reproduces espeak-ng 1.52.0's `yue` voice (run as a black box):
+  PER 0.26 % on 2,000 held-out Tatoeba sentences (0.07 % without Latin letters or digits), 1.8×
+  espeak-ng's speed at the median. Gold sets, held-out halves: hand-written (140 sentences) 2.2 % of
+  syllables wrong against espeak-ng's 15.1 %; HKCanCor recorded speech 5.9 % against 14.1 %.
+  Numbers in improved and normalise-only mode: 萬 and 億 grouping, 兩, 廿 for 21–29, ordinals with
+  第, decimals with 點, per cent, fractions, ranges, dates, clock times with 點 and 分 (點半 in
+  speech), money as 蚊 毫 仙 in speech and 元 角 港元 in writing, telephone numbers digit by digit;
+  espeak-like normalisation reads digits in the reference's stretches. Python, WebAssembly, C and
+  the demo take the new tag; evaluation sets `tools/eval/data/yue_*.tsv`, `tools/eval/yue_gold.py`,
+  `tools/yue_lexicon.py`; the lexgen Chinese builder serves both packs. Chinese compatible mode
+  looks words up through the key filter first and reuses its key buffers (Mandarin too, about a
+  quarter faster).
 - **Mandarin Chinese** (`cmn`, also `zh`, `zh-cn`, `zh-hans`, `zh-sg`, `zh-tw`, `zh-hant`, `zho`,
   `chi`; simplified and traditional characters, traditional read with mainland readings; espeak-ng
   voice `cmn`, which the Piper `zh_CN` voices read). Its own front end, `crates/uccharan/src/zh/`,

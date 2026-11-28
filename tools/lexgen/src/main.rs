@@ -507,10 +507,13 @@ fn main() {
                     }),
                 ));
             }
-            // Mandarin: dictionary, character readings and compatible readings.
-            if only.as_deref().is_none_or(|o| o == "cmn") {
-                let root = &root;
-                jobs.push(("cmn.ucd", Some("cmn"), Box::new(move || zh::build(root))));
+            // Mandarin and Cantonese: dictionary, character readings and
+            // compatible readings.
+            for (name, tag) in [("cmn.ucd", "cmn"), ("yue.ucd", "yue")] {
+                if only.as_deref().is_none_or(|o| o == tag) {
+                    let root = &root;
+                    jobs.push((name, Some(tag), Box::new(move || zh::build(root, tag))));
+                }
             }
             // Thai: segmentation dictionary and respellings.
             if only.as_deref().is_none_or(|o| o == "th") {

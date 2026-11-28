@@ -64,6 +64,17 @@ naturally in **both** modes unless you ask for the reference's readings (`normal
 | Word boundaries | the reference's words | jieba-style dictionary segmentation; no stress marks |
 | Numbers | the reference's (2,222: 二 千 二百 二十二) with `Normalize::EspeakLike`; natural readings otherwise | natural readings, 幺 for 1 in telephone numbers |
 
+## Cantonese
+
+| What | Compatible | Improved |
+| --- | --- | --- |
+| Tones | the reference's digits inside the syllable (before a final m n p t k): `1`–`6`, `ɜ` for 3, `7` for some tone-1 syllables | Chao tone letters after the syllable: ˥ ˧˥ ˧ ˨˩ ˩˧ ˨; checked syllables with the level tone of their register and an unreleased stop (`jɐt̚˥`) |
+| Vowels | the reference's Jyutping spellings (`aa`, `oe`, `eo`, `yu`) | IPA: aː against ɐ, ɛː, iː, ɔː, uː, œː, ɵ, yː, ɪŋ ɪk̚, ʊŋ ʊk̚ |
+| Colloquial and literary readings | the reference's reading of each character and listed word | the word list's reading, the colloquial one for a character alone (驚 geng1, 平 peng4) |
+| Changed tones (變調) | in the reference's listed words | the word list's, and 阿 + name, reduplication before 哋, 下 and 吓 after a verb |
+| Particles | the reference's | a hand-written list (嗎 maa3, 咪 mai6, 囉 lo1, 嘞 laak3) |
+| Numbers | the reference's stretches with `Normalize::EspeakLike`; natural readings otherwise | spoken readings: 廿, 兩, 點半, 蚊 毫 仙 |
+
 ## Caveats
 
 - Existing espeak-trained Hindi voices have never seen `ɽ` or a homorganic nasal after a matra.

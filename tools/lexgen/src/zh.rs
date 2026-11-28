@@ -1,6 +1,7 @@
-//! The Mandarin pack `cmn.ucd` (see `uccharan::zh::dict` for the format)
-//! from data/sources/cmn: chars.tsv, words.tsv and compat.tsv, written by
-//! tools/zh_lexicon.py.
+//! The Mandarin and Cantonese packs `cmn.ucd` and `yue.ucd` (see
+//! `uccharan::zh::dict` for the format) from data/sources/<tag>: chars.tsv,
+//! words.tsv and compat.tsv, written by tools/zh_lexicon.py and
+//! tools/yue_lexicon.py.
 
 use std::collections::BTreeMap;
 use std::path::Path;
@@ -38,8 +39,9 @@ impl Syllables {
     }
 }
 
-pub fn build(root: &Path) -> Vec<u8> {
-    let dir = root.join("data/sources/cmn");
+/// `tag`: `cmn` or `yue`.
+pub fn build(root: &Path, tag: &str) -> Vec<u8> {
+    let dir = root.join("data/sources").join(tag);
     let chars = rows(&dir.join("chars.tsv"));
     let words = rows(&dir.join("words.tsv"));
     let compat = rows(&dir.join("compat.tsv"));
@@ -172,16 +174,20 @@ pub fn build(root: &Path) -> Vec<u8> {
     for row in &compat {
         b.entry(&row[0], &row[1]);
     }
+    let source = if tag == "yue" {
+        "rime-cantonese and rime-cantonese-upstream word, character and frequency lists \
+         (CC BY 4.0); Unicode Han Database (Unicode License v3); hand-written readings; \
+         compatible readings derived from running espeak-ng 1.52.0 on the characters and words"
+    } else {
+        "jieba dictionary (MIT); Unicode Han Database (Unicode License v3); AOSP PinyinIME \
+         word list (Apache-2.0); hand-written readings; compatible readings derived from \
+         running espeak-ng 1.52.0 on the characters and words"
+    };
     b.key_filter(10)
-        .meta("lang", "cmn")
-        .meta(
-            "source",
-            "jieba dictionary (MIT); Unicode Han Database (Unicode License v3); AOSP PinyinIME \
-             word list (Apache-2.0); hand-written readings; compatible readings derived from \
-             running espeak-ng 1.52.0 on the characters and words",
-        )
+        .meta("lang", tag)
+        .meta("source", source)
         .section(*b"ZHSY", zhsy)
         .section(*b"ZHCH", zhch)
         .section(*b"ZHWD", zhwd);
-    b.build().expect("build cmn")
+    b.build().expect("build zh pack")
 }

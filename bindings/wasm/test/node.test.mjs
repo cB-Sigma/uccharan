@@ -149,6 +149,13 @@ test("Mandarin: segmentation, polyphones, tone sandhi, numbers", async () => {
   assert.equal((await uccharan.normalize("我有2个苹果。", { lang: "cmn" })).text, "我有两个苹果。");
 });
 
+test("Cantonese: Jyutping readings, changed tones, numbers", async () => {
+  assert.ok(uccharan.LANGUAGES.includes("yue"));
+  assert.equal(await uccharan.phonemize("你好，香港！", { lang: "zh-hk" }), "nˈei5 hˈou2, hˈoenɡ1 ɡˈonɡ2!");
+  assert.equal(await uccharan.phonemize("廣東話", { lang: "yue", improved: true }), "kʷɔːŋ˧˥tʊŋ˥waː˧˥");
+  assert.equal((await uccharan.normalize("我有2個蘋果，HK$12.50。", { lang: "yue" })).text, "我有兩個蘋果，十二港元五角。");
+});
+
 test("Kashmiri: Perso-Arabic and Devanagari, one reading in both modes", async () => {
   assert.ok(uccharan.LANGUAGES.includes("ks"));
   assert.equal(await uccharan.phonemize("کٲشُر زَبان", { lang: "ks" }), await uccharan.phonemize("کٲشُر زَبان", { lang: "kashmiri", improved: true }));

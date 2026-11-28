@@ -763,6 +763,58 @@ Speed: `tools/bench/compare.py --langs cmn --rounds 5 --threads 1` on a shared 4
 machine busy with other builds: 18.7 µs per sentence at the median against 50.4 µs (**2.7×**), p99
 79 µs against 406 µs, throughput 3.7× (46 k against 12 k space-separated chunks per second).
 
+
+### Cantonese (compatible and improved mode)
+
+Sentences: Tatoeba (`yue`, mostly traditional characters; 1,000 dev, 2,000 held-out, split by a
+hash of the sentence id, `build_lang_sets.py yue`). Reference: espeak-ng **1.52.0**, voice `yue`,
+through its library API (`espeakng-loader`). `python tools/eval/run_eval.py --lang yue --set
+heldout`.
+
+| set | PER | without stress | without digits | identical sentences | Piper shape PER |
+|---|---|---|---|---|---|
+| Tatoeba dev (1,000) | 0.18 % | 0.17 % | 0.14 % | 87.9 % | 1.19 % |
+| Tatoeba held-out (2,000) | **0.26 %** | 0.26 % | 0.17 % | 88.6 % | 1.28 % |
+
+On the 1,590 held-out sentences without Latin letters or digits the PER is 0.07 %. Most of the
+rest is English words, which the reference reads with its `en` voice and uccharan with its British
+RP one (`a`→`æ` is the most frequent difference), and digits (sentences with digits: 0.66 %).
+The Piper-shape figure is high for a reason outside uccharan: the black-box tool recovers the
+reference's clause terminators from the stretch of text it consumed and misses the full-width
+Chinese signs (，？！), so the reference side has no commas where uccharan writes them (the same
+holds for Mandarin). Compatible mode's readings come from the reference's output on each
+character, on the words of the dictionary and frequency lists and on HKCanCor's words and word
+pairs (`tools/yue_lexicon.py --compat`); its number readings were worked out from its output on
+numbers and are read at run time by `zh/norm.rs`.
+
+Improved mode is scored on two references with Jyutping as said (`python tools/eval/yue_gold.py
+--split heldout`, `--hkcancor DIR`); the Jyutping is written in improved mode's notation by the
+script and uccharan's output is cut after each run of tone letters, so the rates are per syllable.
+espeak-ng's output is turned back into Jyutping (its symbols are Jyutping's) and scored the same
+way.
+
+| set | syllables wrong | tones wrong | segments wrong (no tone) | sentences exact | espeak-ng: syllables / tones wrong |
+|---|---|---|---|---|---|
+| hand-written, dev (70 sentences, 417 syllables) | 0.7 % | 0.2 % | 0.5 % | 95.7 % | 18.9 % / 12.5 % |
+| hand-written, held-out (70, 417) | **2.2 %** | 1.9 % | 0.7 % | 87.1 % | 15.1 % / 9.4 % |
+| HKCanCor, dev files (3,671 utterances, 42,135 syllables) | 5.9 % | 3.7 % | 1.5 % | 57.4 % | 14.6 % / 9.6 % |
+| HKCanCor, held-out files (4,226, 47,353) | **5.9 %** | 3.3 % | 2.2 % | 58.8 % | 14.1 % / 9.6 % |
+
+The hand-written set (`tools/eval/gold/yue/gold.tsv`, 140 sentences on polyphones, colloquial and
+literary readings, changed tones, checked syllables, particles, numbers and simplified characters)
+was written for this project; odd ids are the development half. The dev half and HKCanCor's dev
+files were used to fix the data (the colloquial reading of characters standing alone, particles,
+the resultative 到, the delimitative 下); the held-out halves were scored once. Held-out misses:
+行人 read with haang4, 女 after 個 without its changed tone, 重 (zung6 "still") read cung5
+"heavy", 3樓 without the changed tone of 樓, 到 in 搵到份工 read dou3, 個名 read ming4, 嘅 as a question particle (ge2), 會 in
+simplified text. HKCanCor (K. K. Luke and M. L. Y. Wong, CC BY 4.0; evaluation input only) is
+recorded speech of the 1990s with its own character conventions (喇 for laa1, 哩 for ni1, 來 for
+lai4, 重 for zung6), which account for about a quarter of its disagreement.
+
+Speed (`tools/bench/compare.py --langs yue --threads 1`, shared 4-vCPU Linux machine, load 4.7):
+53.8 µs per sentence at the median against espeak-ng's 96.9 µs, **1.8×**; throughput 47 k against
+26 k words per second.
+
 ### Korean (compatible and improved mode)
 
 Sentences: Tatoeba (`kor`; 1,000 dev, 2,000 held-out, split by a hash of the sentence id) and
@@ -1631,7 +1683,7 @@ on the opt-level "s" build, about 80 KB less.
 | Lexicon path > 100 k words/s | 0.58 M words/s through ctypes | yes |
 | WebAssembly within 2–3× of native | 14.6 µs vs 11.8 µs p50 for en-US (1.2×) | yes |
 | Per-language data < 5 MB | en 0.73 MB (+ 1.9 MB for Kokoro English), hi 3 KB | yes |
-| WebAssembly core < 3 MB (2.5 MB until 53 languages, 2 MB until 44) | 2.37 MiB with 59 languages (2,485,526 bytes, Japanese's reader added, 79 KB; its dictionary is the `ja` pack; 2.30 MiB with 58 (2,406,925 bytes, Thai's reader and number reader added, 43 KB; its dictionary is the `th` pack; 2.25 MiB with 57, 2,363,760 bytes, built with opt-level "s" since the `wasm-release` profile; 2.73 MiB, 2,863,738 bytes, at opt-level 3 with Hebrew's reader added, 61 KB; its word list is a pack; 2.67 MiB with 56, 2,802,173 bytes, Tagalog added; 2.64 MiB with 55 (2,767,398 bytes, Mandarin's reader added; its tables are the `cmn` pack); 2.58 MiB with 54 (2,700,848 bytes, Korean added with its hanja table), 2.45 MiB with 53, 2.42 MiB with 52, 2.33 MiB with 49, 439 KiB with two; the French and Vietnamese accents keep one copy of their base language file) | yes |
+| WebAssembly core < 3 MB (2.5 MB until 53 languages, 2 MB until 44) | 2.39 MiB with 60 languages (2,505,726 bytes, Cantonese's reader added, 20 KB; its tables are the `yue` pack); 2.37 MiB with 59 (2,485,526 bytes, Japanese's reader added, 79 KB; its dictionary is the `ja` pack; 2.30 MiB with 58 (2,406,925 bytes, Thai's reader and number reader added, 43 KB; its dictionary is the `th` pack; 2.25 MiB with 57, 2,363,760 bytes, built with opt-level "s" since the `wasm-release` profile; 2.73 MiB, 2,863,738 bytes, at opt-level 3 with Hebrew's reader added, 61 KB; its word list is a pack; 2.67 MiB with 56, 2,802,173 bytes, Tagalog added; 2.64 MiB with 55 (2,767,398 bytes, Mandarin's reader added; its tables are the `cmn` pack); 2.58 MiB with 54 (2,700,848 bytes, Korean added with its hanja table), 2.45 MiB with 53, 2.42 MiB with 52, 2.33 MiB with 49, 439 KiB with two; the French and Vietnamese accents keep one copy of their base language file) | yes |
 | en-US sentence PER ≤ 5 % vs reference | 1.16 % | yes |
 | Hindi PER ≤ 5 % vs reference | 0.09 % | yes |
 | End-to-end WER within +0.5 (en) / +1.0 (hi) on two Piper voices per language | en-US: amy-low +0.02 (0.2.0; earlier 0.2.0 builds +0.21 and +0.30), lessac −0.09 (0.1.0); en-GB: one voice, +0.11 (interval up to +0.77); hi: one voice, −0.12 | en-US yes; en-GB and Hindi on one voice only |

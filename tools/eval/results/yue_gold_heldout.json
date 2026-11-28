@@ -1,0 +1,48 @@
+{
+ "set": "gold/yue/gold.tsv (heldout)",
+ "sentences": 70,
+ "syllables": 417,
+ "syllable_error_rate": 0.02158273381294964,
+ "tone_error_rate": 0.019184652278177457,
+ "segment_error_rate_without_tone": 0.007194244604316547,
+ "sentence_exact": 0.8714285714285714,
+ "by_category": {
+  "changed": {
+   "syllables": 80,
+   "syllable_error_rate": 0.0375
+  },
+  "checked": {
+   "syllables": 60,
+   "syllable_error_rate": 0.0
+  },
+  "literary": {
+   "syllables": 9,
+   "syllable_error_rate": 0.0
+  },
+  "number": {
+   "syllables": 84,
+   "syllable_error_rate": 0.011904761904761904
+  },
+  "particle": {
+   "syllables": 24,
+   "syllable_error_rate": 0.041666666666666664
+  },
+  "polyphone": {
+   "syllables": 146,
+   "syllable_error_rate": 0.02054794520547945
+  },
+  "simplified": {
+   "syllables": 14,
+   "syllable_error_rate": 0.07142857142857142
+  }
+ },
+ "espeak_ng": {
+  "version": "1.52.0",
+  "sentences": 70,
+  "syllables": 417,
+  "syllable_error_rate": 0.1510791366906475,
+  "tone_error_rate": 0.09352517985611511,
+  "segment_error_rate_without_tone": 0.10071942446043165,
+  "sentence_exact": 0.38571428571428573
+ }
+}

@@ -302,6 +302,20 @@ Number spans carry `value` (the digits read).
   by digit (2024年3月5日, 2024-03-05, 15/08/2024 二零二四年三月五日); clock times (3:05 三点零五分, 2:00
   两点); telephone numbers digit by digit (138-1234-5678, 11-digit mobiles, numbers starting with 0),
   with 幺 for 1 in improved mode (幺三八…) and 一 otherwise. Sentences end after 。！？.
+- **Cantonese** (`yue`; the same module): numbers in traditional characters with 萬 and 億
+  grouping (20500 兩萬零五百), 兩 before 百 千 萬 億 and before a classifier (200 兩百, 2個 兩個, but 第2
+  第二, 2號 二號), **廿** for twenty in 21–29 (22 廿二, 125 一百廿五; 20 stays 二十) and 三十 for the
+  thirties: the colloquial 卅 is not written, and 卅 found in text is read as 三十; ordinals with 第;
+  decimals with 點 (3.14 三點一四); per cent (百分之五十); fractions (四分之三); negative numbers (負五);
+  ranges with 至 in writing (三至五) and 到 in speech; dates with the year digit by digit and 日 in
+  writing (2024-03-05 二零二四年三月五日), 號 in speech (三月五號); clock times with 點 and 分 (3:05
+  三點零五分, 2:00 兩點), 半 for half past in speech (3:30 三點半, written 三點三十分; 個字, the
+  five-minute units, are not produced and are read as written); money in writing as 元 and 角
+  (HK$12.50 十二港元五角, $12.50 十二元五角, US$ 美元, € 歐元, £ 英鎊) and in speech, for the
+  phonemiser's improved mode, as **蚊**, **毫** and **仙** (HK$12.50 十二蚊五毫, $0.50 五毫, $3.05
+  三蚊零五仙, US$5 五美金, € 歐羅); telephone numbers digit by digit with 1 as 一 (2345 6789, +852
+  2345 6789). Normalise-only mode writes the written forms; the phonemiser's improved mode reads the
+  spoken ones. Output is in traditional characters, also for simplified input.
 - **Tagalog** (`tl`; `crates/uccharan/src/tl.rs`): Tagalog numbers (*21* dalawampu't isa, *400*
   apat na raan, *1,525* isang libo limang daan at dalawampu't lima) with the linker before a
   counted word (*3 aso* tatlong aso); ordinals with ika- (*ika-3* ikatlo); decimals with punto and

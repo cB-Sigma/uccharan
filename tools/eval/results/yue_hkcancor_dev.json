@@ -1,0 +1,18 @@
+{
+ "set": "hkcancor (dev)",
+ "sentences": 3671,
+ "syllables": 42135,
+ "syllable_error_rate": 0.05845496618013528,
+ "tone_error_rate": 0.03652545389818441,
+ "segment_error_rate_without_tone": 0.027103358253233654,
+ "sentence_exact": 0.5736856442386271,
+ "espeak_ng": {
+  "version": "1.52.0",
+  "sentences": 3671,
+  "syllables": 42135,
+  "syllable_error_rate": 0.1463628812151418,
+  "tone_error_rate": 0.09592974961433487,
+  "segment_error_rate_without_tone": 0.06911119022190577,
+  "sentence_exact": 0.2122037591936802
+ }
+}

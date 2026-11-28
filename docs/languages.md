@@ -1,7 +1,7 @@
 # Languages
 
-uccharan phonemises 58 language tags. English (US and British) and Hindi have hand-built front
-ends with their own lexicons, and Arabic, Hebrew, Korean, Mandarin and Thai have their own readers; the others run on two shared engines, one for Brahmic and
+uccharan phonemises 60 language tags. English (US and British) and Hindi have hand-built front
+ends with their own lexicons, and Arabic, Hebrew, Korean, Mandarin, Cantonese and Thai have their own readers; the others run on two shared engines, one for Brahmic and
 Perso-Arabic scripts and one for alphabets (Latin-script languages, Greek, and Russian in
 Cyrillic), each driven by a short language file of letters, rewrite rules, exceptions and number
 words (`crates/uccharan/lang/*.lang`; see [adding-a-language.md](adding-a-language.md)).
@@ -84,6 +84,7 @@ Runs on that machine differ by about ±10 %.
 | Ukrainian ⁂ | `uk` | `uk` | Tatoeba, 2,000 sentences | 5.14 % | 5.07 % | 1.1× | Piper `uk_UA` (lada, mykyta, oleksa, tetiana; `ukrainian_tts` reads letters, not phonemes) |
 | Korean (Hangul) | `ko` | `ko` ❖ | Tatoeba, 2,000 sentences; FLORES-200, 1,012 sentences | 0.13 %; 0.45 % | 0.13 %; 0.35 % | 2.6× ❖ | Piper `ko_KR` (kss), Kitten TTS 2 Mini (3 Korean voices) |
 | Mandarin Chinese (simplified and traditional characters) | `cmn` (`zh`) | `cmn` ✧ | Tatoeba, 2,000 sentences | 0.41 % | 0.37 % | 2.7× ✧ | Piper `zh_CN` (huayan); Kokoro's Chinese voices take misaki's own phonemes (see below) |
+| Cantonese (traditional and simplified characters) | `yue` (`zh-hk`) | `yue` ✧ | Tatoeba, 2,000 sentences | 0.26 % | 0.26 % | 1.8× ✧ | none (no open voice reads espeak-ng's `yue` phonemes; see below) |
 | Tagalog (Filipino) | `tl` | none ✱ | Tatoeba, 2,000 sentences; FLORES-200, 1,012 sentences | — ✱ | — | — ✱ | none |
 | Hebrew, text as written (unpointed), rule layer | `he` | none ⌘ | Tatoeba, 2,000 sentences | 15.4 % ⌘ | — | 1.4× ⌘ | Piper `he_IL` (saspeech) |
 | Hebrew, with the optional `diac-he` pack | `he` | none ⌘ | Tatoeba, 2,000 sentences | 3.46 % ⌘ | — | | |
@@ -99,6 +100,16 @@ the dictionary's words alone, see below) and its digits. Speed: `tools/bench/com
 at the median against 50.4 µs, throughput 3.7×. espeak-ng's Mandarin writes tones 1 and 4 with the
 same symbol (`5`) and has no third-tone sandhi; compatible mode keeps that, as the Piper voice was
 trained on it. Improved mode is measured on a gold set instead (below).
+
+✧ Cantonese: espeak-ng 1.52.0 (library API, `espeakng-loader` wheel). 88.6 % of the held-out
+sentences come out identical; on the 1,590 sentences without Latin letters or digits the PER is
+0.07 %. Most of the rest is English words (the reference reads them with its `en` voice,
+uccharan with its British RP one: `a` against `æ`) and numbers. Speed: `tools/bench/compare.py
+--threads 1` on a shared 4-vCPU Linux machine busy with other builds (load 4.7)
+([`compare_yue_linux.json`](../tools/bench/results/compare_yue_linux.json)): 53.8 µs per sentence
+at the median against 96.9 µs, throughput 1.8×. The Tatoeba Cantonese sentences are long (4.5
+times the bytes of the Mandarin set), and espeak-ng's Cantonese reads them mostly character by
+character, which is cheap for it too.
 
 ❖ Korean: espeak-ng 1.52.0 (library API, as installed by the `espeakng-loader` wheel). The
 remaining disagreement on the news sentences is almost all in English words, which the reference
@@ -1322,7 +1333,7 @@ Taiwanese Guoyu readings (垃圾 lèsè, 和 hàn) are not modelled.
   found like the other word tables (`ensure`, `UCCHARAN_DATA_DIR`, the cache, or `bundle`).
 - **Not done yet**: a polyphone model for the readings no list has (g2pW); CC-CEDICT's readings
   (CC BY-SA, only possible as a separate pack); Kokoro's Chinese phonemes (misaki's pinyin-to-IPA
-  with tone arrows), so the `kokoro` profile has no Mandarin; Cantonese.
+  with tone arrows), so the `kokoro` profile has no Mandarin. Cantonese is its own language, `yue` (below).
 
 Gold set (`tools/eval/zh_gold.py`, 160 hand-written sentences with polyphones, sandhi, neutral
 tones, erhua, numbers and traditional characters; pinyin as said): held-out half, syllables
@@ -1330,7 +1341,72 @@ tones, erhua, numbers and traditional characters; pinyin as said): held-out half
 classes the reference can write (1 and 4 together, 2, 3, neutral) 2.4 % wrong against espeak-ng's
 10.9 %.
 
-### Hebrew
+### Cantonese
+
+`yue` (also `yue-hk`, `zh-hk`, `zh-yue`, `zh-mo`, `yue-hant`, `yue-hans`, `cantonese`): Hong Kong
+Cantonese in traditional characters (or simplified ones, read by their traditional forms), read
+by the Mandarin front end (`crates/uccharan/src/zh/`: the same segmentation and tables, with
+`jyutping.rs` for the sounds) from the `yue` pack (1.3 MB, fetched on first use like the other word
+tables; the WebAssembly core gains 20 KB of reader and no table). Nothing comes from espeak-ng's
+data or rules; it was only run as a black box.
+
+- **Segmentation**: the most probable path through the words of rime-cantonese's word list (CC BY
+  4.0, 103 k words, readings as said with their changed tones) with the frequencies of its
+  `essay-cantonese.txt`. Simplified characters are looked up by their traditional forms (Unihan
+  `kTraditionalVariant`, the most frequent form), and the variant forms of Hong Kong and Taiwan
+  text by the standard forms of the list (為 → 爲, 裡 → 裏, 啟 → 啓: Unihan's semantic variants with
+  the same reading and a much higher frequency).
+- **Readings**: a word's own reading where the list has one; else each character's reading, ranked
+  by rime-cantonese-upstream's `char.csv` (預設, 常用, 罕見) and the weights of
+  `jyut6ping3.chars.dict.yaml` (Unihan `kCantonese` for characters the lists lack), inside a word
+  the reading most words of the list give it. **Colloquial and literary readings**: where the list
+  gives a word both (成日 seng4 / sing4, 生 saang1 / sang1) the colloquial one (the -eng -ek and
+  -aang -aak finals) is taken; a character standing alone takes its colloquial reading (驚 geng1,
+  聲 seng1, 平 peng4, 返 faan1, 使 sai2), and words keep theirs (學生 hok6 saang1, 生活 sang1 wut6,
+  聽日 ting1 jat6). About 110 readings were written for this project
+  (`data/sources/yue/readings.tsv`): sentence-final particles (嗎 maa3, 咪 mai6, 囉 lo1, 嘞 laak3),
+  呢 ni1 "this" before a classifier, the resultative 到 dou2 (搵到, 聽唔到), the delimitative 下
+  haa5 (睇下), 文 man2 in language names, 年 nin2 in 今年 and 出年.
+- **Changed tones (變調)**: the list writes them in its words (銀包 ngan4 baau1, 舊年 gau6 nin2,
+  廚房 cyu4 fong2, 電話 din6 waa2); rules add the high rising tone of a one-syllable name after 阿
+  (阿陳 aa3 can2), of the second syllable of a reduplicated adjective before 哋 or 地 (紅紅哋 hung4
+  hung2 dei2), 下 and 吓 after a one-syllable verb (haa5), and 只 after a numeral (zek3, for 隻).
+- **Tones**: six (the nine traditional tones with the three entering tones of checked syllables
+  -p -t -k written as tones 1, 3 and 6, as Jyutping does); improved mode writes Chao tone letters
+  after each syllable: ˥ (55), ˧˥ (35), ˧ (33), ˨˩ (21), ˩˧ (13), ˨ (22), the same letter for a
+  checked syllable of the same register; final stops unreleased (p̚ t̚ k̚), long aː against short ɐ,
+  ɪŋ ɪk̚ ʊŋ ʊk̚, the syllabic nasals m̩ ŋ̍ (Help:IPA/Cantonese; Matthews and Yip 2011; Bauer and
+  Benedict 1997), syllables of a word written together as in Mandarin's improved mode: 廣東話
+  `kʷɔːŋ˧˥tʊŋ˥waː˧˥`, 食飯 `sɪk̚˨faːn˨`. Initial n- and ng- are kept (no n/l or ng/∅ merger).
+- **Compatible mode** reproduces espeak-ng 1.52.0's `yue` voice the way Mandarin's does: its
+  reading of each character and of the 4,000 words it reads as one (learnt from its output on the
+  characters, on the list's and the frequency list's words and on HKCanCor's words and word pairs,
+  `data/sources/yue/compat.tsv`), a syllabic ng said ŋ before ŋ (唔啱 `ŋ4 ŋˈaa1m`), and with
+  `Normalize::EspeakLike` its number readings: numbers below ten thousand as one stretch (2,024 二
+  千 二十 四), larger ones in stretches cut after the ten-thousands, which it says baak maan, and
+  after 零 X 千; decimals digit by digit with no word for the point; stress on the last syllable of
+  a stretch and on every other syllable from the first.
+- **Voices**: espeak-ng has a `yue` voice, but no open voice trained on its phonemes is known:
+  Piper has no Cantonese voice, and the Cantonese voices bolo-speech lists (CosyVoice, FireRedTTS,
+  the cloud voices) read text, not phonemes. Compatible mode serves voices trained on espeak-ng's
+  `yue` output; improved mode, voices trained on IPA or Jyutping-derived phonemes.
+- **Not done yet**: a polyphone model for readings no list has; the n/l and ng/∅ mergers of
+  younger speakers; Cantonese in other places (Guangzhou readings); Kokoro (no Cantonese voice).
+
+Gold sets (`tools/eval/yue_gold.py`; Jyutping as said, written in improved mode's IPA by the same
+notation):
+
+| Set | Sentences | Syllables wrong | Tones wrong | Sentences exact | espeak-ng 1.52.0: syllables, tones wrong |
+| --- | --- | --- | --- | --- | --- |
+| Hand-written (`tools/eval/gold/yue/gold.tsv`), held-out half | 70 | 2.2 % | 1.9 % | 87.1 % | 15.1 %, 9.4 % |
+| HKCanCor (recorded speech, CC BY 4.0), held-out half of the files | 4,226 | 5.9 % | 3.3 % | 58.8 % | 14.1 %, 9.6 % |
+
+The hand-written set (140 sentences: polyphones, colloquial and literary readings, changed tones,
+checked syllables, particles, numbers, simplified characters) was written for this project from
+Matthews and Yip; the development half is at 0.7 %. HKCanCor transcribes speech of the 1990s with
+its own character conventions (喇 for laa1, 哩 for ni1, 嚟 written 來 and 仲 written 重), which
+make up about a quarter of the disagreement there.
+
 
 **Hebrew** (`he`, also `heb`, `iw`, `he-il`, `hebrew`) is Modern Israeli Hebrew in the Hebrew
 script, with or without its vowel points (niqqud). It has its own front end,
