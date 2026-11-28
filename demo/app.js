@@ -78,6 +78,7 @@ const GROUPS = [
     ["ru", "Russian · Русский", ["Здравствуйте! Встреча 5 мая в 12:30, т. е. через неделю.", "Я пять лет жил в Москве."]],
     ["fi", "Finnish · Suomi", ["Hyvää huomenta, mitä kuuluu?"]],
     ["ca", "Catalan · Català", ["Bon dia, com estàs?"]],
+    ["lv", "Latvian · Latviešu", ["Labdien! 2024. gada 15. martā biļete maksāja 12,50 €, vilciens atiet plkst. 10.30."]],
   ]],
   ["Southeast Asian", [
     ["id", "Indonesian · Bahasa Indonesia", ["Harganya Rp 15.000 pada tanggal 17/08/2024 pukul 10.30."]],

@@ -732,6 +732,31 @@ fn malay_forms() {
     }
 }
 
+/// Latvian: CLDR cardinals, ordinals in the case of the word after them,
+/// the year-first date, euro after the amount, the decimal comma.
+#[test]
+fn latvian_forms() {
+    for (t, want) in [
+        ("Ieradās 25 cilvēki.", "Ieradās divdesmit pieci cilvēki."),
+        ("1998. gadā", "tūkstoš deviņsimt deviņdesmit astotajā gadā"),
+        ("2024. gada", "divtūkstoš divdesmit ceturtā gada"),
+        ("3. vietā", "trešajā vietā"),
+        (
+            "15.03.2024",
+            "divtūkstoš divdesmit ceturtā gada piecpadsmitais marts",
+        ),
+        ("3,5", "trīs komats pieci"),
+        ("15%", "piecpadsmit procenti"),
+        ("5 €", "pieci eiro"),
+        ("10:30", "desmit trīsdesmit"),
+        ("u.c.", "un citi."),
+    ] {
+        let n = norm(t, Lang::Lv);
+        check(t, &n);
+        assert_eq!(n.text, want, "{t}");
+    }
+}
+
 /// Swahili: the scale word before its count, na before the units, Swahili
 /// time, shillings and per cent before the amount, units before the number.
 #[test]
@@ -943,6 +968,7 @@ fn latin_numbers_round_trip() {
         (Lang::Ms, 1.0),
         (Lang::Ru, 0.5),
         (Lang::Sw, 1.0),
+        (Lang::Lv, 5.0),
         (Lang::Vi, 18.0),
         (Lang::Uk, 0.5),
         (Lang::Tl, 0.5),

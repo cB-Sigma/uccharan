@@ -1,0 +1,40 @@
+# Latvian: written by hand before the Latvian normaliser was written; split fixed then.
+# Cardinals in the written forms of Unicode CLDR (divsimt, tūkstoš) or the counting forms;
+# ordinals in the case of the word after them; dates in the order y. gada d. MMMM.
+# split	class	input	expected	options
+dev	cardinal	25	divdesmit pieci	
+heldout	cardinal	11	vienpadsmit	
+dev	cardinal	100	simts || simt	
+heldout	cardinal	101	simts viens || simt viens	
+dev	cardinal	200	divsimt || divi simti	
+heldout	cardinal	1000	tūkstotis || tūkstoš	
+dev	cardinal	2024	divtūkstoš divdesmit četri || divi tūkstoši divdesmit četri	
+heldout	cardinal	1 500	tūkstoš piecsimt || tūkstotis pieci simti	
+dev	cardinal	1 000 000	viens miljons	
+heldout	cardinal	3000000	trīs miljoni	
+dev	ordinal	5. vieta	piektā vieta	
+heldout	ordinal	3. vietā	trešajā vietā	
+dev	ordinal	21. gadsimtā	divdesmit pirmajā gadsimtā	
+heldout	ordinal	20. gadsimts	divdesmitais gadsimts	
+dev	year	1998. gadā	tūkstoš deviņsimt deviņdesmit astotajā gadā	
+heldout	year	2024. gada	divtūkstoš divdesmit ceturtā gada	
+dev	date	15.03.2024	divtūkstoš divdesmit ceturtā gada piecpadsmitais marts	
+heldout	date	01.01.2000	divtūkstošā gada pirmais janvāris	
+dev	decimal	3,5	trīs komats pieci	
+heldout	decimal	0,25	nulle komats divdesmit pieci	
+dev	percent	15%	piecpadsmit procenti	
+heldout	percent	2,5%	divi komats pieci procenti	
+dev	money	5 €	pieci eiro	
+heldout	money	€21	divdesmit viens eiro	
+dev	money	$10	desmit dolāru || desmit dolāri	
+heldout	money	$3	trīs dolāri	
+dev	money	£1	viena mārciņa	
+heldout	money	2,50 €	divi eiro un piecdesmit centi || divi komats piecdesmit eiro	
+dev	time	10:30	desmit trīsdesmit	
+heldout	time	plkst. 9.15	pulksten deviņi piecpadsmit	
+dev	abbreviation	u.c.	un citi	
+heldout	abbreviation	utt.	un tā tālāk	
+dev	abbreviation	piem.	piemēram	
+heldout	abbreviation	t.i.	tas ir	
+dev	measure	5 km	pieci kilometri	
+heldout	measure	2 kg	divi kilogrami	

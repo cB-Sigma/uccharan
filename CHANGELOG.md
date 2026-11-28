@@ -7,6 +7,18 @@ All notable changes are listed here. The format follows
 
 ### Added
 
+- **Latvian** (`lv`, also `lv-lv`, `lav`, `lvs`, `latvian`; espeak voice `lv`, as the Piper voice
+  `lv_LV-aivars-medium`). Letter rules written from descriptions of the language (not from
+  espeak-ng): initial stress, the macron vowels, ķ ģ ļ ņ, the affricates, o as uo or o, the open
+  ē before a back vowel and a short list of open-e stems (tones are not marked); compatible mode
+  with the reference voice's habits (doubled l, velar n before d, syllabic m and l, z-, the long ā
+  before k) and its number readings; improved mode without them. Numbers by the CLDR rules in
+  improved and normalise-only mode, ordinals (written for uccharan; CLDR has none) in the case of
+  the word after them, dates in CLDR's order, money with the amount's form (new `plural baltic`),
+  clock times, abbreviations. Held-out FLORES-200 against espeak-ng 1.52.0: PER 1.98 % (1.43 %
+  without digits); improved-mode test words 28/30 (reference 27/30); normalise-only held-out rows
+  14/18 (15/18 after one fix); 3.7× espeak-ng's throughput on one thread. Python, npm and demo; eval sets, gold sets,
+  docs, DATA_LICENSES.
 - **Thai** (`th`, also `tha`, `th-th`, `thai`). Its own front end, `crates/uccharan/src/th/`, and
   a new pack, `th` (0.9 MB, fetched on first use or compiled in with `bundle`): the segmentation
   dictionary from PyThaiNLP's word list with Thai National Corpus frequencies (both CC0-1.0),

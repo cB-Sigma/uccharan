@@ -298,6 +298,10 @@ pub enum Plural {
     /// One: ending in 1 but not 11; plural: ending in 2-4 but not 12-14;
     /// many: the rest (Russian, Ukrainian).
     EastSlavic,
+    /// One: ending in 1 but not 11; many: ending in 0 or 11-19 (the
+    /// genitive plural); plural: the rest (Latvian, Lithuanian; Icelandic,
+    /// which has no many form, takes the plural there).
+    Baltic,
 }
 
 /// Currency words that agree with the amount (improved mode and
@@ -310,7 +314,8 @@ pub struct MoneyWords {
     /// where they are not the `currency` word.
     pub singular: Vec<(char, Vec<String>)>,
     /// `currency-many $ dolarów`: the word(s) after a "many" amount
-    /// (`plural slavic` / `plural czech` / `plural east-slavic`).
+    /// (`plural slavic` / `plural czech` / `plural east-slavic` /
+    /// `plural baltic`).
     pub many: Vec<(char, Vec<String>)>,
     /// `currency-count € 1 un`: the words for the amount N before this
     /// currency's word (`*` for every currency).
@@ -341,7 +346,10 @@ impl MoneyWords {
             Plural::One if n == 1 => one,
             Plural::OneZero if n <= 1 => one,
             Plural::Slavic | Plural::Czech if n == 1 => one,
-            Plural::EastSlavic if n % 10 == 1 && n % 100 != 11 => one,
+            Plural::EastSlavic | Plural::Baltic if n % 10 == 1 && n % 100 != 11 => one,
+            Plural::Baltic if n % 10 == 0 || (11..=19).contains(&(n % 100)) => {
+                find(&self.many, sign).or(plural)
+            }
             Plural::EastSlavic
                 if (2..=4).contains(&(n % 10)) && !(12..=14).contains(&(n % 100)) =>
             {
@@ -658,6 +666,7 @@ impl Numbers {
                         "slavic" => Plural::Slavic,
                         "czech" => Plural::Czech,
                         "east-slavic" => Plural::EastSlavic,
+                        "baltic" => Plural::Baltic,
                         _ => Plural::One,
                     }
                 }

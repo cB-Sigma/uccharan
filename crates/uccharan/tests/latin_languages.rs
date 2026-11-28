@@ -891,3 +891,46 @@ fn currency_signs_and_decimal_comma() {
     o.lang = Lang::Es;
     assert_eq!(p.phonemize("1 500", &o), p.phonemize("1500", &o));
 }
+
+#[test]
+fn latvian() {
+    // Initial stress, long vowels with macrons, ķ ģ ļ ņ, o as uo, the open
+    // ē before a back vowel, and the reference voice's habits in compatible
+    // mode (doubled l, velar n before d, syllabic m, z- before v).
+    check(
+        Lang::Lv,
+        &[
+            ("māja", "mˈaːja"),
+            ("ķēniņš", "cˈeːniɲʃ"),
+            ("ģimene", "ɟˈimene"),
+            ("ļoti", "ʎˈuoti"),
+            ("varētu", "ʋˈaræːtu"),
+            ("cilvēks", "t͡sˈillʋæːks"),
+            ("gandrīz", "ɡˈaŋdriːz"),
+            ("pirms", "pˈirm̩s"),
+            ("uzvarēt", "ˈuz-ʋareːt"),
+            ("vairāk", "ʋˈairaːːk"),
+            ("25", "dˈiʋdesmit pˈiet͡si"),
+            ("101", "sˈimt͡s ʋˈiens"),
+            ("2024", "dˈiʋi tˈuːkstuoːʃi dˈiʋdesmit t͡ʃˈetri"),
+        ],
+    );
+    let p = Phonemizer::new();
+    let mut o = Options::new(Lang::Lv);
+    o.mode = uccharan::Mode::Improved;
+    for (text, want) in [
+        ("cilvēks", "t͡sˈilʋæːks"),
+        ("gandrīz", "ɡˈandriːz"),
+        ("uzvarēt", "ˈuzʋareːt"),
+        (
+            "1998. gadā",
+            "tˈuːkstuoʃ dˈeʋiɲsimt dˈeʋiɲdesmit ˈastuotajaː ɡˈadaː",
+        ),
+    ] {
+        assert_eq!(
+            uccharan::profile::nfd(&p.phonemize(text, &o)),
+            uccharan::profile::nfd(want),
+            "{text}"
+        );
+    }
+}

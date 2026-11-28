@@ -718,6 +718,47 @@ phoneme maps). Gold sets `tools/eval/gold/improved/sw_{dev,test}.tsv` (30 words 
 Speed, same machine and method as Indonesian: 28 µs per sentence at the median against 59 µs,
 **2.0×**.
 
+### Latvian (compatible and improved mode)
+
+Sentences: FLORES-200 (`lvs_Latn`; dev for tuning, devtest held out; `build_lang_sets.py lv
+--flores … --min 1000000`, so that Latvian is scored on the same kind of text as the other
+European languages). Reference: espeak-ng **1.52.0**, voice `lv`, through its library API
+(`espeakng-loader` wheel 0.2.4; the system espeak-ng 1.51 of the measuring machine was not used),
+the voice the Piper voice `lv_LV-aivars-medium` was trained with. Of the 47 symbols uccharan writes
+for the held-out sentences in the Piper profile, all are in that voice's phoneme map but the tie
+bar and the backtick, which the reference writes in the same words and Piper leaves out. Gold
+sets `tools/eval/gold/improved/lv_{dev,test}.tsv` (30 words each) and `tools/eval/gold/norm/lv.tsv`
+(18 dev, 18 held-out), written before the rules were tuned. The held-out sentences and the test
+words were scored once.
+
+| set | PER | without stress | without digits | identical sentences |
+|---|---|---|---|---|
+| dev (997 sentences) | 1.94 % | 1.91 % | 1.38 % | 23.3 % |
+| held-out (1,012 sentences) | **1.98 %** | 1.91 % | 1.43 % | 22.7 % |
+
+Most held-out errors are vowels (47 %): the open e of words outside the stem list (æ→e 627
+times, e→æ 137), and the reference's readings of loanwords and names (o, oː or uo); then
+consonants (17 %), stress (12 %) and length (10 %).
+
+| gold set | reference | compatible | improved |
+|---|---|---|---|
+| words, dev (30) | 86.7 % | 96.7 % | 100 % |
+| words, test (30) | 90.0 % | 90.0 % | **93.3 %** |
+| normalise-only rows, dev (18) | | | 15 / 18 |
+| normalise-only rows, held-out (18) | | | **14 / 18** at the first scoring, 15 / 18 after one fix |
+
+The normalise-only rows that fail: a currency sign written before the amount stays before it
+(*$3* dolāri trīs; the phonemiser's improved mode moves it, normalise-only mode does not, as in the
+other Latin-script languages), "1 000 000" with plain spaces read group by group (as Czech), and
+*plkst. 9.15*, read as a decimal: `time-context` listed *plkst.* but the word before the time
+reaches it without its full stop; with *plkst* added the row passes (the only change made after
+the held-out rows were scored).
+
+Speed (`tools/bench/compare.py --langs lv`, one thread, a shared 4-vCPU Linux machine, Intel Xeon
+2.1 GHz, busy with another agent's test run;
+[`compare_lv.json`](../tools/bench/results/compare_lv.json)): 36.7 µs per sentence at the median
+against espeak-ng's 135.3 µs, throughput **3.7×** (4.2× with 4 workers).
+
 ### Mandarin (compatible and improved mode)
 
 Sentences: Tatoeba (`cmn`, simplified and traditional; 1,000 dev, 2,000 held-out, split by a hash

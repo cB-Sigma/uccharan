@@ -1,6 +1,6 @@
 # Languages
 
-uccharan phonemises 60 language tags. English (US and British) and Hindi have hand-built front
+uccharan phonemises 61 language tags. English (US and British) and Hindi have hand-built front
 ends with their own lexicons, and Arabic, Hebrew, Korean, Mandarin, Cantonese and Thai have their own readers; the others run on two shared engines, one for Brahmic and
 Perso-Arabic scripts and one for alphabets (Latin-script languages, Greek, and Russian in
 Cyrillic), each driven by a short language file of letters, rewrite rules, exceptions and number
@@ -77,6 +77,7 @@ Runs on that machine differ by about ±10 %.
 | Malay | `ms` | `ms` ♢ | FLORES-200, 1,012 sentences | 2.97 % | 2.09 % | 1.8× ♢ | none |
 | Russian ⁂ | `ru` | `ru` | Tatoeba, 2,000 sentences | 5.69 % (1.59 % with the stress pack) | 5.65 % (1.57 %) | 2.1× (1.7×) | Piper `ru_RU` (4: denis, dmitri, irina, ruslan) |
 | Swahili | `sw` | `sw` ♢ | FLORES-200, 1,012 sentences | 0.79 % | 0.34 % | 2.0× ♢ | Piper `sw_CD` (1) |
+| Latvian | `lv` | `lv` | FLORES-200, 1,012 sentences | 1.98 % | 1.43 % | 3.7× | Piper `lv_LV` (aivars) |
 | Arabic (Modern Standard), fully marked text | `ar` | `ar` ✧ | ClArTTS, 1,000 sentences | 0.49 % | 0.49 % | 2.6× ✧ | Piper `ar_JO` (kareem, 2) |
 | Arabic, text as written (mostly unmarked) | `ar` | `ar` ✧ | Tatoeba, 2,000 sentences | 31.0 % ✧ | 31.1 % | 2.6× ✧ | |
 | Vietnamese (Northern) | `vi` | `vi` | FLORES-200, 1,012 sentences | 1.39 % ‖ | 1.17 % | 3.1× ‖ | Piper `vi_VN` (3) |
@@ -970,6 +971,32 @@ above and the reference's English words). Improved mode: 30 of 30 hand-written t
 reference 29 of 30). Normalise-only mode: 15 of 17 held-out rows of `tools/eval/gold/norm/sw.tsv`
 (*Sh. 200*, whose full stop ends the sentence before the amount, and *-5*, which the compatible
 normalise-only reading leaves without its minus).
+
+**Latvian** (`lv`, also `lv-lv`, `lav`, `lvs`, `latvian`; espeak voice `lv`, as the Piper voice
+`lv_LV-aivars-medium` was trained) is read by letter rules (`crates/uccharan/lang/lv.lang`,
+written from the Wikipedia pages "Latvian phonology", "Latvian orthography" and
+"Help:IPA/Latvian", Nau 1998 and Prauliņš 2012; not from espeak-ng): stress on the first syllable,
+the macron vowels long (*māja* mˈaːja), ķ ģ ļ ņ as c ɟ ʎ ɲ, c č dz dž as t͡s t͡ʃ dz dʒ, n velar
+before k and g, o as uo in native words (*ļoti* ʎˈuoti) and as o or oː in loanword clusters
+(*sporta*, *problēma*, *reģiona*). The open and closed e and the syllable tones are not written:
+ē is open before a back vowel with no palatal consonant between (*varētu* ʋˈaræːtu), every other e
+and ē is closed, and a short list of stems has the open vowel (*cilvēks*, *bērns*, *zeme*,
+*ūdens*); tones are not marked. Compatible mode keeps the reference voice's habits, found by
+comparing outputs on the development sentences: l doubled before a voiced consonant followed by a
+vowel or sonorant (*kalna* kˈallna), n velar before d (*gandrīz* ɡˈaŋdriːz), m and l between
+consonants syllabic (*pirms* pˈirm̩s), z before n and v written z- (*uzvarēt* ˈuz-ʋareːt), the
+long ā before k lengthened again (*vairāk* ʋˈairaːːk), about 130 function words without stress
+or with secondary stress inside a clause, and its number readings (*simts*, *divi simti*,
+*tūkstotis*, *divi tūkstoši*; "5." before a lower-case word an ordinal, *piektais*). Improved mode
+drops those habits (*kalna* kˈalna, *gandrīz* ɡˈandriːz, *uzvarēt* ˈuzʋareːt) and spells numbers
+with the CLDR rules (*divsimt*, *tūkstoš deviņsimt*), ordinals in the case of the word after them
+(*1998. gadā* tūkstoš deviņsimt deviņdesmit astotajā gadā, *3. vietā* trešajā vietā, *1.
+janvārī* pirmajā janvārī), dates in CLDR's order (*15.03.2024* divtūkstoš divdesmit ceturtā gada
+piecpadsmitais marts), the euro, dollar, pound and yen after the amount in its form (*21 $*
+divdesmit viens dolārs, *10 $* desmit dolāru, *1 £* viena mārciņa). Held-out FLORES-200: PER
+1.98 %, 1.43 % without digits; most of the rest is the open e of words outside the list and the
+reference's readings of loanwords and names. Improved mode: 28 of 30 hand-written test words (the
+reference 27 of 30).
 
 **Tagalog (Filipino)** (`tl`, also `tgl`, `fil`, `tl-ph`, `fil-ph`, `tagalog`, `filipino`) is read
 by `crates/uccharan/lang/tl.lang`, written from Schachter and Otanes, *Tagalog Reference Grammar*

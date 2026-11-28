@@ -1,0 +1,248 @@
+{
+ "language": "lv",
+ "reference": "espeak-ng 1.52.0 voice lv (library API)",
+ "set": "heldout",
+ "sentence_level": {
+  "sentences": 1012,
+  "reference_symbols": 169752,
+  "per": 0.01982892690513219,
+  "per_without_stress": 0.019095548900000647,
+  "exact_sentence": 0.22727272727272727,
+  "exact_sentence_without_stress": 0.26778656126482214,
+  "piper_shape_per": 0.019757718944710814,
+  "piper_shape_exact_sentence": 0.22134387351778656,
+  "word_count_mismatch_sentences": 183,
+  "errors_by_class": {
+   "vowel": {
+    "count": 1598,
+    "share": 0.47474747474747475,
+    "per_contribution": 0.009413732975163768
+   },
+   "consonant": {
+    "count": 563,
+    "share": 0.16726084373143196,
+    "per_contribution": 0.0033166030444413026
+   },
+   "stress": {
+    "count": 417,
+    "share": 0.12388591800356506,
+    "per_contribution": 0.002456524812667892
+   },
+   "length": {
+    "count": 338,
+    "share": 0.10041592394533572,
+    "per_contribution": 0.001991140016023375
+   },
+   "other": {
+    "count": 320,
+    "share": 0.09506833036244801,
+    "per_contribution": 0.0018851029737499412
+   },
+   "word-boundary": {
+    "count": 125,
+    "share": 0.037136066547831255,
+    "per_contribution": 0.0007363683491210708
+   },
+   "diacritic": {
+    "count": 5,
+    "share": 0.0014854426619132501,
+    "per_contribution": 2.945473396484283e-05
+   }
+  },
+  "top_confusions": [
+   {
+    "edit": "æ→e",
+    "count": 627
+   },
+   {
+    "edit": "∅→u",
+    "count": 312
+   },
+   {
+    "edit": "ː→∅",
+    "count": 305
+   },
+   {
+    "edit": "u→∅",
+    "count": 197
+   },
+   {
+    "edit": "ˈ→∅",
+    "count": 143
+   },
+   {
+    "edit": "e→æ",
+    "count": 137
+   },
+   {
+    "edit": " →∅",
+    "count": 123
+   },
+   {
+    "edit": "∅→ˈ",
+    "count": 104
+   },
+   {
+    "edit": "o→u",
+    "count": 100
+   },
+   {
+    "edit": "ː→o",
+    "count": 100
+   },
+   {
+    "edit": "p→∅",
+    "count": 98
+   },
+   {
+    "edit": "i→∅",
+    "count": 90
+   },
+   {
+    "edit": "͡→i",
+    "count": 79
+   },
+   {
+    "edit": "t→a",
+    "count": 73
+   },
+   {
+    "edit": "s→∅",
+    "count": 68
+   },
+   {
+    "edit": "ˌ→∅",
+    "count": 68
+   },
+   {
+    "edit": "e→∅",
+    "count": 59
+   },
+   {
+    "edit": "ˌ→ˈ",
+    "count": 59
+   },
+   {
+    "edit": "n→∅",
+    "count": 52
+   },
+   {
+    "edit": "k→∅",
+    "count": 42
+   },
+   {
+    "edit": "∅→ː",
+    "count": 33
+   },
+   {
+    "edit": "a→∅",
+    "count": 32
+   },
+   {
+    "edit": "k→t",
+    "count": 31
+   },
+   {
+    "edit": "t→∅",
+    "count": 31
+   },
+   {
+    "edit": "n→ŋ",
+    "count": 30
+   }
+  ],
+  "word_error_by_class": {
+   "lexicon": {
+    "words": 14645,
+    "wrong": 1307,
+    "rate": 0.0892454762717651
+   }
+  },
+  "by_subset": {
+   "with-digits": {
+    "sentences": 199,
+    "per": 0.03647344704744379,
+    "exact_sentence": 0.11055276381909548
+   },
+   "no-digits": {
+    "sentences": 813,
+    "per": 0.014289640010992031,
+    "exact_sentence": 0.25584255842558423
+   }
+  },
+  "examples_of_disagreement": [
+   {
+    "id": "flores-devtest-22",
+    "text": "Pārējās nominācijās ietilpst labākā filma, režisors, kinematogrāfija, kostīmu dizains, filmu montāža, oriģinālmūzika, mākslinieka darbs, skaņas montāža, skaņa un oriģinālscenārijs.",
+    "reference": "pˈaːreːjaːs nˈominaːt͡sijaːs ˈietilpst lˈabaːːkaː fˈillma rˈeʒisoːrs kˈinæmatoɡraːfija kˈostiːmu dˈizains fˈillmu mˈontaːʒa ˈoriɟinaːllmuːzika mˈaːːkslinieka dˈarbs skˈaɲas mˈontaːʒa skˈaɲa un ˈoriɟinaːlst͡sænaːrijs",
+    "uccharan": "pˈaːreːjaːs nˈuominaːt͡sijaːs ˈietilpst lˈabaːːkaː fˈillma rˈeʒisors kˈinematoɡraːfija kˈuostiːmu dˈizains fˈillmu mˈontaːʒa ˈoriɟinaːllmuːzika mˈaːːkslinieka dˈarbs skˈaɲas mˈontaːʒa skˈaɲa un ˈoriɟinaːlst͡senaːrijs"
+   },
+   {
+    "id": "flores-devtest-211",
+    "text": "Slimnīca ir ievērojusi infekcijas kontroles protokolu, ieskaitot pacienta nodalīšanu no citiem, lai novērstu citu iespējamo inficēšanu.",
+    "reference": "slˈimniːt͡sa ir ˈieʋeːruojusi ˈinfekt͡sijas kˈontroːles prˈotokoːlu ˈieskaituot pˈat͡sieːnta nˈuodaliːʃanu nuo t͡sˈitiem lai nˈuoʋæːrstu t͡sˈitu ˈiespeːjamuo ˈinfit͡seːʃanu",
+    "uccharan": "slˈimniːt͡sa ir ˈieʋeːruojusi ˈinfekt͡sijas kˈontroles prˈotuokolu ˈieskaituot pˈat͡sienta nˈuodaliːʃanu nuo t͡sˈitiem lai nˈuoʋæːrstu t͡sˈitu ˈiespeːjamuo ˈinfit͡seːʃanu"
+   },
+   {
+    "id": "flores-devtest-210",
+    "text": "Pacients bija bijis Nigērijā, kur ir bijuši daži Ebolas vīrusa gadījumi.",
+    "reference": "pˈat͡sients bˌija bˈijis nˈiɡeːrijaː kur ir bˈijuʃi dˈaʒi ˈæboːlas ʋˈiːrusa ɡˈadiːjumi",
+    "uccharan": "pˈat͡sients bˌija bˈijis nˈiɡeːrijaː kur ir bˈijuʃi dˈaʒi ˈebolas ʋˈiːrusa ɡˈadiːjumi"
+   },
+   {
+    "id": "flores-devtest-709",
+    "text": "Marokas sultāns pilsētu pārbūvēja par Daru l-Badija, un Spānijas tirgotāji, kuri tur izveidoja tirdzniecības bāzes, tai deva nosaukumu Kasablanka.",
+    "reference": "mˈaruokas sˈultaːns pˈilsæːtu pˈaːrbuːʋeːja par dˈaru ˈellbˈadija un spˈaːnijas tˈirɡuotaːji kˈuri tur ˈizʋeiduoja tˈirdzniet͡siːbas bˈaːzes tai dˈæʋa nˈuosaukumu kˈasablaŋka",
+    "uccharan": "mˈaruokas sˈultaːns pˈilsæːtu pˈaːrbuːʋeːja par dˈaru lbˈadija un spˈaːnijas tˈirɡuotaːji kˈuri tur ˈizʋeiduoja tˈirdzniet͡siːbas bˈaːzes tai dˈeʋa nˈuosaukumu kˈasablaŋka"
+   },
+   {
+    "id": "flores-devtest-277",
+    "text": "Madhjas Pradešas policija atguva nozagto klēpjdatoru un mobilo tālruni.",
+    "reference": "mˈadhjas prˈadeʃas pˈolit͡sija ˈatɡuʋa nˈuozaɡtuo klˈeːpjdatoːru un mˈobiluo tˈaːllruni",
+    "uccharan": "mˈadhjas prˈadeʃas pˈolit͡sija ˈatɡuʋa nˈuozaɡtuo klˈeːpjdatoru un mˈuobiluo tˈaːllruni"
+   },
+   {
+    "id": "flores-devtest-226",
+    "text": "Viņi atcēla turneju pēc tam, kad vadošais solists Stīvens Tailers bija savainots, jo uzstāšanās laikā 5. augustā, viņš nokrita no skatuves.",
+    "reference": "ʋˌiɲi ˈatt͡sæːla tˈurneju peːt͡s tˈam kad ʋˈaduoʃais sˈoːlists stˈiːʋæns tˈailærs bˌija sˈaʋaiːnuots juo ˈuzstaːʃanaːs lˈaikaː pˈiektais ˈauɡustaː ʋiɲʃ nˈuokrita nuo skˈatuʋes",
+    "uccharan": "ʋˌiɲi ˈatt͡sæːla tˈurneju peːt͡s tˈam kad ʋˈaduoʃais sˈolists stˈiːʋens tˈailers bˌija sˈaʋainuots juo ˈuzstaːʃanaːs lˈaikaː pˈiektais ˈauɡustaː ʋiɲʃ nˈuokrita nuo skˈatuʋes"
+   },
+   {
+    "id": "flores-devtest-639",
+    "text": "Tādi elementi kā kalcijs un kālijs tiek uzskatīti par metāliem. Protams, ir arī tādi metāli ka sudrabs un zelts.",
+    "reference": "tˈaːdi ˈelemænti kaː kˈalt͡sijs un kˈaːlijs tiek ˈuzskatiːti par mˈetaːliem prˈuotams ir ˌariː tˈaːdi mˈetaːli ka sˈudrabs un zˈælts",
+    "uccharan": "tˈaːdi ˈelementi kaː kˈalt͡sijs un kˈaːlijs tiek ˈuzskatiːti par mˈetaːliem prˈotams ir ˌariː tˈaːdi mˈetaːli ka sˈudrabs un zˈelts"
+   },
+   {
+    "id": "flores-devtest-356",
+    "text": "Lai palaistu kosmosā satelītu vai teleskopu, ir nepieciešama milzīga raķete, kuras augstums pārsniedz 100 pēdas.",
+    "reference": "lai pˈalaistu kˈosmosaː sˈatæliːtu ʋai tˈeleskuopu ir nˈepiet͡sieʃama mˈillziːɡa rˈacete kˌuras ˈauɡstums pˈaːrsniedz sˈimt͡s pˈæːdas",
+    "uccharan": "lai pˈalaistu kˈuosmuosaː sˈateliːtu ʋai tˈeleskuopu ir nˈepiet͡sieʃama mˈillziːɡa rˈacete kˌuras ˈauɡstums pˈaːrsniedz sˈimt͡s pˈæːdas"
+   },
+   {
+    "id": "flores-devtest-844",
+    "text": "Ja jātnieks tiek nomests no zirga, bet viņa kāja ieķeras sedlos, jātnieks var tikt vilkts pa zemi, ja zirgs aizskrien projām. Lai samazinātu šo risku, ir jāveic vairāki piesardzības pasākumi.",
+    "reference": "ja jˈaːtnieks tiek nˈuomests nuo zˈirɡa bet ʋˌiɲa kˈaːja ˈiecæras sˈædluos jˈaːtnieks ʋar tikt ʋˈilkts pa zˈemi ja zˈirɡs ˈaizskrien prˈuojaːm lai sˈamazinaːtu ʃuo rˈisku ir jˈaːʋeit͡s ʋˈairaːːki pˈiesardziːbas pˈasaːːkumi",
+    "uccharan": "ja jˈaːtnieks tiek nˈuomests nuo zˈirɡa bet ʋˌiɲa kˈaːja ˈieceras sˈedluos jˈaːtnieks ʋar tˈikt ʋˈilkts pa zˈæmi ja zˈirɡs ˈaizskrien prˈojaːm lai sˈamazinaːtu ʃuo rˈisku ir jˈaːʋeit͡s ʋˈairaːːki pˈiesardziːbas pˈasaːːkumi"
+   },
+   {
+    "id": "flores-devtest-229",
+    "text": "Tad Potro plecam tika veikta procedūra, un viņš varēja atgriezties spēlē.",
+    "reference": "tad pˈuotruo plˈæt͡sam tˌika ʋˈeikta prˈot͡sæduːra un ʋiɲʃ ʋˈareːja ˈatɡriezties spˈeːleː",
+    "uccharan": "tad pˈuotruo plˈet͡sam tˌika ʋˈeikta prˈot͡seduːra un ʋiɲʃ ʋˈareːja ˈatɡriezties spˈeːleː"
+   },
+   {
+    "id": "flores-devtest-225",
+    "text": "Rokgrupai bija jāceļo pa ASV un Kanādu līdz 16. septembrim.",
+    "reference": "rˈuokɡrupai bˌija jˈaːt͡seʎuo pa ˌaːˌessʋˈeː un kˈanaːdu liːdz sˈeʃpadsmitais sˈeptembrim",
+    "uccharan": "rˈuokɡrupai bˌija jˈaːt͡seʎuo pa ˈaːˌessʋˌeː un kˈanaːdu liːdz sˈeʃpadsmitais sˈeptembrim"
+   },
+   {
+    "id": "flores-devtest-647",
+    "text": "Atombumba darbojas pēc principa, ka ir vajadzīga enerģija, lai saliktu kodolu ar daudziem protoniem un neitroniem.",
+    "reference": "ˈatoːmbumba dˈarbuojas peːt͡s prˈint͡sipa ka ir ʋˈa`ja`dziːɡa ˈenerɟija lai sˈaliktu kˈuoduolu ar dˈaudziem prˈotuoniem un nˈeitroːniem",
+    "uccharan": "ˈatoːmbumba dˈarbuojas peːt͡s prˈint͡sipa ka ir ʋˈa`ja`dziːɡa ˈenerɟija lai sˈaliktu kˈuodolu ar dˈaudziem prˈotoːniem un nˈeitroːniem"
+   }
+  ]
+ }
+}

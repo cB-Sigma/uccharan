@@ -282,7 +282,9 @@ currency € ¤euro#           ; the word said for a currency sign: where the si
 currency-plural € euros     ; improved and normalise-only mode: the currency word after an
                             ; amount that is not one (`plural one-zero`: 0 and 1 are one,
                             ; French; `plural slavic` / `plural czech`: `currency-plural`
-                            ; for 2-4, `currency-many $ dolarów` for the rest)
+                            ; for 2-4, `currency-many $ dolarów` for the rest;
+                            ; `plural baltic`: one for 1, 21, 31 …, `currency-many`
+                            ; for 0, 10-20, 30 …, the plural for the rest: Latvian)
 currency-singular $ dollaro ; … the word after one, where it is not the `currency` word
 currency-count * 1 un       ; … the words for this amount before a currency word (`*`:
                             ; every currency; `currency-count £ 1 une`)

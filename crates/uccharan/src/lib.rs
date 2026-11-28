@@ -254,6 +254,8 @@ languages! {
     /// only); words and readings come from the `ja` dictionary pack (see
     /// [`ja`]).
     Ja "ja" ["jpn", "ja-jp", "japanese"] Brahmic(0x3040), None;
+    /// Latvian (espeak voice `lv`).
+    Lv "lv" ["lv-lv", "lav", "lvs", "latvian"] Latin, Some(include_str!("../lang/lv.lang"));
 }
 
 impl Lang {

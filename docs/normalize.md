@@ -174,6 +174,15 @@ Number spans carry `value` (the digits read).
   `Sh`) and units (*5 km* kilomita tano) before the amount, clock times in Swahili time (*9:30*
   saa tatu na nusu, *14:00* saa nane; *saa* is not said twice after "saa"), dates as *tarehe …*
   with Swahili month names, and *n.k.*, *k.m.*, *Bw.*, *Bi.*, *Dkt.*, *Prof.*, *Mhe.*
+- **Latvian** (lv): cardinals in the written forms of Unicode CLDR (*divsimt*, *tūkstoš
+  deviņsimt*, *divtūkstoš divdesmit četri*), the decimal comma said *komats*, *procenti*;
+  ordinals with a full stop in the case of the word after them (*1998. gadā* tūkstoš deviņsimt
+  deviņdesmit astotajā gadā, *2024. gada* divtūkstoš divdesmit ceturtā gada, *3. vietā* trešajā
+  vietā, *1. janvārī* pirmajā janvārī), otherwise the nominative (*5. solis* piektais solis); dates in CLDR's
+  order (*15.03.2024* divtūkstoš divdesmit ceturtā gada piecpadsmitais marts); €, $, £ and ¥
+  after the amount in the form it takes (*21 $* divdesmit viens dolārs, *10 $* desmit dolāru, *1 £*
+  viena mārciņa; *eiro* does not change); clock times *10:30*, and *10.30* after *plkst.*; *u.c.*,
+  *utt.*, *u.tml.*, *piem.*, *t.i.*, *t.sk.*, *plkst.*, *prof.*, *Nr.*, *lpp.*.
 - **Malay** (ms): as Indonesian with Malaysian conventions: the full stop is the decimal sign
   and the comma groups thousands (*2,400* dua ribu empat ratus, *3.5* tiga perpuluhan lima),
   *lapan*, *kosong*, *bilion*, `%` *peratus*, `RM` or `MYR` before an amount said as *ringgit*

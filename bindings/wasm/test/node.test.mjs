@@ -255,3 +255,11 @@ test("Japanese: the dictionary pack, counters, the Kokoro profile", async () => 
   assert.equal(await uccharan.phonemize("私は学生です。", { lang: "ja", profile: "kokoro" }), "βataɕi βa ɡakɯseː desɨ.");
   assert.equal((await uccharan.normalize("3月1日に6本", { lang: "ja" })).text, "さんがつついたちにろっぽん");
 });
+
+test("Latvian: palatals, ordinals in their case, euro after the amount", async () => {
+  assert.ok(uccharan.LANGUAGES.includes("lv"));
+  assert.equal(await uccharan.phonemize("ķēniņš", { lang: "lv" }), "cˈeːniɲʃ");
+  assert.equal(await uccharan.phonemize("gandrīz", { lang: "latvian", improved: true }), "ɡˈandriːz");
+  assert.equal((await uccharan.normalize("1998. gadā", { lang: "lv" })).text, "tūkstoš deviņsimt deviņdesmit astotajā gadā");
+  assert.equal((await uccharan.normalize("5 €", { lang: "lv" })).text, "pieci eiro");
+});

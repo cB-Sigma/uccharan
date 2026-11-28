@@ -56,6 +56,7 @@ pub fn ordinal_rules_for(tag: &str) -> Option<&'static str> {
         "pl" => include_str!("../lang/numbers/ord-pl.txt"),
         "ru" => include_str!("../lang/numbers/ord-ru.txt"),
         "uk" => include_str!("../lang/numbers/ord-uk.txt"),
+        "lv" => include_str!("../lang/numbers/ord-lv.txt"),
         "pt" | "pt-br" => include_str!("../lang/numbers/ord-pt.txt"),
         "ro" => include_str!("../lang/numbers/ord-ro.txt"),
         "sv" => include_str!("../lang/numbers/ord-sv.txt"),
@@ -82,6 +83,7 @@ pub fn rules_for(tag: &str) -> Option<&'static str> {
         "te" => include_str!("../lang/numbers/te.txt"),
         "ur" => include_str!("../lang/numbers/ur.txt"),
         "vi" => include_str!("../lang/numbers/vi.txt"),
+        "lv" => include_str!("../lang/numbers/lv.txt"),
         "vi-vn-x-south" => include_str!("../lang/numbers/vi-south.txt"),
         _ => return None,
     })

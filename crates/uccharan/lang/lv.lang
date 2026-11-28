@@ -1,0 +1,495 @@
+# Latvian. espeak-ng voice "lv", as the Piper voice lv_LV-aivars-medium was
+# trained. Written for uccharan from descriptions of the language (Wikipedia
+# "Latvian phonology", "Latvian orthography" and "Help:IPA/Latvian"; Nau,
+# Latvian, LINCOM 1998; Prauliņš, Latvian: An Essential Grammar, Routledge
+# 2012), not from espeak-ng. The spelling is close to phonemic: long vowels
+# carry a macron (ā ē ī ū), ķ ģ ļ ņ are the palatal stop and sonorants, c č
+# dz dž the affricates, and o is the diphthong uo in native words and o or
+# oː in loanwords. Stress falls on the first syllable. The open and closed e
+# (e ē read [æ æː] or [e eː]) and the syllable tones are not written: ē is
+# open before a back vowel (a ā u ū o) with no palatal consonant between,
+# every other e and ē closed, with a short list of stems with an open e. The
+# tones are not marked, apart from the long ā before k (sāka, vairāk), which
+# the reference voice lengthens further.
+#
+# Habits of the reference voice kept in compatible mode, found by comparing
+# its output on the development sentences (outputs only): l is doubled
+# before a voiced consonant that is followed by a vowel or a sonorant
+# (cilvēks t͡sˈillʋæːks, kalna kˈallna), n is velar before d (gandrīz), m and
+# l between consonants are syllabic (pirms pˈirm̩s), z before n and v is
+# written z- (uzvarēt ˈuz-ʋareːt), and most function words have no stress
+# inside a clause ([unstressed]).
+
+[meta]
+tag = lv
+vowels = a e i o u y æ
+stress = initial
+secondary = none
+spell-vowels = aeiouyāēīū
+spell-stress = first
+number-rules = yes
+
+[classes]
+V = a e i o u y ā ē ī ū
+C = b c č d f g ģ h j k ķ l ļ m n ņ p r s š t v z ž x q w
+# Voiced consonants, sonorants, back vowels, and the consonants that are
+# not palatal (ē before a back vowel is open only across these).
+VD = b d g ģ j m n r v z ž
+SON = l ļ m n ņ r j v
+B = a ā u ū o
+CN = b c č d f g h k l m n p r s š t v z ž
+NS = b c č d f g ģ h j k ķ l ļ m n ņ p r t v z ž
+
+[pre]
+# Rules are tried in file order at each position (the longest match first),
+# so a rule with an environment comes before the plain rule for its letter.
+āk -> aːːk
+ā -> aː
+# Stems with an open ē (a short list), then the default: open before a back
+# vowel with no palatal consonant between, closed elsewhere.
+ē -> æː / c i l v _ | # b _ r n | # s p _ k | # k r _ s l | # v _ r t | # d _ l s | # _ r t
+# Closed before a back vowel all the same: the suffix -ēšana and a few
+# stems.
+ē -> eː / _ š a n | ņ _ m | s i s t _ m | # v _ s t | # v _ r ā | i e v _ r | s ē d _ t | d z _ t | # v _ r t ī | # c _ l o
+ē -> æː / _ {CN} {CN}* {B}
+ē -> eː
+# Stems with an open e (a short list).
+e -> æ / # l _ d | # d _ v ā | # d _ v u | # c _ n a | # c _ n u | # c _ n ā | # r _ g | # s _ n ā | # ū d _ n | s l a v _ n | a k m _ n | g a l v _ n | i n t e r n _ t | # b _ d r | # p _ l d | # m _ l n | # v _ s e l | # z _ m e | # z _ m i | # ķ _ r m | # _ z e r | # a p t u v _ n | t v _ r #
+ī -> iː
+ū -> uː
+ien -> ieːn / _ {V} | # v _ k | # v _ l | # d _ v
+# o: uo in native words (the prefix no-, the words to, šo, jo), o in
+# loanword clusters, oː before n and a vowel.
+o -> o / # n _ v e m | i _ p | # _ k e | # f _ k
+o -> uo / # p r _ m # | # n _ | # t _ | # š _ | # j _ | s k _ l | # d _ m
+o -> o / a u t _ | # p r _ | # k _ m | # k _ n | # p _ l | # p _ z | e r _ | # m _ d | # f l _ t
+o -> o / _ r {C} | _ n {C} | _ b {C} | _ f | _ g {C} | _ l {C} | _ l {V} | _ r {V} | _ c
+o -> oː / _ n {V} | e i r _ p | {V} t _ m | p t _ m | t _ r s | t _ r u | {V} _ # | m _ r i _ r i
+o -> uo
+# Stems the reference voice reads with j between backticks.
+vajag -> ʋa`ja`ɡ
+vajadz -> ʋa`ja`dz
+projekt -> pro`jekt
+dž -> dʒ / _ s
+dž -> dʐ
+dz -> dz
+č -> t͡ʃ
+c -> t͡s
+š -> ʃ
+ž -> ʒ
+ķ -> c
+ģ -> ɟ
+ļ -> ʎ
+ņ -> ɲ
+v -> ʋ
+g -> ɡ
+x -> ks
+w -> ʋ
+q -> k
+y -> y
+# z before n and v is written z- by the reference voice (not in iz-, aiz-).
+z -> z / i _ v
+z -> z- / _ n | _ v
+# n is velar before k, g and (in the reference voice) d.
+nk -> ŋk
+ng -> ŋɡ
+nd -> ŋd
+# l before a voiced consonant and a vowel or sonorant is doubled; in the
+# stem liel- it is long.
+l -> lː / # l i e _ {NS} | # l i e _ {V}
+l -> ll / {V} _ {VD} {V} | {V} _ {VD} {SON} | {V} _ d z
+# m and l between consonants are syllabic.
+m -> m̩ / {C} _ {C}
+l -> l̩ / {C} _ {C}
+
+[post]
+
+# Improved mode: the reference voice's habits are dropped (no doubled or
+# lengthened l, no z-, no backticks, n before d not velar, the long ā before
+# k not lengthened further, dž one affricate).
+[post.improved]
+ll -> l / _ ʋ | _ d | _ ɡ | _ n | _ m | _ z | _ b | _ r | _ j
+lː -> l
+z- -> z
+`ja` -> ja
+`j -> j
+ŋd -> nd
+aːː -> aː
+eːː -> eː
+dʐ -> dʒ
+
+[clause]
+
+[words]
+# Words stressed after the first syllable, as the reference voice reads
+# them.
+joprojām juoprˈuojaːm
+eiro ˈeiroː
+nekā nekˈaː
+nekad nekˈad
+nekas nekˈas
+# The reference voice stresses this abbreviation on its last letter.
+asv ˌaːˌessʋˈeː
+vispirms ʋispˈirm̩s
+kāpēc kaːpˈeːt͡s
+vismaz ʋismˈaz
+tāpat taːpˈat
+tikpat tikpˈat
+jebkurā jebkˈuraː
+jebkurš jebkˈurʃ
+jebkura jebkˈura
+jebkuru jebkˈuru
+jebkurā jebkˈuraː
+neviens neʋˈiens
+nevienu neʋˈieːnu
+nevienam neʋˈieːnam
+vienalga ʋieːnˈallɡa
+visticamāk ʋistˈit͡samaːːk
+labdien labdˈien
+paldies paldˈies
+vienmēr ʋˈienmeːːr
+# Number words as the reference voice reads them (`#`: a word of a number).
+simts# sˈimt͡s
+simti# sˈimti
+tūkstotis# tˈuːkstuoːtis
+tūkstoši# tˈuːkstuoːʃi
+tūkstošais# tˈuːkstuoːʃais
+miljons# mˈiljoːns
+miljoni# mˈiljoːni
+miljards# mˈiljards
+miljardi# mˈiljardi
+piecdesmit# pˈiet͡sdˌesmit
+piecdesmitais# pˈiet͡sdˌesmitais
+divisimtais# dˈiʋisˈimtais
+trīssimtais# trˈiːssˈimtais
+četrisimtais# t͡ʃˈetrisˈimtais
+piecisimtais# pˈiet͡sisˈimtais
+sešisimtais# sˈeʃisˈimtais
+septiņisimtais# sˈeptiɲisˈimtais
+astoņisimtais# ˈastuoɲisˈimtais
+deviņisimtais# dˈeʋiɲisˈimtais
+komats# kˈomat͡s
+punkts# punkt͡s
+procenti# prˈot͡senti
+¤eiro# ˈeiroː
+¤dolari# dˈolaːri
+¤marcinas# mˈaːrt͡siɲas
+¤jenas# jˈeːnas
+
+# Words without stress inside a clause (0) or with secondary stress (s), and
+# their stress at the end of a clause: function words, pronouns and
+# auxiliaries, as the reference voice reads them.
+[unstressed]
+ir 0 p
+un 0 p
+no 0 p
+ar 0 p
+kas 0 p
+ka 0 0
+vai 0 p
+par 0 p
+lai 0 p
+kā 0 p
+var 0 p
+uz 0 p
+arī s p
+tas 0 p
+bija s p
+tā 0 p
+to 0 p
+tiek 0 p
+ja 0 p
+pēc 0 p
+tika s p
+nav 0 p
+gan 0 p
+tās 0 p
+tikai s p
+ko 0 p
+kad 0 p
+jo 0 p
+viņš 0 p
+būt 0 p
+bet 0 p
+taču s s
+pa 0 p
+tie 0 p
+ļoti s p
+viņi s p
+savu s p
+pat 0 p
+nekā s p
+tomēr s s
+līdz 0 p
+jums 0 p
+šīs 0 p
+šo 0 p
+vien 0 p
+jūs 0 p
+savā s p
+savas s p
+viņu s p
+pret 0 p
+pirms s p
+kurā s p
+kur 0 p
+jūsu s p
+sauc 0 p
+kuru s p
+kuras s p
+šī 0 p
+bez 0 p
+tam 0 p
+pie 0 p
+starp 0 p
+mēs 0 p
+būs 0 p
+šajā s p
+viņiem s p
+tad 0 p
+mums 0 p
+dēļ 0 p
+viņa s p
+tiem 0 p
+ne 0 p
+kurš 0 p
+šis 0 p
+tur 0 p
+tajā 0 p
+tagad s p
+cik 0 p
+šiem 0 p
+vairs 0 p
+tos 0 p
+tik 0 p
+tai 0 p
+pašā s p
+jau 0 p
+nevis s p
+kādas s p
+kura s p
+kaut 0 p
+šie 0 p
+viņam s p
+virs 0 p
+nekad s p
+kāpēc s p
+kādā s p
+kāda s p
+kurai s p
+caur 0 p
+atkal s p
+šim 0 p
+šeit 0 p
+zem 0 p
+vispirms s p
+viscaur 0 p
+prom 0 p
+nekas s p
+mūsu s p
+mani s p
+kāds 0 p
+kam 0 p
+gar 0 p
+es 0 p
+ap 0 p
+šos 0 p
+šai 0 p
+tām 0 p
+tu 0 p
+tajās s p
+tajos s p
+sava s p
+pār 0 p
+nu 0 p
+neko s p
+man 0 p
+kādu s p
+kuram s p
+aizvien s p
+aiz 0 p
+kopš 0 p
+piemēram s s
+
+[spell]
+a ˈaː
+x ˈiks
+ā ɡˈaraːˌaː
+b bˈeː
+c t͡sˈeː
+č t͡ʃˈeː
+d dˈeː
+e ˈeː
+ē ɡˈaraːˌeː
+f ˈef
+g ɡˈaː
+ģ ɟˈeː
+h hˈaː
+i ˈiː
+ī ɡˈaraːˌiː
+j jˈeː
+k kˈaː
+ķ cˈeː
+l ˈell
+ļ ˈeʎ
+m ˈem
+n ˈen
+ņ ˈeɲ
+o ˈoː
+p pˈeː
+r ˈerr
+s ˈess
+š ˈeʃ
+t tˈeː
+u ˈuː
+ū ɡˈaraːˌuː
+v ʋˈeː
+z zˈeː
+ž ʒˈeː
+
+[numbers]
+# Compatible mode reads numbers as the reference voice does: the counting
+# forms with simts / divi simti, tūkstotis / divi tūkstoši, the decimal
+# comma said komats, a full stop between digits punkts, and a number with a
+# full stop before a lower-case word as an ordinal ("5. vieta" piektais,
+# words: lang/numbers/ord-lv.txt). Improved and normalise-only mode spell
+# cardinals with the CLDR rules of lang/numbers/lv.txt (divsimt, tūkstoš).
+decimal comma
+point komats#
+minus mīnus
+percent procenti#
+fraction number
+dot-word punkts#
+group space-improved
+one-before-scale no
+roman off
+ordinal-dot spellout-ordinal-masculine compat
+0 nulle
+1 viens
+2 divi
+3 trīs
+4 četri
+5 pieci
+6 seši
+7 septiņi
+8 astoņi
+9 deviņi
+10 desmit
+11 vienpadsmit
+12 divpadsmit
+13 trīspadsmit
+14 četrpadsmit
+15 piecpadsmit
+16 sešpadsmit
+17 septiņpadsmit
+18 astoņpadsmit
+19 deviņpadsmit
+20 divdesmit
+30 trīsdesmit
+40 četrdesmit
+50 piecdesmit#
+60 sešdesmit
+70 septiņdesmit
+80 astoņdesmit
+90 deviņdesmit
+100 simts#
+100+ simts#
+scale100 simti#
+scale100+ simti#
+1000 tūkstotis#
+1000+ tūkstotis#
+scale1000 tūkstoši#
+scale1000+ tūkstoši#
+1000000 miljons#
+1000000+ miljons#
+scale1000000 miljoni#
+scale1000000+ miljoni#
+1000000000 miljards#
+1000000000+ miljards#
+scale1000000000 miljardi#
+scale1000000000+ miljardi#
+# Improved and normalise-only mode: ordinals before the words for a year, a
+# century, a place and the month names, in their case ("1998. gadā"
+# tūkstoš deviņsimt deviņdesmit astotajā gadā, "1. janvārī" pirmajā
+# janvārī).
+ordinal-before spellout-ordinal-masculine-locative min=1000 gadā
+ordinal-before spellout-ordinal-masculine-genitive min=1000 gada
+ordinal-before spellout-ordinal-written min=1000 gads
+ordinal-before spellout-ordinal-masculine-locative max=100 gadsimtā
+ordinal-before spellout-ordinal-masculine-genitive max=100 gadsimta
+ordinal-before spellout-ordinal-written max=100 gadsimts
+ordinal-before spellout-ordinal-feminine-locative max=100 vietā
+ordinal-before spellout-ordinal-feminine max=100 vieta
+ordinal-before spellout-ordinal-masculine-locative max=31 janvārī februārī martā aprīlī maijā jūnijā jūlijā augustā septembrī oktobrī novembrī decembrī
+ordinal-before spellout-ordinal-written max=31 janvāris februāris marts aprīlis maijs jūnijs jūlijs augusts septembris oktobris novembris decembris
+# Money: the reference voice says the sign's word where it stands;
+# improved mode says it after the amount, in the form the amount takes (one
+# for 1, 21, 31 …; the genitive plural after 10, 11-19, 20, 30 …; the
+# plural otherwise), feminine amounts before a feminine word.
+currency € ¤eiro#
+currency $ ¤dolari#
+currency £ ¤marcinas#
+currency ¥ ¤jenas#
+plural baltic
+currency-singular € eiro
+currency-plural € eiro
+currency-many € eiro
+currency-singular $ dolārs
+currency-plural $ dolāri
+currency-many $ dolāru
+currency-singular £ mārciņa
+currency-plural £ mārciņas
+currency-many £ mārciņu
+currency-singular ¥ jena
+currency-plural ¥ jenas
+currency-many ¥ jenu
+currency-rules £ spellout-cardinal-feminine
+currency-rules ¥ spellout-cardinal-feminine
+cents-and un
+cents-word € cents centi
+# Clock times (improved and normalise-only mode): "10:30", and "10.30"
+# after plkst. or pulksten.
+time colon dot-context
+time-context pulksten plkst. plkst
+
+[dates]
+# Dates written with digits (improved mode, normalise-only mode), in the
+# order of CLDR's long date pattern (y. 'gada' d. MMMM): the year as a
+# genitive ordinal, gada, the day as an ordinal and the month. Month names:
+# Unicode CLDR common/main/lv.xml (format, wide).
+pattern Y gada D M
+year ordinal spellout-ordinal-masculine-genitive
+day ordinal spellout-ordinal-written
+month1 janvāris
+month2 februāris
+month3 marts
+month4 aprīlis
+month5 maijs
+month6 jūnijs
+month7 jūlijs
+month8 augusts
+month9 septembris
+month10 oktobris
+month11 novembris
+month12 decembris
+
+# Abbreviations said as words (improved mode, normalise-only mode).
+[abbreviations]
+u.c. un citi
+utt. un tā tālāk
+u.tml. un tamlīdzīgi
+piem. piemēram
+t.i. tas ir
+t.sk. tai skaitā
+plkst. pulksten
+prof. profesors
+doc. docents
+dr. doktors
+Nr. numurs
+nr. numurs
+lpp. lappuse
+sk. skatīt
+km kilometri
+kg kilogrami
+cm centimetri
+mm milimetri
