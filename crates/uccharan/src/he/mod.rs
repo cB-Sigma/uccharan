@@ -13,7 +13,7 @@
 //!    and otherwise from rules: ו and י between consonants are the vowels
 //!    o and i, final ה is -a, ים and ות are -im and -ot, and the consonants
 //!    left take the vowel a. An optional diacritisation model
-//!    ([`crate::model`], the `diac-he` pack) restores the points of whole
+//!    ([`crate::model`], a `diac-he` pack you build) restores the points of whole
 //!    sentences before this step; points it writes are read as written.
 //! 2. **Reading** ([`read_word`]): the pointed word is turned into phonemes:
 //!    dagesh in ב כ פ (b/v, k/χ, p/f), the shin and sin dots, holam and

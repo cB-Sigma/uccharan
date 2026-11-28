@@ -1610,20 +1610,25 @@ it does not list without vowels (ذهبت ðhbt, البنات ʔalbnaːt), so th
 vowels uccharan's rule layer puts in (∅→a is the most frequent edit). That reading is not what the
 Arabic voices were trained on, so the measure that matters for them is the next one.
 
+The rows "with the pack" below were measured with a `diac-ar` pack built from libtashkeel's
+weights by `tools/model_packs/libtashkeel.py`. That pack is not published (the licence of the
+model's training text is unclear; see `DATA_LICENSES.md`), so without one Arabic is read by the
+rule layer: the rows without the pack are what the packages do.
+
 **Unmarked text against the reading of the marked text** (`python tools/eval/ar_diac_eval.py --set
-heldout --pack data/packs/diac-ar.ucd`): the marks of each held-out ClArTTS sentence are removed,
+heldout --pack /path/to/diac-ar.ucd`): the marks of each held-out ClArTTS sentence are removed,
 the sentence is read, and the result is compared with espeak-ng's reading of the marked original:
 
 | Reading of the unmarked sentence | PER against espeak-ng on the marked sentence |
 | --- | ---: |
 | espeak-ng itself | 36.19 % |
 | uccharan compatible mode, rule layer | 26.34 % |
-| uccharan compatible mode with the `diac-ar` pack | **9.43 %** |
+| uccharan compatible mode with a `diac-ar` pack (not published) | **9.43 %** |
 | (uccharan compatible mode on the marked sentence) | 0.49 % |
 
 On the marked Tatoeba sentences: 35.64 %, 27.16 %, 14.94 % and 5.36 %.
 
-**Diacritisation accuracy of the `diac-ar` pack** (same script), per Arabic letter against the
+**Diacritisation accuracy of the `diac-ar` pack** (not published; same script), per Arabic letter against the
 original's marks (shadda and vowel in either order; a letter without marks is a class too), words
 wrong when any letter is:
 
@@ -1642,7 +1647,7 @@ libtashkeel's onnxruntime model: the Rust forward pass gives the same marks as o
 held-out ClArTTS sentences, and the converter checks it against onnxruntime (10⁻⁶ in probability).
 
 **Improved mode** (`python tools/eval/bho_eval.py --lang ar --split heldout --pack
-data/packs/diac-ar.ucd`): a hand-written gold set (`tools/eval/gold/ar`, 87 words and 27 sentences
+/path/to/diac-ar.ucd`): a hand-written gold set (`tools/eval/gold/ar`, 87 words and 27 sentences
 of everyday Modern Standard Arabic, written before the improved-mode rules were run on them;
 pausal forms at the end, wasla inside; for an unmarked word, every reading a careful reader may give;
 split by a hash, tuned on the development half only). Stress is not scored; espeak-ng's symbols are
@@ -1667,7 +1672,7 @@ sentences, both as shared libraries; shared 4-vCPU Intel Xeon at 2.1 GHz, Linux,
 [`compare_ar_linux.json`](../tools/bench/results/compare_ar_linux.json)): uccharan 8.5 µs per
 sentence at the median against 22.5 µs (**2.6×**), p99 34.5 µs against 90.6 µs, 472 k words per
 second against 176 k on one thread, start-up and first call 1.11 ms against 7.47 ms; an earlier
-run on the same machine gave 2.6× as well. The `diac-ar` model adds about 11 ms per sentence of 40 letters (1,000 ClArTTS sentences
+run on the same machine gave 2.6× as well. A `diac-ar` model adds about 11 ms per sentence of 40 letters (1,000 ClArTTS sentences
 in 10.7 s on one core); loading the pack takes about 10 ms.
 
 No Arabic voice or speech recogniser has been run end to end.
@@ -1684,6 +1689,11 @@ vowels of the words it does not list.
 **Data.** Tatoeba (CC BY 2.0 FR), 1,000 development and 2,000 held-out sentences as written (almost
 all unpointed; `tools/eval/build_lang_sets.py he`). Rules and the word list were tuned on the
 development set only; the held-out set was run once.
+
+The rows with `diac-he` were measured with a pack built from Nakdimon's weights by
+`tools/model_packs/nakdimon.py`. That pack is not published (the Nakdimon corpus has no licence;
+see `DATA_LICENSES.md`), so without one Hebrew is read by the rule layer: the rows without the
+pack are what the packages do.
 
 | Held-out, 2,000 sentences | PER | without stress | exact |
 | --- | ---: | ---: | ---: |
@@ -1724,7 +1734,7 @@ so this half is optimistic).
 libraries, espeak-ng 1.51; shared 4-vCPU Linux machine;
 [`compare_he_linux.json`](../tools/bench/results/compare_he_linux.json)): rule layer 10.2 µs per
 sentence at the median against 14.0 µs (**1.4×**), 452 k words per second against 321 k on one
-thread, start-up and first call 1.14 ms against 5.86 ms. The `diac-he` model adds about 24 ms per
+thread, start-up and first call 1.14 ms against 5.86 ms. A `diac-he` model adds about 24 ms per
 sentence on one core (1,000 development sentences in 24 s); loading the pack takes about 60 ms.
 
 No Hebrew voice or speech recogniser has been run end to end.

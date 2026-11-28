@@ -132,6 +132,19 @@ def test_packs_are_verified(tmp_path, monkeypatch):
         packs.fetch("zz")
 
 
+def test_withdrawn_model_packs_say_how_to_build_one():
+    from uccharan import packs
+
+    for name in ("diac-ar", "diac-he"):
+        assert name not in packs.PACKS
+        with pytest.raises(uccharan.PackError, match="not published.*tools/model_packs/"):
+            uccharan.load_pack(name)
+        with pytest.raises(uccharan.PackError, match="not published"):
+            packs.fetch(name)
+    with pytest.raises(ValueError, match="tools/model_packs/"):
+        uccharan.diacritise("كتب", "ar")
+
+
 def test_a_missing_word_table_is_an_error_not_a_silent_fallback(tmp_path):
     # In a fresh process without the German table: phonemize() raises an
     # error that names the pack; English and Hindi still work.

@@ -85,19 +85,26 @@ def load_pack(name_or_path: Union[str, "os.PathLike[str]"]) -> str:
     name = os.fspath(name_or_path)
     if name in _packs.PACKS:
         return _native.load_pack(_packs.fetch(name))
+    if name in _packs.WITHDRAWN and not os.path.exists(name):
+        raise _packs.PackError(_packs.withdrawn_message(name))
     with open(name, "rb") as fh:
         return _native.load_pack(fh.read())
 
 
 def diacritise(text: str, lang: str = "ar") -> str:
     """``text`` with its short-vowel marks restored by the diacritisation
-    model of ``lang`` (Arabic: the ``diac-ar`` pack, loaded with
-    ``load_pack("diac-ar")``; Hebrew: ``diac-he``). Marks already written are kept. Raises
-    ``ValueError`` when no model is loaded for the language. Without the
-    model, Arabic is read with its rule layer alone."""
+    model of ``lang``, a model pack loaded from its file with
+    ``load_pack("/path/to/diac-ar.ucd")`` (no pack is published; build one with
+    ``tools/model_packs/libtashkeel.py`` for Arabic or ``nakdimon.py`` for Hebrew in
+    the uccharan repository). Marks already written are kept. Raises
+    ``ValueError`` when no model is loaded for the language. Without a
+    model, Arabic and Hebrew are read with their rule layers alone."""
     out = _native.diacritise(text, lang)
     if out is None:
-        raise ValueError(f"no diacritisation model is loaded for {lang!r}: call load_pack('diac-{lang}') first")
+        raise ValueError(
+            f"no diacritisation model is loaded for {lang!r}: build a model pack with tools/model_packs/ "
+            f"in the uccharan repository and load it with load_pack('/path/to/diac-{lang}.ucd')"
+        )
     return out
 
 

@@ -448,7 +448,9 @@ layer first and measure it, then add the model as an optional pack (`diac-<tag>.
 `models`) whose architecture is implemented in `crates/uccharan/src/model/`. The format, the
 run-time and the steps (converter with a check against the original runtime, `tools/packs.py`,
 `DATA_LICENSES.md` with the licence of the weights *and* of their training data) are in
-[architecture.md](architecture.md#model-packs). Report the model's own accuracy (for a
+[architecture.md](architecture.md#model-packs). Publish a pack only when both licences allow it:
+the Arabic and Hebrew diacritisation packs were withdrawn because their training text has no clear
+licence, and only their converters (`tools/model_packs/`) are kept. Report the model's own accuracy (for a
 diacritiser, diacritic and word error rates on held-out text) and the language's figures with and
 without it.
 

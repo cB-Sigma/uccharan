@@ -3,7 +3,7 @@
 
     pip install onnx onnxruntime numpy
     pip download --no-deps nakdimon==0.2.1 -d /tmp/nak && unzip /tmp/nak/nakdimon-0.2.1-py3-none-any.whl -d /tmp/nak
-    python tools/model_packs/nakdimon.py /tmp/nak/nakdimon/data/Nakdimon.onnx --out data/packs/diac-he.ucd
+    python tools/model_packs/nakdimon.py /tmp/nak/nakdimon/data/Nakdimon.onnx --out diac-he.ucd
 
 Nakdimon (Elazar Gershuni and Yuval Pinter, "Restoring Hebrew Diacritics
 Without a Dictionary", Findings of NAACL 2022; MIT licence) is a character

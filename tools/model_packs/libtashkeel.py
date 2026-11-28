@@ -3,7 +3,7 @@
 
     pip install onnx onnxruntime numpy
     git clone --depth 1 https://github.com/mush42/libtashkeel /tmp/libtashkeel
-    python tools/model_packs/libtashkeel.py /tmp/libtashkeel --out data/packs/diac-ar.ucd
+    python tools/model_packs/libtashkeel.py /tmp/libtashkeel --out diac-ar.ucd
 
 libtashkeel (Musharraf Omer, MIT licence) ships a trained "Sarf" model of the
 Hareef project (MIT): character and hint embeddings, a dense stack, four 1-D

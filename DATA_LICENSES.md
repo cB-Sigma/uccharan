@@ -235,37 +235,27 @@ pronunciations and accents) is BSD-3-Clause throughout and is the one used.
 Nothing is taken from espeak-ng, whose Japanese voice is only run as a
 reference on kana.
 
-## Model packs (not in the packages; downloaded on request)
+## Model packs (not published)
 
-Small neural models run by uccharan's own Rust code (cargo feature `models`;
-the Python wheel has it). They are separate `.ucd` assets of each GitHub
-release, loaded only when a user asks for them (`uccharan.load_pack("diac-ar")`,
-`Phonemizer::load_pack` in Rust, `--pack FILE` on the command line); see
-`docs/architecture.md`.
+The model-pack engine (cargo feature `models`; the Python wheel has it) runs
+small neural models with uccharan's own Rust code; see
+`docs/architecture.md`. No model pack is published: the Arabic and Hebrew
+diacritisation packs (`diac-ar`, `diac-he`) were withdrawn before any release
+because the licence of the text their models were trained on is unclear.
+Asking for either by name fails with a message saying so.
 
-| File | What it is | Source | Licence |
+| Pack | Weights | Training text | How to build it |
 | --- | --- | --- | --- |
-| `data/packs/diac-ar.ucd` (2.3 MB, 1.16 M parameters as 16-bit floats) | Arabic diacritisation model: restores the short-vowel marks of Arabic text before it is read | The trained weights of libtashkeel (Musharraf Omer, https://github.com/mush42/libtashkeel, commit 9b91c2d, `crates/core/data/ort/model.onnx`), a "Sarf" model of the Hareef project (https://github.com/mush42/hareef), converted by `tools/model_packs/libtashkeel.py` without retraining | **MIT** (Copyright (c) 2023 Musharraf Omer; the licence text is in `NOTICE`) |
-| `data/packs/diac-he.ucd` (10.6 MB, 5.3 M parameters as 16-bit floats) | Hebrew diacritisation model: restores the vowel points, dagesh and shin/sin dots of Hebrew text before it is read | The trained weights of Nakdimon (Elazar Gershuni and Yuval Pinter, "Restoring Hebrew Diacritics Without a Dictionary", Findings of NAACL 2022; https://github.com/elazarg/nakdimon), `nakdimon/data/Nakdimon.onnx` of the PyPI package nakdimon 0.2.1 (SHA-256 ab08a8c4…af12c67; the same weights piper1-gpl ships for its Hebrew phonemiser), converted by `tools/model_packs/nakdimon.py` without retraining | **MIT** (Copyright 2022 Elazar Gershuni; the licence text is in `NOTICE`) |
+| `diac-ar` | libtashkeel (Musharraf Omer, https://github.com/mush42/libtashkeel), a "Sarf" model of the Hareef project; the weights are MIT | Not documented by the authors: Hareef's instructions point to a corpus of fully marked Arabic shared from a Google Drive link without a licence, likely Tashkeela (Zerrouki and Balla, 2017), which is GPL-2.0 | `tools/model_packs/libtashkeel.py` |
+| `diac-he` | Nakdimon (Elazar Gershuni and Yuval Pinter, https://github.com/elazarg/nakdimon, PyPI package nakdimon 0.2.1); the weights are MIT | The Nakdimon corpus (https://github.com/elazarg/hebrew_diacritized), which has no licence file and holds, besides public-domain texts, modern texts whose authors did not license them for this use | `tools/model_packs/nakdimon.py` |
 
-**Training-data caveat.** The authors do not document the licence of the
-text the model was trained on: Hareef's instructions point to a corpus of
-fully marked Classical and Modern Standard Arabic shared from a Google Drive
-link without a licence, and the largest openly available corpus of that kind,
-Tashkeela (Zerrouki and Balla, 2017), is GPL-2.0. Whether trained weights are
-a derivative of their training text is not settled. The pack is therefore kept
-out of every package, like the share-alike packs above, and uccharan reads
-Arabic without it (its rule layer); decide for your own use whether to load it.
-
-**Training-data caveat (Hebrew).** Nakdimon was trained on the corpus in
-https://github.com/elazarg/hebrew_diacritized, which has no licence file.
-Besides public-domain texts (Ben-Yehuda Project authors, the Bible, older
-rabbinic works) it holds modern texts whose authors did not license them for
-this use: short stories from the Short Story Project pointed automatically by
-Dicta's Nakdan, song lyrics, blog and news pages and books pointed by hand.
-Whether trained weights are a derivative of their training text is not settled.
-The pack is kept out of every package, like `diac-ar`, and uccharan reads
-Hebrew without it (its rule layer); decide for your own use whether to load it.
+Whether trained weights are a derivative of their training text is not
+settled; decide for your own use before building or loading either pack. A
+pack you build is loaded from its file path (`uccharan.load_pack("/path/to/diac-ar.ucd")`,
+`Phonemizer::load_pack` with the file's bytes, `--pack FILE` on the command
+line). The repository's git history still contains the two files as they were
+committed; they are not part of any release or package. Without a pack,
+Arabic and Hebrew are read by their rule layers.
 
 ## misaki's English dictionaries (Kokoro English)
 

@@ -92,4 +92,15 @@ fn pack_list_matches_the_files() {
         assert!(packs::verify(name, &bytes), "{name}: run tools/packs.py");
     }
     assert!(packs::find("no-such-pack").is_err());
+    // The withdrawn model packs say why and how to build one.
+    for name in ["diac-ar", "diac-he"] {
+        assert!(packs::pack(name).is_none());
+        let e = packs::find(name).unwrap_err().to_string();
+        assert!(e.contains("not published"), "{e}");
+        assert!(e.contains("tools/model_packs/"), "{e}");
+    }
+    assert_eq!(
+        packs::find("no-such-pack").unwrap_err().to_string(),
+        "unknown pack \"no-such-pack\""
+    );
 }

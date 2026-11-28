@@ -38,6 +38,26 @@ pub fn pack(name: &str) -> Option<&'static Pack> {
     PACKS.iter().find(|p| p.name == name)
 }
 
+/// Model packs that are not published, with the script of the uccharan
+/// repository that builds each one.
+const WITHDRAWN: &[(&str, &str)] = &[
+    ("diac-ar", "tools/model_packs/libtashkeel.py"),
+    ("diac-he", "tools/model_packs/nakdimon.py"),
+];
+
+/// For the name of a pack that is not published (`diac-ar`, `diac-he`):
+/// why, and how to build and load it yourself.
+pub fn withdrawn(name: &str) -> Option<String> {
+    let (_, tool) = WITHDRAWN.iter().find(|(n, _)| *n == name)?;
+    Some(format!(
+        "the model pack {name:?} is not published: the licence of the text its model was \
+         trained on is unclear. Build it yourself with {tool} from the uccharan repository \
+         (see docs/architecture.md, \"Model packs\") and load the file by its path \
+         (Phonemizer::load_pack with the file's bytes, --pack FILE on the command line, \
+         uccharan.load_pack(\"/path/to/{name}.ucd\") in Python)"
+    ))
+}
+
 /// Where a pack is published.
 pub fn url(name: &str) -> String {
     format!(
@@ -98,7 +118,10 @@ impl fmt::Display for PackError {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         let v = env!("CARGO_PKG_VERSION");
         match self {
-            PackError::Unknown(n) => write!(f, "unknown pack {n:?}"),
+            PackError::Unknown(n) => match withdrawn(n) {
+                Some(why) => f.write_str(&why),
+                None => write!(f, "unknown pack {n:?}"),
+            },
             PackError::Missing { name, offline } => {
                 write!(
                     f,

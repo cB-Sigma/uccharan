@@ -2,7 +2,7 @@
 """Arabic without its short vowels: diacritisation accuracy and reading.
 
     cargo build --release -p uccharan --features models
-    python tools/eval/ar_diac_eval.py --set heldout --pack data/packs/diac-ar.ucd
+    python tools/eval/ar_diac_eval.py --set heldout --pack /path/to/diac-ar.ucd
 
 The fully marked sentences of ``ar_diac_<set>.tsv`` (and ``ar_diac_tatoeba.tsv``)
 lose their marks (fatha, kasra, damma, tanwin, shadda, sukun) and are read again:

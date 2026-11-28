@@ -312,7 +312,7 @@ All notable changes are listed here. The format follows
   everyday initial clusters; compatible mode reads as Piper's Hebrew phonemiser does, which the
   Piper voice `he_IL-saspeech-medium` was trained on (espeak-ng's Hebrew voice reads points as
   letter names, and no voice learned it). Held-out Tatoeba (2,000 sentences): PER 15.4 % against
-  Piper's phonemiser with the rule layer, 3.46 % with the `diac-he` pack (espeak-ng 48.8 %); 1.4×
+  Piper's phonemiser with the rule layer (espeak-ng 48.8 %); 1.4×
   espeak-ng's speed (rule layer; espeak-ng 1.51, shared 4-vCPU Linux machine). Improved mode on a
   hand-written gold set (held-out half): 92.6 % of words, sentence PER 3.60 %.
 - Hebrew numbers in normalise-only mode and the phonemiser: cardinals in both genders (feminine for
@@ -320,12 +320,11 @@ All notable changes are listed here. The format follows
   after the nouns that take them, decimals, percent, shekels with agorot (₪, ש״ח) and other
   currencies, dates, clock times, ranges, units, prefixes glued to numbers (ב-200) and abbreviations
   with gershayim (ד״ר, עו״ד, ארה״ב).
-- **`diac-he`** model pack (10.6 MB): Nakdimon's Hebrew diacritisation model (MIT), the one Piper's
-  Hebrew phonemiser runs, converted by `tools/model_packs/nakdimon.py` (checked against
-  onnxruntime) and run by a new LSTM in the pure-Rust model run-time (`model/nakdimon.rs`). 3.65 % of
-  letters and 10.6 % of words with a wrong point on Nakdimon's modern test set. Its training text
-  includes copyrighted texts with no stated licence (see `DATA_LICENSES.md`); the pack is never
-  loaded unless asked for.
+- The Nakdimon architecture (Hebrew diacritisation) in the pure-Rust model run-time
+  (`model/nakdimon.rs`, with an LSTM in `model/nn.rs`) and its converter
+  `tools/model_packs/nakdimon.py` (checked against onnxruntime). The `diac-he` pack itself is not
+  published (see "Model packs" below); a pack built with the converter gives 3.46 % PER against
+  Piper's phonemiser on the same held-out sentences.
 - Evaluation sets `tools/eval/data/he_*.tsv` (Tatoeba), the Hebrew gold set `tools/eval/gold/he`,
   `tools/eval/he_eval.py` (agreement with Piper's phonemiser run as a black box, espeak-ng, and the
   pack's diacritisation accuracy).
@@ -528,15 +527,19 @@ All notable changes are listed here. The format follows
   decimals, percent, money (ر.س, د.إ, ج.م, $, €, £, ₹ with their hundredths), dates with Gregorian
   or Hijri month names, clock times, years with م or هـ, units, telephone numbers and common
   abbreviations, from ASCII, Arabic-Indic or Extended Arabic-Indic digits.
-- **Model packs**: small neural models shipped as optional `.ucd` downloads and run by a pure-Rust
+- **Model packs**: an engine that runs small neural models from `.ucd` packs with a pure-Rust
   forward pass (cargo feature `models`, off by default; on in the Python wheel). No ML runtime, no
-  growth of the default crate, the C library or the WebAssembly core. The first is `diac-ar`
-  (2.3 MB): libtashkeel's Arabic diacritisation model (MIT), which restores the short vowels of
-  Arabic text before it is read, as Piper does for its Arabic voices; with it, unmarked text is read
-  at 9.4 % PER from espeak-ng's reading of the marked original. Diacritic error rate 12.8 % on the
-  ClArTTS held-out sentences (9.4 % without case endings). The licence of the model's training data
-  is not documented by its authors (see `DATA_LICENSES.md`); the pack is never loaded unless asked
-  for. Design in `docs/architecture.md`.
+  growth of the default crate, the C library or the WebAssembly core. It runs libtashkeel's Arabic
+  diacritisation model ("Sarf", `model/sarf.rs`), which restores the short vowels of Arabic text
+  before it is read, as Piper does for its Arabic voices; converter `tools/model_packs/libtashkeel.py`.
+  **No model pack is published**: the `diac-ar` and `diac-he` packs were withdrawn before release
+  because the licence of the text their models were trained on is unclear (libtashkeel's likely
+  Tashkeela, GPL-2.0; Nakdimon's corpus has no licence). Build one with the converters and load it
+  from its file path; asking for `diac-ar` or `diac-he` by name fails with a message that says so.
+  Without a pack Arabic and Hebrew are read by their rule layers (the figures above). Measured with
+  a self-built `diac-ar` pack, unmarked Arabic is read at 9.4 % PER from espeak-ng's reading of the
+  marked original. `crates/uccharan/tests/model_packs.rs` tests the engine on tiny packs it builds.
+  Design in `docs/architecture.md`.
 - `Phonemizer::has_diacritiser` and `Phonemizer::diacritise` (Rust), `uccharan.diacritise`
   (Python), `-p diacritised` on the command line; `Phonemizer::load_pack` accepts model packs.
 - Evaluation sets `tools/eval/data/ar_*.tsv` (Tatoeba; ClArTTS, CC BY 4.0), the Arabic gold set

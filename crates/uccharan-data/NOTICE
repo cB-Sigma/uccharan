@@ -170,15 +170,15 @@ authorization of the copyright holder.
 
 SPDX-License-Identifier: Unicode-3.0
 
-Optional model pack: Arabic diacritisation (diac-ar.ucd)
+Arabic diacritisation model architecture (model/sarf.rs)
 --------------------------------------------------------
 
-The optional pack data/packs/diac-ar.ucd (a release asset, not part of any
-package) holds the trained weights of libtashkeel
-(https://github.com/mush42/libtashkeel), converted to uccharan's pack format,
-and uccharan's Rust code implements the network architecture of the Hareef
-project (https://github.com/mush42/hareef, MIT licence, same author). The
-weights are distributed under this licence:
+uccharan's Rust code implements the network architecture of the Hareef
+project (https://github.com/mush42/hareef, MIT licence), and
+tools/model_packs/libtashkeel.py converts the trained weights of libtashkeel
+(https://github.com/mush42/libtashkeel, same author) into a model pack.
+uccharan does not distribute those weights (see DATA_LICENSES.md); a pack
+built from them is under this licence:
 
   MIT License
 
@@ -261,14 +261,14 @@ simplified-to-traditional and variant mappings come from the Unicode Han
 Database, Copyright © 1991-2026 Unicode, Inc., under the Unicode License v3
 reproduced above.
 
-Optional model pack: Hebrew diacritisation (diac-he.ucd)
---------------------------------------------------------
+Hebrew diacritisation model architecture (model/nakdimon.rs)
+------------------------------------------------------------
 
-The optional pack data/packs/diac-he.ucd (a release asset, not part of any
-package) holds the trained weights of Nakdimon
-(https://github.com/elazarg/nakdimon, PyPI package nakdimon 0.2.1),
-converted to uccharan's pack format, and uccharan's Rust code implements its
-network architecture. The weights are distributed under this licence:
+uccharan's Rust code implements the network architecture of Nakdimon
+(https://github.com/elazarg/nakdimon), and tools/model_packs/nakdimon.py
+converts its trained weights (PyPI package nakdimon 0.2.1) into a model pack.
+uccharan does not distribute those weights (see DATA_LICENSES.md); a pack
+built from them is under this licence:
 
   Copyright 2022, Elazar Gershuni
 

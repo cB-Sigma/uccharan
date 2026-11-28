@@ -12,10 +12,10 @@ text ──► segment ──► normalise ──► route per word ──► wo
 | Segment | `text.rs` | Splits text into clauses and chunks, keeps the clause terminator (`. , ; : ! ?`, danda), decides whether a dot ends a sentence or belongs to an abbreviation, classifies characters by script. No regular expressions; a hand-written scanner. |
 | Normalise | `norm.rs` | Turns numbers, money, dates, times, units, ordinals, ranges, fractions, telephone-style digit strings, abbreviations, initialisms and symbols into words, in English or Hindi. Three styles: `Natural`, `EspeakLike` (the reference's own readings, used when measuring agreement), `Off`. |
 | Route | `lib.rs` | Each word goes to the front end of its script: Devanagari to Hindi, Latin to English (the request's accent, or British English inside Hindi text, as the reference does). With the `hinglish` option, romanised Hindi words are first rewritten in Devanagari (`hi/roman.rs`). |
-| Arabic words | `ar/` | Completes the short-vowel marks of a word (written marks, a list of frequent words, rules), or reads it as written in compatible mode; pausal forms, wasla and stress. With a `diac-ar` model pack loaded, sentences get their marks from it first (see "Model packs"). Numbers, money, dates and times are read by `ar/norm.rs` for both the phonemiser and normalise-only mode. |
+| Arabic words | `ar/` | Completes the short-vowel marks of a word (written marks, a list of frequent words, rules), or reads it as written in compatible mode; pausal forms, wasla and stress. With a diacritisation model pack loaded, sentences get their marks from it first (see "Model packs"). Numbers, money, dates and times are read by `ar/norm.rs` for both the phonemiser and normalise-only mode. |
 | Mandarin words | `zh/` | Numbers, dates, times and money into characters and Chinese punctuation into clause signs (`zh/norm.rs`, `zh::prepare`); then, per clause, segmentation along the most probable path through the `cmn` pack's dictionary (`zh/dict.rs`, read in place), word and character readings, context rules, 一/不 and third-tone sandhi, erhua, and pinyin to IPA with tone letters (`zh/pinyin.rs`). Compatible mode instead matches the reference voice's words longest first and takes its readings from the pack's lexicon. |
 | Cantonese words | `zh/` | The same stages from the `yue` pack (rime-cantonese's words with their readings and changed tones; simplified and variant characters looked up by their standard traditional forms), Cantonese context rules (changed tones after 阿 and before 哋, particles), Jyutping to IPA with Chao tone letters (`zh/jyutping.rs`); numbers, money (蚊 毫 仙) and times (點半) in Cantonese (`zh/norm.rs`). Compatible mode as Mandarin's, with the reference voice's number stretches. |
-| Hebrew words | `he/` | Reads pointed text as written; gives unpointed words their points from a list of frequent words (also after prefixes) or rules; vowel letters, shva, dagesh, furtive patah, geresh, stress. With a `diac-he` model pack loaded, sentences get their points from it first. Numbers, money, dates and times by `he/norm.rs`. |
+| Hebrew words | `he/` | Reads pointed text as written; gives unpointed words their points from a list of frequent words (also after prefixes) or rules; vowel letters, shva, dagesh, furtive patah, geresh, stress. With a diacritisation model pack loaded, sentences get their points from it first. Numbers, money, dates and times by `he/norm.rs`. |
 | Thai words | `th/` | Numbers, money, dates, times and abbreviations into Thai words (`th/norm.rs`); then each run of Thai letters cut into words along the cheapest path through the `th` pack's dictionary (`th/dict.rs`, read in place; syllable by syllable without it), each word cut into syllables along the reading with the fewest unwritten vowels, and each syllable read by the tone rules (consonant class, tone mark, live or dead syllable, vowel length) into IPA with tone letters. Respellings in the pack cover the words the rules cannot read. |
 | English words | `en/mod.rs` | Lexicon lookup → morphology (plural, possessive, -ed, -ing, -ly, -er, -est, -ness …) → compound splitting → letter-to-sound tables → spelling out. Homographs are chosen by a part-of-speech hint from the previous word (compatible) or by clause-wide cues (`en/improve.rs`, improved). |
 | English clause pass | `en/mod.rs`, `en/fw.rs` | Function words get their weak or strong form and stress level from a hand-written table; a few pairs fuse into one word as the reference prints them ("of the" → `ʌvðə`); "the" before a vowel, flapped "it/at", linking r. |
@@ -109,14 +109,15 @@ layer normalisation, 1-D convolutions, bidirectional GRUs, LSTMs, multi-head att
 `model/sarf.rs` and `model/nakdimon.rs`: one network each). There is no ONNX runtime, no `tract`, no BLAS and no `unsafe`: code that
 compile anywhere the library does, WebAssembly included (about 1,000 lines). A loaded pack is checked against the
 shapes the architecture expects, so a malformed pack is an error and not a panic. The weights are
-expanded to 32-bit floats at load time (4.6 MB in memory for `diac-ar`).
+expanded to 32-bit floats at load time (4.6 MB in memory for libtashkeel's Arabic model).
 
 **Packaging.** The code is behind the `models` cargo feature, off by default: the crate's default
 build, the C library and the WebAssembly core (under 3 MB) do not grow, and without the feature
 `load_pack` refuses a model pack with an error that names the feature. The Python wheel turns it
-on. The weights are never compiled in: they are an optional download (`data/packs/diac-<lang>.ucd`,
-a release asset with a SHA-256 sum in `packs_list.rs`), loaded on request with
-`Phonemizer::load_pack`, `uccharan.load_pack("diac-ar")` or `--pack FILE`.
+on. The weights are never compiled in, and none are published: a model pack is a file you build
+(below) and load from its path with `Phonemizer::load_pack`,
+`uccharan.load_pack("/path/to/diac-ar.ucd")` or `--pack FILE`. Asking for `diac-ar` or `diac-he`
+by name fails with a message that says how to build it.
 
 **Use.** A loaded diacritiser is a slot per language in the `Phonemizer`, like the transliteration
 packs. `analyze` gives text in that language its marks before segmentation (as the Arabic Piper
@@ -129,14 +130,22 @@ pack loaded, output is exactly the rule layer's.
 re-implements the forward pass in NumPy and checks it against the original runtime (the Arabic
 one agrees with onnxruntime to 10⁻⁶ in probability and in every predicted class); reuse an
 architecture by giving its tensors the expected names, or add one next to `sarf.rs` and a match
-arm in `diacritise.rs`; add the pack to `data/packs/`, run `tools/packs.py`, record its source,
-licence and training data in `DATA_LICENSES.md`, and measure the task (diacritic and word error
-rates on held-out text) and its effect on the language's agreement and gold sets.
+arm in `diacritise.rs`; record the source, licence and training data of the weights in
+`DATA_LICENSES.md`, and measure the task (diacritic and word error rates on held-out text) and its
+effect on the language's agreement and gold sets. A pack is published (added to `data/packs/`,
+with `tools/packs.py` run) only when the licence of its weights *and* of their training text
+allows it. `crates/uccharan/tests/model_packs.rs` builds tiny packs of both architectures, so the
+engine is tested without a published pack.
+
+**Packs you can build.** Two converters are kept, though their packs are not published because
+the licence of the models' training text is unclear (see `DATA_LICENSES.md`):
+
+    python tools/model_packs/libtashkeel.py /path/to/libtashkeel --out diac-ar.ucd
+    python tools/model_packs/nakdimon.py /path/to/Nakdimon.onnx --out diac-he.ucd
 
 The Arabic pack, `diac-ar`, is libtashkeel's trained "Sarf" model (MIT): 1.16 M parameters, 2.3 MB
-as 16-bit floats, about 11 ms for a sentence of 40 letters on one core. Its accuracy, and the
-open question of its training data's licence, are in [evaluation.md](evaluation.md) and
-`DATA_LICENSES.md`.
+as 16-bit floats, about 11 ms for a sentence of 40 letters on one core. Its accuracy is in
+[evaluation.md](evaluation.md).
 
 The Hebrew pack, `diac-he`, is Nakdimon (Gershuni and Pinter, 2022; MIT): a character embedding,
 two bidirectional LSTMs of 400 units summed, a dense layer and three classifiers per character

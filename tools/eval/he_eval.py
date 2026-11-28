@@ -29,7 +29,7 @@ with the hand-pointed text: DER (letters with any point wrong) and WER (words
 with any letter wrong).
 
     python tools/eval/he_eval.py --set heldout --piper-src /path/piper1-gpl/src \\
-        --pack data/packs/diac-he.ucd --nakdimon-tests /path/nakdimon/tests/new/expected --out tools/eval/results
+        --pack /path/to/diac-he.ucd --nakdimon-tests /path/nakdimon/tests/new/expected --out tools/eval/results
 """
 
 from __future__ import annotations
@@ -127,7 +127,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--set", default="heldout")
     ap.add_argument("--piper-src", type=Path, help="the src folder of a piper1-gpl checkout (1.6 or later)")
-    ap.add_argument("--pack", type=Path, help="data/packs/diac-he.ucd")
+    ap.add_argument("--pack", type=Path, help="a diac-he pack built with tools/model_packs/nakdimon.py")
     ap.add_argument("--nakdimon-tests", type=Path, help="tests/new/expected of github.com/elazarg/nakdimon")
     ap.add_argument("--show", type=int, default=0)
     ap.add_argument("--out", type=Path)

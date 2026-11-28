@@ -11,7 +11,7 @@
 //!    consonants that carry them, ta marbuta, the hamza seats, tanwin with
 //!    its alif, and, for the consonants left, syllables of the shape CV(C)
 //!    with the vowel a. An optional diacritisation model
-//!    ([`crate::model`], the `diac-ar` pack) can restore the marks of whole
+//!    ([`crate::model`], a `diac-ar` pack you build) can restore the marks of whole
 //!    sentences before this step; marks it writes are read as written.
 //! 2. **Reading** ([`read_word`]): the fully marked word is turned into
 //!    phonemes, with pausal forms at the end of a clause (improved mode: the

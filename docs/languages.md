@@ -100,7 +100,7 @@ Runs on that machine differ by about ±10 %.
 | Cantonese (traditional and simplified characters) | `yue` (`zh-hk`) | `yue` ✧ | Tatoeba, 2,000 sentences | 0.26 % | 0.26 % | 1.8× ✧ | none (no open voice reads espeak-ng's `yue` phonemes; see below) |
 | Tagalog (Filipino) | `tl` | none ✱ | Tatoeba, 2,000 sentences; FLORES-200, 1,012 sentences | — ✱ | — | — ✱ | none |
 | Hebrew, text as written (unpointed), rule layer | `he` | none ⌘ | Tatoeba, 2,000 sentences | 15.4 % ⌘ | — | 1.4× ⌘ | Piper `he_IL` (saspeech) |
-| Hebrew, with the optional `diac-he` pack | `he` | none ⌘ | Tatoeba, 2,000 sentences | 3.46 % ⌘ | — | | |
+| Hebrew, with a `diac-he` pack you build (not published) | `he` | none ⌘ | Tatoeba, 2,000 sentences | 3.46 % ⌘ | — | | |
 | Thai | `th` | `th` ⊛ | Tatoeba, 2,000 sentences; FLORES-200, 1,012 sentences | 87.5 % ⊛ | 87.4 % | 2.3× ⊛ | none (MMS reads letters) |
 
 ✧ Mandarin: espeak-ng 1.52.0 (library API, `espeakng-loader` wheel); the system espeak-ng 1.51
@@ -175,8 +175,8 @@ says the points as English letter names and leaves out the vowels of the words i
 (PER 48.8 % against Piper's phonemiser on the same sentences, 61.5 % against uccharan); no voice
 learned it. The phonemiser was only run as a black box. Speed: throughput on one thread of the rule
 layer against espeak-ng 1.51's `he` voice, `tools/bench/compare.py`, shared 4-vCPU Linux machine
-([`compare_he_linux.json`](../tools/bench/results/compare_he_linux.json)); with the pack,
-diacritisation takes about 24 ms per sentence on one core. See [Hebrew](#hebrew).
+([`compare_he_linux.json`](../tools/bench/results/compare_he_linux.json)); with a model pack
+(not published; see [Hebrew](#hebrew)), diacritisation takes about 24 ms per sentence on one core.
 ⊛ Thai: espeak-ng's voice `th` (1.51, and 1.52.0, which reads it the same) reads Thai letter by
 letter: it says vowels written before their consonant out of order, does not give tones from the
 spelling, and runs words together (คุณชอบที่นี่ khˌu2na2chaʔˈaɜba2ths ns). No open voice was trained
@@ -264,10 +264,11 @@ layer adds and espeak-ng leaves out. That reading is not what the Arabic voices 
 the Piper `ar_JO` voices learned espeak-ng's reading of fully marked text (their transcripts are
 marked, and Piper marks unmarked text with libtashkeel before espeak-ng reads it). Against that
 reference, the 1,000 held-out ClArTTS sentences with their marks removed are read at 26.3 % PER by
-the rule layer and 9.4 % with the optional `diac-ar` model pack; espeak-ng's own reading of the
+the rule layer and 9.4 % with a `diac-ar` model pack built from libtashkeel's weights (not
+published; see [Arabic](#arabic)); espeak-ng's own reading of the
 unmarked sentences is 36.2 % from it. Speed: 8.5 µs against 22.5 µs per sentence (p50, 2,000
 Tatoeba sentences, espeak-ng 1.51 on a shared 4-vCPU Linux machine,
-[`compare_ar_linux.json`](../tools/bench/results/compare_ar_linux.json)); the model pack adds
+[`compare_ar_linux.json`](../tools/bench/results/compare_ar_linux.json)); such a model pack adds
 about 11 ms per sentence of 40 letters.
 
 How to read it:
@@ -1577,9 +1578,12 @@ The reading has two layers:
    its silent alif (كتبوا); a word-initial alif before two consonants as wasla with i (استخدام);
    and for the consonants left, syllables of the shape CV(C) with the vowel a, a final consonant
    without a vowel, CaCaC for a three-consonant word without the article (كتب katab), CaCC with it
-   (الشمس), CaːCiC after a long a (طالب ṭaːlib). The optional `diac-ar` model pack replaces the
-   rules for whole sentences: `uccharan.load_pack("diac-ar")` (Python), `--pack diac-ar.ucd`
-   (command line, cargo feature `models`); see [architecture.md](architecture.md#model-packs).
+   (الشمس), CaːCiC after a long a (طالب ṭaːlib). A diacritisation model pack replaces the rules
+   for whole sentences. None is published (the licence of the text libtashkeel's model was trained
+   on is unclear; see `DATA_LICENSES.md`), but you can build one from libtashkeel's weights with
+   `tools/model_packs/libtashkeel.py` and load it from its path:
+   `uccharan.load_pack("/path/to/diac-ar.ucd")` (Python), `--pack diac-ar.ucd` (command line, cargo
+   feature `models`); see [architecture.md](architecture.md#model-packs).
 2. **Reading.** Improved mode reads Modern Standard Arabic: emphatic consonants with ˤ, ج dʒ, خ x;
    **pausal forms** at the end of a clause (the final short vowel and the tanwin are not said, -an
    written with alif or alif maqsura is -aː, ta marbuta is -a: كِتَابٌ kitaːb, مَدْرَسَةٌ madrasa);
@@ -1592,15 +1596,15 @@ The reading has two layers:
    diphthong as two vowels (يَوْمٌ jaumun), a vowel after ص ض ط ظ followed by `.`, the antepenult
    stressed with secondary stress two syllables away, and words written with ف ب ل ك س first
    read as prefix and rest, with secondary stress only unless the clause has no other stress.
-   Unmarked words in compatible mode are completed by the same rule layer (or the model pack)
+   Unmarked words in compatible mode are completed by the same rule layer (or a model pack)
    and then read the same way, which is what a Piper Arabic voice hears.
 
 **Voices.** bolo's catalogue has one phoneme-input Arabic voice, Piper `ar_JO-kareem` (`low` and
 `medium`; espeak voice `ar`, the standard Piper symbol table of 159 symbols, which covers every
 symbol uccharan writes for Arabic). Its training transcripts (github.com/AliMokhammad/arabicttstrain)
 are fully marked, shadda before the vowel, and Piper's own runtime marks unmarked text with
-libtashkeel before espeak-ng reads it, so it expects marked input; compatible mode with the
-`diac-ar` pack reproduces that pipeline. The other Arabic voices in bolo's catalogue (MMS,
+libtashkeel before espeak-ng reads it, so it expects marked input; compatible mode with a
+`diac-ar` pack built from libtashkeel's weights reproduces that pipeline. The other Arabic voices in bolo's catalogue (MMS,
 Chatterbox, XTTS and the other server models) read text, not phonemes; normalise-only mode serves
 them.
 
@@ -1624,14 +1628,16 @@ readings come from its word list and are not reproduced).
 **Measured.** Compatible mode on fully marked held-out text: 0.49 % PER (1,000 ClArTTS sentences),
 5.36 % on the 104 marked Tatoeba sentences of the held-out half (much of it marked inconsistently).
 Improved mode on the hand-written gold set (held-out half): 93.3 % of 45 words (100 % of the 25
-marked ones, 84.2 % of 19 unmarked ones) and 3.74 % sentence PER, 1.35 % with the model pack;
-espeak-ng gets 48.9 % of the words (it reads no pausal forms). Diacritisation with the pack:
+marked ones, 84.2 % of 19 unmarked ones) and 3.74 % sentence PER, 1.35 % with a model pack built
+from libtashkeel's weights; espeak-ng gets 48.9 % of the words (it reads no pausal forms).
+Diacritisation with that pack:
 12.8 % DER, 38.2 % WER on the ClArTTS held-out sentences (9.4 % and 22.2 % without case endings).
 Details in [evaluation.md](evaluation.md#arabic).
 
 **What is not there.** The rule layer cannot know case endings, the vowels inside a stem it has
 not listed (يكتب jaktub, not jaktab) or which of several words an unmarked spelling is (من min or
-man, ذهبت ðahabtu or ðahabat): read unmarked text with the model pack where that matters.
+man, ذهبت ðahabtu or ðahabat): where that matters, mark the text, or build a model pack and
+read unmarked text with it.
 Dialects are not covered. Compatible mode does not reproduce espeak-ng's word list (its stress and
 reduced stress of listed words, its number words), only its rules for words it does not list.
 
@@ -1780,7 +1786,7 @@ word it is vocal under the second of two shvas, before the same consonant and un
 letter after a one-letter prefix. Stress is on the last syllable except in segolates (סֵפֶר
 *ˈsefeʁ*, יוֹדַעַת *joˈdaʔat*), before a furtive patah, in -ajim (בַּיִת *ˈbajit*, יוֹמַיִים), before
 the past-tense endings -ti, -ta, -nu and in -eha, -eχa, and where the list marks it (לָמָּה
-*ˈlama*). With the `diac-he` pack loaded, improved mode keeps the list's reading for listed words
+*ˈlama*). With a `diac-he` pack loaded, improved mode keeps the list's reading for listed words
 and takes the model's points for the others.
 
 **Compatible mode** writes what Piper's Hebrew voice learned: every qamatz is a, the last syllable
@@ -1792,10 +1798,12 @@ of that phonemiser are **not** copied, because they lose sounds: it drops the vo
 written on a letter (לֹא is said as nothing, הַכֹּל *hakl*), says a final ה before punctuation as
 h, and drops numbers. Most of the remaining disagreement on held-out text comes from these.
 
-**Model pack.** `diac-he` (10.6 MB as 16-bit floats, 5.3 M parameters) is Nakdimon (Gershuni and
-Pinter, 2022): a character embedding, two bidirectional LSTMs of 400 units and three classifiers
-(vowel point, dagesh, shin/sin dot), the same weights Piper's Hebrew phonemiser runs. uccharan runs
-it with its own Rust code (`model/nakdimon.rs`, an LSTM added to `model/nn.rs`); converted by
+**Model pack (not published).** A `diac-he` pack (10.6 MB as 16-bit floats, 5.3 M parameters)
+holds Nakdimon (Gershuni and Pinter, 2022): a character embedding, two bidirectional LSTMs of 400
+units and three classifiers (vowel point, dagesh, shin/sin dot), the same weights Piper's Hebrew
+phonemiser runs. uccharan does not publish it, because the Nakdimon corpus the model was trained
+on has no licence (see `DATA_LICENSES.md`); build it with `tools/model_packs/nakdimon.py` and load
+it from its path. uccharan runs it with its own Rust code (`model/nakdimon.rs`, an LSTM added to `model/nn.rs`); converted by
 `tools/model_packs/nakdimon.py`, whose NumPy forward pass agrees with onnxruntime to 2·10⁻⁶ in
 probability. On the 1,000 Tatoeba development sentences, 992 get exactly the points Piper's
 onnxruntime model gives (the rest differ where 16-bit weights tip a close call).
@@ -1803,7 +1811,7 @@ onnxruntime model gives (the rest differ where 16-bit weights tip a close call).
 | Held-out (Tatoeba, 2,000 sentences, unpointed) | PER against Piper's phonemiser | without stress | sentences identical |
 | --- | ---: | ---: | ---: |
 | uccharan compatible, rule layer | 15.37 % | 15.22 % | 8.8 % |
-| uccharan compatible + `diac-he` | 3.46 % | 2.99 % | 61.3 % |
+| uccharan compatible + a `diac-he` pack | 3.46 % | 2.99 % | 61.3 % |
 | the reader alone (both read the pack's points) | 3.34 % | 2.87 % | 61.5 % |
 | espeak-ng 1.51 `he` | 48.83 % | 42.76 % | 0.0 % |
 
@@ -1811,7 +1819,7 @@ The pack's own accuracy on Nakdimon's modern test set (`tests/new`, 1,670 lines,
 held out from its training): 3.65 % of letters with a wrong point (vowel, dagesh or dot), 10.6 % of
 words with one. Improved mode on the hand-written gold set (held-out half, 54 words and 13
 sentences; stress scored, glottal stop not): 92.6 % of words, sentence PER 3.60 % with the rule
-layer and 6.43 % with the pack (61.5 % of sentences exact with it, 46.2 % without); espeak-ng
+layer and 6.43 % with a pack (61.5 % of sentences exact with it, 46.2 % without); espeak-ng
 reaches 20.4 % of words.
 
 **Voices.** The Piper voice `he_IL-saspeech-medium` (rhasspy/piper-voices; SASPEECH, OpenSLR 134)

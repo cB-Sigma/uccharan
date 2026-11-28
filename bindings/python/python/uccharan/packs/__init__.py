@@ -92,8 +92,6 @@ PACKS: dict[str, tuple[str, int]] = {
     "tr": ("c52bbb871db4aa0f9df2a4be2b59a109962a316b02a73d156b62165ac76ce35b", 230491),
     "ur": ("acd79fd0c91e2feb76d64115ae24f5e68fc841866381185bc6dfeb36af9f7936", 542615),
     "yue": ("1e90bdce5aa293abe6f0b2e9abf09320b87a17f8197b7335277ce13db94d3838", 1272193),
-    "diac-ar": ("fcc04c41db0b1c766d301c6e97198e412a11544eb8a7fe7e2fbdbfbfcf9637a2", 2328424),
-    "diac-he": ("17a30e96eec42d4a3fecc7cd9165147d2a2524ad03a38ead274f6afe13b1f56e", 10628552),
     "ja": ("5f37d145cdd39bbaf6515a262755305074f3b8aca3035fcc0b637edf963d7a06", 8446227),
     "stress-ru": ("20eb24d983ce75ffe6bef09a872d777ae74a4f3ec5987ae241e750e512530daa", 5523390),
     "stress-uk": ("53d85a232af9da0391529742a3648e15175e043f8285dfd4f9cc4f64d1607b89", 2139316),
@@ -117,6 +115,19 @@ class PackError(RuntimeError):
     """A pack could not be found, downloaded or verified."""
 
 
+# Packs that are not published, and the script in the uccharan repository that builds each.
+WITHDRAWN = {"diac-ar": "tools/model_packs/libtashkeel.py", "diac-he": "tools/model_packs/nakdimon.py"}
+
+
+def withdrawn_message(name: str) -> str:
+    return (
+        f"the model pack {name!r} is not published: the licence of the text its model was trained on is "
+        f"unclear. Build it yourself with {WITHDRAWN[name]} from the uccharan repository (see "
+        f"docs/architecture.md, \"Model packs\") and load the file by its path: "
+        f"uccharan.load_pack('/path/to/{name}.ucd')"
+    )
+
+
 def cache_dir() -> Path:
     base = os.environ.get("XDG_CACHE_HOME") or os.path.join(os.path.expanduser("~"), ".cache")
     return Path(base) / "uccharan" / _native.__version__
@@ -136,6 +147,8 @@ def _verify(name: str, blob: bytes, where: str) -> bytes:
 
 def fetch(name: str) -> bytes:
     """The verified bytes of a pack, from the data directory, the cache or the release."""
+    if name in WITHDRAWN:
+        raise PackError(withdrawn_message(name))
     if name not in PACKS:
         raise PackError(f"unknown pack {name!r}; packs: {', '.join(sorted(PACKS))}")
     for p in (d / f"{name}.ucd" for d in _data_dirs()):

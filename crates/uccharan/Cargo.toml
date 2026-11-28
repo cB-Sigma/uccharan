@@ -26,9 +26,10 @@ embed-kokoro = []
 # Every word table compiled in (from the uccharan-data crate): nothing is
 # looked for on disk or fetched.
 bundle = ["embed-ur", "embed-sd", "embed-fa", "embed-cmn", "embed-yue", "embed-he", "embed-th", "embed-de", "embed-nl", "embed-fr", "embed-it", "embed-pt-br", "embed-pt", "embed-pl", "embed-tr", "embed-cs", "embed-sv", "embed-ca", "embed-ro", "embed-hu", "embed-fi", "embed-nb", "embed-da"]
-# Model packs (`diac-ar`): small neural models run by a pure-Rust forward pass
-# (no runtime, works in WebAssembly). Without it model packs are refused and
-# Arabic is read by its rule layer alone.
+# Model packs (a diacritiser you build with tools/model_packs/; none is
+# published): small neural models run by a pure-Rust forward pass (no runtime,
+# works in WebAssembly). Without it model packs are refused and Arabic and
+# Hebrew are read by their rule layers alone.
 models = []
 # Fetch a missing pack from the GitHub release on first use (SHA-256 checked,
 # cached; UCCHARAN_OFFLINE=1 turns it off).

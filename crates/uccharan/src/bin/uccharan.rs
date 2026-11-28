@@ -20,7 +20,7 @@
 //! pack and `--translit-options JSON` sets the options.
 //! `-p diacritised` prints each line with its short-vowel marks restored by
 //! the diacritisation model given with `--pack diac-ar.ucd` (cargo feature
-//! `models`).
+//! `models`; build the pack with `tools/model_packs/`, none is published).
 //! `-p kana` prints the pronunciation of each Japanese line in katakana,
 //! one phrase per word (from the `ja` dictionary pack).
 //! `--match-terms FILE` corrects each line against a vocabulary (a word list,
@@ -179,7 +179,7 @@ fn main() {
         // Romanised text into the script of the language (see docs/transliteration.md).
         let p = Phonemizer::new();
         for f in &packs {
-            let bytes = std::fs::read(f).unwrap_or_else(|e| die(&format!("{f}: {e}")));
+            let bytes = read_pack(f);
             p.load_pack(bytes)
                 .unwrap_or_else(|e| die(&format!("{f}: {e}")));
         }
@@ -246,7 +246,7 @@ fn main() {
     if prof == "diacritised" {
         let p = Phonemizer::empty();
         for f in &packs {
-            let bytes = std::fs::read(f).unwrap_or_else(|e| die(&format!("{f}: {e}")));
+            let bytes = read_pack(f);
             p.load_pack(bytes)
                 .unwrap_or_else(|e| die(&format!("{f}: {e}")));
         }
@@ -272,7 +272,7 @@ fn main() {
     if prof == "kana" {
         let p = Phonemizer::new();
         for f in &packs {
-            let bytes = std::fs::read(f).unwrap_or_else(|e| die(&format!("{f}: {e}")));
+            let bytes = read_pack(f);
             p.load_pack(bytes)
                 .unwrap_or_else(|e| die(&format!("{f}: {e}")));
         }
@@ -297,7 +297,7 @@ fn main() {
     };
     let p = Phonemizer::new();
     for f in &packs {
-        let bytes = std::fs::read(f).unwrap_or_else(|e| die(&format!("{f}: {e}")));
+        let bytes = read_pack(f);
         p.load_pack(bytes)
             .unwrap_or_else(|e| die(&format!("{f}: {e}")));
     }
@@ -579,6 +579,19 @@ fn fetch(name: &str) {
          directory named by UCCHARAN_DATA_DIR",
         uccharan::packs::url(name)
     ))
+}
+
+/// The bytes of a pack file given with `--pack`; a missing file named like
+/// a withdrawn pack (`diac-ar`, `diac-ar.ucd`) says how to build it.
+fn read_pack(f: &str) -> Vec<u8> {
+    std::fs::read(f).unwrap_or_else(|e| {
+        let path = std::path::Path::new(f);
+        let stem = path.file_stem().and_then(|s| s.to_str()).unwrap_or(f);
+        if let Some(why) = uccharan::packs::withdrawn(stem) {
+            die(&format!("{f}: {e}; {why}"))
+        }
+        die(&format!("{f}: {e}"))
+    })
 }
 
 fn die(msg: &str) -> ! {

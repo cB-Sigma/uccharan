@@ -755,7 +755,8 @@ impl Phonemizer {
                 && packs::pack(l.tag()).is_none())
     }
 
-    /// Load a model pack (`diac-ar.ucd`). Needs the `models` cargo feature.
+    /// Load a model pack (a `diac-ar.ucd` built with `tools/model_packs/`).
+    /// Needs the `models` cargo feature.
     #[cfg(feature = "models")]
     fn load_model(&self, bytes: &[u8]) -> Result<String, String> {
         let name = model::meta_value(bytes, "lang").unwrap_or("").to_string();

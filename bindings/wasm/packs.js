@@ -112,14 +112,6 @@ export const PACKS = Object.freeze({
   "sha256": "1e90bdce5aa293abe6f0b2e9abf09320b87a17f8197b7335277ce13db94d3838",
   "size": 1272193
  },
- "diac-ar": {
-  "sha256": "fcc04c41db0b1c766d301c6e97198e412a11544eb8a7fe7e2fbdbfbfcf9637a2",
-  "size": 2328424
- },
- "diac-he": {
-  "sha256": "17a30e96eec42d4a3fecc7cd9165147d2a2524ad03a38ead274f6afe13b1f56e",
-  "size": 10628552
- },
  "ja": {
   "sha256": "5f37d145cdd39bbaf6515a262755305074f3b8aca3035fcc0b637edf963d7a06",
   "size": 8446227

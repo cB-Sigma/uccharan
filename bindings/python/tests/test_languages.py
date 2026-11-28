@@ -58,7 +58,7 @@ def test_manipuri():
 
 def test_hebrew():
     # Pointed text is read as written; unpointed text gets its vowels from the
-    # frequent-word list and rules (or from the optional diac-he model pack).
+    # frequent-word list and rules (or from a diac-he model pack, if one is loaded).
     assert "he" in uccharan.LANGUAGES
     assert uccharan.phonemize("שָׁלוֹם", lang="he") == "ʃˈalom"
     assert uccharan.phonemize("שלום", lang="hebrew", improved=True) == "ʃalˈom"
@@ -69,7 +69,7 @@ def test_hebrew():
 
 def test_arabic():
     # Marked text is read as written; unmarked text gets its vowels from the
-    # rule layer (or from the optional diac-ar model pack).
+    # rule layer (or from a diac-ar model pack, if one is loaded).
     assert "ar" in uccharan.LANGUAGES
     assert uccharan.phonemize("كَتَبَ الْوَلَدُ", lang="ar") == "katˌaba alwˈaladˌu"
     assert uccharan.phonemize("الشمس", lang="ar", improved=True) == "ʔaʃʃˈams"

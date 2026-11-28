@@ -392,7 +392,7 @@ espeak-ng's text-to-phoneme front end; the neural voice still does the speaking.
 | Hindi and its neighbours | Hindi `hi` (with English mixed in), Bhojpuri `bho`, Maithili `mai`, Magahi `mag`, Sanskrit `sa`, Dogri `doi` |
 | Other South Asian | Bengali `bn`, Marathi `mr`, Gujarati `gu`, Punjabi (Gurmukhi) `pa`, Odia `or`, Assamese `as`, Nepali `ne`, Konkani `kok`, Sinhala `si`, Urdu `ur`, Sindhi `sd`, Kashmiri `ks` (Perso-Arabic, Devanagari), Bodo `brx`, Santali `sat` (Ol Chiki), Manipuri `mni` (Meetei Mayek, Bengali script) |
 | South Indian | Tamil `ta`, Telugu `te`, Kannada `kn`, Malayalam `ml` |
-| West Asian | Persian `fa` (Iran), Modern Standard Arabic `ar` (with or without its short-vowel marks; an optional model pack, `diac-ar`, restores them), Modern Hebrew `he` (with or without its vowel points; an optional model pack, `diac-he`, restores them) |
+| West Asian | Persian `fa` (Iran), Modern Standard Arabic `ar` (with or without its short-vowel marks), Modern Hebrew `he` (with or without its vowel points) |
 | European | Spanish `es`, German `de`, Dutch `nl`, French `fr` (also `fr-be`, `fr-ch`), Italian `it`, Portuguese `pt-br` and `pt`, Polish `pl`, Turkish `tr`, Czech `cs`, Serbian `sr` (Cyrillic and Latin), Croatian `hr`, Bosnian `bs` (Cyrillic and Latin), Slovak `sk`, Slovenian `sl`, Swedish `sv`, Catalan `ca`, Romanian `ro`, Hungarian `hu`, Finnish `fi`, Norwegian Bokmål `nb`, Danish `da`, Greek `el`, Russian `ru`, Ukrainian `uk`, Latvian `lv`, Lithuanian `lt`, Estonian `et`, Icelandic `is`, Welsh `cy`, Luxembourgish `lb` |
 | Southeast Asian | Indonesian `id`, Malay `ms`, Vietnamese `vi` (Northern; also `vi-vn-x-south`, Southern), Tagalog (Filipino) `tl`, Thai `th` (its word list a pack) |
 | African | Swahili `sw` |
@@ -432,7 +432,7 @@ to write rules or build tables) and **speed** (one thread, both called as librar
 | Mandarin | 0.41 % (Tatoeba, 2,000 sentences); improved mode: 2.8 % of syllables wrong on a hand-written gold set, against espeak-ng's 10.9 % of tones | 2.7× |
 | Cantonese | 0.26 % (Tatoeba, 2,000 sentences); improved mode: 2.2 % of syllables wrong on a hand-written gold set and 5.9 % on recorded speech (HKCanCor), against espeak-ng's 15.1 % and 14.1 % | 1.8× |
 | Tagalog | no espeak-ng voice to compare with; hand-written gold set: 28 of 30 held-out words, 19 of 19 held-out number rows | — (12 µs per sentence) |
-| Hebrew (against Piper's Hebrew phonemiser, the reading its voice learned) | 3.46 % with the optional `diac-he` pack, 15.4 % with the rule layer alone (Tatoeba, 2,000 sentences); see [languages](docs/languages.md#hebrew) | 1.4× (rule layer) |
+| Hebrew (against Piper's Hebrew phonemiser, the reading its voice learned) | 15.4 % (rule layer; Tatoeba, 2,000 sentences); see [languages](docs/languages.md#hebrew) | 1.4× (rule layer) |
 | Thai | espeak-ng reads Thai letter by letter (87.5 %, 2,000 sentences; see [languages](docs/languages.md)); hand-written gold set: 29 of 30 held-out words, 19 of 19 held-out number rows | 2.3× |
 | Japanese (espeak-ng 1.51 reads kana only) | 0.34 % on uccharan's kana (2,000 sentences); readings 0.79 % kana error rate against checked furigana | 1.5× |
 
@@ -585,8 +585,6 @@ and nothing downloads it unless you ask.
 | `kokoro-en-us`, `kokoro-en-gb` | misaki 0.9.4's English dictionaries, for the `kokoro` profile | 1.9 and 2.1 MB | Apache-2.0 | crate and C library yes; wheel and npm fetch them on first use |
 | `wikipron-en-us`, `wikipron-en-gb`, `wikipron-hi` | Wiktionary pronunciations (80.8 k, 81.3 k and 30.4 k words) for improved mode's words outside the built-in lexicon | 0.3 to 0.7 MB | **CC BY-SA 4.0** (Wiktionary contributors, via WikiPron) | **no**: on request only |
 | `xlit-hi`, `xlit-mr`, `xlit-bn`, `xlit-ta`, `xlit-te`, `xlit-gu`, `xlit-pa`, `xlit-kn`, `xlit-ml` | transliteration model, spelling lexicon and word counts per language | 3.1 to 8.7 MB, 60 MB together | **CC BY-SA 4.0** (trained on the Dakshina and Aksharantar word pairs; counts from corpora that include Wikipedia text) | **no**: on request only |
-| `diac-ar` | Arabic diacritisation model (libtashkeel's weights), run by uccharan's own Rust code (cargo feature `models`; the wheel has it) | 2.3 MB | **MIT** (the licence of its training text is not documented by its authors; see [DATA_LICENSES.md](DATA_LICENSES.md)) | **no**: on request only |
-| `diac-he` | Hebrew diacritisation model (Nakdimon's weights), run by uccharan's own Rust code (cargo feature `models`; the wheel has it) | 10.6 MB | **MIT** (its training text includes copyrighted texts with no stated licence; see [DATA_LICENSES.md](DATA_LICENSES.md)) | **no**: on request only |
 
 ```python
 uccharan.load_pack("xlit-hi")              # downloads from the release of the installed version, checks SHA-256, caches
