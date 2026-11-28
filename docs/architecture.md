@@ -95,7 +95,7 @@ shapes the architecture expects, so a malformed pack is an error and not a panic
 expanded to 32-bit floats at load time (4.6 MB in memory for `diac-ar`).
 
 **Packaging.** The code is behind the `models` cargo feature, off by default: the crate's default
-build, the C library and the 2.5 MB WebAssembly core do not grow, and without the feature
+build, the C library and the WebAssembly core (under 3 MB) do not grow, and without the feature
 `load_pack` refuses a model pack with an error that names the feature. The Python wheel turns it
 on. The weights are never compiled in: they are an optional download (`data/packs/diac-<lang>.ucd`,
 a release asset with a SHA-256 sum in `packs_list.rs`), loaded on request with
