@@ -20,8 +20,7 @@ All notable changes are listed here. The format follows
   ㄹ in Sino-Korean words, the future modifier ㄹ, -ㄹ게 -ㄹ걸 -ㄹ수록), aspiration, ㅎ deletion,
   palatalisation, ㅢ and ㅖ as spoken, and a word list written for uccharan of the tensification
   and ㄴ insertion the spelling does not show. Chinese characters are read in Hangul from the
-  Unihan `kHangul` readings (Unicode License v3) with the initial-sound rule, except in the
-  WebAssembly build. Hand-written gold set (`tools/eval/gold/ko/gold.tsv`), held-out half:
+  Unihan `kHangul` readings (Unicode License v3) with the initial-sound rule. Hand-written gold set (`tools/eval/gold/ko/gold.tsv`), held-out half:
   improved mode PER 1.38 % and 93.5 % of items exact on first scoring (1.14 %, 94.1 % after a
   fix to 제 before numbers), against 11.18 % and 46.2 % for espeak-ng. Numbers in improved and
   normalise-only mode: Sino-Korean, or native (한 두 세 네 스무) before 개 명 살 시 마리 권 and

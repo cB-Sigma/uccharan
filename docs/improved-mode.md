@@ -49,7 +49,7 @@ naturally in **both** modes unless you ask for the reference's readings (`normal
 | ㅢ and ㅖ | `ɯj`, `je` everywhere | `ɰi` first in a word, `i` after a consonant or later in a word, `e` for the particle 의; `e` for ㅖ after a consonant other than ㄹ |
 | Symbols | the reference's (`ɐ`, `q`, `t-` for tense consonants, stress marks) | Help:IPA/Korean: `a`, `k͈ t͈ p͈ s͈ t͈ɕ`, `kʰ tʰ pʰ tɕʰ`, voiced lax stops inside a word, `ɕ` before i, no stress marks |
 | Numbers | always Sino-Korean, the reference's word breaks (`3개` `sˈɐm ɡˈɛ`) | Sino-Korean or native by the counter (`3개` 세개 `seɡɛ`), 유월, 시월, dates, clock times, money, ordinals |
-| Chinese characters | the reference says "Chinese letter" for each | read in Hangul (Unihan `kHangul`) with the initial-sound rule (`大韓民國` 대한민국); not in the WebAssembly build |
+| Chinese characters | the reference says "Chinese letter" for each | read in Hangul (Unihan `kHangul`) with the initial-sound rule (`大韓民國` 대한민국) |
 
 ## Caveats
 

@@ -45,7 +45,9 @@ and Bodo read as themselves, and written number words in Tamil, Kannada, Telugu 
 it to train new voices, and always drive a voice with the mode it was trained with.
 [What changes, and how to choose](https://github.com/cB-Sigma/uccharan#compatible-or-improved-choosing-a-mode).
 
-The WebAssembly core is about 1.5 MiB (about 560 KiB gzipped). Language data is fetched the first
+The WebAssembly core is about 2.6 MiB (about 910 KiB gzipped); it includes the readers that cannot
+be packs, such as Korean with its table of Hangul readings for Chinese characters (大韓民國 is read
+as 대한민국, as in every other binding). Language data is fetched the first
 time a language is used (`data/en-us.ucd` and `data/en-gb.ucd` about 0.7 MB each, `data/hi.ucd`
 3 KB, the Urdu, Sindhi, Persian and European word tables 46 KB to 1.2 MB each; `data/kokoro-en-*.ucd`,
 misaki's dictionaries for the Kokoro profile, about 2 MB each) and checked against the SHA-256

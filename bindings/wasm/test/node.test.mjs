@@ -135,6 +135,7 @@ test("Korean: the reference's readings, the standard pronunciation, numbers by t
   assert.equal(await uccharan.phonemize("신라 국물 같이", { lang: "ko", improved: true }), "ɕilla kuŋmul katɕʰi");
   assert.equal((await uccharan.normalize("사과 3개", { lang: "ko" })).text, "사과 세개");
   assert.equal((await uccharan.normalize("10:30", { lang: "ko" })).text, "열시 삼십분");
+  assert.equal(await uccharan.phonemize("大韓民國", { lang: "ko", improved: true }), "tɛhanminɡuk");
 });
 
 test("Kashmiri: Perso-Arabic and Devanagari, one reading in both modes", async () => {

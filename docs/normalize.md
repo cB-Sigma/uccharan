@@ -278,7 +278,7 @@ Number spans carry `value` (the digits read).
   2024/03/01 이천이십사년 삼월 일일); clock times with native hours and Sino-Korean minutes (10:30
   열시 삼십분); ranges (3~5명 세에서 다섯명); fractions (1/2 이분의 일); telephone numbers digit by
   digit with 공 (010-1234-5678 공일공 일이삼사 오육칠팔); units (5km 오 킬로미터). Chinese characters
-  are written in Hangul (大韓民國 대한민국) except in the WebAssembly build.
+  are written in Hangul (大韓民國 대한민국).
 
 ## Accuracy
 

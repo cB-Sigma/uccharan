@@ -2136,7 +2136,6 @@ fn improved_jamo(j: &str) -> String {
 // ---------------------------------------------------------------------------
 
 /// The hanja table: pairs of a character and its Hangul reading.
-#[cfg(not(target_arch = "wasm32"))]
 fn hanja_table() -> &'static [(char, char)] {
     use std::sync::OnceLock;
     static T: OnceLock<Vec<(char, char)>> = OnceLock::new();
@@ -2157,17 +2156,9 @@ fn hanja_table() -> &'static [(char, char)] {
 }
 
 /// The Hangul reading of one Chinese character, if listed.
-#[cfg(not(target_arch = "wasm32"))]
 pub fn hanja_reading(c: char) -> Option<char> {
     let t = hanja_table();
     t.binary_search_by_key(&c, |p| p.0).ok().map(|i| t[i].1)
-}
-
-/// The WebAssembly build leaves the hanja table out (its core has a size
-/// limit): Chinese characters stay unread there.
-#[cfg(target_arch = "wasm32")]
-pub fn hanja_reading(_: char) -> Option<char> {
-    None
 }
 
 /// The initial-sound rule (두음법칙): ㄹ and ㄴ before i or y at the start
@@ -2222,7 +2213,7 @@ pub fn hanja_to_hangul(s: &str) -> String {
 /// Korean text with its Chinese characters written in Hangul (improved
 /// mode), or `None` when it has none.
 pub fn prepare(text: &str, compat: bool) -> Option<String> {
-    if compat || cfg!(target_arch = "wasm32") || !text.chars().any(is_hanja) {
+    if compat || !text.chars().any(is_hanja) {
         return None;
     }
     let mut out = String::with_capacity(text.len());
