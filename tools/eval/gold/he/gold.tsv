@@ -1,0 +1,160 @@
+# Modern Hebrew word gold set, written 2026-11-28 before the improved-mode rules were run on these items.
+# Format: word, pronunciation(s) separated by |, category, source. Categories: pointed = word written with
+# its vowel points, bare = a word as people write it, without points, num = a number in digits (read
+# alone). Source G: common word or grammar example of Modern Hebrew (Coffin and Bolozky 2005, A Reference
+# Grammar of Modern Hebrew; Glinert 2005, Modern Hebrew: An Essential Grammar); pronunciation
+# hand-written. Conventions: Modern Israeli Hebrew; ר ʁ, ח and כ χ, צ ts, g; the glottal stop and stress
+# are written but the glottal stop is not scored (most speakers drop it); a vocal shva is e; where
+# careful and everyday speech differ in an initial shva both are listed.
+# Modern Hebrew sentence gold set, written 2026-11-28 for this set (sentences of everyday Modern Hebrew,
+# the first ten with their vowel points, the others as people write them) before the improved-mode rules
+# were run on them. Pronunciation hand-written with the conventions of words.src; where everyday speech
+# allows two readings (an initial shva said or not, a word whose unpointed spelling is ambiguous in the
+# sentence), each is listed, separated by |. Format: sentence <TAB> pronunciation(s).
+# Columns: id, kind, text, expected, category, source (with licence), split, date written.
+w-שָׁלוֹם	word	שָׁלוֹם	ʃaˈlom	pointed	common Modern Hebrew word or grammar example (Coffin and Bolozky 2005; Glinert 2005); pronunciation hand-written	heldout	2026-11-28
+w-סֵפֶר	word	סֵפֶר	ˈsefeʁ	pointed	common Modern Hebrew word or grammar example (Coffin and Bolozky 2005; Glinert 2005); pronunciation hand-written	dev	2026-11-28
+w-סְפָרִים	word	סְפָרִים	sfaˈʁim|sefaˈʁim	pointed	common Modern Hebrew word or grammar example (Coffin and Bolozky 2005; Glinert 2005); pronunciation hand-written	dev	2026-11-28
+w-בַּיִת	word	בַּיִת	ˈbajit	pointed	common Modern Hebrew word or grammar example (Coffin and Bolozky 2005; Glinert 2005); pronunciation hand-written	dev	2026-11-28
+w-בָּתִּים	word	בָּתִּים	baˈtim	pointed	common Modern Hebrew word or grammar example (Coffin and Bolozky 2005; Glinert 2005); pronunciation hand-written	heldout	2026-11-28
+w-יֶלֶד	word	יֶלֶד	ˈjeled	pointed	common Modern Hebrew word or grammar example (Coffin and Bolozky 2005; Glinert 2005); pronunciation hand-written	heldout	2026-11-28
+w-יַלְדָּה	word	יַלְדָּה	jalˈda	pointed	common Modern Hebrew word or grammar example (Coffin and Bolozky 2005; Glinert 2005); pronunciation hand-written	heldout	2026-11-28
+w-יְלָדִים	word	יְלָדִים	jelaˈdim	pointed	common Modern Hebrew word or grammar example (Coffin and Bolozky 2005; Glinert 2005); pronunciation hand-written	heldout	2026-11-28
+w-מֶלֶךְ	word	מֶלֶךְ	ˈmeleχ	pointed	common Modern Hebrew word or grammar example (Coffin and Bolozky 2005; Glinert 2005); pronunciation hand-written	heldout	2026-11-28
+w-מַלְכָּה	word	מַלְכָּה	malˈka	pointed	common Modern Hebrew word or grammar example (Coffin and Bolozky 2005; Glinert 2005); pronunciation hand-written	dev	2026-11-28
+w-רוּחַ	word	רוּחַ	ˈʁuaχ	pointed	common Modern Hebrew word or grammar example (Coffin and Bolozky 2005; Glinert 2005); pronunciation hand-written	dev	2026-11-28
+w-תַּפּוּחַ	word	תַּפּוּחַ	taˈpuaχ	pointed	common Modern Hebrew word or grammar example (Coffin and Bolozky 2005; Glinert 2005); pronunciation hand-written	dev	2026-11-28
+w-יוֹדֵעַ	word	יוֹדֵעַ	joˈdea	pointed	common Modern Hebrew word or grammar example (Coffin and Bolozky 2005; Glinert 2005); pronunciation hand-written	dev	2026-11-28
+w-כּוֹתֵב	word	כּוֹתֵב	koˈtev	pointed	common Modern Hebrew word or grammar example (Coffin and Bolozky 2005; Glinert 2005); pronunciation hand-written	heldout	2026-11-28
+w-כּוֹתֶבֶת	word	כּוֹתֶבֶת	koˈtevet	pointed	common Modern Hebrew word or grammar example (Coffin and Bolozky 2005; Glinert 2005); pronunciation hand-written	dev	2026-11-28
+w-כָּתַבְתִּי	word	כָּתַבְתִּי	kaˈtavti	pointed	common Modern Hebrew word or grammar example (Coffin and Bolozky 2005; Glinert 2005); pronunciation hand-written	dev	2026-11-28
+w-כָּתַבְנוּ	word	כָּתַבְנוּ	kaˈtavnu	pointed	common Modern Hebrew word or grammar example (Coffin and Bolozky 2005; Glinert 2005); pronunciation hand-written	dev	2026-11-28
+w-כָּתְבוּ	word	כָּתְבוּ	katvu|kaˈtvu	pointed	common Modern Hebrew word or grammar example (Coffin and Bolozky 2005; Glinert 2005); pronunciation hand-written	dev	2026-11-28
+w-יִכְתְּבוּ	word	יִכְתְּבוּ	jiχteˈvu	pointed	common Modern Hebrew word or grammar example (Coffin and Bolozky 2005; Glinert 2005); pronunciation hand-written	heldout	2026-11-28
+w-מִכְתָּב	word	מִכְתָּב	miχˈtav	pointed	common Modern Hebrew word or grammar example (Coffin and Bolozky 2005; Glinert 2005); pronunciation hand-written	heldout	2026-11-28
+w-לִכְתּוֹב	word	לִכְתּוֹב	liχˈtov	pointed	common Modern Hebrew word or grammar example (Coffin and Bolozky 2005; Glinert 2005); pronunciation hand-written	heldout	2026-11-28
+w-מְדַבֵּר	word	מְדַבֵּר	medaˈbeʁ	pointed	common Modern Hebrew word or grammar example (Coffin and Bolozky 2005; Glinert 2005); pronunciation hand-written	dev	2026-11-28
+w-דִּבַּרְתִּי	word	דִּבַּרְתִּי	diˈbaʁti	pointed	common Modern Hebrew word or grammar example (Coffin and Bolozky 2005; Glinert 2005); pronunciation hand-written	heldout	2026-11-28
+w-הִתְלַבֵּשׁ	word	הִתְלַבֵּשׁ	hitlaˈbeʃ	pointed	common Modern Hebrew word or grammar example (Coffin and Bolozky 2005; Glinert 2005); pronunciation hand-written	dev	2026-11-28
+w-שְׁמוֹנֶה	word	שְׁמוֹנֶה	ʃmoˈne	pointed	common Modern Hebrew word or grammar example (Coffin and Bolozky 2005; Glinert 2005); pronunciation hand-written	heldout	2026-11-28
+w-מַיִם	word	מַיִם	ˈmajim	pointed	common Modern Hebrew word or grammar example (Coffin and Bolozky 2005; Glinert 2005); pronunciation hand-written	heldout	2026-11-28
+w-יוֹמַיִים	word	יוֹמַיִים	joˈmajim	pointed	common Modern Hebrew word or grammar example (Coffin and Bolozky 2005; Glinert 2005); pronunciation hand-written	dev	2026-11-28
+w-אָזְנַיִים	word	אָזְנַיִים	ozˈnajim	pointed	common Modern Hebrew word or grammar example (Coffin and Bolozky 2005; Glinert 2005); pronunciation hand-written	dev	2026-11-28
+w-שְׂמֹאל	word	שְׂמֹאל	smol|seˈmol	pointed	common Modern Hebrew word or grammar example (Coffin and Bolozky 2005; Glinert 2005); pronunciation hand-written	dev	2026-11-28
+w-יָמִין	word	יָמִין	jaˈmin	pointed	common Modern Hebrew word or grammar example (Coffin and Bolozky 2005; Glinert 2005); pronunciation hand-written	heldout	2026-11-28
+w-חֹשֶׁךְ	word	חֹשֶׁךְ	ˈχoʃeχ	pointed	common Modern Hebrew word or grammar example (Coffin and Bolozky 2005; Glinert 2005); pronunciation hand-written	heldout	2026-11-28
+w-בֹּקֶר	word	בֹּקֶר	ˈbokeʁ	pointed	common Modern Hebrew word or grammar example (Coffin and Bolozky 2005; Glinert 2005); pronunciation hand-written	dev	2026-11-28
+w-עֶרֶב	word	עֶרֶב	ˈeʁev	pointed	common Modern Hebrew word or grammar example (Coffin and Bolozky 2005; Glinert 2005); pronunciation hand-written	dev	2026-11-28
+w-נַעַר	word	נַעַר	ˈnaʔaʁ	pointed	common Modern Hebrew word or grammar example (Coffin and Bolozky 2005; Glinert 2005); pronunciation hand-written	dev	2026-11-28
+w-צָהֳרַיִים	word	צָהֳרַיִים	tsohoˈʁajim	pointed	common Modern Hebrew word or grammar example (Coffin and Bolozky 2005; Glinert 2005); pronunciation hand-written	heldout	2026-11-28
+w-הַלְלוּ	word	הַלְלוּ	haleˈlu	pointed	common Modern Hebrew word or grammar example (Coffin and Bolozky 2005; Glinert 2005); pronunciation hand-written	dev	2026-11-28
+w-מְשַׁלֵּם	word	מְשַׁלֵּם	meʃaˈlem	pointed	common Modern Hebrew word or grammar example (Coffin and Bolozky 2005; Glinert 2005); pronunciation hand-written	dev	2026-11-28
+w-עֲבוֹדָה	word	עֲבוֹדָה	avoˈda	pointed	common Modern Hebrew word or grammar example (Coffin and Bolozky 2005; Glinert 2005); pronunciation hand-written	heldout	2026-11-28
+w-שְׁאֵלָה	word	שְׁאֵלָה	ʃeʔeˈla	pointed	common Modern Hebrew word or grammar example (Coffin and Bolozky 2005; Glinert 2005); pronunciation hand-written	heldout	2026-11-28
+w-מַאֲמָר	word	מַאֲמָר	maʔaˈmaʁ	pointed	common Modern Hebrew word or grammar example (Coffin and Bolozky 2005; Glinert 2005); pronunciation hand-written	dev	2026-11-28
+w-עוֹלָם	word	עוֹלָם	oˈlam	pointed	common Modern Hebrew word or grammar example (Coffin and Bolozky 2005; Glinert 2005); pronunciation hand-written	heldout	2026-11-28
+w-אֱמֶת	word	אֱמֶת	eˈmet	pointed	common Modern Hebrew word or grammar example (Coffin and Bolozky 2005; Glinert 2005); pronunciation hand-written	dev	2026-11-28
+w-בֵּית	word	בֵּית	bejt	pointed	common Modern Hebrew word or grammar example (Coffin and Bolozky 2005; Glinert 2005); pronunciation hand-written	dev	2026-11-28
+w-שֶׁלָּהּ	word	שֶׁלָּהּ	ʃeˈla	pointed	common Modern Hebrew word or grammar example (Coffin and Bolozky 2005; Glinert 2005); pronunciation hand-written	heldout	2026-11-28
+w-עָלָיו	word	עָלָיו	aˈlav	pointed	common Modern Hebrew word or grammar example (Coffin and Bolozky 2005; Glinert 2005); pronunciation hand-written	heldout	2026-11-28
+w-עָלֶיהָ	word	עָלֶיהָ	aˈleha	pointed	common Modern Hebrew word or grammar example (Coffin and Bolozky 2005; Glinert 2005); pronunciation hand-written	dev	2026-11-28
+w-ג׳ִירָפָה	word	ג׳ִירָפָה	dʒiˈʁafa|dʒiʁaˈfa	pointed	common Modern Hebrew word or grammar example (Coffin and Bolozky 2005; Glinert 2005); pronunciation hand-written	heldout	2026-11-28
+w-צ׳ִיפְּס	word	צ׳ִיפְּס	tʃips	pointed	common Modern Hebrew word or grammar example (Coffin and Bolozky 2005; Glinert 2005); pronunciation hand-written	dev	2026-11-28
+w-גָּרָז׳	word	גָּרָז׳	gaˈʁaʒ	pointed	common Modern Hebrew word or grammar example (Coffin and Bolozky 2005; Glinert 2005); pronunciation hand-written	heldout	2026-11-28
+w-שָׁעוֹן	word	שָׁעוֹן	ʃaˈʔon	pointed	common Modern Hebrew word or grammar example (Coffin and Bolozky 2005; Glinert 2005); pronunciation hand-written	dev	2026-11-28
+w-מֶרְכָּז	word	מֶרְכָּז	meʁˈkaz	pointed	common Modern Hebrew word or grammar example (Coffin and Bolozky 2005; Glinert 2005); pronunciation hand-written	heldout	2026-11-28
+w-לֶחֶם	word	לֶחֶם	ˈleχem	pointed	common Modern Hebrew word or grammar example (Coffin and Bolozky 2005; Glinert 2005); pronunciation hand-written	heldout	2026-11-28
+w-אֲנַחְנוּ	word	אֲנַחְנוּ	aˈnaχnu	bare	common Modern Hebrew word or grammar example (Coffin and Bolozky 2005; Glinert 2005); pronunciation hand-written	heldout	2026-11-28
+w-אני	word	אני	aˈni	bare	common Modern Hebrew word or grammar example (Coffin and Bolozky 2005; Glinert 2005); pronunciation hand-written	dev	2026-11-28
+w-אתה	word	אתה	aˈta	bare	common Modern Hebrew word or grammar example (Coffin and Bolozky 2005; Glinert 2005); pronunciation hand-written	heldout	2026-11-28
+w-היא	word	היא	hi	bare	common Modern Hebrew word or grammar example (Coffin and Bolozky 2005; Glinert 2005); pronunciation hand-written	heldout	2026-11-28
+w-לא	word	לא	lo	bare	common Modern Hebrew word or grammar example (Coffin and Bolozky 2005; Glinert 2005); pronunciation hand-written	dev	2026-11-28
+w-כן	word	כן	ken	bare	common Modern Hebrew word or grammar example (Coffin and Bolozky 2005; Glinert 2005); pronunciation hand-written	dev	2026-11-28
+w-מה	word	מה	ma	bare	common Modern Hebrew word or grammar example (Coffin and Bolozky 2005; Glinert 2005); pronunciation hand-written	heldout	2026-11-28
+w-למה	word	למה	ˈlama	bare	common Modern Hebrew word or grammar example (Coffin and Bolozky 2005; Glinert 2005); pronunciation hand-written	heldout	2026-11-28
+w-איפה	word	איפה	ˈejfo	bare	common Modern Hebrew word or grammar example (Coffin and Bolozky 2005; Glinert 2005); pronunciation hand-written	dev	2026-11-28
+w-כמה	word	כמה	ˈkama	bare	common Modern Hebrew word or grammar example (Coffin and Bolozky 2005; Glinert 2005); pronunciation hand-written	heldout	2026-11-28
+w-תודה	word	תודה	toˈda	bare	common Modern Hebrew word or grammar example (Coffin and Bolozky 2005; Glinert 2005); pronunciation hand-written	dev	2026-11-28
+w-בבקשה	word	בבקשה	bevakaˈʃa	bare	common Modern Hebrew word or grammar example (Coffin and Bolozky 2005; Glinert 2005); pronunciation hand-written	dev	2026-11-28
+w-סליחה	word	סליחה	sliˈχa|seliˈχa	bare	common Modern Hebrew word or grammar example (Coffin and Bolozky 2005; Glinert 2005); pronunciation hand-written	dev	2026-11-28
+w-עכשיו	word	עכשיו	aχˈʃav	bare	common Modern Hebrew word or grammar example (Coffin and Bolozky 2005; Glinert 2005); pronunciation hand-written	dev	2026-11-28
+w-אתמול	word	אתמול	etˈmol	bare	common Modern Hebrew word or grammar example (Coffin and Bolozky 2005; Glinert 2005); pronunciation hand-written	heldout	2026-11-28
+w-מחר	word	מחר	maˈχaʁ	bare	common Modern Hebrew word or grammar example (Coffin and Bolozky 2005; Glinert 2005); pronunciation hand-written	dev	2026-11-28
+w-היום	word	היום	haˈjom	bare	common Modern Hebrew word or grammar example (Coffin and Bolozky 2005; Glinert 2005); pronunciation hand-written	dev	2026-11-28
+w-כבר	word	כבר	kvaʁ	bare	common Modern Hebrew word or grammar example (Coffin and Bolozky 2005; Glinert 2005); pronunciation hand-written	heldout	2026-11-28
+w-אבל	word	אבל	aˈval	bare	common Modern Hebrew word or grammar example (Coffin and Bolozky 2005; Glinert 2005); pronunciation hand-written	heldout	2026-11-28
+w-גם	word	גם	gam	bare	common Modern Hebrew word or grammar example (Coffin and Bolozky 2005; Glinert 2005); pronunciation hand-written	heldout	2026-11-28
+w-רק	word	רק	ʁak	bare	common Modern Hebrew word or grammar example (Coffin and Bolozky 2005; Glinert 2005); pronunciation hand-written	dev	2026-11-28
+w-מאוד	word	מאוד	meˈod	bare	common Modern Hebrew word or grammar example (Coffin and Bolozky 2005; Glinert 2005); pronunciation hand-written	heldout	2026-11-28
+w-טוב	word	טוב	tov	bare	common Modern Hebrew word or grammar example (Coffin and Bolozky 2005; Glinert 2005); pronunciation hand-written	dev	2026-11-28
+w-יפה	word	יפה	jaˈfe	bare	common Modern Hebrew word or grammar example (Coffin and Bolozky 2005; Glinert 2005); pronunciation hand-written	dev	2026-11-28
+w-גדול	word	גדול	gaˈdol	bare	common Modern Hebrew word or grammar example (Coffin and Bolozky 2005; Glinert 2005); pronunciation hand-written	heldout	2026-11-28
+w-קטן	word	קטן	kaˈtan	bare	common Modern Hebrew word or grammar example (Coffin and Bolozky 2005; Glinert 2005); pronunciation hand-written	heldout	2026-11-28
+w-חדש	word	חדש	χaˈdaʃ	bare	common Modern Hebrew word or grammar example (Coffin and Bolozky 2005; Glinert 2005); pronunciation hand-written	heldout	2026-11-28
+w-ספר	word	ספר	ˈsefeʁ	bare	common Modern Hebrew word or grammar example (Coffin and Bolozky 2005; Glinert 2005); pronunciation hand-written	heldout	2026-11-28
+w-הספר	word	הספר	haˈsefeʁ	bare	common Modern Hebrew word or grammar example (Coffin and Bolozky 2005; Glinert 2005); pronunciation hand-written	dev	2026-11-28
+w-בית	word	בית	ˈbajit	bare	common Modern Hebrew word or grammar example (Coffin and Bolozky 2005; Glinert 2005); pronunciation hand-written	dev	2026-11-28
+w-הבית	word	הבית	haˈbajit	bare	common Modern Hebrew word or grammar example (Coffin and Bolozky 2005; Glinert 2005); pronunciation hand-written	dev	2026-11-28
+w-ילדים	word	ילדים	jelaˈdim	bare	common Modern Hebrew word or grammar example (Coffin and Bolozky 2005; Glinert 2005); pronunciation hand-written	dev	2026-11-28
+w-אנשים	word	אנשים	anaˈʃim	bare	common Modern Hebrew word or grammar example (Coffin and Bolozky 2005; Glinert 2005); pronunciation hand-written	dev	2026-11-28
+w-עבודה	word	עבודה	avoˈda	bare	common Modern Hebrew word or grammar example (Coffin and Bolozky 2005; Glinert 2005); pronunciation hand-written	heldout	2026-11-28
+w-מים	word	מים	ˈmajim	bare	common Modern Hebrew word or grammar example (Coffin and Bolozky 2005; Glinert 2005); pronunciation hand-written	dev	2026-11-28
+w-כסף	word	כסף	ˈkesef	bare	common Modern Hebrew word or grammar example (Coffin and Bolozky 2005; Glinert 2005); pronunciation hand-written	heldout	2026-11-28
+w-אוכל	word	אוכל	ˈoχel|oˈχel	bare	common Modern Hebrew word or grammar example (Coffin and Bolozky 2005; Glinert 2005); pronunciation hand-written	dev	2026-11-28
+w-רוצה	word	רוצה	ʁoˈtse|ʁoˈtsa	bare	common Modern Hebrew word or grammar example (Coffin and Bolozky 2005; Glinert 2005); pronunciation hand-written	heldout	2026-11-28
+w-יודע	word	יודע	joˈdea	bare	common Modern Hebrew word or grammar example (Coffin and Bolozky 2005; Glinert 2005); pronunciation hand-written	heldout	2026-11-28
+w-אוהב	word	אוהב	oˈhev	bare	common Modern Hebrew word or grammar example (Coffin and Bolozky 2005; Glinert 2005); pronunciation hand-written	dev	2026-11-28
+w-הלכתי	word	הלכתי	haˈlaχti	bare	common Modern Hebrew word or grammar example (Coffin and Bolozky 2005; Glinert 2005); pronunciation hand-written	dev	2026-11-28
+w-ראיתי	word	ראיתי	ʁaˈʔiti	bare	common Modern Hebrew word or grammar example (Coffin and Bolozky 2005; Glinert 2005); pronunciation hand-written	dev	2026-11-28
+w-אמרתי	word	אמרתי	aˈmaʁti	bare	common Modern Hebrew word or grammar example (Coffin and Bolozky 2005; Glinert 2005); pronunciation hand-written	dev	2026-11-28
+w-שלנו	word	שלנו	ʃeˈlanu	bare	common Modern Hebrew word or grammar example (Coffin and Bolozky 2005; Glinert 2005); pronunciation hand-written	heldout	2026-11-28
+w-לנו	word	לנו	ˈlanu	bare	common Modern Hebrew word or grammar example (Coffin and Bolozky 2005; Glinert 2005); pronunciation hand-written	heldout	2026-11-28
+w-שלי	word	שלי	ʃeˈli	bare	common Modern Hebrew word or grammar example (Coffin and Bolozky 2005; Glinert 2005); pronunciation hand-written	dev	2026-11-28
+w-שלך	word	שלך	ʃelˈχa|ʃeˈlaχ	bare	common Modern Hebrew word or grammar example (Coffin and Bolozky 2005; Glinert 2005); pronunciation hand-written	heldout	2026-11-28
+w-אותו	word	אותו	oˈto	bare	common Modern Hebrew word or grammar example (Coffin and Bolozky 2005; Glinert 2005); pronunciation hand-written	heldout	2026-11-28
+w-ירושלים	word	ירושלים	jeʁuʃaˈlajim	bare	common Modern Hebrew word or grammar example (Coffin and Bolozky 2005; Glinert 2005); pronunciation hand-written	heldout	2026-11-28
+w-ישראל	word	ישראל	jisʁaˈʔel	bare	common Modern Hebrew word or grammar example (Coffin and Bolozky 2005; Glinert 2005); pronunciation hand-written	dev	2026-11-28
+w-עברית	word	עברית	ivˈʁit	bare	common Modern Hebrew word or grammar example (Coffin and Bolozky 2005; Glinert 2005); pronunciation hand-written	dev	2026-11-28
+w-אנגלית	word	אנגלית	ˈanglit	bare	common Modern Hebrew word or grammar example (Coffin and Bolozky 2005; Glinert 2005); pronunciation hand-written	dev	2026-11-28
+w-מחשב	word	מחשב	maχˈʃev	bare	common Modern Hebrew word or grammar example (Coffin and Bolozky 2005; Glinert 2005); pronunciation hand-written	heldout	2026-11-28
+w-טלפון	word	טלפון	teleˈfon	bare	common Modern Hebrew word or grammar example (Coffin and Bolozky 2005; Glinert 2005); pronunciation hand-written	heldout	2026-11-28
+w-ולכן	word	ולכן	veˈlaχen	bare	common Modern Hebrew word or grammar example (Coffin and Bolozky 2005; Glinert 2005); pronunciation hand-written	heldout	2026-11-28
+w-וגם	word	וגם	veˈgam	bare	common Modern Hebrew word or grammar example (Coffin and Bolozky 2005; Glinert 2005); pronunciation hand-written	dev	2026-11-28
+w-5	word	5	ˈχameʃ|χaˈmeʃ	num	common Modern Hebrew word or grammar example (Coffin and Bolozky 2005; Glinert 2005); pronunciation hand-written	dev	2026-11-28
+w-100	word	100	meˈʔa	num	common Modern Hebrew word or grammar example (Coffin and Bolozky 2005; Glinert 2005); pronunciation hand-written	dev	2026-11-28
+w-200	word	200	maˈtajim	num	common Modern Hebrew word or grammar example (Coffin and Bolozky 2005; Glinert 2005); pronunciation hand-written	heldout	2026-11-28
+w-1000	word	1000	ˈelef	num	common Modern Hebrew word or grammar example (Coffin and Bolozky 2005; Glinert 2005); pronunciation hand-written	heldout	2026-11-28
+s-005	sentence	שָׁלוֹם, מַה שְּׁלוֹמְךָ?	ʃaˈlom ma ʃlomˈχa|ʃaˈlom ma ʃeloˈmeχa	sentence-pointed	written for this set (see header)	heldout	2026-11-28
+s-006	sentence	הַיֶּלֶד קוֹרֵא סֵפֶר בַּבַּיִת.	haˈjeled koˈʁe ˈsefeʁ baˈbajit	sentence-pointed	written for this set (see header)	heldout	2026-11-28
+s-007	sentence	אֲנַחְנוּ גָּרִים בִּירוּשָׁלַיִם.	aˈnaχnu gaˈʁim bijeʁuʃaˈlajim|biʁuʃaˈlajim	sentence-pointed	written for this set (see header)	dev	2026-11-28
+s-008	sentence	הִיא כָּתְבָה מִכְתָּב לְאִמָּא שֶׁלָּהּ.	hi katˈva miχˈtav leˈima ʃeˈla	sentence-pointed	written for this set (see header)	heldout	2026-11-28
+s-009	sentence	הָרוּחַ חֲזָקָה הַיּוֹם.	haˈʁuaχ χazaˈka haˈjom	sentence-pointed	written for this set (see header)	dev	2026-11-28
+s-010	sentence	אֲנִי לֹא יוֹדֵעַ אֵיפֹה הַמַּפְתֵּחַ.	aˈni lo joˈdea ˈejfo hamafˈteaχ	sentence-pointed	written for this set (see header)	heldout	2026-11-28
+s-011	sentence	הַמּוֹרָה דִּבְּרָה עִם הַתַּלְמִידִים.	hamoˈʁa dibˈʁa im hatalmiˈdim	sentence-pointed	written for this set (see header)	heldout	2026-11-28
+s-012	sentence	יֵשׁ לִי שְׁנֵי אַחִים וְאָחוֹת אַחַת.	jeʃ li ʃnej aˈχim veaˈχot aˈχat	sentence-pointed	written for this set (see header)	dev	2026-11-28
+s-013	sentence	בַּבֹּקֶר שָׁתִינוּ קָפֶה עִם חָלָב.	baˈbokeʁ ʃaˈtinu kaˈfe im χaˈlav	sentence-pointed	written for this set (see header)	dev	2026-11-28
+s-014	sentence	הַשֶּׁמֶשׁ שׁוֹקַעַת בָּעֶרֶב.	haˈʃemeʃ ʃoˈkaʔat baˈʔeʁev	sentence-pointed	written for this set (see header)	dev	2026-11-28
+s-015	sentence	אני אוהב את הספר הזה.	aˈni oˈhev et haˈsefeʁ haˈze	sentence-bare	written for this set (see header)	dev	2026-11-28
+s-016	sentence	מה אתה רוצה לאכול היום?	ma aˈta ʁoˈtse leeˈχol haˈjom	sentence-bare	written for this set (see header)	heldout	2026-11-28
+s-017	sentence	אנחנו הולכים לים מחר בבוקר.	aˈnaχnu holˈχim laˈjam maˈχaʁ baˈbokeʁ	sentence-bare	written for this set (see header)	dev	2026-11-28
+s-018	sentence	היא לא יודעת איפה הבית שלו.	hi lo joˈdaʔat ˈejfo haˈbajit ʃeˈlo	sentence-bare	written for this set (see header)	heldout	2026-11-28
+s-019	sentence	תודה רבה על העזרה.	toˈda ʁaˈba al haezˈʁa	sentence-bare	written for this set (see header)	heldout	2026-11-28
+s-020	sentence	הוא עובד בתל אביב כבר שנתיים.	hu oˈved betel aˈviv kvaʁ ʃnaˈtajim	sentence-bare	written for this set (see header)	dev	2026-11-28
+s-021	sentence	הילדים משחקים בחוץ.	hajelaˈdim mesaχaˈkim baˈχuts	sentence-bare	written for this set (see header)	dev	2026-11-28
+s-022	sentence	אני צריך לדבר איתך.	aˈni tsaˈʁiχ ledaˈbeʁ iˈtχa	sentence-bare	written for this set (see header)	dev	2026-11-28
+s-023	sentence	יש לי שלושה ספרים חדשים.	jeʃ li ʃloˈʃa sfaˈʁim χadaˈʃim	sentence-bare	written for this set (see header)	dev	2026-11-28
+s-024	sentence	המכונית שלה חדשה מאוד.	hamχoˈnit ʃeˈla χadaˈʃa meˈod|hameχoˈnit ʃeˈla χadaˈʃa meˈod	sentence-bare	written for this set (see header)	heldout	2026-11-28
+s-025	sentence	אתמול ראיתי סרט טוב.	etˈmol ʁaˈʔiti ˈseʁet tov	sentence-bare	written for this set (see header)	dev	2026-11-28
+s-026	sentence	למה אתה לא בא איתנו?	ˈlama aˈta lo ba iˈtanu	sentence-bare	written for this set (see header)	dev	2026-11-28
+s-027	sentence	הפגישה מתחילה בשעה 10:30.	hapgiˈʃa matχiˈla beʃaˈʔa ˈeseʁ uʃloˈʃim|hapegiˈʃa matχiˈla beʃaˈʔa ˈeseʁ uʃloˈʃim	sentence-bare	written for this set (see header)	dev	2026-11-28
+s-028	sentence	הכרטיס עולה 50 שקלים.	hakaʁˈtis oˈle χamiˈʃim ʃkaˈlim|hakaʁˈtis oˈle χamiˈʃim ʃekaˈlim	sentence-bare	written for this set (see header)	heldout	2026-11-28
+s-029	sentence	נולדתי ב-15 במרץ 1990.	nolˈadti beχamiˈʃa aˈsaʁ beˈmeʁts ˈelef tʃa meˈʔot ˈtiʃʔim|noˈladeti beχamiˈʃa aˈsaʁ beˈmeʁts ˈelef tʃa meˈʔot ˈtiʃʔim	sentence-bare	written for this set (see header)	heldout	2026-11-28
+s-030	sentence	המים בים חמים בקיץ.	haˈmajim baˈjam χaˈmim baˈkajits	sentence-bare	written for this set (see header)	dev	2026-11-28
+s-031	sentence	אני גר בדירה קטנה בעיר.	aˈni gaʁ bediˈʁa ktaˈna baˈʔiʁ|aˈni gaʁ bediˈʁa ketaˈna baˈʔiʁ	sentence-bare	written for this set (see header)	heldout	2026-11-28
+s-032	sentence	החתול ישן על הספה.	haχaˈtul jaˈʃen al hasaˈpa|heχaˈtul jaˈʃen al hasaˈpa	sentence-bare	written for this set (see header)	dev	2026-11-28
+s-033	sentence	כמה זה עולה?	ˈkama ze oˈle	sentence-bare	written for this set (see header)	dev	2026-11-28
+s-034	sentence	בוא נלך הביתה.	bo neˈleχ haˈbajta	sentence-bare	written for this set (see header)	dev	2026-11-28
+s-035	sentence	12	ʃˈtejm esˈʁe|ʃtem esˈʁe	sentence-bare	written for this set (see header)	dev	2026-11-28
+s-036	sentence	21	esˈʁim veaˈχat	sentence-bare	written for this set (see header)	dev	2026-11-28
+s-037	sentence	2024	alˈpajim esˈʁim veˈaʁba	sentence-bare	written for this set (see header)	dev	2026-11-28
+s-038	sentence	3.5	ʃaˈloʃ nekuˈda ˈχameʃ	sentence-bare	written for this set (see header)	heldout	2026-11-28

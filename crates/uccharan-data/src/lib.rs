@@ -9,7 +9,7 @@
 /// Tags of the tables this crate can carry.
 pub const TAGS: &[&str] = &[
     "ur", "sd", "fa", "cmn", "de", "nl", "fr", "it", "pt-br", "pt", "pl", "tr", "cs", "sv", "ca",
-    "ro", "hu", "fi", "nb", "da",
+    "ro", "hu", "fi", "nb", "da", "he",
 ];
 
 /// The compiled-in word table of a language (`<tag>.ucd`), when its feature is on.
@@ -23,6 +23,8 @@ pub fn table(tag: &str) -> Option<&'static [u8]> {
         "cmn" => Some(include_bytes!("../data/cmn.ucd")),
         #[cfg(feature = "fa")]
         "fa" => Some(include_bytes!("../data/fa.ucd")),
+        #[cfg(feature = "he")]
+        "he" => Some(include_bytes!("../data/he.ucd")),
         #[cfg(feature = "de")]
         "de" => Some(include_bytes!("../data/de.ucd")),
         #[cfg(feature = "nl")]

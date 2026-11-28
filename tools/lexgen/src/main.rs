@@ -473,6 +473,21 @@ fn main() {
             ]
             .into_iter()
             .chain(LATIN_TABLES);
+            // Hebrew: a hand-written list of words with their points.
+            if only.as_deref().is_none_or(|o| o == "he") {
+                let root = &root;
+                jobs.push((
+                    "he.ucd",
+                    Some("he"),
+                    Box::new(move || {
+                        words::build(
+                            root,
+                            "he",
+                            "hand-written list of frequent Modern Hebrew words with their points (data/sources/he/words.tsv)",
+                        )
+                    }),
+                ));
+            }
             for (name, lang, what) in tables {
                 if only.as_deref().is_some_and(|o| o != lang) {
                     continue;

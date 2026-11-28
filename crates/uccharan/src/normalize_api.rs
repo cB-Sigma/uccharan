@@ -677,6 +677,24 @@ impl Cx<'_> {
                 );
             }
         }
+        // Hebrew: numbers, money, dates, times and abbreviations (he::norm).
+        if dl == Lang::He {
+            let texts: Vec<&str> = v.iter().map(|x| x.1.text.as_str()).collect();
+            if let Some(r) = crate::he::norm::read(&texts, i, true) {
+                let out = crate::he::strip_marks(&r.words.join(" "));
+                let used = r.used.clamp(1, v.len() - i);
+                return (
+                    used,
+                    self.piece(
+                        src.start..end_of(i + used - 1),
+                        out,
+                        r.kind,
+                        dl,
+                        r.value.as_deref(),
+                    ),
+                );
+            }
+        }
         // Arabic: numbers, money, dates, times and abbreviations (ar::norm).
         if dl == Lang::Ar {
             let texts: Vec<&str> = v.iter().map(|x| x.1.text.as_str()).collect();
@@ -1046,6 +1064,23 @@ impl Cx<'_> {
             let nums = lat.numbers_written();
             let items = crate::gnorm::expand(c, nums, false, !improved, true, prev);
             return written_latin(items, nums);
+        }
+        if l == Lang::He {
+            let r = crate::he::norm::read(&[c.text.as_str()], 0, true);
+            return match r {
+                Some(r) => crate::he::strip_marks(&r.words.join(" "))
+                    .split(' ')
+                    .map(Item::word)
+                    .collect(),
+                None => vec![Item {
+                    text: c.text.clone(),
+                    spell: false,
+                    glue: false,
+                    generated: false,
+                    hyphen: false,
+                    number_tail: false,
+                }],
+            };
         }
         if l == Lang::Ar {
             let r = crate::ar::norm::read(&[c.text.as_str()], 0, crate::ar::norm::Style::Full);

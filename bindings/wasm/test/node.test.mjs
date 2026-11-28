@@ -122,6 +122,10 @@ test("Manipuri: Meetei Mayek and Bengali script, one reading in both modes", asy
 });
 
 test("Arabic: marked text as written, unmarked text by the rule layer", async () => {
+  assert.ok(uccharan.LANGUAGES.includes("he"));
+  assert.equal(await uccharan.phonemize("שָׁלוֹם", { lang: "he" }), "ʃˈalom");
+  assert.equal(await uccharan.phonemize("שלום", { lang: "he", improved: true }), "ʃalˈom");
+  assert.equal((await uccharan.normalize("25", { lang: "he" })).text, "עשרים וחמש");
   assert.ok(uccharan.LANGUAGES.includes("ar"));
   assert.equal(await uccharan.phonemize("كَتَبَ الْوَلَدُ", { lang: "ar" }), "katˌaba alwˈaladˌu");
   assert.equal(await uccharan.phonemize("الشمس", { lang: "ar", improved: true }), "ʔaʃʃˈams");

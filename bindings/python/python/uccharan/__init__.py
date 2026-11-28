@@ -25,11 +25,11 @@ from .packs import PackError
 
 __version__: str = _native.__version__
 
-Lang = Literal["en-us", "en-gb", "hi", "bn", "mr", "te", "ne", "kn", "ta", "ml", "as", "gu", "bho", "mai", "pa", "or", "kok", "si", "sa", "ur", "sd", "mag", "doi", "brx", "sat", "mni", "ks", "fa", "es", "de", "nl", "fr", "it", "pt-br", "pt", "pl", "tr", "cs", "sv", "ca", "ro", "hu", "fi", "nb", "da", "fr-be", "fr-ch", "el", "id", "ms", "sw", "ru", "uk", "ar", "vi", "vi-vn-x-south", "ko", "cmn", "tl"]
+Lang = Literal["en-us", "en-gb", "hi", "bn", "mr", "te", "ne", "kn", "ta", "ml", "as", "gu", "bho", "mai", "pa", "or", "kok", "si", "sa", "ur", "sd", "mag", "doi", "brx", "sat", "mni", "ks", "fa", "es", "de", "nl", "fr", "it", "pt-br", "pt", "pl", "tr", "cs", "sv", "ca", "ro", "hu", "fi", "nb", "da", "fr-be", "fr-ch", "el", "id", "ms", "sw", "ru", "uk", "ar", "vi", "vi-vn-x-south", "ko", "cmn", "tl", "he"]
 Profile = Literal["espeak-ipa", "piper", "kokoro", "kitten", "matcha", "sherpa-onnx"]
 NormalizeMode = Literal["natural", "espeak", "off"]
 
-LANGUAGES: tuple[str, ...] = ("en-us", "en-gb", "hi", "bn", "mr", "te", "ne", "kn", "ta", "ml", "as", "gu", "bho", "mai", "pa", "or", "kok", "si", "sa", "ur", "sd", "mag", "doi", "brx", "sat", "mni", "ks", "fa", "es", "de", "nl", "fr", "it", "pt-br", "pt", "pl", "tr", "cs", "sv", "ca", "ro", "hu", "fi", "nb", "da", "fr-be", "fr-ch", "el", "id", "ms", "sw", "ru", "uk", "ar", "vi", "vi-vn-x-south", "ko", "cmn", "tl")
+LANGUAGES: tuple[str, ...] = ("en-us", "en-gb", "hi", "bn", "mr", "te", "ne", "kn", "ta", "ml", "as", "gu", "bho", "mai", "pa", "or", "kok", "si", "sa", "ur", "sd", "mag", "doi", "brx", "sat", "mni", "ks", "fa", "es", "de", "nl", "fr", "it", "pt-br", "pt", "pl", "tr", "cs", "sv", "ca", "ro", "hu", "fi", "nb", "da", "fr-be", "fr-ch", "el", "id", "ms", "sw", "ru", "uk", "ar", "vi", "vi-vn-x-south", "ko", "cmn", "tl", "he")
 PROFILES: tuple[str, ...] = ("espeak-ipa", "piper", "kokoro", "kitten", "matcha", "sherpa-onnx")
 
 __all__ = [
@@ -92,7 +92,7 @@ def load_pack(name_or_path: Union[str, "os.PathLike[str]"]) -> str:
 def diacritise(text: str, lang: str = "ar") -> str:
     """``text`` with its short-vowel marks restored by the diacritisation
     model of ``lang`` (Arabic: the ``diac-ar`` pack, loaded with
-    ``load_pack("diac-ar")``). Marks already written are kept. Raises
+    ``load_pack("diac-ar")``; Hebrew: ``diac-he``). Marks already written are kept. Raises
     ``ValueError`` when no model is loaded for the language. Without the
     model, Arabic is read with its rule layer alone."""
     out = _native.diacritise(text, lang)

@@ -32,6 +32,7 @@ pub mod doi;
 pub mod en;
 pub mod fa;
 pub mod gnorm;
+pub mod he;
 pub mod hi;
 pub mod indic;
 pub mod ipa;
@@ -238,6 +239,8 @@ languages! {
     /// Tagalog (Filipino). espeak-ng has no voice for it: both modes give
     /// the language file's reading.
     Tl "tl" ["tgl", "fil", "tl-ph", "fil-ph", "tagalog", "filipino"] Latin, Some(include_str!("../lang/tl.lang"));
+    /// Modern Hebrew, with or without its vowel points (see [`he`]).
+    He "he" ["heb", "iw", "he-il", "hebrew"] Brahmic(0x0590), None;
 }
 
 impl Lang {
@@ -690,7 +693,7 @@ impl Phonemizer {
     pub fn has(&self, lang: Lang) -> bool {
         let l = Self::data_lang(lang);
         self.data[l.index()].get().is_some()
-            || ((lang.file().is_some() || lang == Lang::Ar || lang == Lang::Ko)
+            || ((lang.file().is_some() || matches!(lang, Lang::Ar | Lang::Ko))
                 && packs::pack(l.tag()).is_none())
     }
 
@@ -745,6 +748,24 @@ impl Phonemizer {
             self.diacritisers[lang.index()]
                 .get()
                 .map(|d| d.diacritise(text))
+        }
+        #[cfg(not(feature = "models"))]
+        {
+            let _ = (text, lang);
+            None
+        }
+    }
+
+    /// [`Phonemizer::diacritise`], leaving the words of the language's
+    /// frequent-word list unpointed (Hebrew improved mode).
+    fn diacritise_listed(&self, text: &str, lang: Lang) -> Option<String> {
+        #[cfg(feature = "models")]
+        {
+            let table = self.data[lang.index()].get();
+            let keep = |w: &str| he::is_listed(w, table);
+            self.diacritisers[lang.index()]
+                .get()
+                .map(|d| d.diacritise_with(text, Some(&keep)))
         }
         #[cfg(not(feature = "models"))]
         {
@@ -914,8 +935,15 @@ impl Phonemizer {
         // Arabic: with a diacritisation model loaded, the text gets its
         // short-vowel marks first (as the Arabic Piper voices do before
         // espeak-ng reads it).
+        // Hebrew: the same (as Piper's Hebrew phonemiser runs Nakdimon);
+        // improved mode leaves the words of its frequent-word list to it.
         let owned_marked;
-        let text = match self.diacritise(text, opt.lang) {
+        let marked = if opt.lang == Lang::He && !compat {
+            self.diacritise_listed(text, opt.lang)
+        } else {
+            self.diacritise(text, opt.lang)
+        };
+        let text = match marked {
             Some(t) => {
                 owned_marked = t;
                 owned_marked.as_str()
@@ -988,6 +1016,11 @@ impl Phonemizer {
             } else {
                 Vec::new()
             };
+            let he_texts: Vec<&str> = if opt.lang == Lang::He {
+                chunks.iter().map(|c| c.text.as_str()).collect()
+            } else {
+                Vec::new()
+            };
             // Tagalog: numbers, money, clock times and dates (tl.rs).
             let tl_texts: Vec<&str> = if opt.lang == Lang::Tl {
                 chunks.iter().map(|c| c.text.as_str()).collect()
@@ -1029,6 +1062,28 @@ impl Phonemizer {
                         ));
                     }
                     continue;
+                }
+                if opt.lang == Lang::He {
+                    // Hebrew: numbers, money, dates and abbreviations (he::norm).
+                    if opt.normalize != Normalize::Off {
+                        let natural = opt.normalize == Normalize::Natural;
+                        if let Some(r) = he::norm::read(&he_texts, ci, natural) {
+                            items.extend(r.words.iter().map(|w| norm::Item::word(w)));
+                            skip = r.used.saturating_sub(1);
+                            continue;
+                        }
+                    }
+                    if he::has_hebrew(&chunk.text) {
+                        items.push(norm::Item {
+                            text: chunk.text.clone(),
+                            spell: false,
+                            glue: false,
+                            generated: false,
+                            hyphen: false,
+                            number_tail: false,
+                        });
+                        continue;
+                    }
                 }
                 if opt.lang == Lang::Ar {
                     if opt.normalize != Normalize::Off {
@@ -1151,7 +1206,9 @@ impl Phonemizer {
                     }
                     continue;
                 }
-                let generic = if (compat && opt.lang.hindi_voice()) || opt.lang == Lang::Ar {
+                let generic = if (compat && opt.lang.hindi_voice())
+                    || matches!(opt.lang, Lang::Ar | Lang::He)
+                {
                     None
                 } else {
                     self.generic_for_chunk(&chunk.text, opt.lang)
@@ -1231,8 +1288,8 @@ impl Phonemizer {
                 } else {
                     let nl = if opt.lang.hindi_like() || opt.lang.hindi_voice() {
                         Lang::Hi
-                    } else if opt.lang == Lang::Ar {
-                        // Latin words and symbols inside Arabic text.
+                    } else if matches!(opt.lang, Lang::Ar | Lang::He) {
+                        // Latin words and symbols inside Arabic or Hebrew text.
                         opt.embedded_english
                     } else {
                         opt.lang
@@ -1411,6 +1468,13 @@ impl Phonemizer {
                     let d = self.data[Lang::Cmn.index()].get();
                     out.extend(zh::span(span, last, compat, d));
                 }
+                Lang::He => out.extend(he::span(
+                    span,
+                    last,
+                    compat,
+                    lang,
+                    self.data[Lang::He.index()].get(),
+                )),
                 Lang::Bho | Lang::Mai | Lang::Mag => {
                     out.extend(bho::span(&hi, span, last, compat, lang))
                 }

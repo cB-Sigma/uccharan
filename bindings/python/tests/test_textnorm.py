@@ -139,6 +139,7 @@ _BLOCKS = {
     "ml": (0x0D00, 0x0D7F),
     "si": (0x0D80, 0x0DFF),
     **dict.fromkeys(["ur", "sd", "ks", "fa", "ar"], (0x0600, 0x06FF)),
+    "he": (0x0590, 0x05FF),
     "sat": (0x1C50, 0x1C7F),
     "mni": (0xABC0, 0xABFF),
     "cmn": (0x4E00, 0x9FFF),
@@ -173,6 +174,7 @@ _TWENTY_FIVE = {
     "fa": "بیست و پنج",
     "ar": "خمسة وعشرون",
     "cmn": "二十五",
+    "he": "עשרים וחמש",
 }
 
 

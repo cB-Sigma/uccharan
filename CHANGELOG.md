@@ -48,6 +48,34 @@ All notable changes are listed here. The format follows
   gold sets: improved-mode words 30/30 (dev) and 28/30 (test); normalise-only rows 39/39. 12 µs
   per sentence at the median on one thread. Python, WebAssembly, C and the demo take the new tag;
   evaluation sets `tools/eval/data/tl_*.tsv`.
+- **Hebrew** (`he`, also `heb`, `iw`, `he-il`, `hebrew`; Modern Israeli Hebrew), with or without
+  its vowel points. Its own front end, `crates/uccharan/src/he/`: pointed text is read as written
+  (dagesh, shin and sin dots, holam and shuruk with ו, vowel letters, vocal and silent shva, furtive
+  patah, final forms, geresh, maqaf); unpointed words get their points from a hand-written list of
+  about 830 frequent words (the word table `he.ucd`, 8.5 KB; also after the prefixes ו ה ב כ ל
+  מ ש) or from rules. Improved mode
+  reads Modern Hebrew with its stress rules (segolates, -ajim, past-tense endings, listed words) and
+  everyday initial clusters; compatible mode reads as Piper's Hebrew phonemiser does, which the
+  Piper voice `he_IL-saspeech-medium` was trained on (espeak-ng's Hebrew voice reads points as
+  letter names, and no voice learned it). Held-out Tatoeba (2,000 sentences): PER 15.4 % against
+  Piper's phonemiser with the rule layer, 3.46 % with the `diac-he` pack (espeak-ng 48.8 %); 1.4×
+  espeak-ng's speed (rule layer; espeak-ng 1.51, shared 4-vCPU Linux machine). Improved mode on a
+  hand-written gold set (held-out half): 92.6 % of words, sentence PER 3.60 %.
+- Hebrew numbers in normalise-only mode and the phonemiser: cardinals in both genders (feminine for
+  counting, masculine before masculine nouns) with construct forms (שני, שתי, חמשת אלפים), ordinals
+  after the nouns that take them, decimals, percent, shekels with agorot (₪, ש״ח) and other
+  currencies, dates, clock times, ranges, units, prefixes glued to numbers (ב-200) and abbreviations
+  with gershayim (ד״ר, עו״ד, ארה״ב).
+- **`diac-he`** model pack (10.6 MB): Nakdimon's Hebrew diacritisation model (MIT), the one Piper's
+  Hebrew phonemiser runs, converted by `tools/model_packs/nakdimon.py` (checked against
+  onnxruntime) and run by a new LSTM in the pure-Rust model run-time (`model/nakdimon.rs`). 3.65 % of
+  letters and 10.6 % of words with a wrong point on Nakdimon's modern test set. Its training text
+  includes copyrighted texts with no stated licence (see `DATA_LICENSES.md`); the pack is never
+  loaded unless asked for.
+- Evaluation sets `tools/eval/data/he_*.tsv` (Tatoeba), the Hebrew gold set `tools/eval/gold/he`,
+  `tools/eval/he_eval.py` (agreement with Piper's phonemiser run as a black box, espeak-ng, and the
+  pack's diacritisation accuracy).
+
 - **Korean** (`ko`, also `ko-kr`, `kor`, `korean`; Hangul; espeak-ng voice `ko`, which the Piper
   voice `ko_KR-kss-medium` and Kitten TTS 2 Mini's Korean voices read). Its own front end,
   `crates/uccharan/src/ko.rs`. Compatible mode reproduces the reference as measured by running

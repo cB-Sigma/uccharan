@@ -154,6 +154,8 @@ LANGS: dict[str, tuple[str, str, str]] = {
     # Tagalog (Filipino): Latin letters, ñ and the accent marks of the
     # dictionary spelling.
     "tl": ("tgl", "tl", r"[a-zñáéíóúàèìòùâêîôû]"),
+    # Modern Hebrew: Tatoeba sentences as written, almost all without niqqud.
+    "he": ("heb", "he", r"[א-ת]"),
 }
 
 

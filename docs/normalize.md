@@ -266,6 +266,20 @@ Number spans carry `value` (the digits read).
   العاشرة والنصف, 7:15 مساء الساعة السابعة والربع مساء); years with م or هـ; units (5 كم خمسة كيلومترات);
   telephone numbers digit by digit; abbreviations (د. الدكتور, أ. الأستاذ, ق.م, ص.ب, إلخ). A
   proclitic written on a number is kept (و50% وخمسون بالمئة).
+- **Hebrew** (`he`): numbers written in Modern Hebrew words in full spelling, without points
+  (`crates/uccharan/src/he/norm.rs`; the phonemiser reads the same words with their points).
+  Counting and numbers on their own are feminine (25 עשרים וחמש, 1,234 אלף מאתיים שלושים וארבע,
+  2024 אלפיים עשרים וארבע, 3.5 שלוש נקודה חמש); a number before a masculine noun is masculine
+  (5 ספרים חמישה ספרים, 3 שנים שלוש שנים) and two takes its construct form (2 ספרים שני ספרים);
+  scale words take their dual and construct forms (אלפיים, חמשת אלפים, שני מיליון). Money in
+  shekels with agorot (₪12.50 שנים עשר שקלים וחמישים אגורות, 100 ש״ח מאה שקלים, also $, €, £, ₹),
+  percent (50% חמישים אחוז), dates with digits or a month name (15/3/2024 חמישה עשר במרץ אלפיים
+  עשרים וארבע: the day masculine, the year feminine), clock times (10:30 עשר ושלושים), ranges,
+  units (ק״מ, ק״ג, ס״מ), ordinals after the listed nouns (המאה ה-21 המאה העשרים ואחת, הקומה ה-3
+  הקומה השלישית), a prefix glued to a number (ב-200 במאתיים) and abbreviations with gershayim or
+  geresh (ד״ר דוקטור, עו״ד עורך דין, ארה״ב ארצות הברית, וכו׳ וכולי); acronyms said as words (צה״ל,
+  מנכ״ל) are left as written. Hebrew-calendar month names are words the phonemiser reads;
+  Hebrew numerals in letters (תשפ״ה) are not read as numbers.
 - **Korean** (`ko`; `crates/uccharan/src/ko.rs`): Sino-Korean numbers (일 이 삼 … 만 억 조,
   a space after each group of four digits: 12,345 만 이천삼백사십오) unless a counter that takes
   the native numbers follows, written on the number or as the next word: below 100, 하나 둘 셋

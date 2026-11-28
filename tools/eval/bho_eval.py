@@ -37,6 +37,15 @@ HERE = Path(__file__).resolve().parent
 
 def norm(s: str, lang: str = "bho") -> str:
     s = unicodedata.normalize("NFD", s)
+    if lang == "he":
+        # Hebrew: stress is scored, written before the stressed vowel; the
+        # glottal stop (dropped by most speakers) is not; g for ɡ.
+        s = s.replace("ʔ", "").replace("ɡ", "g").replace("ˌ", "")
+        s = re.sub(r"[.?!,]", "", s)
+        s = re.sub(r"ˈ([^aeiou\s]*)", lambda m: m.group(1) + "ˈ", s)
+        # A word of one syllable: its stress is not scored.
+        words = [w.replace("ˈ", "") if sum(c in "aeiou" for c in w) == 1 else w for w in s.split()]
+        return unicodedata.normalize("NFD", " ".join(words))
     if lang == "ar":
         # Arabic: the reference's symbols in the gold set's (emphatics with ˤ,
         # χ = x, a doubled consonant written twice, diphthongs with a glide);
@@ -107,7 +116,7 @@ def main() -> int:
     ap.add_argument("--show", default="", help="print failures of this system (dev only)")
     ap.add_argument("--out", type=Path)
     ap.add_argument("--bengali-voice", action="store_true", help="Manipuri: add espeak-ng's Bengali voice (Bengali-script items)")
-    ap.add_argument("--pack", type=Path, help="Arabic: also score improved mode with this diacritisation pack")
+    ap.add_argument("--pack", type=Path, help="Arabic, Hebrew: also score improved mode with this diacritisation pack")
     ap.add_argument("--other-voice", action="store_true", help="Kashmiri: add espeak-ng's Urdu voice (Perso-Arabic items) and Hindi voice (Devanagari items)")
     args = ap.parse_args()
     rows = [l.split("\t") for l in (HERE / "gold" / args.lang / "gold.tsv").read_text(encoding="utf-8").splitlines() if l and not l.startswith("#")]
@@ -118,6 +127,8 @@ def main() -> int:
     texts = [r[2] for r in rows]
     if oracle is not None and args.lang == "fa":
         systems["espeak-ng fa (reference)"] = [oracle.phonemize(t, "fa") for t in texts]
+    elif oracle is not None and args.lang == "he":
+        systems["espeak-ng he"] = [oracle.phonemize(t, "he") for t in texts]
     elif oracle is not None and args.lang == "ar":
         systems["espeak-ng ar"] = [oracle.phonemize(t, "ar") for t in texts]
     elif oracle is not None and args.lang not in ("sat", "mni", "ks"):

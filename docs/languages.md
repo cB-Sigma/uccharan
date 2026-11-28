@@ -1,7 +1,7 @@
 # Languages
 
-uccharan phonemises 56 language tags. English (US and British) and Hindi have hand-built front
-ends with their own lexicons, and Arabic, Korean and Mandarin have their own readers; the others run on two shared engines, one for Brahmic and
+uccharan phonemises 57 language tags. English (US and British) and Hindi have hand-built front
+ends with their own lexicons, and Arabic, Hebrew, Korean and Mandarin have their own readers; the others run on two shared engines, one for Brahmic and
 Perso-Arabic scripts and one for alphabets (Latin-script languages, Greek, and Russian in
 Cyrillic), each driven by a short language file of letters, rewrite rules, exceptions and number
 words (`crates/uccharan/lang/*.lang`; see [adding-a-language.md](adding-a-language.md)).
@@ -85,6 +85,8 @@ Runs on that machine differ by about ±10 %.
 | Korean (Hangul) | `ko` | `ko` ❖ | Tatoeba, 2,000 sentences; FLORES-200, 1,012 sentences | 0.13 %; 0.45 % | 0.13 %; 0.35 % | 2.6× ❖ | Piper `ko_KR` (kss), Kitten TTS 2 Mini (3 Korean voices) |
 | Mandarin Chinese (simplified and traditional characters) | `cmn` (`zh`) | `cmn` ✧ | Tatoeba, 2,000 sentences | 0.41 % | 0.37 % | 2.7× ✧ | Piper `zh_CN` (huayan); Kokoro's Chinese voices take misaki's own phonemes (see below) |
 | Tagalog (Filipino) | `tl` | none ✱ | Tatoeba, 2,000 sentences; FLORES-200, 1,012 sentences | — ✱ | — | — ✱ | none |
+| Hebrew, text as written (unpointed), rule layer | `he` | none ⌘ | Tatoeba, 2,000 sentences | 15.4 % ⌘ | — | 1.4× ⌘ | Piper `he_IL` (saspeech) |
+| Hebrew, with the optional `diac-he` pack | `he` | none ⌘ | Tatoeba, 2,000 sentences | 3.46 % ⌘ | — | | |
 
 ✧ Mandarin: espeak-ng 1.52.0 (library API, `espeakng-loader` wheel); the system espeak-ng 1.51
 of the measuring machine reads most characters through its English voice and was not used. 91.1 %
@@ -117,6 +119,16 @@ Tagalog model, which reads letters, is not in bolo's list. Speed (`tools/bench/c
 --rounds 15 --threads 1`, uccharan alone, a shared 4-vCPU Linux machine busy with other builds;
 [`compare_tl.json`](../tools/bench/results/compare_tl.json)): 12.3 µs per sentence at the median
 on the 2,000 held-out Tatoeba sentences, 0.39 million words per second on one thread.
+
+⌘ Hebrew is measured against **Piper's Hebrew phonemiser** (piper1-gpl 1.6, `phoneme_type:
+hebrew`), not espeak-ng: the only Piper Hebrew voice, `he_IL-saspeech-medium`, was trained on its
+output, which is Nakdimon's points read by a rule-based reader. espeak-ng 1.51's Hebrew voice (`he`)
+says the points as English letter names and leaves out the vowels of the words it does not list
+(PER 48.8 % against Piper's phonemiser on the same sentences, 61.5 % against uccharan); no voice
+learned it. The phonemiser was only run as a black box. Speed: throughput on one thread of the rule
+layer against espeak-ng 1.51's `he` voice, `tools/bench/compare.py`, shared 4-vCPU Linux machine
+([`compare_he_linux.json`](../tools/bench/results/compare_he_linux.json)); with the pack,
+diacritisation takes about 24 ms per sentence on one core. See [Hebrew](#hebrew).
 
 ‖ Greek and Vietnamese were measured against espeak-ng **1.51** (the system library of a shared
 4-vCPU Linux container), not 1.52.0 as the other rows, with letter rules alone (neither has a word
@@ -1251,3 +1263,78 @@ tones, erhua, numbers and traditional characters; pinyin as said): held-out half
 2.8 % wrong (tones 2.4 %, segments without tone 0.4 %), 88.8 % of sentences exact; on the tone
 classes the reference can write (1 and 4 together, 2, 3, neutral) 2.4 % wrong against espeak-ng's
 10.9 %.
+
+### Hebrew
+
+**Hebrew** (`he`, also `heb`, `iw`, `he-il`, `hebrew`) is Modern Israeli Hebrew in the Hebrew
+script, with or without its vowel points (niqqud). It has its own front end,
+`crates/uccharan/src/he/`, written from Coffin and Bolozky's *A Reference Grammar of Modern Hebrew*
+(2005), Glinert's *Modern Hebrew: An Essential Grammar* (2005), the Wikipedia articles "Modern
+Hebrew phonology", "Help:IPA/Hebrew" and "Niqqud" and the Unicode Standard's description of the
+Hebrew block. Nothing comes from espeak-ng or from Piper's phonemiser; both were only run as black
+boxes.
+
+The reading has two layers, as for Arabic:
+
+1. **Points.** A pointed word is read as written: the vowel points (qamatz qatan written apart is
+   o), hataf vowels, dagesh, the shin and sin dots, holam and shuruk written with ו, presentation
+   forms (FB1D–FB4F); cantillation marks and meteg are ignored. An unpointed word gets its points
+   from a hand-written list of about 830 frequent words (`data/sources/he/words.tsv`, in full spelling; the word table `he.ucd`, 8.5 KB, a pack like the other word tables), also
+   after the prefixes ו ה ב כ ל מ ש and their combinations (וּ before ב מ פ and before a cluster,
+   מֵ before a guttural, the doubled letter after the article, spirant ב כ פ after a prefix with
+   shva), then from rules: ו and י between consonants are o and i, ה at the end is -a, ים and ות
+   are -im and -ot, -ajim, the past-tense endings -ti and -nu, and the vowel a for the consonants
+   left. Acronyms with gershayim are read as words (צה״ל *tsahal*, דו״ח *duaχ*) or from the list.
+2. **Reading.** b/v, k/χ, p/f by dagesh; vowel letters that are not said; vocal and silent shva;
+   the furtive patah of a final ח ע הּ (רוּחַ *ˈʁuaχ*); final forms; the geresh of loan sounds
+   (ג׳ dʒ, ז׳ ʒ, צ׳ tʃ); the maqaf joins two words that are read apart.
+
+**Improved mode** reads Modern Hebrew: ח and כ are χ, ר is ʁ, ע and א are a glottal stop only
+between vowels, tsere before י is ej, ָיו is -av, a final הּ is not said. Shva is vocal (e) at the
+start of a word after a sonorant or ב ו (the prefixes be-, ve-) and before a guttural or the same
+consonant, but not in other initial clusters (סְפָרִים *sfaˈʁim*, שְׁמוֹנֶה *ʃmoˈne*); inside a
+word it is vocal under the second of two shvas, before the same consonant and under a doubled
+letter after a one-letter prefix. Stress is on the last syllable except in segolates (סֵפֶר
+*ˈsefeʁ*, יוֹדַעַת *joˈdaʔat*), before a furtive patah, in -ajim (בַּיִת *ˈbajit*, יוֹמַיִים), before
+the past-tense endings -ti, -ta, -nu and in -eha, -eχa, and where the list marks it (לָמָּה
+*ˈlama*). With the `diac-he` pack loaded, improved mode keeps the list's reading for listed words
+and takes the model's points for the others.
+
+**Compatible mode** writes what Piper's Hebrew voice learned: every qamatz is a, the last syllable
+of a word of three or more syllables is stressed and the first of a word of two unless it ends in a
+vowel, shva is vocal at the start of a word, after a silent shva and under a letter with dagesh
+(also at the end: אַתְּ *atˈe*), the furtive patah is read after its consonant (רוּחַ *ʁuχˈa*), א
+and ע are a glottal stop only before a vowel written with ו, and g is the ASCII letter. Three habits
+of that phonemiser are **not** copied, because they lose sounds: it drops the vowel of holam
+written on a letter (לֹא is said as nothing, הַכֹּל *hakl*), says a final ה before punctuation as
+h, and drops numbers. Most of the remaining disagreement on held-out text comes from these.
+
+**Model pack.** `diac-he` (10.6 MB as 16-bit floats, 5.3 M parameters) is Nakdimon (Gershuni and
+Pinter, 2022): a character embedding, two bidirectional LSTMs of 400 units and three classifiers
+(vowel point, dagesh, shin/sin dot), the same weights Piper's Hebrew phonemiser runs. uccharan runs
+it with its own Rust code (`model/nakdimon.rs`, an LSTM added to `model/nn.rs`); converted by
+`tools/model_packs/nakdimon.py`, whose NumPy forward pass agrees with onnxruntime to 2·10⁻⁶ in
+probability. On the 1,000 Tatoeba development sentences, 992 get exactly the points Piper's
+onnxruntime model gives (the rest differ where 16-bit weights tip a close call).
+
+| Held-out (Tatoeba, 2,000 sentences, unpointed) | PER against Piper's phonemiser | without stress | sentences identical |
+| --- | ---: | ---: | ---: |
+| uccharan compatible, rule layer | 15.37 % | 15.22 % | 8.8 % |
+| uccharan compatible + `diac-he` | 3.46 % | 2.99 % | 61.3 % |
+| the reader alone (both read the pack's points) | 3.34 % | 2.87 % | 61.5 % |
+| espeak-ng 1.51 `he` | 48.83 % | 42.76 % | 0.0 % |
+
+The pack's own accuracy on Nakdimon's modern test set (`tests/new`, 1,670 lines, 92,719 letters,
+held out from its training): 3.65 % of letters with a wrong point (vowel, dagesh or dot), 10.6 % of
+words with one. Improved mode on the hand-written gold set (held-out half, 54 words and 13
+sentences; stress scored, glottal stop not): 92.6 % of words, sentence PER 3.60 % with the rule
+layer and 6.43 % with the pack (61.5 % of sentences exact with it, 46.2 % without); espeak-ng
+reaches 20.4 % of words.
+
+**Voices.** The Piper voice `he_IL-saspeech-medium` (rhasspy/piper-voices; SASPEECH, OpenSLR 134)
+has `phoneme_type: hebrew` and needs Piper 1.6's Hebrew phonemiser, which is what compatible mode
+follows; bolo can fetch it with `piper:he_IL-saspeech-medium`, and its `espeak.voice` is `he`, so a
+pipeline that sends it espeak-ng's phonemes gets the wrong ones. Phonikud's voices
+(`Phonikud/phonikud-tts-checkpoints`, `Phoonnx/vits-he_il-*-phonikud`) are trained on Phonikud's
+phonemes, which mark stress and vocal shva from a larger model; they are not in bolo's catalogue and
+uccharan does not target them.

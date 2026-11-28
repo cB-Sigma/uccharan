@@ -27,6 +27,8 @@
 #[cfg(feature = "models")]
 pub mod diacritise;
 #[cfg(feature = "models")]
+pub mod nakdimon;
+#[cfg(feature = "models")]
 mod nn;
 #[cfg(feature = "models")]
 pub mod sarf;

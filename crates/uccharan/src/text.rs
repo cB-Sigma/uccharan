@@ -106,6 +106,10 @@ pub fn script_of(c: char) -> Script {
         '\u{abc0}'..='\u{abed}' | '\u{aae0}'..='\u{aaef}' | '\u{aaf5}' | '\u{aaf6}' => {
             Script::Brahmic(0xabc0)
         }
+        // Hebrew: letters, points, geresh and gershayim, presentation forms;
+        // the maqaf, sof pasuq and paseq are punctuation.
+        '\u{05be}' | '\u{05c0}' | '\u{05c3}' | '\u{05c6}' => Script::Other,
+        '\u{0591}'..='\u{05f4}' | '\u{fb1d}'..='\u{fb4f}' => Script::Brahmic(0x0590),
         // Arabic script (Urdu, Sindhi): one "block" for the whole range.
         '\u{0660}'..='\u{0669}' | '\u{06f0}'..='\u{06f9}' => Script::Digit,
         '\u{060c}' | '\u{061b}' | '\u{061f}' | '\u{06d4}' | '\u{066a}'..='\u{066d}' => {

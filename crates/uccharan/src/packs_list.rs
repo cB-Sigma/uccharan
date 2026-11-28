@@ -51,6 +51,11 @@
         size: 181277,
     },
     Pack {
+        name: "he",
+        sha256: "77073b28ef9b4696b6c0e15a41bc753b5d2cbedb19686284524596489fea7776",
+        size: 8516,
+    },
+    Pack {
         name: "hi",
         sha256: "970df73a97f846c7089d8794acce6f54f745ffcbfa208b77a5710ad84a2e3a31",
         size: 2964,
@@ -129,6 +134,11 @@
         name: "diac-ar",
         sha256: "fcc04c41db0b1c766d301c6e97198e412a11544eb8a7fe7e2fbdbfbfcf9637a2",
         size: 2328424,
+    },
+    Pack {
+        name: "diac-he",
+        sha256: "17a30e96eec42d4a3fecc7cd9165147d2a2524ad03a38ead274f6afe13b1f56e",
+        size: 10628552,
     },
     Pack {
         name: "stress-ru",

@@ -9,7 +9,14 @@
 //! every letter. A letter written with marks keeps them; the others get the
 //! predicted ones. Everything that is not one of the model's letters is
 //! copied unchanged.
+//!
+//! A Hebrew model (`arch=nakdimon`) reads every character (letters, spaces,
+//! punctuation, digits as one symbol, anything else as another) and gives
+//! each letter a vowel point, a dagesh and a shin or sin dot, each only on
+//! the letters that can take it; points already written on a letter are
+//! kept, and the model reads the text without them.
 
+use super::nakdimon::Nakdimon;
 use super::sarf::Sarf;
 use super::ModelPack;
 use std::collections::HashMap;
@@ -30,10 +37,24 @@ fn is_digit(c: char) -> bool {
         || ('\u{06f0}'..='\u{06f9}').contains(&c)
 }
 
+/// The Hebrew model and its symbols.
+#[derive(Clone, Debug)]
+struct Hebrew {
+    net: Nakdimon,
+    input: HashMap<char, u32>,
+    other: u32,
+    numeral: u32,
+    /// Marks of each class: vowel point, dagesh, dot.
+    tables: [Vec<String>; 3],
+    /// The letters that take each kind of mark.
+    takes: [Vec<char>; 3],
+}
+
 /// A diacritisation model and its symbols.
 #[derive(Clone, Debug)]
 pub struct Diacritiser {
-    model: Sarf,
+    hebrew: Option<Hebrew>,
+    model: Option<Sarf>,
     language: String,
     input: HashMap<char, u32>,
     hint: HashMap<String, u32>,
@@ -50,6 +71,7 @@ impl Diacritiser {
         }
         let model = match p.meta("arch") {
             Some("sarf") => Sarf::from_pack(p)?,
+            Some("nakdimon") => return Diacritiser::hebrew(p),
             Some(a) => return Err(format!("unknown model architecture {a:?}")),
             None => return Err("the pack names no architecture".into()),
         };
@@ -80,7 +102,8 @@ impl Diacritiser {
             return Err("the pack has no input symbols".into());
         }
         Ok(Diacritiser {
-            model,
+            hebrew: None,
+            model: Some(model),
             language: p.meta("language").unwrap_or("").to_string(),
             numeral: p.meta("numeral").and_then(|n| n.chars().next()),
             input,
@@ -95,8 +118,145 @@ impl Diacritiser {
         &self.language
     }
 
+    fn hebrew(p: &ModelPack) -> Result<Diacritiser, String> {
+        let net = Nakdimon::from_pack(p)?;
+        let mut input = HashMap::new();
+        for (id, s) in p.vocab("input") {
+            let mut cs = s.chars();
+            if let (Some(c), None) = (cs.next(), cs.next()) {
+                input.insert(c, *id);
+            }
+        }
+        let sym = |k: &str| -> Result<u32, String> {
+            let c = p
+                .meta(k)
+                .and_then(|v| v.chars().next())
+                .ok_or_else(|| format!("the pack has no {k} symbol"))?;
+            input
+                .get(&c)
+                .copied()
+                .ok_or_else(|| format!("the {k} symbol is not an input"))
+        };
+        let (other, numeral) = (sym("other")?, sym("numeral")?);
+        let classes = net.classes();
+        let mut tables: [Vec<String>; 3] = Default::default();
+        for (k, name) in ["niqqud", "dagesh", "sin"].iter().enumerate() {
+            tables[k] = vec![String::new(); classes[k]];
+            for (id, s) in p.vocab(name) {
+                if let Some(t) = tables[k].get_mut(*id as usize) {
+                    *t = s.clone();
+                }
+            }
+        }
+        let letters = |k: &str| -> Vec<char> { p.meta(k).unwrap_or("").chars().collect() };
+        let takes = [
+            letters("niqqud-letters"),
+            letters("dagesh-letters"),
+            letters("sin-letters"),
+        ];
+        Ok(Diacritiser {
+            hebrew: Some(Hebrew {
+                net,
+                input,
+                other,
+                numeral,
+                tables,
+                takes,
+            }),
+            model: None,
+            language: p.meta("language").unwrap_or("").to_string(),
+            input: HashMap::new(),
+            hint: HashMap::new(),
+            target: Vec::new(),
+            numeral: None,
+            no_hint: 0,
+        })
+    }
+
+    /// Hebrew: the model reads each piece of text without its points.
+    fn hebrew_piece(h: &Hebrew, text: &str, keep: Option<&dyn Fn(&str) -> bool>, out: &mut String) {
+        // Characters and the points written after each.
+        let mut chars: Vec<(char, String)> = Vec::new();
+        for c in text.chars() {
+            if crate::he::is_mark(c) {
+                if let Some(last) = chars.last_mut() {
+                    last.1.push(c);
+                }
+                continue;
+            }
+            chars.push((c, String::new()));
+        }
+        if !chars
+            .iter()
+            .any(|(c, _)| ('\u{05d0}'..='\u{05ea}').contains(c))
+        {
+            out.push_str(text);
+            return;
+        }
+        let ids: Vec<u32> = chars
+            .iter()
+            .map(|(c, _)| {
+                if c.is_numeric() {
+                    h.numeral
+                } else {
+                    h.input.get(c).copied().unwrap_or(h.other)
+                }
+            })
+            .collect();
+        let best = h.net.predict(&ids);
+        // A word written with points keeps them all: its letters without
+        // points are vowel letters or have no vowel.
+        let mut pointed = vec![false; chars.len()];
+        let mut start = 0;
+        for k in 0..=chars.len() {
+            if k == chars.len() || chars[k].0.is_whitespace() {
+                let mut any = chars[start..k].iter().any(|(_, m)| !m.is_empty());
+                if let (Some(keep), false) = (keep, any) {
+                    // A word of the frequent-word list is left to the list.
+                    let w: String = chars[start..k]
+                        .iter()
+                        .map(|(c, _)| *c)
+                        .filter(|c| ('\u{05d0}'..='\u{05ea}').contains(c))
+                        .collect();
+                    any = keep(&w);
+                }
+                pointed[start..k].iter_mut().for_each(|p| *p = any);
+                start = k + 1;
+            }
+        }
+        for (((c, marks), b), written) in chars.iter().zip(&best).zip(&pointed) {
+            out.push(*c);
+            if *written {
+                out.push_str(marks);
+                continue;
+            }
+            // Dagesh, dot, vowel: the order of the model's training text.
+            for k in [1usize, 2, 0] {
+                if h.takes[k].contains(c) {
+                    if let Some(m) = h.tables[k].get(b[k]) {
+                        out.push_str(m);
+                    }
+                }
+            }
+        }
+    }
+
     /// The text with the marks of every letter restored.
     pub fn diacritise(&self, text: &str) -> String {
+        self.diacritise_with(text, None)
+    }
+
+    /// [`Diacritiser::diacritise`]; Hebrew words for which `keep` is true
+    /// get no points from the model (improved mode: the words of the
+    /// frequent-word list, read from the list).
+    pub fn diacritise_with(&self, text: &str, keep: Option<&dyn Fn(&str) -> bool>) -> String {
+        if let Some(h) = &self.hebrew {
+            let mut out = String::with_capacity(text.len() * 2);
+            for piece in self.pieces(text) {
+                Diacritiser::hebrew_piece(h, piece, keep, &mut out);
+            }
+            return out;
+        }
         let mut out = String::with_capacity(text.len() * 2);
         for piece in self.pieces(text) {
             self.piece(piece, &mut out);
@@ -121,7 +281,7 @@ impl Diacritiser {
         let mut last_space: Option<usize> = None;
         let mut iter = text.char_indices().peekable();
         while let Some((i, c)) = iter.next() {
-            if self.symbol(c).is_some() {
+            if self.hebrew.is_some() || self.symbol(c).is_some() {
                 count += 1;
             }
             if c.is_whitespace() {
@@ -143,7 +303,7 @@ impl Diacritiser {
                 start = cut;
                 count = text[start..i + c.len_utf8()]
                     .chars()
-                    .filter(|&c| self.symbol(c).is_some())
+                    .filter(|&c| self.hebrew.is_some() || self.symbol(c).is_some())
                     .count();
                 last_space = None;
             }
@@ -182,10 +342,14 @@ impl Diacritiser {
             out.push_str(text);
             return;
         }
+        let Some(model) = &self.model else {
+            out.push_str(text);
+            return;
+        };
         let chars: Vec<u32> = letters.iter().map(|l| l.1).collect();
         let hints: Vec<u32> = letters.iter().map(|l| self.hint_id(&l.2)).collect();
-        let logits = self.model.logits(&chars, &hints);
-        let k = self.model.classes();
+        let logits = model.logits(&chars, &hints);
+        let k = model.classes();
         let mut predicted: Vec<&str> = Vec::with_capacity(letters.len());
         for r in 0..letters.len() {
             let row = &logits[r * k..(r + 1) * k];

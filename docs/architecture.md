@@ -14,6 +14,7 @@ text ──► segment ──► normalise ──► route per word ──► wo
 | Route | `lib.rs` | Each word goes to the front end of its script: Devanagari to Hindi, Latin to English (the request's accent, or British English inside Hindi text, as the reference does). With the `hinglish` option, romanised Hindi words are first rewritten in Devanagari (`hi/roman.rs`). |
 | Arabic words | `ar/` | Completes the short-vowel marks of a word (written marks, a list of frequent words, rules), or reads it as written in compatible mode; pausal forms, wasla and stress. With a `diac-ar` model pack loaded, sentences get their marks from it first (see "Model packs"). Numbers, money, dates and times are read by `ar/norm.rs` for both the phonemiser and normalise-only mode. |
 | Mandarin words | `zh/` | Numbers, dates, times and money into characters and Chinese punctuation into clause signs (`zh/norm.rs`, `zh::prepare`); then, per clause, segmentation along the most probable path through the `cmn` pack's dictionary (`zh/dict.rs`, read in place), word and character readings, context rules, 一/不 and third-tone sandhi, erhua, and pinyin to IPA with tone letters (`zh/pinyin.rs`). Compatible mode instead matches the reference voice's words longest first and takes its readings from the pack's lexicon. |
+| Hebrew words | `he/` | Reads pointed text as written; gives unpointed words their points from a list of frequent words (also after prefixes) or rules; vowel letters, shva, dagesh, furtive patah, geresh, stress. With a `diac-he` model pack loaded, sentences get their points from it first. Numbers, money, dates and times by `he/norm.rs`. |
 | English words | `en/mod.rs` | Lexicon lookup → morphology (plural, possessive, -ed, -ing, -ly, -er, -est, -ness …) → compound splitting → letter-to-sound tables → spelling out. Homographs are chosen by a part-of-speech hint from the previous word (compatible) or by clause-wide cues (`en/improve.rs`, improved). |
 | English clause pass | `en/mod.rs`, `en/fw.rs` | Function words get their weak or strong form and stress level from a hand-written table; a few pairs fuse into one word as the reference prints them ("of the" → `ʌvðə`); "the" before a vowel, flapped "it/at", linking r. |
 | Hindi words | `hi/mod.rs` | Devanagari → underlying sounds (conjuncts, nukta letters, anusvara, chandrabindu, visarga), gemination, weight-based stress, inherent-vowel deletion, allophones, then symbols. Two deletion algorithms: the compatible one reproduces the reference's stress-driven behaviour; the improved one is the standard right-to-left V C _ C V rule with morpheme seams. |
@@ -89,8 +90,8 @@ not machinery.
 | `TNSR` | named tensors: name, type (32-bit or 16-bit float), shape, offset and length, then the data, little-endian and 4-byte aligned |
 
 **Run-time.** Each architecture is written out by hand in Rust (`model/nn.rs`: dense layers,
-layer normalisation, 1-D convolutions, bidirectional GRUs, multi-head attention; `model/sarf.rs`:
-one network). There is no ONNX runtime, no `tract`, no BLAS and no `unsafe`: code that
+layer normalisation, 1-D convolutions, bidirectional GRUs, LSTMs, multi-head attention;
+`model/sarf.rs` and `model/nakdimon.rs`: one network each). There is no ONNX runtime, no `tract`, no BLAS and no `unsafe`: code that
 compile anywhere the library does, WebAssembly included (about 1,000 lines). A loaded pack is checked against the
 shapes the architecture expects, so a malformed pack is an error and not a panic. The weights are
 expanded to 32-bit floats at load time (4.6 MB in memory for `diac-ar`).
@@ -121,6 +122,14 @@ The Arabic pack, `diac-ar`, is libtashkeel's trained "Sarf" model (MIT): 1.16 M 
 as 16-bit floats, about 11 ms for a sentence of 40 letters on one core. Its accuracy, and the
 open question of its training data's licence, are in [evaluation.md](evaluation.md) and
 `DATA_LICENSES.md`.
+
+The Hebrew pack, `diac-he`, is Nakdimon (Gershuni and Pinter, 2022; MIT): a character embedding,
+two bidirectional LSTMs of 400 units summed, a dense layer and three classifiers per character
+(vowel point, dagesh, shin/sin dot); 5.3 M parameters, 10.6 MB as 16-bit floats, about 24 ms for a
+sentence on one core. It reads every character (letters, punctuation, digits as one symbol, other
+characters as another), and a word written with points keeps them all. Piper's Hebrew phonemiser
+runs the same weights, so compatible mode with the pack reads what the Hebrew Piper voice heard in
+training.
 
 ## Threads and memory
 

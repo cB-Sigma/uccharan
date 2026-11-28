@@ -1,0 +1,90 @@
+{
+ "language": "he",
+ "set": "heldout",
+ "sentences": 2000,
+ "systems": {
+  "uccharan compatible, rule layer": {
+   "per": 0.15368082441357322,
+   "per_without_stress": 0.15215371341342004,
+   "exact_sentence": 0.0875
+  },
+  "uccharan compatible + diac-he": {
+   "per": 0.03461626053290822,
+   "per_without_stress": 0.029866595871772747,
+   "exact_sentence": 0.6125
+  },
+  "uccharan compatible on pointed text (reader alone)": {
+   "per": 0.03341105550500455,
+   "per_without_stress": 0.028655717055869532,
+   "exact_sentence": 0.6145
+  },
+  "espeak-ng he": {
+   "per": 0.4883141653381918,
+   "per_without_stress": 0.427556912457689,
+   "exact_sentence": 0.0
+  }
+ },
+ "reference": "Piper 1.6 Hebrew phonemiser (Nakdimon + its reader), run as a black box",
+ "examples": [
+  {
+   "text": "לא איכנע.",
+   "reference": "ˈiχna",
+   "uccharan": "lˈo ˈiχna"
+  },
+  {
+   "text": "אינני רוצה לשתות יותר מדי קפה.",
+   "reference": "ejnenˈi ʁotsˈe lˈiʃtot jˈoteʁ mˈidaj kˈafeh",
+   "uccharan": "ejnenˈi ʁotsˈe lˈiʃtot jˈoteʁ mˈidaj kafˈe"
+  },
+  {
+   "text": "לא בגלל הכסף אנו עושים את זה.",
+   "reference": "bˈiglal hakesˈef anˈu ʔˈosim ˈet zˈeh",
+   "uccharan": "lˈo bˈiglal hakesˈef anˈu ʔˈosim ˈet zˈe"
+  },
+  {
+   "text": "הוא שומר כל מכתב שאמא שלו שולחת לו.",
+   "reference": "hˈu ʃˈomeʁ kˈal mˈiχtav ʃeimˈa ʃelˈo ʃolaχˈat lˈo",
+   "uccharan": "hˈu ʃˈomeʁ kˈal mˈiχtav ʃeimˈa ʃelˈo ʃolaχˈat lˈo"
+  },
+  {
+   "text": "אתה לא צריך לדאוג לה יותר.",
+   "reference": "atˈa tsˈaʁiχ lˈidʔog lˈah jˈoteʁ",
+   "uccharan": "atˈa lˈo tsˈaʁiχ lˈidʔog lˈah jˈoteʁ"
+  },
+  {
+   "text": "אני חושבת שצפייה בטלוויזיה היא בזבוז זמן.",
+   "reference": "anˈi χoʃevˈet ʃetsefijˈaj batelevivjzjˈa hˈi bˈizbuz zˈeman",
+   "uccharan": "anˈi χoʃevˈet ʃetsefijˈaj batelevivizjˈa hˈi bˈizbuz zˈeman"
+  },
+  {
+   "text": "בכל הכפר מכירים את האיש היטב.",
+   "reference": "bˈeχal hakefˈaʁ makiʁˈim ˈet hˈaiʃ hˈejtev",
+   "uccharan": "bˈeχal hakefˈaʁ makiʁˈim ˈet hˈaiʃ hˈejtev"
+  },
+  {
+   "text": "המשפט הזה לא באיטלקית.",
+   "reference": "hamiʃpˈat hazˈe beitalkˈit",
+   "uccharan": "hamiʃpˈat hazˈe lˈo beitalkˈit"
+  }
+ ],
+ "against_espeak_ng": {
+  "espeak-ng": "1.51",
+  "uccharan compatible, rule layer": {
+   "per": 0.6147528909184651,
+   "per_without_stress": 0.4981630563530144,
+   "exact_sentence": 0.0
+  },
+  "uccharan compatible + diac-he": {
+   "per": 0.6158761140163512,
+   "per_without_stress": 0.4981831322398667,
+   "exact_sentence": 0.0
+  }
+ },
+ "diacritisation": {
+  "lines": 1670,
+  "letters": 92719,
+  "words": 20470,
+  "der": 0.03651894433719087,
+  "wer": 0.10610649731314119
+ }
+}

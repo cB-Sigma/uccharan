@@ -1281,6 +1281,63 @@ in 10.7 s on one core); loading the pack takes about 10 ms.
 
 No Arabic voice or speech recogniser has been run end to end.
 
+### Hebrew
+
+**Reference.** The Piper voice `he_IL-saspeech-medium` was trained on the output of Piper's own
+Hebrew phonemiser (piper1-gpl 1.6, `phoneme_type: hebrew`): Nakdimon restores the points, a
+rule-based reader writes IPA. That is the reference of compatible mode; it is GPL and was only run
+as a black box (`tools/eval/he_eval.py --piper-src`), its output never stored. espeak-ng 1.51's
+Hebrew voice is measured for the record: it reads points as English letter names and drops the
+vowels of the words it does not list.
+
+**Data.** Tatoeba (CC BY 2.0 FR), 1,000 development and 2,000 held-out sentences as written (almost
+all unpointed; `tools/eval/build_lang_sets.py he`). Rules and the word list were tuned on the
+development set only; the held-out set was run once.
+
+| Held-out, 2,000 sentences | PER | without stress | exact |
+| --- | ---: | ---: | ---: |
+| uccharan compatible, rule layer, against Piper | 15.37 % | 15.22 % | 8.8 % |
+| uccharan compatible + `diac-he`, against Piper | 3.46 % | 2.99 % | 61.3 % |
+| reader alone: both read the pack's points | 3.34 % | 2.87 % | 61.5 % |
+| espeak-ng `he`, against Piper | 48.83 % | 42.76 % | 0.0 % |
+| uccharan compatible + `diac-he`, against espeak-ng `he` | 61.6 % | 49.8 % | 0.0 % |
+
+Development set: 16.4 % (rule layer), 4.01 % (with the pack), 3.39 % (reader alone), espeak-ng
+49.7 %. Most of what is left with the pack is three habits of the reference that compatible mode
+does not copy because they drop sounds (holam written on a letter is not said, so לֹא and הַכֹּל
+lose their vowel; a final ה before punctuation is said h; digits are dropped): see
+[languages](languages.md#hebrew).
+
+**Diacritisation accuracy of `diac-he`** (`--nakdimon-tests`, the `tests/new/expected` folder of
+Nakdimon's repository: 1,670 lines of modern hand-pointed text held out from its training;
+evaluation input only, not in this repository): 3.65 % of 92,719 letters have a wrong vowel point,
+dagesh or dot, 10.6 % of 20,470 words have at least one. On the Tatoeba development sentences 992
+of 1,000 get exactly the points of Nakdimon run by onnxruntime (16-bit weights).
+
+**Gold set** (`tools/eval/gold/he`, `bho_eval.py --lang he`): 112 words (52 pointed, 56 unpointed,
+4 numbers) and 34 sentences (10 pointed, 24 as written), pronunciations hand-written from Coffin and
+Bolozky (2005) and Glinert (2005) before the rules were run on them; stress is scored (written
+before the stressed vowel), the glottal stop is not. Held-out half (54 words, 13 sentences):
+
+| | words | sentence PER | sentences exact |
+| --- | ---: | ---: | ---: |
+| espeak-ng `he` | 20.4 % | 263.6 % | 0 % |
+| uccharan compatible | 40.7 % | 14.62 % | 0 % |
+| uccharan improved | **92.6 %** | **3.60 %** | 46.2 % |
+| uccharan improved + `diac-he` | 92.6 % | 6.43 % | 61.5 % |
+
+Development half: 98.3 % of words, sentence PER 1.46 % (the word list was extended on its failures,
+so this half is optimistic).
+
+**Speed** (`tools/bench/compare.py --langs he`, 2,000 held-out sentences, both as shared
+libraries, espeak-ng 1.51; shared 4-vCPU Linux machine;
+[`compare_he_linux.json`](../tools/bench/results/compare_he_linux.json)): rule layer 10.2 µs per
+sentence at the median against 14.0 µs (**1.4×**), 452 k words per second against 321 k on one
+thread, start-up and first call 1.14 ms against 5.86 ms. The `diac-he` model adds about 24 ms per
+sentence on one core (1,000 development sentences in 24 s); loading the pack takes about 60 ms.
+
+No Hebrew voice or speech recogniser has been run end to end.
+
 ### Ukrainian
 
 Ukrainian is read by the same reader (`src/cyr.rs`, `lang/uk.lang`, `reader = uk`) with its own
@@ -1454,7 +1511,7 @@ espeak-ng WebAssembly build published in the npm package `phonemizer` was **not 
 | Lexicon path > 100 k words/s | 0.58 M words/s through ctypes | yes |
 | WebAssembly within 2–3× of native | 14.6 µs vs 11.8 µs p50 for en-US (1.2×) | yes |
 | Per-language data < 5 MB | en 0.73 MB (+ 1.9 MB for Kokoro English), hi 3 KB | yes |
-| WebAssembly core < 3 MB (2.5 MB until 53 languages, 2 MB until 44) | 2.67 MiB with 56 languages (2,802,173 bytes, Tagalog added; 2.64 MiB with 55 (2,767,398 bytes, Mandarin's reader added; its tables are the `cmn` pack); 2.58 MiB with 54 (2,700,848 bytes, Korean added with its hanja table), 2.45 MiB with 53, 2.42 MiB with 52, 2.33 MiB with 49, 439 KiB with two; the French and Vietnamese accents keep one copy of their base language file) | yes |
+| WebAssembly core < 3 MB (2.5 MB until 53 languages, 2 MB until 44) | 2.73 MiB with 57 languages (2,863,738 bytes, Hebrew's reader added, 61 KB; its word list is a pack; 2.67 MiB with 56, 2,802,173 bytes, Tagalog added; 2.64 MiB with 55 (2,767,398 bytes, Mandarin's reader added; its tables are the `cmn` pack); 2.58 MiB with 54 (2,700,848 bytes, Korean added with its hanja table), 2.45 MiB with 53, 2.42 MiB with 52, 2.33 MiB with 49, 439 KiB with two; the French and Vietnamese accents keep one copy of their base language file) | yes |
 | en-US sentence PER ≤ 5 % vs reference | 1.16 % | yes |
 | Hindi PER ≤ 5 % vs reference | 0.09 % | yes |
 | End-to-end WER within +0.5 (en) / +1.0 (hi) on two Piper voices per language | en-US: amy-low +0.02 (0.2.0; earlier 0.2.0 builds +0.21 and +0.30), lessac −0.09 (0.1.0); en-GB: one voice, +0.11 (interval up to +0.77); hi: one voice, −0.12 | en-US yes; en-GB and Hindi on one voice only |

@@ -56,6 +56,17 @@ def test_manipuri():
     assert uccharan.transliterate("eina nangbu nungsi", "mni").text == "ꯑꯩꯅꯥ ꯅꯪꯕꯨ ꯅꯨꯡꯁꯤ"
 
 
+def test_hebrew():
+    # Pointed text is read as written; unpointed text gets its vowels from the
+    # frequent-word list and rules (or from the optional diac-he model pack).
+    assert "he" in uccharan.LANGUAGES
+    assert uccharan.phonemize("שָׁלוֹם", lang="he") == "ʃˈalom"
+    assert uccharan.phonemize("שלום", lang="hebrew", improved=True) == "ʃalˈom"
+    assert uccharan.phonemize("סֵפֶר", lang="he", improved=True) == "sˈefeʁ"
+    assert uccharan.normalize("25", "he").text == "עשרים וחמש"
+    assert uccharan.normalize("קניתי 3 ספרים ב-50 ₪", "he").text == "קניתי שלושה ספרים בחמישים שקלים"
+
+
 def test_arabic():
     # Marked text is read as written; unmarked text gets its vowels from the
     # rule layer (or from the optional diac-ar model pack).

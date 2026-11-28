@@ -1,0 +1,39 @@
+# Modern Hebrew sentence gold set, written 2026-11-28 for this set (sentences of everyday Modern Hebrew,
+# the first ten with their vowel points, the others as people write them) before the improved-mode rules
+# were run on them. Pronunciation hand-written with the conventions of words.src; where everyday speech
+# allows two readings (an initial shva said or not, a word whose unpointed spelling is ambiguous in the
+# sentence), each is listed, separated by |. Format: sentence <TAB> pronunciation(s).
+שָׁלוֹם, מַה שְּׁלוֹמְךָ?	ʃaˈlom ma ʃlomˈχa|ʃaˈlom ma ʃeloˈmeχa
+הַיֶּלֶד קוֹרֵא סֵפֶר בַּבַּיִת.	haˈjeled koˈʁe ˈsefeʁ baˈbajit
+אֲנַחְנוּ גָּרִים בִּירוּשָׁלַיִם.	aˈnaχnu gaˈʁim bijeʁuʃaˈlajim|biʁuʃaˈlajim
+הִיא כָּתְבָה מִכְתָּב לְאִמָּא שֶׁלָּהּ.	hi katˈva miχˈtav leˈima ʃeˈla
+הָרוּחַ חֲזָקָה הַיּוֹם.	haˈʁuaχ χazaˈka haˈjom
+אֲנִי לֹא יוֹדֵעַ אֵיפֹה הַמַּפְתֵּחַ.	aˈni lo joˈdea ˈejfo hamafˈteaχ
+הַמּוֹרָה דִּבְּרָה עִם הַתַּלְמִידִים.	hamoˈʁa dibˈʁa im hatalmiˈdim
+יֵשׁ לִי שְׁנֵי אַחִים וְאָחוֹת אַחַת.	jeʃ li ʃnej aˈχim veaˈχot aˈχat
+בַּבֹּקֶר שָׁתִינוּ קָפֶה עִם חָלָב.	baˈbokeʁ ʃaˈtinu kaˈfe im χaˈlav
+הַשֶּׁמֶשׁ שׁוֹקַעַת בָּעֶרֶב.	haˈʃemeʃ ʃoˈkaʔat baˈʔeʁev
+אני אוהב את הספר הזה.	aˈni oˈhev et haˈsefeʁ haˈze
+מה אתה רוצה לאכול היום?	ma aˈta ʁoˈtse leeˈχol haˈjom
+אנחנו הולכים לים מחר בבוקר.	aˈnaχnu holˈχim laˈjam maˈχaʁ baˈbokeʁ
+היא לא יודעת איפה הבית שלו.	hi lo joˈdaʔat ˈejfo haˈbajit ʃeˈlo
+תודה רבה על העזרה.	toˈda ʁaˈba al haezˈʁa
+הוא עובד בתל אביב כבר שנתיים.	hu oˈved betel aˈviv kvaʁ ʃnaˈtajim
+הילדים משחקים בחוץ.	hajelaˈdim mesaχaˈkim baˈχuts
+אני צריך לדבר איתך.	aˈni tsaˈʁiχ ledaˈbeʁ iˈtχa
+יש לי שלושה ספרים חדשים.	jeʃ li ʃloˈʃa sfaˈʁim χadaˈʃim
+המכונית שלה חדשה מאוד.	hamχoˈnit ʃeˈla χadaˈʃa meˈod|hameχoˈnit ʃeˈla χadaˈʃa meˈod
+אתמול ראיתי סרט טוב.	etˈmol ʁaˈʔiti ˈseʁet tov
+למה אתה לא בא איתנו?	ˈlama aˈta lo ba iˈtanu
+הפגישה מתחילה בשעה 10:30.	hapgiˈʃa matχiˈla beʃaˈʔa ˈeseʁ uʃloˈʃim|hapegiˈʃa matχiˈla beʃaˈʔa ˈeseʁ uʃloˈʃim
+הכרטיס עולה 50 שקלים.	hakaʁˈtis oˈle χamiˈʃim ʃkaˈlim|hakaʁˈtis oˈle χamiˈʃim ʃekaˈlim
+נולדתי ב-15 במרץ 1990.	nolˈadti beχamiˈʃa aˈsaʁ beˈmeʁts ˈelef tʃa meˈʔot ˈtiʃʔim|noˈladeti beχamiˈʃa aˈsaʁ beˈmeʁts ˈelef tʃa meˈʔot ˈtiʃʔim
+המים בים חמים בקיץ.	haˈmajim baˈjam χaˈmim baˈkajits
+אני גר בדירה קטנה בעיר.	aˈni gaʁ bediˈʁa ktaˈna baˈʔiʁ|aˈni gaʁ bediˈʁa ketaˈna baˈʔiʁ
+החתול ישן על הספה.	haχaˈtul jaˈʃen al hasaˈpa|heχaˈtul jaˈʃen al hasaˈpa
+כמה זה עולה?	ˈkama ze oˈle
+בוא נלך הביתה.	bo neˈleχ haˈbajta
+12	ʃˈtejm esˈʁe|ʃtem esˈʁe
+21	esˈʁim veaˈχat
+2024	alˈpajim esˈʁim veˈaʁba
+3.5	ʃaˈloʃ nekuˈda ˈχameʃ

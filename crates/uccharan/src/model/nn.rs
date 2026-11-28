@@ -267,3 +267,62 @@ impl BiGru {
         out
     }
 }
+
+/// One direction of an LSTM in the Keras layout: kernel `in × 4h`,
+/// recurrent kernel `h × 4h`, bias `4h`, gates in the order i, f, c, o.
+#[derive(Clone, Debug)]
+pub(crate) struct Lstm {
+    w: Linear,
+    u: Vec<f32>,
+    h: usize,
+}
+
+impl Lstm {
+    pub(crate) fn load(p: &ModelPack, prefix: &str, inp: usize, h: usize) -> Result<Lstm, String> {
+        Ok(Lstm {
+            w: Linear::load(
+                p,
+                &format!("{prefix}.W"),
+                Some(&format!("{prefix}.b")),
+                [inp, 4 * h],
+            )?,
+            u: p.tensor(&format!("{prefix}.U"), &[h, 4 * h])?.data.clone(),
+            h,
+        })
+    }
+
+    /// Run over `t` steps (backwards with `reverse`) and add the hidden
+    /// states to `out` (`t × h`).
+    pub(crate) fn run(&self, x: &[f32], t: usize, reverse: bool, out: &mut [f32]) {
+        let h = self.h;
+        let gx = self.w.apply(x, t);
+        let mut hs = vec![0.0f32; h];
+        let mut cs = vec![0.0f32; h];
+        let mut g = vec![0.0f32; 4 * h];
+        for s in 0..t {
+            let step = if reverse { t - 1 - s } else { s };
+            g.copy_from_slice(&gx[step * 4 * h..(step + 1) * 4 * h]);
+            for (k, &hk) in hs.iter().enumerate() {
+                if hk == 0.0 {
+                    continue;
+                }
+                let row = &self.u[k * 4 * h..(k + 1) * 4 * h];
+                for (a, &b) in g.iter_mut().zip(row) {
+                    *a += hk * b;
+                }
+            }
+            for k in 0..h {
+                let i = sigmoid(g[k]);
+                let f = sigmoid(g[h + k]);
+                let c = g[2 * h + k].tanh();
+                let o = sigmoid(g[3 * h + k]);
+                cs[k] = f * cs[k] + i * c;
+                hs[k] = o * cs[k].tanh();
+            }
+            out[step * h..(step + 1) * h]
+                .iter_mut()
+                .zip(&hs)
+                .for_each(|(o, v)| *o += v);
+        }
+    }
+}
