@@ -988,6 +988,35 @@ fn welsh_forms() {
     }
 }
 
+/// Luxembourgish: numbers as one word with the n-rule inside them, the
+/// decimal comma, ordinals with a full stop, clock times.
+#[test]
+fn luxembourgish_forms() {
+    for (t, want) in [
+        ("21", "eenanzwanzeg"),
+        ("45", "fënnefavéierzeg"),
+        ("52", "zweeafofzeg"),
+        ("88", "aachtanachtzeg"),
+        ("101", "honnerteent"),
+        ("2024", "zweedausendvéieranzwanzeg"),
+        ("50%", "fofzeg Prozent"),
+        ("10:30", "zéng Auer drësseg"),
+    ] {
+        let n = norm(t, Lang::Lb);
+        check(t, &n);
+        assert_eq!(n.text, want, "{t}");
+    }
+    let o = NormOptions {
+        mode: Mode::Improved,
+        ..NormOptions::default()
+    };
+    for (t, want) in [("3,5", "dräi Komma fënnef"), ("5 €", "fënnef Euro")] {
+        let n = normalize(p(), t, Lang::Lb, &o);
+        check(t, &n);
+        assert_eq!(n.text, want, "{t}");
+    }
+}
+
 /// Numbers written in groups of three digits, decimals, percentages and
 /// currency signs, as the phonemiser reads them in each mode.
 #[test]
@@ -1155,6 +1184,7 @@ fn latin_numbers_round_trip() {
         (Lang::Ka, 5.0),
         (Lang::Kk, 10.0),
         (Lang::Cy, 14.0),
+        (Lang::Lb, 13.0),
     ];
     for &(l, bound) in bounds {
         for mode in [Mode::Compatible, Mode::Improved] {

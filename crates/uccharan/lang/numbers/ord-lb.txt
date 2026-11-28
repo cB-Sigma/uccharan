@@ -1,0 +1,92 @@
+# Ordinal number words of 'lb': rule sets from Unicode CLDR
+# common/rbnf/lb.xml (Unicode License v3, see NOTICE), written out by
+# tools/cldr_ordinals.py, with CLDR's soft hyphens (word-break hints in
+# honnert and dausend) left out.
+%spellout-cardinal-feminine:
+0: null;
+1: eng;
+2: zwou;
+3: =%spellout-cardinal-masculine=;
+100: honnert[>>];
+200: <%spellout-cardinal-masculine<honnert[>>];
+1000: dausend[>>];
+2000: <%spellout-cardinal-masculine<dausend[>>];
+1000000: <%spellout-cardinal-feminine< $(cardinal,one{Millioun}other{Milliounen})$[ >>];
+1000000000: <%spellout-cardinal-feminine< $(cardinal,one{Milliard}other{Milliarden})$[ >>];
+1000000000000: <%spellout-cardinal-feminine< $(cardinal,one{Billioun}other{Billiounen})$[ >>];
+1000000000000000: <%spellout-cardinal-feminine< $(cardinal,one{Billiard}other{Billiarden})$[ >>];
+%spellout-cardinal-masculine:
+0: null;
+1: eent;
+2: zwee;
+3: dräi;
+4: véier;
+5: fënnef;
+6: sechs;
+7: siwen;
+8: aacht;
+9: néng;
+10: zéng;
+11: eelef;
+12: zwielef;
+13: dräizéng;
+14: véierzéng;
+15: fofzéng;
+16: siechzéng;
+17: siwwenzéng;
+18: uechtzéng;
+19: nonzéng;
+20: [>%spellout-cardinal-neuter>an]zwanzeg;
+30: [>%spellout-cardinal-neuter>an]drësseg;
+40: [>%spellout-cardinal-neuter>an]véierzeg;
+50: [>%spellout-cardinal-neuter>an]fofzeg;
+60: [>%spellout-cardinal-neuter>an]siechzeg;
+70: [>%spellout-cardinal-neuter>an]siwwenzeg;
+80: [>%spellout-cardinal-neuter>an]achtzeg;
+90: [>%spellout-cardinal-neuter>an]nonzeg;
+100: honnert[>>];
+200: <%spellout-cardinal-masculine<honnert[>>];
+1000: dausend[>>];
+2000: <%spellout-cardinal-masculine<dausend[>>];
+1000000: <%spellout-cardinal-feminine< $(cardinal,one{Millioun}other{Milliounen})$[ >>];
+1000000000: <%spellout-cardinal-feminine< $(cardinal,one{Milliard}other{Milliarden})$[ >>];
+1000000000000: <%spellout-cardinal-feminine< $(cardinal,one{Billioun}other{Billiounen})$[ >>];
+1000000000000000: <%spellout-cardinal-feminine< $(cardinal,one{Billiard}other{Billiarden})$[ >>];
+%spellout-cardinal-neuter:
+0: null;
+1: een;
+2: =%spellout-cardinal-masculine=;
+100: honnert[>>];
+200: <%spellout-cardinal-masculine<honnert[>>];
+1000: dausend[>>];
+2000: <%spellout-cardinal-masculine<dausend[>>];
+1000000: <%spellout-cardinal-feminine< $(cardinal,one{Millioun}other{Milliounen})$[ >>];
+1000000000: <%spellout-cardinal-feminine< $(cardinal,one{Milliard}other{Milliarden})$[ >>];
+1000000000000: <%spellout-cardinal-feminine< $(cardinal,one{Billioun}other{Billiounen})$[ >>];
+1000000000000000: <%spellout-cardinal-feminine< $(cardinal,one{Billiard}other{Billiarden})$[ >>];
+%spellout-ordinal-masculine:
+0: nullten;
+1: éischten;
+2: zweeten;
+3: drëtten;
+4: véierten;
+5: fënneften;
+6: sechsten;
+7: siwenten;
+8: aachten;
+9: =%spellout-cardinal-neuter=ten;
+20: =%spellout-cardinal-neuter=sten;
+100: honnert>%%ord-t-masc>;
+200: <%spellout-cardinal-masculine<honnert>%%ord-t-masc>;
+1000: dausend>%%ord-t-masc>;
+2000: <%spellout-cardinal-masculine<dausend>%%ord-t-masc>;
+1000000: <%spellout-cardinal-feminine< $(cardinal,one{Millioun}other{Milliounen})$>%%ord-M-masc>;
+1000000000: <%spellout-cardinal-feminine< $(cardinal,one{Milliard}other{Milliarden})$>%%ord-M-masc>;
+1000000000000: <%spellout-cardinal-feminine< $(cardinal,one{Billioun}other{Billiounen})$>%%ord-M-masc>;
+1000000000000000: <%spellout-cardinal-feminine< $(cardinal,one{Billiard}other{Billiarden})$>%%ord-M-masc>;
+%%ord-M-masc:
+0: ten;
+1: ' =%spellout-ordinal-masculine=;
+%%ord-t-masc:
+0: en;
+1: =%spellout-ordinal-masculine=;

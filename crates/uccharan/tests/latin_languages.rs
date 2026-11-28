@@ -766,6 +766,39 @@ fn welsh() {
     }
 }
 
+#[test]
+fn luxembourgish() {
+    // The reference voice's notation and penultimate stress; the
+    // diphthongs, ch after back and front vowels, final devoicing.
+    check(
+        Lang::Lb,
+        &[
+            ("Haus", "hˈæːʊs"),
+            ("Zäit", "ʦˈæːɪt"),
+            ("Buch", "bˈuX"),
+            ("Kand", "kˈɑnt"),
+            ("Nuecht", "nˈuəɕt"),
+            ("kënnen", "kˈənən"),
+            ("Telefon", "təlˈəfon"),
+        ],
+    );
+    let p = Phonemizer::new();
+    let mut o = Options::new(Lang::Lb);
+    o.mode = uccharan::Mode::Improved;
+    for (text, want) in [
+        ("Telefon", "tˈələfon"),
+        ("Buch", "bˈuχ"),
+        ("Bréif", "bʁˈəɪf"),
+        ("Informatioun", "ˌinfoʁmaːsjˈəʊn"),
+    ] {
+        assert_eq!(
+            uccharan::profile::nfd(&p.phonemize(text, &o)),
+            uccharan::profile::nfd(want),
+            "{text}"
+        );
+    }
+}
+
 /// Roman numerals and short capitals follow each voice in compatible mode:
 /// cardinals (Spanish, Portuguese, Czech), "römisch" and "romain" (German,
 /// French), ordinals (Italian, Danish), or letters (Swedish, Dutch, Finnish

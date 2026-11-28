@@ -1,0 +1,377 @@
+# Luxembourgish (Lëtzebuergesch). espeak-ng voice "lb". Written for
+# uccharan from descriptions of the language, not from any other
+# phonemiser's rules: Gilles and Trouvain, "Luxembourgish" (Journal of the
+# International Phonetic Association 43(1), 2013); Schanen and Zimmer,
+# "Lëtzebuergesch Grammaire" (2012) and the official spelling rules
+# (Conseil permanent de la langue luxembourgeoise, 2019); the Wikipedia
+# pages "Luxembourgish phonology", "Luxembourgish orthography" and
+# "Help:IPA/Luxembourgish". Number words: Unicode CLDR common/rbnf/lb.xml.
+#
+# The spelling marks length: a long vowel is written double (aa ee ii oo
+# uu) or before one consonant and a vowel; ä æ, é e, ë and an unstressed
+# e ə; the diphthongs ie iə, ue uə, éi ɜɪ, ei ɑɪ, ai aɪ, äi æːɪ, au æːʊ,
+# ou əʊ, eu ɔɪ. ch is ɕ after front vowels and consonants and χ after
+# back vowels, sch ʃ, z and tz ts, w v, v f, ng ŋ; final b d g are p t
+# and ɕ or χ. The n-rule (the Eifel rule) is written: a final n is dropped
+# before a consonant other than d t z n h (de Mann, den Hond); improved
+# mode applies it across words where the text keeps the n.
+#
+# Compatible mode follows the reference voice: its notation (ʦ, X for χ,
+# g at the start of a word, ʒ for g before e and i, ʀ and ʁ for r, ɳ for
+# ŋ), stress on the penultimate vowel, and the number words said in full
+# (the voice drops parts of most numbers; uccharan does not). Improved
+# mode stresses the first syllable of native words and the last of French
+# loanwords (-éit, -tioun, -ioun, -ment, -ant, -é), as Luxembourgish does.
+# French loanwords keep their nasal vowels in both modes (Restaurant,
+# Chance).
+
+[meta]
+tag = lb
+vowels = a ɑ æ e ɛ ə i o ɔ u ɜ ɐ ɑ̃ ɔ̃ ɛ̃ œ y ø
+unstressable = ɐ
+stress = penult
+improved-stress = initial
+secondary = alternate
+letter-names = yes
+spell-vowels = aäeéëiouyöüâêîôûàèìòù
+# Compatible mode: the table of [numbers], as the reference voice says
+# them (eent honnert, eent dausend); improved and normalise-only mode:
+# lang/numbers/lb.txt.
+number-rules = yes
+
+[classes]
+V = a ä e é ë i o u y ö ü â ê î ô û à è ì ò ù
+BV = a o u
+FV = ä e é ë i ö ü
+C = b c d f g h j k l m n p q r s t v w x z
+# Phonemes.
+PV = a ɑ æ e ɛ ə i o ɔ u ɜ ɐ
+# Final consonants after which a vowel is long (Dag, dat, of).
+LF = b d g r t s f k p ʦ
+
+[pre]
+\# -> 0
+# The dot of a lower-cased Turkish İ.
+̇ -> 0
+# French loanwords: nasal vowels at the end of a word or before a
+# consonant other than n and a vowel.
+ant -> ɑ̃ː / _ #
+ance -> ɑ̃ːs / _ #
+ence -> ɑ̃ːs / _ #
+# Diphthongs and long vowels; ie and ue are long monophthongs before r
+# (Kierch, Lëtzebuerg), ou before er absorbs the e (Ouer).
+oi -> oj
+oe -> oːᵊ
+ier -> iːʁ / _ {C} | _ #
+uer -> uːʁ / _ {C} | _ #
+ouer -> əʊʁ
+éier -> ɜɪʁ / _ #
+äi -> æːɪ
+éi -> ɜɪ
+ei -> ɑɪ
+ai -> aɪ
+au -> æːʊ
+ou -> əʊ
+eu -> oɪ
+äu -> oɪ
+ie -> iᵊ
+ue -> uᵊ
+aa -> aː
+ee -> eː
+ii -> iː
+oo -> oː
+uu -> uː
+# Consonants.
+schw -> ʃw
+zw -> ʦw
+ww -> v
+ver -> fʁ / # _
+är -> ɛːʀ / _ {V}
+är -> ɛːʁ
+eng -> æɳ / # _ | # {C} _ | # {C} {C} _
+eng -> eɳ
+sch -> ʃ
+tsch -> tʃ
+chs -> ks
+ch -> X / {BV} _
+ch -> ɕ
+ng -> ɳ
+nk -> ɳk
+tz -> ʦ
+z -> ʦ
+qu -> kv
+ph -> f
+th -> t
+ck -> k
+ss -> s
+nn -> n
+ll -> l
+mm -> m
+tt -> t
+ff -> f
+pp -> p
+rr -> r
+kk -> k
+s -> z / {V} _ {V}
+c -> s / _ e | _ i | _ é
+w -> v
+v -> f
+j -> j
+x -> ks
+# Final devoicing.
+b -> p / _ #
+d -> t / _ #
+g -> X / {BV} _ # | {BV} _ s #
+g -> ɕ / _ #
+g -> g / # _ | # d ' _ | # d ’ _
+g -> ʑ / {FV} _ | é _ | i _
+g -> ʒ / _ e | _ é
+g -> g
+# r: ʀ before a vowel, ʁ elsewhere; the ending -er is ʁ.
+er -> ʁ / {C} _ # | {C} _ s # | {C} _ {C}
+r -> ʁ / o e _ | i _ | i e _ | u e _
+r -> ʀ / _ {V} | a _ | e _ | o _ | u _
+r -> ʁ
+# s before p and t at the start of a word is ʃ.
+s -> ʃ / # _ p | # _ t
+s -> z / # _ {V} | # d ' _ {V} | # d ’ _ {V}
+# Vowels: long before one consonant and a vowel, short elsewhere.
+a -> aː / _ {C} {V} | _ {LF} # | _ # | _ ch {V} | _ sch {V}
+a -> ɑ
+ä -> æ
+é -> e
+ë -> ə
+e -> æ / _ l {C} | _ ll | _ tz
+e -> ə
+i -> iː / _ r # | _ #
+i -> i
+o -> oː / _ {C} {V} | _ {LF} # | _ # | _ ch {V} | _ sch {V}
+o -> o
+u -> uː / _ {C} {V} | _ {LF} # | _ # | _ ch {V} | _ sch {V}
+u -> u
+y -> i
+ö -> ø
+ü -> y
+â -> aː
+ê -> eː
+î -> iː
+ô -> oː
+û -> uː
+à -> a
+è -> ɛ
+ì -> i
+ò -> o
+ù -> u
+c -> k
+' -> 0
+’ -> 0
+
+# Improved mode: French loanwords stress their last syllable (Universitéit,
+# Informatioun, Restaurant).
+[pre.improved]
+ɜɪt -> ˈɜɪt / _ #
+tiəʊn -> sjˈəʊn / _ #
+ɑ̃ː -> ˈɑ̃ː / _ #
+ɑ̃ːs -> ˈɑ̃ːs / _ #
+mɛnt -> mˈɛnt / _ #
+
+[post]
+ᵊ -> ə
+
+
+[post.improved]
+# éi is əɪ in Gilles and Trouvain (2013); the reference voice writes ɜɪ.
+ɜɪ -> əɪ
+ʦw -> tsv
+ʦ -> ts
+X -> χ
+g -> ɡ
+ʒ -> ɡ / # _
+ɳ -> ŋ
+ʀ -> ʁ
+
+[numbers]
+# Compatible mode's number words (the reference voice's: eent honnert,
+# eent dausend), from Unicode CLDR common/rbnf/lb.xml, with the n-rule
+# inside them as lang/numbers/lb.txt has it for the written forms: the n of an stays before z, d, a vowel and n
+# (eenanzwanzeg, eenandrësseg, eenanachtzeg, eenannonzeg) and is dropped
+# before other consonants (eenavéierzeg, zweeafofzeg, dräiasechzeg); CLDR
+# writes an everywhere. The reference voice drops parts of most numbers;
+# both modes say them in full.
+0 null
+1 eent
+2 zwee#
+3 dräi
+4 véier
+5 fënnef
+6 sechs
+7 siwen
+8 aacht
+9 néng
+10 zéng
+11 eelef
+12 zwielef
+13 dräizéng
+14 véierzéng
+15 fofzéng
+16 siechzéng
+17 siwwenzéng
+18 uechtzéng
+19 nonzéng
+20 zwanzeg
+21 eenan+zwanzeg
+22 zweean+zwanzeg
+23 dräian+zwanzeg
+24 véieran+zwanzeg
+25 fënnefan+zwanzeg
+26 sechsan+zwanzeg
+27 siwenan+zwanzeg
+28 aachtan+zwanzeg
+29 néngan+zwanzeg
+30 drësseg
+31 eenan+drësseg
+32 zweean+drësseg
+33 dräian+drësseg
+34 véieran+drësseg
+35 fënnefan+drësseg
+36 sechsan+drësseg
+37 siwenan+drësseg
+38 aachtan+drësseg
+39 néngan+drësseg
+40 véierzeg
+41 eena+véierzeg
+42 zweea+véierzeg
+43 dräia+véierzeg
+44 véiera+véierzeg
+45 fënnefa+véierzeg
+46 sechsa+véierzeg
+47 siwena+véierzeg
+48 aachta+véierzeg
+49 nénga+véierzeg
+50 fofzeg
+51 eena+fofzeg
+52 zweea+fofzeg
+53 dräia+fofzeg
+54 véiera+fofzeg
+55 fënnefa+fofzeg
+56 sechsa+fofzeg
+57 siwena+fofzeg
+58 aachta+fofzeg
+59 nénga+fofzeg
+60 sechzeg
+61 eena+sechzeg
+62 zweea+sechzeg
+63 dräia+sechzeg
+64 véiera+sechzeg
+65 fënnefa+sechzeg
+66 sechsa+sechzeg
+67 siwena+sechzeg
+68 aachta+sechzeg
+69 nénga+sechzeg
+70 siwwenzeg
+71 eena+siwwenzeg
+72 zweea+siwwenzeg
+73 dräia+siwwenzeg
+74 véiera+siwwenzeg
+75 fënnefa+siwwenzeg
+76 sechsa+siwwenzeg
+77 siwena+siwwenzeg
+78 aachta+siwwenzeg
+79 nénga+siwwenzeg
+80 achtzeg
+81 eenan+achtzeg
+82 zweean+achtzeg
+83 dräian+achtzeg
+84 véieran+achtzeg
+85 fënnefan+achtzeg
+86 sechsan+achtzeg
+87 siwenan+achtzeg
+88 aachtan+achtzeg
+89 néngan+achtzeg
+90 nonzeg
+91 eenan+nonzeg
+92 zweean+nonzeg
+93 dräian+nonzeg
+94 véieran+nonzeg
+95 fënnefan+nonzeg
+96 sechsan+nonzeg
+97 siwenan+nonzeg
+98 aachtan+nonzeg
+99 néngan+nonzeg
+200 zwee+honnert
+300 dräi+honnert
+400 véier+honnert
+500 fënnef+honnert
+600 sechs+honnert
+700 siwen+honnert
+800 aacht+honnert
+900 néng+honnert
+100 eent+honnert
+1000000 eng# Millioun
+1000000+ eng# Millioun
+scale100 honnert
+scale1000 dausend
+scale1000000 Milliounen
+scale1000000000 Milliarden
+glue-hundred yes
+point punkt#
+point-improved Komma
+decimal comma-natural
+group space-improved
+percent percent#
+minus-compat no
+minus minus
+# Ordinals with a full stop (improved and normalise-only mode): 3.
+# drëtten, in the masculine form (lang/numbers/ord-lb.txt).
+ordinal-dot spellout-ordinal-masculine
+currency € Euro
+currency $ Dollar
+currency £ Pond
+cents-word € Cent Cent
+cents-word $ Cent Cent
+# Clock times (improved and normalise-only mode): 10:30 zéng Auer drësseg.
+time colon
+time-hour Auer Auer
+time-hour-always yes
+
+[numbers.written]
+*+
+
+[dates]
+# Dates written with digits (improved and normalise-only mode): 01.03.2024
+# éischten Mäerz zweedausendvéieranzwanzeg. Month names: Unicode CLDR
+# common/main/lb.xml (format, wide).
+day ordinal spellout-ordinal-masculine
+month1 Januar
+month2 Februar
+month3 Mäerz
+month4 Abrëll
+month5 Mee
+month6 Juni
+month7 Juli
+month8 August
+month9 September
+month10 Oktober
+month11 November
+month12 Dezember
+
+[abbreviations]
+asw. an sou weider
+z.B. zum Beispill
+km Kilometer
+kg Kilo
+
+[words]
+# Words the reference voice reads apart from the rules.
+mat mˈɑt | mˈɑt
+a ˈɑ | ˈɑ
+zwee# ʦvˈeː | tsvˈeː
+dausend dˈɑʊzənd | dˈæːʊzənt
++honnert hˌonɐt | hˈonɐt
+et ˈeːt | ˈət
+ech ˈeɕ | ˈəɕ
+vu vˈu | fˈu
+# The reference voice's readings of number words read from digits.
+punkt# pˈunkt | kˈomɑ
+percent# pəsˈɛnt | pʀoʦˈɛnt
+eng# ˈæɳ | ˈæŋ

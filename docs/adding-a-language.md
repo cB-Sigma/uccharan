@@ -122,6 +122,8 @@ tag = cs
 vowels = a e i o u ɪ ʊ      ; the phonemes that count as syllables for the stress rule
 unstressable = ə            ; vowels that never take stress
 stress = initial            ; initial | penult (default) | antepenult | final | spanish
+improved-stress = initial   ; improved mode's stress rule, where it is not the voice's
+                            ; (Luxembourgish)
 secondary = auto            ; alternate | auto (every other free syllable) | none
 stress-options = final-no-secondary   ; also: initial-secondary, two-syllable-secondary,
                             ; final-vowel-unstressed, final-long, schwa-final (penult

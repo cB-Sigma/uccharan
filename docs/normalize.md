@@ -230,6 +230,12 @@ Number spans carry `value` (the digits read).
   point *pwynt*; *y cant*; the pound (*£1* un bunt, *£2* dwy bunt, *£3* tair punt, *£5* pum punt)
   with *ceiniog*, € and $; clock times (*10:00* deg o'r gloch, *10:30* deg tri deg); dates
   (*01/03/2024* un Mawrth dwy fil dau ddeg pedwar); *e.e.*, *h.y.*, *ayyb.* and units.
+- **Luxembourgish** (lb): numbers from Unicode CLDR as one word below a million, with the n-rule
+  (Eifel rule) inside them (*21* eenanzwanzeg, *45* fënnefavéierzeg, *52* zweeafofzeg, *88*
+  aachtanachtzeg, *101* honnerteent, *2024* zweedausendvéieranzwanzeg); the decimal comma (*3,5*
+  dräi Komma fënnef) and thousands grouped by spaces in improved mode; *Prozent*; ordinals with a
+  full stop (*3. Mee* drëtten Mee); €, $, £ with *Cent*; clock times (*10:30* zéng Auer drësseg);
+  dates (*01.03.2024* éischten Mäerz zweedausendvéieranzwanzeg); *asw.*, *z.B.* and units.
 - **Malay** (ms): as Indonesian with Malaysian conventions: the full stop is the decimal sign
   and the comma groups thousands (*2,400* dua ribu empat ratus, *3.5* tiga perpuluhan lima),
   *lapan*, *kosong*, *bilion*, `%` *peratus*, `RM` or `MYR` before an amount said as *ringgit*

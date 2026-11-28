@@ -986,6 +986,42 @@ machine, Intel Xeon 2.1 GHz, load about 2;
 against espeak-ng's 14.6 µs, throughput **1.4×** (2.6× with the batch call; Spanish 2.1× in the same
 run).
 
+### Luxembourgish (compatible and improved mode)
+
+Sentences: FLORES-200 (`ltz_Latn`; dev for tuning, devtest held out; Tatoeba has 1,041 sentences).
+Reference: espeak-ng **1.52.0**, voice `lb`, through its library API (`espeakng-loader` wheel
+0.2.4), the voice of the Piper voice `lb_LU-marylux-medium`; every symbol uccharan writes for the
+held-out sentences is in its phoneme map. Gold sets `tools/eval/gold/improved/lb_{dev,test}.tsv`
+(30 words each) and `tools/eval/gold/norm/lb.tsv` (12 dev, 12 held-out). The held-out sentences
+were scored once, and once more after the dot of a lower-cased Turkish İ found in the Piper
+symbol check was dropped (no change).
+
+| set | PER | without stress | without digits | identical sentences |
+|---|---|---|---|---|
+| dev (997 sentences) | 15.58 % | 15.76 % | 14.15 % | 0.1 % |
+| held-out (1,012 sentences) | **15.68 %** | 15.93 % | 14.40 % | 0.0 % |
+
+This is far from the other European languages. Two causes: the reference voice drops parts of
+most numbers (13-19 as the unit, 21-99 as the unit, 40-90 nothing), which uccharan does not copy;
+and its readings of e (eː or ə), r (ʀ or ʁ), vowel length and secondary stress follow no rule the
+descriptions of the language give and that the development set showed (attempts to state one made
+the dev PER worse: e long when stressed 18.4 %, e long before a consonant and a vowel 16.1 %).
+
+| gold set | reference | compatible | improved |
+|---|---|---|---|
+| words, dev (30) | 66.7 % | 63.3 % | 96.7 % |
+| words, test (30) | 56.7 % | 53.3 % | **93.3 %** |
+| normalise-only rows, dev (12) | | | 12 / 12 |
+| normalise-only rows, held-out (12) | | | **11 / 12** |
+
+The held-out normaliser row that fails is the ordinal of a date in the masculine (*véieranzwanzegsten
+Dezember*), where the gold row has the form before a month (*-ste*).
+
+Speed (`tools/bench/compare.py --langs lb,es --rounds 3 --threads 1`, a shared 4-vCPU Linux machine,
+Intel Xeon 2.1 GHz, load about 1; [`compare_lb.json`](../tools/bench/results/compare_lb.json)): 31.6
+µs per sentence at the median against espeak-ng's 58.2 µs, throughput **1.8×** (Spanish 1.9× in the
+same run).
+
 ### Mandarin (compatible and improved mode)
 
 Sentences: Tatoeba (`cmn`, simplified and traditional; 1,000 dev, 2,000 held-out, split by a hash

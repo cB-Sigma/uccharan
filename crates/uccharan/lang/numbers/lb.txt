@@ -1,0 +1,78 @@
+# Number words of 'lb' (improved and normalise-only mode): written for
+# uccharan after the rule sets of Unicode CLDR common/rbnf/lb.xml (Unicode
+# License v3, see NOTICE), as one word below a million, with the n-rule
+# (Eifel rule) inside the numbers: the n of an stays before z, d, a vowel
+# and n and is dropped before other consonants (eenavéierzeg, zweeafofzeg;
+# Schanen and Zimmer, Lëtzebuergesch Grammaire, 2012). CLDR writes an
+# everywhere.
+point: Komma
+minus: minus
+percent: Prozent
+%spellout-numbering:
+0: =%spellout-cardinal=;
+%spellout-cardinal:
+0: null;
+1: eent;
+2: zwee;
+3: dräi;
+4: véier;
+5: fënnef;
+6: sechs;
+7: siwen;
+8: aacht;
+9: néng;
+10: zéng;
+11: eelef;
+12: zwielef;
+13: dräizéng;
+14: véierzéng;
+15: fofzéng;
+16: siechzéng;
+17: siwwenzéng;
+18: uechtzéng;
+19: nonzéng;
+20: [>%%n>]zwanzeg;
+30: [>%%n>]drësseg;
+40: [>%%a>]véierzeg;
+50: [>%%a>]fofzeg;
+60: [>%%a>]sechzeg;
+70: [>%%a>]siwwenzeg;
+80: [>%%n>]achtzeg;
+90: [>%%n>]nonzeg;
+100: honnert[>>];
+200: <%%count<honnert[>>];
+1000: dausend[>>];
+2000: <%%count<dausend[>>];
+1000000: eng Millioun[ >>];
+2000000: <%%fem< Milliounen[ >>];
+1000000000: eng Milliard[ >>];
+2000000000: <%%fem< Milliarden[ >>];
+%%count:
+0: =%spellout-cardinal=;
+1: een;
+2: =%spellout-cardinal=;
+%%fem:
+0: =%spellout-cardinal=;
+1: eng;
+2: zwou;
+3: =%spellout-cardinal=;
+%%n:
+1: eenan;
+2: zweean;
+3: dräian;
+4: véieran;
+5: fënnefan;
+6: sechsan;
+7: siwenan;
+8: aachtan;
+9: néngan;
+%%a:
+1: eena;
+2: zweea;
+3: dräia;
+4: véiera;
+5: fënnefa;
+6: sechsa;
+7: siwena;
+8: aachta;
+9: nénga;

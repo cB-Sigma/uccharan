@@ -81,6 +81,7 @@ pub fn ordinal_rules_for(tag: &str) -> Option<&'static str> {
         "cy" => include_str!("../lang/numbers/ord-cy.txt"),
         "ka" => include_str!("../lang/numbers/ord-ka.txt"),
         "kk" => include_str!("../lang/numbers/ord-kk.txt"),
+        "lb" => include_str!("../lang/numbers/ord-lb.txt"),
         "tr" => include_str!("../lang/numbers/ord-tr.txt"),
         _ => return None,
     })
@@ -118,6 +119,7 @@ pub fn rules_for(tag: &str) -> Option<&'static str> {
         "ur" => include_str!("../lang/numbers/ur.txt"),
         "vi" => include_str!("../lang/numbers/vi.txt"),
         "cy" => include_str!("../lang/numbers/cy.txt"),
+        "lb" => include_str!("../lang/numbers/lb.txt"),
         "lv" => include_str!("../lang/numbers/lv.txt"),
         "lt" => include_str!("../lang/numbers/lt.txt"),
         "et" => include_str!("../lang/numbers/et.txt"),

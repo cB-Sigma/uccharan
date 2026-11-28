@@ -1,0 +1,248 @@
+{
+ "language": "lb",
+ "reference": "espeak-ng 1.52.0 voice lb (library API)",
+ "set": "heldout",
+ "sentence_level": {
+  "sentences": 1012,
+  "reference_symbols": 168065,
+  "per": 0.1567726772379734,
+  "per_without_stress": 0.15934130944675284,
+  "exact_sentence": 0.0,
+  "exact_sentence_without_stress": 0.0,
+  "piper_shape_per": 0.16353846604044128,
+  "piper_shape_exact_sentence": 0.0,
+  "word_count_mismatch_sentences": 204,
+  "errors_by_class": {
+   "consonant": {
+    "count": 7219,
+    "share": 0.2739866403522089,
+    "per_contribution": 0.04295361913545354
+   },
+   "vowel": {
+    "count": 6797,
+    "share": 0.2579702444208289,
+    "per_contribution": 0.04044268586558772
+   },
+   "other": {
+    "count": 5966,
+    "share": 0.2264308486412631,
+    "per_contribution": 0.03549817035075715
+   },
+   "stress": {
+    "count": 3646,
+    "share": 0.13837862456353422,
+    "per_contribution": 0.02169398744533365
+   },
+   "length": {
+    "count": 2506,
+    "share": 0.0951115834218916,
+    "per_contribution": 0.014910897569392794
+   },
+   "word-boundary": {
+    "count": 176,
+    "share": 0.006679823895551844,
+    "per_contribution": 0.0010472138755838515
+   },
+   "diacritic": {
+    "count": 38,
+    "share": 0.001442234704721421,
+    "per_contribution": 0.0002261029958646952
+   }
+  },
+  "top_confusions": [
+   {
+    "edit": "e→∅",
+    "count": 2611
+   },
+   {
+    "edit": "ː→ə",
+    "count": 2081
+   },
+   {
+    "edit": "ː→∅",
+    "count": 1699
+   },
+   {
+    "edit": "z→s",
+    "count": 1162
+   },
+   {
+    "edit": "ʀ→ʁ",
+    "count": 1101
+   },
+   {
+    "edit": "∅→ˈ",
+    "count": 854
+   },
+   {
+    "edit": "∅→ː",
+    "count": 807
+   },
+   {
+    "edit": "∅→ə",
+    "count": 772
+   },
+   {
+    "edit": "ˈ→∅",
+    "count": 759
+   },
+   {
+    "edit": "ɑ→ː",
+    "count": 737
+   },
+   {
+    "edit": "æ→ə",
+    "count": 627
+   },
+   {
+    "edit": "∅→a",
+    "count": 516
+   },
+   {
+    "edit": "ˌ→∅",
+    "count": 472
+   },
+   {
+    "edit": "ɐ→ʁ",
+    "count": 323
+   },
+   {
+    "edit": "∅→ˌ",
+    "count": 307
+   },
+   {
+    "edit": "t→d",
+    "count": 299
+   },
+   {
+    "edit": "e→ə",
+    "count": 285
+   },
+   {
+    "edit": "g→ʑ",
+    "count": 268
+   },
+   {
+    "edit": "v→f",
+    "count": 261
+   },
+   {
+    "edit": "ː→ɑ",
+    "count": 256
+   },
+   {
+    "edit": "g→ʒ",
+    "count": 249
+   },
+   {
+    "edit": "a→∅",
+    "count": 222
+   },
+   {
+    "edit": "∅→æ",
+    "count": 214
+   },
+   {
+    "edit": "e→æ",
+    "count": 201
+   },
+   {
+    "edit": "v→∅",
+    "count": 194
+   }
+  ],
+  "word_error_by_class": {
+   "lexicon": {
+    "words": 16954,
+    "wrong": 5932,
+    "rate": 0.3498879320514333
+   }
+  },
+  "by_subset": {
+   "with-digits": {
+    "sentences": 201,
+    "per": 0.19982827257825306,
+    "exact_sentence": 0.0
+   },
+   "no-digits": {
+    "sentences": 811,
+    "per": 0.1440076524314984,
+    "exact_sentence": 0.0
+   }
+  },
+  "examples_of_disagreement": [
+   {
+    "id": "flores-devtest-631",
+    "text": "D'Vatikanstad zielt zirka 800 Awunner. Et ass dat klengst onofhängegt Land vun der Welt an dat Land mat der nidderegster Bevëlkerung.",
+    "reference": "dvˌaːtiːkˈɑnztaːd ʦˈiəlt ʦˈiʀkaː aːXthˈonɐt ˈɑvunʁ ˈeːt ˈɑs dˈaːt klˈeːɳzt ˌoːnofhˈeɳeːgt lˈɑnt fˈun dʁ vˈælt ˈɑn dˈaːt lˈɑnt mˈɑt dʁ nˌideːʀˈeːgzteːʀ bˌəvəlkˈəʀuɳ",
+    "uccharan": "dfˌaːtikˈɑnstaːt ʦˈiəlt ʦˈiʁkaː ˈaːXthˌonɐt ˈaːvunʁ ˈeːt ˈɑs dˈaːt klˈæɳst ˌoːnofhˈæɳəʑt lˈɑnt fˈun dʁ vˈælt ˈɑn dˈaːt lˈɑnt mˈɑt dʁ niddˈəʀəʑstʁ bˌəfəlkˈəʀuɳ"
+   },
+   {
+    "id": "flores-devtest-254",
+    "text": "Dräi weider Bomme si bannent zwou Stonnen nobäi vu Regierungsgebaier explodéiert.",
+    "reference": "dʀˈæːɪ vˈɑɪdʁ bˈomə zˈiː bˈɑnənt ʦvˈəʊ ʃtˈonən nˈoːbæːɪ vˈu ʀˌeʑiːʀuɳsgˈəbɑɪʁ æksplˈodɜɪʁt",
+    "uccharan": "dʀˈæːɪ vˈɑɪdʁ bˈomə zˈiː bˈɑnənt ʦwˈəʊ ʃtˈonən nˈoːbæːɪ vˈu ʀˌəʑiəʁˌuɳsʒəbˈaɪəʁ ˌəksploːdˈɜɪəʁt"
+   },
+   {
+    "id": "flores-devtest-100",
+    "text": "An engem Joer kann eng infizéiert Persoun 10 bis 15 enk Kontakter infizéieren.",
+    "reference": "ˈɑn ˈæɳəm jˈoːʁ kˈɑn ˈæɳ infˈiʦɜɪʁt pˈeʀzəʊn ʦˈeɳ bˈis fˈənəf ˈæɳk kˈontɑktʁ ˌinfiʦɜɪˈəʀən",
+    "uccharan": "ˈɑn ˈæɳəm jˈoːəʁ kˈɑn ˈæɳ ˌinfiʦˈɜɪəʁt pʁsˈəʊn ʦˈeɳ bˈis fˈofʦeɳ ˈəɳk kˈontɑktʁ ˌinfiʦɜɪˈəʁən"
+   },
+   {
+    "id": "flores-devtest-844",
+    "text": "Wann e Reider vun engem Päerd gehäit gëtt, awer e Fouss am Steigbigel hänke bleift, kéint hien nogezu ginn, wann d'Päerd fortleeft. Fir dëse Risiko ze verréngeren, kënne sëlleg Sécherheetsvirkéierunge getraff ginn.",
+    "reference": "vˈɑn ˈə ʀˈɑɪdʁ fˈun ˈæɳəm pˈɛːʁt gˈəhæːɪt gˈət ˈaːvʁ ˈə fˈəʊs ˈɑm ʃɑɪgbˈiːgəl hˈeɳə blˈɑɪft kˈɜɪnt hˈiən noːgˈəʦu gˈin vˈɑn dpˈɛːɐt fˈoʀtleːft fˈiːʁ dˈəzə ʀizˈikoː ʦˈə vˌeːʀæɳˈeːʀeːn kˈənə zˈəleːk zˌækheːʀhˌeːtzviʀkˌɜɪɐˈuɳə ʒˈeːtʀɑf gˈin",
+    "uccharan": "vˈɑn ˈə ʀˈɑɪdʁ fˈun ˈæɳəm pˈæəʀt gˈəhæːɪt gˈət ˈaːvʁ ˈə fˈəʊs ˈɑm ʃtɑɪʑbˈiʑəl hˈæɳkə blˈɑɪft kˈɜɪnt hˈiən noːʒˈəʦuː gˈin vˈɑn dpˈæəʀt fˈoʀtleːft fˈiːʁ dˈəzə ʀizˈikoː ʦˈə fʁʀeɳˈəʀən kˈənə zˈələɕ zˌeɕʁheːtsfˌiʁkɜɪəʁˈuɳə gˈətʀɑf gˈin"
+   },
+   {
+    "id": "flores-devtest-886",
+    "text": "Duerchsichungen op Sécherheetskontrollpunkte sinn an der Zäit nom 11. September 2001 vill méi opdrénglech ginn.",
+    "reference": "dˌuəʀkhziʃˈuɳeːn ˈop zˌækheːʀhˌeːtzkontʀolpˈuɳtə zˈin ˈɑn dʁ ʦˈæːɪt nˈoːm ˈeːləf zˈæptembʁ ʦvˌeː dɑʊzˈənd eːnt fˈil mˈɜɪ opdʀˈeɳləɕ gˈin",
+    "uccharan": "dˌuːʁksiɕˈuɳən ˈoːp zˌeɕʁheːtskˌontʀolpˈuɳktə zˈin ˈɑn dʁ ʦˈæːɪt nˈom ˈeːləf zˈəptəmbʁ ʦvˈeː dˈɑʊzənd ˈeːnt fˈil mˈɜɪ opdʀˈeɳləɕ gˈin"
+   },
+   {
+    "id": "flores-devtest-564",
+    "text": "Zweeféisseg Spezialiséierunge fanne sech a Fossilie vum Australopithecus vu viru 4,2 – 3,9 Millioune Joer, obwuel de Sahelanthropus eventuell scho viru 7 Millioune Joer op zwee Been gaange kéint sinn.",
+    "reference": "ʦveːfˈɜɪseːk zpˌeːʦiˌaːliːzˌɜɪɐˈuɳə fˈɑnə zˈəɕ ˈɑ fosˈiːliə fˈum ˌɑʊʃʀaːlˌoːpithˈeːkuːz vˈu vˈiːʀu vˈɜɪɐ ʦvˈeː dʀˈæːɪ nˈeɳ mˌiliˈəʊnə jˈoːʁ ˈopvuəl dˈə zˌaːheːlɑnthʀˈoːpuːz əvˈɑ̃ːtwæl ʃˈoː vˈiːʀu sˈiːvən mˌiliˈəʊnə jˈoːʁ ˈop ʦwˈeː bˈeːn gˈaːɳə kˈɜɪnt zˈin",
+    "uccharan": "ʦweːfˈɜɪsəɕ ʃpˌəʦiˌaːlizˌɜɪəʁˈuɳə fˈɑnə zˈəɕ ˈɑ fosˈiliə fˈum ˌæːʊstʀaːlˌoːpitˈəkuːs vˈu fˈiʁuː fˈɜɪʁ ʦvˈeː dʀˈæːɪ nˈeɳ mˌiliˈəʊnə jˈoːəʁ ˈobvuəl dˈə zˌaːhəlɑntʀˈoːpuːs əfˈəntuəl ʃˈoː fˈiʁuː zˈivən mˌiliˈəʊnə jˈoːəʁ ˈoːp ʦwˈeː bˈeːn gˈaːɳə kˈɜɪnt zˈin"
+   },
+   {
+    "id": "flores-devtest-613",
+    "text": "Verkéiersfloss ass d'Untersuchung vun der Beweegung vun eenzele Chaufferen a Gefierer tëschent zwee Punkten an d'Wiesselwierkungen, déi se openeen hunn.",
+    "reference": "vˌeːʀkɜɪˈɐzflos ˈɑs dˌunteːʀzˈuXuɳ fˈun dʁ bəvˈeːʑuɳ fˈun eːnʦˈələ ʃoːfˈəʀən ˈɑ gˈəfiːʀʁ tˈəʃənt ʦwˈeː pˈuɳktən ˈɑn dvˌiəseːlvˌiɐkˈuɳeːn dˈɜɪ zˈə obˈəneːn hˈun",
+    "uccharan": "fʁkɜɪˈəʁsflos ˈɑs duntʁsˈuːXuɳ fˈun dʁ bəvˈeːʑuɳ fˈun eːnʦˈələ ɕæːʊfˈəʀən ˈɑ gˈəfiəʁʁ tˈəʃənt ʦwˈeː pˈuɳktən ˈɑn dvˌiəsælviːʁkˈuɳən dˈɜɪ zˈə oːpˈəneːn hˈun"
+   },
+   {
+    "id": "flores-devtest-917",
+    "text": "Finnland ass eng wonnerbar Ausfluchdestinatioun fir Bootstouren. D'\"Land vun den dausend Séien\" huet och r puer dausend Inselen an de Séien an an de Küstenarchipeler.",
+    "reference": "fˈinlɑnt ˈɑs ˈæɳ vˈonʁbaːʀ ˌɑʊzfluXtˌeːztiːnaːtˈiəʊn fˈiːʁ boːtztˈəʊʀeːn dˈeː lˈɑnt fˈun dˈən dˈɑʊzənt zˈɜɪən hˈuət ˈoX ˈeʀ pˈuːʁ dˈɑʊzənt inzˈələn ˈɑn dˈə zˈɜɪən ˈɑn ˈɑn dˈə kˌyːzteːnˌɑʀkhiːpˈeːleːʀ",
+    "uccharan": "fˈinlɑnt ˈɑs ˈæɳ vˈonʁbaːʀ ˌæːʊsfluXdˌəstinaːtˈiəʊn fˈiːʁ boːtstˈəʊʀən t lˈɑnt fˈun dˈən dˈɑʊzənd zˈɜɪən hˈuət ˈoX ʁ pˈuːʁ dˈɑʊzənd insˈələn ˈɑn dˈə zˈɜɪən ˈɑn ˈɑn dˈə kˌystənɑʀɕˈipəlʁ"
+   },
+   {
+    "id": "flores-devtest-210",
+    "text": "De Patient war an Nigeria, wou e puer Fäll vum Ebolavirus opgetruede sinn.",
+    "reference": "dˈə pˈɑʦjænt vˈaːʀ ˈɑn niʒˈeʀjaː vˈəʊ ˈə pˈuːʁ fˈæl fˈum ˌəboːlaːvˈiːʀuːz ˌopgətʀˈuədə zˈin",
+    "uccharan": "dˈə pˈaːtiənt vˈaːʀ ˈɑn nˌiʑəʀˈiaː vˈəʊ ˈə pˈuːʁ fˈæl fˈum ˌəboːlaːfˈiʁuːs ˌopʒətʀˈuədə zˈin"
+   },
+   {
+    "id": "flores-devtest-165",
+    "text": "Zanter 1988 musse Walurnen transparent sinn, fir datt d'Wieler a Beobachter gesi kënnen, datt um Ufank vun der Ofstëmmung keng Enveloppen dra sinn an datt ausser deene vun den uerdnungsgeméiss gezielten an autoriséierte Wieler keng Enveloppen derbäigemaach ginn.",
+    "reference": "ʦˈɑntʁ ˌeːnt dɑʊzˌənd neɳhonˈɐt aːXt mˈusə vaːlˈuʀnən tʀɑnspˈɑʀænt zˈin fˈiːʁ dˈɑt dvˈiəleːʀ ˈɑ bˌəoːbˈɑXteːʀ gˈəzi kˈənən dˈɑt ˈum ˈufɑɳk fˈun dʁ oːfʃtˈəmuɳ kˈæɳ ˌɑ̃ːvəlˈopən dʀˈɑ zˈin ˈɑn dˈɑt ˈæːʊsʁ dˈeːnə fˈun dˈən ˌuəʀtnuɳzgˈəmɜɪs gəʦˈiəlteːn ˈɑn ˌɑʊtoːʀˌiːzɜɪˈɐtə vˈiəlʁ kˈæɳ ˌɑ̃ːvəlˈopən dʁbæːɪgˈemaːX gˈin",
+    "uccharan": "ʦˈɑntʁ ˈeːnt dˈɑʊzənd nˈeɳhˌonɐt ˌaːXtɑnˈɑXʦəɕ mˈusə vaːlˈuʀnən tʀɑnspˈaːʀənt zˈin fˈiːʁ dˈɑt dvˈiəlʁ ˈɑ bəˈoːbɑXtʁ gˈəziː kˈənən dˈɑt ˈum ˈuːfɑɳk fˈun dʁ ofstˈəmuɳ kˈæɳ ˌənfəlˈopən dʀˈaː zˈin ˈɑn dˈɑt ˈæːʊsʁ dˈeːnə fˈun dˈən ˌuːʁdnuɳsʒˈəmɜɪs gəʦˈiəltən ˈɑn ˌæːʊtoːʀˌizɜɪˈəʁtə vˈiəlʁ kˈæɳ ˌənfəlˈopən dʁbæːɪʑˈəmaːX gˈin"
+   },
+   {
+    "id": "flores-devtest-686",
+    "text": "All Joer entwerfen d'Schüler vun der Bennet School an North Carolina zum Beispill en Internetsite iwwer hiren Ausfluch an d'Haaptstad vum Bundesstaat, den Internetsite gëtt all Joer ëmgebaut, awer déi al Versioune ginn online gehalen, fir als Sammelalbum ze déngen.",
+    "reference": "ˈɑl jˈoːʁ əntvˈeʀfən dʃˈyːleːʀ fˈun dʁ bˈeːneːt ʃˈoːl ˈɑn nˈoʀth kˌaːʀoːlˈiːnɑ ʦˈum bˈɑɪʃpil ˈən intʁnˈeːsit ˈivʁ hˈiːʀən ˈæːʊsfluX ˈɑn dhˈaːptztaːd fˈum buntˈeːstaːt dˈən intʁnˈeːsit gˈət ˈɑl jˈoːʁ əmgˈəbæːʊt ˈaːvʁ dˈɜɪ ˈaːl vˌeːʀziˈəʊnə gˈin ˈonlin gəhˈaːlən fˈiːʁ ˈɑls zˌɑmeːlˈɑlbum ʦˈə dˈeɳən",
+    "uccharan": "ˈɑl jˈoːəʁ ˈəntvʁfən dʃˈylʁ fˈun dʁ bˈənət ʃˈoːl ˈɑn nˈoʀt kˌaːʀoːlˈinaː ʦˈum bˈɑɪspil ˈən ˌintʁnətsˈitə ˈivʁ hˈiʁən ˈæːʊsfluX ˈɑn dhˈaːptstaːt fˈum bundˈəstaːt dˈən ˌintʁnətsˈitə gˈət ˈɑl jˈoːəʁ əmʒˈəbæːʊt ˈaːvʁ dˈɜɪ ˈɑl fʁsiˈəʊnə gˈin onlˈinə gəhˈaːlən fˈiːʁ ˈɑls zˌɑməlˈɑlbum ʦˈə dˈeɳən"
+   },
+   {
+    "id": "flores-devtest-507",
+    "text": "Wann dat wëllt Kand vun net-mënschlechen Déiere groussgezu gëtt, weist et Verhalensweise (bannent physesche Grenzen) op, déi bal vollstänneg deene vum jeeweilege Fleegedéier änlech sinn, ewéi Angscht virun oder Gläichgültegkeet géintiwwer dem Mënsch.",
+    "reference": "vˈɑn dˈaːt vˈəlt kˈɑnt fˈun nˈətmənʃlˈæɕeːn dɜɪˈɐə gʀəʊsgˈəʦu gˈət vˈɑɪzt ˈeːt vˌeːʀhaːleːnzvˈɑɪzə bˈɑnənt phizˈeːʃə gʀˈænʦən ˈop dˈɜɪ bˈaːl folʃtˈænəɕ dˈeːnə fˈum jeːvˈɑɪleːʃ flˌeːgədˈɜɪɐ ˈenlæɕ zˈin ˈəvɜɪ ˈɑɳʃt fˈiːʀun ˈoːdʁ glˌæːɪʃgyːltˈeːgkeːt gˈɜɪndivʁ dˈəm mˈənʃ",
+    "uccharan": "vˈɑn dˈaːt vˈəlt kˈɑnt fˈun nˈətmənʃlˈəɕən dɜɪˈəʁə gʀəʊsʒˈəʦuː gˈət vˈɑɪst ˈeːt fʁhˌaːlənsvˈɑɪzə bˈɑnənt fizˈəʃə gʀˈənʦən ˈoːp dˈɜɪ bˈɑl folstˈænəɕ dˈeːnə fˈum jˌeːvɑɪlˈəʑə fleːʑˈədɜɪʁ ˈænləɕ zˈin ˈəvɜɪ ˈɑɳʃt fˈiʁun ˈoːdʁ glˌæːɪɕgyltˈəʑkeːt gˈɜɪntivʁ dˈəm mˈənʃ"
+   }
+  ]
+ }
+}

@@ -1,0 +1,28 @@
+# Luxembourgish, written by hand (Schanen & Zimmer, Lëtzebuergesch Grammaire 2012,
+# numerals and the n-rule; Unicode CLDR lb) when the normaliser was first drafted;
+# heldout rows were not used to adjust it.
+# split	class	input	expected	options
+dev	cardinal	7	siwen	
+heldout	cardinal	16	siechzéng	
+dev	cardinal	21	eenanzwanzeg	
+heldout	cardinal	45	fënnefavéierzeg	
+dev	cardinal	52	zweeafofzeg	
+heldout	cardinal	88	aachtanachtzeg	
+dev	cardinal	100	honnert	
+heldout	cardinal	101	honnerteent	
+dev	cardinal	2024	zweedausendvéieranzwanzeg	
+heldout	cardinal	1999	dausendnénghonnertnéngannonzeg	
+dev	ordinal	3. Mee	drëtte Mee || drëtten Mee	
+heldout	ordinal	1. Mee	éischte Mee || éischten Mee	
+dev	decimal	3,5	dräi Komma fënnef	
+heldout	decimal	0,25	null Komma fënnefanzwanzeg || null Komma zwee fënnef	
+dev	percent	50%	fofzeg Prozent	
+heldout	percent	12%	zwielef Prozent	
+dev	money	5 €	fënnef Euro	
+heldout	money	2,50 €	zwee Euro fofzeg Cent || zwee Euro fofzeg	
+dev	time	10:30	zéng Auer drësseg	
+heldout	time	8:15	aacht Auer fofzéng	
+dev	date	01.03.2024	éischte Mäerz zweedausendvéieranzwanzeg || éischten Mäerz zweedausendvéieranzwanzeg	
+heldout	date	24.12.2023	véieranzwanzegste Dezember zweedausenddräianzwanzeg	
+dev	abbreviation	asw.	an sou weider	
+heldout	abbreviation	z.B.	zum Beispill	

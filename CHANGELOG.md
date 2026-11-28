@@ -19,6 +19,21 @@ All notable changes are listed here. The format follows
   FLORES-200 against espeak-ng 1.52.0: PER 2.46 % (1.73 % without digits); improved-mode test words
   28/30 (reference 20/30); normalise-only held-out rows 13/15; 1.9× espeak-ng's throughput on one
   thread.
+- **Luxembourgish** (`lb`, also `lb-lu`, `ltz`, `luxembourgish`, `letzeburgesch`; espeak voice `lb`,
+  as the Piper voice `lb_LU-marylux-medium`). Letter rules written from descriptions of the
+  language (Gilles and Trouvain 2013, Schanen and Zimmer 2012; not from espeak-ng): spelled length,
+  the diphthongs, ch ɕ and χ, final devoicing, French loanwords; compatible mode in the reference
+  voice's notation and with its penultimate stress, improved mode with initial stress (final in
+  French loanwords). Numbers from CLDR written as one word with the n-rule (Eifel rule) inside them
+  (eenavéierzeg, zweeafofzeg), said in full in both modes (the reference voice drops parts of most
+  numbers), the decimal comma, ordinals with a full stop, money, dates, clock times. Held-out
+  FLORES-200 (1,012 sentences) against espeak-ng 1.52.0: PER 15.68 % (14.40 % without digits),
+  far from the other European languages; improved-mode test words 28/30 (reference 17/30);
+  normalise-only held-out rows 11/12; 1.8× espeak-ng's throughput on one thread. Python, npm and
+  demo; eval sets, gold sets, docs, DATA_LICENSES.
+- Language files: `improved-stress` (the stress rule of improved mode), and `decimal comma-natural`
+  also for numbers spelled by a rule file.
+
 - **Estonian** (`et`, also `et-ee`, `est`, `ekk`, `estonian`; espeak voice `et`, as the Piper voice
   `et_EE-news-medium`). Letter rules written from descriptions of the language (not from
   espeak-ng): initial stress, õ ä ö ü, long letters; of the three quantity degrees the marks the

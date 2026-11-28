@@ -1,6 +1,6 @@
 # Languages
 
-uccharan phonemises 72 language tags. English (US and British) and Hindi have hand-built front
+uccharan phonemises 73 language tags. English (US and British) and Hindi have hand-built front
 ends with their own lexicons, and Arabic, Hebrew, Korean, Mandarin, Cantonese and Thai have their own readers; the others run on two shared engines, one for Brahmic and
 Perso-Arabic scripts and one for alphabets (Latin-script languages, Greek, Russian and Kazakh
 in Cyrillic, and Georgian), each driven by a short language file of letters, rewrite rules, exceptions and number
@@ -84,6 +84,7 @@ Runs on that machine differ by about ±10 %.
 | Georgian (Mkhedruli) | `ka` | `ka` ⊕ | Tatoeba, 2,000 sentences; FLORES-200, 1,012 sentences | 0.13 %; 0.41 % | 0.14 %; 0.24 % | 1.5× ⊕ | Piper `ka_GE` (natia) |
 | Kazakh (Cyrillic) | `kk` | `kk` ⊕ | Tatoeba, 2,000 sentences; FLORES-200, 1,012 sentences | 0.25 %; 0.39 % | 0.25 %; 0.30 % | 1.3× ⊕ | Piper `kk_KZ` (issai, iseke, raya) |
 | Welsh | `cy` | `cy` ⊕ | Tatoeba, 861 sentences; FLORES-200, 1,012 sentences | 1.02 %; 1.52 % | 0.88 %; 1.42 % | 1.4× ⊕ | Piper `cy_GB` (bu_tts, gwryw_gogleddol) |
+| Luxembourgish | `lb` | `lb` ⊕ | FLORES-200, 1,012 sentences | 15.68 % | 14.40 % | 1.8× ⊕ | Piper `lb_LU` (marylux) |
 | Arabic (Modern Standard), fully marked text | `ar` | `ar` ✧ | ClArTTS, 1,000 sentences | 0.49 % | 0.49 % | 2.6× ✧ | Piper `ar_JO` (kareem, 2) |
 | Arabic, text as written (mostly unmarked) | `ar` | `ar` ✧ | Tatoeba, 2,000 sentences | 31.0 % ✧ | 31.1 % | 2.6× ✧ | |
 | Vietnamese (Northern) | `vi` | `vi` | FLORES-200, 1,012 sentences | 1.39 % ‖ | 1.17 % | 3.1× ‖ | Piper `vi_VN` (3) |
@@ -119,7 +120,9 @@ trained on it. Improved mode is measured on a gold set instead (below).
 [`compare_ka.json`](../tools/bench/results/compare_ka.json)): 9.5 µs per sentence at the median
 against 14.2 µs, throughput 1.5× (2.1× with the batch call), Spanish 2.1× in the same run. Welsh: `tools/bench/compare.py --langs cy,es --rounds 3 --threads 1` (load about 2;
 [`compare_cy.json`](../tools/bench/results/compare_cy.json)): 9.6 µs per sentence at the median
-against 14.6 µs, throughput 1.4× (2.6× with the batch call); Spanish 2.1× in the same run.
+against 14.6 µs, throughput 1.4× (2.6× with the batch call); Spanish 2.1× in the same run. Luxembourgish: `tools/bench/compare.py --langs lb,es --rounds 3 --threads 1`
+(load about 1; [`compare_lb.json`](../tools/bench/results/compare_lb.json)): 31.6 µs per sentence at
+the median against 58.2 µs, throughput 1.8×; Spanish 1.9× in the same run.
 espeak-ng's Georgian voice is one of its cheapest (254 k words per second), so the margin is
 smaller than in other languages. Kazakh: the same library and machine,
 `tools/bench/compare.py --langs kk,ka,es --rounds 3 --threads 1` (load about 3.5;
@@ -1241,6 +1244,40 @@ identical); FLORES-200 devtest, 1.52 % (1.51 % after a fix for the Turkish İ fo
 Piper symbol check). Improved mode: 28 of 30 hand-written test words (the reference 17 of 30;
 failing: *gwlad* with the voice's ə, *gwyn* read with the wy diphthong). Every symbol uccharan
 writes for the held-out sentences is in the Piper voices' phoneme maps.
+
+**Luxembourgish** (`lb`, also `lb-lu`, `ltz`, `luxembourgish`, `letzeburgesch`; espeak voice `lb`, as
+the Piper voice `lb_LU-marylux-medium` was trained) is read by letter rules
+(`crates/uccharan/lang/lb.lang`) written from Gilles and Trouvain (2013, "Luxembourgish", *JIPA*
+43(1)), Schanen and Zimmer (2012, *Lëtzebuergesch Grammaire*), the official spelling rules and the
+Wikipedia pages "Luxembourgish phonology", "Luxembourgish orthography" and "Help:IPA/Luxembourgish";
+espeak-ng was only run on the development sentences and on probe words. Spelling marks length
+(aa ee ii oo uu, a vowel before one consonant and a vowel), ä æ, é e, ë and e ə, the diphthongs ie
+ue éi ei ai äi au ou eu (ie and ue before r as long iː uː, as the voice says them), ch ɕ after
+front vowels and χ after back ones, sch ʃ, z and tz ts, w v, v f, s z before a vowel, final
+devoicing, French loanwords with their nasal vowels. German shares much of this, but German's code
+is a word table and letter-to-sound model trained on German, which does not read Luxembourgish
+spelling, so the rules are Luxembourgish's own; what is reused is the German setup of the number
+engine (ordinals with a full stop, dates with the day as an ordinal, the decimal comma). **The
+Eifel rule** (the n-rule) is written in Luxembourgish spelling (*de Mann*, *den Hond*), so words
+are read as written; it is applied inside numbers, where CLDR writes *an* everywhere:
+*eenanzwanzeg*, *eenandrësseg*, *eenanachtzeg*, but *eenavéierzeg*, *zweeafofzeg*, *dräiasechzeg*
+(`lang/numbers/lb.txt`). **Compatible mode** follows the reference voice's notation (ʦ, X, g at
+the start of a word, ʒ and ʑ for g inside one, ʀ and ʁ, ɳ) and its penultimate stress, with a
+secondary stress early in long words; **improved mode** stresses the first syllable of native words
+and the last of French loanwords (*Universitéit*, *Informatioun*, *Restaurant*) and writes ts, χ, ɡ,
+ŋ, ʁ, əɪ. **Numbers**: the reference voice drops parts of most numbers (13-19 come out as the unit,
+21-99 as the unit, 40-90 as nothing, 2024 as *zwee dausend véier*); both modes say them in full,
+compatible mode in the voice's forms (*eent honnert*, *eent dausend*), improved and normalise-only
+mode as one word with the n-rule (*zweedausendvéieranzwanzeg*, *honnerteent*); the decimal comma
+(*3,5* dräi Komma fënnef), *Prozent*, ordinals with a full stop in the masculine form (*3.*
+drëtten), €, $ and £, clock times (*10:30* zéng Auer drësseg), dates. **Agreement is low**:
+held-out FLORES-200 devtest PER 15.68 % (14.40 % without digits), against 0.5-2 % for the other
+European languages. The reference voice is inconsistent in ways descriptions of the language do
+not predict (an e read eː or ə in similar positions, *waren* vˈaːʀeːn but *maachen* mˈaːXən; its r
+and length habits; its secondary stresses); the rules here follow the descriptions where the
+voice's choices could not be stated as rules. Improved mode: 28 of 30 hand-written test words (the
+reference 17 of 30; failing: the unstressed prefix ge- of *geschwënn*, *Universitéit*). Every
+symbol uccharan writes for the held-out sentences is in the Piper voice's phoneme map.
 
 **Thai** (`th`, also `tha`, `th-th`, `thai`) has its own front end (`crates/uccharan/src/th/`),
 written for uccharan from the Wikipedia pages "Thai language", "Thai script", "Help:IPA/Thai" and

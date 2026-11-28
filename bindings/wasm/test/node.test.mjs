@@ -346,3 +346,10 @@ test("Icelandic: preaspiration, voiceless sonorants, og before the last number w
   assert.equal((await uccharan.normalize("101", { lang: "is" })).text, "eitt hundrað og einn");
   assert.equal((await uccharan.normalize("21 €", { lang: "is" })).text, "tuttugu og ein evra");
 });
+
+test("Luxembourgish: the voice's notation, numbers with the n-rule inside them", async () => {
+  assert.ok(uccharan.LANGUAGES.includes("lb"));
+  assert.equal(await uccharan.phonemize("Haus", { lang: "lb" }), "hˈæːʊs");
+  assert.equal(await uccharan.phonemize("Buch", { lang: "luxembourgish", improved: true }), "bˈuχ");
+  assert.equal((await uccharan.normalize("45", { lang: "lb" })).text, "fënnefavéierzeg");
+});

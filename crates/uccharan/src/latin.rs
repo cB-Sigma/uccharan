@@ -117,6 +117,8 @@ pub struct Latin {
     /// of every part (the Vietnamese voice's "mˈyə2jmˈo6t̪").
     join_keep: bool,
     stress: Stress,
+    /// See `improved-stress` in [`Latin::from_text`].
+    improved_stress: Option<Stress>,
     secondary: bool,
     /// `elision = yes`: `l'`, `qu'` and the like are read with the next word.
     elision: bool,
@@ -307,13 +309,20 @@ impl Latin {
         let clause = f.rules("clause", &mut classes)?;
         let clause_improved = f.rules("clause.improved", &mut classes)?;
         let clause_compat = f.rules("clause.compat", &mut classes)?;
-        let stress = match meta.get("stress").map(String::as_str) {
+        let stress_of = |v: Option<&str>| match v {
             Some("spanish") => Stress::Spanish,
             Some("initial") => Stress::Initial,
             Some("final") => Stress::Final,
             Some("antepenult") => Stress::Antepenult,
             _ => Stress::Penult,
         };
+        let stress = stress_of(meta.get("stress").map(String::as_str));
+        // `improved-stress`: the stress rule of improved mode, where it is
+        // not the reference voice's (Luxembourgish: initial, the voice's
+        // penultimate).
+        let improved_stress = meta
+            .get("improved-stress")
+            .map(|v| stress_of(Some(v.as_str())));
         // `stress-options =` final-no-secondary (no secondary stress on the
         // last syllable), initial-secondary (a lone syllable before the
         // primary gets one), two-syllable-secondary, final-vowel-unstressed
@@ -394,6 +403,7 @@ impl Latin {
             join_whole_compat: meta.get("number-join").is_some_and(|v| v == "whole-compat"),
             join_keep: meta.get("number-join").is_some_and(|v| v == "keep"),
             stress,
+            improved_stress,
             secondary: meta.get("secondary").is_some_and(|v| v == "alternate"),
             elision: meta.get("elision").is_some_and(|v| v == "yes"),
             hyphen_glottal: meta.get("hyphen-glottal").is_some_and(|v| v == "yes"),
@@ -510,7 +520,13 @@ impl Latin {
                 .get("number-rules")
                 .filter(|v| *v == "yes")
                 .and_then(|_| crate::rbnf::rules_for(meta.get("tag").map_or("", String::as_str)))
-                .map(|r| Numbers::parse(&f).with_speller(r))
+                .map(|r| {
+                    // With `decimal comma-natural` the rule file's numbers
+                    // read the comma as the decimal sign too.
+                    let mut n = Numbers::parse(&f).with_speller(r);
+                    n.decimal_comma |= n.decimal_comma_natural;
+                    n
+                })
                 .or_else(|| {
                     // `decimal comma-natural`: improved and normalise-only
                     // mode read the comma as the decimal sign.
@@ -770,7 +786,11 @@ impl Latin {
         let long = |k: usize| cs.get(nuclei[k] + 1) == Some(&'ː');
         let marked = level.iter().position(|&l| l == 4);
         let free = |k: usize| level[k] != 0;
-        let primary = marked.or_else(|| match self.stress {
+        let stress = match self.improved_stress {
+            Some(s) if !compat => s,
+            _ => self.stress,
+        };
+        let primary = marked.or_else(|| match stress {
             // The first free syllable, found by the scan below.
             Stress::Initial if self.auto_secondary => None,
             Stress::Initial => Some((0..n).find(|&k| free(k)).unwrap_or(0)),
@@ -781,7 +801,7 @@ impl Latin {
             },
             Stress::Final => Some((0..n).rev().find(|&k| free(k)).unwrap_or(n - 1)),
             Stress::Penult | Stress::Antepenult => {
-                let back = if self.stress == Stress::Penult { 2 } else { 3 };
+                let back = if stress == Stress::Penult { 2 } else { 3 };
                 let mut k = n.saturating_sub(back);
                 if self.final_long && n >= 2 && long(n - 1) && !long(n - 2) {
                     k = n - 1;

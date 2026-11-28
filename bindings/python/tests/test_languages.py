@@ -337,3 +337,12 @@ def test_icelandic():
     assert uccharan.phonemize("til", lang="icelandic", improved=True) == "tˈɪːl̥"
     assert uccharan.normalize("101", "is").text == "eitt hundrað og einn"
     assert uccharan.normalize("21 €", "is").text == "tuttugu og ein evra"
+
+
+def test_luxembourgish():
+    # The reference voice's notation in compatible mode, numbers as one word
+    # with the n-rule inside them.
+    assert "lb" in uccharan.LANGUAGES
+    assert uccharan.phonemize("Haus", lang="lb") == "hˈæːʊs"
+    assert uccharan.phonemize("Buch", lang="luxembourgish", improved=True) == "bˈuχ"
+    assert uccharan.normalize("45", "lb").text == "fënnefavéierzeg"
