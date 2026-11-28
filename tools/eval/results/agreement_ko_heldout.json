@@ -1,0 +1,185 @@
+{
+ "language": "ko",
+ "reference": "espeak-ng 1.52.0 voice ko (library API)",
+ "set": "heldout",
+ "sentence_level": {
+  "sentences": 2000,
+  "reference_symbols": 84647,
+  "per": 0.0013349557574397202,
+  "per_without_stress": 0.0011555251219720962,
+  "exact_sentence": 0.9955,
+  "exact_sentence_without_stress": 0.9965,
+  "piper_shape_per": 0.0013020233211964787,
+  "piper_shape_exact_sentence": 0.9955,
+  "word_count_mismatch_sentences": 1082,
+  "errors_by_class": {
+   "stress": {
+    "count": 35,
+    "share": 0.30973451327433627,
+    "per_contribution": 0.0004134818717733647
+   },
+   "consonant": {
+    "count": 33,
+    "share": 0.2920353982300885,
+    "per_contribution": 0.0003898543362434581
+   },
+   "word-boundary": {
+    "count": 29,
+    "share": 0.25663716814159293,
+    "per_contribution": 0.000342599265183645
+   },
+   "vowel": {
+    "count": 16,
+    "share": 0.1415929203539823,
+    "per_contribution": 0.00018902028423925242
+   }
+  },
+  "top_confusions": [
+   {
+    "edit": " →∅",
+    "count": 29
+   },
+   {
+    "edit": "ˈ→∅",
+    "count": 22
+   },
+   {
+    "edit": "i→∅",
+    "count": 11
+   },
+   {
+    "edit": "ɯ→∅",
+    "count": 9
+   },
+   {
+    "edit": "ˈ→ˌ",
+    "count": 5
+   },
+   {
+    "edit": "ɹ→∅",
+    "count": 4
+   },
+   {
+    "edit": "j→ˈ",
+    "count": 3
+   },
+   {
+    "edit": "∅→ˌ",
+    "count": 3
+   },
+   {
+    "edit": "ə→∅",
+    "count": 3
+   },
+   {
+    "edit": "r→∅",
+    "count": 3
+   },
+   {
+    "edit": "q→∅",
+    "count": 3
+   },
+   {
+    "edit": "-→∅",
+    "count": 3
+   },
+   {
+    "edit": "ˌ→∅",
+    "count": 2
+   },
+   {
+    "edit": "m→∅",
+    "count": 2
+   },
+   {
+    "edit": "j→∅",
+    "count": 2
+   },
+   {
+    "edit": "ʌ→∅",
+    "count": 2
+   },
+   {
+    "edit": "t→∅",
+    "count": 2
+   },
+   {
+    "edit": "n→∅",
+    "count": 1
+   },
+   {
+    "edit": "n→s",
+    "count": 1
+   },
+   {
+    "edit": "d→∅",
+    "count": 1
+   },
+   {
+    "edit": "p→∅",
+    "count": 1
+   },
+   {
+    "edit": "t→s",
+    "count": 1
+   }
+  ],
+  "word_error_by_class": {
+   "lexicon": {
+    "words": 3695,
+    "wrong": 3,
+    "rate": 0.0008119079837618403
+   }
+  },
+  "by_subset": {
+   "with-digits": {
+    "sentences": 59,
+    "per": 0.0022123893805309734,
+    "exact_sentence": 0.9661016949152542
+   },
+   "no-digits": {
+    "sentences": 1941,
+    "per": 0.0012958003726968692,
+    "exact_sentence": 0.996393611540443
+   }
+  },
+  "examples_of_disagreement": [
+   {
+    "id": "2652648",
+    "text": "오늘은 6월 18일, Muiriel의 생일이에요.",
+    "reference": "ˈonɯɾˌɯn jˈuq wˈʌɫ sˈipphˈɐr ˈiɫ mjuːˈɪɹiːəlˈɯj sˈɛŋiɾˌiejˌo",
+    "uccharan": "ˈonɯɾˌɯn jˈuq wˈʌɫ sˈipphˈɐr ˈiɫ mˈuːɪɹˌiːlˈɯj sˈɛŋiɾˌiejˌo"
+   },
+   {
+    "id": "2652649",
+    "text": "오늘은 6월 18일, Muiriel의 생일이네요!",
+    "reference": "ˈonɯɾˌɯn jˈuq wˈʌɫ sˈipphˈɐr ˈiɫ mjuːˈɪɹiːəlˈɯj sˈɛŋiɾˌinejˌo",
+    "uccharan": "ˈonɯɾˌɯn jˈuq wˈʌɫ sˈipphˈɐr ˈiɫ mˈuːɪɹˌiːlˈɯj sˈɛŋiɾˌinejˌo"
+   },
+   {
+    "id": "13543050",
+    "text": "나뭇잎 색이 정말 아름다워요.",
+    "reference": "nˈɐmunnˌipsˈɛqi tɕˈʌŋmɐɫ ɐɾˈɯmdɐwˌʌjo",
+    "uccharan": "nˈɐmusˌipsˈɛqi tɕˈʌŋmɐɫ ɐɾˈɯmdɐwˌʌjo"
+   },
+   {
+    "id": "13254130",
+    "text": "새로운 TV 드라마가 꽤 재미있어.",
+    "reference": "sˈɛɾoˌun tˈiː vˈiː dɯɾˈɐmɐqˌɐ q-wˈɛ tɕˈɛmiˌis-ʌ",
+    "uccharan": "sˈɛɾoˌun tˌiːvˈiː dɯɾˈɐmɐqˌɐ q-wˈɛ tɕˈɛmiˌis-ʌ"
+   },
+   {
+    "id": "8358537",
+    "text": "톰은 자폐스펙트럼과 ADHD증상을 갖고있어.",
+    "reference": "thomˈɯn tɕˈɐphjesˌɯpheqthˌɯɾʌmqwˌɐ ˌeɪdˌiːˌeɪtʃdˈiːtɕˈɯŋsɐŋˌɯɫ ɡˈɐtk-oˌis-ʌ",
+    "uccharan": "thomˈɯn tɕˈɐphjesˌɯpheqthˌɯɾʌmqwˌɐ ˌeɪdˌiːeɪtʃdˈiːtɕˈɯŋsɐŋˌɯɫ ɡˈɐtk-oˌis-ʌ"
+   },
+   {
+    "id": "13231930",
+    "text": "USSR은 소비에트 사회주의 공화국 연방을 의미합니다.",
+    "reference": "jˌuːˌɛsˌɛsˈɑːˈɯn sˈobiˌethɯ sˈɐhwedʑˌuɯj ɡˈoŋhwɐqˌuq jˈʌnbɐŋˌɯɫ ˈɯjmihˌɐpnidˌɐ",
+    "uccharan": "jˌuːˌɛsɛsˈɑːˈɯn sˈobiˌethɯ sˈɐhwedʑˌuɯj ɡˈoŋhwɐqˌuq jˈʌnbɐŋˌɯɫ ˈɯjmihˌɐpnidˌɐ"
+   }
+  ]
+ }
+}

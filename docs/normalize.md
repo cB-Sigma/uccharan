@@ -266,6 +266,19 @@ Number spans carry `value` (the digits read).
   العاشرة والنصف, 7:15 مساء الساعة السابعة والربع مساء); years with م or هـ; units (5 كم خمسة كيلومترات);
   telephone numbers digit by digit; abbreviations (د. الدكتور, أ. الأستاذ, ق.م, ص.ب, إلخ). A
   proclitic written on a number is kept (و50% وخمسون بالمئة).
+- **Korean** (`ko`; `crates/uccharan/src/ko.rs`): Sino-Korean numbers (일 이 삼 … 만 억 조,
+  a space after each group of four digits: 12,345 만 이천삼백사십오) unless a counter that takes
+  the native numbers follows, written on the number or as the next word: below 100, 하나 둘 셋
+  in the forms said before a counter (한 두 세 네 스무: 3개 세개, 20명 스무명, 21살 스물한살, 3 개 세 개).
+  Native counters: 개 명 살 시 마리 권 잔 병 대 장 벌 켤레 그루 송이 채 곳 가지 시간 달 사람 번째
+  and a few more; Sino-Korean ones (also the default): 원 분 년 월 일 층 번 초 회 호 도 위 세 주
+  개월 퍼센트 …. 6월 유월, 10월 시월; ordinals with 번째 or 째 (1번째 첫번째, 2번째 두번째) and 제
+  (제3장 제삼 장); decimals with 점 and the digits one by one (3.14 삼 점 일사); money (₩25,000 이만
+  오천원, 1000원 천원, $5 오 달러, € £ ¥); per cent (오십 퍼센트); dates (2024.3.1, 2024-03-01,
+  2024/03/01 이천이십사년 삼월 일일); clock times with native hours and Sino-Korean minutes (10:30
+  열시 삼십분); ranges (3~5명 세에서 다섯명); fractions (1/2 이분의 일); telephone numbers digit by
+  digit with 공 (010-1234-5678 공일공 일이삼사 오육칠팔); units (5km 오 킬로미터). Chinese characters
+  are written in Hangul (大韓民國 대한민국) except in the WebAssembly build.
 
 ## Accuracy
 

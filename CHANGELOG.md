@@ -7,6 +7,27 @@ All notable changes are listed here. The format follows
 
 ### Added
 
+- **Korean** (`ko`, also `ko-kr`, `kor`, `korean`; Hangul; espeak-ng voice `ko`, which the Piper
+  voice `ko_KR-kss-medium` and Kitten TTS 2 Mini's Korean voices read). Its own front end,
+  `crates/uccharan/src/ko.rs`. Compatible mode reproduces the reference as measured by running
+  espeak-ng 1.52.0 as a black box: syllable-pair clusters, weight-based stress with ㅉ taking the
+  main stress, the words that begin with ㄴ or ㅁ joined to the word before (and the words after a
+  clause that opens with them), its number words and its English names for signs. PER 0.13 %
+  on 2,000 held-out Tatoeba sentences and 0.45 % on the 1,012 FLORES-200 devtest sentences (0.02 %
+  on the 816 without Latin letters), 2.6× espeak-ng's throughput on one thread. Improved mode
+  reads the standard pronunciation (표준 발음법): liaison, coda neutralisation and cluster
+  simplification, nasalisation, liquidisation, tensification (after obstruents, stem clusters,
+  ㄹ in Sino-Korean words, the future modifier ㄹ, -ㄹ게 -ㄹ걸 -ㄹ수록), aspiration, ㅎ deletion,
+  palatalisation, ㅢ and ㅖ as spoken, and a word list written for uccharan of the tensification
+  and ㄴ insertion the spelling does not show. Chinese characters are read in Hangul from the
+  Unihan `kHangul` readings (Unicode License v3) with the initial-sound rule, except in the
+  WebAssembly build. Hand-written gold set (`tools/eval/gold/ko/gold.tsv`), held-out half:
+  improved mode PER 1.38 % and 93.5 % of items exact on first scoring (1.14 %, 94.1 % after a
+  fix to 제 before numbers), against 11.18 % and 46.2 % for espeak-ng. Numbers in improved and
+  normalise-only mode: Sino-Korean, or native (한 두 세 네 스무) before 개 명 살 시 마리 권 and
+  similar counters, 유월 시월, ordinals (번째, 제), decimals, ₩ $ € and 원 amounts, dates, clock
+  times with native hours and Sino-Korean minutes, ranges, fractions, telephone numbers. Python,
+  WebAssembly, C and the demo take the new tag; evaluation sets `tools/eval/data/ko_*.tsv`.
 - **Greek** (`el`, also `el-gr`, `ell`, `gre`, `greek`; Modern Greek in the Greek alphabet;
   espeak-ng voice `el`). Read by the Latin-script engine with the new script `Greek`, from letter
   rules written from Greek grammars and phonetic descriptions (`lang/el.lang`): stress from the

@@ -591,3 +591,55 @@ fn persian() {
     // the compatible reading's vowels.
     assert!(!m("کتابخانه‌هایشان").is_empty());
 }
+
+#[test]
+fn korean() {
+    // Compatible mode: the reference voice's readings (checked against
+    // espeak-ng 1.52.0, voice ko): syllable clusters, stress, the words
+    // that begin with ㄴ or ㅁ joined to the one before, its numbers.
+    check(
+        Lang::Ko,
+        &[
+            ("한국어 발음", "hˈɐnquqˌʌ pɐɾˈɯm"),
+            ("나는 학교에 갔습니다.", "nˈɐnɯnhˈɐqk-joˌe ɡˈɐt-s-ɯpnˌidɐ."),
+            (
+                "내 생일은 3월 22일이다.",
+                "nˈɛsˈɛŋiɾˌɯn sˈɐm wˈʌɫ ˈi sˈipˈi ˈiɾidˌɐ.",
+            ),
+            ("123", "pˈɛq ˈi sˈipsˈɐm"),
+            ("2024년", "ˈi tʃhˈʌn ˈi sˈipsˈɐnjˈʌn"),
+            ("10,000명", "mˈɐnmjˈʌŋ"),
+            ("값이 닭을 읽다", "ɡˈɐps-i dˈɐlɡɯɫ ˈikt-ɐ"),
+            ("사과-배", "sˈɐqwɐpˈɛ"),
+            ("이웃'이라", "ˈiut-ˌiɾɐ"),
+        ],
+    );
+    // Improved mode: the standard pronunciation (표준 발음법) and natural
+    // number reading.
+    let p = Phonemizer::new();
+    let mut o = Options::new(Lang::Ko);
+    o.mode = Mode::Improved;
+    for (t, want) in [
+        ("같이", "katɕʰi"),
+        ("국물", "kuŋmul"),
+        ("신라", "ɕilla"),
+        ("좋아", "tɕoa"),
+        ("놓고", "nokʰo"),
+        ("값을", "kaps͈ɯl"),
+        ("할 수 있어요", "hal s͈u is͈ʌjo"),
+        ("희망", "himaŋ"),
+        ("우리의", "uɾie"),
+        ("가져", "kadʑʌ"),
+        ("솜이불", "somnibul"),
+        ("문법", "munp͈ʌp"),
+        ("밥 먹어", "pam mʌɡʌ"),
+        ("3개", "seɡɛ"),
+        ("21살", "sɯmulhansal"),
+        ("6월", "juwʌl"),
+        ("1번째", "tɕʰʌtp͈ʌnt͈ɕɛ"),
+        ("大韓民國", "tɛhanminɡuk"),
+    ] {
+        let got = uccharan::profile::nfd(&p.phonemize(t, &o));
+        assert_eq!(got, uccharan::profile::nfd(want), "ko improved {t}");
+    }
+}

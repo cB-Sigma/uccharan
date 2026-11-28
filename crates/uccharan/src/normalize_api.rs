@@ -786,6 +786,18 @@ impl Cx<'_> {
                 );
             }
         }
+        // "3 개": a Korean number and the counter after it, read together
+        // (세 개).
+        if dl == Lang::Ko && has_digit(t) {
+            if let Some(n) = next.filter(|n| crate::ko::is_counter(n)) {
+                let items: Vec<Item> = crate::ko::expand(t, false, Some(n), Normalize::Natural);
+                let out = format!("{} {n}", self.join(&items, dl));
+                return (
+                    2,
+                    self.piece(src.start..end_of(i + 1), out, SpanKind::Number, dl, Some(t)),
+                );
+            }
+        }
         // "+91 98765 43210": a country code and digit groups.
         let a = ascii_digits(t);
         if a.len() >= 2
@@ -943,6 +955,16 @@ impl Cx<'_> {
                     number_tail: false,
                 }],
             };
+        }
+        // Korean: Sino-Korean or native numbers by the counter after them.
+        if l == Lang::Ko {
+            return crate::ko::expand(&c.text, false, None, Normalize::Natural)
+                .into_iter()
+                .map(|mut it| {
+                    it.generated = false;
+                    it
+                })
+                .collect();
         }
         // Sanskrit and Dogri read numbers in Hindi in compatible mode (as
         // the reference does) and in their own words in improved mode.

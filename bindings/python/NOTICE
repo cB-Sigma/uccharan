@@ -96,6 +96,8 @@ the spell-out and ordinal rule sets in crates/uccharan/lang/numbers/ (common/rbn
 the month names of the [dates] sections of the language files (common/main, format
 wide month names) are taken from Unicode CLDR, and the composition tables of
 crates/uccharan/src/compose.rs are generated from the Unicode Character Database.
+The Hangul readings of Chinese characters in crates/uccharan/lang/ko-hanja.txt are
+taken from the Unihan database (Unihan_Readings.txt, field kHangul, Unicode 18.0.0).
 Copyright © 1991-2026 Unicode, Inc.
 Distributed under the Unicode License v3, reproduced here:
 

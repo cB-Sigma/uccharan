@@ -718,6 +718,54 @@ phoneme maps). Gold sets `tools/eval/gold/improved/sw_{dev,test}.tsv` (30 words 
 Speed, same machine and method as Indonesian: 28 µs per sentence at the median against 59 µs,
 **2.0×**.
 
+### Korean (compatible and improved mode)
+
+Sentences: Tatoeba (`kor`; 1,000 dev, 2,000 held-out, split by a hash of the sentence id) and
+FLORES-200 `devtest` (`kor_Hang`, 1,012 sentences) as a second held-out set of news text; the
+other Tatoeba sentences of the dev half and FLORES-200 `dev` were the tuning material. Reference:
+espeak-ng **1.52.0**, voice `ko`, through its library API (`espeakng-loader`), the voice Kitten TTS
+2 Mini's Korean front end and the Piper voice `ko_KR-kss-medium` read with.
+
+| set | PER | without stress | without digits | identical sentences |
+|---|---|---|---|---|
+| Tatoeba dev (1,000) | 0.03 % | 0.02 % | 0.03 % | 99.5 % |
+| Tatoeba held-out (2,000) | **0.13 %** | 0.12 % | 0.13 % | 99.6 % |
+| FLORES-200 devtest, held-out (1,012) | **0.45 %** | 0.40 % | 0.35 % | 86.4 % |
+
+On the 816 FLORES-200 sentences without Latin letters the PER is 0.02 %: what is left is English
+words (the reference reads them with its `en` voice, uccharan with British RP), a few names in its
+word list (나뭇잎), and a hyphen between spaces, which the reference does not take as a pause.
+
+Gold set `tools/eval/gold/ko/gold.tsv` (`python tools/eval/ko_gold.py --split heldout`), written by
+hand before improved mode was run on it: 278 words that exercise one rule of the standard
+pronunciation each (liaison, neutralisation, cluster simplification, nasalisation,
+liquidisation, tensification, 사이시옷, aspiration, ㅎ, palatalisation, ㅢ and ㅖ, ㄴ insertion,
+the word list, common words), 31 numbers and 30 sentences, alternating between dev and held-out.
+Each system's IPA and the expected Hangul are compared in one broad phonemic alphabet (lax, tense
+and aspirated consonants kept apart; voicing, allophones of ㅅ and ㄹ, stress and spaces left out).
+
+| gold set | espeak-ng `ko` | compatible | **improved** |
+|---|---|---|---|
+| dev, PER / items exact (170) | 11.47 % / 44.7 % | 11.64 % / 44.1 % | 0.25 % / 98.2 % |
+| held-out, PER / items exact (169) | 11.18 % / 46.2 % | 10.70 % / 45.0 % | **1.38 % / 93.5 %** (1.14 % / 94.1 % ✱) |
+| held-out words (139) | 10.85 % / 48.9 % | 10.12 % / 47.5 % | 1.71 % / 92.8 % |
+| held-out numbers (15) | 26.97 % / 13.3 % | 26.97 % / 13.3 % | 1.97 % / 93.3 % (0 % / 100 % ✱) |
+| held-out sentences (15) | 3.05 % / 53.3 % | 3.05 % / 53.3 % | 0.00 % / 100 % |
+
+The reference reads letters one syllable pair at a time and knows few of the rules that cross a
+syllable (it says 신라 sinɾa, 국물 kuqmul, 값을 kapsɯl, 같이 katɕhi with the h, 의사 ɯjsa), and always
+reads numbers in Sino-Korean (3개 sam ɡɛ). Improved mode's misses on the held-out half: the
+tensification and ㄴ insertion only a word list can know (절도, 불소, 줄넘기, 논일, 공업용,
+베갯잇), 대관령 (a place name against the suffix rule for 령), ㄼ read as ㅂ in 넓죽하다, ㄺ before ㄱ
+in a noun (닭고기, read as in the verb form 맑게), and 맏형 (palatalised before 혀 as if it were 히어).
+✱ The first held-out run also read 제1장 with the native number (a bug in how 제 was taken off
+the number); it was fixed and the held-out half scored again, so the figure in brackets is no
+longer a clean held-out figure. The other misses were left as they are.
+
+Speed (`tools/bench/compare.py --langs ko --rounds 15 --threads 1`, a shared 4-vCPU Linux machine
+busy with other builds): 6.9 µs per sentence at the median against 17.5 µs, **2.5×**; throughput
+2.6×.
+
 ### Bhojpuri and Maithili (improved mode against the Hindi-voice fallback)
 
 ```sh
@@ -1332,7 +1380,7 @@ espeak-ng WebAssembly build published in the npm package `phonemizer` was **not 
 | Lexicon path > 100 k words/s | 0.58 M words/s through ctypes | yes |
 | WebAssembly within 2–3× of native | 14.6 µs vs 11.8 µs p50 for en-US (1.2×) | yes |
 | Per-language data < 5 MB | en 0.73 MB (+ 1.9 MB for Kokoro English), hi 3 KB | yes |
-| WebAssembly core < 3 MB (2.5 MB until 53 languages, 2 MB until 44) | 2.45 MiB with 53 languages (2,565,895 bytes; 2.42 MiB with 52, 2.33 MiB with 49, 439 KiB with two; the French and Vietnamese accents keep one copy of their base language file) | yes |
+| WebAssembly core < 3 MB (2.5 MB until 53 languages, 2 MB until 44) | 2.52 MiB with 54 languages (2,637,852 bytes, Korean added; 2.45 MiB with 53, 2.42 MiB with 52, 2.33 MiB with 49, 439 KiB with two; the French and Vietnamese accents keep one copy of their base language file) | yes |
 | en-US sentence PER ≤ 5 % vs reference | 1.16 % | yes |
 | Hindi PER ≤ 5 % vs reference | 0.09 % | yes |
 | End-to-end WER within +0.5 (en) / +1.0 (hi) on two Piper voices per language | en-US: amy-low +0.02 (0.2.0; earlier 0.2.0 builds +0.21 and +0.30), lessac −0.09 (0.1.0); en-GB: one voice, +0.11 (interval up to +0.77); hi: one voice, −0.12 | en-US yes; en-GB and Hindi on one voice only |

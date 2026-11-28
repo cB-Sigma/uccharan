@@ -87,6 +87,9 @@ const GROUPS = [
   ["African", [
     ["sw", "Swahili · Kiswahili", ["Mkutano utaanza saa 9:30 tarehe 17/08/2024; tiketi ni KSh 1,500."]],
   ]],
+  ["East Asian", [
+    ["ko", "Korean · 한국어", ["사과 3개를 오후 2시 30분에 5000원에 샀어요.", "신라의 국물은 정말 맛있습니다."]],
+  ]],
 ];
 const LANGS = new Map();
 for (const [group, langs] of GROUPS) {

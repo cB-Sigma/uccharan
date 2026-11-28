@@ -128,6 +128,15 @@ test("Arabic: marked text as written, unmarked text by the rule layer", async ()
   assert.equal((await uccharan.normalize("25", { lang: "ar" })).text, "خمسة وعشرون");
 });
 
+test("Korean: the reference's readings, the standard pronunciation, numbers by their counter", async () => {
+  assert.ok(uccharan.LANGUAGES.includes("ko"));
+  assert.equal(await uccharan.phonemize("한국어 발음", { lang: "ko" }), "hˈɐnquqˌʌ pɐɾˈɯm");
+  assert.equal(await uccharan.phonemize("나는 학교에", { lang: "korean" }), "nˈɐnɯnhˈɐqk-joˌe");
+  assert.equal(await uccharan.phonemize("신라 국물 같이", { lang: "ko", improved: true }), "ɕilla kuŋmul katɕʰi");
+  assert.equal((await uccharan.normalize("사과 3개", { lang: "ko" })).text, "사과 세개");
+  assert.equal((await uccharan.normalize("10:30", { lang: "ko" })).text, "열시 삼십분");
+});
+
 test("Kashmiri: Perso-Arabic and Devanagari, one reading in both modes", async () => {
   assert.ok(uccharan.LANGUAGES.includes("ks"));
   assert.equal(await uccharan.phonemize("کٲشُر زَبان", { lang: "ks" }), await uccharan.phonemize("کٲشُر زَبان", { lang: "kashmiri", improved: true }));

@@ -37,6 +37,7 @@ pub mod indic;
 pub mod ipa;
 pub mod kaithi;
 pub mod known;
+pub mod ko;
 pub mod kokoro;
 pub mod ks;
 pub mod langdef;
@@ -227,6 +228,8 @@ languages! {
     ViSouth "vi-vn-x-south" ["vi-south", "vi-x-south"] Latin, Some(include_str!("../lang/vi-vn-x-south.lang"));
     /// Ukrainian (espeak voice `uk`).
     Uk "uk" ["uk-ua", "ukr", "ukrainian"] Cyrillic, Some(include_str!("../lang/uk.lang"));
+    /// Korean in Hangul (espeak voice `ko`), read by its own front end.
+    Ko "ko" ["ko-kr", "kor", "korean"] Brahmic(0xac00), None;
 }
 
 impl Lang {
@@ -673,7 +676,8 @@ impl Phonemizer {
     pub fn has(&self, lang: Lang) -> bool {
         let l = Self::data_lang(lang);
         self.data[l.index()].get().is_some()
-            || ((lang.file().is_some() || lang == Lang::Ar) && packs::pack(l.tag()).is_none())
+            || ((lang.file().is_some() || lang == Lang::Ar || lang == Lang::Ko)
+                && packs::pack(l.tag()).is_none())
     }
 
     /// Load a model pack (`diac-ar.ucd`). Needs the `models` cargo feature.
@@ -895,6 +899,18 @@ impl Phonemizer {
             }
             None => text,
         };
+        // Korean: Chinese characters read in Hangul (improved mode).
+        let owned_korean;
+        let text = match (opt.lang == Lang::Ko)
+            .then(|| ko::prepare(text, compat))
+            .flatten()
+        {
+            Some(t) => {
+                owned_korean = t;
+                owned_korean.as_str()
+            }
+            None => text,
+        };
         // The reference's Urdu voice drops the Extended Arabic-Indic digits.
         let owned_digits;
         let text = if compat
@@ -1063,6 +1079,18 @@ impl Phonemizer {
                             continue;
                         }
                     }
+                }
+                // Korean: numbers by the counter after them, Latin and
+                // Hangul parts of a chunk apart.
+                if opt.lang == Lang::Ko {
+                    if opt.normalize == Normalize::Off {
+                        let t: String =
+                            chunk.text.chars().filter(|c| !c.is_ascii_digit()).collect();
+                        items.extend(ko::expand(&t, compat, next, opt.normalize));
+                    } else {
+                        items.extend(ko::expand(&chunk.text, compat, next, opt.normalize));
+                    }
+                    continue;
                 }
                 let generic = if (compat && opt.lang.hindi_voice()) || opt.lang == Lang::Ar {
                     None
@@ -1315,6 +1343,7 @@ impl Phonemizer {
                     let t = self.data[Self::data_lang(l).index()].get();
                     out.extend(l.latin().unwrap().span(span, last, compat, l, t));
                 }
+                Lang::Ko => out.extend(ko::span(span, i == 0, compat)),
                 Lang::Fa if !compat => {
                     self.want(Lang::Fa, false);
                     let g = Lang::Fa.indic().expect("fa.lang");

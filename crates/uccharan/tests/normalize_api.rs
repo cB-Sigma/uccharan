@@ -1229,3 +1229,31 @@ fn indic_numbers_in_their_own_script() {
         }
     }
 }
+
+/// Korean: Sino-Korean numbers by default, native ones before the counters
+/// that take them (한 두 세 네 스무), 유월 and 시월, dates, clock times with
+/// native hours, money, decimals and ordinals.
+#[test]
+fn korean_forms() {
+    for (t, want) in [
+        ("사과 3개", "사과 세개"),
+        ("3 개", "세 개"),
+        ("학생 20명", "학생 스무명"),
+        ("21살", "스물한살"),
+        ("1000원", "천원"),
+        ("₩25,000", "이만 오천원"),
+        ("2024년 6월 10일", "이천이십사년 유월 십일"),
+        ("2024.3.1", "이천이십사년 삼월 일일"),
+        ("10:30", "열시 삼십분"),
+        ("3.14", "삼 점 일사"),
+        ("50%", "오십 퍼센트"),
+        ("1번째", "첫번째"),
+        ("3번", "삼번"),
+        ("12,345", "만 이천삼백사십오"),
+        ("010-1234-5678", "공일공 일이삼사 오육칠팔"),
+    ] {
+        let n = norm(t, Lang::Ko);
+        check(t, &n);
+        assert_eq!(n.text, want, "{t}");
+    }
+}

@@ -39,6 +39,18 @@ naturally in **both** modes unless you ask for the reference's readings (`normal
 | Punctuation before a letter (`سلام.چطوری`) | said: `nˈoqteː` | not said |
 | Numbers, ordinals, dates, times | the reference's number words; dates and times piece by piece | CLDR words with و read o; ordinals; Solar Hijri and Gregorian dates; clock times; ﷼ $ € |
 
+## Korean
+
+| What | Compatible | Improved |
+| --- | --- | --- |
+| Assimilation across syllables | the reference's syllable-pair readings, few of the standard rules (`신라` `sˈinɾɐ`, `국물` `ɡˈuqmuɫ`, `같이` `ɡˈɐtɕhi`) | the standard pronunciation (표준 발음법): liaison, nasalisation, liquidisation, tensification, aspiration, ㅎ deletion, palatalisation (`ɕilla`, `kuŋmul`, `katɕʰi`) |
+| Word boundaries | the reference's: a word with ㄴ or ㅁ first is joined to the word before | words apart; a final stop before ㄴ or ㅁ of the next word is a nasal (`밥 먹어` `pam mʌɡʌ`), the future modifier ㄹ tenses a bound noun (`할 수` `hal s͈u`) |
+| Spelling the rules cannot see | read as written | a word list for unwritten tensification and ㄴ insertion (`문법` `munp͈ʌp`, `솜이불` `somnibul`) |
+| ㅢ and ㅖ | `ɯj`, `je` everywhere | `ɰi` first in a word, `i` after a consonant or later in a word, `e` for the particle 의; `e` for ㅖ after a consonant other than ㄹ |
+| Symbols | the reference's (`ɐ`, `q`, `t-` for tense consonants, stress marks) | Help:IPA/Korean: `a`, `k͈ t͈ p͈ s͈ t͈ɕ`, `kʰ tʰ pʰ tɕʰ`, voiced lax stops inside a word, `ɕ` before i, no stress marks |
+| Numbers | always Sino-Korean, the reference's word breaks (`3개` `sˈɐm ɡˈɛ`) | Sino-Korean or native by the counter (`3개` 세개 `seɡɛ`), 유월, 시월, dates, clock times, money, ordinals |
+| Chinese characters | the reference says "Chinese letter" for each | read in Hangul (Unihan `kHangul`) with the initial-sound rule (`大韓民國` 대한민국); not in the WebAssembly build |
+
 ## Caveats
 
 - Existing espeak-trained Hindi voices have never seen `ɽ` or a homorganic nasal after a matra.

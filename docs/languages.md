@@ -1,7 +1,7 @@
 # Languages
 
-uccharan phonemises 53 language tags. English (US and British) and Hindi have hand-built front
-ends with their own lexicons, and Arabic has its own reader; the others run on two shared engines, one for Brahmic and
+uccharan phonemises 54 language tags. English (US and British) and Hindi have hand-built front
+ends with their own lexicons, and Arabic and Korean have their own readers; the others run on two shared engines, one for Brahmic and
 Perso-Arabic scripts and one for alphabets (Latin-script languages, Greek, and Russian in
 Cyrillic), each driven by a short language file of letters, rewrite rules, exceptions and number
 words (`crates/uccharan/lang/*.lang`; see [adding-a-language.md](adding-a-language.md)).
@@ -82,6 +82,18 @@ Runs on that machine differ by about ±10 %.
 | Vietnamese (Northern) | `vi` | `vi` | FLORES-200, 1,012 sentences | 1.39 % ‖ | 1.17 % | 3.1× ‖ | Piper `vi_VN` (3) |
 | Vietnamese (Southern) | `vi-vn-x-south` | `vi-vn-x-south` | FLORES-200, 1,012 sentences ✦ | 1.48 % ‖ | 1.24 % | 2.8× ‖ | none |
 | Ukrainian ⁂ | `uk` | `uk` | Tatoeba, 2,000 sentences | 5.14 % | 5.07 % | 1.1× | Piper `uk_UA` (lada, mykyta, oleksa, tetiana; `ukrainian_tts` reads letters, not phonemes) |
+| Korean (Hangul) | `ko` | `ko` ❖ | Tatoeba, 2,000 sentences; FLORES-200, 1,012 sentences | 0.13 %; 0.45 % | 0.13 %; 0.35 % | 2.6× ❖ | Piper `ko_KR` (kss), Kitten TTS 2 Mini (3 Korean voices) |
+
+❖ Korean: espeak-ng 1.52.0 (library API, as installed by the `espeakng-loader` wheel). The
+remaining disagreement on the news sentences is almost all in English words, which the reference
+reads with its `en` voice and uccharan with its British (RP) one; on the FLORES-200 sentences
+without Latin letters (816 of the 1,012) the PER is 0.02 %. Speed: throughput on one thread,
+`tools/bench/compare.py --rounds 15 --threads 1`, a shared 4-vCPU Linux machine busy with other
+builds ([`compare_ko.json`](../tools/bench/results/compare_ko.json)): 6.9 µs per sentence at the
+median against 17.5 µs. The Korean voices bolo lists that read espeak-ng phonemes are Kitten TTS 2
+Mini's (its Korean front end runs espeak-ng `ko` through misaki's conversion); the Piper voice
+`ko_KR-kss-medium` (espeak voice `ko`, piper 1.5.0) reads the same phonemes. The server voices with
+Korean (Chatterbox, Qwen3-TTS, LFM, Zonos) take text, not phonemes.
 
 ‖ Greek and Vietnamese were measured against espeak-ng **1.51** (the system library of a shared
 4-vCPU Linux container), not 1.52.0 as the other rows, with letter rules alone (neither has a word

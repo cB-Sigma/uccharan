@@ -112,6 +112,13 @@ pub fn script_of(c: char) -> Script {
         | '\u{0750}'..='\u{077f}'
         | '\u{fb50}'..='\u{fdff}'
         | '\u{fe70}'..='\u{feff}' => Script::Brahmic(0x0600),
+        // Hangul (Korean): syllables, conjoining and compatibility jamo, as
+        // one "block".
+        '\u{ac00}'..='\u{d7a3}'
+        | '\u{1100}'..='\u{11ff}'
+        | '\u{3131}'..='\u{318e}'
+        | '\u{a960}'..='\u{a97f}'
+        | '\u{d7b0}'..='\u{d7ff}' => Script::Brahmic(0xac00),
         _ => Script::Other,
     }
 }

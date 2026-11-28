@@ -163,3 +163,15 @@ def test_ukrainian():
     assert uccharan.phonemize("життя", lang="uk-UA", improved=True) == "ʒɪtʲːˈa"
     assert uccharan.normalize("21 ₴", "uk").text == "двадцять одна гривня"
     assert uccharan.normalize("5 травня 2024 року", "uk").text == "пʼяте травня дві тисячі двадцять четвертого року"
+
+
+def test_korean():
+    # The reference's readings in compatible mode, the standard pronunciation
+    # in improved mode, and numbers by their counter.
+    assert "ko" in uccharan.LANGUAGES
+    assert uccharan.phonemize("한국어 발음", lang="ko") == "hˈɐnquqˌʌ pɐɾˈɯm"
+    assert uccharan.phonemize("나는 학교에", lang="korean") == "nˈɐnɯnhˈɐqk-joˌe"
+    assert uccharan.phonemize("신라 국물 같이", lang="ko", improved=True) == "ɕilla kuŋmul katɕʰi"
+    assert uccharan.normalize("사과 3개", "ko").text == "사과 세개"
+    assert uccharan.normalize("2024.3.1", "ko").text == "이천이십사년 삼월 일일"
+    assert uccharan.normalize("10:30", "ko").text == "열시 삼십분"

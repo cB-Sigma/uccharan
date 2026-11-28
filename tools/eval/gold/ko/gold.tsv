@@ -1,0 +1,353 @@
+# Korean gold set, written 2026-11-27 by hand before uccharan's Korean improved mode was run on these
+# items. Columns: id, kind, text, expected, category, split. The expected pronunciation is written in
+# Hangul as Korean dictionaries write it (the standard pronunciation of 표준 발음법, the National
+# Institute of Korean Language's rules, 1988, with the examples of its articles), vowel length left
+# out; alternatives the rules allow (ㅢ, ㅖ, 사이시옷 with or without the stop) are separated by |.
+# Every item was checked against the articles of 표준 발음법 (cited in the category) and, for numbers,
+# against the counting rules in Wikipedia, "Korean numerals" (CC BY-SA 4.0): native numbers with
+# 한 두 세 네 스무 before 개 명 살 시 마리 권 and similar counters, Sino-Korean numbers otherwise, 유월
+# and 시월, decimals with 점, dates as 년 월 일, clock times with native hours and Sino-Korean minutes.
+# tools/eval/ko_gold.py turns both the expected Hangul and each system's IPA into one broad phonemic
+# alphabet (no stress, no voicing of lax stops, no allophones of ㅅ and ㄹ) and scores PER and exact
+# items. The split alternates and was fixed when the file was written; heldout rows are never used to
+# adjust rules.
+# id	kind	text	expected	category	split
+w001	word	음악	으막	liaison	dev
+w002	word	옷이	오시	liaison	heldout
+w003	word	꽃을	꼬츨	liaison	dev
+w004	word	밭에	바테	liaison	heldout
+w005	word	부엌에	부어케	liaison	dev
+w006	word	있어요	이써요	liaison	heldout
+w007	word	읽어	일거	liaison	dev
+w008	word	앉아	안자	liaison	heldout
+w009	word	닭이	달기	liaison	dev
+w010	word	값을	갑쓸	liaison	heldout
+w011	word	넋이	넉씨	liaison	dev
+w012	word	젊어	절머	liaison	heldout
+w013	word	핥아	할타	liaison	dev
+w014	word	읊어	을퍼	liaison	heldout
+w015	word	없어	업써	liaison	dev
+w016	word	밟아	발바	liaison	heldout
+w017	word	흙에	흘게	liaison	dev
+w018	word	삶을	살믈	liaison	heldout
+w019	word	부엌	부억	neutralisation	dev
+w020	word	옷	옫	neutralisation	heldout
+w021	word	낮	낟	neutralisation	dev
+w022	word	꽃	꼳	neutralisation	heldout
+w023	word	밭	받	neutralisation	dev
+w024	word	앞	압	neutralisation	heldout
+w025	word	키읔	키윽	neutralisation	dev
+w026	word	있다	읻따	neutralisation	heldout
+w027	word	빚	빋	neutralisation	dev
+w028	word	솥	솓	neutralisation	heldout
+w029	word	넋	넉	cluster	dev
+w030	word	앉다	안따	cluster	heldout
+w031	word	여덟	여덜	cluster	dev
+w032	word	넓다	널따	cluster	heldout
+w033	word	외곬	외골	cluster	dev
+w034	word	핥다	할따	cluster	heldout
+w035	word	값	갑	cluster	dev
+w036	word	없다	업따	cluster	heldout
+w037	word	닭	닥	cluster	dev
+w038	word	맑다	막따	cluster	heldout
+w039	word	맑게	말께	cluster	dev
+w040	word	읽고	일꼬	cluster	heldout
+w041	word	읽다	익따	cluster	dev
+w042	word	삶	삼	cluster	heldout
+w043	word	젊다	점따	cluster	dev
+w044	word	읊다	읍따	cluster	heldout
+w045	word	밟다	밥따	cluster	dev
+w046	word	밟는	밤는	cluster	heldout
+w047	word	흙	흑	cluster	dev
+w048	word	늙지	늑찌	cluster	heldout
+w049	word	국물	궁물	nasalisation	dev
+w050	word	먹는	멍는	nasalisation	heldout
+w051	word	닫는	단는	nasalisation	dev
+w052	word	옷맵시	온맵씨	nasalisation	heldout
+w053	word	앞마당	암마당	nasalisation	dev
+w054	word	밥물	밤물	nasalisation	heldout
+w055	word	꽃망울	꼰망울	nasalisation	dev
+w056	word	담력	담녁	nasalisation	heldout
+w057	word	침략	침냑	nasalisation	dev
+w058	word	강릉	강능	nasalisation	heldout
+w059	word	항로	항노	nasalisation	dev
+w060	word	대통령	대통녕	nasalisation	heldout
+w061	word	막론	망논	nasalisation	dev
+w062	word	백리	뱅니	nasalisation	heldout
+w063	word	협력	혐녁	nasalisation	dev
+w064	word	십리	심니	nasalisation	heldout
+w065	word	합니다	함니다	nasalisation	dev
+w066	word	있는	인는	nasalisation	heldout
+w067	word	없는	엄는	nasalisation	dev
+w068	word	읽는	잉는	nasalisation	heldout
+w069	word	정류장	정뉴장	nasalisation	dev
+w070	word	독립	동닙	nasalisation	heldout
+w071	word	신라	실라	liquidisation	dev
+w072	word	난로	날로	liquidisation	heldout
+w073	word	천리	철리	liquidisation	dev
+w074	word	칼날	칼랄	liquidisation	heldout
+w075	word	물난리	물랄리	liquidisation	dev
+w076	word	줄넘기	줄럼끼	liquidisation	heldout
+w077	word	광한루	광할루	liquidisation	dev
+w078	word	대관령	대괄령	liquidisation	heldout
+w079	word	의견란	의견난	liquidisation	dev
+w080	word	생산량	생산냥	liquidisation	heldout
+w081	word	결단력	결딴녁	liquidisation	dev
+w082	word	연락	열락	liquidisation	heldout
+w083	word	진리	질리	liquidisation	dev
+w084	word	설날	설랄	liquidisation	heldout
+w085	word	국밥	국빱	tensification	dev
+w086	word	깎다	깍따	tensification	heldout
+w087	word	넋받이	넉빠지	tensification	dev
+w088	word	닭장	닥짱	tensification	heldout
+w089	word	옷고름	옫꼬름	tensification	dev
+w090	word	있던	읻떤	tensification	heldout
+w091	word	꽂고	꼳꼬	tensification	dev
+w092	word	꽃다발	꼳따발	tensification	heldout
+w093	word	낯설다	낟썰다	tensification	dev
+w094	word	밭갈이	받까리	tensification	heldout
+w095	word	곱돌	곱똘	tensification	dev
+w096	word	덮개	덥깨	tensification	heldout
+w097	word	옆집	엽찝	tensification	dev
+w098	word	값지다	갑찌다	tensification	heldout
+w099	word	학교	학꾜	tensification	dev
+w100	word	식당	식땅	tensification	heldout
+w101	word	앉고	안꼬	tensification	dev
+w102	word	얹다	언따	tensification	heldout
+w103	word	닮고	담꼬	tensification	dev
+w104	word	젊지	점찌	tensification	heldout
+w105	word	넓게	널께	tensification	dev
+w106	word	갈등	갈뜽	tensification	heldout
+w107	word	발동	발똥	tensification	dev
+w108	word	절도	절또	tensification	heldout
+w109	word	말살	말쌀	tensification	dev
+w110	word	불소	불쏘	tensification	heldout
+w111	word	일시	일씨	tensification	dev
+w112	word	갈증	갈쯩	tensification	heldout
+w113	word	물질	물찔	tensification	dev
+w114	word	발전	발쩐	tensification	heldout
+w115	word	몰상식	몰쌍식	tensification	dev
+w116	word	할걸	할껄	tensification	heldout
+w117	word	할수록	할쑤록	tensification	dev
+w118	word	갈게	갈께	tensification	heldout
+w119	word	출장	출짱	tensification	dev
+w120	word	결정	결쩡	tensification	heldout
+w121	word	신고	신꼬	tensification	dev
+w122	word	냇가	내까|낻까	saisiot	heldout
+w123	word	샛길	새낄|샏낄	saisiot	dev
+w124	word	콧등	코뜽|콛뜽	saisiot	heldout
+w125	word	깃발	기빨|긷빨	saisiot	dev
+w126	word	햇살	해쌀|핻쌀	saisiot	heldout
+w127	word	뱃속	배쏙|밷쏙	saisiot	dev
+w128	word	콧날	콘날	saisiot	heldout
+w129	word	아랫니	아랜니	saisiot	dev
+w130	word	툇마루	퇸마루	saisiot	heldout
+w131	word	뱃머리	밴머리	saisiot	dev
+w132	word	베갯잇	베갠닏	saisiot	heldout
+w133	word	깻잎	깬닙	saisiot	dev
+w134	word	나뭇잎	나문닙	saisiot	heldout
+w135	word	숫자	숟짜|수짜	saisiot	dev
+w136	word	횟수	회쑤|휃쑤	saisiot	heldout
+w137	word	문법	문뻡	lexicon	dev
+w138	word	인기	인끼	lexicon	heldout
+w139	word	사건	사껀	lexicon	dev
+w140	word	여권	여꿘	lexicon	heldout
+w141	word	물가	물까	lexicon	dev
+w142	word	손가락	손까락	lexicon	heldout
+w143	word	눈길	눈낄	lexicon	dev
+w144	word	산새	산쌔	lexicon	heldout
+w145	word	강가	강까	lexicon	dev
+w146	word	문자	문짜	lexicon	heldout
+w147	word	등불	등뿔	lexicon	dev
+w148	word	조건	조껀	lexicon	heldout
+w149	word	성격	성껵	lexicon	dev
+w150	word	가능성	가능썽	lexicon	heldout
+w151	word	물고기	물꼬기	lexicon	dev
+w152	word	발바닥	발빠닥	lexicon	heldout
+w153	word	술잔	술짠	lexicon	dev
+w154	word	비빔밥	비빔빱	lexicon	heldout
+w155	word	놓고	노코	aspiration	dev
+w156	word	좋던	조턴	aspiration	heldout
+w157	word	쌓지	싸치	aspiration	dev
+w158	word	많고	만코	aspiration	heldout
+w159	word	않던	안턴	aspiration	dev
+w160	word	닳지	달치	aspiration	heldout
+w161	word	각하	가카	aspiration	dev
+w162	word	먹히다	머키다	aspiration	heldout
+w163	word	밝히다	발키다	aspiration	dev
+w164	word	맏형	마텽	aspiration	heldout
+w165	word	좁히다	조피다	aspiration	dev
+w166	word	넓히다	널피다	aspiration	heldout
+w167	word	꽂히다	꼬치다	aspiration	dev
+w168	word	앉히다	안치다	aspiration	heldout
+w169	word	축하	추카	aspiration	dev
+w170	word	입학	이팍	aspiration	heldout
+w171	word	못하다	모타다	aspiration	dev
+w172	word	급히	그피	aspiration	heldout
+w173	word	닿소	다쏘	h-rules	dev
+w174	word	많소	만쏘	h-rules	heldout
+w175	word	싫소	실쏘	h-rules	dev
+w176	word	놓는	논는	h-rules	heldout
+w177	word	쌓네	싼네	h-rules	dev
+w178	word	않네	안네	h-rules	heldout
+w179	word	않는	안는	h-rules	dev
+w180	word	뚫네	뚤레	h-rules	heldout
+w181	word	뚫는	뚤른	h-rules	dev
+w182	word	낳은	나은	h-rules	heldout
+w183	word	놓아	노아	h-rules	dev
+w184	word	쌓이다	싸이다	h-rules	heldout
+w185	word	많아	마나	h-rules	dev
+w186	word	않은	아는	h-rules	heldout
+w187	word	닳아	다라	h-rules	dev
+w188	word	싫어도	시러도	h-rules	heldout
+w189	word	좋아	조아	h-rules	dev
+w190	word	괜찮아	괜차나	h-rules	heldout
+w191	word	곧이듣다	고지듣따	palatalisation	dev
+w192	word	굳이	구지	palatalisation	heldout
+w193	word	미닫이	미다지	palatalisation	dev
+w194	word	땀받이	땀바지	palatalisation	heldout
+w195	word	밭이	바치	palatalisation	dev
+w196	word	벼훑이	벼훌치	palatalisation	heldout
+w197	word	굳히다	구치다	palatalisation	dev
+w198	word	닫히다	다치다	palatalisation	heldout
+w199	word	묻히다	무치다	palatalisation	dev
+w200	word	같이	가치	palatalisation	heldout
+w201	word	끝이	끄치	palatalisation	dev
+w202	word	해돋이	해도지	palatalisation	heldout
+w203	word	의사	의사	ui-ye	dev
+w204	word	의자	의자	ui-ye	heldout
+w205	word	희망	히망	ui-ye	dev
+w206	word	무늬	무니	ui-ye	heldout
+w207	word	띄어	띠어	ui-ye	dev
+w208	word	씌어	씨어	ui-ye	heldout
+w209	word	주의	주의|주이	ui-ye	dev
+w210	word	우리의	우리의|우리에	ui-ye	heldout
+w211	word	강의의	강의의|강이에|강의에|강이의	ui-ye	dev
+w212	word	협의	혀븨|혀비	ui-ye	heldout
+w213	word	의의	의의|의이	ui-ye	dev
+w214	word	계시다	계시다|게시다	ui-ye	heldout
+w215	word	시계	시계|시게	ui-ye	dev
+w216	word	혜택	혜택|헤택	ui-ye	heldout
+w217	word	예절	예절	ui-ye	dev
+w218	word	차례	차례	ui-ye	heldout
+w219	word	지혜	지혜|지헤	ui-ye	dev
+w220	word	가져	가저	ui-ye	heldout
+w221	word	다쳐	다처	ui-ye	dev
+w222	word	쪄	쩌	ui-ye	heldout
+w223	word	민주주의	민주주의|민주주이	ui-ye	dev
+w224	word	솜이불	솜니불	n-insertion	heldout
+w225	word	맨입	맨닙	n-insertion	dev
+w226	word	한여름	한녀름	n-insertion	heldout
+w227	word	색연필	생년필	n-insertion	dev
+w228	word	담요	담뇨	n-insertion	heldout
+w229	word	식용유	시굥뉴	n-insertion	dev
+w230	word	휘발유	휘발류	n-insertion	heldout
+w231	word	서울역	서울력	n-insertion	dev
+w232	word	물약	물략	n-insertion	heldout
+w233	word	솔잎	솔립	n-insertion	dev
+w234	word	늑막염	능망념	n-insertion	heldout
+w235	word	눈요기	눈뇨기	n-insertion	dev
+w236	word	영업용	영엄뇽	n-insertion	heldout
+w237	word	신여성	신녀성	n-insertion	dev
+w238	word	직행열차	지캥녈차	n-insertion	heldout
+w239	word	밤이슬	밤니슬	n-insertion	dev
+w240	word	공업용	공엄뇽	n-insertion	heldout
+w241	word	한입	한닙	n-insertion	dev
+w242	word	논일	논닐	n-insertion	heldout
+w243	word	꽃잎	꼰닙	n-insertion	dev
+w244	word	한국어	한구거	common	heldout
+w245	word	감사합니다	감사함니다	common	dev
+w246	word	안녕하세요	안녕하세요	common	heldout
+w247	word	읽었습니다	일걷씀니다|일거씀니다	common	dev
+w248	word	선생님	선생님	common	heldout
+w249	word	어떻게	어떠케	common	dev
+w250	word	없습니다	업씀니다	common	heldout
+w251	word	좋습니다	조씀니다	common	dev
+w252	word	맛있다	마싣따|마딛따	common	heldout
+w253	word	멋있는	머신는|머딘는	common	dev
+w254	word	몇	멷	common	heldout
+w255	word	몇이	며치	common	dev
+w256	word	옷한벌	오탄벌	common	heldout
+w257	word	꽃향기	꼬턍기	common	dev
+w258	word	넓죽하다	넙쭈카다	common	heldout
+w259	word	밟고	밥꼬	common	dev
+w260	word	앉으세요	안즈세요	common	heldout
+w261	word	읽어요	일거요	common	dev
+w262	word	닭고기	닥꼬기	common	heldout
+w263	word	흙이	흘기	common	dev
+w264	word	맑은	말근	common	heldout
+w265	word	짧다	짤따	common	dev
+w266	word	여덟이	여덜비	common	heldout
+w267	word	잃어버렸어요	이러버려써요	common	dev
+w268	word	들었다	드럳따	common	heldout
+w269	word	먹었어요	머거써요	common	dev
+w270	word	받았다	바닫따	common	heldout
+w271	word	꿇어	꾸러	common	dev
+w272	word	끓는	끌른	common	heldout
+w273	word	독일	도길	common	dev
+w274	word	국제	국쩨	common	heldout
+w275	word	작년	장년	common	dev
+w276	word	학년	항년	common	heldout
+w277	word	백만	뱅만	common	dev
+w278	word	십만	심만	common	heldout
+n01	num	3개	세개	numbers	dev
+n02	num	1개	한개	numbers	heldout
+n03	num	2명	두명	numbers	dev
+n04	num	4마리	네마리	numbers	heldout
+n05	num	20살	스무살	numbers	dev
+n06	num	21살	스물한살	numbers	heldout
+n07	num	5권	다섯꿘|다섣꿘	numbers	dev
+n08	num	10시	열시|열씨	numbers	heldout
+n09	num	3시 30분	세시 삼십뿐|세시 삼십분	numbers	dev
+n10	num	10:30	열시 삼십뿐|열씨 삼십뿐|열시 삼십분|열씨 삼십분	numbers	heldout
+n11	num	1000원	천원	numbers	dev
+n12	num	5000원	오처눤	numbers	heldout
+n13	num	₩25,000	이만 오처눤	numbers	dev
+n14	num	2024년	이천이십싸년	numbers	heldout
+n15	num	6월	유월	numbers	dev
+n16	num	10월	시월	numbers	heldout
+n17	num	3월 1일	사뭘 이릴	numbers	dev
+n18	num	2024년 3월 1일	이천이십싸년 사뭘 이릴	numbers	heldout
+n19	num	2024.3.1	이천이십싸년 사뭘 이릴	numbers	dev
+n20	num	3.14	삼점 일사|삼쩜 일사|삼점 일싸|삼쩜 일싸	numbers	heldout
+n21	num	0.5	영점 오|영쩜 오	numbers	dev
+n22	num	50%	오십 퍼센트	numbers	heldout
+n23	num	1번째	첟뻔째|처뻔째	numbers	dev
+n24	num	2번째	두번째	numbers	heldout
+n25	num	3번	삼번	numbers	dev
+n26	num	제1장	제일장|제일짱	numbers	heldout
+n27	num	100명	뱅명	numbers	dev
+n28	num	12,345	만 이천삼백싸시보	numbers	heldout
+n29	num	1층	일층	numbers	dev
+n30	num	15분	시보분|시봅뿐	numbers	heldout
+n31	num	7일	치릴	numbers	dev
+s01	sentence	저는 학교에 갑니다.	저는 학꾜에 감니다	sentence	dev
+s02	sentence	한국어를 배우고 싶어요.	한구거를 배우고 시퍼요	sentence	heldout
+s03	sentence	날씨가 정말 좋네요.	날씨가 정말 존네요	sentence	dev
+s04	sentence	밥 먹었어요?	밤 머거써요	sentence	heldout
+s05	sentence	그 책을 읽고 있어요.	그 채글 일꼬 이써요	sentence	dev
+s06	sentence	꽃이 많이 피었어요.	꼬치 마니 피어써요	sentence	heldout
+s07	sentence	같이 가자.	가치 가자	sentence	dev
+s08	sentence	할 수 있어요.	할 쑤 이써요	sentence	heldout
+s09	sentence	이것은 무엇입니까?	이거슨 무어심니까	sentence	dev
+s10	sentence	친구들과 함께 놀았다.	친구들과 함께 노랃따	sentence	heldout
+s11	sentence	신라의 수도는 경주였다.	실라의 수도는 경주엳따|실라에 수도는 경주엳따	sentence	dev
+s12	sentence	값이 너무 비싸요.	갑씨 너무 비싸요	sentence	heldout
+s13	sentence	닭이 알을 낳았다.	달기 아를 나앋따	sentence	dev
+s14	sentence	그는 국물을 마셨다.	그는 궁무를 마셛따	sentence	heldout
+s15	sentence	흙이 묻었어요.	흘기 무더써요	sentence	dev
+s16	sentence	여덟 시에 만나요.	여덜 씨에 만나요|여덜 시에 만나요	sentence	heldout
+s17	sentence	옷을 입고 나갔다.	오슬 입꼬 나갇따	sentence	dev
+s18	sentence	우리는 내일 떠납니다.	우리는 내일 떠남니다	sentence	heldout
+s19	sentence	앉아서 기다리세요.	안자서 기다리세요	sentence	dev
+s20	sentence	그것은 사실이 아니다.	그거슨 사시리 아니다	sentence	heldout
+s21	sentence	눈이 와서 길이 미끄럽다.	누니 와서 기리 미끄럽따	sentence	dev
+s22	sentence	편지를 다 읽었다.	편지를 다 일걷따	sentence	heldout
+s23	sentence	어디에 갈 거예요?	어디에 갈 꺼예요|어디에 갈 꺼에요	sentence	dev
+s24	sentence	물을 많이 마셔야 해요.	무를 마니 마셔야 해요|무를 마니 마서야 해요	sentence	heldout
+s25	sentence	선생님께서 설명하셨다.	선생님께서 설명하셛따	sentence	dev
+s26	sentence	한여름에는 덥습니다.	한녀르메는 덥씀니다	sentence	heldout
+s27	sentence	국립 박물관에 갔어요.	궁닙 방물과네 가써요	sentence	dev
+s28	sentence	그는 집안일을 했다.	그는 지반니를 핻따	sentence	heldout
+s29	sentence	연락이 없어서 걱정했다.	열라기 업써서 걱쩡핻따	sentence	dev
+s30	sentence	의사가 되고 싶다.	의사가 되고 십따	sentence	heldout

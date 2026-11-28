@@ -1,0 +1,243 @@
+{
+ "language": "ko",
+ "reference": "espeak-ng 1.52.0 voice ko (library API)",
+ "set": "flores",
+ "sentence_level": {
+  "sentences": 1012,
+  "reference_symbols": 166449,
+  "per": 0.00451189253164633,
+  "per_without_stress": 0.004040345945635061,
+  "exact_sentence": 0.8636363636363636,
+  "exact_sentence_without_stress": 0.8656126482213439,
+  "piper_shape_per": 0.004516523940548282,
+  "piper_shape_exact_sentence": 0.8596837944664032,
+  "word_count_mismatch_sentences": 796,
+  "errors_by_class": {
+   "vowel": {
+    "count": 290,
+    "share": 0.38615179760319573,
+    "per_contribution": 0.0017422754116876642
+   },
+   "stress": {
+    "count": 197,
+    "share": 0.2623169107856192,
+    "per_contribution": 0.0011835457106981718
+   },
+   "consonant": {
+    "count": 93,
+    "share": 0.12383488681757657,
+    "per_contribution": 0.0005587297009894923
+   },
+   "word-boundary": {
+    "count": 78,
+    "share": 0.10386151797603196,
+    "per_contribution": 0.00046861200728150963
+   },
+   "other": {
+    "count": 75,
+    "share": 0.09986684420772303,
+    "per_contribution": 0.0004505884685399131
+   },
+   "length": {
+    "count": 18,
+    "share": 0.023968042609853527,
+    "per_contribution": 0.00010814123244957915
+   }
+  },
+  "top_confusions": [
+   {
+    "edit": " →∅",
+    "count": 71
+   },
+   {
+    "edit": "ˈ→ˌ",
+    "count": 61
+   },
+   {
+    "edit": "ə→ɐ",
+    "count": 50
+   },
+   {
+    "edit": "a→æ",
+    "count": 39
+   },
+   {
+    "edit": "ˈ→∅",
+    "count": 38
+   },
+   {
+    "edit": "ˌ→∅",
+    "count": 22
+   },
+   {
+    "edit": "∅→ˈ",
+    "count": 17
+   },
+   {
+    "edit": "i→∅",
+    "count": 16
+   },
+   {
+    "edit": "i→ɪ",
+    "count": 14
+   },
+   {
+    "edit": "ɛ→∅",
+    "count": 14
+   },
+   {
+    "edit": "∅→i",
+    "count": 12
+   },
+   {
+    "edit": "ˌ→ˈ",
+    "count": 12
+   },
+   {
+    "edit": "ː→∅",
+    "count": 12
+   },
+   {
+    "edit": "∅→ˌ",
+    "count": 12
+   },
+   {
+    "edit": "ɪ→∅",
+    "count": 11
+   },
+   {
+    "edit": "a→∅",
+    "count": 10
+   },
+   {
+    "edit": "∅→j",
+    "count": 10
+   },
+   {
+    "edit": "ɪ→ː",
+    "count": 9
+   },
+   {
+    "edit": "ː→ɪ",
+    "count": 9
+   },
+   {
+    "edit": "ə→∅",
+    "count": 9
+   },
+   {
+    "edit": "t→∅",
+    "count": 8
+   },
+   {
+    "edit": "e→∅",
+    "count": 8
+   },
+   {
+    "edit": "s→∅",
+    "count": 8
+   },
+   {
+    "edit": "ɐ→ə",
+    "count": 7
+   },
+   {
+    "edit": "∅→ ",
+    "count": 7
+   }
+  ],
+  "word_error_by_class": {
+   "lexicon": {
+    "words": 3062,
+    "wrong": 30,
+    "rate": 0.009797517962116264
+   }
+  },
+  "by_subset": {
+   "with-digits": {
+    "sentences": 256,
+    "per": 0.006928503738022534,
+    "exact_sentence": 0.77734375
+   },
+   "no-digits": {
+    "sentences": 756,
+    "per": 0.003547291617632225,
+    "exact_sentence": 0.8928571428571429
+   }
+  },
+  "examples_of_disagreement": [
+   {
+    "id": "flores-devtest-230",
+    "text": "이 프로그램은 현지 시간으로 오후 8시 30분(15.00 UTC)에 시작했습니다.",
+    "reference": "ˈi phˈɯɾoqˌɯɾɛmˌɯn hjˈʌndʑi sˈiqɐnˌɯɾo ˈohu phˈɐr sˈi sˈɐm sˈip pˈun sˈipˈo jˈʌŋ jˈʌŋ jˈuː tˈiː sˈiː ˈe sˈidʑɐkhˌɛt-s-ɯpnˌidɐ",
+    "uccharan": "ˈi phˈɯɾoqˌɯɾɛmˌɯn hjˈʌndʑi sˈiqɐnˌɯɾo ˈohu phˈɐr sˈi sˈɐm sˈip pˈun sˈipˈo jˈʌŋ jˈʌŋ jˌuːtˌiːsˈiː ˈe sˈidʑɐkhˌɛt-s-ɯpnˌidɐ"
+   },
+   {
+    "id": "flores-devtest-917",
+    "text": "\"핀란드는 보트를 즐기기 위한 좋은 여행지이다. \"\"천 개의 호수의 땅(Land of a thousand lakes)\"\"은 호수와 해안 군도에도 수천 개의 섬을 가지고 있다.\"",
+    "reference": "phˈinɾɐndˌɯnɯn pˈothɯɾˌɯɫ tɕˈɯɫqiqˌi wihˈɐn tɕoˈɯn jʌhˈɛŋdʑiˌidɐ tʃhˈʌn ɡɛˈɯj hˈosuˌɯj t-ˈɐŋ lˈand əvə θˈaʊzənd lˈeɪks ˈɯn hˈosuwˌɐ hɛˈɐn ɡˈundoˌedo sˈutʃhʌn ɡɛˈɯj sʌmˈɯɫ ɡˈɐdʑiqˌo ˈit-t-ɐ",
+    "uccharan": "phˈinɾɐndˌɯnɯn pˈothɯɾˌɯɫ tɕˈɯɫqiqˌi wihˈɐn tɕoˈɯn jʌhˈɛŋdʑiˌidɐ tʃhˈʌn ɡɛˈɯj hˈosuˌɯj t-ˈɐŋ lˈænd ɒv ˈeɪ θˈaʊzənd lˈeɪks ˈɯn hˈosuwˌɐ hɛˈɐn ɡˈundoˌedo sˈutʃhʌn ɡɛˈɯj sʌmˈɯɫ ɡˈɐdʑiqˌo ˈit-t-ɐ"
+   },
+   {
+    "id": "flores-devtest-847",
+    "text": "코차모 밸리(Cochamó Valley) - 남아메리카의 요세미티 계곡으로 알려진 칠레 최고의 등반지이며 큰 화강암 벽과 바위산이 다양하게 존재합니다.",
+    "reference": "khˈotʃhɐmˌo pˈɛli kˈɒtʃəmˌəʊ vˈalɪnɐmˈɐmeɾˌikhɐˌɯj josˈemithˌi ɡjˈeqoqˌɯɾo ˈɐljʌdʑˌin tʃhˈile tʃhwˈeqoˌɯj dˈɯŋbɐndʑˌiimjˌʌ khˈɯn hwˈɐqɐŋˌɐm pjˈʌqk-wɐ pˈɐwisˌɐni dɐjˈɐŋhɐqˌe tɕˈondʑɛhˌɐpnidˌɐ",
+    "uccharan": "khˈotʃhɐmˌo pˈɛli kˈɒkəməʊ vˈælɪ nɐmˈɐmeɾˌikhɐˌɯjjosˈemithˌi ɡjˈeqoqˌɯɾo ˈɐljʌdʑˌin tʃhˈile tʃhwˈeqoˌɯj dˈɯŋbɐndʑˌiimjˌʌ khˈɯn hwˈɐqɐŋˌɐm pjˈʌqk-wɐ pˈɐwisˌɐni dɐjˈɐŋhɐqˌe tɕˈondʑɛhˌɐpnidˌɐ"
+   },
+   {
+    "id": "flores-devtest-960",
+    "text": "\"보통 이것은 부정확한 고정관념일 뿐이지만, 파리에서 가장 잘 지낼 수 있는 방법은 여전히 \"\"bien élevé(예의 바른)\"\" 사람처럼 행동하는 것입니다. 이러면 더 쉽게 생활할 수 있을 것입니다.\"",
+    "reference": "pˈothoŋ ˈiqʌsˌɯn pudʑˈʌŋhwɐkhˌɐn ɡodʑˈʌŋqwɐnnjˌʌmiɫ p-ˈunidʑˌimɐn phˈɐɾiˌesʌ ɡɐdʑˈɐŋ tɕˈɐɫ tɕˈinɛɫ sˈu ˈinnɯn pˈɐŋbʌpˌɯn jʌdʑˈʌnhi baɪˈɛn ɪlɪvˈeɪ jeˈɯj pɐɾˈɯn sɐɾˈɐmtʃhʌɾˌʌm hˈɛŋdoŋhˌɐnɯn ɡʌsˈipnidˌɐ iɾˈʌmjʌn dˈʌ swˈipk-e sˈɛŋhwɐɫhˌɐɫ sˈu is-ˈɯɫ ɡʌsˈipnidˌɐ",
+    "uccharan": "pˈothoŋ ˈiqʌsˌɯn pudʑˈʌŋhwɐkhˌɐn ɡodʑˈʌŋqwɐnnjˌʌmiɫ p-ˈunidʑˌimɐn phˈɐɾiˌesʌ ɡɐdʑˈɐŋ tɕˈɐɫ tɕˈinɛɫ sˈu ˈinnɯn pˈɐŋbʌpˌɯn jʌdʑˈʌnhi bˈiːn ɪlˈɛv jeˈɯj pɐɾˈɯn sɐɾˈɐmtʃhʌɾˌʌm hˈɛŋdoŋhˌɐnɯn ɡʌsˈipnidˌɐ iɾˈʌmjʌn dˈʌ swˈipk-e sˈɛŋhwɐɫhˌɐɫ sˈu is-ˈɯɫ ɡʌsˈipnidˌɐ"
+   },
+   {
+    "id": "flores-devtest-182",
+    "text": "미국 지질 조사국(USGS)과 국가 지진 정보 센터에서 아무런 즉각적인 피해 보고가 없었습니다.",
+    "reference": "miqˈuqtɕidʑˈiɫ tɕˈosɐqˌuq ˈʌsɡz ɡwˈɐ ɡˈuqk-ɐ tɕidʑˈin tɕˈʌŋbo sˈenthʌˌesʌ ˈɐmuɾˌʌn tɕˈɯqk-ɐqtɕˌʌqin phˈihɛ pˈoqoqˌɐ ˈʌps-ʌt-s-ˌɯpnidˌɐ",
+    "uccharan": "miqˈuqtɕidʑˈiɫ tɕˈosɐqˌuq jˈuːsz ɡwˈɐ ɡˈuqk-ɐ tɕidʑˈin tɕˈʌŋbo sˈenthʌˌesʌ ˈɐmuɾˌʌn tɕˈɯqk-ɐqtɕˌʌqin phˈihɛ pˈoqoqˌɐ ˈʌps-ʌt-s-ˌɯpnidˌɐ"
+   },
+   {
+    "id": "flores-devtest-411",
+    "text": "문명이라는 단어는 '시민답다'를 뜻하는 라틴어 시빌리스(civilis), 시민을 뜻하는 라틴어 시비스(civis), 그리고 도시 혹은 도시 주를 뜻하는 라틴어 시비타스(citavas)에서 비롯된 것으로 사회의 규모를 정의합니다.",
+    "reference": "mˈunmjʌŋˌiɾɐnˌɯndɐnˈʌnɯn sˈimindˌɐpt-ɐɾˌɯɫ t-ɯs-ˈɐnɯn ɾˈɐthinˌʌ sˈibilˌisɯ sˈɪvɪliz sˈiminˌɯɫ t-ɯs-ˈɐnɯn ɾˈɐthinˌʌ sˈibisˌɯ sˈɪvɪs ɡˈɯɾiqˌo dˈosi hoqˈɯn dˈosi tɕuɾˈɯɫ t-ɯs-ˈɐnɯn ɾˈɐthinˌʌ sibˈithɐsˌɯ sɪtˈɑːvəz ˈesʌ piɾˈot-t-wen ɡˈʌsɯɾˌo sˈɐhweˌɯj ɡjˈumoɾˌɯɫ tɕʌŋˈɯjhɐpnˌidɐ",
+    "uccharan": "mˈunmjʌŋˌiɾɐnˌɯndɐnˈʌnɯn sˈimindˌɐpt-ɐɾˌɯɫ t-ɯs-ˈɐnɯn ɾˈɐthinˌʌ sˈibilˌisɯ sˈɪvɪlɪz sˈiminˌɯɫ t-ɯs-ˈɐnɯn ɾˈɐthinˌʌ sˈibisˌɯ sˈɪvɪs ɡˈɯɾiqˌo dˈosi hoqˈɯn dˈosi tɕuɾˈɯɫ t-ɯs-ˈɐnɯn ɾˈɐthinˌʌ sibˈithɐsˌɯ sˌiːaɪtˈiːeɪvəz ˈesʌ piɾˈot-t-wen ɡˈʌsɯɾˌo sˈɐhweˌɯj ɡjˈumoɾˌɯɫ tɕʌŋˈɯjhɐpnˌidɐ"
+   },
+   {
+    "id": "flores-devtest-937",
+    "text": "몰도바의 수도는 키시나누(Chişinău)이다. 언어는 루마니아어이지만 러시아어가 널리 사용된다.",
+    "reference": "mˈoɫdobˌɐɯjsudˈonɯn khisˈinɐnˌu tʃˈɪʃɪnˌaʊ ˈidɐ ʌnˈʌnɯn ɾˈumɐnˌiɐˌʌidʑˌimɐn ɾˈʌsiˌɐʌqˌɐnˈʌli sɐjˈoŋdwendˌɐ",
+    "uccharan": "mˈoɫdobˌɐɯjsudˈonɯn khisˈinɐnˌu tʃˈaɪsɪnaʊ ˈidɐ ʌnˈʌnɯn ɾˈumɐnˌiɐˌʌidʑˌimɐn ɾˈʌsiˌɐʌqˌɐnˈʌli sɐjˈoŋdwendˌɐ"
+   },
+   {
+    "id": "flores-devtest-93",
+    "text": "TV 보도는 공장에서 나오는 흰 연기를 보여줍니다.",
+    "reference": "tˈiː vˈiː podˈonɯn ɡˈoŋdʑɐŋˌesʌnɐˈonɯn hˈɯjn jˈʌnqiɾˌɯɫ pˈojʌdʑˌupnidˌɐ",
+    "uccharan": "tˌiːvˈiː podˈonɯn ɡˈoŋdʑɐŋˌesʌnɐˈonɯn hˈɯjn jˈʌnqiɾˌɯɫ pˈojʌdʑˌupnidˌɐ"
+   },
+   {
+    "id": "flores-devtest-6",
+    "text": "그는 무선 도어벨(Wi-Fi doorbell)을 만들었다고 말했다.",
+    "reference": "ɡˈɯnɯnmusˈʌn dˈoʌbˌeɫ wˈaɪfˌaɪ dˈɔːbɛl ˈɯɫmˈɐndɯɾˌʌt-t-ɐqˌomˈɐɫhɛt-t-ˌɐ",
+    "uccharan": "ɡˈɯnɯnmusˈʌn dˈoʌbˌeɫ wˈɪfˈaɪ dˈɔːbɛl ˈɯɫmˈɐndɯɾˌʌt-t-ɐqˌomˈɐɫhɛt-t-ˌɐ"
+   },
+   {
+    "id": "flores-devtest-749",
+    "text": "1537년 아순시온(Asunción)이 설립된 이래 파라과이는 토착적인 특징과 정체성을 상당 부분 유지해 왔습니다.",
+    "reference": "tʃhˈʌn ˈopˈɛq sˈɐm sˈiptʃhˈirnjˈʌn ɐsˈunsiˌon ɐsˌʌnsɪˈɒn ˈi sʌlˈipt-wen ˈiɾɛ phɐɾˈɐqwɐˌinɯn thˈotʃhɐqtɕˌʌqin thˈɯqtɕiŋqwˌɐ tɕˈʌŋtʃhesˌʌŋɯɫ sˈɐŋdɐŋ pubˈun jˈudʑihˌɛ wˈɐt-s-ɯpnˌidɐ",
+    "uccharan": "tʃhˈʌn ˈopˈɛq sˈɐm sˈiptʃhˈirnjˈʌn ɐsˈunsiˌon ɐsˈʌnʃən ˈi sʌlˈipt-wen ˈiɾɛ phɐɾˈɐqwɐˌinɯn thˈotʃhɐqtɕˌʌqin thˈɯqtɕiŋqwˌɐ tɕˈʌŋtʃhesˌʌŋɯɫ sˈɐŋdɐŋ pubˈun jˈudʑihˌɛ wˈɐt-s-ɯpnˌidɐ"
+   },
+   {
+    "id": "flores-devtest-693",
+    "text": "최남부에는 나이아가라(Niagara) 폭포가 있고 북부에는 무스코카(Muskoka) 등 개척하지 않은 자연의 아름다움의 본고장이 펼쳐져 있다.",
+    "reference": "tʃhwˈenɐmbˌuenˌɯnnˈɐiˌɐqɐɾˌɐ naɪˈaɡɹə phˈoqphoqˌɐ ˈit-k-o pˈuqp-uˌenɯnmˈusɯkhˌokhɐ mʌskˈəʊkə dˈɯŋ ɡˈɛtʃhʌkhˌɐdʑi ɐnˈɯn tɕˈɐjʌnˌɯj ɐɾˈɯmdɐˌumɯj pˈonqodʑˌɐŋi phjˈʌɫtʃhjʌdʑjˌʌ ˈit-t-ɐ",
+    "uccharan": "tʃhwˈenɐmbˌuenˌɯnnˈɐiˌɐqɐɾˌɐ naɪˈæɡɹɐ phˈoqphoqˌɐ ˈit-k-o pˈuqp-uˌenɯnmˈusɯkhˌokhɐ mˈʌskəʊkɐ dˈɯŋ ɡˈɛtʃhʌkhˌɐdʑi ɐnˈɯn tɕˈɐjʌnˌɯj ɐɾˈɯmdɐˌumɯj pˈonqodʑˌɐŋi phjˈʌɫtʃhjʌdʑjˌʌ ˈit-t-ɐ"
+   },
+   {
+    "id": "flores-devtest-293",
+    "text": "이스라엘은 협정이 이루어지자 이 구역의 현재 주둔군을 10년간 두는 것을 요구했고, PA는 주둔군이 5년 후에 떠나는 것에 동의했다.",
+    "reference": "ˈisɯɾˌɐeɾˌɯn hjˈʌptɕʌŋˌi ˈiɾuˌʌdʑidʑˌɐ ˈi ɡˈujʌqˌɯj hjˈʌndʑɛ tɕudˈunqunˌɯɫ sˈipnjˈʌnqɐn dˈunɯn ɡʌsˈɯɫ jˈoquhˌɛt-k-o pˈɑːnˈɯn tɕudˈunqunˌi ˈonjˈʌn hˈue t-ˈʌnɐnˌɯn ɡˈʌse doŋˈɯjhɛt-t-ˌɐ",
+    "uccharan": "ˈisɯɾˌɐeɾˌɯn hjˈʌptɕʌŋˌi ˈiɾuˌʌdʑidʑˌɐ ˈi ɡˈujʌqˌɯj hjˈʌndʑɛ tɕudˈunqunˌɯɫ sˈipnjˈʌnqɐn dˈunɯn ɡʌsˈɯɫ jˈoquhˌɛt-k-o pˌiːˈeɪnˈɯn tɕudˈunqunˌi ˈonjˈʌn hˈue t-ˈʌnɐnˌɯn ɡˈʌse doŋˈɯjhɛt-t-ˌɐ"
+   }
+  ]
+ }
+}
