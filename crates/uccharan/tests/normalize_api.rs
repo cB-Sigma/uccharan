@@ -732,6 +732,30 @@ fn malay_forms() {
     }
 }
 
+/// Lithuanian: CLDR cardinals with the plural of the scale words, the year
+/// and day before m. and d. as ordinals, money in the amount's form.
+#[test]
+fn lithuanian_forms() {
+    for (t, want) in [
+        ("Atvyko 25 žmonės.", "Atvyko dvidešimt penki žmonės."),
+        (
+            "2024 m. kovo 15 d.",
+            "du tūkstančiai dvidešimt ketvirtų metų kovo penkioliktą dieną.",
+        ),
+        ("21000", "dvidešimt vienas tūkstantis"),
+        ("15000", "penkiolika tūkstančių"),
+        ("3,5", "trys kablelis penki"),
+        ("21 €", "dvidešimt vienas euras"),
+        ("5 €", "penki eurai"),
+        ("10 €", "dešimt eurų"),
+        ("3-iasis", "trečias"),
+    ] {
+        let n = norm(t, Lang::Lt);
+        check(t, &n);
+        assert_eq!(n.text, want, "{t}");
+    }
+}
+
 /// Latvian: CLDR cardinals, ordinals in the case of the word after them,
 /// the year-first date, euro after the amount, the decimal comma.
 #[test]
@@ -1006,6 +1030,7 @@ fn latin_numbers_round_trip() {
         (Lang::Ru, 0.5),
         (Lang::Sw, 1.0),
         (Lang::Lv, 5.0),
+        (Lang::Lt, 17.5),
         (Lang::Vi, 18.0),
         (Lang::Uk, 0.5),
         (Lang::Tl, 0.5),

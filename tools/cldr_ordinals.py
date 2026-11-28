@@ -105,6 +105,19 @@ def main() -> int:
         if lang in EAST_SLAVIC:
             # $(cardinal,one{…})$ takes the "one" form for 21, 31, … too.
             out.append("plural: east-slavic")
+        if lang == "lt":
+            # one / few / other by the Lithuanian plural rules.
+            out.append("plural: lithuanian")
+            # CLDR writes the thousands of a compound ordinal "tūkstant[ai >>]"
+            # (du tūkstantai …); the plural is tūkstančiai.
+            out.append("# tūkstan[čiai >>|t…]: CLDR writes tūkstant[ai >>] (du tūkstantai …).")
+            def fix(line: str) -> str:
+                m = re.search(r"tūkstant\[ai >>(\|([^\]]*))?\]", line)
+                if not m:
+                    return line
+                return line[: m.start()] + f"tūkstan[čiai >>|t{m.group(2) or ''}]" + line[m.end() :]
+            for name in sets:
+                sets[name] = [fix(l) for l in sets[name]]
         for s in sorted(keep, key=lambda x: (x.startswith("%%"), x)):
             out.append(f"{s}:")
             for line in sets[s]:

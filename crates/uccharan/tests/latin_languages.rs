@@ -1064,3 +1064,40 @@ fn bosnian() {
         assert_eq!(got, uccharan::profile::nfd(want), "{text}");
     }
 }
+
+#[test]
+fn lithuanian() {
+    // Penultimate stress by default with the listed words, palatalisation
+    // before front vowels and a soft i, ia as e, the ogonek vowels long, and
+    // the reference voice's numbers (tens and units as one word, tūkstantis
+    // after a count ending in 1).
+    check(
+        Lang::Lt,
+        &[
+            ("labas", "l̩ˈabas"),
+            ("žmonių", "ʒmˈoːnʲʲuː"),
+            ("kurią", "kˈurʲaː"),
+            ("tačiau", "tatɕˈeu"),
+            ("buvo", "bˈuvoː"),
+            ("reikia", "rʲeˈɪkʲe"),
+            ("šiaurės", "ɕeˈurʲees"),
+            ("21", "dvʲˈɪdʲeɕimtvʲˈienas"),
+            ("22000", "dvʲˈɪdʲeɕimtdu tˈuːkstantɕei"),
+            ("101", "ɕimtas vʲˈienas"),
+        ],
+    );
+    let p = Phonemizer::new();
+    let mut o = Options::new(Lang::Lt);
+    o.mode = uccharan::Mode::Improved;
+    for (text, want) in [
+        ("vanduo", "vandˈuo"),
+        ("informacijos", "infoːrmˈatsʲijoːs"),
+        ("dažnai", "daʒnˈai"),
+    ] {
+        assert_eq!(
+            uccharan::profile::nfd(&p.phonemize(text, &o)),
+            uccharan::profile::nfd(want),
+            "{text}"
+        );
+    }
+}

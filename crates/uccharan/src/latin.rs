@@ -875,11 +875,6 @@ impl Latin {
         // the last demoted to secondary.
         if lower.contains('+') {
             let parts: Vec<&str> = lower.split('+').filter(|p| !p.is_empty()).collect();
-            if self.join_keep {
-                return parts.iter().map(|p| self.word(p, compat)).collect();
-            }
-            // The part that keeps its primary stress: the last one that has
-            // one (Indonesian "lima+belas": belas is unstressed).
             // `[words]` entries written `+word` are the reading of a part
             // inside such a compound only (Indonesian `+belas`).
             let part = |p: &str| match self.words.get(&format!("+{p}")) {
@@ -892,6 +887,11 @@ impl Latin {
                 }
                 None => self.word(p, compat),
             };
+            if self.join_keep {
+                return parts.iter().map(|p| part(p)).collect();
+            }
+            // The part that keeps its primary stress: the last one that has
+            // one (Indonesian "lima+belas": belas is unstressed).
             let keep = parts
                 .iter()
                 .rposition(|p| *p != "ì" && part(p).contains('ˈ'))

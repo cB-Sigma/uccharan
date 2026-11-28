@@ -81,6 +81,7 @@ const GROUPS = [
     ["bs", "Bosnian · Bosanski", ["Sastanak je 5. maja 2024. u 10:30, karta košta 20 KM.", "Ćevapi u Sarajevu su najbolji."]],
     ["fi", "Finnish · Suomi", ["Hyvää huomenta, mitä kuuluu?"]],
     ["ca", "Catalan · Català", ["Bon dia, com estàs?"]],
+    ["lt", "Lithuanian · Lietuvių", ["Labas! 2024 m. kovo 15 d. bilietas kainavo 21 €, traukinys išvyksta 10:30."]],
     ["lv", "Latvian · Latviešu", ["Labdien! 2024. gada 15. martā biļete maksāja 12,50 €, vilciens atiet plkst. 10.30."]],
   ]],
   ["Southeast Asian", [

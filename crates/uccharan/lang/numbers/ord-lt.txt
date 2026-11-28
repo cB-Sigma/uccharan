@@ -1,0 +1,171 @@
+# Ordinal number words of 'lt': rule sets from Unicode CLDR
+# common/rbnf/lt.xml (Unicode License v3, see NOTICE), written out by
+# tools/cldr_ordinals.py.
+plural: lithuanian
+# tūkstan[čiai >>|t…]: CLDR writes tūkstant[ai >>] (du tūkstantai …).
+%spellout-cardinal-feminine:
+0: nulis;
+1: viena;
+2: dvi;
+3: trys;
+4: =%%spellout-cardinal-stem-few=ios;
+10: dešimt;
+11: =%%spellout-cardinal-stem-few=a;
+20: <%spellout-cardinal-feminine-accusative<dešimt[ >>];
+100: šimtas[ >>];
+200: <%spellout-cardinal-masculine< šimtai[ >>];
+1000: tūkstantis[ >>];
+2000: <%spellout-cardinal-masculine< $(cardinal,one{tūkstantis}few{tūkstančiai}other{tūkstančių})$[ >>];
+1000000: <%spellout-cardinal-masculine< $(cardinal,one{milijonas}few{milijonai}other{milijonų})$[ >>];
+1000000000: <%spellout-cardinal-masculine< $(cardinal,one{milijardas}few{milijardai}other{milijardų})$[ >>];
+1000000000000: <%spellout-cardinal-masculine< $(cardinal,one{trilijonas}few{trilijonai}other{trilijonų})$[ >>];
+1000000000000000: <%spellout-cardinal-masculine< $(cardinal,one{kvadrilijonas}few{kvadrilijonai}other{kvadrilijonų})$[ >>];
+%spellout-cardinal-feminine-accusative:
+0: nulis;
+1: vieną;
+2: dvi;
+3: tris;
+4: =%%spellout-cardinal-stem-few=ias;
+10: dešimt;
+11: =%%spellout-cardinal-stem-few=ą;
+20: <%spellout-cardinal-feminine-accusative<dešimt[ >>];
+100: šimtas[ >>];
+200: <%spellout-cardinal-masculine< šimtai[ >>];
+1000: tūkstantis[ >>];
+2000: <%spellout-cardinal-masculine< $(cardinal,one{tūkstantis}few{tūkstančiai}other{tūkstančių})$[ >>];
+1000000: <%spellout-cardinal-masculine< $(cardinal,one{milijonas}few{milijonai}other{milijonų})$[ >>];
+1000000000: <%spellout-cardinal-masculine< $(cardinal,one{milijardas}few{milijardai}other{milijardų})$[ >>];
+1000000000000: <%spellout-cardinal-masculine< $(cardinal,one{trilijonas}few{trilijonai}other{trilijonų})$[ >>];
+1000000000000000: <%spellout-cardinal-masculine< $(cardinal,one{kvadrilijonas}few{kvadrilijonai}other{kvadrilijonų})$[ >>];
+%spellout-cardinal-masculine:
+0: nulis;
+1: vienas;
+2: du;
+3: trys;
+4: =%%spellout-cardinal-stem-few=i;
+10: dešimt;
+11: =%%spellout-cardinal-stem-few=a;
+20: <%spellout-cardinal-feminine-accusative<dešimt[ >>];
+100: šimtas[ >>];
+200: <%spellout-cardinal-masculine< šimtai[ >>];
+1000: tūkstantis[ >>];
+2000: <%spellout-cardinal-masculine< $(cardinal,one{tūkstantis}few{tūkstančiai}other{tūkstančių})$[ >>];
+1000000: <%spellout-cardinal-masculine< $(cardinal,one{milijonas}few{milijonai}other{milijonų})$[ >>];
+1000000000: <%spellout-cardinal-masculine< $(cardinal,one{milijardas}few{milijardai}other{milijardų})$[ >>];
+1000000000000: <%spellout-cardinal-masculine< $(cardinal,one{trilijonas}few{trilijonai}other{trilijonų})$[ >>];
+1000000000000000: <%spellout-cardinal-masculine< $(cardinal,one{kvadrilijonas}few{kvadrilijonai}other{kvadrilijonų})$[ >>];
+%spellout-ordinal-feminine:
+0: =%%spellout-ordinal-base=a;
+100: šimt[as >>|a];
+200: <%spellout-cardinal-masculine<šimt[ai >>|a];
+1000: tūkstant[is >>|a];
+2000: <%spellout-cardinal-masculine<tūkstan[čiai >>|ta];
+%spellout-ordinal-feminine-accusative:
+0: =%spellout-ordinal-masculine-accusative=;
+%spellout-ordinal-feminine-genitive:
+0: =%%spellout-ordinal-base=os;
+%spellout-ordinal-feminine-locative:
+0: =%%spellout-ordinal-base=oje;
+%spellout-ordinal-masculine:
+0: =%%spellout-ordinal-base=as;
+100: šimt[as >>];
+200: <%spellout-cardinal-masculine< šimt[ai >>];
+1000: tūkstant[is >>];
+2000: <%spellout-cardinal-masculine< tūkstan[čiai >>|t];
+%spellout-ordinal-masculine-accusative:
+0: =%%spellout-ordinal-base=ą;
+%spellout-ordinal-masculine-genitive:
+0: =%%spellout-ordinal-base=o;
+%spellout-ordinal-masculine-locative:
+0: =%%spellout-ordinal-base=ame;
+%spellout-ordinal-masculine-plural:
+0: =%%spellout-ordinal-base-i=i;
+100: šimt[as >>|i];
+200: <%spellout-cardinal-masculine<šimt[ai >>|i];
+1000: tūkstant[is >>|i];
+2000: <%spellout-cardinal-masculine<tūkstan[čiai >>|ti];
+%spellout-ordinal-masculine-plural-genitive:
+0: =%%spellout-ordinal-base=ų;
+%spellout-ordinal-masculine-plural-instrumental:
+0: =%%spellout-ordinal-base=ais;
+%spellout-ordinal-neuter:
+0: =%spellout-ordinal-feminine=;
+%%fractions-feminine:
+10: <%spellout-cardinal-feminine< $(cardinal,one{dešimtosio}other{dešimtosios})$;
+100: <%spellout-cardinal-feminine< $(cardinal,one{šimtosio}other{šimtosios})$;
+1000: <%spellout-cardinal-feminine< $(cardinal,one{tūkstantosio}other{tūkstantosios})$;
+10000: <%spellout-cardinal-feminine< $(cardinal,one{dešimttūkstantosio}other{dešimttūkstantosios})$;
+100000: <%spellout-cardinal-feminine< $(cardinal,one{šimtatūkstantosio}other{šimtatūkstantosios})$;
+1000000: <%spellout-cardinal-feminine< $(cardinal,one{milijonosio}other{milijonosios})$;
+10000000: <%spellout-cardinal-feminine< $(cardinal,one{dešimtmilijonosio}other{dešimtmilijonosios})$;
+100000000: <%spellout-cardinal-feminine< $(cardinal,one{šimtamilijonosio}other{šimtamilijonosios})$;
+1000000000: <0<;
+%%fractions-feminine-accusative:
+10: <%spellout-cardinal-feminine-accusative< $(cardinal,one{dešimtąsias}other{dešimtąsias})$;
+100: <%spellout-cardinal-feminine-accusative< $(cardinal,one{šimtąsias}other{šimtąsias})$;
+1000: <%spellout-cardinal-feminine-accusative< $(cardinal,one{tūkstantąsias}other{tūkstantąsias})$;
+10000: <%spellout-cardinal-feminine-accusative< $(cardinal,one{dešimttūkstantąsias}other{dešimttūkstantąsias})$;
+100000: <%spellout-cardinal-feminine-accusative< $(cardinal,one{šimtatūkstantąsias}other{šimtatūkstantąsias})$;
+1000000: <%spellout-cardinal-feminine-accusative< $(cardinal,one{milijonąsias}other{milijonąsias})$;
+10000000: <%spellout-cardinal-feminine-accusative< $(cardinal,one{dešimtmilijonąsias}other{dešimtmilijonąsias})$;
+100000000: <%spellout-cardinal-feminine-accusative< $(cardinal,one{šimtamilijonąsias}other{šimtamilijonąsias})$;
+1000000000: <0<;
+%%spellout-cardinal-stem-few:
+0: 0;
+1: 1;
+2: 2;
+3: 3;
+4: ketur;
+5: penk;
+6: šeš;
+7: septyn;
+8: aštuon;
+9: devyn;
+10: 10;
+11: vienuolik;
+12: dvylik;
+13: trylik;
+14: keturiolik;
+15: penkiolik;
+16: šešiolik;
+17: septyniolik;
+18: aštuoniolik;
+19: devyniolik;
+20: =%spellout-cardinal-masculine=;
+%%spellout-ordinal-base:
+0: nulin;
+1: pirm;
+2: antr;
+3: treči;
+4: ketvirt;
+5: penkt;
+6: šešt;
+7: septint;
+8: aštunt;
+9: devint;
+10: dešimt;
+11: vienuolikt;
+12: dvylikt;
+13: trylikt;
+14: keturiolikt;
+15: penkiolikt;
+16: šešiolikt;
+17: septyniolikt;
+18: aštuoniolikt;
+19: devyniolikt;
+20: <%spellout-cardinal-feminine-accusative<dešimt[ >>];
+100: šimt[as >>];
+200: <%spellout-cardinal-masculine< šimt[ai >>];
+1000: tūkstant[is >>];
+2000: <%spellout-cardinal-masculine< tūkstan[čiai >>|t];
+%%spellout-ordinal-base-i:
+0: nulinis;
+1: pirm;
+2: antr;
+3: tret;
+4: =%%spellout-ordinal-base=;
+20: <%spellout-cardinal-feminine-accusative<dešimt[ >>];
+100: šimt[as >>];
+200: <%spellout-cardinal-masculine< šimt[ai >>];
+1000: tūkstant[is >>];
+2000: <%spellout-cardinal-masculine< tūkstan[čiai >>|t];

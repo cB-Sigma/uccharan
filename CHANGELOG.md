@@ -7,6 +7,38 @@ All notable changes are listed here. The format follows
 
 ### Added
 
+- **Lithuanian** (`lt`, also `lt-lt`, `lit`, `lithuanian`; espeak voice `lt`). Letter rules written
+  from descriptions of the language (not from espeak-ng): the long vowels, palatalisation before
+  front vowels and a soft i, ia as e, assimilation and final devoicing; the free stress on the
+  penult by default, with 61 words listed as the reference voice stresses them in compatible mode
+  and 75 frequent words with their standard stress, a stressed final -uo and the stress before
+  -cija in improved mode (no stress dictionary is bundled). Compatible mode keeps the voice's
+  notation and numbers (tens and units as one word; new `scale-agree baltic`, `plural: lithuanian`
+  for CLDR rules); improved mode writes the standard notation. Numbers by the CLDR rules (with the
+  thousands of compound ordinals corrected), ordinals by suffix and before *m.*/*d.*, dates in
+  CLDR's order, money in the amount's form, clock times, abbreviations. Held-out FLORES-200
+  against espeak-ng 1.52.0: PER 1.12 % (0.98 % without digits); improved-mode test words 14/30
+  (reference 8/30); normalise-only held-out rows 14/16; 1.8× espeak-ng's throughput on one thread.
+- **Serbian** (`sr`, also `srp`, `sr-rs`, `sr-latn`, `sr-cyrl`, `sr-latn-rs`, `sr-cyrl-rs`, `sr-me`,
+  `serbian`; espeak voice `sr`, as the Piper `sr_RS` voice uses), in Cyrillic or Latin script:
+  Cyrillic is read as its Latin spelling (`src/sh.rs`), and normalise-only mode writes the words it
+  makes for a Cyrillic text in Cyrillic. Rules in `lang/sh.lang` (to be shared with Croatian and
+  Bosnian) and `lang/sr.lang`, written from descriptions of the standard language: ʎ ɲ dʒ dʑ tɕ,
+  voicing inside words and across words, the velar nasal; improved mode with initial stress, the
+  stress of loanword endings (-ija, -ika, -ički, -ura, -ista), a list of about 50 common words
+  stressed later, syllabic r̩, x for h and unstressed clitics; compatible mode with the reference
+  voice's reduced vowels, open a before r and j, secondary stress and verb forms. Numbers by
+  CLDR's Serbian rules (`lang/numbers/ord-sr.txt`), ordinals with a full stop, dates, clock times,
+  `RSD`, `din.` and `KM` before or after the amount, agreeing currency words, abbreviations in
+  both alphabets. Held-out Tatoeba (2,000 sentences) against espeak-ng 1.52.0: PER 0.09 % (98.9 %
+  identical); improved-mode gold set 44/46 test words; normaliser rows 13/15 held-out; 1.5×
+  espeak-ng's speed. Python, WebAssembly, C and the demo take the new tag; the WebAssembly core
+  grows by 37 KB (2,561,229 bytes with Latvian).
+- A currency code (`currency-code`) is also read after its amount ("100 din.", "50 KM"), and
+  `currency-rules` takes a code as well as a sign.
+- Improved mode reads a number at the end of a sentence after one of the language's ordinal
+  context words as an ordinal, the full stop ending the sentence too ("maja 2024.", German
+  "am 3.").
 - **Bosnian** (`bs`, also `bos`, `bs-ba`, `bs-latn`, `bs-cyrl`, `bosnian`; espeak voice `bs`; no
   open voice is known to be trained on it), in Latin or Cyrillic script, on Serbian's rules with
   its own (`lang/bs.lang`): the reference voice's habits (as its Croatian voice, with šta

@@ -34,6 +34,10 @@ pub struct Rbnf {
     /// for counts ending in 1 but not 11 (Russian двадцать одна тысяча),
     /// not only for 1.
     pub east_slavic: bool,
+    /// `plural: lithuanian`: one for counts ending in 1, few for counts
+    /// ending in 2-9, other for the rest and for 11-19 (dvidešimt vienas
+    /// tūkstantis, du tūkstančiai, dešimt tūkstančių).
+    pub lithuanian: bool,
 }
 
 /// The ordinal rule file of a language, when it has one.
@@ -57,6 +61,7 @@ pub fn ordinal_rules_for(tag: &str) -> Option<&'static str> {
         "ru" => include_str!("../lang/numbers/ord-ru.txt"),
         "uk" => include_str!("../lang/numbers/ord-uk.txt"),
         "lv" => include_str!("../lang/numbers/ord-lv.txt"),
+        "lt" => include_str!("../lang/numbers/ord-lt.txt"),
         "pt" | "pt-br" => include_str!("../lang/numbers/ord-pt.txt"),
         "ro" => include_str!("../lang/numbers/ord-ro.txt"),
         "sr" => SR,
@@ -97,6 +102,7 @@ pub fn rules_for(tag: &str) -> Option<&'static str> {
         "ur" => include_str!("../lang/numbers/ur.txt"),
         "vi" => include_str!("../lang/numbers/vi.txt"),
         "lv" => include_str!("../lang/numbers/lv.txt"),
+        "lt" => include_str!("../lang/numbers/lt.txt"),
         "vi-vn-x-south" => include_str!("../lang/numbers/vi-south.txt"),
         _ => return None,
     })
@@ -110,6 +116,10 @@ impl Rbnf {
         for line in text.lines() {
             let line = line.trim();
             if line.is_empty() || line.starts_with('#') {
+                continue;
+            }
+            if line == "plural: lithuanian" {
+                r.lithuanian = true;
                 continue;
             }
             if line == "plural: east-slavic" {
@@ -253,14 +263,22 @@ impl Rbnf {
                     let rest: String = cs[i + 2..].iter().collect();
                     let Some(end) = rest.find(")$") else { break };
                     let q = n / d;
-                    let one = if self.east_slavic {
+                    let teen = (11..=19).contains(&(q % 100));
+                    let one = if self.lithuanian {
+                        q % 10 == 1 && !teen
+                    } else if self.east_slavic {
                         q % 10 == 1 && q % 100 != 11
                     } else {
                         q == 1
                     };
+                    let few = if self.lithuanian {
+                        (2..=9).contains(&(q % 10)) && !teen
+                    } else {
+                        (2..=4).contains(&(q % 10)) && !(12..=14).contains(&(q % 100))
+                    };
                     let cat = if one {
                         "one"
-                    } else if (2..=4).contains(&(q % 10)) && !(12..=14).contains(&(q % 100)) {
+                    } else if few {
                         "few"
                     } else {
                         "other"

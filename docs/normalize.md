@@ -174,6 +174,14 @@ Number spans carry `value` (the digits read).
   `Sh`) and units (*5 km* kilomita tano) before the amount, clock times in Swahili time (*9:30*
   saa tatu na nusu, *14:00* saa nane; *saa* is not said twice after "saa"), dates as *tarehe …*
   with Swahili month names, and *n.k.*, *k.m.*, *Bw.*, *Bi.*, *Dkt.*, *Prof.*, *Mhe.*
+- **Lithuanian** (lt): cardinals by the CLDR rules, the scale word in the form the count takes
+  (*21000* dvidešimt vienas tūkstantis, *2024* du tūkstančiai dvidešimt keturi, *15000*
+  penkiolika tūkstančių), the decimal comma said *kablelis*; ordinals with a suffix (*3-iasis*
+  trečias, *5-oji* penkta, *-ame*, *-ojo*) and before *m.*, *metais* and *d.* in the case these take
+  (*2024 m. kovo 15 d.* du tūkstančiai dvidešimt ketvirtų metų kovo penkioliktą dieną); dates in
+  CLDR's order; €, $, £ and ¥ after the amount in its form (*21 €* dvidešimt vienas euras, *5 €*
+  penki eurai, *10 €* dešimt eurų); clock times *10:30*; *pvz.*, *t. y.*, *kt.*, *m.*, *d.*,
+  *val.*, *min.*, *proc.*, *tūkst.*, *mln.*, *mlrd.*, *prof.*, *dr.*, *g.*, *nr.*, *šv.*.
 - **Latvian** (lv): cardinals in the written forms of Unicode CLDR (*divsimt*, *tūkstoš
   deviņsimt*, *divtūkstoš divdesmit četri*), the decimal comma said *komats*, *procenti*;
   ordinals with a full stop in the case of the word after them (*1998. gadā* tūkstoš deviņsimt

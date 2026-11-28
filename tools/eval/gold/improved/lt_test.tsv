@@ -1,0 +1,43 @@
+# Lithuanian (standard Lithuanian): improved-mode gold set, test split.
+# Written by hand before any improved-mode work on the language was measured on
+# it; the dev/test split was fixed when the file was written. Test rows are
+# scored once per change of the language and never used to adjust rules.
+# Sources (standard descriptions; no phonemizer):
+#   Wikipedia, "Lithuanian phonology", "Lithuanian accentuation" and "Help:IPA/Lithuanian"; Ambrazas et al. (1997), Lithuanian Grammar, ch. 1; Mathiassen (1996), A Short Grammar of Lithuanian
+# Notation: the stressed syllable of the standard language (stress is free and not written); every consonant but j is palatalised (ʲ) before a front vowel or a soft i; ė eː, ę æː, ą aː, y į iː, ų ū uː, o oː; the short e and ia after a soft consonant are written e; the short i is ɪ under stress and i elsewhere; c č dž are ts tʃ dʒ; š ž ʃ ʒ.
+# check=ipa: segments must equal one expected form after notational
+# normalisation (stress marks, tie bars, non-syllabic and syllabic marks
+# removed; vowel length not compared; a long consonant written with ː counts
+# as double); the primary stress must fall on the same vowel. Alternatives are
+# separated by |.
+# id	word	expected
+lt-t01	šalis	ʃalʲˈɪs
+lt-t02	miškas	mʲˈɪʃkas
+lt-t03	upelis	upʲˈelʲis
+lt-t04	ežeras	ˈeʒʲeras
+lt-t05	kelias	kʲˈelʲes
+lt-t06	tėvas	tʲˈeːvas
+lt-t07	motina	mˈoːtʲina
+lt-t08	brolis	brˈoːlʲis
+lt-t09	sesuo	sʲesˈuo
+lt-t10	draugas	drˈauɡas
+lt-t11	mokytojas	mˈoːkʲiːtoːjas
+lt-t12	gydytojas	ɡʲˈiːdʲiːtoːjas
+lt-t13	ligoninė	lʲiɡˈoːnʲinʲeː
+lt-t14	parduotuvė	parduotˈuvʲeː
+lt-t15	pinigai	pʲinʲiɡˈai
+lt-t16	kambarys	kambarʲˈiːs
+lt-t17	langas	lˈanɡas
+lt-t18	durys	dˈurʲiːs
+lt-t19	stalas	stˈalas
+lt-t20	kėdė	kʲeːdʲˈeː
+lt-t21	obuolys	oːbuolʲˈiːs
+lt-t22	sūris	sˈuːrʲis
+lt-t23	pienas	pʲˈienas
+lt-t24	kava	kavˈa
+lt-t25	arbata	arbatˈa
+lt-t26	vynas	vʲˈiːnas
+lt-t27	alus	alˈus
+lt-t28	mėsa	mʲeːsˈa
+lt-t29	žuvis	ʒuvʲˈɪs
+lt-t30	bulvė	bˈulvʲeː

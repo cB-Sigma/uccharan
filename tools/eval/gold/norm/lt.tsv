@@ -1,0 +1,36 @@
+# Lithuanian: written by hand before the Lithuanian normaliser was written; split fixed then.
+# Cardinals in the forms of Unicode CLDR (masculine; tūkstantis, tūkstančiai, tūkstančių);
+# ordinals in the case the abbreviation after them asks for; dates in the order y m. MMMM d d.
+# split	class	input	expected	options
+dev	cardinal	25	dvidešimt penki	
+heldout	cardinal	11	vienuolika	
+dev	cardinal	100	šimtas	
+heldout	cardinal	101	šimtas vienas	
+dev	cardinal	200	du šimtai	
+heldout	cardinal	1000	tūkstantis	
+dev	cardinal	2024	du tūkstančiai dvidešimt keturi	
+heldout	cardinal	21000	dvidešimt vienas tūkstantis	
+dev	cardinal	15000	penkiolika tūkstančių	
+heldout	cardinal	3000000	trys milijonai	
+dev	ordinal	3-iasis	trečias || trečiasis	
+heldout	ordinal	5-oji	penkta || penktoji	
+dev	year	2024 m.	du tūkstančiai dvidešimt ketvirtų metų || du tūkstančiai dvidešimt ketvirtųjų metų	
+heldout	year	1990 metais	tūkstantis devyni šimtai devyniasdešimtais metais || tūkstantis devyni šimtai devyniasdešimtaisiais metais	
+dev	date	2024 m. kovo 15 d.	du tūkstančiai dvidešimt ketvirtų metų kovo penkioliktą dieną || du tūkstančiai dvidešimt ketvirtųjų metų kovo penkioliktą dieną	
+heldout	date	1918 m. vasario 16 d.	tūkstantis devyni šimtai aštuonioliktų metų vasario šešioliktą dieną || tūkstantis devyni šimtai aštuonioliktųjų metų vasario šešioliktą dieną	
+dev	decimal	3,5	trys kablelis penki	
+heldout	decimal	0,25	nulis kablelis dvidešimt penki	
+dev	percent	15%	penkiolika procentų	
+heldout	percent	2%	du procentai	
+dev	money	5 €	penki eurai	
+heldout	money	21 €	dvidešimt vienas euras	
+dev	money	10 €	dešimt eurų	
+heldout	money	3 $	trys doleriai	
+dev	time	10:30	dešimt trisdešimt	
+heldout	time	9:15	devyni penkiolika	
+dev	abbreviation	pvz.	pavyzdžiui	
+heldout	abbreviation	t. y.	tai yra	
+dev	abbreviation	ir kt.	ir kiti	
+heldout	abbreviation	proc.	procentų	
+dev	measure	5 km	penki kilometrai || penki kilometrų	
+heldout	measure	2 kg	du kilogramai || du kilogramų	

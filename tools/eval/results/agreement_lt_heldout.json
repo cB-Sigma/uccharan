@@ -1,0 +1,248 @@
+{
+ "language": "lt",
+ "reference": "espeak-ng 1.52.0 voice lt (library API)",
+ "set": "heldout",
+ "sentence_level": {
+  "sentences": 1012,
+  "reference_symbols": 178286,
+  "per": 0.011245975567346847,
+  "per_without_stress": 0.007847081245848311,
+  "exact_sentence": 0.4367588932806324,
+  "exact_sentence_without_stress": 0.5118577075098815,
+  "piper_shape_per": 0.01178191856452726,
+  "piper_shape_exact_sentence": 0.3883399209486166,
+  "word_count_mismatch_sentences": 138,
+  "errors_by_class": {
+   "consonant": {
+    "count": 776,
+    "share": 0.3870324189526185,
+    "per_contribution": 0.004352557127312296
+   },
+   "stress": {
+    "count": 740,
+    "share": 0.3690773067331671,
+    "per_contribution": 0.004150634373983375
+   },
+   "vowel": {
+    "count": 352,
+    "share": 0.17556109725685787,
+    "per_contribution": 0.001974355810327227
+   },
+   "other": {
+    "count": 50,
+    "share": 0.02493765586034913,
+    "per_contribution": 0.0002804482685123902
+   },
+   "length": {
+    "count": 46,
+    "share": 0.022942643391521196,
+    "per_contribution": 0.000258012407031399
+   },
+   "word-boundary": {
+    "count": 40,
+    "share": 0.0199501246882793,
+    "per_contribution": 0.00022435861480991215
+   },
+   "diacritic": {
+    "count": 1,
+    "share": 0.0004987531172069825,
+    "per_contribution": 5.608965370247804e-06
+   }
+  },
+  "top_confusions": [
+   {
+    "edit": "ˈ→∅",
+    "count": 347
+   },
+   {
+    "edit": "∅→ˈ",
+    "count": 306
+   },
+   {
+    "edit": "ʲ→∅",
+    "count": 230
+   },
+   {
+    "edit": "ɪ→i",
+    "count": 85
+   },
+   {
+    "edit": "∅→ʲ",
+    "count": 77
+   },
+   {
+    "edit": "ʂ→s",
+    "count": 67
+   },
+   {
+    "edit": "ʊ→u",
+    "count": 58
+   },
+   {
+    "edit": "i→∅",
+    "count": 47
+   },
+   {
+    "edit": "ː→∅",
+    "count": 46
+   },
+   {
+    "edit": "a→∅",
+    "count": 40
+   },
+   {
+    "edit": "n→∅",
+    "count": 30
+   },
+   {
+    "edit": " →∅",
+    "count": 30
+   },
+   {
+    "edit": "ʒ→z",
+    "count": 29
+   },
+   {
+    "edit": "j→ˈ",
+    "count": 28
+   },
+   {
+    "edit": "ˈ→a",
+    "count": 28
+   },
+   {
+    "edit": "s→∅",
+    "count": 28
+   },
+   {
+    "edit": "ɡ→k",
+    "count": 27
+   },
+   {
+    "edit": "i→ɪ",
+    "count": 26
+   },
+   {
+    "edit": "p→b",
+    "count": 26
+   },
+   {
+    "edit": "ʲ→i",
+    "count": 26
+   },
+   {
+    "edit": "z→s",
+    "count": 24
+   },
+   {
+    "edit": "∅→ʃ",
+    "count": 21
+   },
+   {
+    "edit": "d→t",
+    "count": 21
+   },
+   {
+    "edit": "e→∅",
+    "count": 20
+   },
+   {
+    "edit": "k→∅",
+    "count": 18
+   }
+  ],
+  "word_error_by_class": {
+   "lexicon": {
+    "words": 14694,
+    "wrong": 794,
+    "rate": 0.05403566081393766
+   }
+  },
+  "by_subset": {
+   "with-digits": {
+    "sentences": 188,
+    "per": 0.01597911736722695,
+    "exact_sentence": 0.3776595744680851
+   },
+   "no-digits": {
+    "sentences": 824,
+    "per": 0.00983284169124877,
+    "exact_sentence": 0.45024271844660196
+   }
+  },
+  "examples_of_disagreement": [
+   {
+    "id": "flores-devtest-104",
+    "text": "Jie vis dar bando nustatyti, kokio masto buvo katastrofa ir kaip tai paveiks Žemę.",
+    "reference": "jˈie vʲˈɪs dˈar bˈandoː nustatʲˈiːtʲi kˈoːkʲoː mˈastoː bˈuvoː katastrˈoːfa ir kˈaip tˈai pavʲˈeiks ʒˈemʲeɑ",
+    "uccharan": "jˈie vʲˈɪs dˈar bˈandoː nustatʲˈiːtʲi kˈoːkʲoː mˈastoː bˈuvoː katastrˈoːfa ir kˈaip tˈai pˈavʲeiks ʒˈemʲeɑ"
+   },
+   {
+    "id": "flores-devtest-885",
+    "text": "Užsienio vyriausybių pasiryžimas pripažinti šiuos dokumentus taip pat labai skiriasi.",
+    "reference": "usˈienʲʲoː vʲiːrʲeuʂˈiːbʲuː paʂirʲiːʒˈɪmas prʲipaʒˈɪnʲtʲi ɕʲˈuos doːkumʲˈentus tˈaip pˈat l̩ˈabai ʂkʲirʲˈeʂi",
+    "uccharan": "uʃʂˈienʲʲoː vʲiːrʲeuʂˈiːbʲuː paʂirʲiːʒˈɪmas prʲipaʒˈɪnʲtʲi ɕʲˈuos doːkumʲˈentus tˈaip pˈat l̩ˈabai ʂkʲirʲˈeʂi"
+   },
+   {
+    "id": "flores-devtest-610",
+    "text": "Kiekvienas dalyvauja visuomenės gyvenime ir naudoja transporto sistemas. Beveik kiekvienas skundžiasi dėl transporto sistemų.",
+    "reference": "kʲiekvʲˈɪenas daɭiːvˈauja vʲisˈʊomʲenʲees ɡiːvʲenʲˈɪmʲe ir naudˈoːja transpˈoːrtoː ʂiʂtʲˈemas bʲevʲˈeik kʲiekvʲˈɪenas skunʲdʑˈeʂi dʲˈeel̩ transpˈoːrtoː ʂiʂtʲˈemuː",
+    "uccharan": "kʲiekvʲˈienas daɭiːvˈauja vʲisˈuomʲenʲees ɡiːvʲenʲˈɪmʲe ir naudˈoːja transpˈoːrtoː ʂiʂtʲˈemas bʲevʲˈeik kʲiekvʲˈienas skunʲdʑˈeʂi dʲˈeel̩ transpˈoːrtoː ʂiʂtʲˈemuː"
+   },
+   {
+    "id": "flores-devtest-343",
+    "text": "Jį galima pagaminti labai ploną ir pritvirtinti prie kito metalo. Jis gali būti toks plonas, kad kartais jis buvo naudojamas puošiant ranka tapytus paveikslėlius knygose, vadinamose „šviečiančiaisiais rankraščiais“.",
+    "reference": "jˈiː ɡaɭˈɪma paɡamʲˈɪnʲtʲi l̩ˈabai pl̩ˈoːnaː ir prʲitʲvʲirtʲˈɪnʲtʲi prʲˈie kʲˈɪtoː mʲetˈal̩oː jˈɪs ɡˈaɭi bˈuːtʲi tˈoːks pl̩ˈoːnas kˈat kˈartais jˈɪs bˈuvoː naudoːjˈamas pˈuoɕent rˈanka tapʲˈiːtus pavʲeikʂɭeeɭʲˈʊs knʲiːɡˈoːʂe vadʲinamˈoːʂe ɕvʲietɕenʲtɕeiʂˈeis rˈankraɕtɕeis",
+    "uccharan": "jˈiː ɡaɭˈɪma paɡamʲˈɪnʲtʲi l̩ˈabai pl̩ˈoːnaː ir prʲitʲvʲirtʲˈɪnʲtʲi prʲˈie kʲˈɪtoː mʲetˈal̩oː jˈɪs ɡˈaɭi bˈuːtʲi tˈoːks pl̩ˈoːnas kˈat kˈartais jˈɪs bˈuvoː naudoːjˈamas pˈuoɕent rˈanka tapʲˈiːtus pavʲeikʂɭˈeeɭʲus knʲiːɡˈoːʂe vadʲinamˈoːʂe ɕvʲietɕenʲtɕeiʂˈeis rankraɕtɕˈeis"
+   },
+   {
+    "id": "flores-devtest-983",
+    "text": "Kadangi šviesos tarša jų suklestėjimo metu nebuvo tokia problema, kokia yra šiandien, jos dažniausiai yra miestuose ar universitetų miesteliuose, ir jas lengviau pasiekti nei tas, kurios pastatytos moderniais laikais.",
+    "reference": "kadˈanʲɡi ɕvʲˈiesoːs tˈarʃa jˈuː sukɭeʂtʲeejˈɪmoː mʲˈetu nʲebˈuvoː tˈoːkʲe proːbɭˈema kˈoːkʲe ˈiːra ɕˈenʲdʲien jˈoːs daʒnʲeuʂˈei ˈiːra mʲiestˈuoʂe ˈar unʲivʲerʂitʲˈetuː mʲieʂtʲˈeɭʲuoʂe ir jˈas ɭenʲɡvʲˈeu paʂˈiektʲi nʲˈei tˈas kˈurʲoːs pastatʲˈiːtoːs moːdʲernʲˈeis l̩ˈaikais",
+    "uccharan": "kadˈanʲɡi ɕvʲˈiesoːs tˈarʃa jˈuː sukɭeʂtʲeejˈɪmoː mʲˈetu nʲebˈuvoː tˈoːkʲe proːbɭˈema kˈoːkʲe ˈiːra ɕˈenʲdʲien jˈoːs daʒnʲeuʂˈei ˈiːra mʲiestˈuoʂe ˈar unʲivʲerʂitʲˈetuː mʲieʂtʲeɭʲˈuoʂe ir jˈas ɭˈenɡvʲeu paʂˈiektʲi nʲˈei tˈas kˈurʲoːs pastatʲˈiːtoːs moːdʲernʲˈeis l̩ˈaikais"
+   },
+   {
+    "id": "flores-devtest-887",
+    "text": "Translyčiai žmonės, kuriems operacija dar neatlikta, neturi tikėtis pro skenerius praeiti nepažeidžiant jų privatumo ir orumo.",
+    "reference": "tranʲʂɭˈiːtɕei ʒmˈoːnʲees kˈurʲiems oːpʲeratsʲˈɪja dˈar nʲeatʲɭˈɪkta nʲetˈurʲi tʲikʲˈeetʲis prˈoː ʂkʲenʲˈerʲus praeˈɪtʲi nʲepaʒeˈɪdʑent jˈuː prʲivatˈumoː ir oːrˈumoː",
+    "uccharan": "tranʂɭiːtɕˈei ʒmˈoːnʲees kˈurʲiems oːpʲeratsʲˈɪja dˈar nʲeatʲɭˈɪkta nʲetˈurʲi tʲikʲˈeetʲis prˈoː ʂkʲenʲˈerʲus praeˈɪtʲi nʲepaʒeˈɪdʑent jˈuː prʲivatˈumoː ir oːrˈumoː"
+   },
+   {
+    "id": "flores-devtest-1",
+    "text": "Halifakse (Naujoji Škotija) įsikūrusio Dalhauzio universiteto medicinos profesorius ir Kanados diabeto asociacijos mokslinio padalinio vadovas dr. Ehudas Uras įspėjo, kad moksliniai tyrimai dar tik prasideda.",
+    "reference": "haɭifˈakʂe naujˈoːji ʃkoːtʲˈɪja iːʂikuːrˈuʂʲoː dal̩hˈauzʲoː unʲivʲerʂitʲˈetoː mʲedʲitsʲˈɪnoːs proːfesˈoːrʲus ir kˈanadoːs dʲebʲˈetoː asoːtsʲijatsʲˈɪjoːs moːkʂɭˈɪnʲʲoː padaɭˈɪnʲʲoː vadˈoːvas dʲˌeeˈer ehˈudas ˈuras iːʂpʲˈeejoː kˈat moːkʂɭinʲˈei tʲiːrʲˈɪmai dˈar tʲˈɪk praʂidʲˈeda",
+    "uccharan": "haɭifˈakʂe naujˈoːji ʃkoːtʲˈɪja iːʂikuːrˈuʂʲoː dal̩hˈauzʲoː unʲivʲerʂitʲˈetoː mʲedʲitsʲˈɪnoːs proːfesˈoːrʲus ir kanˈadoːs dʲebʲˈetoː asoːtsʲetsʲˈɪjoːs moːkʂɭˈɪnʲʲoː padaɭˈɪnʲʲoː vadˈoːvas dʲˌeeˈer ehˈudas ˈuras iːʂpʲˈeejoː kˈat moːkʂɭinʲˈei tʲiːrʲˈɪmai dˈar tʲˈɪk praʂidʲˈeda"
+   },
+   {
+    "id": "flores-devtest-821",
+    "text": "Kai kuriose vietose vandenį užtenka virinti minutę, kitose reikia kelių minučių.",
+    "reference": "kˈai kurʲˈoːʂe vʲietˈoːʂe vˈandʲenʲiː uʃtʲˈenka vʲirʲˈɪnʲtʲi mʲinˈutʲeɑ kʲitˈoːʂe rʲeˈɪkʲe kʲˈeɭʲuː mʲinˈutɕʲuː",
+    "uccharan": "kˈai kurʲˈoːʂe vʲietˈoːʂe vandʲˈenʲiː uʃtʲˈenka vʲirʲˈɪnʲtʲi mʲinˈutʲeɑ kʲitˈoːʂe rʲeˈɪkʲe kʲˈeɭʲuː mʲinˈutɕʲuː"
+   },
+   {
+    "id": "flores-devtest-787",
+    "text": "Sūraus vandens krokodilai aktyviai negyvena vandenyne, jų pagrindinė buveinė yra upių žiotyse į šiaurę nuo Rokhamptono.",
+    "reference": "sˈuːraus vˈandʲens kroːkoːdʲˈɪl̩ai aktʲiːvʲˈei nʲeɡiːvʲˈena vˈandʲenʲiːnʲe jˈuː paɡrʲinʲdʲˈɪnʲee buvʲeˈɪnʲee ˈiːra ˈupʲuː ʒʲoːtʲˈiːʂe ˈiː ɕeˈurʲeɑ nˈuo roːɡhamptˈoːnoː",
+    "uccharan": "sˈuːraus vˈandʲens kroːkoːdʲˈɪl̩ai aktʲiːvʲˈei nʲeɡiːvʲˈena vandʲenʲˈiːnʲe jˈuː paɡrʲinʲdʲˈɪnʲee buvʲeˈɪnʲee ˈiːra ˈupʲuː ʒʲoːtʲˈiːʂe ˈiː ɕeˈurʲeɑ nˈuo roːkhamptˈoːnoː"
+   },
+   {
+    "id": "flores-devtest-578",
+    "text": "Dvejetainis skaičius turi tik vieną iš dviejų verčių, tai yra 0 arba 1. Šie skaičiai vadinami dvejetainiais skaitmeninimis, arba kalbant kompiuteriniu žargonu – bitais.",
+    "reference": "dvʲejetˈɑinʲis skˈaitɕʲus tˈurʲi tʲˈɪk vʲˈienaː ˈɪʃ dvʲˈiejuː vʲˈertɕʲuː tˈai ˈiːra nˈuɭis ˈarba vʲˈienas ɕˈie skaitɕˈei vadʲinˈamʲi dvʲejetˈɑinʲeis skaitʲmʲenʲinʲˈɪmʲis ˈarba kˈal̩bant koːmpʲutʲerʲˈɪnʲʲu ʒarɡˈoːnu bʲˈɪtais",
+    "uccharan": "dvʲejetˈainʲis skˈaitɕʲus tˈurʲi tʲˈɪk vʲˈienaː ˈɪʃ dvʲˈiejuː vʲˈertɕʲuː tˈai ˈiːra nˈuɭis ˈarba vʲˈienas ɕˈie skaitɕˈei vadʲinˈamʲi dvʲejetainʲˈeis skaitʲmʲenʲinʲˈɪmʲis ˈarba kˈal̩bant koːmpʲutʲerʲˈɪnʲʲu ʒarɡˈoːnu bʲˈɪtais"
+   },
+   {
+    "id": "flores-devtest-868",
+    "text": "Jei šaliai, kurioje lankysitės, bus pradėtas taikyti įspėjimas dėl keliavimo, tai gali turėti įtakos jūsų kelionės sveikatos draudimui ar kelionės atšaukimo draudimui.",
+    "reference": "jˈei ʃaɭˈei kurʲˈoːje l̩ˈankʲiːʂitʲees bˈus pradʲˈeetas taikʲˈiːtʲi iːʂpʲeejˈɪmas dʲˈeel̩ kʲeɭevʲˈɪmoː tˈai ɡˈaɭi turʲˈeetʲi iːtˈakoːs jˈuːsuː kʲeɭʲˈoːnʲees ʂvʲeikˈatoːs draudʲˈɪmui ˈar kʲeɭʲˈoːnʲees atʃaukʲˈɪmoː draudʲˈɪmui",
+    "uccharan": "jˈei ʃaɭˈei kurʲˈoːje l̩anʲkʲiːʂˈɪtʲees bˈus pradʲˈeetas taikʲˈiːtʲi iːʂpʲeejˈɪmas dʲˈeel̩ kʲeɭevʲˈɪmoː tˈai ɡˈaɭi turʲˈeetʲi iːtˈakoːs jˈuːsuː kʲeɭʲˈoːnʲees ʂvʲeikˈatoːs draudʲˈɪmui ˈar kʲeɭʲˈoːnʲees atʃaukʲˈɪmoː draudʲˈɪmui"
+   },
+   {
+    "id": "flores-devtest-855",
+    "text": "Galvokite apie slidinėjimo maršrutą kaip apie panašų kelionės pėsčiomis maršrutą.",
+    "reference": "ɡal̩voːkʲˈɪtʲe ˈapʲie ʂɭidʲinʲeejˈɪmoː marʃrˈutaː kˈaip ˈapʲie pˈanaʃuː kʲeɭʲˈoːnʲees pʲeeʂtɕʲˈoːmʲis marʃrˈutaː",
+    "uccharan": "ɡal̩voːkʲˈɪtʲe ˈapʲie ʂɭidʲinʲeejˈɪmoː marʃrˈutaː kˈaip ˈapʲie panˈaʃuː kʲeɭʲˈoːnʲees pʲeeʂtɕʲˈoːmʲis marʃrˈutaː"
+   }
+  ]
+ }
+}

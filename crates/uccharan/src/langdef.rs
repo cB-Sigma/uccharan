@@ -419,6 +419,11 @@ pub struct Numbers {
     pub scale_first: bool,
     /// Tens and units make one word ("twenty" + "five" read as one).
     pub join_tens: bool,
+    /// `scale-agree baltic`: a scale word takes the form of one after a
+    /// count ending in 1 but not 11, its `scaleN` form after one ending in
+    /// 2-9 (not 12-19), and its `manyN` form otherwise (Lithuanian
+    /// tūkstantis, tūkstančiai, tūkstančių).
+    pub scale_baltic: bool,
     /// Words of a number after its first carry secondary stress at most.
     pub demote_tail: bool,
     /// Word(s) for the decimal point, minus and percent.
@@ -867,6 +872,7 @@ impl Numbers {
                 "one-before-scale" => n.one_before_scale = v.trim() != "no",
                 "scale-first" => n.scale_first = v.trim() == "yes",
                 "join-tens" => n.join_tens = v.trim() == "yes",
+                "scale-agree" => n.scale_baltic = v.trim() == "baltic",
                 "demote-after-first" => n.demote_tail = v.trim() == "yes",
                 k if k.starts_with("scale") => {
                     // "scale1000 हज़ार"; "scale1000+ …" is the form used when more follows.
@@ -1410,10 +1416,23 @@ impl Numbers {
                         self.agree(*val, &mut out[start..]);
                     }
                     let glue = *val == 100 && self.glue_hundred && (q > 1 || self.one_before_scale);
-                    let few = (2..=4).contains(&(q % 10)) && !(12..=14).contains(&(q % 100));
-                    match self.many.get(val).filter(|_| !few && q > 1) {
-                        Some(m) => out.push((m.clone(), glue)),
-                        None => out.push((if r > 0 { word_more } else { word }.clone(), glue)),
+                    let (few, one) = if self.scale_baltic {
+                        let teen = (11..=19).contains(&(q % 100));
+                        ((2..=9).contains(&(q % 10)) && !teen, q % 10 == 1 && !teen)
+                    } else {
+                        let few = (2..=4).contains(&(q % 10)) && !(12..=14).contains(&(q % 100));
+                        (few, false)
+                    };
+                    // `scale-agree baltic`: after a count ending in 1 (but not
+                    // 11) the scale word of one ("21 000" dvidešimt vienas
+                    // tūkstantis).
+                    let single = self.get(*val, r > 0).filter(|_| one && q > 1);
+                    match (single, self.many.get(val).filter(|_| !few && q > 1)) {
+                        (Some(w), _) => out.extend(w.iter().map(|x| (x.clone(), glue))),
+                        (None, Some(m)) => out.push((m.clone(), glue)),
+                        (None, None) => {
+                            out.push((if r > 0 { word_more } else { word }.clone(), glue))
+                        }
                     }
                 }
                 let empty = |out: &mut Vec<(String, bool)>| {

@@ -275,3 +275,12 @@ def test_georgian():
     assert uccharan.phonemize("წყალი", lang="georgian", improved=True) == "tsʼqʼˈali"
     assert uccharan.normalize("21", "ka").text == "ოცდაერთი"
     assert uccharan.normalize("მე-5 კლასი", "ka").text == "მეხუთე კლასი"
+
+
+def test_lithuanian():
+    # Palatalisation, ia as e, free stress from the list, the year and day as ordinals.
+    assert "lt" in uccharan.LANGUAGES
+    assert uccharan.phonemize("žmonių", lang="lt") == "ʒmˈoːnʲʲuː"
+    assert uccharan.phonemize("vanduo", lang="lithuanian", improved=True) == "vandˈuo"
+    assert uccharan.normalize("15000", "lt").text == "penkiolika tūkstančių"
+    assert uccharan.normalize("21 €", "lt").text == "dvidešimt vienas euras"

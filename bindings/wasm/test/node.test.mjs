@@ -292,3 +292,11 @@ test("Georgian: Mkhedruli, ejectives in improved mode, vigesimal numbers", async
   assert.equal((await uccharan.normalize("21", { lang: "ka" })).text, "ოცდაერთი");
   assert.equal((await uccharan.normalize("მე-5 კლასი", { lang: "ka" })).text, "მეხუთე კლასი");
 });
+
+test("Lithuanian: palatalisation, listed stress, scale words in the count's form", async () => {
+  assert.ok(uccharan.LANGUAGES.includes("lt"));
+  assert.equal(await uccharan.phonemize("žmonių", { lang: "lt" }), "ʒmˈoːnʲʲuː");
+  assert.equal(await uccharan.phonemize("vanduo", { lang: "lithuanian", improved: true }), "vandˈuo");
+  assert.equal((await uccharan.normalize("15000", { lang: "lt" })).text, "penkiolika tūkstančių");
+  assert.equal((await uccharan.normalize("21 €", { lang: "lt" })).text, "dvidešimt vienas euras");
+});

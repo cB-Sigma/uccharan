@@ -1,6 +1,6 @@
 # Languages
 
-uccharan phonemises 62 language tags. English (US and British) and Hindi have hand-built front
+uccharan phonemises 66 language tags. English (US and British) and Hindi have hand-built front
 ends with their own lexicons, and Arabic, Hebrew, Korean, Mandarin, Cantonese and Thai have their own readers; the others run on two shared engines, one for Brahmic and
 Perso-Arabic scripts and one for alphabets (Latin-script languages, Greek, Russian in
 Cyrillic and Georgian), each driven by a short language file of letters, rewrite rules, exceptions and number
@@ -78,6 +78,7 @@ Runs on that machine differ by about ±10 %.
 | Russian ⁂ | `ru` | `ru` | Tatoeba, 2,000 sentences | 5.69 % (1.59 % with the stress pack) | 5.65 % (1.57 %) | 2.1× (1.7×) | Piper `ru_RU` (4: denis, dmitri, irina, ruslan) |
 | Swahili | `sw` | `sw` ♢ | FLORES-200, 1,012 sentences | 0.79 % | 0.34 % | 2.0× ♢ | Piper `sw_CD` (1) |
 | Latvian | `lv` | `lv` | FLORES-200, 1,012 sentences | 1.98 % | 1.43 % | 3.7× | Piper `lv_LV` (aivars) |
+| Lithuanian | `lt` | `lt` | FLORES-200, 1,012 sentences | 1.12 % | 0.98 % | 1.8× | none in bolo; Piper `lt_LT` (ingute, reginute1) use Piper's own Lithuanian phonemiser, not espeak-ng |
 | Georgian (Mkhedruli) | `ka` | `ka` ⊕ | Tatoeba, 2,000 sentences; FLORES-200, 1,012 sentences | 0.13 %; 0.41 % | 0.14 %; 0.24 % | 1.5× ⊕ | Piper `ka_GE` (natia) |
 | Arabic (Modern Standard), fully marked text | `ar` | `ar` ✧ | ClArTTS, 1,000 sentences | 0.49 % | 0.49 % | 2.6× ✧ | Piper `ar_JO` (kareem, 2) |
 | Arabic, text as written (mostly unmarked) | `ar` | `ar` ✧ | Tatoeba, 2,000 sentences | 31.0 % ✧ | 31.1 % | 2.6× ✧ | |
@@ -983,6 +984,31 @@ above and the reference's English words). Improved mode: 30 of 30 hand-written t
 reference 29 of 30). Normalise-only mode: 15 of 17 held-out rows of `tools/eval/gold/norm/sw.tsv`
 (*Sh. 200*, whose full stop ends the sentence before the amount, and *-5*, which the compatible
 normalise-only reading leaves without its minus).
+
+**Lithuanian** (`lt`, also `lt-lt`, `lit`, `lithuanian`; espeak voice `lt`) is read by letter rules
+(`crates/uccharan/lang/lt.lang`, written from the Wikipedia pages "Lithuanian phonology",
+"Lithuanian orthography", "Lithuanian accentuation" and "Help:IPA/Lithuanian", Ambrazas et al.
+1997 and Mathiassen 1996; not from espeak-ng): ą ę į ų y ū long, ė a long close e, o long; a
+consonant palatalised before a front vowel and before an i that only marks palatalisation
+(*kurią* kˈurʲaː, *žmonių* ʒmˈoːnʲʲuː), ia after a soft consonant an open e (*tačiau*
+tatɕˈeu), voicing assimilation and final devoicing. The stress is free and not written. Compatible
+mode places it as the reference voice does: on the penultimate syllable (each diphthong and ė
+counted once), with 61 listed words stressed elsewhere (`[respell]`, from comparing outputs on the
+development sentences), and keeps the voice's notation (ʂ and ɕ for soft s and š, ɭ, stressed
+short i ɪ, eˈɪ for a stressed ei before another syllable) and its numbers (tens and units as one
+word, *dvidešimtvienas*; *tūkstantis*, *tūkstančiai*, *tūkstančių* by the count, new `scale-agree
+baltic`). Improved mode writes the standard notation (sʲ, ʃʲ, lʲ, eː, æː) and the standard stress
+of 75 frequent words written by hand (`[respell.improved]`: *dažnaĩ*, *vandeñs*, *dienà*,
+*žmonių̃*), a stressed final -uo (*vanduõ*, *ruduõ*) and the syllable before -cija and -zija
+(*informãcija*); other words keep the penultimate stress, so most improved-mode errors are stress.
+No open word list with Lithuanian stress was bundled: the accented forms of Wiktionary
+(CC BY-SA) would have to be a separate pack, and were not built. Numbers in improved and
+normalise-only mode by the CLDR rules (cases and genders, the scale word by the count:
+*15000* penkiolika tūkstančių), ordinals with a suffix (*3-iasis* trečias) and before *m.* and
+*d.* (*2024 m. kovo 15 d.* du tūkstančiai dvidešimt ketvirtų metų kovo penkioliktą dieną), dates
+in CLDR's order, the euro, dollar, pound and yen in the amount's form (*21 €* dvidešimt vienas
+euras, *5 €* penki eurai, *10 €* dešimt eurų). Held-out FLORES-200: PER 1.12 %, 0.98 % without
+digits. Improved mode: 14 of 30 hand-written test words (the reference 8 of 30).
 
 **Latvian** (`lv`, also `lv-lv`, `lav`, `lvs`, `latvian`; espeak voice `lv`, as the Piper voice
 `lv_LV-aivars-medium` was trained) is read by letter rules (`crates/uccharan/lang/lv.lang`,

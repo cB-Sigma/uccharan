@@ -61,7 +61,7 @@ FLORES = {"bn": "ben_Beng", "mr": "mar_Deva", "ne": "npi_Deva", "gu": "guj_Gujr"
           "pt": "por_Latn", "nl": "nld_Latn", "pl": "pol_Latn", "ru": "rus_Cyrl", "tr": "tur_Latn", "sa": "san_Deva",
           "mai": "mai_Deva", "bho": "bho_Deva", "mag": "mag_Deva", "el": "ell_Grek", "fa": "pes_Arab",
           "id": "ind_Latn", "ms": "zsm_Latn", "sw": "swh_Latn", "vi": "vie_Latn", "ko": "kor_Hang",
-          "tl": "tgl_Latn", "th": "tha_Thai", "lv": "lvs_Latn",
+          "tl": "tgl_Latn", "th": "tha_Thai", "lv": "lvs_Latn", "lt": "lit_Latn",
           "ka": "kat_Geor", "kk": "kaz_Cyrl", "cy": "cym_Latn", "lb": "ltz_Latn"}
 
 # Languages with enough Tatoeba sentences that also get a second held-out set
@@ -164,6 +164,8 @@ LANGS: dict[str, tuple[str, str, str]] = {
     # Latvian: Latin letters with the macron vowels and the comma-below
     # consonants (Tatoeba's code for standard Latvian is lvs).
     "lv": ("lvs", "lv", r"[a-zāčēģīķļņšūž]"),
+    # Lithuanian: the ogonek vowels, ė, ū and the caron consonants.
+    "lt": ("lit", "lt", r"[a-ząčęėįšųūž]"),
     # Serbian in Cyrillic or Latin script (Tatoeba has both).
     "sr": ("srp", "sr", r"[a-zčćđšžа-шђјљњћџ]"),
     "hr": ("hrv", "hr", r"[a-zčćđšž]"),

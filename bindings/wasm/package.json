@@ -1,7 +1,7 @@
 {
   "name": "uccharan",
   "version": "1.0.0",
-  "description": "Phonemiser, text normaliser, transliterator and pronunciation engine for text-to-speech and speech recognition: 65 languages, Apache-2.0.",
+  "description": "Phonemiser, text normaliser, transliterator and pronunciation engine for text-to-speech and speech recognition: 66 languages, Apache-2.0.",
   "license": "Apache-2.0",
   "author": "Abhinav Gautam <abhinav@codebuckets.in>",
   "homepage": "https://cb-sigma.github.io/uccharan/",

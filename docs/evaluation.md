@@ -718,6 +718,43 @@ phoneme maps). Gold sets `tools/eval/gold/improved/sw_{dev,test}.tsv` (30 words 
 Speed, same machine and method as Indonesian: 28 µs per sentence at the median against 59 µs,
 **2.0×**.
 
+### Lithuanian (compatible and improved mode)
+
+Sentences: FLORES-200 (`lit_Latn`; dev for tuning, devtest held out; `build_lang_sets.py lt
+--flores … --min 1000000`). Reference: espeak-ng **1.52.0**, voice `lt`, through its library API
+(`espeakng-loader` wheel 0.2.4). bolo lists no phoneme voice for Lithuanian; the two upstream Piper
+voices (`lt_LT-ingute-medium`, `lt_LT-reginute1-medium`, Piper 1.5.0) declare `phoneme_type:
+lithuanian`, Piper's own phonemiser rather than espeak-ng, so the reference here is espeak-ng's
+`lt` voice and not those voices' input; every symbol uccharan writes for the held-out sentences is
+in their phoneme map all the same. Gold sets `tools/eval/gold/improved/lt_{dev,test}.tsv` (30 words
+each, standard stress) and `tools/eval/gold/norm/lt.tsv` (16 dev, 16 held-out), written before the
+rules were tuned. The held-out sentences and the test words were scored once.
+
+| set | PER | without stress | without digits | identical sentences |
+|---|---|---|---|---|
+| dev (997 sentences) | 1.13 % | 0.88 % | 0.93 % | 44.4 % |
+| held-out (1,012 sentences) | **1.12 %** | 0.78 % | 0.98 % | 43.7 % |
+
+Held-out errors: consonants 39 % (mostly a palatal mark more or less, ʂ against s), stress 37 %
+(words outside the 61 listed whose stress the reference places off the penult), vowels 18 %.
+
+| gold set | reference | compatible | improved |
+|---|---|---|---|
+| words, dev (30) | 20.0 % | 23.3 % | 56.7 % |
+| words, test (30) | 26.7 % | 26.7 % | **46.7 %** |
+| normalise-only rows, dev (16) | | | 16 / 16 |
+| normalise-only rows, held-out (16) | | | **14 / 16** |
+
+Both gold word sets need the standard (free) stress; the reference stresses most words on the
+penult, and improved mode gets the right stress only for its listed words and rules, so these are
+the numbers to improve with a stress dictionary. The two failing held-out rows: *2%* (du
+procentų for du procentai: the per cent word does not agree with the count) and *t. y.*, an
+abbreviation of two chunks with a space.
+
+Speed (`tools/bench/compare.py --langs lt`, one thread, the same shared 4-vCPU Linux machine;
+[`compare_lt.json`](../tools/bench/results/compare_lt.json)): 35.7 µs per sentence at the median
+against espeak-ng's 65.9 µs, throughput **1.8×**.
+
 ### Latvian (compatible and improved mode)
 
 Sentences: FLORES-200 (`lvs_Latn`; dev for tuning, devtest held out; `build_lang_sets.py lv

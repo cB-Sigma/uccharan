@@ -250,6 +250,9 @@ ordinal-dot SET [compat]    ; "3." before a lower-case word or a month name, or 
                             ; set SET of lang/numbers/ord-<tag>.txt (tools/cldr_ordinals.py);
                             ; `compat`: the reference reads it so too, else only improved
                             ; and normalise-only mode; `ordN` keys give compatible readings
+scale-agree baltic          ; the scale word after a count ending in 1 (not 11) is the
+                            ; form of one, after 2-9 (not 12-19) `scaleN`, else `manyN`
+                            ; (Lithuanian tūkstantis, tūkstančiai, tūkstančių)
 ordinal-dot-after SET am im ; the rule set after these words ("am 3." dritten)
 ordinal-suffix er SET [compat] ; a number with this ending is an ordinal ("1er", "2ª",
                             ; "3:e"); `compat-said`: the reference also says the ending

@@ -1,0 +1,588 @@
+# Lithuanian. espeak-ng voice "lt". Written for uccharan from descriptions of
+# the language (Wikipedia "Lithuanian phonology", "Lithuanian orthography"
+# and "Help:IPA/Lithuanian"; Ambrazas et al., Lithuanian Grammar, 1997;
+# Mathiassen, A Short Grammar of Lithuanian, 1996), not from espeak-ng. The
+# spelling is close to phonemic: the ogonek vowels ą ę į ų and y, ū are long,
+# ė is a long close-mid e, o is long; a consonant is palatalised before a
+# front vowel (e ė ę i į y) and before an i that only marks palatalisation
+# (an i written before a, ą, o, u, ų, ū: kurią, žmonių); ia after a soft
+# consonant is an open e. Voiced obstruents are devoiced before a voiceless
+# one and at the end of a word, and voiceless ones voiced before a voiced
+# one. The stress is free and not written: the penultimate syllable takes it
+# unless a word is listed ([respell], [words]).
+#
+# The second part of a diphthong (ai au ei ui ie uo), the second e of ė and
+# the ɑ of ę are written with placeholder letters while the stress is placed,
+# so that each counts as one syllable, and restored in [post].
+
+[meta]
+tag = lt
+vowels = a e i o u ɪ ɛ ɔ ʊ
+stress = penult
+secondary = none
+spell-vowels = aeiouyąęėįųū
+letter-names = yes
+number-rules = yes
+number-join = keep
+
+[classes]
+V = a ą e ę ė i į y o u ų ū
+F = e ę ė i į y
+F2 = e ę ė į y
+B = a ą o u ų ū
+C = b c č d f g h j k l m n p r s š t v z ž x q w
+# Consonants after which ia is e without a palatal mark (the consonant is
+# soft itself or the reference voice writes it so).
+SOFT = g l s š ž č h j
+VL = p t k s š c č f x h
+VD = b d g z ž
+# Phonemes in [post]: vowels and placeholders, and the rest.
+VP = a e i o u ɪ ɛ ɔ ʊ ɑ
+NV = b d f ɡ h j k l m n p r s t v z ʃ ʒ ɕ ʑ ʂ x ɭ ʲ ̩ ː
+
+[pre]
+# Diphthongs and the vowels: second parts as placeholders (see above).
+# The same with a stress mark written after the soft i ([respell]).
+iˈau -> ˈeU / {SOFT} _ | n _
+iˈau -> ʲˈeU / {C} _
+iˈa -> ˈe / {SOFT} _ | n _
+iˈa -> ʲˈe / {C} _
+iˈą -> ʲˈaː / {C} _
+iˈuo -> ʲˈuO / {C} _
+iˈo -> ʲˈoː / {C} _
+iˈu -> ʲˈu / {C} _
+iˈų -> ʲˈuː / {C} _
+iˈū -> ʲˈuː / {C} _
+iau -> eU / {SOFT} _ | n _
+iau -> ʲeU / {C} _
+ia -> e / {SOFT} _ | n _
+ia -> ʲe / {C} _
+ią -> ʲaː / {C} _
+iuo -> ʲuO / {C} _
+io -> ʲoː / {C} _
+iu -> ʲu / {C} _
+ių -> ʲuː / {C} _
+iū -> ʲuː / {C} _
+ie -> jiE / {V} _
+ie -> iE
+uo -> uO
+aie -> ajiE
+ai -> aI
+au -> aU
+ei -> eI
+ui -> uI
+ą -> aː
+ę -> eA
+ė -> eE
+į -> iː
+y -> iː
+ų -> uː
+ū -> uː
+o -> oː
+# Consonants. ch is x; the affricates and the sibilants have their soft
+# forms before a front vowel and a soft i.
+ch -> xʲ / _ {F} | _ ˈ {F2} | _ ˈ i
+ch -> x
+dž -> dʑ / _ {F}
+dž -> dʒ
+č -> tɕ / _ {F}
+č -> tʃ / _ #
+č -> tʃ
+š -> ɕ / _ {F} | _ {C} {F} | _ {C} i
+š -> ʒ / _ b | _ d | _ g
+š -> ʃ
+s -> ʂ / _ {F} | _ {C} {F} | _ {C} i
+s -> s
+ž -> ʃ / _ # | _ {VL}
+ž -> ʒ
+z -> s / _ # | _ {VL}
+l -> ɭ / _ {F} | _ ˈ {F} | _ {C} {C}* {F} | _ {C} {C}* i
+l -> l̩
+c -> tsʲ / _ {F2} | _ i {C} | _ i # | _ ˈ {F2} | _ ˈ i
+c -> ts
+# Voiced and voiceless obstruents assimilate to the next one; voiced ones
+# are devoiced at the end of a word.
+d -> t / _ # | _ {VL}
+g -> k / _ # | _ {VL}
+b -> p / _ #
+p -> b / _ {VD}
+# Palatalisation before a front vowel (not before an i that only marks it,
+# which the rules above write ʲ), and n soft before a soft i too.
+n -> nʲ / _ {F2} | _ i | _ t {F} | _ t i | _ g {F} | _ č | _ dž | _ d i | _ k {F} | _ k i | _ g t | _ k t | _ ˈ {F2} | _ ˈ i
+t -> tʲ / _ {C} {F} | _ {C} i | _ {F2} | _ i {C} | _ i # | _ i e | _ ˈ {F2} | _ ˈ i
+d -> dʲ / _ {F2} | _ i {C} | _ i # | _ i e | _ ˈ {F2} | _ ˈ i
+p -> pʲ / _ {F2} | _ i {C} | _ i # | _ i e | _ ˈ {F2} | _ ˈ i
+b -> bʲ / _ {F2} | _ i {C} | _ i # | _ i e | _ ˈ {F2} | _ ˈ i
+k -> kʲ / _ {F2} | _ i {C} | _ i # | _ i e | _ ˈ {F2} | _ ˈ i
+g -> ɡ
+m -> mʲ / _ {F2} | _ i {C} | _ i # | _ i e | _ ˈ {F2} | _ ˈ i
+v -> vʲ / _ {F2} | _ i {C} | _ i # | _ i e | _ ˈ {F2} | _ ˈ i
+r -> rʲ / _ {F2} | _ i {C} | _ i # | _ i e | _ ˈ {F2} | _ ˈ i
+h -> h
+x -> ks
+w -> v
+q -> k
+
+[post]
+# Stressed short i is ɪ; a stressed ei is eˈɪ in the reference voice.
+ˈiː -> ˈiː
+ˈiE -> ˈie
+ˈi -> ˈɪ
+ˈeI -> eˈɪ / _ {NV}* {VP}
+ˈeU -> eˈu / _ {NV}* {VP}
+I -> i
+U -> u
+E -> e
+O -> o
+A -> ɑ
+
+[numbers]
+# Compatible mode reads numbers as the reference voice does: tens and units
+# as one word (dvidešimtvienas), the hundreds as one word with their count,
+# tūkstantis after a count ending in 1, tūkstančiai after 2-9, tūkstančių
+# otherwise, the decimal comma said kablelis, a full stop between digits
+# taškas; it reads no ordinal from a full stop. Improved and normalise-only
+# mode spell cardinals with the CLDR rules of lang/numbers/lt.txt and
+# ordinals with those of lang/numbers/ord-lt.txt.
+decimal comma
+point kablelis#
+minus minus#
+percent procentai#
+fraction number
+dot-word taškas#
+group space-improved
+one-before-scale no
+roman off
+join-tens yes
+scale-agree baltic
+0 nulis#
+1 vienas#
+2 du#
+3 trys#
+4 keturi#
+5 penki#
+6 šeši#
+7 septyni#
+8 aštuoni#
+9 devyni#
+10 dešimt#
+11 vienuolika#
+12 dvylika#
+13 trylika#
+14 keturiolika#
+15 penkiolika#
+16 šešiolika#
+17 septyniolika#
+18 aštuoniolika#
+19 devyniolika#
+20 dvidešimt#+
+30 trisdešimt#+
+40 keturiasdešimt#+
+50 penkiasdešimt#+
+60 šešiasdešimt#+
+70 septyniasdešimt#+
+80 aštuoniasdešimt#+
+90 devyniasdešimt#+
+100 šimtas#
+100+ šimtas2#
+200 dušimtai#
+200+ dušimtai2#
+300 trysšimtai#
+300+ trysšimtai2#
+400 keturišimtai#
+500 penkišimtai#
+600 šešišimtai#
+700 septynišimtai#
+800 aštuonišimtai#
+900 devynišimtai#
+scale100 šimtai
+1000 tūkstantis#
+1000+ tūkstantis#
+scale1000 tūkstančiai#
+scale1000+ tūkstančiai#
+many1000 tūkstančių#
+1000000 milijonas#
+1000000+ milijonas#
+scale1000000 milijonai#
+scale1000000+ milijonai#
+many1000000 milijonų#
+1000000000 milijardas#
+1000000000+ milijardas#
+scale1000000000 milijardai#
+scale1000000000+ milijardai#
+many1000000000 milijardų#
+# Improved and normalise-only mode: ordinals written with a suffix
+# (3-iasis, 3-ioji, 5-ame) and before the abbreviations of a year and a day
+# ("2024 m." du tūkstančiai dvidešimt ketvirtų metų, "15 d." penkioliktą
+# dieną), in the case these take.
+ordinal-suffix -asis spellout-ordinal-masculine
+ordinal-suffix -iasis spellout-ordinal-masculine
+ordinal-suffix -as spellout-ordinal-masculine
+ordinal-suffix -ias spellout-ordinal-masculine
+ordinal-suffix -oji spellout-ordinal-feminine
+ordinal-suffix -ioji spellout-ordinal-feminine
+ordinal-suffix -a spellout-ordinal-feminine
+ordinal-suffix -ia spellout-ordinal-feminine
+ordinal-suffix -ame spellout-ordinal-masculine-locative
+ordinal-suffix -iame spellout-ordinal-masculine-locative
+ordinal-suffix -ojo spellout-ordinal-masculine-genitive
+ordinal-suffix -iojo spellout-ordinal-masculine-genitive
+ordinal-before spellout-ordinal-masculine-plural-genitive min=1000 m metų
+ordinal-before spellout-ordinal-masculine-plural-instrumental min=1000 metais
+ordinal-before spellout-ordinal-feminine-accusative max=31 d
+# Money: the reference voice says the sign's word where it stands;
+# improved mode says it after the amount, in the form the amount takes (one
+# for 1, 21 …; the plural for 2-9, 22 …; the genitive plural for 10-20,
+# 30 …), feminine amounts before a feminine word.
+currency € ¤euras#
+currency $ ¤doleris#
+currency £ ¤svaras#
+currency ¥ ¤jena#
+plural baltic
+currency-singular € euras
+currency-plural € eurai
+currency-many € eurų
+currency-singular $ doleris
+currency-plural $ doleriai
+currency-many $ dolerių
+currency-singular £ svaras
+currency-plural £ svarai
+currency-many £ svarų
+currency-singular ¥ jena
+currency-plural ¥ jenos
+currency-many ¥ jenų
+currency-rules ¥ spellout-cardinal-feminine
+cents-and ir
+cents-word € centas centai
+time colon
+
+[dates]
+# Dates written with digits (improved mode, normalise-only mode), in the
+# order of CLDR's long date pattern (y 'm'. MMMM d 'd'.): the year as a
+# genitive plural ordinal, metų, the month in the genitive, the day as an
+# ordinal and dieną. Month names: Unicode CLDR common/main/lt.xml (format,
+# wide).
+pattern Y metų M D dieną
+year ordinal spellout-ordinal-masculine-plural-genitive
+day ordinal spellout-ordinal-feminine-accusative
+month1 sausio
+month2 vasario
+month3 kovo
+month4 balandžio
+month5 gegužės
+month6 birželio
+month7 liepos
+month8 rugpjūčio
+month9 rugsėjo
+month10 spalio
+month11 lapkričio
+month12 gruodžio
+
+# Abbreviations said as words (improved mode, normalise-only mode).
+[abbreviations]
+pvz. pavyzdžiui
+t. y. tai yra
+kt. kiti
+m. metų
+d. dieną
+val. valandą
+min. minučių
+proc. procentų
+tūkst. tūkstančių
+mln. milijonų
+mlrd. milijardų
+prof. profesorius
+dr. daktaras
+gen. generolas
+g. gatvė
+nr. numeris
+Nr. numeris
+šv. šventasis
+km kilometrų
+kg kilogramų
+
+# Improved mode: the reference voice's notation for the soft consonants and
+# the long vowels is written as the standard description has it (sʲ for ʂ,
+# ʃʲ for ɕ, lʲ for ɭ, tʃʲ dʒʲ for tɕ dʑ, eː for ė, æː for ę), every soft
+# consonant marked once, and ž and g soft before a front vowel.
+[post.improved]
+ʂ -> sʲ
+ɕ -> ʃʲ
+ɭ -> lʲ
+tɕ -> tʃʲ
+dʑ -> dʒʲ
+ʑ -> zʲ
+ee -> eː
+eɑ -> æː
+ʲʲ -> ʲ
+l̩ -> l
+ʒ -> ʒʲ / _ e | _ i | _ ɪ | _ ˈe | _ ˈi | _ ˈɪ
+ɡ -> ɡʲ / _ e | _ i | _ ɪ | _ ˈe | _ ˈi | _ ˈɪ
+
+[spell]
+a ˈa
+ą aːnoːʂˈinʲee
+b bʲˈee
+c tsʲˈee
+č tɕˈee
+d dʲˈee
+e ˈea
+ę eanoːʂˈinʲee
+ė ˈee
+f ˈef
+g ɡˈee
+h hˈa
+i ˈi
+į ˈiː
+y ˈiːɡrʲek
+j jˈot
+k kˈa
+l ˈel̩
+m ˈem
+n ˈen
+o ˈoː
+p pʲˈee
+r ˈer
+s ˈes
+š ˈeʃ
+t tʲˈee
+u ˈu
+ų uːnoːʂˈinʲee
+ū uːil̩ɡˈoːji
+v vʲˈee
+z ʑˈee
+ž ʑˈee
+x ˈiks
+q kˈuː
+w dʲvʲˈiɡubavee
+
+[words]
+ir ir
+# Abbreviations the reference voice reads as words.
+mln mʲiɭijˈoːnai
+mlrd mʲiɭijˈaːrdai
+tūkst tˈuːkstantɕu
+# Number words as the reference voice reads them (`#`: a word of a number;
+# `+word`: inside tens and units said as one word).
+nulis# nˈuɭis
+vienas# vʲˈienas
+du# du
++du# du
+trys# triːs
++trys# triːs
+keturi# kʲeturˈɪ
+penki# pʲenkˈɪ
+šeši# ɕeʃˈɪ
+septyni# ʂeptʲiːnʲˈɪ
+aštuoni# aʃtuonʲˈɪ
+devyni# dʲeviːnʲˈɪ
+dešimt# dʲˈeɕimt
+vienuolika# vʲienˈuoɭika
+dvylika# dvʲˈiːɭika
+trylika# trʲˈiːɭika
+keturiolika# kʲeturʲˈoːɭika
+penkiolika# pʲenkʲˈoːɭika
+šešiolika# ɕeɕˈoːɭika
+septyniolika# ʂeptʲiːnʲˈoːɭika
+aštuoniolika# aʃtuonʲˈoːɭika
+devyniolika# devʲiːnʲˈoːɭika
+dvidešimt# dvʲˈɪdʲeɕimt
+trisdešimt# trʲˈɪsdʲeɕimt
+keturiasdešimt# kʲˈeɑturʲeʑdʲeɕimt
+penkiasdešimt# pʲˈɛŋkʲeʑdʲeɕimt
+šešiasdešimt# ɕˈeɑɕeʑdʲeɕimt
+septyniasdešimt# ʂeptʲˈiːneʑdʲeɕimt
+aštuoniasdešimt# aʃtˈʊonʲeʑdʲeɕimt
+devyniasdešimt# dʲevʲˈiːnʲeʑdʲeɕimt
+šimtas# ɕˈimtas
+šimtas2# ɕimtas
+dušimtai# duɕˈimtai
+dušimtai2# duɕimtai
+trysšimtai# triːsɕˈimtai
+trysšimtai2# triːsɕimtai
+keturišimtai# kʲeturˈɪɕimtai
+penkišimtai# pʲenkˈɪɕimtai
+šešišimtai# ɕeʃˈɪɕimtai
+septynišimtai# ʂeptʲiːnʲˈɪɕimtai
+aštuonišimtai# aʃtuonʲˈɪɕimtai
+devynišimtai# dʲeviːnʲˈɪɕimtai
+tūkstantis# tˈuːkstantʲis
+tūkstančiai# tˈuːkstantɕei
+tūkstančių# tˈuːkstantɕu
+milijonas# mʲiɭijˈoːnas
+milijonai# mʲiɭijˈoːnai
+milijonų# mʲiɭijˈoːnuː
+milijardas# mʲiɭijˈaːrdas
+milijardai# mʲiɭijˈaːrdai
+milijardų# mʲiɭijˈaːrduː
+kablelis# kabɭˈeɭis
+taškas# tˈaʃkas
+minus# mˈɪnus
+procentai# prˈɔtsentai
+¤euras# ˈɛuras
+¤doleris# dˈoːɭerʲis
+¤svaras# svˈaras
+¤jena# jˈena
+
+[respell]
+tačiau tačiˈau
+
+amžiaus amžiˈaus
+anksčiau anksčiˈau
+apylinkėse apˈylinkėse
+bendruomenės bendrˈuomenės
+beveik bevˈeik
+darbuotojų darbˈuotojų
+daugeliu daugeliˈu
+daugiau daugiˈau
+geriau geriˈau
+greičiau greičiˈau
+ilgiau ilgiˈau
+jumis jumˈis
+kanadoje kˈanadoje
+kanjono kˈanjono
+kariuomenė kariˈuomenė
+kariuomenės kariˈuomenės
+kelionei kelionˈei
+kiekvienoje kiekvˈienoje
+kodėl kodˈėl
+labiau labiˈau
+lankyti lˈankyti
+lankytinas lˈankytinas
+lankytojams lˈankytojams
+mane manˈe
+manoma mˈanoma
+manyti mˈanyti
+mažiau mažiˈau
+oha ohˈa
+pagal pagˈal
+paieškas paiˈeškas
+paieškos paiˈeškos
+pakeliui pakˈeliui
+palei palˈei
+panaši pˈanaši
+panašiai pˈanašiai
+panašūs pˈanašūs
+paviršiaus paviršiˈaus
+pavyzdžiui pavˈyzdžiui
+pirmiau pirmiˈau
+rankomis rˈankomis
+sanskritas sˈanskritas
+sanskrito sˈanskrito
+santuokos sˈantuokos
+santykius sˈantykius
+save savˈe
+skaičiaus skaičiˈaus
+stipriau stipriˈau
+tiksliau tiksliˈau
+todėl todˈėl
+toliau toliˈau
+trumpiau trumpiˈau
+tyrinėtojai tyrinˈėtojai
+vandenilio vˈandenilio
+vandenyno vˈandenyno
+vandenyną vˈandenyną
+vandenyse vˈandenyse
+vankuverio vˈankuverio
+visuomenės visˈuomenės
+vėliau vėliˈau
+įveiks įvˈeiks
+
+# Improved mode: the standard stress of frequent words whose stress is not
+# on the penultimate syllable (written for uccharan from knowledge of the
+# language, checked against the accentuation in the grammars named above;
+# the choice of words follows word frequencies in the development half of
+# the FLORES-200 sentences).
+[respell.improved]
+galima gˈalima
+galite gˈalite
+dažnai dažnˈai
+labai labˈai
+paprastai paprastˈai
+greitai greitˈai
+lengvai lengvˈai
+gerai gerˈai
+žmonių žmonˈių
+žmonės žmˈonės
+žmonėms žmonˈėms
+vandens vandˈens
+šalyse šalysˈe
+šalyje šalyjˈe
+šalių šalˈių
+šalies šaliˈes
+kalba kalbˈa
+kalbos kalbˈos
+kalbą kˈalbą
+kalbų kalbˈų
+kalbomis kalbomˈis
+dienos dienˈos
+diena dienˈa
+vieta vietˈa
+vietos vietˈos
+vietoje vietojˈe
+vietose vietosˈe
+vietų vietˈų
+žemėje žˈemėje
+nėra nėrˈa
+apie apˈie
+aplink aplˈink
+dabar dabˈar
+tada tadˈa
+visada visadˈa
+kartu kartˈu
+vaikai vaikˈai
+laivai laivˈai
+gyventojai gyvˈentojai
+gyventojų gyvˈentojų
+mokslininkai mˈokslininkai
+daugelis dˈaugelis
+daugelį dˈaugelį
+dauguma daugumˈa
+maždaug maždˈaug
+tiesiog tiesiˈog
+viena vienˈa
+kitų kitˈų
+kiti kitˈi
+kitos kitˈos
+kitais kitˈais
+visi visˈi
+visų visˈų
+visose visosˈe
+visame visamˈe
+žinoma žˈinoma
+manoma mˈanoma
+sunku sunkˈu
+svarbu svarbˈu
+laiku laikˈu
+dalis dalˈis
+dalyje dalyjˈe
+pradžių pradžˈių
+sistema sistemˈa
+problemų problemˈų
+kalnų kalnˈų
+salų salˈų
+rytų rytˈų
+pietų pietˈų
+mokykla mokyklˈa
+mokykloje mokyklojˈe
+mokyklos mokyklˈos
+lietuva lietuvˈa
+lietuvos lietuvˈos
+lietuvoje lietuvojˈe
+
+# Improved mode, after the letter rules: a final -uo of the nominative is
+# stressed (vanduõ, ruduõ, sesuõ), and nouns in -cija and -zija stress the
+# syllable before it (informãcija, televìzija).
+[pre.improved]
+uO -> ˈuO / _ #
+a -> ˈa / _ tsʲ i j | _ z i j
+e -> ˈe / _ tsʲ i j | _ z i j
+i -> ˈi / _ tsʲ i j | _ z i j
+u -> ˈu / _ tsʲ i j | _ z i j
+oː -> ˈoː / _ tsʲ i j | _ z i j
+
+# Words without stress inside a clause and at its end.
+[unstressed]
+ir 0 0
+o 0 0
+bet 0 p
