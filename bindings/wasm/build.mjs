@@ -13,14 +13,15 @@ const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, "..", "..");
 const run = (cmd, args, cwd = root) => execFileSync(cmd, args, { cwd, stdio: "inherit" });
 
-run("cargo", ["build", "--release", "--target", "wasm32-unknown-unknown", "-p", "uccharan-wasm"]);
+// The `wasm-release` profile (Cargo.toml) optimises for size; native builds keep `release`.
+run("cargo", ["build", "--profile", "wasm-release", "--target", "wasm32-unknown-unknown", "-p", "uccharan-wasm"]);
 rmSync(join(here, "dist"), { recursive: true, force: true });
 run("wasm-bindgen", [
   "--target", "web",
   "--out-dir", join(here, "dist"),
   "--out-name", "uccharan_wasm",
   "--omit-default-module-path",
-  join(root, "target", "wasm32-unknown-unknown", "release", "uccharan_wasm.wasm"),
+  join(process.env.CARGO_TARGET_DIR || join(root, "target"), "wasm32-unknown-unknown", "wasm-release", "uccharan_wasm.wasm"),
 ]);
 rmSync(join(here, "dist", "package.json"), { force: true });
 rmSync(join(here, "dist", ".gitignore"), { force: true });

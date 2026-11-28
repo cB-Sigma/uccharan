@@ -272,6 +272,13 @@ All notable changes are listed here. The format follows
   word error rates, reading of unmarked text) and `tools/model_packs/libtashkeel.py` (the pack
   converter, checked against onnxruntime).
 
+### Changed
+
+- The npm package's WebAssembly core is built with the new `wasm-release` profile (opt-level "s")
+  by `bindings/wasm/build.mjs`: 2,363,760 bytes instead of 2,863,738 (−18 %), and in Node within
+  about 10 % of opt-level 3's speed (−10 % to +10 % per language; `docs/evaluation.md`). Native,
+  Python and C builds are unchanged. `build.mjs` also follows `CARGO_TARGET_DIR`.
+
 ## [1.0.0] - 2026-11-19
 
 The first stable release. From here on versions follow semantic versioning strictly: compatible

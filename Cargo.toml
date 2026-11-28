@@ -20,6 +20,13 @@ codegen-units = 1
 panic = "abort"
 strip = true
 
+# The WebAssembly package (bindings/wasm/build.mjs): optimised for size. In
+# node it is 20 % smaller and within about 10 % of opt-level 3's speed (see
+# docs/evaluation.md); the native library, Python and C builds keep `release`.
+[profile.wasm-release]
+inherits = "release"
+opt-level = "s"
+
 [profile.bench]
 inherits = "release"
 strip = false

@@ -1501,8 +1501,35 @@ Warm-up on development sentences, then each held-out sentence timed once
 | Load pack + first sentence | 14 ms | 6 ms | 12 ms |
 | Module initialisation | 56 ms (once) | | |
 
-These were measured while the machine was shared with other jobs. A side-by-side run against the
-espeak-ng WebAssembly build published in the npm package `phonemizer` was **not done**.
+These were measured while the machine was shared with other jobs, with the package built at
+opt-level 3 (before the `wasm-release` profile below). A side-by-side run against the espeak-ng
+WebAssembly build published in the npm package `phonemizer` was **not done**.
+
+#### Opt-level of the WebAssembly package
+
+Since 57 languages the npm package is built with the `wasm-release` profile (Cargo.toml: `release`
+with `opt-level = "s"`), chosen by `bindings/wasm/build.mjs` so that CI, Pages and releases use it;
+the native library, Python and C builds keep `release` (opt-level 3). Measured on main with
+Hebrew, Tagalog and Thai, Node 22, 400 held-out sentences per language warmed up and timed 9
+times, the median of 8 alternating runs of each build
+([`wasm_opt_level.mjs`](../tools/bench/wasm_opt_level.mjs),
+[`wasm_opt_level.json`](../tools/bench/results/wasm_opt_level.json)):
+
+| µs per sentence | opt-level 3 | opt-level "s" | change |
+| --- | ---: | ---: | ---: |
+| English (en-US) | 25.5 | 25.0 | −2 % |
+| Hindi | 19.1 | 17.1 | −10 % |
+| Mandarin (with the `cmn` pack) | 32.8 | 35.0 | +7 % |
+| Arabic | 13.5 | 14.9 | +10 % |
+| Thai (with the `th` pack) | 18.6 | 20.1 | +8 % |
+| Core size | 2,865,182 bytes | 2,360,612 bytes | −18 % |
+
+The machine was shared, and single runs varied by up to ±20 %, so differences under about 10 %
+are within the noise. On main without Thai the core went from 2,863,738 to 2,363,760 bytes (866 KB
+gzipped). `wasm-opt` (binaryen) is not run on the package. The binaryen that installs from the
+distribution (version 108) breaks wasm-bindgen's externref table (`Table.set` fails on start-up)
+with `-O` and `-Oz`, so its speed was not measured; its sizes were 2.29 MB (`-O`) and 2.28 MB (`-Oz`)
+on the opt-level "s" build, about 80 KB less.
 
 ### Targets from the design notes
 
@@ -1511,7 +1538,7 @@ espeak-ng WebAssembly build published in the npm package `phonemizer` was **not 
 | Lexicon path > 100 k words/s | 0.58 M words/s through ctypes | yes |
 | WebAssembly within 2–3× of native | 14.6 µs vs 11.8 µs p50 for en-US (1.2×) | yes |
 | Per-language data < 5 MB | en 0.73 MB (+ 1.9 MB for Kokoro English), hi 3 KB | yes |
-| WebAssembly core < 3 MB (2.5 MB until 53 languages, 2 MB until 44) | 2.73 MiB with 57 languages (2,863,738 bytes, Hebrew's reader added, 61 KB; its word list is a pack; 2.67 MiB with 56, 2,802,173 bytes, Tagalog added; 2.64 MiB with 55 (2,767,398 bytes, Mandarin's reader added; its tables are the `cmn` pack); 2.58 MiB with 54 (2,700,848 bytes, Korean added with its hanja table), 2.45 MiB with 53, 2.42 MiB with 52, 2.33 MiB with 49, 439 KiB with two; the French and Vietnamese accents keep one copy of their base language file) | yes |
+| WebAssembly core < 3 MB (2.5 MB until 53 languages, 2 MB until 44) | 2.25 MiB with 57 languages (2,363,760 bytes, built with opt-level "s" since the `wasm-release` profile; 2.73 MiB, 2,863,738 bytes, at opt-level 3 with Hebrew's reader added, 61 KB; its word list is a pack; 2.67 MiB with 56, 2,802,173 bytes, Tagalog added; 2.64 MiB with 55 (2,767,398 bytes, Mandarin's reader added; its tables are the `cmn` pack); 2.58 MiB with 54 (2,700,848 bytes, Korean added with its hanja table), 2.45 MiB with 53, 2.42 MiB with 52, 2.33 MiB with 49, 439 KiB with two; the French and Vietnamese accents keep one copy of their base language file) | yes |
 | en-US sentence PER ≤ 5 % vs reference | 1.16 % | yes |
 | Hindi PER ≤ 5 % vs reference | 0.09 % | yes |
 | End-to-end WER within +0.5 (en) / +1.0 (hi) on two Piper voices per language | en-US: amy-low +0.02 (0.2.0; earlier 0.2.0 builds +0.21 and +0.30), lessac −0.09 (0.1.0); en-GB: one voice, +0.11 (interval up to +0.77); hi: one voice, −0.12 | en-US yes; en-GB and Hindi on one voice only |
