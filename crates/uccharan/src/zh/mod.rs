@@ -349,9 +349,9 @@ fn third_tone(t: &Tables, words: &mut [Word]) {
                     let head_word = h.iter().any(|x| x.len == 2);
                     tail_word && !head_word
                 };
-                for j in k..e {
-                    if !(keep_first && j == k) {
-                        w.syls[j].set_tone(2);
+                for (j, s) in w.syls[k..e].iter_mut().enumerate() {
+                    if !(keep_first && j == 0) {
+                        s.set_tone(2);
                     }
                 }
             }
