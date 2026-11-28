@@ -718,6 +718,51 @@ phoneme maps). Gold sets `tools/eval/gold/improved/sw_{dev,test}.tsv` (30 words 
 Speed, same machine and method as Indonesian: 28 µs per sentence at the median against 59 µs,
 **2.0×**.
 
+### Mandarin (compatible and improved mode)
+
+Sentences: Tatoeba (`cmn`, simplified and traditional; 1,000 dev, 2,000 held-out, split by a hash
+of the sentence id, `build_lang_sets.py cmn`). Reference: espeak-ng **1.52.0**, voice `cmn`,
+through its library API (`espeakng-loader`; the system espeak-ng 1.51 of the measuring machine
+reads most characters through its English voice). `python tools/eval/run_eval.py --lang cmn --set
+heldout`.
+
+| set | PER | without stress | without digits | identical sentences | Piper shape PER |
+|---|---|---|---|---|---|
+| Tatoeba dev (1,000) | 0.33 % | 0.23 % | 0.30 % | 92.2 % | 0.72 % |
+| Tatoeba held-out (2,000) | **0.41 %** | 0.28 % | 0.37 % | 91.1 % | 0.80 % |
+
+Errors on the held-out set: stress marks 42 %, word boundaries 23 %, consonants 15 %, vowels 9 %.
+Almost all are a group of characters the reference reads as one word in that sentence but not
+alone (得很, 过得, 这个月), or the reverse, and its own reading of digits (sentences with digits:
+2.17 %). Compatible mode's word grouping and readings come from the reference's output on each
+character and on the words of the segmentation dictionary, read alone (`tools/zh_lexicon.py
+--compat`); keeping also the 38 k words it reads as several pieces when no piece falls back to
+English took the development PER from 0.45 % to 0.36 % for 0.8 MB more pack, and was left out.
+
+Gold set `tools/eval/gold/cmn/gold.tsv` (`python tools/eval/zh_gold.py --split heldout`), written by
+hand: 160 sentences, each with the pinyin as said (sandhi applied, neutral tones, erhua), on
+polyphonic characters (行 长 了 着 得 还 都 为 和 重 只 种 处 好 少 发 分 干 当 便 乐 调 觉 降 差 传 朝 藏
+曾 相 间 空 难 数 将 量 累 挑 鲜 称 应 与 更 几 教 背 结 假 散 中 看 要 号), third-tone, 一 and 不
+sandhi, neutral tones, erhua, numbers and traditional characters; odd ids are the development half.
+The gold pinyin is written in improved mode's notation by the script, and uccharan's output is split
+back into syllables, so the rates are per syllable. The reference's tones can only be compared as
+classes (it writes tones 1 and 4 alike).
+
+| gold set | syllables wrong | tones wrong | segments wrong (no tone) | sentences exact | tone classes wrong: uccharan / espeak-ng |
+|---|---|---|---|---|---|
+| dev (80 sentences, 510 syllables) | 1.6 % | 1.6 % | 0.2 % | 92.5 % | 1.4 % / 11.4 % |
+| held-out (80, 495) | **2.8 %** | 2.4 % | 0.4 % | 88.8 % | **2.4 % / 10.9 %** |
+
+The dev half was used to fix the data (it found that a one-character word took the reading inside
+words, and missing erhua and 个 words); the held-out half was scored once. Its misses: 个 after 这/两 not neutral, 数一数 (read shù, as a noun),
+学生 and 上 given a full tone where the gold has the neutral one, a 一 before an erhua word, 里 after
+田 not neutral, and three places where the rule for a one-syllable word changes a third tone that the
+gold keeps (我走, 水果很, 可以走); these last are a matter of phrasing, and native speakers differ.
+
+Speed: `tools/bench/compare.py --langs cmn --rounds 5 --threads 1` on a shared 4-vCPU Linux
+machine busy with other builds: 18.7 µs per sentence at the median against 50.4 µs (**2.7×**), p99
+79 µs against 406 µs, throughput 3.7× (46 k against 12 k space-separated chunks per second).
+
 ### Korean (compatible and improved mode)
 
 Sentences: Tatoeba (`kor`; 1,000 dev, 2,000 held-out, split by a hash of the sentence id) and
@@ -1380,7 +1425,7 @@ espeak-ng WebAssembly build published in the npm package `phonemizer` was **not 
 | Lexicon path > 100 k words/s | 0.58 M words/s through ctypes | yes |
 | WebAssembly within 2–3× of native | 14.6 µs vs 11.8 µs p50 for en-US (1.2×) | yes |
 | Per-language data < 5 MB | en 0.73 MB (+ 1.9 MB for Kokoro English), hi 3 KB | yes |
-| WebAssembly core < 3 MB (2.5 MB until 53 languages, 2 MB until 44) | 2.58 MiB with 54 languages (2,700,848 bytes, Korean added with its hanja table; 2.45 MiB with 53, 2.42 MiB with 52, 2.33 MiB with 49, 439 KiB with two; the French and Vietnamese accents keep one copy of their base language file) | yes |
+| WebAssembly core < 3 MB (2.5 MB until 53 languages, 2 MB until 44) | 2.64 MiB with 55 languages (2,767,398 bytes, Mandarin's reader added; its tables are the `cmn` pack; 2.58 MiB with 54 (2,700,848 bytes, Korean added with its hanja table), 2.45 MiB with 53, 2.42 MiB with 52, 2.33 MiB with 49, 439 KiB with two; the French and Vietnamese accents keep one copy of their base language file) | yes |
 | en-US sentence PER ≤ 5 % vs reference | 1.16 % | yes |
 | Hindi PER ≤ 5 % vs reference | 0.09 % | yes |
 | End-to-end WER within +0.5 (en) / +1.0 (hi) on two Piper voices per language | en-US: amy-low +0.02 (0.2.0; earlier 0.2.0 builds +0.21 and +0.30), lessac −0.09 (0.1.0); en-GB: one voice, +0.11 (interval up to +0.77); hi: one voice, −0.12 | en-US yes; en-GB and Hindi on one voice only |

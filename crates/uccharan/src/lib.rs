@@ -60,6 +60,7 @@ pub mod text;
 pub mod translit;
 pub mod wiki;
 pub mod wordlist;
+pub mod zh;
 
 use data::{Data, DataError};
 pub use text::Terminator;
@@ -107,7 +108,7 @@ macro_rules! languages {
     };
 }
 
-use text::Script::{Brahmic, Cyrillic, Devanagari, Greek, Latin};
+use text::Script::{Brahmic, Cyrillic, Devanagari, Greek, Han, Latin};
 
 languages! {
     /// General American English (espeak voice `en-us`).
@@ -230,6 +231,9 @@ languages! {
     Uk "uk" ["uk-ua", "ukr", "ukrainian"] Cyrillic, Some(include_str!("../lang/uk.lang"));
     /// Korean in Hangul (espeak voice `ko`), read by its own front end.
     Ko "ko" ["ko-kr", "kor", "korean"] Brahmic(0xac00), None;
+    /// Mandarin Chinese in simplified or traditional characters (espeak
+    /// voice `cmn`); its tables are the `cmn` pack.
+    Cmn "cmn" ["zh", "zh-cn", "zh-hans", "zh-sg", "zh-tw", "zh-hant", "zho", "chi", "cmn-hans", "cmn-hant", "mandarin", "chinese"] Han, None;
 }
 
 impl Lang {
@@ -877,6 +881,15 @@ impl Phonemizer {
         };
         // Persian: Arabic letter forms as Persian ones; compatible mode says
         // the punctuation written straight before a letter, as the reference.
+        // Mandarin: numbers in characters, Chinese punctuation as clause
+        // signs, words of other scripts set apart.
+        let owned_mandarin;
+        let text = if opt.lang == Lang::Cmn {
+            owned_mandarin = zh::prepare(text, compat, opt.normalize);
+            owned_mandarin.as_str()
+        } else {
+            text
+        };
         let owned_persian;
         let text = match (opt.lang == Lang::Fa)
             .then(|| fa::prepare(text, compat))
@@ -976,6 +989,29 @@ impl Phonemizer {
                 }
                 if skip > 0 {
                     skip -= 1;
+                    continue;
+                }
+                if opt.lang == Lang::Cmn {
+                    if chunk.text.chars().any(zh::is_han) {
+                        // A number word of the reference voice is marked
+                        // by zh::prepare.
+                        let generated = chunk.text.starts_with(zh::NUMBER_MARK);
+                        items.push(norm::Item {
+                            text: chunk.text.replace(zh::NUMBER_MARK, ""),
+                            spell: false,
+                            glue: false,
+                            generated,
+                            hyphen: false,
+                            number_tail: false,
+                        });
+                    } else {
+                        items.extend(norm::expand_with(
+                            chunk,
+                            opt.embedded_english,
+                            opt.normalize,
+                            !compat,
+                        ));
+                    }
                     continue;
                 }
                 if opt.lang == Lang::Ar {
@@ -1332,6 +1368,11 @@ impl Phonemizer {
             match lang {
                 Lang::Hi => out.extend(hi.span(span, last, compat)),
                 Lang::Ar => out.extend(ar::span(span, last, compat, lang)),
+                Lang::Cmn => {
+                    self.want(Lang::Cmn, false);
+                    let d = self.data[Lang::Cmn.index()].get();
+                    out.extend(zh::span(span, last, compat, d));
+                }
                 Lang::Bho | Lang::Mai | Lang::Mag => {
                     out.extend(bho::span(&hi, span, last, compat, lang))
                 }

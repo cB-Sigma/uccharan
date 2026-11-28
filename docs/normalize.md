@@ -279,6 +279,15 @@ Number spans carry `value` (the digits read).
   열시 삼십분); ranges (3~5명 세에서 다섯명); fractions (1/2 이분의 일); telephone numbers digit by
   digit with 공 (010-1234-5678 공일공 일이삼사 오육칠팔); units (5km 오 킬로미터). Chinese characters
   are written in Hangul (大韓民國 대한민국).
+- **Mandarin** (`cmn`; `crates/uccharan/src/zh/norm.rs`): numbers in characters with 万 and 亿
+  grouping, one 零 for a gap (1005 一千零五, 20500 两万零五百), 十 rather than 一十 at the start
+  (15 十五, but 110 一百一十), 两 before 千, 万, 亿 and before a measure word (2000 两千, 2个 两个, but
+  2号, 2月, 第2 二); ordinals with 第 (第3名 第三名); decimals with 点 and the digits one by one (3.14 三点
+  一四); per cent (50% 百分之五十); fractions (3/4 四分之三); ranges (3-5 三到五); negative numbers
+  (-5 负五); money (¥12.50 十二元五角, 100元 一百元, $5 五美元, €, £, ₹ 卢比); dates with the year digit
+  by digit (2024年3月5日, 2024-03-05, 15/08/2024 二零二四年三月五日); clock times (3:05 三点零五分, 2:00
+  两点); telephone numbers digit by digit (138-1234-5678, 11-digit mobiles, numbers starting with 0),
+  with 幺 for 1 in improved mode (幺三八…) and 一 otherwise. Sentences end after 。！？.
 
 ## Accuracy
 

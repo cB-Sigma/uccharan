@@ -141,6 +141,7 @@ _BLOCKS = {
     **dict.fromkeys(["ur", "sd", "ks", "fa", "ar"], (0x0600, 0x06FF)),
     "sat": (0x1C50, 0x1C7F),
     "mni": (0xABC0, 0xABFF),
+    "cmn": (0x4E00, 0x9FFF),
 }
 
 _TWENTY_FIVE = {
@@ -171,6 +172,7 @@ _TWENTY_FIVE = {
     "ks": "پٕنٛژٕہ",
     "fa": "بیست و پنج",
     "ar": "خمسة وعشرون",
+    "cmn": "二十五",
 }
 
 

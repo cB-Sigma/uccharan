@@ -1,0 +1,167 @@
+# Mandarin gold set for improved mode, written by hand on 2026-11-28 from standard Putonghua usage
+# (the readings of polyphonic characters and lexical neutral tones as in Xiandai Hanyu cidian; tone
+# sandhi as described by Chen, Tone Sandhi, 2000, and Duanmu, The Phonology of Standard Chinese, 2007).
+# The pinyin gives the tones as said: third tone before third tone as 2, 一 and 不 changed, neutral
+# tone 5; erhua as r after the syllable (dianr3); a comma marks the end of a clause. Numbers are written as they are said. Items with
+# an odd id are the development half, even ids the held-out half.
+# id<TAB>text<TAB>pinyin<TAB>category
+1	银行行长说了很长时间。	yin2 hang2 hang2 zhang3 shuo1 le5 hen3 chang2 shi2 jian1	polyphone
+2	他在银行工作了十年。	ta1 zai4 yin2 hang2 gong1 zuo4 le5 shi2 nian2	polyphone
+3	这个孩子长得很快。	zhe4 ge5 hai2 zi5 zhang3 de5 hen3 kuai4	polyphone
+4	长城很长。	chang2 cheng2 hen3 chang2	polyphone
+5	我了解你的意思。	wo3 liao2 jie3 ni3 de5 yi4 si5	polyphone
+6	我们走了。	wo3 men5 zou3 le5	neutral
+7	他睡着了。	ta1 shui4 zhao2 le5	polyphone
+8	她笑着说。	ta1 xiao4 zhe5 shuo1	neutral
+9	别着急，慢慢来。	bie2 zhao2 ji2 , man4 man4 lai2	polyphone
+10	我觉得他说得对。	wo3 jue2 de5 ta1 shuo1 de5 dui4	polyphone
+11	你得早点儿回家。	ni2 dei3 zao2 dianr3 hui2 jia1	polyphone
+12	他获得了第一名。	ta1 huo4 de2 le5 di4 yi1 ming2	polyphone
+13	还给我。	huan2 gei2 wo3	polyphone
+14	他还没来。	ta1 hai2 mei2 lai2	polyphone
+15	我们都去了首都。	wo3 men5 dou1 qu4 le5 shou3 du1	polyphone
+16	为了你，我什么都愿意。	wei4 le5 ni3 , wo3 shen2 me5 dou1 yuan4 yi4	polyphone
+17	他成为了一名医生。	ta1 cheng2 wei2 le5 yi4 ming2 yi1 sheng1	polyphone
+18	我和你一起去。	wo3 he2 ni3 yi4 qi3 qu4	polyphone
+19	今天天气很暖和。	jin1 tian1 tian1 qi4 hen3 nuan3 huo5	neutral
+20	请重新说一遍。	qing3 chong2 xin1 shuo1 yi2 bian4	polyphone
+21	这个箱子很重。	zhe4 ge5 xiang1 zi5 hen3 zhong4	polyphone
+22	我只有一只猫。	wo3 zhi2 you3 yi4 zhi1 mao1	polyphone
+23	这种花很好看。	zhe4 zhong3 hua1 hen2 hao3 kan4	polyphone
+24	农民在田里种树。	nong2 min2 zai4 tian2 li5 zhong4 shu4	polyphone
+25	这件事我来处理。	zhe4 jian4 shi4 wo3 lai2 chu2 li3	polyphone
+26	到处都是人。	dao4 chu4 dou1 shi4 ren2	polyphone
+27	他的爱好是唱歌。	ta1 de5 ai4 hao4 shi4 chang4 ge1	polyphone
+28	这个电影很好看。	zhe4 ge5 dian4 ying3 hen2 hao3 kan4	sandhi
+29	青少年很少看报纸。	qing1 shao4 nian2 hen2 shao3 kan4 bao4 zhi3	polyphone
+30	他的头发很长。	ta1 de5 tou2 fa5 hen3 chang2	polyphone
+31	我们发现了问题。	wo3 men5 fa1 xian4 le5 wen4 ti2	polyphone
+32	大部分人都同意。	da4 bu4 fen5 ren2 dou1 tong2 yi4	polyphone
+33	他十分努力。	ta1 shi2 fen1 nu3 li4	polyphone
+34	把桌子擦干净。	ba3 zhuo1 zi5 ca1 gan1 jing4	polyphone
+35	你在干什么？	ni3 zai4 gan4 shen2 me5	polyphone
+36	他当时不在家。	ta1 dang1 shi2 bu2 zai4 jia1	polyphone
+37	这件衣服很便宜。	zhe4 jian4 yi1 fu5 hen3 pian2 yi5	polyphone
+38	坐公交车很方便。	zuo4 gong1 jiao1 che1 hen3 fang1 bian4	polyphone
+39	我喜欢听音乐。	wo2 xi3 huan5 ting1 yin1 yue4	polyphone
+40	他今天很快乐。	ta1 jin1 tian1 hen3 kuai4 le4	polyphone
+41	我们要调查这件事。	wo3 men5 yao4 diao4 cha2 zhe4 jian4 shi4	polyphone
+42	请把空调调低一点儿。	qing2 ba3 kong1 tiao2 tiao2 di1 yi4 dianr3	polyphone
+43	我昨天睡了一觉。	wo3 zuo2 tian1 shui4 le5 yi2 jiao4	polyphone
+44	温度下降了。	wen1 du4 xia4 jiang4 le5	polyphone
+45	敌人投降了。	di2 ren2 tou2 xiang2 le5	polyphone
+46	他明天出差。	ta1 ming2 tian1 chu1 chai1	polyphone
+47	差不多了。	cha4 bu5 duo1 le5	polyphone
+48	这两个数字的差别很大。	zhe4 liang3 ge5 shu4 zi4 de5 cha1 bie2 hen3 da4	polyphone
+49	他喜欢看传记。	ta1 xi3 huan5 kan4 zhuan4 ji4	polyphone
+50	这个消息传得很快。	zhe4 ge5 xiao1 xi5 chuan2 de5 hen3 kuai4	polyphone
+51	朝阳从东方升起。	zhao1 yang2 cong2 dong1 fang1 sheng1 qi3	polyphone
+52	他朝我走过来。	ta1 chao2 wo3 zou3 guo4 lai5	polyphone
+53	他去过西藏。	ta1 qu4 guo4 xi1 zang4	polyphone
+54	孩子们在玩捉迷藏。	hai2 zi5 men5 zai4 wan2 zhuo1 mi2 cang2	polyphone
+55	我曾经去过北京。	wo3 ceng2 jing1 qu4 guo4 bei3 jing1	polyphone
+56	我们互相帮助。	wo3 men5 hu4 xiang1 bang1 zhu4	polyphone
+57	他给我照了一张相。	ta1 gei2 wo3 zhao4 le5 yi4 zhang1 xiang4	polyphone
+58	房间里没有人。	fang2 jian1 li5 mei2 you3 ren2	polyphone
+59	他是一个间谍。	ta1 shi4 yi2 ge4 jian4 die2	polyphone
+60	你有空吗？	ni2 you3 kong4 ma5	polyphone
+61	天空很蓝。	tian1 kong1 hen3 lan2	polyphone
+62	这道题很难。	zhe4 dao4 ti2 hen3 nan2	polyphone
+63	他们是难民。	ta1 men5 shi4 nan4 min2	polyphone
+64	你数一数有几个。	ni2 shu3 yi5 shu3 you2 ji3 ge4	polyphone
+65	数学很有意思。	shu4 xue2 hen2 you3 yi4 si5	polyphone
+66	他将来想当医生。	ta1 jiang1 lai2 xiang3 dang1 yi1 sheng1	polyphone
+67	他是一位将军。	ta1 shi4 yi2 wei4 jiang1 jun1	polyphone
+68	我们商量一下。	wo3 men5 shang1 liang5 yi2 xia4	polyphone
+69	请量一下体温。	qing3 liang2 yi2 xia4 ti3 wen1	polyphone
+70	我今天很累。	wo3 jin1 tian1 hen3 lei4	polyphone
+71	他积累了很多经验。	ta1 ji1 lei3 le5 hen3 duo1 jing1 yan4	polyphone
+72	他挑了一个苹果。	ta1 tiao1 le5 yi2 ge4 ping2 guo3	polyphone
+73	这是一个新的挑战。	zhe4 shi4 yi2 ge4 xin1 de5 tiao3 zhan4	polyphone
+74	这些水果很新鲜。	zhe4 xie1 shui2 guo3 hen3 xin1 xian1	polyphone
+75	这种情况很少见，鲜为人知。	zhe4 zhong3 qing2 kuang4 hen2 shao3 jian4 , xian3 wei2 ren2 zhi1	polyphone
+76	这个设计很对称。	zhe4 ge5 she4 ji4 hen3 dui4 chen4	polyphone
+77	我们应该早点儿走。	wo3 men5 ying1 gai1 zao2 dianr3 zou3	polyphone
+78	他答应了我的要求。	ta1 da1 ying5 le5 wo3 de5 yao1 qiu2	polyphone
+79	这个软件应用很广。	zhe4 ge5 ruan3 jian4 ying4 yong4 hen2 guang3	polyphone
+80	他参与了这个项目。	ta1 can1 yu4 le5 zhe4 ge5 xiang4 mu4	polyphone
+81	我和他更新了软件。	wo3 he2 ta1 geng1 xin1 le5 ruan3 jian4	polyphone
+82	他比我更高。	ta1 bi2 wo3 geng4 gao1	polyphone
+83	我几乎忘了。	wo3 ji1 hu1 wang4 le5	polyphone
+84	你有几本书？	ni2 you3 ji2 ben3 shu1	sandhi
+85	老师教我们唱歌。	lao3 shi1 jiao1 wo3 men5 chang4 ge1	polyphone
+86	他是一位教授。	ta1 shi4 yi2 wei4 jiao4 shou4	polyphone
+87	他背着书包上学。	ta1 bei1 zhe5 shu1 bao1 shang4 xue2	polyphone
+88	他的背很疼。	ta1 de5 bei4 hen3 teng2	polyphone
+89	这张桌子很结实。	zhe4 zhang1 zhuo1 zi5 hen3 jie1 shi5	polyphone
+90	考试结果出来了。	kao3 shi4 jie2 guo3 chu1 lai5 le5	polyphone
+91	我们放假了。	wo3 men5 fang4 jia4 le5	polyphone
+92	这是假的。	zhe4 shi4 jia3 de5	polyphone
+93	下课以后我们去散步。	xia4 ke4 yi3 hou4 wo3 men5 qu4 san4 bu4	polyphone
+94	他写了一篇散文。	ta1 xie3 le5 yi4 pian1 san3 wen2	polyphone
+95	中国在亚洲。	zhong1 guo2 zai4 ya4 zhou1	polyphone
+96	他中奖了。	ta1 zhong4 jiang3 le5	polyphone
+97	这里有人看守。	zhe4 li2 you3 ren2 kan1 shou3	polyphone
+98	我们要求加薪。	wo3 men5 yao1 qiu2 jia1 xin1	polyphone
+99	你的电话号码是多少？	ni3 de5 dian4 hua4 hao4 ma3 shi4 duo1 shao5	polyphone
+100	他是我的好朋友。	ta1 shi4 wo3 de5 hao3 peng2 you5	neutral
+101	你好！	ni2 hao3	sandhi
+102	我很好。	wo3 hen2 hao3	sandhi
+103	我也很好。	wo2 ye3 hen2 hao3	sandhi
+104	展览馆在哪里？	zhan2 lan2 guan3 zai4 na2 li3	sandhi
+105	我买了一只小老虎。	wo2 mai3 le5 yi4 zhi1 xiao3 lao2 hu3	sandhi
+106	你可以走了。	ni3 ke2 yi3 zou3 le5	sandhi
+107	请给我一本书。	qing3 gei2 wo3 yi4 ben3 shu1	sandhi
+108	我想喝一杯水。	wo2 xiang3 he1 yi4 bei1 shui3	sandhi
+109	一定要来。	yi2 ding4 yao4 lai2	sandhi
+110	他一个人去了。	ta1 yi2 ge4 ren2 qu4 le5	sandhi
+111	一年有十二个月。	yi4 nian2 you3 shi2 er4 ge4 yue4	sandhi
+112	我们是第一。	wo3 men5 shi4 di4 yi1	sandhi
+113	这是唯一的办法。	zhe4 shi4 wei2 yi1 de5 ban4 fa3	sandhi
+114	看一看。	kan4 yi5 kan4	sandhi
+115	我不去。	wo3 bu2 qu4	sandhi
+116	我不知道。	wo3 bu4 zhi1 dao5	sandhi
+117	他不是老师。	ta1 bu2 shi4 lao3 shi1	sandhi
+118	你是不是学生？	ni3 shi4 bu5 shi4 xue2 sheng5	sandhi
+119	不要说话。	bu2 yao4 shuo1 hua4	sandhi
+120	我不喜欢。	wo3 bu4 xi3 huan5	sandhi
+121	对不起，我来晚了。	dui4 bu5 qi3 , wo3 lai2 wan3 le5	neutral
+122	谢谢你。	xie4 xie5 ni3	neutral
+123	我爸爸和妈妈都在家。	wo3 ba4 ba5 he2 ma1 ma5 dou1 zai4 jia1	neutral
+124	我哥哥是老师，姐姐是医生。	wo3 ge1 ge5 shi4 lao3 shi1 , jie3 jie5 shi4 yi1 sheng1	neutral
+125	奶奶在厨房里。	nai3 nai5 zai4 chu2 fang2 li5	neutral
+126	桌子上有一个杯子。	zhuo1 zi5 shang5 you3 yi2 ge4 bei1 zi5	neutral
+127	你买了什么东西？	ni2 mai3 le5 shen2 me5 dong1 xi5	neutral
+128	我们是好朋友。	wo3 men5 shi4 hao3 peng2 you5	neutral
+129	他的名字叫什么？	ta1 de5 ming2 zi5 jiao4 shen2 me5	neutral
+130	我认识他。	wo3 ren4 shi5 ta1	neutral
+131	你在哪儿？	ni3 zai4 nar3	erhua
+132	我们一块儿去吧。	wo3 men5 yi2 kuair4 qu4 ba5	erhua
+133	这儿有一点儿问题。	zher4 you3 yi4 dianr3 wen4 ti2	erhua
+134	小孩儿在玩儿。	xiao3 hair2 zai4 wanr2	erhua
+135	等一会儿。	deng3 yi2 huir4	erhua
+136	他的女儿很聪明。	ta1 de5 nv3 er2 hen3 cong1 ming5	erhua
+137	2024年3月5日	er4 ling2 er4 si4 nian2 san1 yue4 wu3 ri4	number
+138	下午3:05	xia4 wu3 san1 dian3 ling2 wu3 fen1	number
+139	我有2个苹果。	wo2 you3 liang3 ge4 ping2 guo3	number
+140	这本书¥35.50。	zhe4 ben3 shu1 san1 shi2 wu3 yuan2 wu2 jiao3	number
+141	增长了50%。	zeng1 zhang3 le5 bai3 fen1 zhi1 wu3 shi2	number
+142	圆周率是3.14。	yuan2 zhou1 lv4 shi4 san1 dian3 yi1 si4	number
+143	他是第2名。	ta1 shi4 di4 er4 ming2	number
+144	请打13812345678。	qing2 da3 yao1 san1 ba1 yao1 er4 san1 si4 wu3 liu4 qi1 ba1	number
+145	这里有1005个人。	zhe4 li2 you3 yi4 qian1 ling2 wu3 ge4 ren2	number
+146	全国有14亿人。	quan2 guo2 you3 shi2 si4 yi4 ren2	number
+147	他今年25岁。	ta1 jin1 nian2 er4 shi2 wu3 sui4	number
+148	票价是2000元。	piao4 jia4 shi4 liang3 qian1 yuan2	number
+149	会议8:30开始。	hui4 yi4 ba1 dian3 san1 shi2 fen1 kai1 shi3	number
+150	一共是20500人。	yi2 gong4 shi4 liang3 wan4 ling2 wu2 bai3 ren2	number
+151	我們走吧。	wo3 men5 zou3 ba5	traditional
+152	銀行在那裡。	yin2 hang2 zai4 na4 li3	traditional
+153	這個問題很重要。	zhe4 ge5 wen4 ti2 hen3 zhong4 yao4	traditional
+154	他長得很高。	ta1 zhang3 de5 hen3 gao1	traditional
+155	我覺得很好。	wo3 jue2 de5 hen2 hao3	traditional
+156	他還沒有回來。	ta1 hai2 mei2 you3 hui2 lai5	traditional
+157	音樂會很好聽。	yin1 yue4 hui4 hen2 hao3 ting1	traditional
+158	請重新開始。	qing3 chong2 xin1 kai1 shi3	traditional
+159	他在調查這件事。	ta1 zai4 diao4 cha2 zhe4 jian4 shi4	traditional
+160	我們都很快樂。	wo3 men5 dou1 hen3 kuai4 le4	traditional

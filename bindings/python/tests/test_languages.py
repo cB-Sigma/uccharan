@@ -175,3 +175,10 @@ def test_korean():
     assert uccharan.normalize("사과 3개", "ko").text == "사과 세개"
     assert uccharan.normalize("2024.3.1", "ko").text == "이천이십사년 삼월 일일"
     assert uccharan.normalize("10:30", "ko").text == "열시 삼십분"
+
+
+def test_mandarin() -> None:
+    assert "cmn" in uccharan.LANGUAGES
+    assert uccharan.phonemize("你好，世界！", lang="zh") == "ni2χˈɑu2, s.ˈi.5 tɕˈiɛ5!"
+    assert uccharan.phonemize("你好", lang="cmn", improved=True) == "ni˧˥xau˨˩˦"
+    assert uccharan.normalize("我有2个苹果。", "cmn").text == "我有两个苹果。"

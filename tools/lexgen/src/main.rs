@@ -27,6 +27,7 @@ mod stress;
 mod wikipron;
 mod words;
 mod xlit;
+mod zh;
 
 use std::collections::BTreeMap;
 use std::io::Write;
@@ -489,6 +490,11 @@ fn main() {
                     }),
                 ));
             }
+            // Mandarin: dictionary, character readings and compatible readings.
+            if only.as_deref().is_none_or(|o| o == "cmn") {
+                let root = &root;
+                jobs.push(("cmn.ucd", Some("cmn"), Box::new(move || zh::build(root))));
+            }
             // `check` remembers, under target/, the inputs a word table was
             // last found up to date with (LEXGEN_NO_CACHE=1 checks afresh).
             let cache_dir = root.join("target/lexgen-check");
@@ -503,6 +509,8 @@ fn main() {
                     root.join("data/sources").join(lang).join("words.tsv"),
                     root.join("data/sources").join(lang).join("train.tsv"),
                     root.join("data/sources").join(lang).join("lexicon.tsv"),
+                    root.join("data/sources").join(lang).join("chars.tsv"),
+                    root.join("data/sources").join(lang).join("compat.tsv"),
                     root.join("crates/uccharan/lang")
                         .join(format!("{lang}.lang")),
                     out_path(name),

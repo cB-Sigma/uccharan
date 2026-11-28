@@ -54,6 +54,11 @@ and `ᵊ` for the reduced vowel before a syllabic consonant.
   converting uccharan's espeak-style English, which stays in the vocabulary but follows a
   different convention. See [integrations/kokoro.md](integrations/kokoro.md).
 
+- **Mandarin**: not served yet. Kokoro's Chinese voices were trained on misaki's own Chinese front
+  end (pypinyin readings turned into IPA with tone arrows), not on espeak-ng; the `kokoro` profile
+  maps uccharan's compatible-mode Mandarin into the vocabulary, which those voices did not learn.
+  The Piper `zh_CN` voices read espeak-ng `cmn`, which is compatible mode.
+
 Anything outside the vocabulary is dropped, as the model's tokenizer does. `kokoro_ids` wraps the
 ids in the pad id 0 and stops at 510 symbols.
 

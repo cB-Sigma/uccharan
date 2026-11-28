@@ -148,6 +148,8 @@ LANGS: dict[str, tuple[str, str, str]] = {
     "vi": ("vie", "vi", r"[a-zàáâãèéêìíòóôõùúýăđĩũơưạ-ỹ]"),
     # Korean in Hangul (precomposed syllables).
     "ko": ("kor", "ko", r"[가-힣]"),
+    # Mandarin in Han characters (simplified and traditional; CJK Unified Ideographs).
+    "cmn": ("cmn", "zh", r"[\u4e00-\u9fff]"),
 }
 
 

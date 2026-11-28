@@ -138,6 +138,13 @@ test("Korean: the reference's readings, the standard pronunciation, numbers by t
   assert.equal(await uccharan.phonemize("大韓民國", { lang: "ko", improved: true }), "tɛhanminɡuk");
 });
 
+test("Mandarin: segmentation, polyphones, tone sandhi, numbers", async () => {
+  assert.ok(uccharan.LANGUAGES.includes("cmn"));
+  assert.equal(await uccharan.phonemize("你好，世界！", { lang: "zh" }), "ni2χˈɑu2, s.ˈi.5 tɕˈiɛ5!");
+  assert.equal(await uccharan.phonemize("你好", { lang: "cmn", improved: true }), "ni˧˥xau˨˩˦");
+  assert.equal((await uccharan.normalize("我有2个苹果。", { lang: "cmn" })).text, "我有两个苹果。");
+});
+
 test("Kashmiri: Perso-Arabic and Devanagari, one reading in both modes", async () => {
   assert.ok(uccharan.LANGUAGES.includes("ks"));
   assert.equal(await uccharan.phonemize("کٲشُر زَبان", { lang: "ks" }), await uccharan.phonemize("کٲشُر زَبان", { lang: "kashmiri", improved: true }));

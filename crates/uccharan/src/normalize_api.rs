@@ -245,7 +245,11 @@ pub fn normalize(ph: &Phonemizer, text: &str, lang: Lang, opt: &NormOptions) -> 
     let mut pos = 0;
     for h in &hits {
         if h.start > pos {
-            cx.segment(text, pos..h.start, &mut pieces, &mut breaks);
+            if lang == Lang::Cmn {
+                zh_segment(text, pos..h.start, opt, &mut pieces, &mut breaks);
+            } else {
+                cx.segment(text, pos..h.start, &mut pieces, &mut breaks);
+            }
         }
         let e = &lists[h.list].entries[h.entry];
         let out = cx.entry_text(e, &text[h.start..h.end]);
@@ -260,7 +264,11 @@ pub fn normalize(ph: &Phonemizer, text: &str, lang: Lang, opt: &NormOptions) -> 
         pos = h.end;
     }
     if pos < text.len() || text.is_empty() {
-        cx.segment(text, pos..text.len(), &mut pieces, &mut breaks);
+        if lang == Lang::Cmn {
+            zh_segment(text, pos..text.len(), opt, &mut pieces, &mut breaks);
+        } else {
+            cx.segment(text, pos..text.len(), &mut pieces, &mut breaks);
+        }
     }
     // Manipuri text in Bengali script gets its number and date words in
     // Bengali script too (the language file writes them in Meetei Mayek).
@@ -281,6 +289,89 @@ pub fn normalize(ph: &Phonemizer, text: &str, lang: Lang, opt: &NormOptions) -> 
         }
     }
     assemble(text, pieces, &breaks)
+}
+
+/// Mandarin: numbers, dates, times, money and percentages in Chinese
+/// characters (`zh::norm`); the rest is copied (Chinese text has no spaces
+/// to split it at). Sentences end after 。！？ and their ASCII forms.
+fn zh_segment(
+    full: &str,
+    range: Range<usize>,
+    opt: &NormOptions,
+    pieces: &mut Vec<Piece>,
+    breaks: &mut Vec<usize>,
+) {
+    let base = range.start;
+    let sub = &full[range];
+    let style = crate::zh::norm::Style::Natural {
+        yao: opt.mode == Mode::Improved,
+    };
+    let copy = |from: usize, to: usize, pieces: &mut Vec<Piece>| {
+        // Runs of letters and of everything else.
+        let mut start = from;
+        let mut cur: Option<bool> = None;
+        for (i, c) in sub[from..to].char_indices() {
+            let word = c.is_alphanumeric();
+            if cur.is_some_and(|w| w != word) {
+                pieces.push(Piece {
+                    src: base + start..base + from + i,
+                    out: sub[start..from + i].to_string(),
+                    kind: if cur == Some(true) {
+                        SpanKind::Text
+                    } else {
+                        SpanKind::Punct
+                    },
+                    lang: Lang::Cmn,
+                    entry: None,
+                    value: None,
+                });
+                start = from + i;
+            }
+            cur = Some(word);
+        }
+        if start < to {
+            pieces.push(Piece {
+                src: base + start..base + to,
+                out: sub[start..to].to_string(),
+                kind: if cur == Some(true) {
+                    SpanKind::Text
+                } else {
+                    SpanKind::Punct
+                },
+                lang: Lang::Cmn,
+                entry: None,
+                value: None,
+            });
+        }
+    };
+    let mut at = 0;
+    for p in crate::zh::norm::pieces(sub, style) {
+        if p.range.start > at {
+            copy(at, p.range.start, pieces);
+        }
+        pieces.push(Piece {
+            src: base + p.range.start..base + p.range.end,
+            out: p.words,
+            kind: p.kind,
+            lang: Lang::Cmn,
+            entry: None,
+            value: (p.kind == SpanKind::Number).then(|| {
+                sub[p.range.clone()]
+                    .chars()
+                    .filter(char::is_ascii_digit)
+                    .collect()
+            }),
+        });
+        at = p.range.end;
+    }
+    if at < sub.len() || sub.is_empty() {
+        copy(at, sub.len(), pieces);
+    }
+    for (i, c) in sub.char_indices() {
+        if matches!(c, '。' | '！' | '？' | '!' | '?') {
+            breaks.push(base + i + c.len_utf8());
+        }
+    }
 }
 
 fn assemble(text: &str, pieces: Vec<Piece>, breaks: &[usize]) -> Normalized {

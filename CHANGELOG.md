@@ -7,6 +7,29 @@ All notable changes are listed here. The format follows
 
 ### Added
 
+- **Mandarin Chinese** (`cmn`, also `zh`, `zh-cn`, `zh-hans`, `zh-sg`, `zh-tw`, `zh-hant`, `zho`,
+  `chi`; simplified and traditional characters, traditional read with mainland readings; espeak-ng
+  voice `cmn`, which the Piper `zh_CN` voices read). Its own front end, `crates/uccharan/src/zh/`,
+  and a new script class `Script::Han`. All tables are in the `cmn` pack (1.7 MB, fetched on first
+  use or compiled in with `bundle`): the segmentation dictionary from jieba's word list (MIT),
+  read along the most probable path through its words; each character's readings from the Unicode
+  Han Database; word readings from the AOSP PinyinIME word list's syllables (Apache-2.0) with
+  Unihan's tones, and about 2,500 readings written for uccharan (polyphonic characters, lexical
+  neutral tones, erhua words). Improved mode: IPA with Chao tone letters, third-tone sandhi inside
+  words and next to one-syllable words, 一 and 不, the half third tone, neutral tones, erhua, and
+  context rules for one-character words (只, 地, 长, 还, 里, 得). Compatible mode reproduces espeak-ng
+  1.52.0's `cmn` voice from its readings of each character and of the dictionary's words (run as a
+  black box): PER 0.41 % on 2,000 held-out Tatoeba sentences, 2.7× espeak-ng's speed at the median
+  (3.7× throughput). Hand-written gold set (`tools/eval/gold/cmn/gold.tsv`, 160 sentences with
+  polyphones, sandhi, neutral tones, erhua, numbers), held-out half: 2.8 % of syllables wrong, tone
+  classes 2.4 % wrong against espeak-ng's 10.9 %. Numbers in improved and normalise-only mode: 万
+  and 亿 grouping, 零, 两, ordinals with 第, decimals with 点, per cent, fractions, ranges, ¥ 元 $ €
+  £ amounts (元 角 分), dates with the year digit by digit, clock times with 点 and 分, telephone
+  numbers digit by digit (幺 for 1 in improved mode); compatible mode with espeak-like
+  normalisation reads digits as the reference does. Python, WebAssembly, C and the demo take the new
+  tag; `Data::section`; evaluation sets `tools/eval/data/cmn_*.tsv`, `tools/eval/zh_gold.py`;
+  `tools/zh_lexicon.py` and `lexgen` build the pack. Not yet: a polyphone model, CC-CEDICT readings
+  (share-alike, would be a separate pack), Kokoro's Chinese phonemes.
 - **Korean** (`ko`, also `ko-kr`, `kor`, `korean`; Hangul; espeak-ng voice `ko`, which the Piper
   voice `ko_KR-kss-medium` and Kitten TTS 2 Mini's Korean voices read). Its own front end,
   `crates/uccharan/src/ko.rs`. Compatible mode reproduces the reference as measured by running

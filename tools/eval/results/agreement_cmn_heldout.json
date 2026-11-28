@@ -1,0 +1,237 @@
+{
+ "language": "cmn",
+ "reference": "espeak-ng 1.52.0 voice cmn (library API)",
+ "set": "heldout",
+ "sentence_level": {
+  "sentences": 2000,
+  "reference_symbols": 141391,
+  "per": 0.004087954678869235,
+  "per_without_stress": 0.0028212489835205867,
+  "exact_sentence": 0.9115,
+  "exact_sentence_without_stress": 0.919,
+  "piper_shape_per": 0.008031568526290838,
+  "piper_shape_exact_sentence": 0.724,
+  "word_count_mismatch_sentences": 2000,
+  "errors_by_class": {
+   "stress": {
+    "count": 241,
+    "share": 0.41695501730103807,
+    "per_contribution": 0.0017044932138537813
+   },
+   "word-boundary": {
+    "count": 131,
+    "share": 0.22664359861591696,
+    "per_contribution": 0.0009265087593976986
+   },
+   "consonant": {
+    "count": 86,
+    "share": 0.14878892733564014,
+    "per_contribution": 0.0006082423916656647
+   },
+   "other": {
+    "count": 65,
+    "share": 0.11245674740484429,
+    "per_contribution": 0.0004597180867240489
+   },
+   "vowel": {
+    "count": 51,
+    "share": 0.08823529411764706,
+    "per_contribution": 0.00036070188342963836
+   },
+   "length": {
+    "count": 4,
+    "share": 0.006920415224913495,
+    "per_contribution": 2.829034379840301e-05
+   }
+  },
+  "top_confusions": [
+   {
+    "edit": "∅→ˈ",
+    "count": 137
+   },
+   {
+    "edit": "∅→ ",
+    "count": 100
+   },
+   {
+    "edit": "ˈ→∅",
+    "count": 41
+   },
+   {
+    "edit": " →∅",
+    "count": 31
+   },
+   {
+    "edit": "ˌ→ˈ",
+    "count": 24
+   },
+   {
+    "edit": "1→5",
+    "count": 19
+   },
+   {
+    "edit": "∅→1",
+    "count": 13
+   },
+   {
+    "edit": "ˌ→∅",
+    "count": 10
+   },
+   {
+    "edit": "ˈ→ˌ",
+    "count": 9
+   },
+   {
+    "edit": " →ɜ",
+    "count": 9
+   },
+   {
+    "edit": "1→∅",
+    "count": 8
+   },
+   {
+    "edit": "ɜ→ ",
+    "count": 8
+   },
+   {
+    "edit": "5→1",
+    "count": 8
+   },
+   {
+    "edit": "5→ ",
+    "count": 7
+   },
+   {
+    "edit": "p→ ",
+    "count": 7
+   },
+   {
+    "edit": "ˈ→p",
+    "count": 7
+   },
+   {
+    "edit": "∅→5",
+    "count": 6
+   },
+   {
+    "edit": "i→∅",
+    "count": 5
+   },
+   {
+    "edit": "a→æ",
+    "count": 5
+   },
+   {
+    "edit": "i→ə",
+    "count": 5
+   },
+   {
+    "edit": "1→ɜ",
+    "count": 5
+   },
+   {
+    "edit": "2→ ",
+    "count": 4
+   },
+   {
+    "edit": "5→2",
+    "count": 4
+   },
+   {
+    "edit": "ɜ→5",
+    "count": 4
+   },
+   {
+    "edit": "i→ɪ",
+    "count": 4
+   }
+  ],
+  "word_error_by_class": {},
+  "by_subset": {
+   "with-digits": {
+    "sentences": 34,
+    "per": 0.02172503242542153,
+    "exact_sentence": 0.4117647058823529
+   },
+   "no-digits": {
+    "sentences": 1966,
+    "per": 0.0036946792280940226,
+    "exact_sentence": 0.9201424211597151
+   }
+  },
+  "examples_of_disagreement": [
+   {
+    "id": "896496",
+    "text": "你下一步想去哪裡?",
+    "reference": "nˈi2 ɕˈiɑ5 jiɜpˈu5 ɕˈiɑ2ŋ tɕhˈy5 nˈɑ2 lˈi1",
+    "uccharan": "nˈi2 ɕˈiɑ5 jiɜpˈu5 ɕˈiɑ2ŋ tɕhˈy5 nɑ2lˈi1"
+   },
+   {
+    "id": "867956",
+    "text": "我找不到我三件套的背心。",
+    "reference": "wˈo2 ts.ˌɑu2pu1tˈɑu5 wˈo2 sˈa5n tɕˈiɛ5n thˈɑu5 tˈə1 pˈei5 ɕˈi5n",
+    "uccharan": "wˈo2 ts.ˈɑu2 puɜtˈɑu5 wˈo2 sˈa5n tɕˈiɛ5n thˈɑu5 tˈə1 pˈei5 ɕˈi5n"
+   },
+   {
+    "id": "344861",
+    "text": "我去年下决心要到日本来。",
+    "reference": "wˈo2 tɕhˈy5 niɛɜnɕˈiɑ1 tɕˈyɛɜ ɕˈi5n jˈɑu5 tˈɑu5 ʐi.5pˈə2n lˈaiɜ",
+    "uccharan": "wˈo2 tɕhˈy5 nˈiɛɜn ɕˈiɑ5 tɕˈyɛɜ ɕˈi5n jˈɑu5 tˈɑu5 ʐi.5pˈə2n lˈaiɜ"
+   },
+   {
+    "id": "1180655",
+    "text": "明年四月你英文是不是會已經學了十年了？",
+    "reference": "mˈiɜŋ nˈiɛɜn sˈi̪5 jˈyɛ5 nˈi2 jˈi5ŋ wˈuəɜn s.i.5pˈu1 s.ˈi.5 χˈuei5 ji2tɕˈi1ŋ ɕˈyɛɜ lˈə1 s.ˈi.ɜ nˈiɛɜn lˈə1",
+    "uccharan": "mˈiɜŋ nˈiɛɜn sˈi̪5 jˈyɛ5 nˈi2 jˈi5ŋ wˈuəɜn s.ˈi.5 puɜs.ˈi.5 χˈuei5 ji2tɕˈi1ŋ ɕˈyɛɜ lˈə1 s.ˈi.ɜ nˈiɛɜn lˈə1"
+   },
+   {
+    "id": "6047136",
+    "text": "你的電話是哪裡的？",
+    "reference": "nˈi2 tˈə1 tˈiɛ5n χwˈɑ5 s.ˈi.5 nˈɑ2 lˈi1 tˈə1",
+    "uccharan": "nˈi2 tˈə1 tˈiɛ5n χwˈɑ5 s.ˈi.5 nɑ2lˈi1 tˈə1"
+   },
+   {
+    "id": "13544326",
+    "text": "您想在咖啡裡加點奶油嗎？",
+    "reference": "nˈiɜn ɕˈiɑ2ŋ tsˈai5 khˈɑ5 fˈei5 li2tɕˈiɑ5 tˈiɛ2n nˈai2 jˈiouɜ mˈɑ1",
+    "uccharan": "nˈiɜn ɕˈiɑ2ŋ tsˈai5 khˈɑ5 fˈei5 lˈi1 tɕˈiɑ5 tˈiɛ2n nˈai2 jˈiouɜ mˈɑ1"
+   },
+   {
+    "id": "6452069",
+    "text": "我确实很好，谢谢您。",
+    "reference": "wˈo2 tɕhˈyɛ5 s.ˈi.ɜ χə2nχˈɑu2 ɕiɛ5ɕˈiɛ1 nˈiɜn",
+    "uccharan": "wˈo2 tɕhˈyɛ5 s.ˈi.ɜ χˈə2n χˈɑu2 ɕiɛ5ɕˈiɛ1 nˈiɜn"
+   },
+   {
+    "id": "6105234",
+    "text": "考試分為兩個部分。",
+    "reference": "khˈɑu2 s.ˈi.5 fə5nwˈeiɜ lˈiɑ2ŋ kˈo-1 pu5fˈə1n",
+    "uccharan": "khˈɑu2 s.ˈi.5 fə5nwˈeiɜ liɑ2ŋkˈo-1 pu5fˈə1n"
+   },
+   {
+    "id": "6325078",
+    "text": "你在昨晚的聚會上盡興了嗎？",
+    "reference": "nˈi2 tsˈai5 tsuoɜwˈɑ2n tˈə1 tɕˈy5 χˈuei5 s.ˈɑ5ŋ tɕi5nɕˈi5ŋ lˈə1 mˈɑ1",
+    "uccharan": "nˈi2 tsˈai5 tsuoɜwˈɑ2n tˈə1 tɕˈy5 χˈuei5 s.ˈɑ5ŋ tɕˈi2n ɕˈi5ŋ lˈə1 mˈɑ1"
+   },
+   {
+    "id": "10301555",
+    "text": "我1977年在大阪市出生。",
+    "reference": "wˈo2 ji5 tɕhˈiɛ5n tɕiou2pai2 tɕhˈi5s.i.ɜtɕhˌi5 nˈiɛɜn tsˈai5 tɑ5pˈa2n s.ˈi.5 ts.hˈu5 s.ˈə5ŋ",
+    "uccharan": "wˈo2 jˈi5 tɕhˈiɛ5n tɕiou2pˈai2 tɕhˌi5s.i.ɜtɕhˈi5 nˈiɛɜn tsˈai5 tɑ5pˈa2n s.ˈi.5 ts.hˈu5 s.ˈə5ŋ"
+   },
+   {
+    "id": "804628",
+    "text": "她穿上了一套漂亮的洋裝。",
+    "reference": "thˈɑ5 ts.hua5ns.ˈɑ1ŋ lˈə1 jiɜthˈɑu5 phjɑu5lˈiɑ1ŋ tˈə1 jˈiɑɜŋ ts.wˈɑ5ŋ",
+    "uccharan": "thˈɑ5 ts.hˈua5n s.ˈɑ5ŋ lˈə1 jiɜthˈɑu5 phjɑu5lˈiɑ1ŋ tˈə1 jˈiɑɜŋ ts.wˈɑ5ŋ"
+   },
+   {
+    "id": "761922",
+    "text": "Angelica Pickles非常自私。",
+    "reference": "andʒˈɛlɪkə pˈɪkəlz fˈei5 ts.hˈɑɜŋ tsˈi̪5 sˈi̪5",
+    "uccharan": "ændʒˈɛlɪkɐ pˈɪkəlz fˈei5 ts.hˈɑɜŋ tsˈi̪5 sˈi̪5"
+   }
+  ]
+ }
+}

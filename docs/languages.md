@@ -1,7 +1,7 @@
 # Languages
 
-uccharan phonemises 54 language tags. English (US and British) and Hindi have hand-built front
-ends with their own lexicons, and Arabic and Korean have their own readers; the others run on two shared engines, one for Brahmic and
+uccharan phonemises 55 language tags. English (US and British) and Hindi have hand-built front
+ends with their own lexicons, and Arabic, Korean and Mandarin have their own readers; the others run on two shared engines, one for Brahmic and
 Perso-Arabic scripts and one for alphabets (Latin-script languages, Greek, and Russian in
 Cyrillic), each driven by a short language file of letters, rewrite rules, exceptions and number
 words (`crates/uccharan/lang/*.lang`; see [adding-a-language.md](adding-a-language.md)).
@@ -83,6 +83,18 @@ Runs on that machine differ by about ±10 %.
 | Vietnamese (Southern) | `vi-vn-x-south` | `vi-vn-x-south` | FLORES-200, 1,012 sentences ✦ | 1.48 % ‖ | 1.24 % | 2.8× ‖ | none |
 | Ukrainian ⁂ | `uk` | `uk` | Tatoeba, 2,000 sentences | 5.14 % | 5.07 % | 1.1× | Piper `uk_UA` (lada, mykyta, oleksa, tetiana; `ukrainian_tts` reads letters, not phonemes) |
 | Korean (Hangul) | `ko` | `ko` ❖ | Tatoeba, 2,000 sentences; FLORES-200, 1,012 sentences | 0.13 %; 0.45 % | 0.13 %; 0.35 % | 2.6× ❖ | Piper `ko_KR` (kss), Kitten TTS 2 Mini (3 Korean voices) |
+| Mandarin Chinese (simplified and traditional characters) | `cmn` (`zh`) | `cmn` ✧ | Tatoeba, 2,000 sentences | 0.41 % | 0.37 % | 2.7× ✧ | Piper `zh_CN` (huayan); Kokoro's Chinese voices take misaki's own phonemes (see below) |
+
+✧ Mandarin: espeak-ng 1.52.0 (library API, `espeakng-loader` wheel); the system espeak-ng 1.51
+of the measuring machine reads most characters through its English voice and was not used. 91.1 %
+of the held-out sentences come out identical; most of the rest is a word the reference reads as
+one that uccharan reads character by character (its word grouping is learnt from its readings of
+the dictionary's words alone, see below) and its digits. Speed: `tools/bench/compare.py --rounds 5
+--threads 1` on a shared 4-vCPU Linux machine busy with other builds
+([`compare_cmn_linux.json`](../tools/bench/results/compare_cmn_linux.json)): 18.7 µs per sentence
+at the median against 50.4 µs, throughput 3.7×. espeak-ng's Mandarin writes tones 1 and 4 with the
+same symbol (`5`) and has no third-tone sandhi; compatible mode keeps that, as the Piper voice was
+trained on it. Improved mode is measured on a gold set instead (below).
 
 ❖ Korean: espeak-ng 1.52.0 (library API, as installed by the `espeakng-loader` wheel). The
 remaining disagreement on the news sentences is almost all in English words, which the reference
@@ -1139,3 +1151,49 @@ man, ذهبت ðahabtu or ðahabat): read unmarked text with the model pack wher
 Dialects are not covered. Compatible mode does not reproduce espeak-ng's word list (its stress and
 reduced stress of listed words, its number words), only its rules for words it does not list.
 
+
+### Mandarin
+
+`cmn` (also `zh`, `zh-cn`, `zh-hans`, `zh-sg`, `zh-tw`, `zh-hant`, `zho`, `chi`): Mandarin in
+simplified or traditional characters, read by its own front end (`crates/uccharan/src/zh/`) from
+the `cmn` pack (1.7 MB, fetched on first use like the other word tables; nothing Mandarin is
+compiled into the WebAssembly core but the reader). Traditional text is read with the
+pronunciations of mainland Putonghua (its characters are looked up by their simplified forms);
+Taiwanese Guoyu readings (垃圾 lèsè, 和 hàn) are not modelled.
+
+- **Segmentation**: the most probable path through the words of jieba's dictionary (160 k words
+  with their frequencies; MIT), as jieba does without its HMM for unknown words: a run no word covers
+  is read character by character.
+- **Readings**: a word's own reading where the pack has one (17 k words: polyphonic characters,
+  lexical neutral tones, erhua), from the AOSP PinyinIME word list's syllables (Apache-2.0) with the
+  tone of that syllable in the Unicode Han Database, and about 2,500 readings written for this
+  project (`data/sources/cmn/readings.tsv`: 行 in 银行, 长 in 校长, 为 in 认为, 了 in 了解, the
+  neutral tones of 东西, 朋友, 桌子, the reduplicated kinship terms); else each character's most
+  frequent reading (Unihan `kHanyuPinlu`, then `kMandarin`), inside a word and alone. Context rules
+  for one-character words: 只 after a numeral (zhī), 地 after an adverb (de), 长 before 大 得 出
+  (zhǎng), 还 before 给 (huán), 里 after a noun (li), 得 after a pronoun (děi).
+- **Tone sandhi** (improved mode): third tone before third tone inside a word (展览馆 zhán lán guǎn,
+  but 小老虎 xiǎo láo hǔ) and between a one-syllable word and its neighbour (我很好 wǒ hén hǎo); 一
+  and 不 (一定 yídìng, 一起 yìqǐ, 第一 dì yī, 不要 búyào, 看一看, 是不是); the half third tone ˨˩
+  before another syllable of the clause.
+- **Erhua**: a word read with the suffix r (一点儿, 玩儿, 哪儿) or a 儿 left alone after a word
+  r-colours the syllable (`tjɐɚ`, `wɐɚ`); 女儿, 婴儿 and the like keep er.
+- **Improved mode's symbols**: IPA with Chao tone letters after each syllable (˥ ˧˥ ˨˩˦ ˥˩, ˨˩ for
+  the half third tone, none for the neutral tone), syllables of a word written together, no stress
+  marks: 你好 `ni˧˥xau˨˩˦`, 中国 `ʈʂʊŋ˥kwo˧˥`, 学生 `ɕɥɛ˧˥ʂəŋ˥`.
+- **Compatible mode** reproduces espeak-ng's `cmn` voice, which the Piper `zh_CN` voices were trained
+  with: its reading of each character and of the words it reads as one (learnt from its output on
+  the characters and on the dictionary's words, `data/sources/cmn/compat.tsv`), words matched left to
+  right, longest first, 不 joined to a fourth tone, and its own number readings with
+  `Normalize::EspeakLike` (groups of three digits with 千 and 万, 2,222 as 二 千 二百 二十二).
+- **Without the pack** nothing is read (characters have no letters to fall back on); the pack is
+  found like the other word tables (`ensure`, `UCCHARAN_DATA_DIR`, the cache, or `bundle`).
+- **Not done yet**: a polyphone model for the readings no list has (g2pW); CC-CEDICT's readings
+  (CC BY-SA, only possible as a separate pack); Kokoro's Chinese phonemes (misaki's pinyin-to-IPA
+  with tone arrows), so the `kokoro` profile has no Mandarin; Cantonese.
+
+Gold set (`tools/eval/zh_gold.py`, 160 hand-written sentences with polyphones, sandhi, neutral
+tones, erhua, numbers and traditional characters; pinyin as said): held-out half, syllables
+2.8 % wrong (tones 2.4 %, segments without tone 0.4 %), 88.8 % of sentences exact; on the tone
+classes the reference can write (1 and 4 together, 2, 3, neutral) 2.4 % wrong against espeak-ng's
+10.9 %.

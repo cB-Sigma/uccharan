@@ -51,6 +51,19 @@ naturally in **both** modes unless you ask for the reference's readings (`normal
 | Numbers | always Sino-Korean, the reference's word breaks (`3개` `sˈɐm ɡˈɛ`) | Sino-Korean or native by the counter (`3개` 세개 `seɡɛ`), 유월, 시월, dates, clock times, money, ordinals |
 | Chinese characters | the reference says "Chinese letter" for each | read in Hangul (Unihan `kHangul`) with the initial-sound rule (`大韓民國` 대한민국) |
 
+## Mandarin
+
+| What | Compatible | Improved |
+| --- | --- | --- |
+| Tones | the reference's digits after the vowel: `5` for both tones 1 and 4, `ɜ` 2, `2` 3, `1` neutral | Chao tone letters after the syllable: ˥ ˧˥ ˨˩˦ ˥˩, ˨˩ for a third tone before another syllable, none for the neutral tone |
+| Third-tone sandhi | none (你好 `ni2χˈɑu2`) | inside words and next to a one-syllable word (你好 `ni˧˥xau˨˩˦`, 展览馆, 我很好) |
+| 一 and 不 | as the reference: 不 joined to a following fourth tone, 一 changed only in the words it lists | yí before a fourth tone, yì before the others, yī in counting and after 第, neutral in 看一看 and 是不是 |
+| Polyphonic characters | the reference's reading of each word and character | the dictionary's reading of the word, a hand-written list, context rules |
+| Neutral tone | the reference's | lexical (东西, 朋友, 桌子, 妈妈, 我们) |
+| Erhua | 儿 read as a syllable `ər` | r-coloured syllable (一点儿 `i˥˩tjɐɚ˨˩˦`) |
+| Word boundaries | the reference's words | jieba-style dictionary segmentation; no stress marks |
+| Numbers | the reference's (2,222: 二 千 二百 二十二) with `Normalize::EspeakLike`; natural readings otherwise | natural readings, 幺 for 1 in telephone numbers |
+
 ## Caveats
 
 - Existing espeak-trained Hindi voices have never seen `ɽ` or a homorganic nasal after a matra.

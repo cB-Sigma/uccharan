@@ -14,11 +14,12 @@ categories = ["text-processing"]
 include = ["src/**", "data/*.ucd", "README.md", "LICENSE", "NOTICE", "DATA_LICENSES.md"]
 
 [features]
-default = ["ur", "sd", "fa", "de", "nl", "fr", "it", "pt-br", "pt", "pl", "tr", "cs", "sv", "ca", "ro", "hu", "fi", "nb", "da"]
+default = ["ur", "sd", "fa", "cmn", "de", "nl", "fr", "it", "pt-br", "pt", "pl", "tr", "cs", "sv", "ca", "ro", "hu", "fi", "nb", "da"]
 # One feature per word table.
 ur = []
 sd = []
 fa = []
+cmn = []
 de = []
 nl = []
 fr = []

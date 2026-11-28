@@ -9,7 +9,7 @@
 <h3 align="center">Phonemiser, text normaliser, transliterator and pronunciation engine.</h3>
 
 <p align="center">
-  The text side of text-to-speech and speech recognition in one library: 54 languages,
+  The text side of text-to-speech and speech recognition in one library: 55 languages,
   in Rust, Python, JavaScript and C. Apache-2.0.
 </p>
 
@@ -33,7 +33,7 @@
 and behind a speech recogniser:
 
 - **Phonemiser**: text into the phonemes that Piper, Kokoro, Kitten TTS, Matcha-TTS and
-  sherpa-onnx voices were trained on, in 54 languages, measured against espeak-ng's output.
+  sherpa-onnx voices were trained on, in 55 languages, measured against espeak-ng's output.
 - **Text normaliser**: the spoken form of numbers, money, dates, times and URLs for voices that
   read plain text, with every change aligned to the input.
 - **Transliterator**: romanised Hindi, Marathi, Bengali, Tamil, Telugu, Gujarati, Punjabi,
@@ -138,7 +138,7 @@ system libraries a static link needs are printed by
 **Language data.** English and Hindi are built in, and so is every language read by rules alone:
 the other Indian languages, Bhojpuri, Maithili and Magahi (which use Hindi's data), Dogri, Bodo,
 Santali, Manipuri and Kashmiri. The word tables of the European languages, Urdu, Sindhi and Persian
-are small packs (46 KB to 1.2 MB) that the Python and npm packages download the first time the
+and the Mandarin pack are small packs (46 KB to 1.7 MB) that the Python and npm packages download the first time the
 language is used, check against a SHA-256 sum and cache. For offline machines:
 
 ```sh
@@ -368,7 +368,7 @@ improved mode uses each language's own number words.
 
 | | What it does | Guide |
 | --- | --- | --- |
-| [Phonemiser](#languages) | text to phonemes in 54 languages, in the shape each voice family expects | [profiles](docs/profiles.md), [languages](docs/languages.md) |
+| [Phonemiser](#languages) | text to phonemes in 55 languages, in the shape each voice family expects | [profiles](docs/profiles.md), [languages](docs/languages.md) |
 | [Normalise-only mode](#normalise-only-mode) | the spoken form of a text, with typed spans, for voices that read text | [normalize](docs/normalize.md) |
 | [Pronunciation word lists](#pronunciation-word-lists) | your pronunciations as TSV, PLS or JSON, applied to phoneme and text voices alike | [word lists](docs/wordlists.md) |
 | [Sound-alike matching](#sound-alike-matching) | corrects a recogniser's transcript against your vocabulary by sound | [soundalike](docs/soundalike.md) |
@@ -395,7 +395,7 @@ espeak-ng's text-to-phoneme front end; the neural voice still does the speaking.
 | European | Spanish `es`, German `de`, Dutch `nl`, French `fr` (also `fr-be`, `fr-ch`), Italian `it`, Portuguese `pt-br` and `pt`, Polish `pl`, Turkish `tr`, Czech `cs`, Swedish `sv`, Catalan `ca`, Romanian `ro`, Hungarian `hu`, Finnish `fi`, Norwegian Bokmål `nb`, Danish `da`, Greek `el`, Russian `ru`, Ukrainian `uk` |
 | Southeast Asian | Indonesian `id`, Malay `ms`, Vietnamese `vi` (Northern; also `vi-vn-x-south`, Southern) |
 | African | Swahili `sw` |
-| East Asian | Korean `ko` (Hangul; Chinese characters read in Hangul in improved mode) |
+| East Asian | Korean `ko` (Hangul; Chinese characters read in Hangul in improved mode), Mandarin Chinese `cmn` / `zh` (simplified and traditional characters; segmentation, polyphones, tone sandhi, erhua) |
 
 Text in another script inside a sentence is read by that script's language, so Hindi with English
 words, or Bengali inside Hindi, needs no splitting.
@@ -418,6 +418,7 @@ to write rules or build tables) and **speed** (one thread, both called as librar
 | Vietnamese, Northern and Southern (espeak-ng 1.51) | 1.39 %, 1.48 % | 3.1×, 2.8× |
 | Ukrainian | 5.14 % (2,000 sentences; mostly the voice's own stresses) | 1.1× |
 | Korean | 0.13 % (Tatoeba, 2,000 sentences); 0.45 % (FLORES-200, 1,012 sentences; 0.02 % without Latin letters) | 2.6× |
+| Mandarin | 0.41 % (Tatoeba, 2,000 sentences); improved mode: 2.8 % of syllables wrong on a hand-written gold set, against espeak-ng's 10.9 % of tones | 2.7× |
 
 In absolute terms American English takes 11.8 µs per sentence against espeak-ng's 62.1 µs (p50),
 580 k words per second on one thread against 114 k, and starts in 0.65 ms against 4.0 ms. Where
@@ -562,6 +563,7 @@ and nothing downloads it unless you ask.
 | --- | --- | ---: | --- | --- |
 | `en-us`, `en-gb`, `hi` | English lexicons and letter-to-sound models, Hindi exceptions | 0.7 MB, 0.7 MB, 3 KB | Apache-2.0 (includes CMUdict, BSD-2-Clause) | yes (the wheel fetches `en-gb` on first use) |
 | `de`, `nl`, `fr`, `it`, `pt-br`, `pt`, `pl`, `tr`, `cs`, `sv`, `ca`, `ro`, `hu`, `fi`, `nb`, `da`, `ur`, `sd`, `fa` | word table of the language: a letter-to-sound model and its exceptions (Persian: also the vowelled list of improved mode) | 46 KB to 1.2 MB each, 5.4 MB together | Apache-2.0 | **fetched the first time the language is used** (wheel, npm package; crate with the `download` feature), or compiled in with the crate's `bundle` feature |
+| `cmn` | Mandarin: segmentation dictionary (jieba's words), character and word readings, the reference voice's readings for compatible mode | 1.7 MB | Apache-2.0 (jieba MIT, Unihan Unicode License v3, AOSP PinyinIME Apache-2.0) | fetched the first time the language is used, like the word tables, or compiled in with `bundle` |
 | `kokoro-en-us`, `kokoro-en-gb` | misaki 0.9.4's English dictionaries, for the `kokoro` profile | 1.9 and 2.1 MB | Apache-2.0 | crate and C library yes; wheel and npm fetch them on first use |
 | `wikipron-en-us`, `wikipron-en-gb`, `wikipron-hi` | Wiktionary pronunciations (80.8 k, 81.3 k and 30.4 k words) for improved mode's words outside the built-in lexicon | 0.3 to 0.7 MB | **CC BY-SA 4.0** (Wiktionary contributors, via WikiPron) | **no**: on request only |
 | `xlit-hi`, `xlit-mr`, `xlit-bn`, `xlit-ta`, `xlit-te`, `xlit-gu`, `xlit-pa`, `xlit-kn`, `xlit-ml` | transliteration model, spelling lexicon and word counts per language | 3.1 to 8.7 MB, 60 MB together | **CC BY-SA 4.0** (trained on the Dakshina and Aksharantar word pairs; counts from corpora that include Wikipedia text) | **no**: on request only |

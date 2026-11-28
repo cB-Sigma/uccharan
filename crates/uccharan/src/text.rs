@@ -47,9 +47,9 @@ impl Terminator {
 
     fn from_char(c: char) -> Option<Terminator> {
         Some(match c {
-            ',' | '،' | '、' | '\u{aaf0}' => Terminator::Comma,
-            ':' => Terminator::Colon,
-            ';' | '؛' => Terminator::Semicolon,
+            ',' | '،' | '、' | '，' | '\u{aaf0}' => Terminator::Comma,
+            ':' | '：' => Terminator::Colon,
+            ';' | '؛' | '；' => Terminator::Semicolon,
             '.' | '।' | '॥' | '…' | '。' | '۔' | '\u{1c7e}' | '\u{1c7f}' | '\u{abeb}' => {
                 Terminator::Period
             }
@@ -74,6 +74,9 @@ pub enum Script {
     /// Another Brahmic script block (Bengali U+0980, Gurmukhi U+0A00, …),
     /// named by the first code point of its block.
     Brahmic(u32),
+    /// Chinese characters (CJK Unified Ideographs and Extension A, the
+    /// compatibility ideographs, 〇).
+    Han,
     /// ASCII or Indic-script digits.
     Digit,
     /// Anything else.
@@ -108,6 +111,10 @@ pub fn script_of(c: char) -> Script {
         '\u{060c}' | '\u{061b}' | '\u{061f}' | '\u{06d4}' | '\u{066a}'..='\u{066d}' => {
             Script::Other
         }
+        '\u{3007}'
+        | '\u{3400}'..='\u{4dbf}'
+        | '\u{4e00}'..='\u{9fff}'
+        | '\u{f900}'..='\u{faff}' => Script::Han,
         '\u{0600}'..='\u{06ff}'
         | '\u{0750}'..='\u{077f}'
         | '\u{fb50}'..='\u{fdff}'

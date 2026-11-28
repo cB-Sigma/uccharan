@@ -365,6 +365,22 @@ impl Data {
         &self.bytes[self.namc.0..self.namc.0 + self.namc.1]
     }
 
+    /// The body of a section by its tag (a section this module does not
+    /// read itself, such as the Mandarin tables of `zh`), or `None`.
+    pub fn section(&self, tag: &[u8; 4]) -> Option<&[u8]> {
+        let b: &[u8] = &self.bytes;
+        let n = rd_u32(b, 4).ok()? as usize;
+        (0..n.min(64)).find_map(|i| {
+            let at = 8 + i * 12;
+            if b.get(at..at + 4)? != tag {
+                return None;
+            }
+            let off = rd_u32(b, at + 4).ok()? as usize;
+            let len = rd_u32(b, at + 8).ok()? as usize;
+            b.get(off..off.checked_add(len)?)
+        })
+    }
+
     /// An identity for caches: unique per loaded image (clones share it).
     pub(crate) fn id(&self) -> usize {
         self.id

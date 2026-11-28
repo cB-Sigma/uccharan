@@ -818,6 +818,7 @@ pub fn expand(
             | Script::Greek
             | Script::Cyrillic
             | Script::Devanagari
+            | Script::Han
             | Script::Brahmic(_) => {
                 // ZWJ stays inside Brahmic words (the reader decides).
                 let owned_run;

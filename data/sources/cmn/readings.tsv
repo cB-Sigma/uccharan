@@ -1,0 +1,2868 @@
+# Mandarin readings written by hand for uccharan (Apache-2.0), from standard Putonghua usage as
+# described in grammars and pronouncing references (Xiandai Hanyu cidian conventions: lexical
+# neutral tones, the readings of polyphonic characters). Numeric tones, 5 = neutral, r5 = erhua.
+#   word<TAB>reading       the reading of a word (overrides every other source)
+#   !c<TAB>reading         the reading of character c standing alone as a word
+#   @c<TAB>reading         the reading of c inside a word, where the word list gives its syllable
+#                          without tone and the character has more than one tone for it
+#   -word                  a word ending in 儿 that is not erhua (女儿 nǚ'ér)
+# Tone sandhi (third tone, 一, 不) is not written here: the run-time applies it.
+
+# --- characters alone ---
+!的	de5
+!了	le5
+!着	zhe5
+!过	guo4
+!地	di4
+!得	de5
+!么	me5
+!吗	ma5
+!呢	ne5
+!吧	ba5
+!啊	a5
+!呀	ya5
+!啦	la5
+!嘛	ma5
+!哪	na3
+!们	men5
+!长	chang2
+!行	xing2
+!还	hai2
+!都	dou1
+!为	wei4
+!和	he2
+!重	zhong4
+!只	zhi3
+!种	zhong3
+!处	chu4
+!要	yao4
+!会	hui4
+!当	dang1
+!便	bian4
+!干	gan4
+!看	kan4
+!教	jiao1
+!数	shu3
+!量	liang2
+!倒	dao4
+!差	cha4
+!觉	jue2
+!调	diao4
+!传	chuan2
+!转	zhuan3
+!乐	le4
+!降	jiang4
+!背	bei4
+!结	jie2
+!空	kong1
+!冲	chong1
+!曾	ceng2
+!藏	cang2
+!朝	chao2
+!应	ying1
+!薄	bao2
+!血	xue4
+!给	gei3
+!相	xiang1
+!间	jian1
+!卷	juan3
+!难	nan2
+!散	san4
+!系	xi4
+!省	sheng3
+!正	zheng4
+!好	hao3
+!少	shao3
+!发	fa1
+!分	fen1
+!几	ji3
+!与	yu3
+!更	geng4
+!将	jiang1
+!似	si4
+!大	da4
+!中	zhong1
+!上	shang4
+!说	shuo1
+!看	kan4
+!没	mei2
+!什	shen2
+!那	na4
+!个	ge4
+!一	yi1
+!不	bu4
+!儿	er2
+!兴	xing4
+!盛	sheng4
+!称	cheng1
+!奇	qi2
+!着	zhe5
+!度	du4
+!模	mo2
+!削	xiao1
+!强	qiang2
+!答	da2
+!似	si4
+!挑	tiao1
+!扎	zha1
+!涨	zhang3
+!塞	sai1
+!色	se4
+!还	hai2
+!参	can1
+!假	jia3
+!担	dan1
+!缝	feng2
+!钻	zuan1
+!扇	shan4
+!磨	mo2
+!铺	pu1
+!晕	yun1
+!炸	zha4
+!粘	zhan1
+!载	zai4
+!宿	su4
+!率	lv4
+!刷	shua1
+!给	gei3
+!济	ji4
+!累	lei4
+!哄	hong3
+!横	heng2
+!划	hua2
+!角	jiao3
+!恶	e4
+!曲	qu3
+!圈	quan1
+!似	si4
+!识	shi2
+!熟	shu2
+!谁	shei2
+!剥	bao1
+!壳	ke2
+!尽	jin4
+!劲	jin4
+!仇	chou2
+!场	chang3
+!夹	jia1
+!供	gong1
+!冠	guan4
+!监	jian1
+!鲜	xian1
+!旋	xuan2
+!还	hai2
+!处	chu4
+!喝	he1
+!吐	tu3
+!片	pian4
+!漂	piao1
+!切	qie1
+!亲	qin1
+!任	ren4
+!扫	sao3
+!舍	she3
+!似	si4
+!挣	zheng4
+!症	zheng4
+!转	zhuan3
+!作	zuo4
+!乘	cheng2
+!骨	gu3
+!混	hun4
+!晃	huang4
+!禁	jin4
+!宁	ning2
+!凉	liang2
+!斗	dou4
+!夫	fu1
+!服	fu2
+!杆	gan1
+!号	hao4
+!似	si4
+!看	kan4
+!兴	xing4
+!几	ji3
+
+# --- characters inside words ---
+@为	wei2
+@应	ying4
+@与	yu3
+@处	chu4
+@更	geng4
+@少	shao3
+@种	zhong3
+@几	ji3
+@分	fen1
+@干	gan4
+@当	dang1
+@好	hao3
+@号	hao4
+@中	zhong1
+@看	kan4
+@教	jiao4
+@相	xiang1
+@间	jian1
+@空	kong1
+@难	nan2
+@数	shu4
+@将	jiang1
+@量	liang4
+@累	lei4
+@挑	tiao3
+@鲜	xian1
+@称	cheng1
+@载	zai3
+@禁	jin4
+@监	jian1
+@供	gong1
+@要	yao4
+@似	si4
+@发	fa1
+@假	jia3
+@散	san4
+@担	dan1
+@背	bei4
+@磨	mo2
+@钻	zuan1
+@扇	shan4
+@缝	feng2
+@结	jie2
+@得	de2
+@只	zhi3
+@正	zheng4
+@片	pian4
+@吐	tu3
+@喝	he1
+@尽	jin4
+@曲	qu3
+@强	qiang2
+@倒	dao3
+@兴	xing1
+@奇	qi2
+@横	heng2
+@卷	juan3
+@角	jiao3
+@模	mo2
+@薄	bo2
+@削	xiao1
+@塞	sai1
+@省	sheng3
+@宿	su4
+@刷	shua1
+@骨	gu3
+@给	gei3
+@济	ji4
+@挣	zheng4
+@症	zheng4
+@涨	zhang3
+@扎	zha1
+@冲	chong1
+@创	chuang4
+@答	da2
+@斗	dou4
+@夫	fu1
+@服	fu2
+@杆	gan1
+@划	hua2
+@晃	huang4
+@混	hun4
+@劲	jin4
+@凉	liang2
+@宁	ning2
+@漂	piao1
+@铺	pu1
+@切	qie1
+@任	ren4
+@扫	sao3
+@色	se4
+@舍	she3
+@盛	sheng4
+@识	shi2
+@晕	yun1
+@脏	zang1
+@炸	zha4
+@粘	zhan1
+@转	zhuan3
+@作	zuo4
+@乘	cheng2
+@场	chang3
+@冠	guan1
+@旋	xuan2
+@仇	chou2
+@上	shang4
+@大	da4
+@和	he2
+@地	di4
+@着	zhe5
+@了	le5
+@过	guo4
+@说	shuo1
+@都	dou1
+@还	hai2
+@把	ba3
+@打	da3
+@个	ge4
+@那	na4
+@无	wu2
+@听	ting1
+@约	yue1
+@区	qu1
+@万	wan4
+@伯	bo2
+@似	si4
+
+# --- 为 wèi ---
+因为	yin1 wei4
+为了	wei4 le5
+为什么	wei4 shen2 me5
+为何	wei4 he2
+为此	wei4 ci3
+是因为	shi4 yin1 wei4
+为着	wei4 zhe5
+为民	wei4 min2
+为人民服务	wei4 ren2 min2 fu2 wu4
+为国	wei4 guo2
+为之	wei4 zhi1
+为我	wei4 wo3
+为你	wei4 ni3
+为他	wei4 ta1
+为她	wei4 ta1
+为啥	wei4 sha2
+就是因为	jiu4 shi4 yin1 wei4
+正因为	zheng4 yin1 wei4
+只因为	zhi3 yin1 wei4
+
+# --- 应 yīng ---
+应该	ying1 gai1
+应当	ying1 dang1
+应有	ying1 you3
+应届	ying1 jie4
+理应	li3 ying1
+应为	ying1 wei2
+一应	yi4 ying1
+应城	ying1 cheng2
+应有尽有	ying1 you3 jin4 you3
+应允	ying1 yun3
+答应	da1 ying5
+应许	ying1 xu3
+
+# --- 与 yù ---
+参与	can1 yu4
+与会	yu4 hui4
+参与者	can1 yu4 zhe3
+与会者	yu4 hui4 zhe3
+参与性	can1 yu4 xing4
+参与度	can1 yu4 du4
+
+# --- 处 chǔ ---
+处理	chu3 li3
+处于	chu3 yu2
+处罚	chu3 fa2
+处置	chu3 zhi4
+处分	chu3 fen4
+判处	pan4 chu3
+处境	chu3 jing4
+相处	xiang1 chu3
+处在	chu3 zai4
+处理器	chu3 li3 qi4
+处死	chu3 si3
+处方	chu3 fang1
+查处	cha2 chu3
+处世	chu3 shi4
+处事	chu3 shi4
+处女	chu3 nv3
+处决	chu3 jue2
+处以	chu3 yi3
+设身处地	she4 shen1 chu3 di4
+和平共处	he2 ping2 gong4 chu3
+身处	shen1 chu3
+地处	di4 chu3
+处理品	chu3 li3 pin3
+处心积虑	chu3 xin1 ji1 lv4
+惩处	cheng2 chu3
+处刑	chu3 xing2
+处女作	chu3 nv3 zuo4
+处治	chu3 zhi4
+共处	gong4 chu3
+独处	du2 chu3
+处变不惊	chu3 bian4 bu4 jing1
+
+# --- 更 gēng ---
+更新	geng1 xin1
+更名	geng1 ming2
+变更	bian4 geng1
+更换	geng1 huan4
+更改	geng1 gai3
+五更	wu3 geng1
+三更	san1 geng1
+更迭	geng1 die2
+更替	geng1 ti4
+自力更生	zi4 li4 geng1 sheng1
+半夜三更	ban4 ye4 san1 geng1
+更正	geng1 zheng4
+更新换代	geng1 xin1 huan4 dai4
+更衣	geng1 yi1
+深更半夜	shen1 geng1 ban4 ye4
+更始	geng1 shi3
+打更	da3 geng1
+更衣室	geng1 yi1 shi4
+三更半夜	san1 geng1 ban4 ye4
+更生	geng1 sheng1
+更年期	geng1 nian2 qi1
+万象更新	wan4 xiang4 geng1 xin1
+少不更事	shao4 bu4 geng1 shi4
+改弦更张	gai3 xian2 geng1 zhang1
+更夫	geng1 fu1
+
+# --- 少 shào ---
+少年	shao4 nian2
+少女	shao4 nv3
+少林	shao4 lin2
+少将	shao4 jiang4
+青少年	qing1 shao4 nian2
+少林寺	shao4 lin2 si4
+少爷	shao4 ye5
+少妇	shao4 fu4
+少儿	shao4 er2
+少奶奶	shao4 nai3 nai5
+少校	shao4 xiao4
+少尉	shao4 wei4
+少帅	shao4 shuai4
+少壮	shao4 zhuang4
+年少	nian2 shao4
+老少	lao3 shao4
+少先队	shao4 xian1 dui4
+少年儿童	shao4 nian2 er2 tong2
+少男	shao4 nan2
+少年宫	shao4 nian2 gong1
+男女老少	nan2 nv3 lao3 shao4
+刘少奇	liu2 shao4 qi2
+
+# --- 种 zhòng ---
+种植	zhong4 zhi2
+播种	bo1 zhong3
+耕种	geng1 zhong4
+种地	zhong4 di4
+种田	zhong4 tian2
+种花	zhong4 hua1
+种树	zhong4 shu4
+种植业	zhong4 zhi2 ye4
+栽种	zai1 zhong4
+接种	jie1 zhong4
+种菜	zhong4 cai4
+种瓜得瓜	zhong4 gua1 de2 gua1
+种庄稼	zhong4 zhuang1 jia5
+种植园	zhong4 zhi2 yuan2
+
+# --- 几 jī ---
+几乎	ji1 hu1
+茶几	cha2 ji1
+几率	ji1 lv4
+几近	ji1 jin4
+几内亚	ji1 nei4 ya4
+窗明几净	chuang1 ming2 ji1 jing4
+
+# --- 分 fèn ---
+部分	bu4 fen5
+一部分	yi2 bu4 fen5
+大部分	da4 bu4 fen5
+绝大部分	jue2 da4 bu4 fen5
+组成部分	zu3 cheng2 bu4 fen5
+小部分	xiao3 bu4 fen5
+充分	chong1 fen4
+成分	cheng2 fen4
+过分	guo4 fen4
+身分	shen1 fen4
+知识分子	zhi1 shi5 fen4 zi3
+分子	fen1 zi3
+分量	fen4 liang5
+分外	fen4 wai4
+本分	ben3 fen4
+名分	ming2 fen4
+水分	shui3 fen4
+养分	yang3 fen4
+天分	tian1 fen4
+缘分	yuan2 fen4
+辈分	bei4 fen5
+情分	qing2 fen4
+安分	an1 fen4
+分内	fen4 nei4
+恐怖分子	kong3 bu4 fen4 zi3
+积极分子	ji1 ji2 fen4 zi3
+份子	fen4 zi5
+糖分	tang2 fen4
+盐分	yan2 fen4
+职分	zhi2 fen4
+
+# --- 干 gān ---
+若干	ruo4 gan1
+干涉	gan1 she4
+干净	gan1 jing4
+干扰	gan1 rao3
+干脆	gan1 cui4
+干燥	gan1 zao4
+干旱	gan1 han4
+干预	gan1 yu4
+干干净净	gan1 gan1 jing4 jing4
+干涸	gan1 he2
+饼干	bing3 gan1
+干粮	gan1 liang5
+干杯	gan1 bei1
+相干	xiang1 gan1
+不相干	bu4 xiang1 gan1
+干系	gan1 xi4
+巴尔干	ba1 er3 gan1
+干扰素	gan1 rao3 su4
+干冰	gan1 bing1
+干果	gan1 guo3
+干枯	gan1 ku1
+干瘪	gan1 bie3
+干戈	gan1 ge1
+天干	tian1 gan1
+干爹	gan1 die1
+干妈	gan1 ma1
+葡萄干	pu2 tao5 gan1
+干洗	gan1 xi3
+风干	feng1 gan1
+晒干	shai4 gan1
+干巴巴	gan1 ba1 ba1
+干咳	gan1 ke2
+干笑	gan1 xiao4
+干着急	gan1 zhao2 ji2
+干瞪眼	gan1 deng4 yan3
+干燥剂	gan1 zao4 ji4
+干电池	gan1 dian4 chi2
+干贝	gan1 bei4
+干尸	gan1 shi1
+若干年	ruo4 gan1 nian2
+若干个	ruo4 gan1 ge4
+干线	gan4 xian4
+干部	gan4 bu4
+干活	gan4 huo2
+干事	gan4 shi5
+干什么	gan4 shen2 me5
+干吗	gan4 ma2
+干嘛	gan4 ma2
+骨干	gu3 gan4
+树干	shu4 gan4
+主干	zhu3 gan4
+躯干	qu1 gan4
+才干	cai2 gan4
+干劲	gan4 jin4
+苦干	ku3 gan4
+实干	shi2 gan4
+能干	neng2 gan4
+
+# --- 当 dàng ---
+适当	shi4 dang4
+当作	dang4 zuo4
+正当	zheng4 dang4
+恰当	qia4 dang4
+当做	dang4 zuo4
+当成	dang4 cheng2
+不当	bu2 dang4
+勾当	gou4 dang4
+上当	shang4 dang4
+妥当	tuo3 dang4
+稳当	wen3 dang5
+典当	dian3 dang4
+当铺	dang4 pu4
+当天	dang4 tian1
+当日	dang4 ri4
+当晚	dang4 wan3
+当真	dang4 zhen1
+停当	ting2 dang4
+得当	de2 dang4
+便当	bian4 dang1
+失当	shi1 dang4
+欠妥当	qian4 tuo3 dang4
+
+# --- 好 hào ---
+爱好	ai4 hao4
+好奇	hao4 qi2
+好客	hao4 ke4
+好学	hao4 xue2
+好动	hao4 dong4
+好色	hao4 se4
+好胜	hao4 sheng4
+好战	hao4 zhan4
+好强	hao4 qiang2
+嗜好	shi4 hao4
+癖好	pi3 hao4
+喜好	xi3 hao4
+爱好者	ai4 hao4 zhe3
+好奇心	hao4 qi2 xin1
+好大喜功	hao4 da4 xi3 gong1
+好逸恶劳	hao4 yi4 wu4 lao2
+好高骛远	hao4 gao1 wu4 yuan3
+好吃懒做	hao4 chi1 lan3 zuo4
+好事者	hao4 shi4 zhe3
+好为人师	hao4 wei2 ren2 shi1
+好吃	hao3 chi1
+
+# --- 号 háo ---
+号啕	hao2 tao2
+呼号	hu1 hao2
+哀号	ai1 hao2
+号叫	hao2 jiao4
+号哭	hao2 ku1
+号啕大哭	hao2 tao2 da4 ku1
+
+# --- 中 zhòng ---
+中毒	zhong4 du2
+中奖	zhong4 jiang3
+中选	zhong4 xuan3
+中暑	zhong4 shu3
+中弹	zhong4 dan4
+中标	zhong4 biao1
+看中	kan4 zhong4
+命中	ming4 zhong4
+击中	ji1 zhong4
+打中	da3 zhong4
+猜中	cai1 zhong4
+切中	qie4 zhong4
+百发百中	bai3 fa1 bai3 zhong4
+一语中的	yi4 yu3 zhong4 di4
+中意	zhong4 yi4
+中肯	zhong4 ken3
+相中	xiang1 zhong4
+考中	kao3 zhong4
+射中	she4 zhong4
+中风	zhong4 feng1
+正中下怀	zheng4 zhong4 xia4 huai2
+
+# --- 看 kān ---
+看守	kan1 shou3
+看护	kan1 hu4
+看门	kan1 men2
+看家	kan1 jia1
+看管	kan1 guan3
+看守所	kan1 shou3 suo3
+看押	kan1 ya1
+
+# --- 教 jiāo ---
+教书	jiao1 shu1
+教课	jiao1 ke4
+请教	qing3 jiao4
+教给	jiao1 gei3
+
+# --- 相 xiàng ---
+首相	shou3 xiang4
+照相	zhao4 xiang4
+相机	xiang4 ji1
+照相机	zhao4 xiang4 ji1
+真相	zhen1 xiang4
+外相	wai4 xiang4
+丞相	cheng2 xiang4
+宰相	zai3 xiang4
+相貌	xiang4 mao4
+长相	zhang3 xiang4
+相片	xiang4 pian4
+面相	mian4 xiang4
+手相	shou3 xiang4
+相声	xiang4 sheng5
+亮相	liang4 xiang4
+变相	bian4 xiang4
+吉人天相	ji2 ren2 tian1 xiang4
+可怜相	ke3 lian2 xiang4
+色相	se4 xiang4
+相位	xiang4 wei4
+相册	xiang4 ce4
+星相	xing1 xiang4
+相国	xiang4 guo2
+防相	fang2 xiang4
+外交大臣	wai4 jiao1 da4 chen2
+
+# --- 间 jiàn ---
+间接	jian4 jie1
+间谍	jian4 die2
+间隔	jian4 ge2
+离间	li2 jian4
+间断	jian4 duan4
+间歇	jian4 xie1
+间或	jian4 huo4
+反间计	fan3 jian4 ji4
+间作	jian4 zuo4
+挑拨离间	tiao3 bo1 li2 jian4
+亲密无间	qin1 mi4 wu2 jian4
+间隙	jian4 xi4
+
+# --- 空 kòng ---
+空儿	kong4 r5
+有空	you3 kong4
+空白	kong4 bai2
+空闲	kong4 xian2
+空隙	kong4 xi4
+空地	kong4 di4
+填空	tian2 kong4
+空缺	kong4 que1
+抽空	chou1 kong4
+没空	mei2 kong4
+空子	kong4 zi5
+空当	kong4 dang1
+空格	kong4 ge2
+
+# --- 难 nàn ---
+灾难	zai1 nan4
+难民	nan4 min2
+遇难	yu4 nan4
+苦难	ku3 nan4
+患难	huan4 nan4
+避难	bi4 nan4
+难友	nan4 you3
+罹难	li2 nan4
+落难	luo4 nan4
+劫难	jie2 nan4
+责难	ze2 nan4
+非难	fei1 nan4
+发难	fa1 nan4
+空难	kong1 nan4
+海难	hai3 nan4
+大难	da4 nan4
+蒙难	meng2 nan4
+殉难	xun4 nan4
+难兄难弟	nan4 xiong1 nan4 di4
+患难与共	huan4 nan4 yu3 gong4
+灾难性	zai1 nan4 xing4
+难民营	nan4 min2 ying2
+国难	guo2 nan4
+
+# --- 数 shǔ / shuò ---
+数一数二	shu3 yi1 shu3 er4
+数不清	shu3 bu4 qing1
+数落	shu3 luo5
+不计其数	bu2 ji4 qi2 shu4
+数见不鲜	shuo4 jian4 bu4 xian1
+屈指可数	qu1 zhi3 ke3 shu3
+数得着	shu3 de5 zhao2
+数数	shu3 shu4
+
+# --- 将 jiàng ---
+将领	jiang4 ling3
+大将	da4 jiang4
+上将	shang4 jiang4
+中将	zhong1 jiang4
+少将	shao4 jiang4
+将士	jiang4 shi4
+将军	jiang1 jun1
+将帅	jiang4 shuai4
+名将	ming2 jiang4
+主将	zhu3 jiang4
+武将	wu3 jiang4
+猛将	meng3 jiang4
+干将	gan4 jiang4
+良将	liang2 jiang4
+将官	jiang4 guan1
+虎将	hu3 jiang4
+败将	bai4 jiang4
+小将	xiao3 jiang4
+大将军	da4 jiang1 jun1
+
+# --- 量 liáng ---
+测量	ce4 liang2
+丈量	zhang4 liang2
+量体温	liang2 ti3 wen1
+商量	shang1 liang5
+思量	si1 liang5
+打量	da3 liang5
+量具	liang2 ju4
+估量	gu1 liang5
+掂量	dian1 liang5
+衡量	heng2 liang2
+酌量	zhuo2 liang5
+较量	jiao4 liang4
+量杯	liang2 bei1
+量角器	liang2 jiao3 qi4
+不可估量	bu4 ke3 gu1 liang4
+
+# --- 累 lěi / léi ---
+积累	ji1 lei3
+累计	lei3 ji4
+累积	lei3 ji1
+连累	lian2 lei3
+牵累	qian1 lei3
+日积月累	ri4 ji1 yue4 lei3
+累累	lei3 lei3
+劳累	lao2 lei4
+累赘	lei2 zhui5
+硕果累累	shuo4 guo3 lei2 lei2
+负累	fu4 lei3
+拖累	tuo1 lei3
+
+# --- 挑 tiāo ---
+挑选	tiao1 xuan3
+挑剔	tiao1 ti5
+挑担	tiao1 dan4
+挑水	tiao1 shui3
+挑食	tiao1 shi2
+挑子	tiao1 zi5
+挑三拣四	tiao1 san1 jian3 si4
+挑大梁	tiao1 da4 liang2
+挑起	tiao3 qi3
+挑战	tiao3 zhan4
+挑衅	tiao3 xin4
+挑拨	tiao3 bo1
+挑逗	tiao3 dou4
+挑明	tiao3 ming2
+
+# --- 鲜 xiǎn ---
+朝鲜	chao2 xian3
+鲜为人知	xian3 wei2 ren2 zhi1
+鲜见	xian3 jian4
+鲜有	xian3 you3
+屡见不鲜	lv3 jian4 bu4 xian1
+寡廉鲜耻	gua3 lian2 xian3 chi3
+朝鲜族	chao2 xian3 zu2
+朝鲜半岛	chao2 xian3 ban4 dao3
+北朝鲜	bei3 chao2 xian3
+南朝鲜	nan2 chao2 xian3
+
+# --- 称 chèn ---
+对称	dui4 chen4
+相称	xiang1 chen4
+称心	chen4 xin1
+称职	chen4 zhi2
+匀称	yun2 chen4
+称心如意	chen4 xin1 ru2 yi4
+不称职	bu2 chen4 zhi2
+对称性	dui4 chen4 xing4
+
+# --- 载 zài ---
+记载	ji4 zai3
+转载	zhuan3 zai3
+登载	deng1 zai3
+刊载	kan1 zai3
+连载	lian2 zai3
+载入	zai3 ru4
+千载难逢	qian1 zai3 nan2 feng2
+一年半载	yi4 nian2 ban4 zai3
+下载	xia4 zai4
+载体	zai4 ti3
+装载	zhuang1 zai4
+载重	zai4 zhong4
+满载	man3 zai4
+承载	cheng2 zai4
+运载	yun4 zai4
+超载	chao1 zai4
+载客	zai4 ke4
+载人	zai4 ren2
+加载	jia1 zai4
+负载	fu4 zai4
+搭载	da1 zai4
+卸载	xie4 zai4
+载货	zai4 huo4
+满载而归	man3 zai4 er2 gui1
+载歌载舞	zai4 ge1 zai4 wu3
+怨声载道	yuan4 sheng1 zai4 dao4
+车载	che1 zai4
+载波	zai4 bo1
+载荷	zai4 he4
+载入史册	zai3 ru4 shi3 ce4
+
+# --- 禁 jīn ---
+不禁	bu4 jin1
+禁不住	jin1 bu5 zhu4
+禁得起	jin1 de5 qi3
+弱不禁风	ruo4 bu4 jin1 feng1
+情不自禁	qing2 bu4 zi4 jin1
+忍俊不禁	ren3 jun4 bu4 jin1
+禁受	jin1 shou4
+禁不起	jin1 bu5 qi3
+
+# --- 监 jiàn ---
+太监	tai4 jian4
+国子监	guo2 zi3 jian4
+钦天监	qin1 tian1 jian4
+监生	jian4 sheng1
+
+# --- 供 gòng ---
+供品	gong4 pin3
+供奉	gong4 feng4
+口供	kou3 gong4
+供认	gong4 ren4
+供词	gong4 ci2
+供状	gong4 zhuang4
+上供	shang4 gong4
+供养	gong4 yang3
+供述	gong4 shu4
+招供	zhao1 gong4
+翻供	fan1 gong4
+供桌	gong4 zhuo1
+供认不讳	gong4 ren4 bu2 hui4
+
+# --- 要 yāo ---
+要求	yao1 qiu2
+要挟	yao1 xie2
+要求者	yao1 qiu2 zhe3
+
+# --- 发 fà ---
+头发	tou2 fa5
+理发	li3 fa4
+发型	fa4 xing2
+白发	bai2 fa4
+毛发	mao2 fa4
+发廊	fa4 lang2
+理发店	li3 fa4 dian4
+理发师	li3 fa4 shi1
+令人发指	ling4 ren2 fa4 zhi3
+发菜	fa4 cai4
+假发	jia3 fa4
+发小	fa4 xiao3
+削发	xue1 fa4
+千钧一发	qian1 jun1 yi2 fa4
+鹤发童颜	he4 fa4 tong2 yan2
+怒发冲冠	nu4 fa4 chong1 guan1
+染发	ran3 fa4
+烫发	tang4 fa4
+护发	hu4 fa4
+脱发	tuo1 fa4
+短发	duan3 fa4
+长发	chang2 fa4
+黑发	hei1 fa4
+金发	jin1 fa4
+发髻	fa4 ji4
+发卡	fa4 qia3
+洗发水	xi3 fa4 shui3
+
+# --- 假 jià ---
+放假	fang4 jia4
+假期	jia4 qi1
+请假	qing3 jia4
+暑假	shu3 jia4
+寒假	han2 jia4
+休假	xiu1 jia4
+假日	jia4 ri4
+度假	du4 jia4
+病假	bing4 jia4
+假条	jia4 tiao2
+年假	nian2 jia4
+事假	shi4 jia4
+婚假	hun1 jia4
+产假	chan3 jia4
+节假日	jie2 jia4 ri4
+告假	gao4 jia4
+销假	xiao1 jia4
+寒暑假	han2 shu3 jia4
+度假村	du4 jia4 cun1
+长假	chang2 jia4
+
+# --- 散 sǎn ---
+散文	san3 wen2
+松散	song1 san3
+散装	san3 zhuang1
+散漫	san3 man4
+懒散	lan3 san3
+散射	san3 she4
+零散	ling2 san3
+散光	san3 guang1
+散兵	san3 bing1
+闲散	xian2 san3
+散架	san3 jia4
+散户	san3 hu4
+散居	san3 ju1
+扩散	kuo4 san4
+解散	jie3 san4
+分散	fen1 san4
+散步	san4 bu4
+散发	san4 fa1
+散布	san4 bu4
+驱散	qu1 san4
+疏散	shu1 san4
+散会	san4 hui4
+失散	shi1 san4
+
+# --- 担 dàn ---
+担子	dan4 zi5
+重担	zhong4 dan4
+扁担	bian3 dan5
+挑担	tiao1 dan4
+担担面	dan4 dan4 mian4
+
+# --- 背 bēi ---
+背包	bei1 bao1
+背负	bei1 fu4
+背着	bei1 zhe5
+背带	bei1 dai4
+背黑锅	bei1 hei1 guo1
+背包袱	bei1 bao1 fu5
+背书包	bei1 shu1 bao1
+
+# --- 磨 mò ---
+磨坊	mo4 fang2
+石磨	shi2 mo4
+磨盘	mo4 pan2
+推磨	tui1 mo4
+磨面	mo4 mian4
+磨不开	mo4 bu5 kai1
+
+# --- 钻 zuàn ---
+钻石	zuan4 shi2
+电钻	dian4 zuan4
+钻头	zuan4 tou2
+钻戒	zuan4 jie4
+钻床	zuan4 chuang2
+钻机	zuan4 ji1
+钻井	zuan4 jing3
+钻孔	zuan4 kong3
+金刚钻	jin1 gang1 zuan4
+
+# --- 扇 shān ---
+扇动	shan1 dong4
+扇风	shan1 feng1
+扇耳光	shan1 er3 guang1
+煽动	shan1 dong4
+
+# --- 缝 fèng ---
+缝隙	feng4 xi4
+裂缝	lie4 feng4
+门缝	men2 feng4
+天衣无缝	tian1 yi1 wu2 feng4
+无缝	wu2 feng4
+见缝插针	jian4 feng4 cha1 zhen1
+缝儿	feng4 r5
+墙缝	qiang2 feng4
+石缝	shi2 feng4
+牙缝	ya2 feng4
+
+# --- 结 jiē ---
+结实	jie1 shi5
+结果	jie2 guo3
+开花结果	kai1 hua1 jie1 guo3
+结巴	jie1 ba5
+
+# --- 得 děi / de ---
+觉得	jue2 de5
+记得	ji4 de5
+懂得	dong3 de5
+晓得	xiao3 de5
+认得	ren4 de5
+显得	xian3 de5
+值得	zhi2 de5
+舍得	she3 de5
+免得	mian3 de5
+省得	sheng3 de5
+使得	shi3 de5
+获得	huo4 de2
+取得	qu3 de2
+得到	de2 dao4
+不得不	bu4 de2 bu4
+不得	bu4 de2
+难得	nan2 de2
+怪不得	guai4 bu5 de5
+巴不得	ba1 bu5 de5
+恨不得	hen4 bu5 de5
+了不得	liao3 bu5 de5
+舍不得	she3 bu5 de5
+来得及	lai2 de5 ji2
+来不及	lai2 bu5 ji2
+说得过去	shuo1 de5 guo4 qu5
+
+# --- 只 zhī ---
+只身	zhi1 shen1
+船只	chuan2 zhi1
+一只	yi4 zhi1
+两只	liang3 zhi1
+三只	san1 zhi1
+几只	ji3 zhi1
+这只	zhe4 zhi1
+那只	na4 zhi1
+每只	mei3 zhi1
+只言片语	zhi1 yan2 pian4 yu3
+形单影只	xing2 dan1 ying3 zhi1
+独具只眼	du2 ju4 zhi1 yan3
+只字不提	zhi1 zi4 bu4 ti2
+
+# --- 正 zhēng ---
+正月	zheng1 yue4
+正月初一	zheng1 yue4 chu1 yi1
+
+# --- 片 piān ---
+相片儿	xiang4 pian1 r5
+唱片儿	chang4 pian1 r5
+影片儿	ying3 pian1 r5
+画片儿	hua4 pian1 r5
+
+# --- 吐 tù ---
+呕吐	ou3 tu4
+上吐下泻	shang4 tu4 xia4 xie4
+吐血	tu4 xue4
+
+# --- 喝 hè ---
+喝彩	he4 cai3
+喝道	he4 dao4
+吆喝	yao1 he5
+喝令	he4 ling4
+大喝一声	da4 he4 yi1 sheng1
+当头棒喝	dang1 tou2 bang4 he4
+喝倒彩	he4 dao4 cai3
+
+# --- 尽 jǐn ---
+尽管	jin3 guan3
+尽快	jin3 kuai4
+尽量	jin3 liang4
+尽早	jin3 zao3
+尽可能	jin3 ke3 neng2
+尽先	jin3 xian1
+尽着	jin3 zhe5
+
+# --- 曲 qū ---
+弯曲	wan1 qu1
+曲线	qu1 xian4
+曲折	qu1 zhe2
+歪曲	wai1 qu1
+曲解	qu1 jie3
+委曲求全	wei3 qu1 qiu2 quan2
+扭曲	niu3 qu1
+曲阜	qu1 fu4
+曲率	qu1 lv4
+曲面	qu1 mian4
+屈曲	qu1 qu1
+曲径	qu1 jing4
+曲径通幽	qu1 jing4 tong1 you1
+曲棍球	qu1 gun4 qiu2
+曲靖	qu3 jing4
+是非曲直	shi4 fei1 qu1 zhi2
+曲意逢迎	qu1 yi4 feng2 ying2
+酒曲	jiu3 qu1
+
+# --- 强 qiǎng / jiàng ---
+勉强	mian3 qiang3
+强迫	qiang3 po4
+强求	qiang3 qiu2
+牵强	qian1 qiang3
+强人所难	qiang3 ren2 suo3 nan2
+强词夺理	qiang3 ci2 duo2 li3
+倔强	jue2 jiang4
+强嘴	jiang4 zui3
+强颜欢笑	qiang3 yan2 huan1 xiao4
+
+# --- 倒 dào ---
+倒是	dao4 shi4
+倒退	dao4 tui4
+倒影	dao4 ying3
+倒数	dao4 shu3
+倒立	dao4 li4
+倒车	dao4 che1
+倒挂	dao4 gua4
+倒置	dao4 zhi4
+颠倒	dian1 dao3
+倒计时	dao4 ji4 shi2
+反倒	fan3 dao4
+倒也	dao4 ye3
+倒流	dao4 liu2
+倒转	dao4 zhuan3
+本末倒置	ben3 mo4 dao4 zhi4
+倒水	dao4 shui3
+倒茶	dao4 cha2
+倒入	dao4 ru4
+倒出	dao4 chu1
+倒掉	dao4 diao4
+倒序	dao4 xu4
+倒叙	dao4 xu4
+倒贴	dao4 tie1
+倒打一耙	dao4 da3 yi4 pa2
+
+# --- 兴 xìng ---
+高兴	gao1 xing4
+兴趣	xing4 qu4
+兴奋	xing1 fen4
+兴致	xing4 zhi4
+扫兴	sao3 xing4
+即兴	ji2 xing4
+兴高采烈	xing4 gao1 cai3 lie4
+兴致勃勃	xing4 zhi4 bo2 bo2
+败兴	bai4 xing4
+助兴	zhu4 xing4
+雅兴	ya3 xing4
+诗兴	shi1 xing4
+兴味	xing4 wei4
+尽兴	jin4 xing4
+游兴	you2 xing4
+兴冲冲	xing4 chong1 chong1
+感兴趣	gan3 xing4 qu4
+兴趣爱好	xing4 qu4 ai4 hao4
+乘兴	cheng2 xing4
+豪兴	hao2 xing4
+不高兴	bu4 gao1 xing4
+
+# --- 奇 jī ---
+奇数	ji1 shu4
+奇偶	ji1 ou3
+
+# --- 横 hèng ---
+蛮横	man2 heng4
+横财	heng4 cai2
+专横	zhuan1 heng4
+横祸	heng4 huo4
+飞来横祸	fei1 lai2 heng4 huo4
+骄横	jiao1 heng4
+
+# --- 卷 juàn ---
+试卷	shi4 juan4
+卷子	juan4 zi5
+答卷	da2 juan4
+画卷	hua4 juan4
+考卷	kao3 juan4
+问卷	wen4 juan4
+案卷	an4 juan4
+卷宗	juan4 zong1
+上卷	shang4 juan4
+下卷	xia4 juan4
+第一卷	di4 yi1 juan4
+手不释卷	shou3 bu4 shi4 juan4
+开卷有益	kai1 juan4 you3 yi4
+交白卷	jiao1 bai2 juan4
+卷帙	juan4 zhi4
+书卷	shu1 juan4
+问卷调查	wen4 juan4 diao4 cha2
+全卷	quan2 juan4
+阅卷	yue4 juan4
+
+# --- 角 jué ---
+角色	jue2 se4
+主角	zhu3 jue2
+配角	pei4 jue2
+角逐	jue2 zhu2
+丑角	chou3 jue2
+名角	ming2 jue2
+旦角	dan4 jue2
+口角	kou3 jue2
+女主角	nv3 zhu3 jue2
+男主角	nan2 zhu3 jue2
+角斗	jue2 dou4
+角力	jue2 li4
+
+# --- 模 mú ---
+模样	mu2 yang4
+模子	mu2 zi5
+模具	mu2 ju4
+模板	mu2 ban3
+一模一样	yi4 mu2 yi2 yang4
+装模作样	zhuang1 mo2 zuo4 yang4
+
+# --- 薄 báo / bò ---
+薄饼	bao2 bing3
+薄片	bao2 pian4
+薄荷	bo4 he5
+薄薄	bao2 bao2
+很薄	hen3 bao2
+
+# --- 削 xuē ---
+剥削	bo1 xue1
+削减	xue1 jian3
+削弱	xue1 ruo4
+削价	xue1 jia4
+削足适履	xue1 zu2 shi4 lv3
+削发为僧	xue1 fa4 wei2 seng1
+
+# --- 塞 sài / sè ---
+边塞	bian1 sai4
+要塞	yao4 sai4
+塞外	sai4 wai4
+塞翁失马	sai4 weng1 shi1 ma3
+关塞	guan1 sai4
+出塞	chu1 sai4
+阻塞	zu3 se4
+堵塞	du3 se4
+闭塞	bi4 se4
+搪塞	tang2 se4
+敷衍塞责	fu1 yan3 se4 ze2
+茅塞顿开	mao2 se4 dun4 kai1
+塞责	se4 ze2
+栓塞	shuan1 se4
+梗塞	geng3 se4
+心肌梗塞	xin1 ji1 geng3 se4
+淤塞	yu1 se4
+塞车	sai1 che1
+塞子	sai1 zi5
+
+# --- 省 xǐng ---
+反省	fan3 xing3
+省亲	xing3 qin1
+不省人事	bu4 xing3 ren2 shi4
+发人深省	fa1 ren2 shen1 xing3
+内省	nei4 xing3
+自省	zi4 xing3
+省悟	xing3 wu4
+省察	xing3 cha2
+
+# --- 宿 xiǔ / xiù ---
+一宿	yi4 xiu3
+星宿	xing1 xiu4
+二十八宿	er4 shi2 ba1 xiu4
+
+# --- 骨 gū ---
+骨朵	gu1 duo5
+骨碌	gu1 lu5
+骨头	gu3 tou5
+
+# --- 给 jǐ ---
+供给	gong1 ji3
+给予	ji3 yu3
+自给自足	zi4 ji3 zi4 zu2
+补给	bu3 ji3
+配给	pei4 ji3
+给养	ji3 yang3
+自给	zi4 ji3
+家给人足	jia1 ji3 ren2 zu2
+给水	ji3 shui3
+
+# --- 济 jǐ ---
+济南	ji3 nan2
+济济一堂	ji3 ji3 yi4 tang2
+人才济济	ren2 cai2 ji3 ji3
+济宁	ji3 ning2
+
+# --- 挣 zhēng ---
+挣扎	zheng1 zha2
+挣命	zheng1 ming4
+
+# --- 症 zhēng ---
+症结	zheng1 jie2
+
+# --- 涨 zhàng ---
+涨红	zhang4 hong2
+头昏脑涨	tou2 hun1 nao3 zhang4
+涨大	zhang4 da4
+泡涨	pao4 zhang4
+
+# --- 扎 zā / zhá ---
+挣扎	zheng1 zha2
+扎辫子	za1 bian4 zi5
+包扎	bao1 za1
+扎染	za1 ran3
+驻扎	zhu4 zha1
+
+# --- 冲 chòng ---
+冲床	chong4 chuang2
+冲压	chong4 ya1
+冲着	chong4 zhe5
+说话冲	shuo1 hua4 chong4
+
+# --- 创 chuāng ---
+创伤	chuang1 shang1
+重创	zhong4 chuang1
+创口	chuang1 kou3
+刀创	dao1 chuang1
+创可贴	chuang1 ke3 tie1
+
+# --- 答 dā ---
+答应	da1 ying5
+答理	da1 li5
+羞答答	xiu1 da1 da1
+答腔	da1 qiang1
+答茬	da1 cha2
+滴答	di1 da1
+
+# --- 斗 dǒu ---
+北斗	bei3 dou3
+斗笠	dou3 li4
+漏斗	lou4 dou3
+烟斗	yan1 dou3
+熨斗	yun4 dou3
+斗篷	dou3 peng5
+星斗	xing1 dou3
+车载斗量	che1 zai4 dou3 liang2
+北斗星	bei3 dou3 xing1
+斗胆	dou3 dan3
+斗转星移	dou3 zhuan3 xing1 yi2
+翻筋斗	fan1 jin1 dou3
+筋斗	jin1 dou3
+泰斗	tai4 dou3
+蝌蚪	ke1 dou3
+抖擞	dou3 sou3
+斗拱	dou3 gong3
+斗室	dou3 shi4
+
+# --- 夫 fú ---
+大丈夫	da4 zhang4 fu1
+
+# --- 服 fù ---
+一服药	yi2 fu4 yao4
+
+# --- 杆 gǎn ---
+杆子	gan1 zi5
+旗杆	qi2 gan1
+电线杆	dian4 xian4 gan1
+栏杆	lan2 gan1
+桅杆	wei2 gan1
+笔杆	bi3 gan3
+枪杆	qiang1 gan3
+杠杆	gang4 gan3
+秤杆	cheng4 gan3
+烟杆	yan1 gan3
+枪杆子	qiang1 gan3 zi5
+笔杆子	bi3 gan3 zi5
+麻杆	ma2 gan3
+
+# --- 划 huà ---
+计划	ji4 hua4
+规划	gui1 hua4
+划分	hua4 fen1
+策划	ce4 hua4
+笔划	bi3 hua4
+划定	hua4 ding4
+筹划	chou2 hua4
+谋划	mou2 hua4
+区划	qu1 hua4
+刻划	ke4 hua4
+比划	bi3 hua5
+划拨	hua4 bo1
+划归	hua4 gui1
+划清	hua4 qing1
+划时代	hua4 shi2 dai4
+计划生育	ji4 hua4 sheng1 yu4
+划一	hua4 yi1
+整齐划一	zheng3 qi2 hua4 yi1
+划船	hua2 chuan2
+划算	hua2 suan4
+划桨	hua2 jiang3
+划火柴	hua2 huo3 chai2
+划破	hua2 po4
+划伤	hua2 shang1
+划过	hua2 guo4
+
+# --- 晃 huǎng ---
+晃眼	huang3 yan3
+一晃	yi4 huang3
+虚晃一枪	xu1 huang3 yi4 qiang1
+
+# --- 混 hún ---
+混蛋	hun2 dan4
+混浊	hun2 zhuo2
+混水摸鱼	hun2 shui3 mo1 yu2
+
+# --- 劲 jìng ---
+强劲	qiang2 jing4
+劲敌	jing4 di2
+刚劲	gang1 jing4
+劲旅	jing4 lv3
+劲松	jing4 song1
+苍劲	cang1 jing4
+劲草	jing4 cao3
+疾风知劲草	ji2 feng1 zhi1 jing4 cao3
+劲头	jin4 tou2
+使劲	shi3 jin4
+费劲	fei4 jin4
+起劲	qi3 jin4
+干劲	gan4 jin4
+带劲	dai4 jin4
+差劲	cha4 jin4
+
+# --- 凉 liàng ---
+凉一凉	liang4 yi5 liang4
+
+# --- 宁 nìng ---
+宁可	ning4 ke3
+宁愿	ning4 yuan4
+宁肯	ning4 ken3
+宁死不屈	ning4 si3 bu4 qu1
+宁缺毋滥	ning4 que1 wu2 lan4
+宁为玉碎	ning4 wei2 yu4 sui4
+宁折不弯	ning4 zhe2 bu4 wan1
+
+# --- 漂 piǎo / piào ---
+漂亮	piao4 liang5
+漂白	piao3 bai2
+漂白粉	piao3 bai2 fen3
+漂洗	piao3 xi3
+漂白剂	piao3 bai2 ji4
+
+# --- 铺 pù ---
+店铺	dian4 pu4
+床铺	chuang2 pu4
+铺子	pu4 zi5
+当铺	dang4 pu4
+卧铺	wo4 pu4
+药铺	yao4 pu4
+饭铺	fan4 pu4
+肉铺	rou4 pu4
+铺位	pu4 wei4
+上铺	shang4 pu4
+下铺	xia4 pu4
+通铺	tong1 pu4
+米铺	mi3 pu4
+杂货铺	za2 huo4 pu4
+
+# --- 切 qiè ---
+一切	yi2 qie4
+切实	qie4 shi2
+密切	mi4 qie4
+亲切	qin1 qie4
+迫切	po4 qie4
+确切	que4 qie4
+急切	ji2 qie4
+恳切	ken3 qie4
+切记	qie4 ji4
+切忌	qie4 ji4
+关切	guan1 qie4
+真切	zhen1 qie4
+殷切	yin1 qie4
+贴切	tie1 qie4
+切身	qie4 shen1
+切合	qie4 he2
+切题	qie4 ti2
+不切实际	bu2 qie4 shi2 ji4
+切中要害	qie4 zhong4 yao4 hai4
+一切都	yi2 qie4 dou1
+切实可行	qie4 shi2 ke3 xing2
+深切	shen1 qie4
+热切	re4 qie4
+悲切	bei1 qie4
+凄切	qi1 qie4
+切肤之痛	qie4 fu1 zhi1 tong4
+咬牙切齿	yao3 ya2 qie4 chi3
+切磋	qie1 cuo1
+
+# --- 任 rén ---
+任丘	ren2 qiu1
+
+# --- 扫 sào ---
+扫帚	sao4 zhou5
+扫把	sao4 ba3
+
+# --- 色 shǎi ---
+色子	shai3 zi5
+掉色	diao4 shai3
+落色	lao4 shai3
+颜色	yan2 se4
+
+# --- 舍 shè ---
+宿舍	su4 she4
+校舍	xiao4 she4
+房舍	fang2 she4
+寒舍	han2 she4
+旅舍	lv3 she4
+农舍	nong2 she4
+退避三舍	tui4 bi4 san1 she4
+舍弟	she4 di4
+舍间	she4 jian1
+左邻右舍	zuo3 lin2 you4 she4
+屋舍	wu1 she4
+茅舍	mao2 she4
+精舍	jing1 she4
+
+# --- 盛 chéng ---
+盛饭	cheng2 fan4
+盛满	cheng2 man3
+盛放	sheng4 fang4
+盛水	cheng2 shui3
+盛器	cheng2 qi4
+
+# --- 识 zhì ---
+标识	biao1 zhi4
+博闻强识	bo2 wen2 qiang2 zhi4
+
+# --- 晕 yùn ---
+晕车	yun4 che1
+晕船	yun4 chuan2
+晕机	yun4 ji1
+红晕	hong2 yun4
+光晕	guang1 yun4
+月晕	yue4 yun4
+日晕	ri4 yun4
+晕染	yun4 ran3
+晕眩	yun4 xuan4
+
+# --- 脏 zàng ---
+心脏	xin1 zang4
+内脏	nei4 zang4
+肝脏	gan1 zang4
+脏器	zang4 qi4
+肾脏	shen4 zang4
+五脏	wu3 zang4
+脾脏	pi2 zang4
+五脏六腑	wu3 zang4 liu4 fu3
+心脏病	xin1 zang4 bing4
+肺脏	fei4 zang4
+脏腑	zang4 fu3
+
+# --- 炸 zhá ---
+炸鸡	zha2 ji1
+油炸	you2 zha2
+炸酱面	zha2 jiang4 mian4
+炸薯条	zha2 shu3 tiao2
+炸糕	zha2 gao1
+炸丸子	zha2 wan2 zi5
+煎炸	jian1 zha2
+炸鱼	zha2 yu2
+炸油条	zha2 you2 tiao2
+
+# --- 粘 nián ---
+粘稠	nian2 chou2
+粘液	nian2 ye4
+粘性	nian2 xing4
+粘膜	nian2 mo2
+粘土	nian2 tu3
+
+# --- 转 zhuàn ---
+转动	zhuan4 dong4
+旋转	xuan2 zhuan3
+转圈	zhuan4 quan1
+打转	da3 zhuan4
+转速	zhuan4 su4
+团团转	tuan2 tuan2 zhuan4
+自转	zi4 zhuan4
+公转	gong1 zhuan4
+转盘	zhuan4 pan2
+转悠	zhuan4 you5
+转轴	zhuan4 zhou2
+转子	zhuan4 zi3
+转向	zhuan3 xiang4
+转椅	zhuan4 yi3
+运转	yun4 zhuan3
+
+# --- 作 zuō ---
+作坊	zuo1 fang5
+作揖	zuo1 yi1
+作死	zuo1 si3
+
+# --- 乘 shèng ---
+千乘之国	qian1 sheng4 zhi1 guo2
+史乘	shi3 sheng4
+
+# --- 场 cháng ---
+一场	yi4 chang3
+赶场	gan3 chang2
+场院	chang2 yuan4
+排场	pai2 chang3
+
+# --- 冠 guàn ---
+冠军	guan4 jun1
+夺冠	duo2 guan4
+冠名	guan4 ming2
+亚冠	ya4 guan4
+卫冕冠军	wei4 mian3 guan4 jun1
+冠军赛	guan4 jun1 sai4
+三连冠	san1 lian2 guan4
+冠以	guan4 yi3
+沐猴而冠	mu4 hou2 er2 guan4
+冠绝	guan4 jue2
+世界冠军	shi4 jie4 guan4 jun1
+桂冠	gui4 guan1
+衣冠	yi1 guan1
+皇冠	huang2 guan1
+王冠	wang2 guan1
+冠冕堂皇	guan1 mian3 tang2 huang2
+怒发冲冠	nu4 fa4 chong1 guan1
+树冠	shu4 guan1
+鸡冠	ji1 guan1
+冠状	guan1 zhuang4
+冠状病毒	guan1 zhuang4 bing4 du2
+冠心病	guan1 xin1 bing4
+花冠	hua1 guan1
+新冠	xin1 guan1
+新冠肺炎	xin1 guan1 fei4 yan2
+
+# --- 旋 xuàn ---
+旋风	xuan4 feng1
+旋即	xuan2 ji2
+
+# --- 仇 qiú ---
+仇恨	chou2 hen4
+
+# --- 系 jì ---
+系鞋带	ji4 xie2 dai4
+系上	ji4 shang4
+系好	ji4 hao3
+系领带	ji4 ling3 dai4
+系扣子	ji4 kou4 zi5
+系安全带	ji4 an1 quan2 dai4
+
+# --- 着 zháo / zhuó / zhāo ---
+着急	zhao2 ji2
+睡着	shui4 zhao2
+着火	zhao2 huo3
+着凉	zhao2 liang2
+着迷	zhao2 mi2
+找着	zhao3 zhao2
+着慌	zhao2 huang1
+着魔	zhao2 mo2
+犯不着	fan4 bu5 zhao2
+用不着	yong4 bu5 zhao2
+着想	zhuo2 xiang3
+着手	zhuo2 shou3
+着重	zhuo2 zhong4
+着眼	zhuo2 yan3
+着装	zhuo2 zhuang1
+着陆	zhuo2 lu4
+着落	zhuo2 luo4
+穿着	chuan1 zhuo2
+衣着	yi1 zhuo2
+沉着	chen2 zhuo2
+执着	zhi2 zhuo2
+着色	zhuo2 se4
+着力	zhuo2 li4
+着实	zhuo2 shi2
+着意	zhuo2 yi4
+着笔	zhuo2 bi3
+着墨	zhuo2 mo4
+附着	fu4 zhuo2
+着手于	zhuo2 shou3 yu2
+着眼于	zhuo2 yan3 yu2
+着重于	zhuo2 zhong4 yu2
+不着边际	bu4 zhuo2 bian1 ji4
+着数	zhao1 shu4
+接着	jie1 zhe5
+跟着	gen1 zhe5
+随着	sui2 zhe5
+看着	kan4 zhe5
+说着	shuo1 zhe5
+沿着	yan2 zhe5
+朝着	chao2 zhe5
+向着	xiang4 zhe5
+顺着	shun4 zhe5
+意味着	yi4 wei4 zhe5
+本着	ben3 zhe5
+为着	wei4 zhe5
+活着	huo2 zhe5
+等着	deng3 zhe5
+带着	dai4 zhe5
+拿着	na2 zhe5
+站着	zhan4 zhe5
+坐着	zuo4 zhe5
+躺着	tang3 zhe5
+想着	xiang3 zhe5
+笑着	xiao4 zhe5
+走着	zou3 zhe5
+写着	xie3 zhe5
+忙着	mang2 zhe5
+紧接着	jin3 jie1 zhe5
+试着	shi4 zhe5
+跟着走	gen1 zhe5 zou3
+照着	zhao4 zhe5
+对着	dui4 zhe5
+冲着	chong4 zhe5
+靠着	kao4 zhe5
+围着	wei2 zhe5
+挨着	ai1 zhe5
+当着	dang1 zhe5
+有着	you3 zhe5
+
+# --- 了 liǎo ---
+了解	liao3 jie3
+了不起	liao3 bu5 qi3
+受不了	shou4 bu5 liao3
+不了	bu4 liao3
+得了	de2 liao3
+为了	wei4 le5
+算了	suan4 le5
+罢了	ba4 le5
+好了	hao3 le5
+对了	dui4 le5
+除了	chu2 le5
+到了	dao4 le5
+极了	ji2 le5
+了却	liao3 que4
+了结	liao3 jie2
+了然	liao3 ran2
+了如指掌	liao3 ru2 zhi3 zhang3
+一目了然	yi2 mu4 liao3 ran2
+不了了之	bu4 liao3 liao3 zhi1
+了无	liao3 wu2
+了得	liao3 de5
+了事	liao3 shi4
+了断	liao3 duan4
+未了	wei4 liao3
+明了	ming2 liao3
+了当	liao3 dang4
+直截了当	zhi2 jie2 liao3 dang4
+干脆利落	gan1 cui4 li4 luo4
+没完没了	mei2 wan2 mei2 liao3
+少不了	shao3 bu5 liao3
+免不了	mian3 bu5 liao3
+吃不了	chi1 bu5 liao3
+走不了	zou3 bu5 liao3
+来不了	lai2 bu5 liao3
+去不了	qu4 bu5 liao3
+忘不了	wang4 bu5 liao3
+跑不了	pao3 bu5 liao3
+做不了	zuo4 bu5 liao3
+帮不了	bang1 bu5 liao3
+大不了	da4 bu5 liao3
+了不得	liao3 bu5 de5
+
+# --- 长 zhǎng ---
+长大	zhang3 da4
+成长	cheng2 zhang3
+校长	xiao4 zhang3
+部长	bu4 zhang3
+市长	shi4 zhang3
+县长	xian4 zhang3
+省长	sheng3 zhang3
+局长	ju2 zhang3
+处长	chu4 zhang3
+科长	ke1 zhang3
+组长	zu3 zhang3
+班长	ban1 zhang3
+队长	dui4 zhang3
+院长	yuan4 zhang3
+所长	suo3 zhang3
+厂长	chang3 zhang3
+村长	cun1 zhang3
+镇长	zhen4 zhang3
+乡长	xiang1 zhang3
+社长	she4 zhang3
+会长	hui4 zhang3
+行长	hang2 zhang3
+船长	chuan2 zhang3
+机长	ji1 zhang3
+团长	tuan2 zhang3
+连长	lian2 zhang3
+排长	pai2 zhang3
+营长	ying2 zhang3
+师长	shi1 zhang3
+军长	jun1 zhang3
+司令长官	si1 ling4 zhang3 guan1
+酋长	qiu2 zhang3
+家长	jia1 zhang3
+兄长	xiong1 zhang3
+学长	xue2 zhang3
+师兄	shi1 xiong1
+首长	shou3 zhang3
+州长	zhou1 zhang3
+总长	zong3 zhang3
+董事长	dong3 shi4 zhang3
+委员长	wei3 yuan2 zhang3
+秘书长	mi4 shu1 zhang3
+外长	wai4 zhang3
+议长	yi4 zhang3
+署长	shu3 zhang3
+站长	zhan4 zhang3
+馆长	guan3 zhang3
+台长	tai2 zhang3
+总裁	zong3 cai2
+生长	sheng1 zhang3
+增长	zeng1 zhang3
+长相	zhang3 xiang4
+长辈	zhang3 bei4
+长官	zhang3 guan1
+长子	zhang3 zi3
+长女	zhang3 nv3
+长孙	zhang3 sun1
+长老	zhang3 lao3
+长进	zhang3 jin4
+助长	zhu4 zhang3
+滋长	zi1 zhang3
+年长	nian2 zhang3
+长者	zhang3 zhe3
+拔苗助长	ba2 miao2 zhu4 zhang3
+土生土长	tu3 sheng1 tu3 zhang3
+长膘	zhang3 biao1
+长得	zhang3 de5
+长出	zhang3 chu1
+增长率	zeng1 zhang3 lv4
+生长期	sheng1 zhang3 qi1
+专长	zhuan1 chang2
+特长	te4 chang2
+擅长	shan4 chang2
+长城	chang2 cheng2
+长江	chang2 jiang1
+长期	chang2 qi1
+长久	chang2 jiu3
+长度	chang2 du4
+长时间	chang2 shi2 jian1
+很长	hen3 chang2
+长短	chang2 duan3
+长途	chang2 tu2
+长篇	chang2 pian1
+延长	yan2 chang2
+漫长	man4 chang2
+长远	chang2 yuan3
+长寿	chang2 shou4
+长春	chang2 chun1
+长沙	chang2 sha1
+长安	chang2 an1
+
+# --- 行 háng ---
+银行	yin2 hang2
+行业	hang2 ye4
+行列	hang2 lie4
+排行	pai2 hang2
+内行	nei4 hang2
+外行	wai4 hang2
+同行	tong2 hang2
+行家	hang2 jia5
+行情	hang2 qing2
+各行各业	ge4 hang2 ge4 ye4
+行当	hang2 dang5
+商行	shang1 hang2
+总行	zong3 hang2
+分行	fen1 hang2
+支行	zhi1 hang2
+车行	che1 hang2
+琴行	qin2 hang2
+行距	hang2 ju4
+一行	yi4 hang2
+两行	liang3 hang2
+行话	hang2 hua4
+排行榜	pai2 hang2 bang3
+改行	gai3 hang2
+转行	zhuan3 hang2
+本行	ben3 hang2
+行规	hang2 gui1
+央行	yang1 hang2
+银行家	yin2 hang2 jia1
+道行	dao4 heng5
+
+# --- 重 chóng ---
+重新	chong2 xin1
+重复	chong2 fu4
+重庆	chong2 qing4
+重叠	chong2 die2
+重建	chong2 jian4
+重来	chong2 lai2
+重逢	chong2 feng2
+重申	chong2 shen1
+重返	chong2 fan3
+重阳	chong2 yang2
+重温	chong2 wen1
+重演	chong2 yan3
+重组	chong2 zu3
+重写	chong2 xie3
+重播	chong2 bo1
+重启	chong2 qi3
+重名	chong2 ming2
+重做	chong2 zuo4
+重修	chong2 xiu1
+重订	chong2 ding4
+重整旗鼓	chong2 zheng3 qi2 gu3
+重蹈覆辙	chong2 dao3 fu4 zhe2
+双重	shuang1 chong2
+多重	duo1 chong2
+层层叠叠	ceng2 ceng2 die2 die2
+重重	chong2 chong2
+困难重重	kun4 nan5 chong2 chong2
+重峦叠嶂	chong2 luan2 die2 zhang4
+重见天日	chong2 jian4 tian1 ri4
+重归于好	chong2 gui1 yu2 hao3
+重操旧业	chong2 cao1 jiu4 ye4
+重孙	chong2 sun1
+重围	chong2 wei2
+重九	chong2 jiu3
+重洋	chong2 yang2
+万重山	wan4 chong2 shan1
+
+# --- 还 huán ---
+归还	gui1 huan2
+偿还	chang2 huan2
+还原	huan2 yuan2
+还款	huan2 kuan3
+还债	huan2 zhai4
+还给	huan2 gei3
+交还	jiao1 huan2
+退还	tui4 huan2
+还钱	huan2 qian2
+返还	fan3 huan2
+还击	huan2 ji1
+还手	huan2 shou3
+还价	huan2 jia4
+讨价还价	tao3 jia4 huan2 jia4
+生还	sheng1 huan2
+奉还	feng4 huan2
+送还	song4 huan2
+还乡	huan2 xiang1
+还俗	huan2 su2
+还书	huan2 shu1
+还清	huan2 qing1
+还贷	huan2 dai4
+还本	huan2 ben3
+衣锦还乡	yi1 jin3 huan2 xiang1
+以牙还牙	yi3 ya2 huan2 ya2
+还魂	huan2 hun2
+还嘴	huan2 zui3
+还礼	huan2 li3
+
+# --- 都 dū ---
+首都	shou3 du1
+都市	du1 shi4
+成都	cheng2 du1
+都城	du1 cheng2
+古都	gu3 du1
+京都	jing1 du1
+国都	guo2 du1
+建都	jian4 du1
+迁都	qian1 du1
+都会	du1 hui4
+大都市	da4 du1 shi4
+故都	gu4 du1
+定都	ding4 du1
+都督	du1 du1
+帝都	di4 du1
+都市报	du1 shi4 bao4
+
+# --- 和 hè / huó / huò / hú ---
+附和	fu4 he4
+应和	ying4 he4
+唱和	chang4 he4
+一唱一和	yi2 chang4 yi2 he4
+和面	huo2 mian4
+和泥	huo2 ni2
+暖和	nuan3 huo5
+搀和	chan1 huo5
+掺和	chan1 huo5
+和稀泥	huo4 xi1 ni2
+软和	ruan3 huo5
+热和	re4 huo5
+和了	hu2 le5
+随和	sui2 he5
+和尚	he2 shang5
+
+# --- 乐 yuè ---
+音乐	yin1 yue4
+乐器	yue4 qi4
+乐队	yue4 dui4
+乐曲	yue4 qu3
+乐团	yue4 tuan2
+声乐	sheng1 yue4
+器乐	qi4 yue4
+乐谱	yue4 pu3
+乐章	yue4 zhang1
+乐手	yue4 shou3
+乐坛	yue4 tan2
+民乐	min2 yue4
+交响乐	jiao1 xiang3 yue4
+管弦乐	guan3 xian2 yue4
+乐府	yue4 fu3
+礼乐	li3 yue4
+乐理	yue4 li3
+乐师	yue4 shi1
+古乐	gu3 yue4
+奏乐	zou4 yue4
+配乐	pei4 yue4
+乐感	yue4 gan3
+摇滚乐	yao2 gun3 yue4
+爵士乐	jue2 shi4 yue4
+音乐会	yin1 yue4 hui4
+音乐家	yin1 yue4 jia1
+乐队指挥	yue4 dui4 zhi3 hui1
+军乐	jun1 yue4
+军乐队	jun1 yue4 dui4
+国乐	guo2 yue4
+雅乐	ya3 yue4
+哀乐	ai1 yue4
+乐山	le4 shan1
+乐清	yue4 qing1
+
+# --- 调 tiáo ---
+调整	tiao2 zheng3
+调节	tiao2 jie2
+调和	tiao2 he2
+调解	tiao2 jie3
+调皮	tiao2 pi2
+调控	tiao2 kong4
+空调	kong1 tiao2
+协调	xie2 tiao2
+调剂	tiao2 ji4
+调料	tiao2 liao4
+调味	tiao2 wei4
+调戏	tiao2 xi4
+调理	tiao2 li3
+调教	tiao2 jiao4
+调停	tiao2 ting2
+调侃	tiao2 kan3
+调养	tiao2 yang3
+调配	tiao2 pei4
+调制	tiao2 zhi4
+调试	tiao2 shi4
+调频	tiao2 pin2
+调味品	tiao2 wei4 pin3
+失调	shi1 tiao2
+调幅	tiao2 fu2
+调唆	tiao2 suo1
+风调雨顺	feng1 tiao2 yu3 shun4
+调虎离山	diao4 hu3 li2 shan1
+强调	qiang2 diao4
+调查	diao4 cha2
+调动	diao4 dong4
+声调	sheng1 diao4
+语调	yu3 diao4
+腔调	qiang1 diao4
+音调	yin1 diao4
+曲调	qu3 diao4
+格调	ge2 diao4
+基调	ji1 diao4
+低调	di1 diao4
+高调	gao1 diao4
+调研	diao4 yan2
+调度	diao4 du4
+调用	diao4 yong4
+调任	diao4 ren4
+单调	dan1 diao4
+论调	lun4 diao4
+笔调	bi3 diao4
+情调	qing2 diao4
+调子	diao4 zi5
+调换	diao4 huan4
+调兵遣将	diao4 bing1 qian3 jiang4
+调派	diao4 pai4
+调离	diao4 li2
+调运	diao4 yun4
+抽调	chou1 diao4
+借调	jie4 diao4
+调包	diao4 bao1
+调头	diao4 tou2
+跑调	pao3 diao4
+走调	zou3 diao4
+调门	diao4 men2
+定调	ding4 diao4
+调查表	diao4 cha2 biao3
+
+# --- 觉 jiào ---
+睡觉	shui4 jiao4
+午觉	wu3 jiao4
+一觉	yi2 jiao4
+睡午觉	shui4 wu3 jiao4
+觉得	jue2 de5
+感觉	gan3 jue2
+
+# --- 降 xiáng ---
+投降	tou2 xiang2
+降服	xiang2 fu2
+降伏	xiang2 fu2
+降龙伏虎	xiang2 long2 fu2 hu3
+诈降	zha4 xiang2
+劝降	quan4 xiang2
+受降	shou4 xiang2
+招降	zhao1 xiang2
+归降	gui1 xiang2
+
+# --- 便 pián ---
+便宜	pian2 yi5
+大腹便便	da4 fu4 pian2 pian2
+便便	pian2 pian2
+
+# --- 差 chā / chāi / cī ---
+差别	cha1 bie2
+差距	cha1 ju4
+差异	cha1 yi4
+误差	wu4 cha1
+偏差	pian1 cha1
+差错	cha1 cuo4
+差额	cha1 e2
+时差	shi2 cha1
+温差	wen1 cha1
+落差	luo4 cha1
+反差	fan3 cha1
+差价	cha1 jia4
+差值	cha1 zhi2
+差强人意	cha1 qiang2 ren2 yi4
+阴差阳错	yin1 cha1 yang2 cuo4
+相差	xiang1 cha1
+天差地别	tian1 cha1 di4 bie2
+出差	chu1 chai1
+差事	chai1 shi5
+差使	chai1 shi3
+差遣	chai1 qian3
+邮差	you2 chai1
+钦差	qin1 chai1
+差役	chai1 yi4
+公差	gong1 chai1
+参差	cen1 ci1
+参差不齐	cen1 ci1 bu4 qi2
+差不多	cha4 bu5 duo1
+差点	cha4 dian3
+差点儿	cha4 dian3 r5
+差劲	cha4 jin4
+差一点	cha4 yi1 dian3
+
+# --- 传 zhuàn ---
+传记	zhuan4 ji4
+自传	zi4 zhuan4
+水浒传	shui3 hu3 zhuan4
+列传	lie4 zhuan4
+外传	wai4 zhuan4
+经传	jing1 zhuan4
+名不见经传	ming2 bu2 jian4 jing1 zhuan4
+传略	zhuan4 lve4
+小传	xiao3 zhuan4
+别传	bie2 zhuan4
+正传	zheng4 zhuan4
+阿Q正传	a1 q zheng4 zhuan4
+左传	zuo3 zhuan4
+
+# --- 朝 zhāo ---
+朝气	zhao1 qi4
+朝阳	zhao1 yang2
+朝夕	zhao1 xi1
+朝三暮四	zhao1 san1 mu4 si4
+朝气蓬勃	zhao1 qi4 peng2 bo2
+今朝	jin1 zhao1
+朝不保夕	zhao1 bu4 bao3 xi1
+朝思暮想	zhao1 si1 mu4 xiang3
+一朝一夕	yi4 zhao1 yi4 xi1
+朝夕相处	zhao1 xi1 xiang1 chu3
+朝令夕改	zhao1 ling4 xi1 gai3
+朝露	zhao1 lu4
+朝霞	zhao1 xia2
+朝晖	zhao1 hui1
+
+# --- 藏 zàng ---
+西藏	xi1 zang4
+宝藏	bao3 zang4
+藏族	zang4 zu2
+藏语	zang4 yu3
+大藏经	da4 zang4 jing1
+藏青	zang4 qing1
+藏红花	zang4 hong2 hua1
+藏文	zang4 wen2
+藏医	zang4 yi1
+藏传佛教	zang4 chuan2 fo2 jiao4
+三藏	san1 zang4
+唐三藏	tang2 san1 zang4
+青藏	qing1 zang4
+青藏高原	qing1 zang4 gao1 yuan2
+藏獒	zang4 ao2
+藏民	zang4 min2
+藏区	zang4 qu1
+藏羚羊	zang4 ling2 yang2
+
+# --- 曾 zēng ---
+曾祖	zeng1 zu3
+曾孙	zeng1 sun1
+曾祖父	zeng1 zu3 fu4
+曾祖母	zeng1 zu3 mu3
+曾国藩	zeng1 guo2 fan1
+
+# --- 薄 / 剥 / 壳 ---
+剥削	bo1 xue1
+剥夺	bo1 duo2
+剥离	bo1 li2
+剥落	bo1 luo4
+剥蚀	bo1 shi2
+生吞活剥	sheng1 tun1 huo2 bo1
+剥皮	bao1 pi2
+地壳	di4 qiao4
+甲壳	jia3 qiao4
+躯壳	qu1 qiao4
+金蝉脱壳	jin1 chan2 tuo1 qiao4
+贝壳	bei4 ke2
+蛋壳	dan4 ke2
+
+# --- 血 xiě ---
+流血	liu2 xue4
+血淋淋	xie3 lin2 lin2
+吐血	tu4 xie3
+出血	chu1 xue4
+一针见血	yi4 zhen1 jian4 xue4
+
+# --- 大 dài ---
+大夫	dai4 fu5
+大王	dai4 wang5
+山大王	shan1 dai4 wang5
+
+# --- 地 de (adverbial) ---
+慢慢地	man4 man4 de5
+渐渐地	jian4 jian4 de5
+悄悄地	qiao1 qiao1 de5
+默默地	mo4 mo4 de5
+静静地	jing4 jing4 de5
+轻轻地	qing1 qing1 de5
+深深地	shen1 shen1 de5
+紧紧地	jin3 jin3 de5
+不断地	bu2 duan4 de5
+大声地	da4 sheng1 de5
+高兴地	gao1 xing4 de5
+认真地	ren4 zhen1 de5
+仔细地	zi3 xi4 de5
+努力地	nu3 li4 de5
+热情地	re4 qing2 de5
+慢慢地走	man4 man4 de5 zou3
+特地	te4 di4
+暗地	an4 di4
+
+# --- 着 / 过 / neutral-tone words ---
+东西	dong1 xi5
+关系	guan1 xi5
+时候	shi2 hou5
+朋友	peng2 you5
+衣服	yi1 fu5
+知道	zhi1 dao5
+明白	ming2 bai5
+事情	shi4 qing5
+先生	xian1 sheng5
+地方	di4 fang5
+意思	yi4 si5
+喜欢	xi3 huan5
+告诉	gao4 su5
+认识	ren4 shi5
+舒服	shu1 fu5
+麻烦	ma2 fan5
+休息	xiu1 xi5
+豆腐	dou4 fu5
+窗户	chuang1 hu5
+耳朵	er3 duo5
+眼睛	yan3 jing5
+头发	tou2 fa5
+便宜	pian2 yi5
+清楚	qing1 chu5
+姑娘	gu1 niang5
+打扮	da3 ban5
+规矩	gui1 ju5
+力气	li4 qi5
+客气	ke4 qi5
+热闹	re4 nao5
+凉快	liang2 kuai5
+云彩	yun2 cai5
+月亮	yue4 liang5
+葡萄	pu2 tao5
+萝卜	luo2 bo5
+消息	xiao1 xi5
+商量	shang1 liang5
+打听	da3 ting5
+漂亮	piao4 liang5
+聪明	cong1 ming5
+糊涂	hu2 tu5
+马虎	ma3 hu5
+干净	gan1 jing5
+暖和	nuan3 huo5
+厉害	li4 hai5
+困难	kun4 nan5
+多少	duo1 shao5
+什么	shen2 me5
+怎么	zen3 me5
+这么	zhe4 me5
+那么	na4 me5
+多么	duo1 me5
+要么	yao4 me5
+怎么样	zen3 me5 yang4
+为什么	wei4 shen2 me5
+干什么	gan4 shen2 me5
+没什么	mei2 shen2 me5
+算什么	suan4 shen2 me5
+我们	wo3 men5
+你们	ni3 men5
+他们	ta1 men5
+她们	ta1 men5
+它们	ta1 men5
+咱们	zan2 men5
+人们	ren2 men5
+孩子们	hai2 zi5 men5
+同学们	tong2 xue2 men5
+朋友们	peng2 you5 men5
+同志们	tong2 zhi4 men5
+女士们	nv3 shi4 men5
+先生们	xian1 sheng5 men5
+大家	da4 jia1
+家伙	jia1 huo5
+伙计	huo3 ji5
+脑袋	nao3 dai5
+指甲	zhi3 jia5
+嘴巴	zui3 ba5
+尾巴	wei3 ba5
+下巴	xia4 ba5
+哑巴	ya3 ba5
+结巴	jie1 ba5
+泥巴	ni2 ba5
+篱笆	li2 ba5
+喇叭	la3 ba5
+琵琶	pi2 pa5
+枇杷	pi2 pa5
+玻璃	bo1 li5
+蘑菇	mo2 gu5
+芝麻	zhi1 ma5
+骆驼	luo4 tuo5
+狐狸	hu2 li5
+蛤蟆	ha2 ma5
+蚂蚱	ma4 zha5
+苍蝇	cang1 ying5
+蚊子	wen2 zi5
+燕子	yan4 zi5
+鸭子	ya1 zi5
+兔子	tu4 zi5
+麻雀	ma2 que4
+喜鹊	xi3 que5
+状元	zhuang4 yuan5
+秀才	xiu4 cai5
+师傅	shi1 fu5
+丈夫	zhang4 fu5
+媳妇	xi2 fu5
+女婿	nv3 xu5
+亲戚	qin1 qi5
+邻居	lin2 ju1
+伙伴	huo3 ban4
+宝贝	bao3 bei4
+心思	xin1 si5
+意识	yi4 shi2
+主意	zhu3 yi5
+道理	dao4 li5
+学问	xue2 wen5
+本事	ben3 shi5
+本领	ben3 ling3
+能耐	neng2 nai5
+架势	jia4 shi5
+排场	pai2 chang3
+生意	sheng1 yi5
+买卖	mai3 mai5
+行李	xing2 li5
+包袱	bao1 fu5
+被子	bei4 zi5
+枕头	zhen3 tou5
+褥子	ru4 zi5
+帽子	mao4 zi5
+裤子	ku4 zi5
+袜子	wa4 zi5
+鞋子	xie2 zi5
+扣子	kou4 zi5
+镜子	jing4 zi5
+桌子	zhuo1 zi5
+椅子	yi3 zi5
+凳子	deng4 zi5
+杯子	bei1 zi5
+盘子	pan2 zi5
+筷子	kuai4 zi5
+勺子	shao2 zi5
+瓶子	ping2 zi5
+箱子	xiang1 zi5
+盒子	he2 zi5
+房子	fang2 zi5
+屋子	wu1 zi5
+院子	yuan4 zi5
+村子	cun1 zi5
+孩子	hai2 zi5
+儿子	er2 zi5
+女孩子	nv3 hai2 zi5
+男孩子	nan2 hai2 zi5
+小孩子	xiao3 hai2 zi5
+妻子	qi1 zi5
+样子	yang4 zi5
+日子	ri4 zi5
+名字	ming2 zi5
+石头	shi2 tou5
+木头	mu4 tou5
+舌头	she2 tou5
+骨头	gu3 tou5
+念头	nian4 tou5
+馒头	man2 tou5
+外头	wai4 tou5
+里头	li3 tou5
+上头	shang4 tou5
+前头	qian2 tou5
+后头	hou4 tou5
+苦头	ku3 tou5
+甜头	tian2 tou5
+看头	kan4 tou5
+想头	xiang3 tou5
+锄头	chu2 tou5
+拳头	quan2 tou5
+指头	zhi3 tou5
+跟头	gen1 tou5
+码头	ma3 tou5
+罐头	guan4 tou5
+芋头	yu4 tou5
+丫头	ya1 tou5
+老头	lao3 tou2
+窝头	wo1 tou5
+日头	ri4 tou5
+晚上	wan3 shang5
+早上	zao3 shang5
+身上	shen1 shang5
+地上	di4 shang5
+天上	tian1 shang5
+桌上	zhuo1 shang5
+脸上	lian3 shang5
+路上	lu4 shang5
+手上	shou3 shang5
+头上	tou2 shang5
+床上	chuang2 shang5
+墙上	qiang2 shang5
+家里	jia1 li5
+心里	xin1 li5
+屋里	wu1 li5
+手里	shou3 li5
+这里	zhe4 li3
+那里	na4 li3
+哪里	na3 li3
+夜里	ye4 li5
+城里	cheng2 li5
+眼里	yan3 li5
+嘴里	zui3 li5
+这儿	zhe4 r5
+那儿	na4 r5
+哪儿	na3 r5
+上边	shang4 bian5
+下边	xia4 bian5
+里边	li3 bian5
+外边	wai4 bian5
+前边	qian2 bian5
+后边	hou4 bian5
+左边	zuo3 bian5
+右边	you4 bian5
+旁边	pang2 bian1
+这边	zhe4 bian5
+那边	na4 bian5
+东边	dong1 bian5
+西边	xi1 bian5
+南边	nan2 bian5
+北边	bei3 bian5
+上面	shang4 mian4
+下面	xia4 mian4
+里面	li3 mian4
+外面	wai4 mian4
+前面	qian2 mian4
+后面	hou4 mian4
+看见	kan4 jian4
+听见	ting1 jian4
+起来	qi3 lai5
+出来	chu1 lai5
+进来	jin4 lai5
+回来	hui2 lai5
+过来	guo4 lai5
+上来	shang4 lai5
+下来	xia4 lai5
+出去	chu1 qu5
+进去	jin4 qu5
+回去	hui2 qu5
+过去	guo4 qu4
+上去	shang4 qu5
+下去	xia4 qu5
+起去	qi3 qu5
+看来	kan4 lai2
+本来	ben3 lai2
+将来	jiang1 lai2
+原来	yuan2 lai2
+后来	hou4 lai2
+未来	wei4 lai2
+谢谢	xie4 xie5
+爸爸	ba4 ba5
+妈妈	ma1 ma5
+哥哥	ge1 ge5
+姐姐	jie3 jie5
+弟弟	di4 di5
+妹妹	mei4 mei5
+爷爷	ye2 ye5
+奶奶	nai3 nai5
+姥姥	lao3 lao5
+姥爷	lao3 ye5
+叔叔	shu1 shu5
+舅舅	jiu4 jiu5
+姑姑	gu1 gu5
+婶婶	shen3 shen5
+伯伯	bo2 bo5
+公公	gong1 gong5
+婆婆	po2 po5
+太太	tai4 tai5
+宝宝	bao3 bao5
+娃娃	wa2 wa5
+星星	xing1 xing5
+猩猩	xing1 xing5
+蝈蝈	guo1 guo5
+饽饽	bo1 bo5
+妞妞	niu1 niu5
+嫂子	sao3 zi5
+小姐	xiao3 jie5
+大爷	da4 ye5
+老爷	lao3 ye5
+少爷	shao4 ye5
+姑爷	gu1 ye5
+对不起	dui4 bu5 qi3
+看不起	kan4 bu5 qi3
+买不起	mai3 bu5 qi3
+来不及	lai2 bu5 ji2
+不知道	bu4 zhi1 dao5
+差不多	cha4 bu5 duo1
+好不好	hao3 bu5 hao3
+是不是	shi4 bu5 shi4
+对不对	dui4 bu5 dui4
+要不要	yao4 bu5 yao4
+去不去	qu4 bu5 qu4
+有没有	you3 mei5 you3
+可不可以	ke3 bu5 ke3 yi3
+行不行	xing2 bu5 xing2
+会不会	hui4 bu5 hui4
+能不能	neng2 bu5 neng2
+想不想	xiang3 bu5 xiang3
+看一看	kan4 yi5 kan4
+想一想	xiang3 yi5 xiang3
+试一试	shi4 yi5 shi4
+等一等	deng3 yi5 deng3
+听一听	ting1 yi5 ting1
+走一走	zou3 yi5 zou3
+说一说	shuo1 yi5 shuo1
+看看	kan4 kan5
+想想	xiang3 xiang5
+试试	shi4 shi5
+等等	deng3 deng3
+听听	ting1 ting5
+走走	zou3 zou5
+说说	shuo1 shuo5
+问问	wen4 wen5
+谈谈	tan2 tan5
+聊聊	liao2 liao5
+玩玩	wan2 wan5
+坐坐	zuo4 zuo5
+尝尝	chang2 chang5
+找找	zhao3 zhao5
+学学	xue2 xue5
+休息休息	xiu1 xi5 xiu1 xi5
+研究研究	yan2 jiu1 yan2 jiu1
+商量商量	shang1 liang5 shang1 liang5
+介绍介绍	jie4 shao4 jie4 shao4
+认识认识	ren4 shi5 ren4 shi5
+早晨	zao3 chen5
+晚上好	wan3 shang5 hao3
+早上好	zao3 shang5 hao3
+你好	ni3 hao3
+不客气	bu2 ke4 qi5
+没关系	mei2 guan1 xi5
+不好意思	bu4 hao3 yi4 si5
+有意思	you3 yi4 si5
+没意思	mei2 yi4 si5
+什么时候	shen2 me5 shi2 hou5
+那时候	na4 shi2 hou5
+这时候	zhe4 shi2 hou5
+有时候	you3 shi2 hou5
+小时候	xiao3 shi2 hou5
+到时候	dao4 shi2 hou5
+老实	lao3 shi5
+结实	jie1 shi5
+踏实	ta1 shi5
+扎实	zha1 shi5
+委屈	wei3 qu5
+疙瘩	ge1 da5
+石榴	shi2 liu5
+核桃	he2 tao5
+栗子	li4 zi5
+柿子	shi4 zi5
+橘子	ju2 zi5
+桃子	tao2 zi5
+李子	li3 zi5
+梨子	li2 zi5
+包子	bao1 zi5
+饺子	jiao3 zi5
+粽子	zong4 zi5
+面条	mian4 tiao2
+饼子	bing3 zi5
+麦子	mai4 zi5
+谷子	gu3 zi5
+稻子	dao4 zi5
+豆子	dou4 zi5
+叶子	ye4 zi5
+种子	zhong3 zi5
+果子	guo3 zi5
+鼻子	bi2 zi5
+脖子	bo2 zi5
+肚子	du4 zi5
+胡子	hu2 zi5
+个子	ge4 zi5
+身子	shen1 zi5
+嗓子	sang3 zi5
+辫子	bian4 zi5
+脑子	nao3 zi5
+腰子	yao1 zi5
+胆子	dan3 zi5
+本子	ben3 zi5
+句子	ju4 zi5
+法子	fa3 zi5
+点子	dian3 zi5
+例子	li4 zi5
+棍子	gun4 zi5
+绳子	sheng2 zi5
+钉子	ding1 zi5
+刀子	dao1 zi5
+锤子	chui2 zi5
+剪子	jian3 zi5
+梳子	shu1 zi5
+尺子	chi3 zi5
+柱子	zhu4 zi5
+轮子	lun2 zi5
+车子	che1 zi5
+桶子	tong3 zi5
+口子	kou3 zi5
+园子	yuan2 zi5
+池子	chi2 zi5
+铺子	pu4 zi5
+摊子	tan1 zi5
+馆子	guan3 zi5
+场子	chang3 zi5
+圈子	quan1 zi5
+单子	dan1 zi5
+票子	piao4 zi5
+珠子	zhu1 zi5
+叉子	cha1 zi5
+骗子	pian4 zi5
+傻子	sha3 zi5
+疯子	feng1 zi5
+瞎子	xia1 zi5
+聋子	long2 zi5
+瘸子	que2 zi5
+胖子	pang4 zi5
+瘦子	shou4 zi5
+小子	xiao3 zi5
+老子	lao3 zi5
+主子	zhu3 zi5
+主人	zhu3 ren2
+男人	nan2 ren2
+女人	nv3 ren2
+孔子	kong3 zi3
+孟子	meng4 zi3
+庄子	zhuang1 zi3
+荀子	xun2 zi3
+墨子	mo4 zi3
+韩非子	han2 fei1 zi3
+老子道德经	lao3 zi3 dao4 de2 jing1
+孙子兵法	sun1 zi3 bing1 fa3
+君子	jun1 zi3
+男子	nan2 zi3
+女子	nv3 zi3
+电子	dian4 zi3
+原子	yuan2 zi3
+离子	li2 zi3
+量子	liang4 zi3
+粒子	li4 zi3
+中子	zhong1 zi3
+质子	zhi4 zi3
+光子	guang1 zi3
+因子	yin1 zi3
+天子	tian1 zi3
+太子	tai4 zi3
+王子	wang2 zi3
+弟子	di4 zi3
+才子	cai2 zi3
+赤子	chi4 zi3
+游子	you2 zi3
+孝子	xiao4 zi3
+莲子	lian2 zi3
+瓜子	gua1 zi3
+鱼子	yu2 zi3
+卵子	luan3 zi3
+精子	jing1 zi3
+孢子	bao1 zi3
+棋子	qi2 zi3
+臣子	chen2 zi3
+学子	xue2 zi3
+士子	shi4 zi3
+世子	shi4 zi3
+嫡子	di2 zi3
+长子	zhang3 zi3
+庶子	shu4 zi3
+妃子	fei1 zi5
+公子	gong1 zi3
+夫子	fu1 zi3
+诸子	zhu1 zi3
+分子	fen1 zi3
+电子邮件	dian4 zi3 you2 jian4
+独生子	du2 sheng1 zi3
+独生子女	du2 sheng1 zi3 nv3
+子女	zi3 nv3
+子弟	zi3 di4
+子孙	zi3 sun1
+父子	fu4 zi3
+母子	mu3 zi3
+母女	mu3 nv3
+妻子儿女	qi1 zi3 er2 nv3
+赤子之心	chi4 zi3 zhi1 xin1
+一下子	yi2 xia4 zi5
+一辈子	yi2 bei4 zi5
+一阵子	yi2 zhen4 zi5
+半辈子	ban4 bei4 zi5
+这辈子	zhe4 bei4 zi5
+样子	yang4 zi5
+影子	ying3 zi5
+儿子	er2 zi5
+孙子	sun1 zi5
+侄子	zhi2 zi5
+女儿	nv3 er2
+
+# --- 儿 that is not erhua ---
+-女儿
+-婴儿
+-孤儿
+-幼儿
+-胎儿
+-健儿
+-男儿
+-宠儿
+-混血儿
+-新生儿
+-患儿
+-少儿
+-弃儿
+-儿
+-育儿
+-托儿
+-养儿
+-孩儿
+-侍儿
+-犬儿
+-病儿
+-畸形儿
+-早产儿
+-儿女
+-乳儿
+-妻儿
+-孙儿
+-侄儿
+-婴幼儿
+-低能儿
+-弄潮儿
+-幸运儿
+-私生儿
+-流浪儿
+-宁馨儿
+-小儿
+-爷们儿
+-哥们儿
+
+# --- erhua words ---
+一点儿	yi1 dian3 r5
+一会儿	yi1 hui4 r5
+一块儿	yi1 kuai4 r5
+一下儿	yi1 xia4 r5
+有点儿	you3 dian3 r5
+差点儿	cha4 dian3 r5
+玩儿	wan2 r5
+好玩儿	hao3 wan2 r5
+小孩儿	xiao3 hai2 r5
+男孩儿	nan2 hai2 r5
+女孩儿	nv3 hai2 r5
+这会儿	zhe4 hui4 r5
+那会儿	na4 hui4 r5
+哪会儿	na3 hui4 r5
+一会儿见	yi1 hui4 r5 jian4
+没事儿	mei2 shi4 r5
+干活儿	gan4 huo2 r5
+小猫儿	xiao3 mao1 r5
+花儿	hua1 r5
+鸟儿	niao3 r5
+门儿	men2 r5
+事儿	shi4 r5
+味儿	wei4 r5
+空儿	kong4 r5
+片儿	pian1 r5
+今儿	jin1 r5
+明儿	ming2 r5
+昨儿	zuo2 r5
+个儿	ge4 r5
+画儿	hua4 r5
+歌儿	ge1 r5
+冰棍儿	bing1 gun4 r5
+聊天儿	liao2 tian1 r5
+一块儿去	yi1 kuai4 r5 qu4
+大伙儿	da4 huo3 r5
+老头儿	lao3 tou2 r5
+小伙儿	xiao3 huo3 r5
+媳妇儿	xi2 fu4 r5
+馅儿	xian4 r5
+信儿	xin4 r5
+点儿	dian3 r5
+边儿	bian1 r5
+头儿	tou2 r5
+份儿	fen4 r5
+劲儿	jin4 r5
+样儿	yang4 r5
+法儿	fa3 r5
+主意儿	zhu3 yi4 r5
+
+# --- 个 neutral after demonstratives ---
+这个	zhe4 ge5
+那个	na4 ge5
+哪个	na3 ge5
+这个人	zhe4 ge5 ren2
+那个人	na4 ge5 ren2
+得很	de5 hen3
+得多	de5 duo1
+得好	de5 hao3
+得快	de5 kuai4
+得慢	de5 man4
+得不错	de5 bu2 cuo4
