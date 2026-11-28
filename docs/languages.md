@@ -1,7 +1,7 @@
 # Languages
 
-uccharan phonemises 57 language tags. English (US and British) and Hindi have hand-built front
-ends with their own lexicons, and Arabic, Hebrew, Korean and Mandarin have their own readers; the others run on two shared engines, one for Brahmic and
+uccharan phonemises 58 language tags. English (US and British) and Hindi have hand-built front
+ends with their own lexicons, and Arabic, Hebrew, Korean, Mandarin and Thai have their own readers; the others run on two shared engines, one for Brahmic and
 Perso-Arabic scripts and one for alphabets (Latin-script languages, Greek, and Russian in
 Cyrillic), each driven by a short language file of letters, rewrite rules, exceptions and number
 words (`crates/uccharan/lang/*.lang`; see [adding-a-language.md](adding-a-language.md)).
@@ -87,6 +87,7 @@ Runs on that machine differ by about ±10 %.
 | Tagalog (Filipino) | `tl` | none ✱ | Tatoeba, 2,000 sentences; FLORES-200, 1,012 sentences | — ✱ | — | — ✱ | none |
 | Hebrew, text as written (unpointed), rule layer | `he` | none ⌘ | Tatoeba, 2,000 sentences | 15.4 % ⌘ | — | 1.4× ⌘ | Piper `he_IL` (saspeech) |
 | Hebrew, with the optional `diac-he` pack | `he` | none ⌘ | Tatoeba, 2,000 sentences | 3.46 % ⌘ | — | | |
+| Thai | `th` | `th` ⊛ | Tatoeba, 2,000 sentences; FLORES-200, 1,012 sentences | 87.5 % ⊛ | 87.4 % | 2.3× ⊛ | none (MMS reads letters) |
 
 ✧ Mandarin: espeak-ng 1.52.0 (library API, `espeakng-loader` wheel); the system espeak-ng 1.51
 of the measuring machine reads most characters through its English voice and was not used. 91.1 %
@@ -129,6 +130,19 @@ learned it. The phonemiser was only run as a black box. Speed: throughput on one
 layer against espeak-ng 1.51's `he` voice, `tools/bench/compare.py`, shared 4-vCPU Linux machine
 ([`compare_he_linux.json`](../tools/bench/results/compare_he_linux.json)); with the pack,
 diacritisation takes about 24 ms per sentence on one core. See [Hebrew](#hebrew).
+⊛ Thai: espeak-ng's voice `th` (1.51, and 1.52.0, which reads it the same) reads Thai letter by
+letter: it says vowels written before their consonant out of order, does not give tones from the
+spelling, and runs words together (คุณชอบที่นี่ khˌu2na2chaʔˈaɜba2ths ns). No open voice was trained
+on its phonemes: bolo lists MMS-TTS's Thai model, which reads letters, and server voices that take
+text. So Thai is in `Lang::no_reference` and both modes give uccharan's reading; the agreement
+figures say how far that is from the reference, not how good either is: PER 87.5 % on the 2,000
+held-out Tatoeba sentences, 53.8 % on the 1,964 without digits or Latin letters once tone, stress
+and length notation are folded away (`ʰ` as h). Quality is measured on hand-written gold sets
+instead: improved-mode words 30 of 30 (dev) and 29 of 30 (test), against 0 for espeak-ng;
+normalise-only rows 19 of 19 dev and 19 of 19 held-out. Speed (`tools/bench/compare.py --langs th
+--rounds 15 --threads 1`, a shared 4-vCPU Linux machine busy with other builds, espeak-ng 1.51;
+[`compare_th.json`](../tools/bench/results/compare_th.json)): 13.9 µs per sentence at the median
+against 32.4 µs, throughput 2.2×; start-up with the pack is 6.8 ms against 6.0 ms.
 
 ‖ Greek and Vietnamese were measured against espeak-ng **1.51** (the system library of a shared
 4-vCPU Linux container), not 1.52.0 as the other rows, with letter rules alone (neither has a word
@@ -981,6 +995,51 @@ time or AM/PM (*14:00* alas dos ng hapon, *7:45 PM* alas siyete kuwarenta'y sing
 Dates written with digits are month/day/year, as in the Philippines (a first number above 12 is
 the day): *12/25/2024* ikadalawampu't lima ng Disyembre dalawang libo at dalawampu't apat. The
 colloquial a- dates (*a-singko ng Mayo*) are not used.
+
+**Thai** (`th`, also `tha`, `th-th`, `thai`) has its own front end (`crates/uccharan/src/th/`),
+written for uccharan from the Wikipedia pages "Thai language", "Thai script", "Help:IPA/Thai" and
+"Thai numerals" and Smyth, *Thai: An Essential Grammar* (2002); not from espeak-ng. Thai is
+written without spaces between words: with the `th` pack loaded (PyThaiNLP's word list with Thai
+National Corpus frequencies, CC0-1.0; 0.9 MB), a run of Thai letters is cut into words along the
+cheapest path through the dictionary, never inside a cluster of a consonant and its signs;
+without the pack every syllable is read as a word. Each word is cut into syllables along the
+reading with the fewest unwritten vowels (a written vowel costs least, an unwritten o between two
+consonants more, an unwritten a in an open syllable most, at the end of a word even more), and
+each syllable is read by the rules of Thai spelling:
+- consonant class (middle ก จ ด ต บ ป อ …, high ข ฉ ถ ผ ฝ ศ ษ ส ห …, low the rest), lent by ห
+  before a low sonorant (*หมา*, *ใหม่*) and by อ before ย (*อยู่*, *อยาก*), and by a consonant with
+  an unwritten a to a low sonorant after it (*ขนม* kʰa˨˩nˈom˩˩˦, *ตลาด*, *สวัสดี*);
+- tone from the class, the tone mark (่ ้ ๊ ๋), whether the syllable is live (a long vowel or a
+  sonorant at its end) or dead (a short vowel or a stop), and, for low consonants in dead
+  syllables, the vowel's length;
+- vowels written before, above, below and after the consonant, with their long and short forms
+  (เ-ีย, เ-ือ, -ัว, เ-า, ไ- ใ-, -ำ, เ-ิ-, -็-), the unwritten o (*คน*, *รถ*) and ɔːn for a final ร
+  (*นคร*), รร as a (*กรรม*);
+- final consonants by class (k t p m n ŋ j w), letters under ์ silent (*จันทร์*, *ศาสตร์*), ร after
+  a final stop silent at the end of a word with a written vowel (*บุตร*, *เพชร*);
+- true clusters (กร กล กว ขร ขล ขว คร คล คว ตร ปร ปล พร พล) and false ones (ทร as s, จร ซร ศร
+  สร without r: *ทราย*, *จริง*, *สร้าง*); ฤ as ri after ก ต ท ป ศ ส and rɯ elsewhere, ฦ; ๆ repeats
+  the word before it; ไทย's final ย is silent; ำ typed as ํ and า, and แ as two เ, are read as
+  written properly.
+Words the rules cannot read, mostly Pali and Sanskrit ones whose final consonant also starts the
+next syllable (*ราชการ* râat-cha-kaan, *มหาวิทยาลัย*), บริ- (*บริษัท*), irregular length (*น้ำ*)
+and the month names, are respelled in the pack (123 words). The output is IPA with vowel length,
+the tone as Chao letters at the end of each syllable (mid ˧, low ˨˩, falling ˥˩, high ˦˥, rising
+˩˩˦), a glottal stop after a short vowel written with ะ at the end of a word, and the stress on
+the last syllable of each word. Numbers (`th/norm.rs`): Thai or Arabic digits; number words with
+ยี่ for a two in the tens and เอ็ด for a one in the units after a higher digit (*21* ยี่สิบเอ็ด,
+*101* หนึ่งร้อยเอ็ด), หมื่น แสน ล้าน; decimals with จุด and the digits one by one; per cent with
+เปอร์เซ็นต์; ฿ and บาท amounts with สตางค์ (*฿12.50* สิบสองบาทห้าสิบสตางค์); $ € £ ¥ ₹; dates
+day/month/year with the month's name, the year read as written whether Buddhist (*2567*) or
+Gregorian (*2024*); clock times in the formal 24-hour reading (*14:30* สิบสี่นาฬิกาสามสิบนาที,
+*8.00 น.* แปดนาฬิกา), not the colloquial six-hour system (บ่ายสองโมงครึ่ง), which depends on the
+time of day and the register; telephone numbers digit by digit; ranges with ถึง; the
+abbreviations พ.ศ., ค.ศ., กม., กก., ดร., นพ., ผศ., รศ., จ., อ., ต., ถ., รพ., กทม., the abbreviated
+months, and ฯลฯ. A full stop after Thai letters before another word is an abbreviation's, not
+the end of a sentence (Thai does not end sentences with one). What it does not do: the reading of
+a word that the dictionary does not split well (names and loanwords are read by the rules
+syllable by syllable), compound words split into their parts (*สิบเอ็ด* as two words: the
+phonemes are right, each part is stressed), and the tones of unstressed syllables in rapid speech.
 
 **Vietnamese** (`vi`, also `vi-vn`, `vie`, `vietnamese`: the Northern, Hanoi standard; and
 `vi-vn-x-south`, also `vi-south`: the Southern, Saigon variety) runs on the Latin-script engine from

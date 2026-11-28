@@ -101,6 +101,7 @@ _SCRIPT = {
     "CYRILLIC": ("ru", "uk"),
     "CJK": ("ko", "cmn"),
     "HEBREW": ("he",),
+    "THAI": ("th",),
     "LATIN": ("en", "en-us", "en-gb", "es", "de", "nl", "fr", "it", "pt", "pt-br", "pl", "tr", "cs", "sv", "ca", "ro", "hu", "fi", "nb", "da", "fr-be", "fr-ch", "id", "ms", "sw", "vi", "vi-vn-x-south", "tl"),
 }
 _LANG_SCRIPT = {lang: script for script, langs in _SCRIPT.items() for lang in langs}

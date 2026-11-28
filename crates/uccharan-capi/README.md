@@ -1,9 +1,9 @@
 # uccharan-capi
 
 **Phonemiser, text normaliser, transliterator and pronunciation engine** for text-to-speech and
-speech recognition: 57 languages (English, Hindi, twenty-four more South Asian languages,
+speech recognition: 58 languages (English, Hindi, twenty-four more South Asian languages,
 twenty European ones, Persian, Arabic, Hebrew, Indonesian, Malay, Swahili,
-Vietnamese, Korean, Mandarin and Tagalog), in Rust, Python, JavaScript and C. Apache-2.0.
+Vietnamese, Korean, Mandarin, Tagalog and Thai), in Rust, Python, JavaScript and C. Apache-2.0.
 ([what it does](https://github.com/cB-Sigma/uccharan#readme) ·
 [measurements](https://github.com/cB-Sigma/uccharan/blob/main/docs/evaluation.md))
 

@@ -1,0 +1,44 @@
+# Thai: written by hand before the Thai normaliser was written; split fixed then.
+# Defaults: numbers as written Thai (no spaces inside a number), เอ็ด for a final 1
+# after tens, decimals with จุด, money in บาท and สตางค์, clock times in the formal
+# 24-hour reading (นาฬิกา, นาที), dates day/month/year (Buddhist or Gregorian year
+# read as written), ๆ written out.
+# split	class	input	expected	options
+dev	cardinal	5	ห้า	
+heldout	cardinal	11	สิบเอ็ด	
+dev	cardinal	21	ยี่สิบเอ็ด	
+heldout	cardinal	20	ยี่สิบ	
+dev	cardinal	101	หนึ่งร้อยเอ็ด || ร้อยเอ็ด || หนึ่งร้อยหนึ่ง	
+heldout	cardinal	345	สามร้อยสี่สิบห้า	
+dev	cardinal	1,000	หนึ่งพัน || พัน	
+heldout	cardinal	12,345	หนึ่งหมื่นสองพันสามร้อยสี่สิบห้า	
+dev	cardinal	1,000,000	หนึ่งล้าน	
+heldout	cardinal	250000	สองแสนห้าหมื่น	
+dev	cardinal	๒๕	ยี่สิบห้า	
+heldout	cardinal	๑๐๐	หนึ่งร้อย || ร้อย	
+dev	ordinal	ที่ 1	ที่ หนึ่ง || ที่หนึ่ง	
+heldout	ordinal	ครั้งที่ 2	ครั้งที่ สอง || ครั้งที่สอง	
+dev	decimal	3.14	สามจุดหนึ่งสี่	
+heldout	decimal	0.5	ศูนย์จุดห้า	
+dev	percent	50%	ห้าสิบเปอร์เซ็นต์ || ร้อยละห้าสิบ	
+heldout	percent	12.5%	สิบสองจุดห้าเปอร์เซ็นต์ || ร้อยละสิบสองจุดห้า	
+dev	money	฿100	หนึ่งร้อยบาท || ร้อยบาท	
+heldout	money	25 บาท	ยี่สิบห้าบาท || ยี่สิบห้า บาท	
+dev	money	฿12.50	สิบสองบาทห้าสิบสตางค์	
+heldout	money	1,500.25 บาท	หนึ่งพันห้าร้อยบาทยี่สิบห้าสตางค์	
+dev	money	$5	ห้าดอลลาร์	
+heldout	money	ราคา 1,250 บาท	ราคา หนึ่งพันสองร้อยห้าสิบบาท || ราคาหนึ่งพันสองร้อยห้าสิบบาท	
+dev	date	12/01/2567	วันที่สิบสอง มกราคม สองพันห้าร้อยหกสิบเจ็ด || สิบสอง มกราคม สองพันห้าร้อยหกสิบเจ็ด || วันที่สิบสองมกราคมสองพันห้าร้อยหกสิบเจ็ด	
+heldout	date	5 พฤษภาคม 2567	ห้า พฤษภาคม สองพันห้าร้อยหกสิบเจ็ด	
+dev	date	พ.ศ. 2567	พุทธศักราช สองพันห้าร้อยหกสิบเจ็ด || พุทธศักราชสองพันห้าร้อยหกสิบเจ็ด	
+heldout	date	ค.ศ. 2024	คริสต์ศักราช สองพันยี่สิบสี่ || คริสต์ศักราชสองพันยี่สิบสี่	
+dev	time	14:30	สิบสี่นาฬิกาสามสิบนาที	
+heldout	time	09:05	เก้านาฬิกาห้านาที	
+dev	time	8.00 น.	แปดนาฬิกา || แปดนาฬิกาตรง	
+heldout	time	20.45 น.	ยี่สิบนาฬิกาสี่สิบห้านาที	
+dev	plain	จริงๆ	จริงจริง	
+heldout	plain	เด็กๆ	เด็กเด็ก	
+dev	abbreviation	ฯลฯ	และอื่นอื่น || และอื่นๆ || และอื่น ๆ	
+heldout	abbreviation	ระยะทาง 5 กม.	ระยะทาง ห้ากิโลเมตร || ระยะทาง ห้า กิโลเมตร	
+dev	abbreviation	ดร. สมชาย	ดอกเตอร์ สมชาย || ดอกเตอร์สมชาย	
+heldout	phone	081-234-5678	ศูนย์แปดหนึ่ง สองสามสี่ ห้าหกเจ็ดแปด || ศูนย์แปดหนึ่งสองสามสี่ห้าหกเจ็ดแปด	

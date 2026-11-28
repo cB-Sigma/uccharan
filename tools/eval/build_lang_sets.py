@@ -61,13 +61,13 @@ FLORES = {"bn": "ben_Beng", "mr": "mar_Deva", "ne": "npi_Deva", "gu": "guj_Gujr"
           "pt": "por_Latn", "nl": "nld_Latn", "pl": "pol_Latn", "ru": "rus_Cyrl", "tr": "tur_Latn", "sa": "san_Deva",
           "mai": "mai_Deva", "bho": "bho_Deva", "mag": "mag_Deva", "el": "ell_Grek", "fa": "pes_Arab",
           "id": "ind_Latn", "ms": "zsm_Latn", "sw": "swh_Latn", "vi": "vie_Latn", "ko": "kor_Hang",
-          "tl": "tgl_Latn"}
+          "tl": "tgl_Latn", "th": "tha_Thai"}
 
 # Languages with enough Tatoeba sentences that also get a second held-out set
 # of news text with numbers and names, ``<lang>_flores.tsv``, from the
 # FLORES-200 ``devtest`` split (CC BY-SA 4.0; evaluation only, ids
 # ``flores-devtest-``), never used for tuning.
-FLORES_SECOND = {"fa", "ko", "tl"}
+FLORES_SECOND = {"fa", "ko", "tl", "th"}
 
 # IndicCorp v2 (AI4Bharat, CC0): uccharan tag -> file name, and a pattern
 # of Hindi function words that marks a line as Hindi rather than the language.
@@ -156,6 +156,8 @@ LANGS: dict[str, tuple[str, str, str]] = {
     "tl": ("tgl", "tl", r"[a-zñáéíóúàèìòùâêîôû]"),
     # Modern Hebrew: Tatoeba sentences as written, almost all without niqqud.
     "he": ("heb", "he", r"[א-ת]"),
+    # Thai: consonants, vowels, tone marks and signs of the Thai block.
+    "th": ("tha", "th", r"[ก-๛]"),
 }
 
 

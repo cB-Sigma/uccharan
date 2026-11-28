@@ -84,6 +84,7 @@ const GROUPS = [
     ["ms", "Malay · Bahasa Melayu", ["Harganya RM12.50 pada 31/08/2024, pukul 10.30 pagi."]],
     ["vi", "Vietnamese · Tiếng Việt", ["Xin chào, bạn có khỏe không? Tôi mua 2 cái bánh mì giá 25.000 đồng."]],
     ["vi-vn-x-south", "Vietnamese (Southern)", ["Xin chào, bạn có khỏe không? Tôi mua 2 cái bánh mì giá 25.000 đồng."]],
+    ["th", "Thai · ภาษาไทย", ["วันที่ 12/01/2567 เวลา 14:30 น. ราคา ฿1,250.50", "ขนมไทยอร่อยมากจริงๆ"]],
     ["tl", "Tagalog · Filipino", ["Bumili ako ng 3 mangga sa halagang ₱50 noong 12/25/2024, alas-3 ng hapon.", "Hindi ko alam kung bakit nag-aaral siya ng Ingles."]],
   ]],
   ["African", [

@@ -121,6 +121,11 @@
         size: 171085,
     },
     Pack {
+        name: "th",
+        sha256: "64c3dcb62d4223b4724f8ecff4cd8cb8c0ccefe21099034d8610ee16d38e5dc7",
+        size: 894982,
+    },
+    Pack {
         name: "tr",
         sha256: "c52bbb871db4aa0f9df2a4be2b59a109962a316b02a73d156b62165ac76ce35b",
         size: 230491,

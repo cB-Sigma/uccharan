@@ -1,0 +1,243 @@
+{
+ "language": "th",
+ "reference": "espeak-ng 1.51 voice th (library API)",
+ "set": "heldout",
+ "sentence_level": {
+  "sentences": 2000,
+  "reference_symbols": 96389,
+  "per": 0.8746018736577825,
+  "per_without_stress": 0.8552348376438286,
+  "exact_sentence": 0.0,
+  "exact_sentence_without_stress": 0.0,
+  "piper_shape_per": 0.8728283602178369,
+  "piper_shape_exact_sentence": 0.0,
+  "word_count_mismatch_sentences": 1997,
+  "errors_by_class": {
+   "consonant": {
+    "count": 33858,
+    "share": 0.40162748214751726,
+    "per_contribution": 0.3512641483986762
+   },
+   "other": {
+    "count": 29377,
+    "share": 0.34847334582809425,
+    "per_contribution": 0.30477544118104766
+   },
+   "stress": {
+    "count": 14305,
+    "share": 0.16968755189675216,
+    "per_contribution": 0.14840905082530165
+   },
+   "vowel": {
+    "count": 5324,
+    "share": 0.06315389907712747,
+    "per_contribution": 0.05523451846165019
+   },
+   "length": {
+    "count": 985,
+    "share": 0.011684183056155251,
+    "per_contribution": 0.010219008393073898
+   },
+   "word-boundary": {
+    "count": 453,
+    "share": 0.0053735379943536336,
+    "per_contribution": 0.004699706398032971
+   }
+  },
+  "top_confusions": [
+   {
+    "edit": "2→ ",
+    "count": 2303
+   },
+   {
+    "edit": "a→˩",
+    "count": 1756
+   },
+   {
+    "edit": "h→ʰ",
+    "count": 1545
+   },
+   {
+    "edit": "∅→ˈ",
+    "count": 1536
+   },
+   {
+    "edit": "2→∅",
+    "count": 1333
+   },
+   {
+    "edit": "2→ː",
+    "count": 1329
+   },
+   {
+    "edit": "a→˧",
+    "count": 1236
+   },
+   {
+    "edit": "∅→˩",
+    "count": 1232
+   },
+   {
+    "edit": "ˌ→ˈ",
+    "count": 1196
+   },
+   {
+    "edit": "h→ˈ",
+    "count": 1082
+   },
+   {
+    "edit": "ɜ→ ",
+    "count": 1073
+   },
+   {
+    "edit": "a→∅",
+    "count": 1037
+   },
+   {
+    "edit": "2→˩",
+    "count": 999
+   },
+   {
+    "edit": "a→ˈ",
+    "count": 966
+   },
+   {
+    "edit": "∅→ː",
+    "count": 951
+   },
+   {
+    "edit": "a→ ",
+    "count": 894
+   },
+   {
+    "edit": "a→˦",
+    "count": 802
+   },
+   {
+    "edit": "ˌ→∅",
+    "count": 750
+   },
+   {
+    "edit": "m→a",
+    "count": 739
+   },
+   {
+    "edit": "s→ː",
+    "count": 712
+   },
+   {
+    "edit": "s→˩",
+    "count": 692
+   },
+   {
+    "edit": "∅→ʰ",
+    "count": 682
+   },
+   {
+    "edit": "h→∅",
+    "count": 656
+   },
+   {
+    "edit": "s→ ",
+    "count": 627
+   },
+   {
+    "edit": "a→ː",
+    "count": 616
+   }
+  ],
+  "word_error_by_class": {
+   "lexicon": {
+    "words": 6,
+    "wrong": 6,
+    "rate": 1.0
+   }
+  },
+  "by_subset": {
+   "with-digits": {
+    "sentences": 35,
+    "per": 0.8908713692946059,
+    "exact_sentence": 0.0
+   },
+   "no-digits": {
+    "sentences": 1965,
+    "per": 0.8741846582747209,
+    "exact_sentence": 0.0
+   }
+  },
+  "examples_of_disagreement": [
+   {
+    "id": "7878694",
+    "text": "เขามีเงินจำนวนมาก",
+    "reference": "ˌe5kha2smsˌe2nɡi2nˌaɜcha2snˌa2wa2nˈa2maɜsk",
+    "uccharan": "kʰˈaw˩˩˦ mˈiː˧ ŋˈəːn˧ tɕam˧nˈuan˧ mˈaːk˥˩"
+   },
+   {
+    "id": "5021459",
+    "text": "ฝนจะตกไหมพรุ่งนี้",
+    "reference": "fˌa2naɜchˌaɜstaɜkˌai5ha2ma2phˈa2ɹu nɡˈa2ns",
+    "uccharan": "fˈon˩˩˦ tɕˈaʔ˨˩ tˈok˨˩ mˈaj˩˩˦ pʰruŋ˥˩nˈiː˦˥"
+   },
+   {
+    "id": "2978349",
+    "text": "นี่คือสุนัข",
+    "reference": "ns khˌu2eːʔˈa5su5nmkh",
+    "uccharan": "nˈiː˥˩ kʰˈɯː˧ su˨˩nˈak˦˥"
+   },
+   {
+    "id": "14121395",
+    "text": "ผมปวดหัว",
+    "reference": "phˌa2maɜpa2wˈaɜda2hmw",
+    "uccharan": "pʰˈom˩˩˦ puat˨˩hˈua˩˩˦"
+   },
+   {
+    "id": "12579199",
+    "text": "ฉันจะไปซื้อน้ำหน่อย",
+    "reference": "chmnˌaɜchasˌaiɜpa2sˈueː ʔˈa2n shˈa2n ʔˈa2j",
+    "uccharan": "tɕʰˈan˩˩˦ tɕˈaʔ˨˩ pˈaj˧ sˈɯː˦˥ nˈaːm˦˥ nˈɔːj˨˩"
+   },
+   {
+    "id": "12561957",
+    "text": "เขาตั้งใจเรียนมากจึงสอบผ่าน",
+    "reference": "ˈe5khaɜstm nɡˌaiɜche2rsjˌa2na2mˌaɜskaɜchˌue2nɡˌa5saʔˈaɜba5ph sn",
+    "uccharan": "kʰˈaw˩˩˦ taŋ˥˩tɕˈaj˧ rˈian˧ mˈaːk˥˩ tɕˈɯŋ˧ sˈɔːp˨˩ pʰˈaːn˨˩"
+   },
+   {
+    "id": "11471537",
+    "text": "ฉันต้องกิน",
+    "reference": "chmnˈaɜt ʔa2nɡˈaɜki2n",
+    "uccharan": "tɕʰˈan˩˩˦ tˈɔːŋ˥˩ kˈin˧"
+   },
+   {
+    "id": "10162012",
+    "text": "คุณรู้ชื่อเขาใช่ไหม",
+    "reference": "khu2nˈa2ɹuː chˈu2eː ʔe5khˈasai2ch ˈai5ha2m",
+    "uccharan": "kʰˈun˧ rˈuː˦˥ tɕʰˈɯː˥˩ kʰˈaw˩˩˦ tɕʰˈaj˥˩ mˈaj˩˩˦"
+   },
+   {
+    "id": "8692142",
+    "text": "เขาภาษาอังกฤษให้พวกเรา",
+    "reference": "ˌe5kha2sphˌa5ssa2sʔmnɡˌaɜkaɹˈa5sai5h phˌa2waɜkˈe2ɹas",
+    "uccharan": "kʰˈaw˩˩˦ pʰaː˧sˈaː˩˩˦ ʔaŋ˧krˈit˨˩ hˈaj˥˩ pʰuak˥˩rˈaw˧"
+   },
+   {
+    "id": "8669391",
+    "text": "ฉันไม่ค่อยเก่งภาษาฝรั่งเศส",
+    "reference": "chmnˈai2m kh ʔˈa2jeɜk nɡˌa2pha5ssˈa5sfa2rm nɡˈe5sa5s",
+    "uccharan": "tɕʰˈan˩˩˦ maj˥˩kʰˈɔːj˥˩ kˈeːŋ˨˩ pʰaː˧sˈaː˩˩˦ fa˨˩raŋ˨˩sˈeːt˨˩"
+   },
+   {
+    "id": "10649338",
+    "text": "นี่คือถนนที่ผมบอกคุณ",
+    "reference": "ns khˌu2eːʔˌa5tha2nˈa2na2ths phˌa2maɜbˌaʔaɜkˈa2khu2n",
+    "uccharan": "nˈiː˥˩ kʰˈɯː˧ tʰa˨˩nˈon˩˩˦ tʰˈiː˥˩ pʰˈom˩˩˦ bˈɔːk˨˩ kʰˈun˧"
+   },
+   {
+    "id": "8850957",
+    "text": "คุณชอบเธอไหม?",
+    "reference": "khˌu2na2chˌaʔaɜbˌe2thaʔˈai5ha2m",
+    "uccharan": "kʰˈun˧ tɕʰˈɔːp˥˩ tʰˈəː˧ mˈaj˩˩˦"
+   }
+  ]
+ }
+}

@@ -24,6 +24,7 @@ mod g2p;
 mod hi;
 mod lts;
 mod stress;
+mod th;
 mod wikipron;
 mod words;
 mod xlit;
@@ -509,6 +510,11 @@ fn main() {
             if only.as_deref().is_none_or(|o| o == "cmn") {
                 let root = &root;
                 jobs.push(("cmn.ucd", Some("cmn"), Box::new(move || zh::build(root))));
+            }
+            // Thai: segmentation dictionary and respellings.
+            if only.as_deref().is_none_or(|o| o == "th") {
+                let root = &root;
+                jobs.push(("th.ucd", Some("th"), Box::new(move || th::build(root))));
             }
             // `check` remembers, under target/, the inputs a word table was
             // last found up to date with (LEXGEN_NO_CACHE=1 checks afresh).

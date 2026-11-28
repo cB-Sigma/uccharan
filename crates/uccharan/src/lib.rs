@@ -58,6 +58,7 @@ pub mod rules;
 pub mod sat;
 pub mod soundalike;
 pub mod text;
+pub mod th;
 pub mod tl;
 pub mod translit;
 pub mod wiki;
@@ -241,6 +242,10 @@ languages! {
     Tl "tl" ["tgl", "fil", "tl-ph", "fil-ph", "tagalog", "filipino"] Latin, Some(include_str!("../lang/tl.lang"));
     /// Modern Hebrew, with or without its vowel points (see [`he`]).
     He "he" ["heb", "iw", "he-il", "hebrew"] Brahmic(0x0590), None;
+    /// Thai, read by its own front end; its segmentation dictionary is the
+    /// `th` pack. espeak-ng's voice `th` reads Thai letter by letter (see
+    /// [`Lang::no_reference`]).
+    Th "th" ["tha", "th-th", "thai"] Brahmic(0x0e00), None;
 }
 
 impl Lang {
@@ -277,8 +282,11 @@ impl Lang {
     /// espeak-ng has no Kashmiri voice, and no voice of its script writes
     /// the Kashmiri vowels. Tagalog: espeak-ng has no Tagalog voice, and no
     /// open voice reads espeak-ng's phonemes of a related language for it.
+    /// Thai: espeak-ng's voice reads Thai letter by letter (vowels written
+    /// before their consonant out of order, no tones from the spelling) and
+    /// no open voice was trained on its phonemes.
     pub fn no_reference(self) -> bool {
-        matches!(self, Lang::Sat | Lang::Mni | Lang::Ks | Lang::Tl)
+        matches!(self, Lang::Sat | Lang::Mni | Lang::Ks | Lang::Tl | Lang::Th)
     }
 
     /// Languages typed in Latin letters with the habits of romanised Hindi:
@@ -950,6 +958,15 @@ impl Phonemizer {
             }
             None => text,
         };
+        // Thai: ำ typed as ํ and า, แ as เเ.
+        let owned_thai;
+        let text = match (opt.lang == Lang::Th).then(|| th::prepare(text)).flatten() {
+            Some(t) => {
+                owned_thai = t;
+                owned_thai.as_str()
+            }
+            None => text,
+        };
         // Korean: Chinese characters read in Hangul (improved mode).
         let owned_korean;
         let text = match (opt.lang == Lang::Ko)
@@ -1021,6 +1038,22 @@ impl Phonemizer {
             } else {
                 Vec::new()
             };
+            // Thai: the chunks with the full stops that end them.
+            let th_owned: Vec<String> = if opt.lang == Lang::Th {
+                chunks
+                    .iter()
+                    .map(|c| {
+                        if c.dot {
+                            format!("{}.", c.text)
+                        } else {
+                            c.text.clone()
+                        }
+                    })
+                    .collect()
+            } else {
+                Vec::new()
+            };
+            let th_texts: Vec<&str> = th_owned.iter().map(String::as_str).collect();
             // Tagalog: numbers, money, clock times and dates (tl.rs).
             let tl_texts: Vec<&str> = if opt.lang == Lang::Tl {
                 chunks.iter().map(|c| c.text.as_str()).collect()
@@ -1123,6 +1156,14 @@ impl Phonemizer {
                             continue;
                         }
                     }
+                }
+                // Thai: numbers, money, dates, times and abbreviations as
+                // Thai words; Thai runs and runs of other scripts apart.
+                if opt.lang == Lang::Th {
+                    let (its, used) = th::expand(&th_texts, ci, opt.normalize);
+                    items.extend(its);
+                    skip = used.saturating_sub(1);
+                    continue;
                 }
                 if opt.lang == Lang::Tl && opt.normalize != Normalize::Off {
                     if let Some(r) = tl::read(&tl_texts, ci) {
@@ -1487,6 +1528,10 @@ impl Phonemizer {
                     out.extend(l.latin().unwrap().span(span, last, compat, l, t));
                 }
                 Lang::Ko => out.extend(ko::span(span, i == 0, compat)),
+                Lang::Th => {
+                    self.want(Lang::Th, false);
+                    out.extend(th::span(span, self.data[Lang::Th.index()].get()));
+                }
                 Lang::Fa if !compat => {
                     self.want(Lang::Fa, false);
                     let g = Lang::Fa.indic().expect("fa.lang");

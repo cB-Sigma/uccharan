@@ -313,6 +313,14 @@ Number spans carry `value` (the digits read).
   month/day/year (*12/25/2024* ikadalawampu't lima ng Disyembre …; *14 Hulyo* ikalabing-apat ng
   Hulyo); ranges (*5-10* lima hanggang sampu); a few fractions (*1/2* kalahati); telephone numbers
   digit by digit; *Gng.*, *Bb.*, *Dr.*, *atbp.*, *Blg.*, *n.u.*, *n.h.*, *n.g.*
+- **Thai** (`th`; `crates/uccharan/src/th/norm.rs`): Thai or Arabic digits as Thai number words
+  without spaces (*21* ยี่สิบเอ็ด, *101* หนึ่งร้อยเอ็ด, *12,345* หนึ่งหมื่นสองพันสามร้อยสี่สิบห้า);
+  decimals with จุด (*3.14* สามจุดหนึ่งสี่); per cent (*50%* ห้าสิบเปอร์เซ็นต์); money with ฿ or
+  บาท and สตางค์ (*฿12.50* สิบสองบาทห้าสิบสตางค์, *25 บาท*), $ € £ ¥ ₹; dates day/month/year
+  (*12/01/2567* วันที่สิบสอง มกราคม สองพันห้าร้อยหกสิบเจ็ด; Buddhist or Gregorian years read as
+  written); clock times in the formal 24-hour reading (*14:30* สิบสี่นาฬิกาสามสิบนาที, *8.00 น.*
+  แปดนาฬิกา); telephone numbers digit by digit; ranges with ถึง; พ.ศ., ค.ศ., กม., ดร., ฯลฯ and
+  other abbreviations; ๆ written out as the word before it (*จริงๆ* จริงจริง, with the `th` pack).
 
 ## Accuracy
 

@@ -230,3 +230,11 @@ test("Tagalog: stress list, glottal stop, linker, Spanish-derived money and time
   assert.equal((await uccharan.normalize("3:30", { lang: "tl" })).text, "alas tres y medya");
 });
 
+test("Thai: segmentation from the th pack, tone rules, numbers in Thai words", async () => {
+  assert.ok(uccharan.LANGUAGES.includes("th"));
+  assert.equal(await uccharan.phonemize("ขนม", { lang: "th" }), "kʰa˨˩nˈom˩˩˦");
+  assert.equal(await uccharan.phonemize("ภาษาไทย", { lang: "thai", improved: true }), "pʰaː˧sˈaː˩˩˦ tʰˈaj˧");
+  assert.equal((await uccharan.normalize("฿12.50", { lang: "th" })).text, "สิบสองบาทห้าสิบสตางค์");
+  assert.equal((await uccharan.normalize("14:30", { lang: "th" })).text, "สิบสี่นาฬิกาสามสิบนาที");
+});
+

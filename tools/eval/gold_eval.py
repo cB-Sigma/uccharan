@@ -65,6 +65,7 @@ IMPROVED = [
     ("sw", "Swahili"),
     ("vi", "Vietnamese"),
     ("tl", "Tagalog"),
+    ("th", "Thai"),
 ]
 SYSTEMS = ["reference", "uccharan-compatible", "uccharan-default", "uccharan-improved", "uccharan-improved+wikipron"]
 PACKS = ROOT / "data" / "packs"
@@ -155,7 +156,7 @@ def skeleton(word: str) -> tuple[str, str]:
 
 
 IPA_DROP = "ˌ-‿\u0361\u032f\u0329"
-LONG_VOWELS = {"de"}
+LONG_VOWELS = {"de", "th"}
 
 
 def ipa_form(s: str, lang: str) -> tuple[str, int]:

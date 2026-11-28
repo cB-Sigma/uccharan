@@ -204,3 +204,13 @@ def test_tagalog():
     assert uccharan.normalize("May 3 aso.", "tl").text == "May tatlong aso."
     assert uccharan.normalize("₱50", "tl").text == "singkuwenta pesos"
     assert uccharan.normalize("3:30", "tl").text == "alas tres y medya"
+
+
+def test_thai():
+    # Segmentation, the tone rules, numbers in Thai words.
+    assert "th" in uccharan.LANGUAGES
+    assert uccharan.phonemize("ขนม", lang="th") == "kʰa˨˩nˈom˩˩˦"
+    assert uccharan.phonemize("ภาษาไทย", lang="thai", improved=True) == "pʰaː˧sˈaː˩˩˦ tʰˈaj˧"
+    assert uccharan.normalize("฿12.50", "th").text == "สิบสองบาทห้าสิบสตางค์"
+    assert uccharan.normalize("14:30", "th").text == "สิบสี่นาฬิกาสามสิบนาที"
+

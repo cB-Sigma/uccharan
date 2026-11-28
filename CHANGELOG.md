@@ -7,6 +7,28 @@ All notable changes are listed here. The format follows
 
 ### Added
 
+- **Thai** (`th`, also `tha`, `th-th`, `thai`). Its own front end, `crates/uccharan/src/th/`, and
+  a new pack, `th` (0.9 MB, fetched on first use or compiled in with `bundle`): the segmentation
+  dictionary from PyThaiNLP's word list with Thai National Corpus frequencies (both CC0-1.0),
+  read along the cheapest path, and respellings written for uccharan of 123 words the spelling
+  rules cannot read (Pali and Sanskrit linking syllables, บริ-, irregular length). Without the
+  pack, every syllable is read as a word. Each word is cut into syllables along the reading with
+  the fewest unwritten vowels and read by the tone rules of Thai spelling: consonant class (with
+  ห and อ leading, and the class an unwritten a lends to the next low sonorant), tone mark, live
+  or dead syllable and vowel length; final consonant classes, silent letters under ์, true and
+  false clusters (ทร as s, จร สร ศร without r), the unwritten o and a, ɔːn for a final ร, ฤ ฦ,
+  ๆ. IPA with vowel length, Chao tone letters and the stress on the last syllable of each word,
+  written for uccharan from descriptions of Thai, not from espeak-ng. espeak-ng's voice `th`
+  reads Thai letter by letter (PER 87.5 % on 2,000 held-out Tatoeba sentences, 53.8 % with tone
+  and stress notation folded away) and no open voice was trained on its phonemes, so both modes
+  give this reading (`Lang::no_reference`). Hand-written gold sets: improved-mode words 30/30
+  (dev), 29/30 (test); normalise-only rows 19/19 (dev) and 19/19 (held-out). 2.3× espeak-ng's
+  speed at the median. Numbers in improved and normalise-only mode: Thai or Arabic digits, number
+  words with ยี่ and เอ็ด, decimals with จุด, per cent, ฿ and บาท amounts with สตางค์, dates
+  day/month/year (Buddhist or Gregorian years read as written), the formal 24-hour clock (นาฬิกา,
+  นาที; not the colloquial six-hour one), telephone numbers, ranges, abbreviations (พ.ศ., ค.ศ.,
+  กม., ดร., …), ๆ written out. Python, WebAssembly, C and the demo take the new tag; evaluation
+  sets `tools/eval/data/th_*.tsv`; `tools/th_lexicon.py` and `lexgen` build the pack.
 - **Mandarin Chinese** (`cmn`, also `zh`, `zh-cn`, `zh-hans`, `zh-sg`, `zh-tw`, `zh-hant`, `zho`,
   `chi`; simplified and traditional characters, traditional read with mainland readings; espeak-ng
   voice `cmn`, which the Piper `zh_CN` voices read). Its own front end, `crates/uccharan/src/zh/`,

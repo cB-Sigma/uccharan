@@ -840,6 +840,41 @@ Speed (`tools/bench/compare.py --langs tl --rounds 15 --threads 1`, uccharan alo
 4-vCPU Linux machine busy with other builds): 12.3 µs per sentence at the median, 0.39 million
 words per second on one thread.
 
+### Thai (espeak-ng as a yardstick only; improved mode)
+
+Sentences: Tatoeba (`tha`; 1,000 dev, 2,000 held-out) and FLORES-200 `devtest` (`tha_Thai`, 1,012)
+as a check that every sentence reads. Reference: espeak-ng **1.51**, voice `th` (1.52.0 reads the
+same), run as a black box. It reads Thai letter by letter (see [languages.md](languages.md)), so
+Thai is read the same in both modes and the agreement figures only say how far the two readings
+are apart:
+
+| set | PER | without stress | folded (segments only, sentences without digits or Latin) |
+|---|---|---|---|
+| dev (1,000) | 87.6 % | 85.9 % | 54.0 % (982) |
+| held-out (2,000) | 87.5 % | 85.5 % | 53.8 % (1,964) |
+
+Gold sets written by hand before the rules were run on them (`tools/eval/gold/improved/
+th_{dev,test}.tsv`, 30 words each, covering the tone rules, unwritten vowels, final classes,
+silent letters, clusters, ฤ and the leading consonants; `tools/eval/gold/norm/th.tsv`, 38 rows):
+
+| gold set | espeak-ng `th` | uccharan (both modes) |
+|---|---|---|
+| words, dev (30) | 0 % | 100 % |
+| words, test (30) | 0 % | **96.7 %** (29) |
+| normalise-only rows, dev (19) | | 100 % |
+| normalise-only rows, held-out (19) | | **100 %** |
+
+The test miss is *สิบเอ็ด*, which the dictionary splits into two words (สิบ เอ็ด): the phonemes
+and tones are right, but each part takes a stress. The test words were scored after the rules
+were written; one rule was changed after that (a final ร after an unwritten o, *นคร*, is not
+silent), and the test set was scored again with the same result. The number rows were written
+by the same hand that later wrote the number reader, after its conventions were chosen (formal
+24-hour clock, บาท and สตางค์), so their 100 % says that the conventions are carried out.
+
+Speed (`tools/bench/compare.py --langs th --rounds 15 --threads 1`, a shared 4-vCPU Linux machine
+busy with other builds, espeak-ng 1.51): 13.9 µs per sentence at the median against 32.4 µs,
+**2.3×**; throughput 2.2×; start-up with the 0.9 MB pack 6.8 ms against 6.0 ms.
+
 ### Bhojpuri and Maithili (improved mode against the Hindi-voice fallback)
 
 ```sh
@@ -1538,7 +1573,7 @@ on the opt-level "s" build, about 80 KB less.
 | Lexicon path > 100 k words/s | 0.58 M words/s through ctypes | yes |
 | WebAssembly within 2–3× of native | 14.6 µs vs 11.8 µs p50 for en-US (1.2×) | yes |
 | Per-language data < 5 MB | en 0.73 MB (+ 1.9 MB for Kokoro English), hi 3 KB | yes |
-| WebAssembly core < 3 MB (2.5 MB until 53 languages, 2 MB until 44) | 2.25 MiB with 57 languages (2,363,760 bytes, built with opt-level "s" since the `wasm-release` profile; 2.73 MiB, 2,863,738 bytes, at opt-level 3 with Hebrew's reader added, 61 KB; its word list is a pack; 2.67 MiB with 56, 2,802,173 bytes, Tagalog added; 2.64 MiB with 55 (2,767,398 bytes, Mandarin's reader added; its tables are the `cmn` pack); 2.58 MiB with 54 (2,700,848 bytes, Korean added with its hanja table), 2.45 MiB with 53, 2.42 MiB with 52, 2.33 MiB with 49, 439 KiB with two; the French and Vietnamese accents keep one copy of their base language file) | yes |
+| WebAssembly core < 3 MB (2.5 MB until 53 languages, 2 MB until 44) | 2.30 MiB with 58 languages (2,406,925 bytes, Thai's reader and number reader added, 43 KB; its dictionary is the `th` pack; 2.25 MiB with 57, 2,363,760 bytes, built with opt-level "s" since the `wasm-release` profile; 2.73 MiB, 2,863,738 bytes, at opt-level 3 with Hebrew's reader added, 61 KB; its word list is a pack; 2.67 MiB with 56, 2,802,173 bytes, Tagalog added; 2.64 MiB with 55 (2,767,398 bytes, Mandarin's reader added; its tables are the `cmn` pack); 2.58 MiB with 54 (2,700,848 bytes, Korean added with its hanja table), 2.45 MiB with 53, 2.42 MiB with 52, 2.33 MiB with 49, 439 KiB with two; the French and Vietnamese accents keep one copy of their base language file) | yes |
 | en-US sentence PER ≤ 5 % vs reference | 1.16 % | yes |
 | Hindi PER ≤ 5 % vs reference | 0.09 % | yes |
 | End-to-end WER within +0.5 (en) / +1.0 (hi) on two Piper voices per language | en-US: amy-low +0.02 (0.2.0; earlier 0.2.0 builds +0.21 and +0.30), lessac −0.09 (0.1.0); en-GB: one voice, +0.11 (interval up to +0.77); hi: one voice, −0.12 | en-US yes; en-GB and Hindi on one voice only |

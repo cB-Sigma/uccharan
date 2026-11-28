@@ -143,6 +143,7 @@ _BLOCKS = {
     "sat": (0x1C50, 0x1C7F),
     "mni": (0xABC0, 0xABFF),
     "cmn": (0x4E00, 0x9FFF),
+    "th": (0x0E00, 0x0E7F),
 }
 
 _TWENTY_FIVE = {
@@ -175,6 +176,7 @@ _TWENTY_FIVE = {
     "ar": "خمسة وعشرون",
     "cmn": "二十五",
     "he": "עשרים וחמש",
+    "th": "ยี่สิบห้า",
 }
 
 

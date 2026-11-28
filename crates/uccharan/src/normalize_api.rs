@@ -713,6 +713,42 @@ impl Cx<'_> {
                 );
             }
         }
+        // Thai: numbers, money, dates, times and abbreviations as Thai words
+        // (th::norm), ๆ written out.
+        if self.lang == Lang::Th {
+            let owned: Vec<String> = v
+                .iter()
+                .map(|x| {
+                    if x.1.dot {
+                        format!("{}.", x.1.text)
+                    } else {
+                        x.1.text.clone()
+                    }
+                })
+                .collect();
+            let texts: Vec<&str> = owned.iter().map(String::as_str).collect();
+            if crate::th::norm::wants(texts[i]) {
+                let (out, used) = crate::th::norm::read(&texts, i);
+                self.ph.want(Lang::Th, false);
+                let tables = self
+                    .ph
+                    .data(Lang::Th)
+                    .and_then(crate::th::dict::Tables::new);
+                let out = crate::th::write_repeats(&out, tables.as_ref());
+                let used = used.clamp(1, v.len() - i);
+                let kind = if t.chars().any(|c| c.is_numeric()) {
+                    SpanKind::Number
+                } else {
+                    SpanKind::Abbreviation
+                };
+                // The full stop of an abbreviation (ดร., น.) is read with it.
+                let mut end = end_of(i + used - 1);
+                if v[i + used - 1].1.dot && full[end..].starts_with('.') {
+                    end += 1;
+                }
+                return (used, self.piece(src.start..end, out, kind, Lang::Th, None));
+            }
+        }
         // Tagalog: numbers, money, clock times and dates (tl.rs).
         if dl == Lang::Tl {
             let texts: Vec<&str> = v.iter().map(|x| x.1.text.as_str()).collect();

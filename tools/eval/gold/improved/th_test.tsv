@@ -1,0 +1,50 @@
+# Thai (Standard Thai of Bangkok): improved-mode gold set, test split.
+# Written by hand before any work on the language was measured on it; the
+# dev/test split was fixed when the file was written. Test rows are scored
+# once per change of the language and never used to adjust rules.
+# Sources (standard descriptions; no phonemizer):
+#   Wikipedia, "Thai language" (phonology, tones), "Thai script" and "Help:IPA/Thai";
+#   Royal Institute of Thailand, the tone rules of Thai orthography (consonant
+#   class, tone mark, live and dead syllables, vowel length) as taught in Thai
+#   schools; Smyth (2002), Thai: An Essential Grammar, ch. 1-2.
+# Notation: IPA as in Help:IPA/Thai; long vowels with ː; the diphthongs ia ɯa
+# ua; ai ao as aj aw; tones as Chao letters at the end of each syllable: mid ˧,
+# low ˨˩, falling ˥˩, high ˦˥, rising ˩˩˦; final stops plain (k t p); a short
+# vowel written with ะ at the end of a word ends in ʔ; the unwritten short a of
+# an open syllable inside a word has none; อ before a vowel is ʔ; primary
+# stress on the last syllable of the word.
+# check=ipa: segments must equal one expected form after notational
+# normalisation (stress marks, tie bars, non-syllabic and syllabic marks
+# removed; vowel length kept); the primary stress must fall on the same
+# vowel. Alternatives are separated by |.
+# id	word	expected
+th-t01	สอง	sˈɔːŋ˩˩˦
+th-t02	ห้า	hˈaː˥˩
+th-t03	เจ็ด	tɕˈet˨˩
+th-t04	แปด	pˈɛːt˨˩
+th-t05	เก้า	kˈaw˥˩
+th-t06	ยี่สิบ	jiː˥˩sˈip˨˩
+th-t07	หนึ่ง	nˈɯŋ˨˩
+th-t08	สิบเอ็ด	sip˨˩ʔˈet˨˩
+th-t09	ร้อย	rˈɔːj˦˥
+th-t10	ล้าน	lˈaːn˦˥
+th-t11	คน	kʰˈon˧
+th-t12	บ้าน	bˈaːn˥˩
+th-t13	ชอบ	tɕʰˈɔːp˥˩
+th-t14	เมือง	mˈɯaŋ˧
+th-t15	ถนน	tʰa˨˩nˈon˩˩˦
+th-t16	สบาย	sa˨˩bˈaːj˧
+th-t17	ประเทศ	pra˨˩tʰˈeːt˥˩
+th-t18	นักเรียน	nak˦˥rˈian˧
+th-t19	โรงเรียน	roːŋ˧rˈian˧
+th-t20	ห้อง	hˈɔːŋ˥˩
+th-t21	เหลือ	lˈɯa˩˩˦
+th-t22	อยาก	jˈaːk˨˩
+th-t23	ใคร	kʰrˈaj˧
+th-t24	ศาสตร์	sˈaːt˨˩
+th-t25	ตัว	tˈua˧
+th-t26	ด้วย	dˈuaj˥˩
+th-t27	พระ	pʰrˈaʔ˦˥
+th-t28	เรือ	rˈɯa˧
+th-t29	จะ	tɕˈaʔ˨˩
+th-t30	ฉัน	tɕʰˈan˩˩˦

@@ -123,6 +123,11 @@ pub fn script_of(c: char) -> Script {
         | '\u{0750}'..='\u{077f}'
         | '\u{fb50}'..='\u{fdff}'
         | '\u{fe70}'..='\u{feff}' => Script::Brahmic(0x0600),
+        // Thai: digits, the signs ๏ ๚ ๛ (punctuation), and the letters,
+        // vowel signs, tone marks, ๆ and ฯ.
+        '\u{0e50}'..='\u{0e59}' => Script::Digit,
+        '\u{0e4f}' | '\u{0e5a}' | '\u{0e5b}' => Script::Other,
+        '\u{0e01}'..='\u{0e4e}' => Script::Brahmic(0x0e00),
         // Hangul (Korean): syllables, conjoining and compatibility jamo, as
         // one "block".
         '\u{ac00}'..='\u{d7a3}'
@@ -150,6 +155,10 @@ pub fn indic_digit(c: char) -> Option<u8> {
     }
     if (0x06f0..=0x06f9).contains(&u) {
         return Some((u - 0x06f0) as u8);
+    }
+    // Thai digits.
+    if (0x0e50..=0x0e59).contains(&u) {
+        return Some((u - 0x0e50) as u8);
     }
     if !(0x0900..0x0e00).contains(&u) {
         return None;
@@ -269,6 +278,15 @@ fn is_abbreviation(word: &str, next_starts_lower: bool) -> bool {
     }
     // Dotted letters: U.S.A
     if word.contains('.') && word.split('.').all(|p| p.chars().count() == 1) {
+        return true;
+    }
+    // Thai does not end sentences with a full stop: a dot after Thai
+    // letters, before another word, belongs to an abbreviation (ดร., น.).
+    if word
+        .chars()
+        .last()
+        .is_some_and(|c| ('\u{0e01}'..='\u{0e4e}').contains(&c))
+    {
         return true;
     }
     next_starts_lower
