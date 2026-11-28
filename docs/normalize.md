@@ -268,6 +268,10 @@ Number spans carry `value` (the digits read).
   times, decimals with čiarka, `€ $ £ ¥ ¢` agreeing with the amount (jedno euro, tri eurá, päť eur),
   `%` as percent, abbreviations (`napr.`, `t. j.`, `atď.`, `tzv.`, …). Gold set:
   `tools/eval/gold/norm/sk.tsv`.
+- **Slovenian** (sl): CLDR's Slovenian rules with masculine cardinals (enaindvajset, dva tisoč),
+  ordinals with a full stop (`5. maja` peti maja), dates, clock times, decimals with vejica, `€ $
+  £` with the dual (en evro, dva evra, trije evri, pet evrov, sto dva evra), `%` as odstotkov,
+  abbreviations (`npr.`, `tj.`, `itd.`, `ipd.`, `oz.`, …). Gold set: `tools/eval/gold/norm/sl.tsv`.
 - **Other Indian languages** (bn, mr, ne, gu, pa, or, te, kn, ta, ml, as, kok, si, sd, ur): numbers in
   any of the Indic digit blocks or ASCII, with the language's number words, `%` and `₹`. Dates,
   times and phone numbers are read part by part. For bn, gu, kn, ml, mr, ne, or, pa, ta, te and ur the number words are the standard written

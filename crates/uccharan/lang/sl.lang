@@ -1,0 +1,621 @@
+# Slovenian. espeak-ng voice "sl", as the Piper sl_SI voice (artur) uses.
+#
+# Written for uccharan from descriptions of standard Slovenian: Šuštaršič,
+# Komar and Petek, "Slovene" (Handbook of the IPA, 1999); Toporišič,
+# Slovenska slovnica (2000); Slovenski pravopis (2001); Wikipedia "Slovene
+# phonology" and "Help:IPA/Slovene". Stress and the quality of stressed e
+# and o are not written: the default is the second syllable from the end
+# with closed eː oː, and the words of [respell] are written with their
+# stress (ˈ) and their open vowels (ê ô). The compatible-mode habits (the
+# l-participle stressed on its last syllable, ə in sem, ʋ, the fused
+# prepositions v and z) were found by comparing outputs with the reference
+# voice on the development sentences; espeak-ng's own rules were not used.
+
+[meta]
+tag = sl
+vowels = a e i o u ə ɛ ɔ
+stress = penult
+secondary = none
+fuse = v z
+fuse-keep = yes
+spell-vowels = aeiouráéíóúêô
+spell-stress = first
+number-rules = yes
+caps-words = a v k s z o i
+
+[classes]
+V = a e i o u ə ɛ ɔ
+C = b d f ɡ h j k l m n p r s ʃ t v z ʒ x ʎ ɲ
+VL = p t k f s ʃ x h
+VO = b d ɡ z ʒ
+Str = ˈ ˌ
+Obs = p t k f s ʃ x h b d ɡ z ʒ
+Cnj = b d f ɡ h k l m n p r s ʃ t v z ʒ x ʎ ɲ
+Vnu = a e i o ə ɛ ɔ
+Cp = b d f ɡ h j k l m n p r s ʃ t v z ʒ x ʎ ɲ ʋ w u ŋ
+# Letters, for the letter rules.
+Cl = b c č d f g h j k l m n p r s š t v z ž
+Vl = a e i o u é ó á í ú ê ô
+
+[letters.compat]
+# The reference voice stresses the l-participle on its last syllable
+# (pomil, odgovoril, stuširal).
+il -> ˈil / {V} . _ # | {V} . . _ #
+al -> ˈal / {V} . _ # | {V} . . _ #
+# … and the words in -aj on their last syllable (zakaj, nazaj, tukaj).
+aj -> ˈaj / {V} . _ # | {V} . . _ # | {V} . . . _ #
+oj -> ˈoj / {V} . _ # | {V} . . _ #
+
+[pre]
+# u after a vowel before a consonant is the second part of a diphthong
+# (naučila, zaupaj).
+u -> w / {Vl} _ {Cl}
+# Open stressed vowels are written ê ô in [respell].
+ê -> ɛ
+ô -> ɔ
+é -> e
+ó -> o
+á -> a
+í -> i
+ú -> u
+lj -> ʎ / _ # | _ {Cl} | _ i
+nj -> ɲ / _ # | # k _
+rl -> əru / {Cl} _ #
+lj -> lj
+nj -> nj
+dž -> dʒ
+č -> tʃ
+š -> ʃ
+ž -> ʒ
+c -> ts
+ih -> ih / _ #
+h -> x / _ {Vl} | # _ | _ #
+g -> ɡ
+w -> v
+q -> k
+x -> ks
+y -> j / _ {Vl}
+y -> i
+
+[pre.2]
+# r between consonants, or before a consonant at the start of a word, is
+# ər (vrt, trg, črna, zajtrk); the fleeting e of a final -en, -el, -er
+# after a consonant is ə (teden, grozen, dober).
+r -> ər / {C} _ {C} | # _ {C} | {C} _ #
+en -> ən / {V} {C} _ # | {V} {C} {C} _ #
+er -> ər / {V} {C} _ # | {V} {C} {C} _ #
+
+[post]
+# l and v at the end of a syllable after a vowel are w; v before a
+# consonant at the start of a word is u.
+l -> w / {V} _ {Cnj} | {V} _ # | ː _ {Cnj} | ː _ #
+v -> w / {V} _ {Obs} | {V} _ m | {V} _ n | {V} _ l | {V} _ # | ː _ {Obs} | ː _ #
+v -> ʋ / # _ r
+v -> u / # _ {C} | # _ #
+v -> ʋ
+u -> w / {V} _ {C}
+n -> ŋ / _ k | _ ɡ
+# Final devoicing and regressive voicing.
+b -> p / _ #
+d -> t / _ #
+ɡ -> k / _ #
+z -> z / # _ #
+z -> s / _ #
+ʒ -> ʃ / _ #
+b -> p / _ {VL}
+d -> t / _ {VL}
+ɡ -> k / _ {VL}
+z -> s / _ {VL}
+ʒ -> ʃ / _ {VL}
+p -> b / _ {VO}
+t -> d / _ {VO}
+k -> ɡ / _ {VO}
+s -> z / _ {VO}
+ʃ -> ʒ / _ {VO}
+
+[clause]
+# The prepositions z and s keep their consonant.
+z -> z / ‿ _ ‿ | # _ ‿
+st -> zd / _ ‿ {VO}
+p -> b / _ ‿ {VO}
+t -> d / _ ‿ {VO}
+k -> ɡ / _ ‿ {VO}
+s -> z / _ ‿ {VO}
+ʃ -> ʒ / _ ‿ {VO}
+
+[post.compat]
+# v said with a word that starts with a vowel is ʋ (v Ameriki).
+u -> ʋ / # _ {Vnu} | # _ ˈ
+# The reference voice opens a stressed o when the next vowel is o too
+# (dobro, svojo, domov, otrok).
+ˈo -> ˈɔː / _ {Cp} o | _ {Cp} {Cp} o | _ {Cp} {Cp} {Cp} o
+# Stressed vowels are long; e and o closed unless written open (a vowel
+# already long, in a number word, stays as it is).
+ˈaː -> ˈaː
+ˈeː -> ˈeː
+ˈoː -> ˈoː
+ˈiː -> ˈiː
+ˈuː -> ˈuː
+ˈɛː -> ˈɛː
+ˈɔː -> ˈɔː
+ˈa -> ˈaː
+ˈe -> ˈeː
+ˈo -> ˈoː
+ˈi -> ˈiː
+ˈu -> ˈuː
+ˈɛ -> ˈɛː
+ˈɔ -> ˈɔː
+# Unstressed e and o are open.
+e -> ɛ
+o -> ɔ
+
+[post.improved]
+h -> x
+# Stressed vowels are long; e and o closed unless written open (a vowel
+# already long, in a number word, stays as it is).
+ˈaː -> ˈaː
+ˈeː -> ˈeː
+ˈoː -> ˈoː
+ˈiː -> ˈiː
+ˈuː -> ˈuː
+ˈɛː -> ˈɛː
+ˈɔː -> ˈɔː
+ˈa -> ˈaː
+ˈe -> ˈeː
+ˈo -> ˈoː
+ˈi -> ˈiː
+ˈu -> ˈuː
+ˈɛ -> ˈɛː
+ˈɔ -> ˈɔː
+# Unstressed e and o are open.
+e -> ɛ
+o -> ɔ
+w -> u̯
+
+[unstressed.compat]
+je 0 0
+sem 0 0
+si 0 0
+smo 0 0
+ste 0 0
+so 0 0
+bom 0 0
+bo p p
+če 0 0
+o 0 0
+bila s s
+bil 0 0
+sva 0 0
+za 0 0
+v 0 0
+z 0 0
+s 0 0
+k 0 0
+
+[unstressed.improved]
+je 0 0
+sem 0 0
+si 0 0
+smo 0 0
+ste 0 0
+so 0 0
+sva 0 0
+sta 0 0
+bom 0 0
+boš 0 0
+bo 0 0
+bomo 0 0
+boste 0 0
+bodo 0 0
+bi 0 0
+se 0 0
+me 0 0
+te 0 0
+ga 0 0
+mu 0 0
+mi 0 0
+ti 0 0
+jo 0 0
+jih 0 0
+jim 0 0
+nam 0 0
+vam 0 0
+li 0 0
+pa 0 0
+in 0 0
+a 0 0
+v 0 0
+z 0 0
+s 0 0
+k 0 0
+na 0 0
+za 0 0
+od 0 0
+do 0 0
+iz 0 0
+po 0 0
+pri 0 0
+ne 0 0
+
+[words]
+sem səm
+še ʃˈɛ | ʃɛ
+šel ʃˈəw | ʃˈɛu̯
+le lˈɛ | lɛ
+nič# nˈiːtʃ
+ena# ˈɛːna
+dva# dʋˈaː
+tri# trˈiː
+štiri# ʃtˈiːri
+pet# pˈeːt
+šest# ʃˈeːst
+sedem# sˈeːdəm
+osem# ˈoːsəm
+devet# dɛʋˈeːt
+deset# dɛsˈeːt
+enajst# ɛnˈaːjst
+dvanajst# dʋˈaːnajst
+trinajst# trˈiːnajst
+štirinajst# ʃtˈiːrinajst
+petnajst# pˈeːtnajst
+šestnajst# ʃˈeːstnajst
+sedemnajst# sˈeːdəmnajst
+osemnajst# ˈoːsəmnajst
+devetnajst# dˈɛʋˈeːtnajst
+dvajset# dʋˈaːjsɛt
+ena-in-dvajset# ˈɛːnaindʋˈaːjsɛt
+dva-in-dvajset# dʋˈaːindʋˈaːjsɛt
+tri-in-dvajset# trˈiːindʋˈaːjsɛt
+štiri-in-dvajset# ʃtˈiːriindʋˈaːjsɛt
+pet-in-dvajset# pˈeːtindʋˈaːjsɛt
+šest-in-dvajset# ʃˈeːstindʋˈaːjsɛt
+sedem-in-dvajset# sˈeːdəmindʋˈaːjsɛt
+osem-in-dvajset# ˈoːsəmindʋˈaːjsɛt
+devet-in-dvajset# dɛʋˈeːtindʋˈaːjsɛt
+trideset# trˈiːdɛsɛt
+ena-in-trideset# ˈɛːnaintrˈiːdɛsɛt
+dva-in-trideset# dʋˈaːintrˈiːdɛsɛt
+tri-in-trideset# trˈiːintrˈiːdɛsɛt
+štiri-in-trideset# ʃtˈiːriintrˈiːdɛsɛt
+pet-in-trideset# pˈeːtintrˈiːdɛsɛt
+šest-in-trideset# ʃˈeːstintrˈiːdɛsɛt
+sedem-in-trideset# sˈeːdəmintrˈiːdɛsɛt
+osem-in-trideset# ˈoːsəmintrˈiːdɛsɛt
+devet-in-trideset# dɛʋˈeːtintrˈiːdɛsɛt
+štirideset# ʃtˈiːridɛsɛt
+ena-in-štirideset# ˈɛːnainʃtˈiːridɛsɛt
+dva-in-štirideset# dʋˈaːinʃtˈiːridɛsɛt
+tri-in-štirideset# trˈiːinʃtˈiːridɛsɛt
+štiri-in-štirideset# ʃtˈiːriinʃtˈiːridɛsɛt
+pet-in-štirideset# pˈeːtinʃtˈiːridɛsɛt
+šest-in-štirideset# ʃˈeːstinʃtˈiːridɛsɛt
+sedem-in-štirideset# sˈeːdəminʃtˈiːridɛsɛt
+osem-in-štirideset# ˈoːsəminʃtˈiːridɛsɛt
+devet-in-štirideset# dɛʋˈeːtinʃtˈiːridɛsɛt
+petdeset# pˈeːddɛsɛt
+ena-in-petdeset# ˈɛːnainpˈeːddɛsɛt
+dva-in-petdeset# dʋˈaːinpˈeːddɛsɛt
+tri-in-petdeset# trˈiːinpˈeːddɛsɛt
+štiri-in-petdeset# ʃtˈiːriinpˈeːddɛsɛt
+pet-in-petdeset# pˈeːtinpˈeːddɛsɛt
+šest-in-petdeset# ʃˈeːstinpˈeːddɛsɛt
+sedem-in-petdeset# sˈeːdəminpˈeːddɛsɛt
+osem-in-petdeset# ˈoːsəminpˈeːddɛsɛt
+devet-in-petdeset# dɛʋˈeːtinpˈeːddɛsɛt
+šestdeset# ʃˈeːzddɛsɛt
+ena-in-šestdeset# ˈɛːnainʃˈeːzddɛsɛt
+dva-in-šestdeset# dʋˈaːinʃˈeːzddɛsɛt
+tri-in-šestdeset# trˈiːinʃˈeːzddɛsɛt
+štiri-in-šestdeset# ʃtˈiːriinʃˈeːzddɛsɛt
+pet-in-šestdeset# pˈeːtinʃˈeːzddɛsɛt
+šest-in-šestdeset# ʃˈeːstinʃˈeːzddɛsɛt
+sedem-in-šestdeset# sˈeːdəminʃˈeːzddɛsɛt
+osem-in-šestdeset# ˈoːsəminʃˈeːzddɛsɛt
+devet-in-šestdeset# dɛʋˈeːtinʃˈeːzddɛsɛt
+sedemdeset# sˈeːdəmdɛsɛt
+ena-in-sedemdeset# ˈɛːnainsˈeːdəmdɛsɛt
+dva-in-sedemdeset# dʋˈaːinsˈeːdəmdɛsɛt
+tri-in-sedemdeset# trˈiːinsˈeːdəmdɛsɛt
+štiri-in-sedemdeset# ʃtˈiːriinsˈeːdəmdɛsɛt
+pet-in-sedemdeset# pˈeːtinsˈeːdəmdɛsɛt
+šest-in-sedemdeset# ʃˈeːstinsˈeːdəmdɛsɛt
+sedem-in-sedemdeset# sˈeːdəminsˈeːdəmdɛsɛt
+osem-in-sedemdeset# ˈoːsəminsˈeːdəmdɛsɛt
+devet-in-sedemdeset# dɛʋˈeːtinsˈeːdəmdɛsɛt
+osemdeset# ˈoːsəmdɛsɛt
+ena-in-osemdeset# ˈɛːnainˈoːsəmdɛsɛt
+dva-in-osemdeset# dʋˈaːinˈoːsəmdɛsɛt
+tri-in-osemdeset# trˈiːinˈoːsəmdɛsɛt
+štiri-in-osemdeset# ʃtˈiːriinˈoːsəmdɛsɛt
+pet-in-osemdeset# pˈeːtinˈoːsəmdɛsɛt
+šest-in-osemdeset# ʃˈeːstinˈoːsəmdɛsɛt
+sedem-in-osemdeset# sˈeːdəminˈoːsəmdɛsɛt
+osem-in-osemdeset# ˈoːsəminˈoːsəmdɛsɛt
+devet-in-osemdeset# dɛʋˈeːtinˈoːsəmdɛsɛt
+devetdeset# dɛʋˈeːddɛsɛt
+ena-in-devetdeset# ˈɛːnaindɛʋˈeːddɛsɛt
+dva-in-devetdeset# dʋˈaːindɛʋˈeːddɛsɛt
+tri-in-devetdeset# trˈiːindɛʋˈeːddɛsɛt
+štiri-in-devetdeset# ʃtˈiːriindɛʋˈeːddɛsɛt
+pet-in-devetdeset# pˈeːtindɛʋˈeːddɛsɛt
+šest-in-devetdeset# ʃˈeːstindɛʋˈeːddɛsɛt
+sedem-in-devetdeset# sˈeːdəmindɛʋˈeːddɛsɛt
+osem-in-devetdeset# ˈoːsəmindɛʋˈeːddɛsɛt
+devet-in-devetdeset# dɛʋˈeːtindɛʋˈeːddɛsɛt
+sto# stˈoː
+dvesto# dʋˈeːstɔ
+tristo# trˈiːstɔ
+štiristo# ʃtˈiːristɔ
+petsto# pˈeːtstɔ
+šeststo# ʃˈeːststɔ
+sedemsto# sˈeːdəmstɔ
+osemsto# ˈoːsəmstɔ
+devetsto# dɛʋˈeːtstɔ
+tisoč# tˈiːsɔtʃ
+milijon# ˈɛnmilijˈoːn
+milijona# milijˈoːna
+milijonov# milijˈoːnow
+vejica# ʋɛjˈiːtsa
+minus# mˈiːnus
+pika# pˈiːka
+odstotkov# ɔtstˈoːtkɔw
+¤evro# ˈeːʋrɔ
+¤dolar# dˈoːlar
+¤funt# fˈuːnt
+
+[respell.compat]
+# Words the reference voice stresses elsewhere.
+pomoč pomˈoč
+deset desˈet
+devet devˈet
+slovenija slovˈenija
+
+[respell.improved]
+# Common words stressed elsewhere than on the second syllable from the end,
+# or with an open stressed vowel (ê ô), after Slovenski pravopis (2001) and
+# the accent marks of SSKJ: the word as if written so.
+otrok otrˈôk
+ljudje ljudjˈe
+kako kakˈo
+tako takˈo
+zato zatˈo
+zakaj zakˈaj
+lahko lahkˈo
+zelo zelˈo
+doma domˈa
+telefon telefˈon
+problem problˈem
+študent študˈent
+denar denˈar
+gospod gospˈod
+jezero jˈezero
+jezik jˈêzik
+sestra sˈêstra
+pot pˈôt
+kost kˈôst
+govorim govorˈim
+govoriš govorˈiš
+govori govorˈi
+govorimo govorˈimo
+govorite govorˈite
+govorijo govorˈijo
+živim živˈim
+živiš živˈiš
+živi živˈi
+slovenščina slovˈenščina
+delavec dˈelavec
+
+[spell]
+a ˈa
+b bˈə
+c tsˈə
+č tʃˈə
+d dˈə
+e ˈeː
+f fˈə
+g ɡˈə
+h xˈə
+i ˈiː
+j jˈə
+k kˈə
+l lˈə
+m mˈə
+n nˈə
+o ˈɔ
+p pˈə
+r rˈə
+s sˈə
+š ʃˈə
+t tˈə
+u ˈuː
+v ʋˈə
+z zˈə
+ž ʒˈə
+
+[numbers]
+0 nič#
+1 ena#
+2 dva#
+3 tri#
+4 štiri#
+5 pet#
+6 šest#
+7 sedem#
+8 osem#
+9 devet#
+10 deset#
+11 enajst#
+12 dvanajst#
+13 trinajst#
+14 štirinajst#
+15 petnajst#
+16 šestnajst#
+17 sedemnajst#
+18 osemnajst#
+19 devetnajst#
+20 dvajset#
+21 ena-in-dvajset#
+22 dva-in-dvajset#
+23 tri-in-dvajset#
+24 štiri-in-dvajset#
+25 pet-in-dvajset#
+26 šest-in-dvajset#
+27 sedem-in-dvajset#
+28 osem-in-dvajset#
+29 devet-in-dvajset#
+30 trideset#
+31 ena-in-trideset#
+32 dva-in-trideset#
+33 tri-in-trideset#
+34 štiri-in-trideset#
+35 pet-in-trideset#
+36 šest-in-trideset#
+37 sedem-in-trideset#
+38 osem-in-trideset#
+39 devet-in-trideset#
+40 štirideset#
+41 ena-in-štirideset#
+42 dva-in-štirideset#
+43 tri-in-štirideset#
+44 štiri-in-štirideset#
+45 pet-in-štirideset#
+46 šest-in-štirideset#
+47 sedem-in-štirideset#
+48 osem-in-štirideset#
+49 devet-in-štirideset#
+50 petdeset#
+51 ena-in-petdeset#
+52 dva-in-petdeset#
+53 tri-in-petdeset#
+54 štiri-in-petdeset#
+55 pet-in-petdeset#
+56 šest-in-petdeset#
+57 sedem-in-petdeset#
+58 osem-in-petdeset#
+59 devet-in-petdeset#
+60 šestdeset#
+61 ena-in-šestdeset#
+62 dva-in-šestdeset#
+63 tri-in-šestdeset#
+64 štiri-in-šestdeset#
+65 pet-in-šestdeset#
+66 šest-in-šestdeset#
+67 sedem-in-šestdeset#
+68 osem-in-šestdeset#
+69 devet-in-šestdeset#
+70 sedemdeset#
+71 ena-in-sedemdeset#
+72 dva-in-sedemdeset#
+73 tri-in-sedemdeset#
+74 štiri-in-sedemdeset#
+75 pet-in-sedemdeset#
+76 šest-in-sedemdeset#
+77 sedem-in-sedemdeset#
+78 osem-in-sedemdeset#
+79 devet-in-sedemdeset#
+80 osemdeset#
+81 ena-in-osemdeset#
+82 dva-in-osemdeset#
+83 tri-in-osemdeset#
+84 štiri-in-osemdeset#
+85 pet-in-osemdeset#
+86 šest-in-osemdeset#
+87 sedem-in-osemdeset#
+88 osem-in-osemdeset#
+89 devet-in-osemdeset#
+90 devetdeset#
+91 ena-in-devetdeset#
+92 dva-in-devetdeset#
+93 tri-in-devetdeset#
+94 štiri-in-devetdeset#
+95 pet-in-devetdeset#
+96 šest-in-devetdeset#
+97 sedem-in-devetdeset#
+98 osem-in-devetdeset#
+99 devet-in-devetdeset#
+100 sto#
+200 dvesto#
+300 tristo#
+400 štiristo#
+500 petsto#
+600 šeststo#
+700 sedemsto#
+800 osemsto#
+900 devetsto#
+scale100 sto#
+1000 tisoč#
+1000+ tisoč#
+scale1000 tisoč#
+scale1000+ tisoč#
+many1000 tisoč#
+1000000 milijon#
+1000000+ milijon#
+scale1000000 milijona#
+scale1000000+ milijona#
+many1000000 milijonov#
+decimal comma
+point vejica#
+minus minus#
+minus-compat no
+fraction number
+dot-word pika#
+group space-improved
+percent odstotkov#
+ordinal-dot spellout-ordinal-masculine
+# "5. maja": the day before a month name in the genitive.
+ordinal-before spellout-ordinal-masculine max=31 januarja februarja marca aprila maja junija julija avgusta septembra oktobra novembra decembra
+currency € ¤evro#
+currency $ ¤dolar#
+currency £ ¤funt#
+plural slovenian
+currency-singular € evro
+currency-dual € evra
+currency-plural € evri
+currency-many € evrov
+currency-singular $ dolar
+currency-dual $ dolarja
+currency-plural $ dolarji
+currency-many $ dolarjev
+currency-singular £ funt
+currency-dual £ funta
+currency-plural £ funti
+currency-many £ funtov
+time colon dot
+
+[dates]
+# Dates written with digits (improved and normalise-only mode): the day as
+# an ordinal, the month in the genitive, the year as a number. Month names:
+# Unicode CLDR common/main/sl.xml (format, wide).
+pattern D M Y
+day ordinal spellout-ordinal-masculine
+year cardinal
+month1 januarja
+month2 februarja
+month3 marca
+month4 aprila
+month5 maja
+month6 junija
+month7 julija
+month8 avgusta
+month9 septembra
+month10 oktobra
+month11 novembra
+month12 decembra
+
+[abbreviations]
+npr. na primer
+tj. to je
+itd. in tako dalje
+ipd. in podobno
+oz. oziroma
+št. številka
+ul. ulica
+str. stran
+dr. doktor
+mag. magister
+prof. profesor
+mio. milijonov
+mrd. milijard
+min. minut
+km kilometrov
+kg kilogramov

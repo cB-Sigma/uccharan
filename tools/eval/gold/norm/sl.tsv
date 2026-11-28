@@ -1,0 +1,28 @@
+# Slovenian: written by hand before the Slovenian normaliser was measured;
+# split fixed then. Defaults: masculine cardinals (CLDR's Slovenian rules;
+# the units of the tens as written, enaindvajset), ordinals with a full
+# stop, dates with the day as an ordinal and the month in the genitive, the
+# year as a number, the currency word agreeing with the amount (en evro, dva
+# evra, trije evri, pet evrov).
+# split	class	input	expected	options
+dev	cardinal	5	pet
+heldout	cardinal	21	enaindvajset
+dev	cardinal	2000	dva tisoč || dvatisoč
+heldout	cardinal	3456	tri tisoč štiristo šestinpetdeset || tritisoč štiristo šestinpetdeset
+dev	ordinal	5. maja	peti maja || petega maja
+heldout	ordinal	3. razred	tretji razred
+dev	decimal	3,5	tri vejica pet || trije vejica pet || tri cela pet
+heldout	decimal	12,75	dvanajst vejica petinsedemdeset || dvanajst cela petinsedemdeset
+dev	money	5 €	pet evrov
+heldout	money	1 €	en evro
+heldout	money	2 €	dva evra
+heldout	money	3 €	trije evri
+dev	money	102 €	sto dva evra
+dev	date	12.5.2024	dvanajsti maja dva tisoč štiriindvajset || dvanajstega maja dva tisoč štiriindvajset
+heldout	date	3.10.1999	tretji oktobra tisoč devetsto devetindevetdeset || tretjega oktobra tisoč devetsto devetindevetdeset
+dev	time	10:30	deset trideset
+heldout	time	21:45	enaindvajset petinštirideset
+dev	percent	5%	pet odstotkov
+heldout	percent	50 %	petdeset odstotkov
+dev	abbreviation	npr.	na primer
+heldout	abbreviation	itd.	in tako dalje

@@ -274,6 +274,8 @@ languages! {
     Bs "bs" ["bos", "bs-ba", "bs-latn", "bs-cyrl", "bosnian"] Latin, Some(concat!(include_str!("../lang/sh.lang"), "\n", include_str!("../lang/bs.lang")));
     /// Slovak (espeak voice `sk`).
     Sk "sk" ["slk", "slo", "sk-sk", "slovak"] Latin, Some(include_str!("../lang/sk.lang"));
+    /// Slovenian (espeak voice `sl`).
+    Sl "sl" ["slv", "sl-si", "slovenian", "slovene"] Latin, Some(include_str!("../lang/sl.lang"));
 }
 
 impl Lang {

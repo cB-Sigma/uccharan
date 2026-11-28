@@ -315,3 +315,10 @@ test("Kazakh: the voice's letters, harmony in improved mode, case endings after 
   assert.equal((await uccharan.normalize("5-ке", { lang: "kk" })).text, "беске");
   assert.equal((await uccharan.normalize("5-ші", { lang: "kk" })).text, "бесінші");
 });
+
+test("Slovenian: both modes and the normaliser", async () => {
+  assert.ok(uccharan.LANGUAGES.includes("sl"));
+  assert.equal(await uccharan.phonemize("volk", { lang: "sl" }), "ʋˈoːwk");
+  assert.equal(await uccharan.phonemize("otrok", { lang: "slovenian", improved: true }), "ɔtrˈɔːk");
+  assert.equal((await uccharan.normalize("2 €", { lang: "sl" })).text, "dva evra");
+});

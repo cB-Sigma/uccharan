@@ -1,0 +1,243 @@
+{
+ "language": "sl",
+ "reference": "espeak-ng 1.52.0 voice sl (library API)",
+ "set": "heldout",
+ "sentence_level": {
+  "sentences": 1727,
+  "reference_symbols": 61218,
+  "per": 0.007203763598941488,
+  "per_without_stress": 0.006700849638117098,
+  "exact_sentence": 0.863346844238564,
+  "exact_sentence_without_stress": 0.8656629994209613,
+  "piper_shape_per": 0.007057263297494435,
+  "piper_shape_exact_sentence": 0.8604516502605675,
+  "word_count_mismatch_sentences": 127,
+  "errors_by_class": {
+   "vowel": {
+    "count": 122,
+    "share": 0.2766439909297052,
+    "per_contribution": 0.0019928779117253095
+   },
+   "consonant": {
+    "count": 116,
+    "share": 0.26303854875283444,
+    "per_contribution": 0.0018948675226240649
+   },
+   "stress": {
+    "count": 80,
+    "share": 0.18140589569160998,
+    "per_contribution": 0.0013068051880165965
+   },
+   "other": {
+    "count": 72,
+    "share": 0.16326530612244897,
+    "per_contribution": 0.0011761246692149367
+   },
+   "length": {
+    "count": 50,
+    "share": 0.11337868480725624,
+    "per_contribution": 0.0008167532425103728
+   },
+   "word-boundary": {
+    "count": 1,
+    "share": 0.0022675736961451248,
+    "per_contribution": 1.6335064850207454e-05
+   }
+  },
+  "top_confusions": [
+   {
+    "edit": "o→ɔ",
+    "count": 54
+   },
+   {
+    "edit": "∅→ː",
+    "count": 43
+   },
+   {
+    "edit": "∅→ˈ",
+    "count": 24
+   },
+   {
+    "edit": "h→x",
+    "count": 20
+   },
+   {
+    "edit": "x→h",
+    "count": 17
+   },
+   {
+    "edit": "ɛ→e",
+    "count": 14
+   },
+   {
+    "edit": "ə→∅",
+    "count": 14
+   },
+   {
+    "edit": "ˈ→∅",
+    "count": 12
+   },
+   {
+    "edit": "j→i",
+    "count": 12
+   },
+   {
+    "edit": "ə→ɛ",
+    "count": 11
+   },
+   {
+    "edit": "d→t",
+    "count": 11
+   },
+   {
+    "edit": "ˌ→ˈ",
+    "count": 10
+   },
+   {
+    "edit": "∅→n",
+    "count": 9
+   },
+   {
+    "edit": "ɲ→j",
+    "count": 9
+   },
+   {
+    "edit": "ː→∅",
+    "count": 7
+   },
+   {
+    "edit": "w→ʋ",
+    "count": 7
+   },
+   {
+    "edit": "ː→a",
+    "count": 7
+   },
+   {
+    "edit": "∅→i",
+    "count": 6
+   },
+   {
+    "edit": "j→ː",
+    "count": 6
+   },
+   {
+    "edit": "ˈ→ː",
+    "count": 6
+   },
+   {
+    "edit": "j→∅",
+    "count": 5
+   },
+   {
+    "edit": "o→k",
+    "count": 5
+   },
+   {
+    "edit": "ː→ˈ",
+    "count": 5
+   },
+   {
+    "edit": "ʑ→z",
+    "count": 5
+   },
+   {
+    "edit": "ˈ→ɔ",
+    "count": 4
+   }
+  ],
+  "word_error_by_class": {
+   "lexicon": {
+    "words": 7306,
+    "wrong": 226,
+    "rate": 0.030933479332055844
+   }
+  },
+  "by_subset": {
+   "with-digits": {
+    "sentences": 12,
+    "per": 0.0446685878962536,
+    "exact_sentence": 0.5833333333333334
+   },
+   "no-digits": {
+    "sentences": 1715,
+    "per": 0.006774172229198335,
+    "exact_sentence": 0.8653061224489796
+   }
+  },
+  "examples_of_disagreement": [
+   {
+    "id": "11639801",
+    "text": "Ime mi je Ahmad.",
+    "reference": "ˈiːmɛ mˈiː jɛ ˈaːxmat",
+    "uccharan": "ˈiːmɛ mˈiː jɛ ˈaːhmat"
+   },
+   {
+    "id": "6601191",
+    "text": "Tom in Mary sta rekla da John noče jesti ničesar, kar skuhata.",
+    "reference": "tˈoːm ˈiːn mˈaːri sta rˈeːkla dˈaː jˈoːxnə nˈoːtʃɛ jˈeːsti nitʃˈeːsar kˈaːr skuxˈaːta",
+    "uccharan": "tˈoːm ˈiːn mˈaːri stˈaː rˈeːkla dˈaː jˈoːhn nˈoːtʃɛ jˈeːsti nitʃˈeːsar kˈaːr skuxˈaːta"
+   },
+   {
+    "id": "9142628",
+    "text": "Zdaj se bom umil.",
+    "reference": "zdˈaːj sˈeː bom umˈiːw",
+    "uccharan": "zdˈaːj sˈeː bɔm umˈiːw"
+   },
+   {
+    "id": "13456249",
+    "text": "Dober učenec zdaj uči učitelja.",
+    "reference": "dˈoːbər utʃˈeːnɛdʑ zdˈaːj ˈuːtʃi utʃitˈeːlja",
+    "uccharan": "dˈoːbər utʃˈeːnɛtz zdˈaːj ˈuːtʃi utʃitˈeːlja"
+   },
+   {
+    "id": "11973492",
+    "text": "Boljšo idejo imam!",
+    "reference": "bˈoːʎʃɔ idˈeːjɔ ˈiːmam",
+    "uccharan": "bˈɔːʎʃɔ idˈeːjɔ ˈiːmam"
+   },
+   {
+    "id": "11973489",
+    "text": "Imam boljšo idejo.",
+    "reference": "ˈiːmam bˈoːʎʃɔ idˈeːjɔ",
+    "uccharan": "ˈiːmam bˈɔːʎʃɔ idˈeːjɔ"
+   },
+   {
+    "id": "11672885",
+    "text": "Govorite baskovsko?",
+    "reference": "ɡɔʋɔrˈiːtɛ baskˈoːwskɔ",
+    "uccharan": "ɡɔʋɔrˈiːtɛ baskˈɔːwskɔ"
+   },
+   {
+    "id": "11656828",
+    "text": "Govoriš makedonsko?",
+    "reference": "ɡɔʋˈoːriʃ makɛdˈoːnskɔ",
+    "uccharan": "ɡɔʋˈoːriʃ makɛdˈɔːnskɔ"
+   },
+   {
+    "id": "11647709",
+    "text": "Ona je moja žena.",
+    "reference": "ˈoːna jɛ mˈoːja ʒˈɛːna",
+    "uccharan": "ˈoːna jɛ mˈoːja ʒˈeːna"
+   },
+   {
+    "id": "11639631",
+    "text": "Moje ime je Wang.",
+    "reference": "mˈoːjɛ ˈiːmɛ jɛ wˈaːŋk",
+    "uccharan": "mˈoːjɛ ˈiːmɛ jɛ ʋˈaːŋk"
+   },
+   {
+    "id": "11192861",
+    "text": "Jutri bom zaposlen.",
+    "reference": "jˈuːtri bom zapˈoːslən",
+    "uccharan": "jˈuːtri bɔm zapˈoːslən"
+   },
+   {
+    "id": "11762428",
+    "text": "Ena lastovka še ne prinese pomladi.",
+    "reference": "ˈɛːna lastˈoːwka ʃˈɛ nˈeː prinˈeːsɛ pɔmlˈaːdi",
+    "uccharan": "ˈeːna lastˈoːwka ʃˈɛː nˈeː prinˈeːsɛ pɔmlˈaːdi"
+   }
+  ]
+ }
+}

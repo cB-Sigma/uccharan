@@ -1074,6 +1074,7 @@ fn latin_numbers_round_trip() {
         (Lang::Hr, 10.0),
         (Lang::Bs, 12.0),
         (Lang::Sk, 12.0),
+        (Lang::Sl, 14.0),
         (Lang::Ka, 5.0),
         (Lang::Kk, 10.0),
     ];

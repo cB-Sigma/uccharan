@@ -17,7 +17,11 @@ the file serves as its number rule file too (``number-rules = yes``).
 Bosnian: CLDR's ``bs.xml`` has no ordinals and its cardinals are not
 usable (ekavian dve, jedinica for the feminine one, no plural forms of
 hiljada), so Bosnian's file is Croatian's (``hr.xml``) with the Bosnian
-scale words: hiljada for tisuća, milion for milijun. Slovak: tisíc does not change after a number (dvetisíc,
+scale words: hiljada for tisuća, milion for milijun. Slovenian: CLDR's %spellout-numbering is the
+feminine accusative (eno, dve); plain numbers are read with the masculine
+cardinals (en, dva) instead, and the units before -in- of the tens are the
+forms written in them (enaindvajset, dvaindvajset), where CLDR takes the
+animate accusative (enegaindvajset). Slovak: tisíc does not change after a number (dvetisíc,
 päťtisíc), where CLDR writes tisíce after 2-4.
 """
 
@@ -37,7 +41,9 @@ EAST_SLAVIC = {"ru", "uk", "sr", "hr", "bs"}
 # point, minus and percent words (Pravopis / Hrvatski pravopis usage).
 # Languages whose plural "few" is 2-4 only (Slovak: dvadsaťdva tisíc).
 CZECH_PLURAL = {"sk"}
-HEADER = {"sk": ("čiarka", "mínus", "percent"), "sr": ("zarez", "minus", "posto"), "hr": ("zarez", "minus", "posto"), "bs": ("zarez", "minus", "posto")}
+# Languages with a dual: one 01, two 02, few 03-04 (Slovenian).
+SLOVENIAN_PLURAL = {"sl"}
+HEADER = {"sl": ("vejica", "minus", "odstotkov"), "sk": ("čiarka", "mínus", "percent"), "sr": ("zarez", "minus", "posto"), "hr": ("zarez", "minus", "posto"), "bs": ("zarez", "minus", "posto")}
 
 
 def sets_of(rules: str) -> dict[str, list[str]]:
@@ -85,6 +91,11 @@ def main() -> int:
             xml = r.read().decode("utf-8")
         rules = re.search(r"<rbnfRules><!\[CDATA\[(.*?)\]\]></rbnfRules>", xml, re.S).group(1)
         sets = sets_of(rules)
+        if lang == "sl":
+            sets["%spellout-numbering"] = ["0: =%spellout-cardinal-masculine=;"]
+            sets["%%units-in"] = ["0: ;", "1: ena;", "2: dva;", "3: tri;", "4: štiri;", "5: =%spellout-cardinal-masculine=;"]
+            for name in sets:
+                sets[name] = [ln.replace(">%spellout-cardinal-masculine-accusative>in]", ">%%units-in>in]") for ln in sets[name]]
         if lang == "sk":
             for name in sets:
                 sets[name] = [ln.replace("$(cardinal,one{tisíc}few{tisíce}other{tisíc})$", "tisíc") for ln in sets[name]]
@@ -108,6 +119,8 @@ def main() -> int:
         ]
         if lang in HEADER:
             out += [f"point: {HEADER[lang][0]}", f"minus: {HEADER[lang][1]}", f"percent: {HEADER[lang][2]}"]
+        if lang in SLOVENIAN_PLURAL:
+            out.append("plural: slovenian")
         if lang in CZECH_PLURAL:
             out.append("plural: czech")
         if lang in EAST_SLAVIC:

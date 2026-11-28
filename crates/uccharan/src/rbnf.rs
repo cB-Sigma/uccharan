@@ -41,6 +41,9 @@ pub struct Rbnf {
     /// `plural: czech`: the `few` form of `$(cardinal,…)$` is used for 2, 3
     /// and 4 only (Slovak dvadsaťdva tisíc), not for 22-24, 32-34, …
     pub czech: bool,
+    /// `plural: slovenian`: `one` for counts ending in 01, `two` for 02,
+    /// `few` for 03-04 (tri milijone, sto dva milijona).
+    pub slovenian: bool,
 }
 
 /// The ordinal rule file of a language, when it has one.
@@ -71,6 +74,7 @@ pub fn ordinal_rules_for(tag: &str) -> Option<&'static str> {
         "hr" => HR,
         "bs" => BS,
         "sk" => SK,
+        "sl" => SL,
         "sv" => include_str!("../lang/numbers/ord-sv.txt"),
         "ka" => include_str!("../lang/numbers/ord-ka.txt"),
         "kk" => include_str!("../lang/numbers/ord-kk.txt"),
@@ -85,6 +89,7 @@ const SR: &str = include_str!("../lang/numbers/ord-sr.txt");
 const HR: &str = include_str!("../lang/numbers/ord-hr.txt");
 const BS: &str = include_str!("../lang/numbers/ord-bs.txt");
 const SK: &str = include_str!("../lang/numbers/ord-sk.txt");
+const SL: &str = include_str!("../lang/numbers/ord-sl.txt");
 
 /// The rule file of a language, when it has one.
 pub fn rules_for(tag: &str) -> Option<&'static str> {
@@ -93,6 +98,7 @@ pub fn rules_for(tag: &str) -> Option<&'static str> {
         "hr" => HR,
         "bs" => BS,
         "sk" => SK,
+        "sl" => SL,
         "bn" => include_str!("../lang/numbers/bn.txt"),
         "fa" => include_str!("../lang/numbers/fa.txt"),
         "gu" => include_str!("../lang/numbers/gu.txt"),
@@ -133,6 +139,8 @@ impl Rbnf {
                 r.east_slavic = true;
             } else if line == "plural: czech" {
                 r.czech = true;
+            } else if line == "plural: slovenian" {
+                r.slovenian = true;
             } else if let Some(v) = line.strip_prefix("point:") {
                 r.point = v.trim().to_string();
             } else if let Some(v) = line.strip_prefix("minus:") {
@@ -287,7 +295,14 @@ impl Rbnf {
                     } else {
                         (2..=4).contains(&(q % 10)) && !(12..=14).contains(&(q % 100))
                     };
-                    let cat = if one {
+                    let cat = if self.slovenian {
+                        match q % 100 {
+                            1 => "one",
+                            2 => "two",
+                            3 | 4 => "few",
+                            _ => "other",
+                        }
+                    } else if one {
                         "one"
                     } else if few {
                         "few"

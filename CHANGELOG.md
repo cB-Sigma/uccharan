@@ -7,6 +7,18 @@ All notable changes are listed here. The format follows
 
 ### Added
 
+- **Slovenian** (`sl`, also `slv`, `sl-si`, `slovenian`, `slovene`; espeak voice `sl`, as the Piper
+  `sl_SI` voice uses), `lang/sl.lang`: stress on the second syllable from the end with long closed
+  eː oː by default and a list of about 30 words stressed elsewhere or with open ɛː ɔː; ə, l and v as
+  u̯ in the coda, voicing and final devoicing; compatible mode with the reference voice's
+  last-syllable stresses, its open ɔː before another o and its fused v and z (new `fuse-keep`
+  option). Numbers by CLDR's Slovenian rules (`lang/numbers/ord-sl.txt`; masculine cardinals,
+  enaindvajset), the dual in the rule engine and in currency agreement (`plural: slovenian`,
+  `plural slovenian`, `currency-dual`), ordinals, dates, clock times, abbreviations. Held-out
+  Tatoeba (1,727 sentences) against espeak-ng 1.52.0: PER 0.72 % (0.76 % before a length fix);
+  improved-mode gold set 27/30 test words; normaliser rows 11/11 held-out; 1.27× espeak-ng's
+  speed. Python, WebAssembly, C and the demo take the new tag; the WebAssembly core grows by
+  28 KB (2,740,552 bytes with Kazakh).
 - **Slovak** (`sk`, also `slk`, `slo`, `sk-sk`, `slovak`; espeak voice `sk`, as the Piper `sk_SK`
   voice uses), `lang/sk.lang`: initial stress, long vowels, ä, the diphthongs ie ia iu ô ou, palatal
   and hard d t n, syllabic r and l, regressive voicing and clause-final devoicing; improved mode

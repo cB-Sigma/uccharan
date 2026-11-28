@@ -158,6 +158,9 @@ pub struct Latin {
     /// `fuse-max = 3`: … only when the word after them has at most this
     /// many syllables (the Slovak reference voice); 0: no limit.
     fuse_max: usize,
+    /// `fuse-keep = yes`: a fused word keeps the stress of the word after
+    /// the preposition, which stays unstressed (Slovenian v, z).
+    fuse_keep: bool,
     /// `promote-before-final = a az`: these words take primary stress
     /// before a last word of a clause that has only secondary stress there
     /// (`word p s` in `[unstressed]`).
@@ -430,6 +433,7 @@ impl Latin {
                 .get("fuse-max")
                 .and_then(|v| v.parse().ok())
                 .unwrap_or(0),
+            fuse_keep: meta.get("fuse-keep").is_some_and(|v| v == "yes"),
             promote: meta
                 .get("promote-before-final")
                 .map(|v| v.split_whitespace().map(str::to_string).collect())
@@ -1905,8 +1909,12 @@ impl Latin {
                     <= self.fuse_max;
             if fuse_at == Some(out.len()) && !it.text.contains('#') && short {
                 if let Some(prev) = out.last_mut() {
-                    let whole = format!("{}{}", prev.ipa, ipa);
-                    prev.ipa = self.stress(&crate::ipa::strip_stress(&whole), "");
+                    prev.ipa = if self.fuse_keep {
+                        format!("{}{}", crate::ipa::strip_stress(&prev.ipa), ipa)
+                    } else {
+                        let whole = format!("{}{}", prev.ipa, ipa);
+                        self.stress(&crate::ipa::strip_stress(&whole), "")
+                    };
                     prev.text = format!("{} {}", prev.text, shown);
                     fuse_at = None;
                     continue;

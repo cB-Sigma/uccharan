@@ -90,6 +90,7 @@ Runs on that machine differ by about ±10 %.
 | Croatian | `hr` | `hr` | Tatoeba, 2,000 sentences | 0.17 % | 0.13 % | 1.6× † | none (no Piper or other open voice found for Croatian) |
 | Bosnian | `bs` | `bs` | Tatoeba, 856 sentences (all of Tatoeba's held-out half) | 0.13 % | 0.12 % | 1.5× † | none (no Piper or other open voice found for Bosnian) |
 | Slovak | `sk` | `sk` | Tatoeba, 2,000 sentences | 0.46 % | 0.21 % | 1.35× † | Piper `sk_SK` (lili) |
+| Slovenian | `sl` | `sl` | Tatoeba, 1,727 sentences (all of its held-out half) | 0.72 % | 0.68 % | 1.27× † | Piper `sl_SI` (artur) |
 | Korean (Hangul) | `ko` | `ko` ❖ | Tatoeba, 2,000 sentences; FLORES-200, 1,012 sentences | 0.13 %; 0.45 % | 0.13 %; 0.35 % | 2.6× ❖ | Piper `ko_KR` (kss), Kitten TTS 2 Mini (3 Korean voices) |
 | Mandarin Chinese (simplified and traditional characters) | `cmn` (`zh`) | `cmn` ✧ | Tatoeba, 2,000 sentences | 0.41 % | 0.37 % | 2.7× ✧ | Piper `zh_CN` (huayan); Kokoro's Chinese voices take misaki's own phonemes (see below) |
 | Cantonese (traditional and simplified characters) | `yue` (`zh-hk`) | `yue` ✧ | Tatoeba, 2,000 sentences | 0.26 % | 0.26 % | 1.8× ✧ | none (no open voice reads espeak-ng's `yue` phonemes; see below) |
@@ -1318,6 +1319,24 @@ dʑ for dz, and its hard consonants in some words. Numbers by CLDR's Slovak rule
 (`lang/numbers/ord-sk.txt`, with tisíc unchanged after a count and the Czech-style plural `plural:
 czech` in the rule engine), ordinals, dates, clock times, the euro and other currencies agreeing
 with the amount (jedno euro, tri eurá, päť eur), abbreviations.
+
+**Slovenian** (`sl`, also `slv`, `sl-si`, `slovene`; espeak voice `sl`, as the Piper `sl_SI` voice
+uses), `lang/sl.lang`, written from the IPA Handbook's illustration of Slovene, Toporišič's
+*Slovenska slovnica* and *Slovenski pravopis*. Neither the stress nor the quality of a stressed e
+or o is written: the default is the second syllable from the end, long, with closed eː oː, and
+`[respell.improved]` lists about 30 common words stressed elsewhere or with an open ɛː ɔː (otròk,
+govorím, kakó, zeló, jêzik, sêstra). Unstressed e o are ɛ ɔ; ə in sem, before r between consonants
+(vrt [ʋərt]) and for the fleeting e of -en, -er (teden, dober); l and v at the end of a syllable are
+u̯ (improved) or w (compatible), v before a consonant at the start of a word u; regressive voicing
+and final devoicing. **Compatible mode** follows espeak-ng 1.52's voice: the l-participle and words
+in -aj, -oj stressed on the last syllable, an open ɔː when the next vowel is o (dobro, domov), the
+prepositions v and z said with the next word keeping its stress (new option `fuse-keep`), h as h
+before a consonant, its number words. Numbers by CLDR's Slovenian rules (`lang/numbers/ord-sl.txt`,
+with the masculine cardinals for plain numbers and the units of the tens as written: enaindvajset),
+the dual in the rule engine and in currency agreement (`plural: slovenian`, `plural slovenian`,
+`currency-dual`: en evro, dva evra, trije evri, pet evrov), ordinals, dates, clock times,
+abbreviations. Known gaps: the stress and vowel quality of words outside the list (pomóč, gospá,
+jábolko), and tone, which the standard allows but does not need.
 
 **Spanish** (`es`) is the first language on the Latin-script engine (`crates/uccharan/src/latin.rs`):
 letter rules, the Spanish stress rule with written accents, secondary stress on alternate syllables,

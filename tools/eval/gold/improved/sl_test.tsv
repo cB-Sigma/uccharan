@@ -1,0 +1,44 @@
+# Slovenian: improved-mode gold set, test split. Written by hand before any work
+# on the language was measured on it; split fixed when written. Test rows are
+# scored once per change of the language and never used to adjust rules.
+# Sources (standard descriptions; no phonemizer): Šuštaršič, Komar and Petek
+#   (1999), "Slovene", Handbook of the IPA; Toporišič, Slovenska slovnica
+#   (2000); Slovenski pravopis (2001) and SSKJ for the place of the accent
+#   and the quality of e and o; Wikipedia, "Slovene phonology".
+# Notation: improved mode. Stressed vowels long (ː), e and o closed (eː oː)
+# or open (ɛː ɔː); unstressed e o as ɛ ɔ; ə for the schwa (also before r
+# between consonants: ər); l and v at the end of a syllable as u̯; v as ʋ
+# before a vowel; h as x. check=ipa: segments must equal one expected form
+# after notational normalisation (stress marks, tie bars, non-syllabic and
+# syllabic marks removed); the primary stress must fall on the same vowel.
+# id	word	expected
+sl-t01	hiša	ˈxiːʃa
+sl-t02	kruh	ˈkruːx
+sl-t03	miza	ˈmiːza
+sl-t04	ura	ˈuːra
+sl-t05	prijatelj	priˈjaːtɛʎ
+sl-t06	Ljubljana	ljuˈbljaːna
+sl-t07	delal	ˈdeːlau̯
+sl-t08	pil	ˈpiːu̯
+sl-t09	vrt	ˈʋərt
+sl-t10	trg	ˈtərk
+sl-t11	čas	ˈtʃaːs
+sl-t12	dan	ˈdaːn
+sl-t13	jabolko	ˈjaːbɔu̯kɔ
+sl-t14	govorim	ɡɔʋɔˈriːm
+sl-t15	zakaj	zaˈkaːj
+sl-t16	jutri	ˈjuːtri
+sl-t17	danes	ˈdaːnɛs
+sl-t18	dober	ˈdoːbər
+sl-t19	teden	ˈteːdən
+sl-t20	pravica	praˈʋiːtsa
+sl-t21	beseda	bɛˈseːda
+sl-t22	kava	ˈkaːʋa
+sl-t23	pivo	ˈpiːʋɔ
+sl-t24	lepota	lɛˈpoːta
+sl-t25	človek	ˈtʃloːʋɛk
+sl-t26	gospa	ɡɔsˈpaː
+sl-t27	pomoč	pɔˈmoːtʃ
+sl-t28	lahko	laxˈkoː
+sl-t29	ljudje	ljuˈdjeː
+sl-t30	sestra	ˈsɛːstra

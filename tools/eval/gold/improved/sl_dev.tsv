@@ -1,0 +1,28 @@
+# Slovenian: improved-mode gold set, dev split (rules may be adjusted on it).
+# Written by hand with the test split; split fixed then.
+# Sources (standard descriptions; no phonemizer): Šuštaršič, Komar and Petek
+#   (1999), "Slovene", Handbook of the IPA; Toporišič, Slovenska slovnica
+#   (2000); Slovenski pravopis (2001) and SSKJ for the place of the accent
+#   and the quality of e and o; Wikipedia, "Slovene phonology".
+# Notation: improved mode. Stressed vowels long (ː), e and o closed (eː oː)
+# or open (ɛː ɔː); unstressed e o as ɛ ɔ; ə for the schwa (also before r
+# between consonants: ər); l and v at the end of a syllable as u̯; v as ʋ
+# before a vowel; h as x. check=ipa: segments must equal one expected form
+# after notational normalisation (stress marks, tie bars, non-syllabic and
+# syllabic marks removed); the primary stress must fall on the same vowel.
+# id	word	expected
+sl-d01	mleko	ˈmleːkɔ
+sl-d02	voda	ˈʋoːda
+sl-d03	otrok	ɔˈtrɔːk
+sl-d04	jezik	ˈjɛːzik
+sl-d05	kako	kaˈkoː
+sl-d06	zelo	zɛˈloː
+sl-d07	telefon	tɛlɛˈfoːn
+sl-d08	problem	prɔˈbleːm
+sl-d09	jezero	ˈjeːzɛrɔ
+sl-d10	volk	ˈʋoːu̯k
+sl-d11	smrt	ˈsmərt
+sl-d12	naučila	nau̯ˈtʃiːla
+sl-d13	vreme	ˈʋreːmɛ
+sl-d14	knjiga	ˈkɲiːɡa
+sl-d15	sto	ˈstoː

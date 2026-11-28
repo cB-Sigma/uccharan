@@ -156,6 +156,7 @@ fuse = na do pro o bez      ; these words are said as one word with the next, st
                             ; as a whole (Czech prepositions)
 fuse-max = 3                ; … only when the next word has at most this many syllables
                             ; (the Slovak reference voice)
+fuse-keep = yes             ; … keeping the stress of the next word (Slovenian v, z)
 promote-before-final = a az ; these words take primary stress before a last word of the
                             ; clause that is `word p s` in [unstressed] (Hungarian)
 vowel-mark-except = u       ; a word written with one of these letters first is marked `⁂⁑`
@@ -350,6 +351,7 @@ cardinal-rules yes          ; cardinals by the CLDR rules of lang/numbers/ord-<t
 ordinal-before SET max=31 мая ; a number before one of these words is an ordinal of SET
                             ; (improved and normalise-only mode; min=/max= limit it)
 plural east-slavic          ; currency nouns: one for 1, 21, 31…, plural for 2-4, 22-24…
+plural slovenian            ; … one for 01, `currency-dual` for 02, plural for 03-04, many for the rest
 currency-rules ₴ spellout-cardinal-feminine ; the amount before this currency's word by
                             ; this CLDR rule set (двадцять одна гривня)
 [dates]                     ; dates written with digits (improved and normalise-only mode;

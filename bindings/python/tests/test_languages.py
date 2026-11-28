@@ -302,3 +302,11 @@ def test_kazakh():
     assert uccharan.phonemize("оқу", lang="kazakh", improved=True) == "woqˈʊw"
     assert uccharan.normalize("5-ке", "kk").text == "беске"
     assert uccharan.normalize("5-ші", "kk").text == "бесінші"
+
+
+def test_slovenian():
+    # Penultimate stress by default, the list, the dual of the euro.
+    assert "sl" in uccharan.LANGUAGES
+    assert uccharan.phonemize("volk", lang="sl") == "ʋˈoːwk"
+    assert uccharan.phonemize("otrok", lang="slovenian", improved=True) == "ɔtrˈɔːk"
+    assert uccharan.normalize("2 €", "sl").text == "dva evra"

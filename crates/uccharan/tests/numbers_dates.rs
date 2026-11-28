@@ -789,3 +789,19 @@ fn slovak_numbers_money_dates() {
         assert_eq!(norm(Lang::Sk, t), want, "{t}");
     }
 }
+
+#[test]
+fn slovenian_numbers_money_dates() {
+    for (t, want) in [
+        ("1 €", "en evro"),
+        ("2 €", "dva evra"),
+        ("3 €", "trije evri"),
+        ("5 €", "pet evrov"),
+        ("102 €", "sto dva evra"),
+        ("21", "enaindvajset"),
+        ("5. maja 2024", "peti maja dva tisoč štiriindvajset"),
+        ("npr. to", "na primer to"),
+    ] {
+        assert_eq!(norm(Lang::Sl, t), want, "{t}");
+    }
+}

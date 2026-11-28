@@ -305,6 +305,10 @@ pub enum Plural {
     /// genitive plural); plural: the rest (Latvian, Lithuanian; Icelandic,
     /// which has no many form, takes the plural there).
     Baltic,
+    /// One: ending in 01; dual: ending in 02; plural: ending in 03-04;
+    /// many: the rest (Slovenian: en evro, dva evra, trije evri, pet
+    /// evrov).
+    Slovenian,
 }
 
 /// Currency words that agree with the amount (improved mode and
@@ -320,6 +324,9 @@ pub struct MoneyWords {
     /// (`plural slavic` / `plural czech` / `plural east-slavic` /
     /// `plural baltic`).
     pub many: Vec<(char, Vec<String>)>,
+    /// `currency-dual € evra`: the word(s) after an amount ending in 02
+    /// (`plural slovenian`).
+    pub dual: Vec<(char, Vec<String>)>,
     /// `currency-count € 1 un`: the words for the amount N before this
     /// currency's word (`*` for every currency).
     pub count: Vec<(char, u64, Vec<String>)>,
@@ -363,6 +370,10 @@ impl MoneyWords {
                 plural
             }
             Plural::Czech if (2..=4).contains(&n) => plural,
+            Plural::Slovenian if n % 100 == 1 => one,
+            Plural::Slovenian if n % 100 == 2 => find(&self.dual, sign).or(plural),
+            Plural::Slovenian if (3..=4).contains(&(n % 100)) => plural,
+            Plural::Slovenian => find(&self.many, sign).or(plural),
             Plural::Slavic | Plural::Czech => find(&self.many, sign).or(plural),
             _ => plural,
         }
@@ -672,12 +683,13 @@ impl Numbers {
                 "currency-before" => n.currency_before = v.trim() == "yes",
                 "unit-first" => n.unit_first = v.trim() == "yes",
                 "and-below-ten" => n.and_unit = Some(v.trim().to_string()),
-                "currency-plural" | "currency-many" | "currency-singular" => {
+                "currency-plural" | "currency-many" | "currency-singular" | "currency-dual" => {
                     if let Some((sign, rest)) = words.split_first() {
                         if let Some(c) = n.sign_of(sign) {
                             let v = match k {
                                 "currency-plural" => &mut n.money.plural,
                                 "currency-many" => &mut n.money.many,
+                                "currency-dual" => &mut n.money.dual,
                                 _ => &mut n.money.singular,
                             };
                             v.push((c, rest.to_vec()));
@@ -699,6 +711,7 @@ impl Numbers {
                         "czech" => Plural::Czech,
                         "east-slavic" => Plural::EastSlavic,
                         "baltic" => Plural::Baltic,
+                        "slovenian" => Plural::Slovenian,
                         _ => Plural::One,
                     }
                 }

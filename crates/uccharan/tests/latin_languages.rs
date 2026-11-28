@@ -1169,3 +1169,34 @@ fn slovak() {
         assert_eq!(got, uccharan::profile::nfd(want), "{text}");
     }
 }
+
+#[test]
+fn slovenian() {
+    // Compatible mode: the reference voice's long stressed vowels, its open
+    // o before another o, ə in sem, w and the fused v and z; improved mode
+    // with the stress list and u̯.
+    check(
+        Lang::Sl,
+        &[
+            (
+                "Naučila sem se francosko.",
+                "nawtʃˈiːla səm sˈeː frantsˈɔːskɔ.",
+            ),
+            ("v hiši", "uxˈiːʃi"),
+            ("z mano", "zmˈaːnɔ"),
+            ("volk", "ʋˈoːwk"),
+        ],
+    );
+    let p = Phonemizer::new();
+    let mut opt = Options::new(Lang::Sl);
+    opt.mode = uccharan::Mode::Improved;
+    for (text, want) in [
+        ("otrok", "ɔtrˈɔːk"),
+        ("govorim", "ɡɔʋɔrˈiːm"),
+        ("volk", "ʋˈoːu̯k"),
+        ("dober", "dˈoːbər"),
+    ] {
+        let got = uccharan::profile::nfd(&p.phonemize(text, &opt));
+        assert_eq!(got, uccharan::profile::nfd(want), "{text}");
+    }
+}
