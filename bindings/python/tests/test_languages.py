@@ -284,3 +284,11 @@ def test_lithuanian():
     assert uccharan.phonemize("vanduo", lang="lithuanian", improved=True) == "vandˈuo"
     assert uccharan.normalize("15000", "lt").text == "penkiolika tūkstančių"
     assert uccharan.normalize("21 €", "lt").text == "dvidešimt vienas euras"
+
+
+def test_slovak():
+    # Initial stress, ô and ie, the reference voice's w; euro agreement.
+    assert "sk" in uccharan.LANGUAGES
+    assert uccharan.phonemize("dievča", lang="sk") == "dʲiˈewtʃa"
+    assert uccharan.phonemize("kôň", lang="slovak", improved=True) == "kˈu̯oɲ"
+    assert uccharan.normalize("3 €", "sk").text == "tri eurá"

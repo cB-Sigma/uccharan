@@ -38,6 +38,9 @@ pub struct Rbnf {
     /// ending in 2-9, other for the rest and for 11-19 (dvidešimt vienas
     /// tūkstantis, du tūkstančiai, dešimt tūkstančių).
     pub lithuanian: bool,
+    /// `plural: czech`: the `few` form of `$(cardinal,…)$` is used for 2, 3
+    /// and 4 only (Slovak dvadsaťdva tisíc), not for 22-24, 32-34, …
+    pub czech: bool,
 }
 
 /// The ordinal rule file of a language, when it has one.
@@ -67,6 +70,7 @@ pub fn ordinal_rules_for(tag: &str) -> Option<&'static str> {
         "sr" => SR,
         "hr" => HR,
         "bs" => BS,
+        "sk" => SK,
         "sv" => include_str!("../lang/numbers/ord-sv.txt"),
         "ka" => include_str!("../lang/numbers/ord-ka.txt"),
         "tr" => include_str!("../lang/numbers/ord-tr.txt"),
@@ -74,11 +78,12 @@ pub fn ordinal_rules_for(tag: &str) -> Option<&'static str> {
     })
 }
 
-/// Serbian, Croatian and Bosnian: one CLDR file holds the cardinal and the ordinal rule sets (it
+/// Serbian, Croatian, Bosnian and Slovak: one CLDR file holds the cardinal and the ordinal rule sets (it
 /// is both the ordinal file and the number rule file).
 const SR: &str = include_str!("../lang/numbers/ord-sr.txt");
 const HR: &str = include_str!("../lang/numbers/ord-hr.txt");
 const BS: &str = include_str!("../lang/numbers/ord-bs.txt");
+const SK: &str = include_str!("../lang/numbers/ord-sk.txt");
 
 /// The rule file of a language, when it has one.
 pub fn rules_for(tag: &str) -> Option<&'static str> {
@@ -86,6 +91,7 @@ pub fn rules_for(tag: &str) -> Option<&'static str> {
         "sr" => SR,
         "hr" => HR,
         "bs" => BS,
+        "sk" => SK,
         "bn" => include_str!("../lang/numbers/bn.txt"),
         "fa" => include_str!("../lang/numbers/fa.txt"),
         "gu" => include_str!("../lang/numbers/gu.txt"),
@@ -124,6 +130,8 @@ impl Rbnf {
             }
             if line == "plural: east-slavic" {
                 r.east_slavic = true;
+            } else if line == "plural: czech" {
+                r.czech = true;
             } else if let Some(v) = line.strip_prefix("point:") {
                 r.point = v.trim().to_string();
             } else if let Some(v) = line.strip_prefix("minus:") {
@@ -273,6 +281,8 @@ impl Rbnf {
                     };
                     let few = if self.lithuanian {
                         (2..=9).contains(&(q % 10)) && !teen
+                    } else if self.czech {
+                        (2..=4).contains(&q)
                     } else {
                         (2..=4).contains(&(q % 10)) && !(12..=14).contains(&(q % 100))
                     };

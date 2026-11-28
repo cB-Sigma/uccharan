@@ -152,6 +152,8 @@ letter-names = yes          ; a single consonant letter is said by its name
 dotless-i = yes             ; capital I is the dotless ı (Turkish)
 fuse = na do pro o bez      ; these words are said as one word with the next, stressed again
                             ; as a whole (Czech prepositions)
+fuse-max = 3                ; … only when the next word has at most this many syllables
+                            ; (the Slovak reference voice)
 promote-before-final = a az ; these words take primary stress before a last word of the
                             ; clause that is `word p s` in [unstressed] (Hungarian)
 vowel-mark-except = u       ; a word written with one of these letters first is marked `⁂⁑`

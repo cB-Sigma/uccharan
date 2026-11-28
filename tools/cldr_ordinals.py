@@ -17,7 +17,8 @@ the file serves as its number rule file too (``number-rules = yes``).
 Bosnian: CLDR's ``bs.xml`` has no ordinals and its cardinals are not
 usable (ekavian dve, jedinica for the feminine one, no plural forms of
 hiljada), so Bosnian's file is Croatian's (``hr.xml``) with the Bosnian
-scale words: hiljada for tisuća, milion for milijun.
+scale words: hiljada for tisuća, milion for milijun. Slovak: tisíc does not change after a number (dvetisíc,
+päťtisíc), where CLDR writes tisíce after 2-4.
 """
 
 from __future__ import annotations
@@ -34,7 +35,9 @@ FILE = {"nb": "no", "sr": "sr_Latn"}
 # (Russian, Ukrainian, Serbian, Croatian, Bosnian).
 EAST_SLAVIC = {"ru", "uk", "sr", "hr", "bs"}
 # point, minus and percent words (Pravopis / Hrvatski pravopis usage).
-HEADER = {"sr": ("zarez", "minus", "posto"), "hr": ("zarez", "minus", "posto"), "bs": ("zarez", "minus", "posto")}
+# Languages whose plural "few" is 2-4 only (Slovak: dvadsaťdva tisíc).
+CZECH_PLURAL = {"sk"}
+HEADER = {"sk": ("čiarka", "mínus", "percent"), "sr": ("zarez", "minus", "posto"), "hr": ("zarez", "minus", "posto"), "bs": ("zarez", "minus", "posto")}
 
 
 def sets_of(rules: str) -> dict[str, list[str]]:
@@ -82,6 +85,9 @@ def main() -> int:
             xml = r.read().decode("utf-8")
         rules = re.search(r"<rbnfRules><!\[CDATA\[(.*?)\]\]></rbnfRules>", xml, re.S).group(1)
         sets = sets_of(rules)
+        if lang == "sk":
+            for name in sets:
+                sets[name] = [ln.replace("$(cardinal,one{tisíc}few{tisíce}other{tisíc})$", "tisíc") for ln in sets[name]]
         if lang in BORROW:
             # Bosnian: Croatian's rule sets with the Bosnian scale words.
             sets = BORROW[lang]
@@ -102,6 +108,8 @@ def main() -> int:
         ]
         if lang in HEADER:
             out += [f"point: {HEADER[lang][0]}", f"minus: {HEADER[lang][1]}", f"percent: {HEADER[lang][2]}"]
+        if lang in CZECH_PLURAL:
+            out.append("plural: czech")
         if lang in EAST_SLAVIC:
             # $(cardinal,one{…})$ takes the "one" form for 21, 31, … too.
             out.append("plural: east-slavic")

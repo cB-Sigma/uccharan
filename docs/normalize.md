@@ -254,6 +254,11 @@ Number spans carry `value` (the digits read).
   agreeing with the amount, clock times, abbreviations in both alphabets; a Cyrillic text gets its
   words in Cyrillic, as Serbian does (`Имам 5 KM.` Имам пет марака.). Gold set:
   `tools/eval/gold/norm/bs.tsv`.
+- **Slovak** (sk): CLDR's Slovak rules (dvadsaťjeden, dve tisíc), ordinals with a full stop
+  (`5. mája` piateho mája), dates (`12.5.2024` dvanásteho mája dve tisíc dvadsaťštyri), clock
+  times, decimals with čiarka, `€ $ £ ¥ ¢` agreeing with the amount (jedno euro, tri eurá, päť eur),
+  `%` as percent, abbreviations (`napr.`, `t. j.`, `atď.`, `tzv.`, …). Gold set:
+  `tools/eval/gold/norm/sk.tsv`.
 - **Other Indian languages** (bn, mr, ne, gu, pa, or, te, kn, ta, ml, as, kok, si, sd, ur): numbers in
   any of the Indic digit blocks or ASCII, with the language's number words, `%` and `₹`. Dates,
   times and phone numbers are read part by part. For bn, gu, kn, ml, mr, ne, or, pa, ta, te and ur the number words are the standard written

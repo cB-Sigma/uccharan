@@ -1,0 +1,27 @@
+# Slovak: written by hand before the Slovak normaliser was measured; split
+# fixed then. Defaults: CLDR's Slovak rules (masculine cardinals, numbers
+# under 100 written as one word), tisíc unchanged after a count, ordinals
+# with a full stop, dates with the day as a genitive ordinal and the month in
+# the genitive, the year as a number, currency words agreeing with the
+# amount (1 euro, 2-4 eurá, 5 eur).
+# split	class	input	expected	options
+dev	cardinal	5	päť
+heldout	cardinal	21	dvadsaťjeden
+dev	cardinal	2000	dve tisíc || dvetisíc
+heldout	cardinal	3456	tri tisíc štyristopäťdesiatšesť || tritisíc štyristo päťdesiatšesť || tri tisíc štyristo päťdesiatšesť
+dev	ordinal	5. mája	piateho mája
+heldout	ordinal	3. ročník	tretí ročník
+dev	decimal	3,5	tri čiarka päť
+heldout	decimal	12,75	dvanásť čiarka sedemdesiatpäť
+dev	money	5 €	päť eur
+heldout	money	1 €	jedno euro
+heldout	money	3 €	tri eurá
+dev	money	21 €	dvadsaťjeden eur
+dev	date	12.5.2024	dvanásteho mája dve tisíc dvadsaťštyri || dvanásteho mája dvetisícdvadsaťštyri
+heldout	date	3.10.1999	tretieho októbra tisíc deväťsto deväťdesiatdeväť || tretieho októbra tisícdeväťstodeväťdesiatdeväť
+dev	time	10:30	desať tridsať
+heldout	time	21:45	dvadsaťjeden štyridsaťpäť
+dev	percent	5%	päť percent
+heldout	percent	50 %	päťdesiat percent
+dev	abbreviation	napr.	napríklad
+heldout	abbreviation	atď.	a tak ďalej

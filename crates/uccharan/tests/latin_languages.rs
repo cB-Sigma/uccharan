@@ -1101,3 +1101,31 @@ fn lithuanian() {
         );
     }
 }
+
+#[test]
+fn slovak() {
+    // Compatible mode: the reference voice's w, prepositions said with a
+    // short next word, ô and ie; improved mode with u̯, the rising
+    // diphthongs and voicing before a vowel across words.
+    check(
+        Lang::Sk,
+        &[
+            ("na stole", "nˈastole"),
+            ("dievča", "dʲiˈewtʃa"),
+            ("mäso", "mˈeso"),
+            ("krv", "kˈr̩w"),
+        ],
+    );
+    let p = Phonemizer::new();
+    let mut opt = Options::new(Lang::Sk);
+    opt.mode = uccharan::Mode::Improved;
+    for (text, want) in [
+        ("dievča", "dʲˈi̯eu̯tʃa"),
+        ("kôň", "kˈu̯oɲ"),
+        ("brat otca", "brˈad ˈottsa"),
+        ("politika", "pˈolitˌika"),
+    ] {
+        let got = uccharan::profile::nfd(&p.phonemize(text, &opt));
+        assert_eq!(got, uccharan::profile::nfd(want), "{text}");
+    }
+}

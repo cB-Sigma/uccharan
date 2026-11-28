@@ -300,3 +300,10 @@ test("Lithuanian: palatalisation, listed stress, scale words in the count's form
   assert.equal((await uccharan.normalize("15000", { lang: "lt" })).text, "penkiolika tūkstančių");
   assert.equal((await uccharan.normalize("21 €", { lang: "lt" })).text, "dvidešimt vienas euras");
 });
+
+test("Slovak: both modes and the normaliser", async () => {
+  assert.ok(uccharan.LANGUAGES.includes("sk"));
+  assert.equal(await uccharan.phonemize("dievča", { lang: "sk" }), "dʲiˈewtʃa");
+  assert.equal(await uccharan.phonemize("kôň", { lang: "slovak", improved: true }), "kˈu̯oɲ");
+  assert.equal((await uccharan.normalize("3 €", { lang: "sk" })).text, "tri eurá");
+});

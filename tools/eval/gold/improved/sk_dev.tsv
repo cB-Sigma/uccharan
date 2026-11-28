@@ -1,0 +1,32 @@
+# Slovak: improved-mode gold set, dev split (rules may be adjusted on it).
+# Written by hand with the test split; split fixed then.
+# Sources (standard descriptions; no phonemizer): Kráľ, Pravidlá slovenskej
+#   výslovnosti (1984, 2009); Hanulíková and Hamann, "Slovak", Journal of
+#   the IPA 40 (2010); Wikipedia, "Slovak phonology" and "Help:IPA/Slovak".
+# Notation: improved mode. Long vowels with ː; ä as e; the diphthongs i̯e,
+# i̯a, i̯u, u̯o and ou̯; v at the end of a syllable as u̯; h as ɦ; syllabic
+# r̩ and l̩; d t n l palatal (dʲ tʲ ɲ ʎ) where the spelling or the native
+# rule makes them so. check=ipa: segments must equal one expected form after
+# notational normalisation (stress marks, tie bars, non-syllabic and
+# syllabic marks removed); the primary stress must fall on the same vowel.
+# id	word	expected
+sk-d01	stôl	ˈstu̯ol
+sk-d02	vieš	ˈvi̯eʃ
+sk-d03	priateľ	ˈpri̯atʲeʎ
+sk-d04	ťava	ˈtʲava
+sk-d05	nebo	ˈɲebo
+sk-d06	slnko	ˈsl̩ŋko
+sk-d07	krv	ˈkr̩u̯
+sk-d08	dôležité	ˈdu̯oleʒiteː
+sk-d09	hlavné	ˈɦlau̯neː
+sk-d10	ruka	ˈruka
+sk-d11	dedina	ˈdʲedʲina
+sk-d12	kritický	ˈkritit͡skiː
+sk-d13	prezident	ˈprezident
+sk-d14	lekár	ˈlekaːr
+sk-d15	mnou	ˈmnou̯
+sk-d16	zub	ˈzup
+sk-d17	vtedy	ˈftedi
+sk-d18	podiel	ˈpodi̯el
+sk-d19	medzi	ˈmedzi
+sk-d20	banka	ˈbaŋka

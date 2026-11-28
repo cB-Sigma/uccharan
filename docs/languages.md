@@ -88,6 +88,7 @@ Runs on that machine differ by about ±10 %.
 | Serbian | `sr` | `sr` | Tatoeba, 2,000 sentences (84 % Cyrillic, 16 % Latin) | 0.09 % | 0.06 % | 1.5× † | Piper `sr_RS` (serbski_institut, 2 speakers) |
 | Croatian | `hr` | `hr` | Tatoeba, 2,000 sentences | 0.17 % | 0.13 % | 1.6× † | none (no Piper or other open voice found for Croatian) |
 | Bosnian | `bs` | `bs` | Tatoeba, 856 sentences (all of Tatoeba's held-out half) | 0.13 % | 0.12 % | 1.5× † | none (no Piper or other open voice found for Bosnian) |
+| Slovak | `sk` | `sk` | Tatoeba, 2,000 sentences | 0.46 % | 0.21 % | 1.35× † | Piper `sk_SK` (lili) |
 | Korean (Hangul) | `ko` | `ko` ❖ | Tatoeba, 2,000 sentences; FLORES-200, 1,012 sentences | 0.13 %; 0.45 % | 0.13 %; 0.35 % | 2.6× ❖ | Piper `ko_KR` (kss), Kitten TTS 2 Mini (3 Korean voices) |
 | Mandarin Chinese (simplified and traditional characters) | `cmn` (`zh`) | `cmn` ✧ | Tatoeba, 2,000 sentences | 0.41 % | 0.37 % | 2.7× ✧ | Piper `zh_CN` (huayan); Kokoro's Chinese voices take misaki's own phonemes (see below) |
 | Cantonese (traditional and simplified characters) | `yue` (`zh-hk`) | `yue` ✧ | Tatoeba, 2,000 sentences | 0.26 % | 0.26 % | 1.8× ✧ | none (no open voice reads espeak-ng's `yue` phonemes; see below) |
@@ -1260,6 +1261,24 @@ convertible mark (`KM`, `BAM`) and the month names januar … decembar (genitive
 hiljada. CLDR's Bosnian number rules have no ordinals and cardinals that cannot be used (dve, no
 plural of hiljada), so `lang/numbers/ord-bs.txt` is CLDR's Croatian file with hiljada and milion
 (`tools/cldr_ordinals.py`). No open voice is known to be trained on the `bs` phonemes.
+
+**Slovak** (`sk`, also `slk`, `slo`, `sk-sk`; espeak voice `sk`, as the Piper `sk_SK` voice uses),
+`lang/sk.lang`, written from Kráľ's *Pravidlá slovenskej výslovnosti* and the JIPA illustration
+of Slovak: initial stress, long vowels, ä as e, the diphthongs ie ia iu ô (improved mode i̯e i̯a
+i̯u u̯o) and ou, d t n palatal before e i í ie and as ď ť ň, ľ, but hard in the demonstratives
+(ten, tento, vtedy), in a prefix before i (odísť), in the adjective endings -é, -tej, -dej and in
+loanword stems and endings (kritický, politika, prezident, štúdium, inteligentný), syllabic r l ŕ
+ĺ, dz dž, regressive voicing and devoicing at the end of the clause; improved mode also voices a
+final obstruent before a vowel or a sonorant of the next word (brat otca [brad otsa]) and reads v
+at the end of a syllable as u̯ and h as ɦ. The rhythmic law is part of the spelling: the reading
+keeps the length that is written, which already obeys it and marks its exceptions. **Compatible
+mode** follows espeak-ng 1.52's voice: w for v at the end of a syllable, prepositions (na, po, pri,
+bez, o, pod, so) said as one word with a next word of up to three syllables (new option
+`fuse-max`), the first part of ie counted for the rhythm of secondary stress but never stressed,
+dʑ for dz, and its hard consonants in some words. Numbers by CLDR's Slovak rules
+(`lang/numbers/ord-sk.txt`, with tisíc unchanged after a count and the Czech-style plural `plural:
+czech` in the rule engine), ordinals, dates, clock times, the euro and other currencies agreeing
+with the amount (jedno euro, tri eurá, päť eur), abbreviations.
 
 **Spanish** (`es`) is the first language on the Latin-script engine (`crates/uccharan/src/latin.rs`):
 letter rules, the Spanish stress rule with written accents, secondary stress on alternate syllables,

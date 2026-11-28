@@ -1,0 +1,43 @@
+# Slovak: improved-mode gold set, test split. Written by hand before any work on
+# the language was measured on it; split fixed when written. Test rows are
+# scored once per change of the language and never used to adjust rules.
+# Sources (standard descriptions; no phonemizer): Kráľ, Pravidlá slovenskej
+#   výslovnosti (1984, 2009); Hanulíková and Hamann, "Slovak", Journal of
+#   the IPA 40 (2010); Wikipedia, "Slovak phonology" and "Help:IPA/Slovak".
+# Notation: improved mode. Long vowels with ː; ä as e; the diphthongs i̯e,
+# i̯a, i̯u, u̯o and ou̯; v at the end of a syllable as u̯; h as ɦ; syllabic
+# r̩ and l̩; d t n l palatal (dʲ tʲ ɲ ʎ) where the spelling or the native
+# rule makes them so. check=ipa: segments must equal one expected form after
+# notational normalisation (stress marks, tie bars, non-syllabic and
+# syllabic marks removed); the primary stress must fall on the same vowel.
+# id	word	expected
+sk-t01	mäso	ˈmeso
+sk-t02	kôň	ˈku̯oɲ
+sk-t03	pieseň	ˈpi̯eseɲ
+sk-t04	ďakujem	ˈdʲakujem
+sk-t05	deti	ˈdʲetʲi
+sk-t06	ľudia	ˈʎudʲi̯a
+sk-t07	krk	ˈkr̩k
+sk-t08	vlk	ˈvl̩k
+sk-t09	pravda	ˈprau̯da
+sk-t10	chlieb	ˈxli̯ep
+sk-t11	hrad	ˈɦrat
+sk-t12	dub	ˈdup
+sk-t13	päť	ˈpetʲ
+sk-t14	tento	ˈtento
+sk-t15	krásny	ˈkraːsni
+sk-t16	nádherný	ˈnaːdɦerniː
+sk-t17	všetko	ˈfʃetko
+sk-t18	kniha	ˈkɲiɦa
+sk-t19	dobrý	ˈdobriː
+sk-t20	štvrtok	ˈʃtvr̩tok
+sk-t21	jablko	ˈjabl̩ko
+sk-t22	Bratislava	ˈbratʲislava
+sk-t23	politika	ˈpolitika
+sk-t24	študent	ˈʃtudent
+sk-t25	dievča	ˈdʲi̯eu̯tʃa
+sk-t26	hovoriť	ˈɦovoritʲ
+sk-t27	tebou	ˈtʲebou̯
+sk-t28	vždy	ˈvʒdi
+sk-t29	odísť	ˈodiːsʲtʲ | ˈodiːstʲ
+sk-t30	zemiak	ˈzemi̯ak

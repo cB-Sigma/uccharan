@@ -774,3 +774,18 @@ fn bosnian_numbers_money_dates() {
         assert_eq!(norm(Lang::Bs, t), want, "{t}");
     }
 }
+
+#[test]
+fn slovak_numbers_money_dates() {
+    for (t, want) in [
+        ("1 €", "jedno euro"),
+        ("3 €", "tri eurá"),
+        ("5 €", "päť eur"),
+        ("5. mája", "piateho mája"),
+        ("12.5.2024", "dvanásteho mája dve tisíc dvadsaťštyri"),
+        ("3,5 %", "tri čiarka päť percent"),
+        ("napr. to", "napríklad to"),
+    ] {
+        assert_eq!(norm(Lang::Sk, t), want, "{t}");
+    }
+}

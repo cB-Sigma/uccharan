@@ -1,0 +1,248 @@
+{
+ "language": "sk",
+ "reference": "espeak-ng 1.52.0 voice sk (library API)",
+ "set": "heldout",
+ "sentence_level": {
+  "sentences": 2000,
+  "reference_symbols": 63821,
+  "per": 0.004622303003713512,
+  "per_without_stress": 0.0043779050913414766,
+  "exact_sentence": 0.9485,
+  "exact_sentence_without_stress": 0.9545,
+  "piper_shape_per": 0.004453502415458937,
+  "piper_shape_exact_sentence": 0.9485,
+  "word_count_mismatch_sentences": 184,
+  "errors_by_class": {
+   "consonant": {
+    "count": 154,
+    "share": 0.5220338983050847,
+    "per_contribution": 0.0024129988561758667
+   },
+   "stress": {
+    "count": 53,
+    "share": 0.17966101694915254,
+    "per_contribution": 0.0008304476582942918
+   },
+   "vowel": {
+    "count": 45,
+    "share": 0.15254237288135594,
+    "per_contribution": 0.000705097068363078
+   },
+   "length": {
+    "count": 32,
+    "share": 0.10847457627118644,
+    "per_contribution": 0.0005014023597248554
+   },
+   "other": {
+    "count": 5,
+    "share": 0.01694915254237288,
+    "per_contribution": 7.834411870700867e-05
+   },
+   "diacritic": {
+    "count": 5,
+    "share": 0.01694915254237288,
+    "per_contribution": 7.834411870700867e-05
+   },
+   "word-boundary": {
+    "count": 1,
+    "share": 0.003389830508474576,
+    "per_contribution": 1.5668823741401733e-05
+   }
+  },
+  "top_confusions": [
+   {
+    "edit": "∅→ʲ",
+    "count": 34
+   },
+   {
+    "edit": "ˈ→∅",
+    "count": 33
+   },
+   {
+    "edit": "ː→∅",
+    "count": 32
+   },
+   {
+    "edit": "e→∅",
+    "count": 30
+   },
+   {
+    "edit": "n→ɲ",
+    "count": 29
+   },
+   {
+    "edit": "ˌ→∅",
+    "count": 13
+   },
+   {
+    "edit": "t→d",
+    "count": 9
+   },
+   {
+    "edit": "s→z",
+    "count": 9
+   },
+   {
+    "edit": "d→∅",
+    "count": 8
+   },
+   {
+    "edit": "o→∅",
+    "count": 8
+   },
+   {
+    "edit": "m→∅",
+    "count": 8
+   },
+   {
+    "edit": "l→∅",
+    "count": 6
+   },
+   {
+    "edit": "s→∅",
+    "count": 5
+   },
+   {
+    "edit": "̩→∅",
+    "count": 5
+   },
+   {
+    "edit": "ʒ→∅",
+    "count": 5
+   },
+   {
+    "edit": "ɲ→∅",
+    "count": 5
+   },
+   {
+    "edit": "f→w",
+    "count": 4
+   },
+   {
+    "edit": "ˌ→ˈ",
+    "count": 4
+   },
+   {
+    "edit": "i→∅",
+    "count": 4
+   },
+   {
+    "edit": "n→∅",
+    "count": 3
+   },
+   {
+    "edit": "ʲ→∅",
+    "count": 2
+   },
+   {
+    "edit": "ʃ→ʒ",
+    "count": 2
+   },
+   {
+    "edit": "x→ɣ",
+    "count": 2
+   },
+   {
+    "edit": "z→∅",
+    "count": 2
+   },
+   {
+    "edit": "k→∅",
+    "count": 2
+   }
+  ],
+  "word_error_by_class": {
+   "lexicon": {
+    "words": 7987,
+    "wrong": 116,
+    "rate": 0.014523600851383498
+   }
+  },
+  "by_subset": {
+   "with-digits": {
+    "sentences": 9,
+    "per": 0.15485074626865672,
+    "exact_sentence": 0.7777777777777778
+   },
+   "no-digits": {
+    "sentences": 1991,
+    "per": 0.002055809654337121,
+    "exact_sentence": 0.9492717227523857
+   }
+  },
+  "examples_of_disagreement": [
+   {
+    "id": "12912081",
+    "text": "Veľmi rád počúvam jazz.",
+    "reference": "vˈeʎmi rˈaːt pˈotʃuːvam jˈass",
+    "uccharan": "vˈeʎmi rˈaːt pˈotʃuːvam jˈazs"
+   },
+   {
+    "id": "9948865",
+    "text": "Boli ste o desiatej doma?",
+    "reference": "bˈoli stʲe o dʲˈesiˌatej dˈoma",
+    "uccharan": "bˈoli stʲe ˈo dʲˈesiˌatej dˈoma"
+   },
+   {
+    "id": "4989228",
+    "text": "V záhrade sú pekné kvety.",
+    "reference": "v zˈaːhrade suː pˈekneː kvˈeti",
+    "uccharan": "v zˈaːhradʲe suː pˈekneː kvˈeti"
+   },
+   {
+    "id": "10048302",
+    "text": "Tom skryl knihu pod vankúš.",
+    "reference": "tˈom skrˈil kɲˈihu pˈotvaŋkuːʃ",
+    "uccharan": "tˈom skrˈil kɲˈihu pˈodvaŋkuːʃ"
+   },
+   {
+    "id": "9357935",
+    "text": "Tom nedostal žiadne správy.",
+    "reference": "tˈom ɲˈedostal ʒiˈadne sprˈaːvi",
+    "uccharan": "tˈom ɲˈedostal ʒiˈade sprˈaːvi"
+   },
+   {
+    "id": "9030958",
+    "text": "Píšte, čo budem diktovať.",
+    "reference": "pˈiːʃtʲe tʃo bˈudʲem dˈiktovatʲ",
+    "uccharan": "pˈiːʃtʲe tʃo bˈudʲem dʲˈiktovatʲ"
+   },
+   {
+    "id": "13629717",
+    "text": "Dnes je sobota, 6. decembra 2025.",
+    "reference": "dɲˈes je sˈobota ʃˈezdʲ dˈetsembra dvˈetʲˈisiːdʑ dvˈatsatʲpˈætʲ",
+    "uccharan": "dɲˈes je sˈobota ʃˈezdʲ dʲˈetsembra dvˈe tʲˈisiːdʑ dvˈatsatʲpˈætʲ"
+   },
+   {
+    "id": "12779472",
+    "text": "Toma uniesli mimozemšťania.",
+    "reference": "tˈoma ˈuniˌesli mˈimozˌemʃtʲaɲia",
+    "uccharan": "tˈoma ˈuɲiˌesli mˈimozˌemʃtʲaɲia"
+   },
+   {
+    "id": "12767184",
+    "text": "Nikdy nestrácajte nádej.",
+    "reference": "ɲˈikdi ɲˈestraːtsˌajtʲe nˈaːdʲej",
+    "uccharan": "ɲˈikdi ɲˈestraːtsˌajtʲe nˈaːdej"
+   },
+   {
+    "id": "12706603",
+    "text": "Nie je devätnáste storočie.",
+    "reference": "ɲiˌe je dʲˈevetnˌaːste stˈorotʃie",
+    "uccharan": "ɲiˌe je dʲˈevetnˌaːstʲe stˈorotʃie"
+   },
+   {
+    "id": "14025657",
+    "text": "Normálna frekvencia je u každého človeka individuálna.",
+    "reference": "nˈormaːlna frˈekventsia je ˈuː kˈaʒdeːho tʃlˈoveka ˈindivˌiduˌaːlna",
+    "uccharan": "nˈormaːlna frˈekventsia je ˈu kˈaʒdeːho tʃlˈoveka ˈindʲivˌiduˌaːlna"
+   },
+   {
+    "id": "9817260",
+    "text": "Tom nám kúpil niečo pod zub.",
+    "reference": "tˈom nˈaːm kˈuːpil ɲiˈetʃo pˈodzup",
+    "uccharan": "tˈom nˈaːm kˈuːpil ɲiˈetʃo pˈodʑup"
+   }
+  ]
+ }
+}

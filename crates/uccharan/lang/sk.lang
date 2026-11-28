@@ -1,0 +1,678 @@
+# Slovak. espeak-ng voice "sk", as the Piper sk_SK voice (lili) uses.
+#
+# Written for uccharan from descriptions of standard Slovak: Kráľ,
+# Pravidlá slovenskej výslovnosti (1984, 2009); Hanulíková and Hamann,
+# "Slovak" (Journal of the IPA 40, 2010); Wikipedia "Slovak phonology" and
+# "Help:IPA/Slovak". The compatible-mode habits (w for v at the end of a
+# syllable, the open æ of the voice's number words, prepositions said with
+# the next word, its unstressed words) were found by comparing outputs with
+# the reference voice on the development sentences; espeak-ng's own rules
+# were not used.
+#
+# The rhythmic law (no two long syllables in a row) is part of Slovak
+# spelling: the reading keeps the length the text writes, so words the
+# law shortens are already written short and its exceptions (-ia, -iu,
+# páví) keep their length.
+
+[meta]
+tag = sk
+vowels = a e i o u æ ṛ ḷ ǐ ǒ
+# The first part of ie, ia, iu and the second of ô count as syllables for
+# the rhythm of secondary stress but never take the stress.
+unstressable = ǐ
+stress = initial
+secondary = auto
+stress-options = final-no-secondary
+fuse = na po pri bez o pod so
+fuse-max = 3
+spell-vowels = aáäeéiíoóôuúyýĺŕrl
+spell-stress = first
+number-rules = yes
+caps-words = a v k s z o i
+respell-suffixes = a u e i y om ov ka ky ke ku ou ám ách ami mi
+
+[classes]
+V = a e i o u æ ṛ ḷ r̩ l̩ ǐ ǒ
+# Consonant phonemes by their characters (ts tʃ dz dʒ end in s ʃ z ʒ).
+C = b d f ɡ h j k l ʎ m n ɲ p r s ʃ t v z ʒ x ʲ
+VL = p t k f s ʃ x h
+VO = b d ɡ z ʒ
+Str = ˈ ˌ
+Nh = b c č d ď f g h j k l ľ p r s š t ť v z ž
+Obs = p t k f s ʃ x h b d ɡ z ʒ
+Sec = ˌ
+LV = ː
+A = a y u e o i
+
+[letters.compat]
+# d, t, n stay hard (written here ŧ đ ŉ for [pre]) in loanword endings and
+# stems (kritický, politika, prezident, kontinent, štúdium, inteligentný,
+# identita), in the feminine adjective endings -tej, -dej (tej istej), and in a prefix before i (odísť, podiel).
+t -> ŧ / _ ick | _ ik{A} # | _ ikou # | _ ent | # in _ e | # kon _ i | _ ej #
+d -> đ / _ ent | _ ium | # i _ en | . _ ej # | # o _ i | # po _ i | # na _ i | # pre _ i | # o _ í | # po _ í | # na _ í | # pre _ í
+n -> ŉ / _ ent
+
+[letters.improved]
+# d, t, n stay hard (written here ŧ đ ŉ for [pre]) in loanword endings and
+# stems (kritický, politika, prezident, kontinent, štúdium, inteligentný,
+# identita), in the feminine adjective endings -tej, -dej (tej istej), and in a prefix before i (odísť, podiel).
+t -> ŧ / _ ick | _ ik{A} # | _ ikou # | _ ent | # in _ e | # kon _ i | _ ej #
+d -> đ / _ ent | _ ium | # i _ en | . _ ej # | # o _ i | # po _ i | # na _ i | # pre _ i | # o _ í | # po _ í | # na _ í | # pre _ í
+n -> ŉ / _ ent
+
+[pre]
+# d t n are hard before é (adjective endings: dôležité, hlavné) and where a
+# respelling writes ŧ đ ŋ (ten, tento; loanwords; see [letters.compat]).
+dé -> deː
+té -> teː
+né -> neː
+ŧ -> t
+đ -> d
+ŉ -> n
+# Diphthongs: the first part is not a syllable of its own (ǐ, ǒ, ǔ until
+# after the stress rule).
+die -> dʲǐe
+dia -> dʲǐa
+diu -> dʲǐu
+di -> dʲi
+dí -> dʲiː
+de -> dʲe
+dé -> dʲeː
+tie -> tʲǐe
+tia -> tʲǐa
+tiu -> tʲǐu
+ti -> tʲi
+tí -> tʲiː
+te -> tʲe
+té -> tʲeː
+nie -> ɲǐe
+nia -> ɲǐa
+niu -> ɲǐu
+ni -> ɲi
+ní -> ɲiː
+ne -> ɲe
+né -> ɲeː
+ie -> ǐe
+ia -> ǐa
+iu -> ǐu
+ô -> uǒ
+ou -> oǔ
+ch -> x
+dž -> dʒ
+ď -> dʲ
+ť -> tʲ
+ň -> ɲ
+ľ -> ʎ
+ĺ -> ḷː
+ŕ -> ṛː
+á -> aː
+é -> eː
+í -> iː
+ó -> oː
+ú -> uː
+ý -> iː
+y -> i
+ä -> e
+š -> ʃ
+ž -> ʒ
+č -> tʃ
+c -> ts
+g -> ɡ
+w -> v
+q -> kv
+x -> ks
+
+[pre.2]
+# Syllabic r and l: between consonants, or before a consonant at the start
+# of a word (krk, vlk, prst, zamrznutý).
+r -> ṛ / {C} _ {C} | # _ {C} | {C} _ #
+l -> ḷ / {C} _ {C} | # _ {C} | {C} _ #
+
+[pre.improved]
+# Improved mode: ô is the rising diphthong u̯o (its o the syllable).
+uǒ -> ŭo
+
+[post]
+ṛ -> r̩
+ḷ -> l̩
+# Voicing: an obstruent takes the voicing of the obstruent after it (v is
+# devoiced to f but voices nothing).
+b -> p / _ {VL}
+d -> t / _ {VL}
+dʲ -> tʲ / _ {VL}
+ɡ -> k / _ {VL}
+z -> s / _ {VL}
+ʒ -> ʃ / _ {VL}
+p -> b / _ {VO}
+t -> d / _ {VO}
+tʲ -> dʲ / _ {VO}
+tʃ -> dʒ / _ {VO}
+ts -> dz / _ {VO}
+s -> z / _ {VO}
+ʃ -> ʒ / _ {VO}
+dz -> ts / _ {VL}
+n -> ŋ / _ k | _ ɡ
+
+[clause]
+# The one-letter prepositions keep their consonant (z ktorých, s tebou).
+z -> z / ‿ _ ‿ | # _ ‿
+s -> s / ‿ _ ‿ | # _ ‿
+v -> v / ‿ _ ‿ | # _ ‿
+k -> k / ‿ _ ‿ | # _ ‿
+stʲ -> zdʲ / _ ‿ {VO}
+dz -> ts / _ ‿ {VL} | _ #
+h -> x / _ # | _ ‿ {VL}
+# Across words: voicing before an obstruent, devoicing before a voiceless
+# one and at the end of the clause (the reference voice keeps the voicing
+# of a final consonant before a vowel or a sonorant).
+p -> b / _ ‿ {VO}
+t -> d / _ ‿ {VO}
+tʲ -> dʲ / _ ‿ {VO}
+s -> z / _ ‿ {VO}
+ʃ -> ʒ / _ ‿ {VO}
+x -> ɣ / _ ‿ {VO}
+tʃ -> dʒ / _ ‿ {VO}
+ts -> dz / _ ‿ {VO}
+b -> p / _ ‿ {VL} | _ #
+d -> t / _ ‿ {VL} | _ #
+dʲ -> tʲ / _ ‿ {VL} | _ #
+ɡ -> k / _ ‿ {VL} | _ #
+z -> s / _ ‿ {VL} | _ #
+ʒ -> ʃ / _ ‿ {VL} | _ #
+dʒ -> tʃ / _ ‿ {VL} | _ #
+
+[clause.improved]
+# Standard Slovak also voices a final obstruent before a vowel or a
+# sonorant that starts the next word (brat otca [brad otsa]).
+p -> b / _ ‿ {V} | _ ‿ ˈ | _ ‿ m | _ ‿ n | _ ‿ l | _ ‿ r | _ ‿ j | _ ‿ v
+t -> d / _ ‿ {V} | _ ‿ ˈ | _ ‿ m | _ ‿ n | _ ‿ l | _ ‿ r | _ ‿ j | _ ‿ v
+k -> ɡ / _ ‿ {V} | _ ‿ ˈ | _ ‿ m | _ ‿ n | _ ‿ l | _ ‿ r | _ ‿ j | _ ‿ v
+s -> z / _ ‿ {V} | _ ‿ ˈ | _ ‿ m | _ ‿ n | _ ‿ l | _ ‿ r | _ ‿ j | _ ‿ v
+ʃ -> ʒ / _ ‿ {V} | _ ‿ ˈ | _ ‿ m | _ ‿ n | _ ‿ l | _ ‿ r | _ ‿ j | _ ‿ v
+
+[post.compat]
+# The reference voice: v after a vowel at the end of a syllable as w, else
+# f before a voiceless consonant; ou at the end of a word as oʊ.
+v -> w / {V} _ {Obs} | {V} _ l | {V} _ # | {LV} _ {Obs} | {LV} _ #
+v -> f / _ {VL}
+ǔ -> ʊ
+ǐ -> i
+ǒ -> o
+# dz as dʑ.
+dz -> dʑ
+
+[post.improved]
+# Improved mode: v at the end of a syllable as u̯, the diphthongs written
+# with their non-syllabic part, h voiced.
+v -> u̯ / {V} _ {C} | {V} _ # | {LV} _ {C} | {LV} _ #
+v -> f / _ {VL}
+ǔ -> u̯
+# The stress mark before the whole diphthong.
+ǐˈ -> ˈi̯
+ǐˌ -> ˌi̯
+ŭˈ -> ˈu̯
+ŭˌ -> ˌu̯
+ǐ -> i̯
+ŭ -> u̯
+h -> ɦ
+
+[unstressed.compat]
+je 0 0
+sa 0 p
+si 0 0
+som 0 0
+sme 0 0
+ste 0 0
+sú 0 0
+bol 0 0
+ho 0 0
+že 0 0
+čo 0 0
+a 0 0
+v 0 0
+k 0 0
+s 0 0
+z 0 0
+ako s s
+alebo s s
+nie s s
+aj 0 0
+byť 0 0
+na 0 0
+
+[unstressed.improved]
+# Clitics and the one-consonant prepositions.
+je 0 0
+sa 0 0
+si 0 0
+som 0 0
+sme 0 0
+ste 0 0
+sú 0 0
+ho 0 0
+mu 0 0
+mi 0 0
+ti 0 0
+ma 0 0
+ťa 0 0
+že 0 0
+a 0 0
+i 0 0
+v 0 0
+k 0 0
+s 0 0
+z 0 0
+by 0 0
+
+[respell]
+# Words whose d, t, n stay hard before e or i: the demonstratives, and
+# frequent loanwords (Kráľ 1984: palatalisation is native).
+ten ŧen
+tento ŧento
+tej ŧej
+tejto ŧejto
+tí ŧí
+títo ŧíto
+tie ŧie
+tieto ŧieto
+vtedy vŧedy
+teda ŧeda
+všade všađe
+žiaden žiađen
+študent štuđent
+student stuđent
+hotel ŧotel
+hoteli hoŧeli
+materiál maŧeriál
+materiály maŧeriály
+moderný mođerný
+moderná mođerná
+moderné mođerné
+latinský laŧinský
+latinské laŧinské
+latinčina laŧinčina
+informatívny informaŧívny
+inteligentný inŧeligentný
+inteligentná inŧeligentná
+kriminálnici kriminálŉici
+India inđia
+Indii inđii
+internet inŧernet
+telefón ŧelefón
+televízia ŧelevízia
+politika poliŧika
+žiadne žiađe
+geniálny geŉiálny
+test ŧest
+testoval ŧestoval
+klimatický klimaŧický
+inštinkt inšŧinkt
+
+[respell.compat]
+# Words the reference voice reads with a hard d, t or n.
+správne správŉe
+konkrétne konkréŧŉe
+teraz ŧeraz
+neho ŉeho
+sesternica sesŧernica
+diaľke điaľke
+hrade hrađe
+
+
+[spell]
+a ˈaː
+á dˌl̩heːˈaː
+ä ʃˈiroːkeːˌeː
+b bˈeː
+c tsˈeː
+č tʃˈeː
+d dˈeː
+ď dʲˈeː
+e ˈeː
+f ˈef
+g ɡˈeː
+h hˈaː
+i ˈiː
+j jˈeː
+k kˈaː
+l ˈel
+ľ ˈeʎ
+m ˈem
+n ˈen
+ň ˈeɲ
+o ˈoː
+ô ˈuo
+p pˈeː
+q kvˈeː
+r ˈer
+s ˈes
+š ˈeʃ
+t tˈeː
+ť tʲˈeː
+u ˈuː
+v vˈeː
+w dvˈojiteːvˌeː
+x ˈiks
+y ˈipsilon
+z zˈet
+ž ʒˈet
+
+[numbers]
+0 nula#
+1 jeden#
+2 dva#
+3 tri#
+4 štyri#
+5 päť#
+6 šesť#
+7 sedem#
+8 osem#
+9 deväť#
+10 desať#
+11 jedenásť#
+12 dvanásť#
+13 trinásť#
+14 štrnásť#
+15 pätnásť#
+16 šestnásť#
+17 sedemnásť#
+18 osemnásť#
+19 devätnásť#
+20 dvadsať#
+21 dvadsať-jeden#
+22 dvadsať-dva#
+23 dvadsať-tri#
+24 dvadsať-štyri#
+25 dvadsať-päť#
+26 dvadsať-šesť#
+27 dvadsať-sedem#
+28 dvadsať-osem#
+29 dvadsať-deväť#
+30 tridsať#
+31 tridsať-jeden#
+32 tridsať-dva#
+33 tridsať-tri#
+34 tridsať-štyri#
+35 tridsať-päť#
+36 tridsať-šesť#
+37 tridsať-sedem#
+38 tridsať-osem#
+39 tridsať-deväť#
+40 štyridsať#
+41 štyridsať-jeden#
+42 štyridsať-dva#
+43 štyridsať-tri#
+44 štyridsať-štyri#
+45 štyridsať-päť#
+46 štyridsať-šesť#
+47 štyridsať-sedem#
+48 štyridsať-osem#
+49 štyridsať-deväť#
+50 päťdesiat#
+51 päťdesiat-jeden#
+52 päťdesiat-dva#
+53 päťdesiat-tri#
+54 päťdesiat-štyri#
+55 päťdesiat-päť#
+56 päťdesiat-šesť#
+57 päťdesiat-sedem#
+58 päťdesiat-osem#
+59 päťdesiat-deväť#
+60 šesťdesiat#
+61 šesťdesiat-jeden#
+62 šesťdesiat-dva#
+63 šesťdesiat-tri#
+64 šesťdesiat-štyri#
+65 šesťdesiat-päť#
+66 šesťdesiat-šesť#
+67 šesťdesiat-sedem#
+68 šesťdesiat-osem#
+69 šesťdesiat-deväť#
+70 sedemdesiat#
+71 sedemdesiat-jeden#
+72 sedemdesiat-dva#
+73 sedemdesiat-tri#
+74 sedemdesiat-štyri#
+75 sedemdesiat-päť#
+76 sedemdesiat-šesť#
+77 sedemdesiat-sedem#
+78 sedemdesiat-osem#
+79 sedemdesiat-deväť#
+80 osemdesiat#
+81 osemdesiat-jeden#
+82 osemdesiat-dva#
+83 osemdesiat-tri#
+84 osemdesiat-štyri#
+85 osemdesiat-päť#
+86 osemdesiat-šesť#
+87 osemdesiat-sedem#
+88 osemdesiat-osem#
+89 osemdesiat-deväť#
+90 deväťdesiat#
+91 deväťdesiat-jeden#
+92 deväťdesiat-dva#
+93 deväťdesiat-tri#
+94 deväťdesiat-štyri#
+95 deväťdesiat-päť#
+96 deväťdesiat-šesť#
+97 deväťdesiat-sedem#
+98 deväťdesiat-osem#
+99 deväťdesiat-deväť#
+100 sto#
+200 dvesto#
+300 tristo#
+400 štyristo#
+500 päťsto#
+600 šesťsto#
+700 sedemsto#
+800 osemsto#
+900 deväťsto#
+scale100 sto#
+count-form 1000 *dva# dve#
+1000 tisíc#
+1000+ tisíc#
+scale1000 tisíc#
+scale1000+ tisíc#
+many1000 tisíc#
+1000000 milión#
+1000000+ milión#
+scale1000000 milióny#
+scale1000000+ milióny#
+many1000000 miliónov#
+decimal comma
+point čiarka#
+minus mínus#
+fraction number
+dot-word bodka#
+dot-groups no
+group space-improved
+percent percent#
+ordinal-dot spellout-ordinal-masculine
+# "5. mája": the day before a month name in the genitive.
+ordinal-before spellout-ordinal-masculine-genitive max=31 januára februára marca apríla mája júna júla augusta septembra októbra novembra decembra
+currency € ¤euro#
+currency $ ¤dolár#
+currency £ ¤libra#
+currency ¥ ¤jen#
+currency ¢ ¤cent#
+plural czech
+currency-plural € eurá
+currency-many € eur
+currency-plural $ doláre
+currency-many $ dolárov
+currency-plural £ libry
+currency-many £ libier
+currency-plural ¥ jeny
+currency-many ¥ jenov
+currency-plural ¢ centy
+currency-many ¢ centov
+currency-count € 1 jedno
+currency-count € 2 dve
+currency-count £ 1 jedna
+currency-count £ 2 dve
+time colon dot
+
+[words]
+nula# nˈula
+jeden# jˈeden
+dva# dvˈa
+tri# trˈi
+štyri# ʃtˈiɾi
+päť# pˈætʲ
+šesť# ʃˈestʲ
+sedem# sˈedʲem
+osem# ˈosem
+deväť# dʲˈevætʲ
+desať# dʲˈesatʲ
+jedenásť# jˈedenaːstʲ
+dvanásť# dvˈanaːstʲ
+trinásť# trˈinaːstʲ
+štrnásť# ʃtr̩nˈaːstʲ
+pätnásť# pˈætnaːstʲ
+šestnásť# ʃˈestnaːstʲ
+sedemnásť# sˈedʲemnaːstʲ
+osemnásť# ˈosemnaːstʲ
+devätnásť# dʲˈevætnaːstʲ
+dvadsať# dvˈatsatʲ
+dvadsať-jeden# dvˈatsatʲjˈeden
+dvadsať-dva# dvˈatsadʲdvˈa
+dvadsať-tri# dvˈatsatʲtrˈi
+dvadsať-štyri# dvˈatsatʲʃtˈiɾi
+dvadsať-päť# dvˈatsatʲpˈætʲ
+dvadsať-šesť# dvˈatsatʲʃˈestʲ
+dvadsať-sedem# dvˈatsatʲsˈedʲem
+dvadsať-osem# dvˈatsatʲˈosem
+dvadsať-deväť# dvˈatsadʲdʲˈevætʲ
+tridsať# trˈitsatʲ
+tridsať-jeden# trˈitsatʲjˈeden
+tridsať-dva# trˈitsadʲdvˈa
+tridsať-tri# trˈitsatʲtrˈi
+tridsať-štyri# trˈitsatʲʃtˈiɾi
+tridsať-päť# trˈitsatʲpˈætʲ
+tridsať-šesť# trˈitsatʲʃˈestʲ
+tridsať-sedem# trˈitsatʲsˈedʲem
+tridsať-osem# trˈitsatʲˈosem
+tridsať-deväť# trˈitsadʲdʲˈevætʲ
+štyridsať# ʃtˈiɾitsatʲ
+štyridsať-jeden# ʃtˈiɾitsatʲjˈeden
+štyridsať-dva# ʃtˈiɾitsadʲdvˈa
+štyridsať-tri# ʃtˈiɾitsatʲtrˈi
+štyridsať-štyri# ʃtˈiɾitsatʲʃtˈiɾi
+štyridsať-päť# ʃtˈiɾitsatʲpˈætʲ
+štyridsať-šesť# ʃtˈiɾitsatʲʃˈestʲ
+štyridsať-sedem# ʃtˈiɾitsatʲsˈedʲem
+štyridsať-osem# ʃtˈiɾitsatʲˈosem
+štyridsať-deväť# ʃtˈiɾitsadʲdʲˈevætʲ
+päťdesiat# pˈædʲdʲesjat
+päťdesiat-jeden# pˈædʲdʲesjatjˈeden
+päťdesiat-dva# pˈædʲdʲesjaddvˈa
+päťdesiat-tri# pˈædʲdʲesjattrˈi
+päťdesiat-štyri# pˈædʲdʲesjatʃtˈiɾi
+päťdesiat-päť# pˈædʲdʲesjatpˈætʲ
+päťdesiat-šesť# pˈædʲdʲesjatʃˈestʲ
+päťdesiat-sedem# pˈædʲdʲesjatsˈedʲem
+päťdesiat-osem# pˈædʲdʲesjatˈosem
+päťdesiat-deväť# pˈædʲdʲesjaddʲˈevætʲ
+šesťdesiat# ʃˈezdʲdʲesjat
+šesťdesiat-jeden# ʃˈezdʲdʲesjatjˈeden
+šesťdesiat-dva# ʃˈezdʲdʲesjaddvˈa
+šesťdesiat-tri# ʃˈezdʲdʲesjattrˈi
+šesťdesiat-štyri# ʃˈezdʲdʲesjatʃtˈiɾi
+šesťdesiat-päť# ʃˈezdʲdʲesjatpˈætʲ
+šesťdesiat-šesť# ʃˈezdʲdʲesjatʃˈestʲ
+šesťdesiat-sedem# ʃˈezdʲdʲesjatsˈedʲem
+šesťdesiat-osem# ʃˈezdʲdʲesjatˈosem
+šesťdesiat-deväť# ʃˈezdʲdʲesjaddʲˈevætʲ
+sedemdesiat# sˈedʲemdʲˌesjat
+sedemdesiat-jeden# sˈedʲemdʲˌesjatjˈeden
+sedemdesiat-dva# sˈedʲemdʲˌesjaddvˈa
+sedemdesiat-tri# sˈedʲemdʲˌesjattrˈi
+sedemdesiat-štyri# sˈedʲemdʲˌesjatʃtˈiɾi
+sedemdesiat-päť# sˈedʲemdʲˌesjatpˈætʲ
+sedemdesiat-šesť# sˈedʲemdʲˌesjatʃˈestʲ
+sedemdesiat-sedem# sˈedʲemdʲˌesjatsˈedʲem
+sedemdesiat-osem# sˈedʲemdʲˌesjatˈosem
+sedemdesiat-deväť# sˈedʲemdʲˌesjaddʲˈevætʲ
+osemdesiat# ˈosemdʲˌesjat
+osemdesiat-jeden# ˈosemdʲˌesjatjˈeden
+osemdesiat-dva# ˈosemdʲˌesjaddvˈa
+osemdesiat-tri# ˈosemdʲˌesjattrˈi
+osemdesiat-štyri# ˈosemdʲˌesjatʃtˈiɾi
+osemdesiat-päť# ˈosemdʲˌesjatpˈætʲ
+osemdesiat-šesť# ˈosemdʲˌesjatʃˈestʲ
+osemdesiat-sedem# ˈosemdʲˌesjatsˈedʲem
+osemdesiat-osem# ˈosemdʲˌesjatˈosem
+osemdesiat-deväť# ˈosemdʲˌesjaddʲˈevætʲ
+deväťdesiat# dˈevædʲdʲˌesjat
+deväťdesiat-jeden# dˈevædʲdʲˌesjatjˈeden
+deväťdesiat-dva# dˈevædʲdʲˌesjaddvˈa
+deväťdesiat-tri# dˈevædʲdʲˌesjattrˈi
+deväťdesiat-štyri# dˈevædʲdʲˌesjatʃtˈiɾi
+deväťdesiat-päť# dˈevædʲdʲˌesjatpˈætʲ
+deväťdesiat-šesť# dˈevædʲdʲˌesjatʃˈestʲ
+deväťdesiat-sedem# dˈevædʲdʲˌesjatsˈedʲem
+deväťdesiat-osem# dˈevædʲdʲˌesjatˈosem
+deväťdesiat-deväť# dˈevædʲdʲˌesjaddʲˈevætʲ
+sto# stˈo
+dvesto# dvˈestˈo
+tristo# trˈistˈo
+štyristo# ʃtˈiɾistˈo
+päťsto# pˈætʲstˈo
+šesťsto# ʃˈestʲstˈo
+sedemsto# sˈedʲemstˈo
+osemsto# ˈosemstˈo
+deväťsto# dʲˈevætʲstˈo
+dve# dvˈe
+tisíc# tʲˈisiːts
+milión# mˈilioːn
+milióny# mˈiliˌoːni
+miliónov# mˈiliˌoːnou
+čiarka# tʃjˌarka
+mínus# mˈiːnus
+bodka# bˌotka
+percent# pˈertsent
+¤euro# ˈeuro
+¤dolár# dˈolaːr
+¤libra# lˈibra
+¤jen# jˈen
+¤cent# tsˈent
+
+[dates]
+# Dates written with digits (improved and normalise-only mode): the day as a
+# genitive ordinal, the month in the genitive, the year as a number.
+# Month names: Unicode CLDR common/main/sk.xml (format, wide).
+pattern D M Y
+day ordinal spellout-ordinal-masculine-genitive
+year cardinal
+month1 januára
+month2 februára
+month3 marca
+month4 apríla
+month5 mája
+month6 júna
+month7 júla
+month8 augusta
+month9 septembra
+month10 októbra
+month11 novembra
+month12 decembra
+
+[abbreviations]
+napr. napríklad
+t.j. to jest
+atď. a tak ďalej
+tzv. takzvaný
+resp. respektíve
+č. číslo
+ul. ulica
+str. strana
+Ing. inžinier
+Mgr. magister
+Bc. bakalár
+mil. miliónov
+mld. miliárd
+tis. tisíc
+min. minút
+hod. hodín
+km kilometrov
+kg kilogramov

@@ -7,6 +7,18 @@ All notable changes are listed here. The format follows
 
 ### Added
 
+- **Slovak** (`sk`, also `slk`, `slo`, `sk-sk`, `slovak`; espeak voice `sk`, as the Piper `sk_SK`
+  voice uses), `lang/sk.lang`: initial stress, long vowels, ä, the diphthongs ie ia iu ô ou, palatal
+  and hard d t n, syllabic r and l, regressive voicing and clause-final devoicing; improved mode
+  with u̯ for a syllable-final v, the rising diphthongs, ɦ and voicing before a vowel or sonorant
+  across words; compatible mode with the reference voice's w, its secondary-stress rhythm and its
+  fused prepositions (new `fuse-max` option: only before a word of up to N syllables). The rhythmic
+  law is kept as the spelling writes it. Numbers by CLDR's Slovak rules (`lang/numbers/ord-sk.txt`,
+  tisíc unchanged after a count; new `plural: czech` in the rule engine), ordinals, dates, clock
+  times, currencies agreeing with the amount, abbreviations. Held-out Tatoeba (2,000 sentences)
+  against espeak-ng 1.52.0: PER 0.46 % (0.21 % without digits); improved-mode gold set 29/30 test
+  words; normaliser rows 10/10 held-out; 1.35× espeak-ng's speed. Python, WebAssembly, C and the
+  demo take the new tag; the WebAssembly core is 2,690,809 bytes with Georgian, Lithuanian and Slovak.
 - **Lithuanian** (`lt`, also `lt-lt`, `lit`, `lithuanian`; espeak voice `lt`). Letter rules written
   from descriptions of the language (not from espeak-ng): the long vowels, palatalisation before
   front vowels and a soft i, ia as e, assimilation and final devoicing; the free stress on the

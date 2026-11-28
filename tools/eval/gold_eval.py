@@ -70,6 +70,7 @@ IMPROVED = [
     ("sr", "Serbian"),
     ("hr", "Croatian"),
     ("bs", "Bosnian"),
+    ("sk", "Slovak"),
     ("th", "Thai"),
     ("ka", "Georgian"),
 ]

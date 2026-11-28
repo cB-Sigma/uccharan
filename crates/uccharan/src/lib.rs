@@ -269,6 +269,8 @@ languages! {
     /// Bosnian in Latin or Cyrillic script (espeak voice `bs`; Serbian's
     /// rules with its own, see [`sh`]).
     Bs "bs" ["bos", "bs-ba", "bs-latn", "bs-cyrl", "bosnian"] Latin, Some(concat!(include_str!("../lang/sh.lang"), "\n", include_str!("../lang/bs.lang")));
+    /// Slovak (espeak voice `sk`).
+    Sk "sk" ["slk", "slo", "sk-sk", "slovak"] Latin, Some(include_str!("../lang/sk.lang"));
 }
 
 impl Lang {
