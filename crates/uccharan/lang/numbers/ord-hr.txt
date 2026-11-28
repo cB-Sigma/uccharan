@@ -1,0 +1,187 @@
+# Ordinal number words of 'hr': rule sets from Unicode CLDR
+# common/rbnf/hr.xml (Unicode License v3, see NOTICE), written out by
+# tools/cldr_ordinals.py.
+point: zarez
+minus: minus
+percent: posto
+plural: east-slavic
+%spellout-cardinal-feminine:
+0: nula;
+1: jedna;
+2: dvije;
+3: =%spellout-cardinal-masculine=;
+20: <%%cardinal-prefix-tens<deset[ i >>];
+100: sto[ >>];
+200: <%%cardinal-prefix-hundreds<sto[ >>];
+1000: tisuću[ >>];
+2000: <%spellout-cardinal-feminine< $(cardinal,one{tisuću}few{tisuće}other{tisuća})$[ >>];
+1000000: <%spellout-cardinal-masculine< $(cardinal,one{milijun}few{milijuna}other{milijuna})$[ >>];
+1000000000: <%spellout-cardinal-feminine< $(cardinal,one{milijarda}few{milijarde}other{milijardi})$[ >>];
+1000000000000: <%spellout-cardinal-masculine< $(cardinal,one{bilijun}few{bilijuna}other{bilijuna})$[ >>];
+1000000000000000: <%spellout-cardinal-feminine< $(cardinal,one{bilijarda}few{bilijarde}other{bilijardi})$[ >>];
+%spellout-cardinal-masculine:
+0: nula;
+1: jedan;
+2: dva;
+3: tri;
+4: četiri;
+5: pet;
+6: šest;
+7: sedam;
+8: osam;
+9: devet;
+10: deset;
+11: jedanaest;
+12: dvanaest;
+13: trinaest;
+14: četrnaest;
+15: petnaest;
+16: šesnaest;
+17: sedamnaest;
+18: osamnaest;
+19: devetnaest;
+20: <%%cardinal-prefix-tens<deset[ i >>];
+100: sto[ >>];
+200: <%%cardinal-prefix-hundreds<sto[ >>];
+1000: tisuću[ >>];
+2000: <%spellout-cardinal-feminine< $(cardinal,one{tisuću}few{tisuće}other{tisuća})$[ >>];
+1000000: <%spellout-cardinal-masculine< $(cardinal,one{milijun}few{milijuna}other{milijuna})$[ >>];
+1000000000: <%spellout-cardinal-feminine< $(cardinal,one{milijarda}few{milijarde}other{milijardi})$[ >>];
+1000000000000: <%spellout-cardinal-masculine< $(cardinal,one{bilijun}few{bilijuna}other{bilijuna})$[ >>];
+1000000000000000: <%spellout-cardinal-feminine< $(cardinal,one{bilijarda}few{bilijarde}other{bilijardi})$[ >>];
+%spellout-cardinal-neuter:
+0: nula;
+1: jedno;
+2: dva;
+3: =%spellout-cardinal-masculine=;
+20: <%%cardinal-prefix-tens<deset[ i >>];
+100: sto[ >>];
+200: <%%cardinal-prefix-hundreds<sto[ >>];
+1000: tisuću[ >>];
+2000: <%spellout-cardinal-feminine< $(cardinal,one{tisuću}few{tisuće}other{tisuća})$[ >>];
+1000000: <%spellout-cardinal-masculine< $(cardinal,one{milijun}few{milijuna}other{milijuna})$[ >>];
+1000000000: <%spellout-cardinal-feminine< $(cardinal,one{milijarda}few{milijarde}other{milijardi})$[ >>];
+1000000000000: <%spellout-cardinal-masculine< $(cardinal,one{bilijun}few{bilijuna}other{bilijuna})$[ >>];
+1000000000000000: <%spellout-cardinal-feminine< $(cardinal,one{bilijarda}few{bilijarde}other{bilijardi})$[ >>];
+%spellout-numbering:
+0: =%spellout-cardinal-masculine=;
+1000: [tisuću >>|tisuća];
+2000: <%spellout-cardinal-feminine< $(cardinal,one{tisuća}few{tisuće}other{tisuća})$[ >>];
+1000000: milijun[ >>];
+2000000: <%spellout-cardinal-masculine< $(cardinal,one{milijun}few{milijuna}other{milijuna})$[ >>];
+1000000000: milijarda[ >>];
+2000000000: <%spellout-cardinal-feminine< $(cardinal,one{milijarda}few{milijarde}other{milijardi})$[ >>];
+1000000000000: bilijun[ >>];
+2000000000000: <%spellout-cardinal-masculine< $(cardinal,one{bilijun}few{bilijuna}other{bilijuna})$[ >>];
+1000000000000000: bilijarda[ >>];
+2000000000000000: <%spellout-cardinal-feminine< $(cardinal,one{bilijarda}few{bilijarde}other{bilijardi})$[ >>];
+%spellout-ordinal-feminine:
+0: =%%spellout-ordinal-base=a;
+%spellout-ordinal-feminine-genitive:
+0: =%%spellout-ordinal-base=e;
+%spellout-ordinal-masculine:
+0: nulti;
+1: prvi;
+2: drugi;
+3: treći;
+4: četvrti;
+5: peti;
+6: šesti;
+7: sedmi;
+8: osmi;
+9: deveti;
+10: deseti;
+11: =%spellout-cardinal-masculine=i;
+20: <%%cardinal-prefix-tens<deset[ >>|i];
+100: [sto >>|stoti];
+200: [<%%cardinal-prefix-hundreds<sto >>|<%%cardinal-prefix-hundreds<stoti];
+1000: [tisuću >>|tisućiti];
+2000: [<%spellout-cardinal-feminine< $(cardinal,one{tisuća}few{tisuće}other{tisuća})$ >>|<%%prefixconjoined<tisućiti];
+1000000: [<%spellout-cardinal-masculine< $(cardinal,one{milijun}few{milijuna}other{milijuna})$ >>|milijunti];
+2000000: [<%spellout-cardinal-masculine< $(cardinal,one{milijun}few{milijuna}other{milijuna})$ >>|<%%prefixconjoined<milijunti];
+1000000000: [<%spellout-cardinal-feminine< $(cardinal,one{milijarda}few{milijarde}other{milijardi})$ >>|milijarditi];
+2000000000: [<%spellout-cardinal-feminine< $(cardinal,one{milijarda}few{milijarde}other{milijardi})$ >>|<%%prefixconjoined<milijarditi];
+1000000000000: [<%spellout-cardinal-masculine< $(cardinal,one{bilijun}few{bilijuna}other{bilijuna})$ >>|bilijunti];
+2000000000000: [<%spellout-cardinal-masculine< $(cardinal,one{bilijun}few{bilijuna}other{bilijuna})$ >>|<%%prefixconjoined<bilijunti];
+1000000000000000: [<%spellout-cardinal-feminine< $(cardinal,one{bilijarda}few{bilijarde}other{bilijardi})$ >>|bilijarditi];
+2000000000000000: [<%spellout-cardinal-feminine< $(cardinal,one{bilijarda}few{bilijarde}other{bilijardi})$ >>|<%%prefixconjoined<bilijarditi];
+%spellout-ordinal-masculine-genitive:
+0: nultog;
+1: prvog;
+2: drugog;
+3: trećeg;
+4: =%%spellout-ordinal-base=og;
+%spellout-ordinal-neuter:
+0: nulto;
+1: prvo;
+2: drugo;
+3: treće;
+4: =%%spellout-ordinal-base=o;
+20: <%%cardinal-prefix-tens<deset[ >>|o];
+100: [sto >>|stoto];
+200: [<%%cardinal-prefix-hundreds<sto >>|<%%cardinal-prefix-hundreds<stoto];
+1000: [tisuću >>|tisućito];
+2000: [<%spellout-cardinal-feminine< $(cardinal,one{tisuća}few{tisuće}other{tisuća})$ >>|<%%prefixconjoined<tisućito];
+1000000: [<%spellout-cardinal-masculine< $(cardinal,one{milijun}few{milijuna}other{milijuna})$ >>|milijunto];
+2000000: [<%spellout-cardinal-masculine< $(cardinal,one{milijun}few{milijuna}other{milijuna})$ >>|<%%prefixconjoined<milijunto];
+1000000000: [<%spellout-cardinal-feminine< $(cardinal,one{milijarda}few{milijarde}other{milijardi})$ >>|milijardito];
+2000000000: [<%spellout-cardinal-feminine< $(cardinal,one{milijarda}few{milijarde}other{milijardi})$ >>|<%%prefixconjoined<milijardito];
+1000000000000: [<%spellout-cardinal-masculine< $(cardinal,one{bilijun}few{bilijuna}other{bilijuna})$ >>|bilijunto];
+2000000000000: [<%spellout-cardinal-masculine< $(cardinal,one{bilijun}few{bilijuna}other{bilijuna})$ >>|<%%prefixconjoined<bilijunto];
+1000000000000000: [<%spellout-cardinal-feminine< $(cardinal,one{bilijarda}few{bilijarde}other{bilijardi})$ >>|bilijardito];
+2000000000000000: [<%spellout-cardinal-feminine< $(cardinal,one{bilijarda}few{bilijarde}other{bilijardi})$ >>|<%%prefixconjoined<bilijardito];
+%%cardinal-prefix-hundreds:
+0: =%spellout-cardinal-masculine=;
+2: dvje;
+3: =%spellout-cardinal-masculine=;
+%%cardinal-prefix-tens:
+1: jedan;
+2: dva;
+3: tri;
+4: četr;
+5: pe;
+6: šez;
+7: sedam;
+8: osam;
+9: deve;
+10: =%spellout-cardinal-masculine=;
+%%prefixconjoined:
+0: =%spellout-cardinal-masculine=;
+1: jedno;
+2: dvo;
+3: tro;
+4: četvero;
+5: peto;
+6: šesto;
+7: sedmo;
+8: osmo;
+9: =%spellout-cardinal-masculine=o;
+20: <%%cardinal-prefix-tens<deset[>>];
+100: sto[>>];
+200: <%%cardinal-prefix-hundreds<sto[>>];
+%%spellout-ordinal-base:
+0: nult;
+1: prv;
+2: drug;
+3: treć;
+4: četvrt;
+5: pet;
+6: šest;
+7: sedm;
+8: osm;
+9: devet;
+10: deset;
+11: =%spellout-cardinal-masculine=;
+20: <%%cardinal-prefix-tens<deset[ >>];
+100: [sto >>|stot];
+200: [<%%cardinal-prefix-hundreds<sto >>|<%%cardinal-prefix-hundreds<stot];
+1000: [tisuću >>|tisućit];
+2000: [<%spellout-cardinal-feminine< $(cardinal,one{tisuća}few{tisuće}other{tisuća})$ >>|<%%prefixconjoined<tisućit];
+1000000: [<%spellout-cardinal-masculine< $(cardinal,one{milijun}few{milijuna}other{milijuna})$ >>|milijunt];
+2000000: [<%spellout-cardinal-masculine< $(cardinal,one{milijun}few{milijuna}other{milijuna})$ >>|<%%prefixconjoined<milijunt];
+1000000000: [<%spellout-cardinal-feminine< $(cardinal,one{milijarda}few{milijarde}other{milijardi})$ >>|milijardit];
+2000000000: [<%spellout-cardinal-feminine< $(cardinal,one{milijarda}few{milijarde}other{milijardi})$ >>|<%%prefixconjoined<milijardit];
+1000000000000: [<%spellout-cardinal-masculine< $(cardinal,one{bilijun}few{bilijuna}other{bilijuna})$ >>|bilijunt];
+2000000000000: [<%spellout-cardinal-masculine< $(cardinal,one{bilijun}few{bilijuna}other{bilijuna})$ >>|<%%prefixconjoined<bilijunt];
+1000000000000000: [<%spellout-cardinal-feminine< $(cardinal,one{bilijarda}few{bilijarde}other{bilijardi})$ >>|bilijardit];
+2000000000000000: [<%spellout-cardinal-feminine< $(cardinal,one{bilijarda}few{bilijarde}other{bilijardi})$ >>|<%%prefixconjoined<bilijardit];

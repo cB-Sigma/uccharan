@@ -1,0 +1,29 @@
+# Croatian: written by hand before the Croatian normaliser was measured; split
+# fixed then. Defaults: CLDR's Croatian rules (spellout-numbering: dvadeset i
+# jedan, tisuću), ordinals written with a full stop as masculine ordinals,
+# dates with the month in the genitive and the year as a feminine genitive
+# ordinal (godine understood), currency words agreeing with the amount.
+# split	class	input	expected	options
+dev	cardinal	5	pet
+heldout	cardinal	21	dvadeset i jedan || dvadeset jedan
+dev	cardinal	2000	dvije tisuće
+heldout	cardinal	1000	tisuću || tisuća
+heldout	cardinal	3456	tri tisuće četiristo pedeset i šest || tri tisuće četiristo pedeset šest
+dev	ordinal	5. svibnja	peti svibnja
+heldout	ordinal	21. lipnja	dvadeset i prvi lipnja || dvadeset prvi lipnja
+heldout	ordinal	3. razred	treći razred
+dev	decimal	3,5	tri zarez pet
+heldout	decimal	12,75	dvanaest zarez sedamdeset i pet || dvanaest zarez sedamdeset pet
+dev	money	5 €	pet eura
+heldout	money	21 €	dvadeset i jedan euro || dvadeset jedan euro
+heldout	money	2 €	dva eura
+dev	money	50 kn	pedeset kuna
+heldout	money	2 kn	dvije kune
+dev	date	12.5.2024.	dvanaesti svibnja dvije tisuće dvadeset i četvrte || dvanaesti svibnja dvije tisuće dvadeset četvrte
+heldout	date	3.10.1999.	treći listopada tisuću devetsto devedeset i devete || treći listopada tisuću devetsto devedeset devete
+dev	time	10:30	deset trideset
+heldout	time	21:45	dvadeset i jedan četrdeset i pet || dvadeset jedan četrdeset pet
+dev	percent	5%	pet posto
+heldout	percent	50 %	pedeset posto
+dev	abbreviation	npr.	na primjer
+heldout	abbreviation	tj.	to jest

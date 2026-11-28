@@ -435,29 +435,12 @@ kg kilograma
 кг килограма
 
 [respell.improved]
-# Common words stressed after the first syllable (rising accents of the
-# standard language, as given in Rečnik srpskoga jezika, Matica srpska
-# 2007, and in the accent tables of Kordić 2006): the word as if written
-# with its stress.
-gospodin gospˈodin
-gospodina gospˈodina
+# Serbian (ekavian) forms; the words the three languages share are in
+# lang/sh.lang.
 lepota lepˈota
 lepotu lepˈotu
-jedanaest jedˈanaest
-sedamnaest sedˈamnaest
-osamnaest osˈamnaest
-devetnaest devˈetnaest
-pedeset pedˈeset
-šezdeset šezdˈeset
-sedamdeset sedamdˈeset
-osamdeset osamdˈeset
-devedeset devedˈeset
 milion milˈion
 miliona milˈiona
-milijarda milijˈarda
-milijarde milijˈarde
-milijardi milijˈardi
-milijardu milijˈardu
 razumem razˈumem
 razumeš razˈumeš
 razume razˈume
@@ -465,15 +448,8 @@ razumemo razˈumemo
 razumete razˈumete
 razumeju razˈumeju
 razumeti razˈumeti
-govoriti govˈoriti
-napisati napˈisati
-uraditi urˈaditi
 ponedeljak ponedˈeljak
-profesor profˈesor
-profesora profˈesora
 kompjuter kompjˈuter
-restoran restˈoran
-restorana restˈorana
 univerzitet univerzˈitet
 univerziteta univerzˈiteta
 Evropa evrˈopa
@@ -483,8 +459,3 @@ evropi evrˈopi
 evropu evrˈopu
 izvinite izvˈinite
 izvini izvˈini
-zadatak zadˈatak
-zanimljiv zanˈimljiv
-zanimljivo zanˈimljivo
-zanimljiva zanˈimljiva
-austrija ˈaustrija

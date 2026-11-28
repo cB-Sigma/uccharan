@@ -738,3 +738,25 @@ fn serbian_numbers_money_dates_in_both_scripts() {
         assert_eq!(norm(Lang::Sr, t), want, "{t}");
     }
 }
+
+#[test]
+fn croatian_numbers_money_dates() {
+    for (t, want) in [
+        ("21 €", "dvadeset i jedan euro"),
+        ("2 kn", "dvije kune"),
+        ("50 kn", "pedeset kuna"),
+        ("2000", "dvije tisuće"),
+        (
+            "5. svibnja 2024.",
+            "peti svibnja dvije tisuće dvadeset četvrte.",
+        ),
+        (
+            "12.5.2024.",
+            "dvanaesti svibnja dvije tisuće dvadeset četvrte.",
+        ),
+        ("3,5 %", "tri zarez pet posto"),
+        ("npr. ovo", "na primjer ovo"),
+    ] {
+        assert_eq!(norm(Lang::Hr, t), want, "{t}");
+    }
+}

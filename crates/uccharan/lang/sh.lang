@@ -151,7 +151,10 @@ s -> z / _ {VO}
 ʃ -> ʒ / _ {VO}
 
 [clause]
-# The same across a word boundary.
+# The same across a word boundary; the preposition s stays voiceless, and
+# st is voiced before ž too (šest žica).
+s -> s / ‿ _ ‿ | # _ ‿
+st -> zd / _ ‿ ʒ
 p -> b / _ ‿ {VOW}
 b -> p / _ ‿ {VL}
 t -> d / _ ‿ {VOW}
@@ -248,3 +251,36 @@ h -> x
 ṛ -> r̩
 n -> ŋ / _ ɡ | _ k
 {Sec} -> 0
+
+[respell.improved]
+# Common words stressed after the first syllable (rising accents of the
+# standard language, as given in Rečnik srpskoga jezika, Matica srpska
+# 2007, and in the accent tables of Kordić 2006): the word as if written
+# with its stress.
+gospodin gospˈodin
+gospodina gospˈodina
+jedanaest jedˈanaest
+sedamnaest sedˈamnaest
+osamnaest osˈamnaest
+devetnaest devˈetnaest
+pedeset pedˈeset
+šezdeset šezdˈeset
+sedamdeset sedamdˈeset
+osamdeset osamdˈeset
+devedeset devedˈeset
+milijarda milijˈarda
+milijarde milijˈarde
+milijardi milijˈardi
+milijardu milijˈardu
+govoriti govˈoriti
+napisati napˈisati
+uraditi urˈaditi
+profesor profˈesor
+profesora profˈesora
+restoran restˈoran
+restorana restˈorana
+zadatak zadˈatak
+zanimljiv zanˈimljiv
+zanimljivo zanˈimljivo
+zanimljiva zanˈimljiva
+austrija ˈaustrija

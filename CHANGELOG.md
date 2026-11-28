@@ -7,6 +7,16 @@ All notable changes are listed here. The format follows
 
 ### Added
 
+- **Croatian** (`hr`, also `hrv`, `hr-hr`, `croatian`; espeak voice `hr`; no open voice is known
+  to be trained on it), on Serbian's rules (`lang/sh.lang`) with its own (`lang/hr.lang`): the
+  reference voice's tap ɾ and æ in compatible mode, ijekavian forms of the stress list, CLDR's
+  Croatian number rules (`lang/numbers/ord-hr.txt`), tisuća and milijun, `kn`/`HRK`, Croatian month
+  names, abbreviations. Held-out Tatoeba (2,000 sentences) against espeak-ng 1.52.0: PER 0.17 %
+  (97.4 % identical); improved-mode gold set 29/30 test words; normaliser rows 13/13 held-out;
+  1.6× espeak-ng's speed. Python, WebAssembly, C and the demo take the new tag; the
+  WebAssembly core grows by 27 KB to 2,588,407 bytes. The tap and æ live in `hr.lang`; two clause
+  rules joined `sh.lang` (the preposition s stays voiceless, st voices before ž; Serbian's
+  held-out PER is unchanged at 0.09 %).
 - **Serbian** (`sr`, also `srp`, `sr-rs`, `sr-latn`, `sr-cyrl`, `sr-latn-rs`, `sr-cyrl-rs`, `sr-me`,
   `serbian`; espeak voice `sr`, as the Piper `sr_RS` voice uses), in Cyrillic or Latin script:
   Cyrillic is read as its Latin spelling (`src/sh.rs`), and normalise-only mode writes the words it

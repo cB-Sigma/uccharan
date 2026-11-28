@@ -1,0 +1,445 @@
+# Croatian. espeak-ng voice "hr" (no Piper voice is trained on it).
+# Read after lang/sh.lang, which has the letter rules shared with Serbian.
+
+[meta]
+tag = hr
+caps-words = je i a u o
+respell-suffixes = a u e i om ima ama
+
+[classes]
+Vr = a e i o u ɑ
+
+[letters.compat]
+# y in foreign names as j (Mary, York).
+y -> j / _ {V} | {V} _ | r _ #
+
+[clause.compat]
+ts -> dʑ / _ ‿ ʒ
+
+[post.compat]
+# The reference voice: unstressed (and secondary-stressed) a is æ, and r
+# before a vowel at the start of a word or after a consonant is a tap.
+a -> æ / {!Pri} _ | # _
+r -> ɾ / # _ {Vr} | {C} _ {Vr} | # _ {Str} | {C} _ {Str}
+
+[unstressed.compat]
+je 0 0
+sam 0 0
+si 0 0
+smo 0 0
+ste 0 0
+su 0 0
+li 0 0
+a 0 0
+i 0 0
+u 0 0
+o 0 0
+tko 0 0
+što 0 0
+ili s p
+nije s p
+nisam s p
+nisi s p
+nismo s p
+niste s p
+ima s p
+imamo s p
+imam s p
+imaš s p
+imate s p
+imaju s p
+nemaš s p
+nemaju s p
+nema s p
+nemam s p
+nemamo s p
+nemate s p
+nisu s p
+bile s p
+bio s s
+bila s s
+bilo s s
+bili s s
+
+[numbers]
+0 nula#
+1 jedan#
+2 dva#
+3 tri#
+4 četiri#
+5 pet#
+6 šest#
+7 sedam#
+8 osam#
+9 devet#
+10 deset#
+11 jedanaest#
+12 dvanaest#
+13 trinaest#
+14 četrnaest#
+15 petnaest#
+16 šesnaest#
+17 sedamnaest#
+18 osamnaest#
+19 devetnaest#
+20 dvadeset#
+21 dvadeset-jedan#
+22 dvadeset-dva#
+23 dvadeset-tri#
+24 dvadeset-četiri#
+25 dvadeset-pet#
+26 dvadeset-šest#
+27 dvadeset-sedam#
+28 dvadeset-osam#
+29 dvadeset-devet#
+30 trideset#
+31 trideset-jedan#
+32 trideset-dva#
+33 trideset-tri#
+34 trideset-četiri#
+35 trideset-pet#
+36 trideset-šest#
+37 trideset-sedam#
+38 trideset-osam#
+39 trideset-devet#
+40 četrdeset#
+41 četrdeset-jedan#
+42 četrdeset-dva#
+43 četrdeset-tri#
+44 četrdeset-četiri#
+45 četrdeset-pet#
+46 četrdeset-šest#
+47 četrdeset-sedam#
+48 četrdeset-osam#
+49 četrdeset-devet#
+50 pedeset#
+51 pedeset-jedan#
+52 pedeset-dva#
+53 pedeset-tri#
+54 pedeset-četiri#
+55 pedeset-pet#
+56 pedeset-šest#
+57 pedeset-sedam#
+58 pedeset-osam#
+59 pedeset-devet#
+60 šezdeset#
+61 šezdeset-jedan#
+62 šezdeset-dva#
+63 šezdeset-tri#
+64 šezdeset-četiri#
+65 šezdeset-pet#
+66 šezdeset-šest#
+67 šezdeset-sedam#
+68 šezdeset-osam#
+69 šezdeset-devet#
+70 sedamdeset#
+71 sedamdeset-jedan#
+72 sedamdeset-dva#
+73 sedamdeset-tri#
+74 sedamdeset-četiri#
+75 sedamdeset-pet#
+76 sedamdeset-šest#
+77 sedamdeset-sedam#
+78 sedamdeset-osam#
+79 sedamdeset-devet#
+80 osamdeset#
+81 osamdeset-jedan#
+82 osamdeset-dva#
+83 osamdeset-tri#
+84 osamdeset-četiri#
+85 osamdeset-pet#
+86 osamdeset-šest#
+87 osamdeset-sedam#
+88 osamdeset-osam#
+89 osamdeset-devet#
+90 devedeset#
+91 devedeset-jedan#
+92 devedeset-dva#
+93 devedeset-tri#
+94 devedeset-četiri#
+95 devedeset-pet#
+96 devedeset-šest#
+97 devedeset-sedam#
+98 devedeset-osam#
+99 devedeset-devet#
+100 sto#
+200 dvjesto#
+300 tristo#
+400 četiristo#
+500 petsto#
+600 šeststo#
+700 sedamsto#
+800 osamsto#
+900 devetsto#
+scale100 sto#
+count-form 1000 *dva# dvije#
+count-form 1000000000 *dva# dvije#
+1000 tisuću#
+1000+ tisuću#
+scale1000 tisuće#
+scale1000+ tisuće#
+many1000 tisuća#
+1000000 milijun#
+1000000+ milijun#
+scale1000000 milijuna#
+scale1000000+ milijuna#
+many1000000 milijuna#
+1000000000 milijardu#
+1000000000+ milijardu#
+scale1000000000 milijarde#
+scale1000000000+ milijarde#
+many1000000000 milijardi#
+decimal comma
+point zarez#
+minus minus#
+fraction number
+dot-word točka#
+dot-groups no
+group space-improved
+percent posto#
+roman-before rimsko#
+ordinal-dot spellout-ordinal-masculine
+# "5. svibnja", "2024. godine": ordinals before a month name and a year word
+# (improved and normalise-only mode).
+ordinal-before spellout-ordinal-masculine max=31 siječnja veljače ožujka travnja svibnja lipnja srpnja kolovoza rujna listopada studenoga prosinca
+ordinal-before spellout-ordinal-feminine-genitive min=1000 godine
+ordinal-dot-after spellout-ordinal-feminine-genitive siječanj siječnja veljača veljače ožujak ožujka travanj travnja svibanj svibnja lipanj lipnja srpanj srpnja kolovoz kolovoza rujan rujna listopad listopada studeni studenoga prosinac prosinca
+currency € ¤euro#
+currency $ ¤dolar#
+currency £ ¤funta#
+currency ¥ ¤jen#
+currency ¢ ¤cent#
+# Codes written before or after the amount ("50 kn", "100 KM").
+currency-code HRK kuna
+currency-code kn kuna
+currency-code KM marka
+currency-plural kn kune
+currency-many kn kuna
+currency-plural HRK kune
+currency-many HRK kuna
+currency-plural KM marke
+currency-many KM maraka
+currency-rules kn spellout-cardinal-feminine
+currency-rules HRK spellout-cardinal-feminine
+currency-rules KM spellout-cardinal-feminine
+plural east-slavic
+currency-rules £ spellout-cardinal-feminine
+currency-plural € eura
+currency-many € eura
+currency-plural $ dolara
+currency-many $ dolara
+currency-plural £ funte
+currency-many £ funti
+currency-plural ¢ centa
+currency-many ¢ centi
+time colon dot
+time-hour sat sata
+
+[words]
+nula# nˈulæ
+jedan# jˈedæn
+dva# dvˈa
+tri# tɾˈi
+četiri# tʃˈɛtɪrɪ
+pet# pˈɛt
+šest# ʃˈɛst
+sedam# sˈɛdæm
+osam# ˈosæm
+devet# dˈɛvɛt
+deset# dˈɛsɛt
+jedanaest# jˈedænaɪst
+dvanaest# dvˈanaɪst
+trinaest# tɾˈinaɪst
+četrnaest# tʃˈɛtr̩naɪst
+petnaest# pˈɛtnaɪst
+šesnaest# ʃˈɛsnaɪst
+sedamnaest# sˈɛdæmnaɪst
+osamnaest# ˈosæmnaɪst
+devetnaest# dˈɛvɛtnaɪst
+dvadeset# dvˈadɛsɛt
+dvadeset-jedan# dvˌadɛsɛtjˈedæn
+dvadeset-dva# dvˌadɛsɛddvˈa
+dvadeset-tri# dvˌadɛsɛttɾˈi
+dvadeset-četiri# dvˌadɛsɛttʃˈɛtɪrɪ
+dvadeset-pet# dvˌadɛsɛtpˈɛt
+dvadeset-šest# dvˌadɛsɛtʃˈɛst
+dvadeset-sedam# dvˌadɛsɛtsˈɛdæm
+dvadeset-osam# dvˌadɛsɛtˈosæm
+dvadeset-devet# dvˌadɛsɛddˈɛvɛt
+trideset# tɾˈidɛsɛt
+trideset-jedan# tɾˌidɛsɛtjˈedæn
+trideset-dva# tɾˌidɛsɛddvˈa
+trideset-tri# tɾˌidɛsɛttɾˈi
+trideset-četiri# tɾˌidɛsɛttʃˈɛtɪrɪ
+trideset-pet# tɾˌidɛsɛtpˈɛt
+trideset-šest# tɾˌidɛsɛtʃˈɛst
+trideset-sedam# tɾˌidɛsɛtsˈɛdæm
+trideset-osam# tɾˌidɛsɛtˈosæm
+trideset-devet# tɾˌidɛsɛddˈɛvɛt
+četrdeset# tʃˈɛtr̩dˌɛsɛt
+četrdeset-jedan# tʃˌɛtr̩dˌɛsɛtjˈedæn
+četrdeset-dva# tʃˌɛtr̩dˌɛsɛddvˈa
+četrdeset-tri# tʃˌɛtr̩dˌɛsɛttɾˈi
+četrdeset-četiri# tʃˌɛtr̩dˌɛsɛttʃˈɛtɪrɪ
+četrdeset-pet# tʃˌɛtr̩dˌɛsɛtpˈɛt
+četrdeset-šest# tʃˌɛtr̩dˌɛsɛtʃˈɛst
+četrdeset-sedam# tʃˌɛtr̩dˌɛsɛtsˈɛdæm
+četrdeset-osam# tʃˌɛtr̩dˌɛsɛtˈosæm
+četrdeset-devet# tʃˌɛtr̩dˌɛsɛddˈɛvɛt
+pedeset# pˈɛdɛsɛt
+pedeset-jedan# pˌɛdɛsɛtjˈedæn
+pedeset-dva# pˌɛdɛsɛddvˈa
+pedeset-tri# pˌɛdɛsɛttɾˈi
+pedeset-četiri# pˌɛdɛsɛttʃˈɛtɪrɪ
+pedeset-pet# pˌɛdɛsɛtpˈɛt
+pedeset-šest# pˌɛdɛsɛtʃˈɛst
+pedeset-sedam# pˌɛdɛsɛtsˈɛdæm
+pedeset-osam# pˌɛdɛsɛtˈosæm
+pedeset-devet# pˌɛdɛsɛddˈɛvɛt
+šezdeset# ʃˈɛzdɛsɛt
+šezdeset-jedan# ʃˌɛzdɛsɛtjˈedæn
+šezdeset-dva# ʃˌɛzdɛsɛddvˈa
+šezdeset-tri# ʃˌɛzdɛsɛttɾˈi
+šezdeset-četiri# ʃˌɛzdɛsɛttʃˈɛtɪrɪ
+šezdeset-pet# ʃˌɛzdɛsɛtpˈɛt
+šezdeset-šest# ʃˌɛzdɛsɛtʃˈɛst
+šezdeset-sedam# ʃˌɛzdɛsɛtsˈɛdæm
+šezdeset-osam# ʃˌɛzdɛsɛtˈosæm
+šezdeset-devet# ʃˌɛzdɛsɛddˈɛvɛt
+sedamdeset# sˈɛdæmdˌɛsɛt
+sedamdeset-jedan# sˌɛdæmdˌɛsɛtjˈedæn
+sedamdeset-dva# sˌɛdæmdˌɛsɛddvˈa
+sedamdeset-tri# sˌɛdæmdˌɛsɛttɾˈi
+sedamdeset-četiri# sˌɛdæmdˌɛsɛttʃˈɛtɪrɪ
+sedamdeset-pet# sˌɛdæmdˌɛsɛtpˈɛt
+sedamdeset-šest# sˌɛdæmdˌɛsɛtʃˈɛst
+sedamdeset-sedam# sˌɛdæmdˌɛsɛtsˈɛdæm
+sedamdeset-osam# sˌɛdæmdˌɛsɛtˈosæm
+sedamdeset-devet# sˌɛdæmdˌɛsɛddˈɛvɛt
+osamdeset# ˈosæmdˌɛsɛt
+osamdeset-jedan# ˌosæmdˌɛsɛtjˈedæn
+osamdeset-dva# ˌosæmdˌɛsɛddvˈa
+osamdeset-tri# ˌosæmdˌɛsɛttɾˈi
+osamdeset-četiri# ˌosæmdˌɛsɛttʃˈɛtɪrɪ
+osamdeset-pet# ˌosæmdˌɛsɛtpˈɛt
+osamdeset-šest# ˌosæmdˌɛsɛtʃˈɛst
+osamdeset-sedam# ˌosæmdˌɛsɛtsˈɛdæm
+osamdeset-osam# ˌosæmdˌɛsɛtˈosæm
+osamdeset-devet# ˌosæmdˌɛsɛddˈɛvɛt
+devedeset# dˈɛvɛdˌɛsɛt
+devedeset-jedan# dˌɛvɛdˌɛsɛtjˈedæn
+devedeset-dva# dˌɛvɛdˌɛsɛddvˈa
+devedeset-tri# dˌɛvɛdˌɛsɛttɾˈi
+devedeset-četiri# dˌɛvɛdˌɛsɛttʃˈɛtɪrɪ
+devedeset-pet# dˌɛvɛdˌɛsɛtpˈɛt
+devedeset-šest# dˌɛvɛdˌɛsɛtʃˈɛst
+devedeset-sedam# dˌɛvɛdˌɛsɛtsˈɛdæm
+devedeset-osam# dˌɛvɛdˌɛsɛtˈosæm
+devedeset-devet# dˌɛvɛdˌɛsɛddˈɛvɛt
+sto# stˈo
+dvjesto# dvjˈestˈo
+tristo# tɾˈistˈo
+četiristo# tʃˈɛtɪrɪstˈo
+petsto# pˈɛtstˈo
+šeststo# ʃˈɛstˈo
+sedamsto# sˈɛdæmstˈo
+osamsto# ˈosæmstˈo
+devetsto# dˈɛvɛtstˈo
+dvije# dvˈije
+dvadeset-dvije# dvˌadɛsɛddvˈije
+trideset-dvije# tɾˌidɛsɛddvˈije
+četrdeset-dvije# tʃˌɛtr̩dˌɛsɛddvˈije
+pedeset-dvije# pˌɛdɛsɛddvˈije
+šezdeset-dvije# ʃˌɛzdɛsɛddvˈije
+sedamdeset-dvije# sˌɛdæmdˌɛsɛddvˈije
+osamdeset-dvije# ˌosæmdˌɛsɛddvˈije
+devedeset-dvije# dˌɛvɛdˌɛsɛddvˈije
+tisuću# tˈisʊtɕʊ
+tisuće# tˈisʊtɕe
+tisuća# tˈisʊtɕæ
+milijun# mˈilijʊːn
+milijuna# mˈilijˌʊːna
+milijardu# mˈiliˌaːrdʊ
+milijarde# mˈiliˌaːrde
+milijardi# mˈiliˌaːrdɪ
+zarez# zˈaɾɛz
+minus# mˈinʊs
+točka# tˈotʃkæ
+posto# pˈosto
+rimsko# rˈimsko
+¤euro# ˈeuro
+¤dolar# dˈolɑr
+¤funta# fˈuntæ
+¤jen# jˈɛn
+¤cent# tsˈɛnt
+¤marka# mˈɑrkæ
+¤kuna# kˈunæ
+ja jˈaː | jˈa
+
+[dates]
+# Dates written with digits (improved and normalise-only mode): the day as
+# an ordinal, the month in the genitive, the year as a feminine genitive
+# ordinal (godine understood). Month names: Unicode CLDR common/main/hr.xml (format, wide).
+pattern D M Y
+day ordinal spellout-ordinal-masculine
+year ordinal spellout-ordinal-feminine-genitive
+month1 siječnja
+month2 veljače
+month3 ožujka
+month4 travnja
+month5 svibnja
+month6 lipnja
+month7 srpnja
+month8 kolovoza
+month9 rujna
+month10 listopada
+month11 studenoga
+month12 prosinca
+
+[abbreviations]
+# Written abbreviations and what is said for them (improved and
+# normalise-only mode).
+npr. na primjer
+tj. to jest
+itd. i tako dalje
+br. broj
+god. godine
+str. stranica
+ul. ulica
+dr. doktor
+mr. magistar
+prof. profesor
+tzv. takozvani
+mil. milijuna
+mlrd. milijardi
+tis. tisuća
+min. minuta
+sek. sekundi
+km kilometara
+kg kilograma
+
+[respell.improved]
+# Croatian (ijekavian) forms of the words stressed after the first syllable;
+# the words the three languages share are in lang/sh.lang (Hrvatski
+# jezični portal and Rječnik bosanskoga jezika for the place of the accent).
+ljepota ljepˈota
+ljepotu ljepˈotu
+razumijem razˈumijem
+razumiješ razˈumiješ
+razumije razˈumije
+razumijemo razˈumijemo
+razumijete razˈumijete
+razumiju razˈumiju
+razumjeti razˈumjeti
+ponedjeljak ponedjˈeljak
+europa eurˈopa
+europe eurˈope
+europi eurˈopi
+europu eurˈopu
+milijun milˈijun
+milijuna milˈijuna
+sveučilište sveutʃˈilište
+sveučilišta sveutʃˈilišta
+oprostite oprˈostite
+računalo ratʃˈunalo
+računala ratʃˈunala

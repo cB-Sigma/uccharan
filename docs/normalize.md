@@ -228,6 +228,11 @@ Number spans carry `value` (the digits read).
   `%` as posto, abbreviations (`npr.`, `tj.`, `itd.`, `br.`, `dr.`, …). A text written in Cyrillic
   is normalised through its Latin spelling and its spans are kept; the words made for it are
   written in Cyrillic (`Имам 5 €.` Имам пет евра.). Gold set: `tools/eval/gold/norm/sr.tsv`.
+- **Croatian** (hr): CLDR's Croatian rules (dvije tisuće, dvadeset i jedan), ordinals with a full
+  stop (`5. svibnja` peti svibnja; the year after a month as a feminine genitive ordinal), dates
+  with the month in the genitive (`12.5.2024.` dvanaesti svibnja dvije tisuće dvadeset četvrte),
+  `€`, `kn`, `HRK` and `KM` agreeing with the amount (dvije kune, pedeset kuna), clock times,
+  decimals, `%` as posto, abbreviations. Gold set: `tools/eval/gold/norm/hr.tsv`.
 - **Other Indian languages** (bn, mr, ne, gu, pa, or, te, kn, ta, ml, as, kok, si, sd, ur): numbers in
   any of the Indic digit blocks or ASCII, with the language's number words, `%` and `₹`. Dates,
   times and phone numbers are read part by part. For bn, gu, kn, ml, mr, ne, or, pa, ta, te and ur the number words are the standard written

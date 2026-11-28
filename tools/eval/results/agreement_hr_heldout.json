@@ -1,0 +1,243 @@
+{
+ "language": "hr",
+ "reference": "espeak-ng 1.52.0 voice hr (library API)",
+ "set": "heldout",
+ "sentence_level": {
+  "sentences": 2000,
+  "reference_symbols": 68162,
+  "per": 0.001731169860039318,
+  "per_without_stress": 0.0016684153494212148,
+  "exact_sentence": 0.9735,
+  "exact_sentence_without_stress": 0.9755,
+  "piper_shape_per": 0.0016892611257009014,
+  "piper_shape_exact_sentence": 0.973,
+  "word_count_mismatch_sentences": 18,
+  "errors_by_class": {
+   "consonant": {
+    "count": 46,
+    "share": 0.3898305084745763,
+    "per_contribution": 0.0006748628267949884
+   },
+   "vowel": {
+    "count": 27,
+    "share": 0.2288135593220339,
+    "per_contribution": 0.00039611513746662364
+   },
+   "stress": {
+    "count": 21,
+    "share": 0.17796610169491525,
+    "per_contribution": 0.0003080895513629295
+   },
+   "length": {
+    "count": 10,
+    "share": 0.0847457627118644,
+    "per_contribution": 0.00014670931017282356
+   },
+   "word-boundary": {
+    "count": 8,
+    "share": 0.06779661016949153,
+    "per_contribution": 0.00011736744813825886
+   },
+   "other": {
+    "count": 6,
+    "share": 0.05084745762711865,
+    "per_contribution": 8.802558610369414e-05
+   }
+  },
+  "top_confusions": [
+   {
+    "edit": "ˈ→∅",
+    "count": 14
+   },
+   {
+    "edit": "ː→∅",
+    "count": 10
+   },
+   {
+    "edit": "s→z",
+    "count": 9
+   },
+   {
+    "edit": " →∅",
+    "count": 8
+   },
+   {
+    "edit": "t→∅",
+    "count": 8
+   },
+   {
+    "edit": "a→æ",
+    "count": 7
+   },
+   {
+    "edit": "o→∅",
+    "count": 7
+   },
+   {
+    "edit": "k→∅",
+    "count": 5
+   },
+   {
+    "edit": "ʑ→z",
+    "count": 4
+   },
+   {
+    "edit": "d→t",
+    "count": 4
+   },
+   {
+    "edit": "ʃ→∅",
+    "count": 4
+   },
+   {
+    "edit": "æ→∅",
+    "count": 4
+   },
+   {
+    "edit": "j→ɪ",
+    "count": 4
+   },
+   {
+    "edit": "ə→∅",
+    "count": 3
+   },
+   {
+    "edit": "ˌ→∅",
+    "count": 3
+   },
+   {
+    "edit": "ˈ→ˌ",
+    "count": 3
+   },
+   {
+    "edit": "i→ɪ",
+    "count": 2
+   },
+   {
+    "edit": "∅→'",
+    "count": 2
+   },
+   {
+    "edit": "d→∅",
+    "count": 2
+   },
+   {
+    "edit": "v→∅",
+    "count": 2
+   },
+   {
+    "edit": "u→ʊ",
+    "count": 1
+   },
+   {
+    "edit": "k→ɡ",
+    "count": 1
+   },
+   {
+    "edit": "z→s",
+    "count": 1
+   },
+   {
+    "edit": "ɾ→∅",
+    "count": 1
+   },
+   {
+    "edit": "z→∅",
+    "count": 1
+   }
+  ],
+  "word_error_by_class": {
+   "lexicon": {
+    "words": 10564,
+    "wrong": 47,
+    "rate": 0.004449072321090496
+   }
+  },
+  "by_subset": {
+   "with-digits": {
+    "sentences": 23,
+    "per": 0.01881720430107527,
+    "exact_sentence": 0.6521739130434783
+   },
+   "no-digits": {
+    "sentences": 1977,
+    "per": 0.0013498515163332034,
+    "exact_sentence": 0.9772382397572079
+   }
+  },
+  "examples_of_disagreement": [
+   {
+    "id": "12821296",
+    "text": "Imam 19 godina.",
+    "reference": "ˌɪmæm dˈɛvɛtnaɪzd ɡˈodɪnæ",
+    "uccharan": "ˌɪmæm dˈɛvɛtnæɪzd ɡˈodɪnæ"
+   },
+   {
+    "id": "12045451",
+    "text": "Danas živi u Samarkandu.",
+    "reference": "dˈanæz ʒˈivɪ ʊ sˈamɑrkˌændʊ",
+    "uccharan": "dˈanæs ʒˈivɪ ʊ sˈamɑrkˌændʊ"
+   },
+   {
+    "id": "2281673",
+    "text": "Taj je novac bio raspoređen između troje ljudi.",
+    "reference": "tˈɑj je nˈovædʑ bˌɪo ɾˈasporˌɛdʑɛn ˈizmɛdʑʊ tɾˈoje ʎˈudɪ",
+    "uccharan": "tˈɑj je nˈovætz bˌɪo ɾˈasporˌɛdʑɛn ˈizmɛdʑʊ tɾˈoje ʎˈudɪ"
+   },
+   {
+    "id": "1041604",
+    "text": "Zadovoljstvo je pratiti bejzbolsku utakmicu na TV-u.",
+    "reference": "zˈadovˌoʎstvo je pɾˈatɪtɪ bˈejzbolskʊ ˈutækmˌɪtsʊ nˈa tˈəvˌəˈu",
+    "uccharan": "zˈadovˌoʎstvo je pɾˈatɪtɪ bˈejzbolskʊ ˈutækmˌɪtsʊ nˈa tˈəvˌəʊ"
+   },
+   {
+    "id": "936411",
+    "text": "Želim umrijeti s Getter Jaani.",
+    "reference": "ʒˈɛlɪm ˈumɾɪjˌetɪ s ɡˈɛttɛr jˈaænɪ",
+    "uccharan": "ʒˈɛlɪm ˈumɾɪjˌetɪ z ɡˈɛttɛr jˈaænɪ"
+   },
+   {
+    "id": "6024243",
+    "text": "Layla je odmah počela plakati.",
+    "reference": "lˈajlæ je ˈodmæh pˈotʃɛlæ plˈakætɪ",
+    "uccharan": "lˈaɪlæ je ˈodmæh pˈotʃɛlæ plˈakætɪ"
+   },
+   {
+    "id": "960477",
+    "text": "Ona govori to s dobrom namjerom.",
+    "reference": "ˈonæ ɡˈovorɪ tˈo s dˈobɾom nˈamjerom",
+    "uccharan": "ˈonæ ɡˈovorɪ tˈo z dˈobɾom nˈamjerom"
+   },
+   {
+    "id": "1047972",
+    "text": "Ona ima najviše 18 godina.",
+    "reference": "ˈonæ ˌɪmæ nˈɑjvɪʃɛ ˈosæmnaɪzd ɡˈodɪnæ",
+    "uccharan": "ˈonæ ˌɪmæ nˈɑjvɪʃɛ ˈosæmnæɪzd ɡˈodɪnæ"
+   },
+   {
+    "id": "6158911",
+    "text": "Ja nikada nisam rekao takvo što.",
+    "reference": "jˈaː nˈikædæ nˌɪsæm ɾˈɛkæo tˈakvo ʃtˈo",
+    "uccharan": "jˈaː nˈikædæ nˌɪsæm ɾˈɛkæo tˈakvo ʃto"
+   },
+   {
+    "id": "942676",
+    "text": "Tímea je Mađarka i živi u Poljskoj.",
+    "reference": "tˈiːmɛæ je mˈadʑɑrkæ ɪ ʒˈivɪ ʊ pˈoʎskoj",
+    "uccharan": "tˈimɛæ je mˈadʑɑrkæ ɪ ʒˈivɪ ʊ pˈoʎskoj"
+   },
+   {
+    "id": "960301",
+    "text": "Naš djed je sada kupio motorcikl.",
+    "reference": "nˈaʒ djˈed je sˈadæ kˈupɪo mˈotortsˌɪkl̩",
+    "uccharan": "nˈaʒ djˈed je sˈadæ kˈupɪo mˈotortsɪkl̩"
+   },
+   {
+    "id": "6078304",
+    "text": "Layla nije bila spremna ići kući.",
+    "reference": "lˈajlæ nˌɪje bˌɪlæ spɾˈɛmnæ ˈitɕɪ kˈutɕɪ",
+    "uccharan": "lˈaɪlæ nˌɪje bˌɪlæ spɾˈɛmnæ ˈitɕɪ kˈutɕɪ"
+   }
+  ]
+ }
+}

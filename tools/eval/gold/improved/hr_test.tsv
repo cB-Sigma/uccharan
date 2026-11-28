@@ -1,0 +1,45 @@
+# Croatian: improved-mode gold set, test split. Written by hand before any work
+# on the language was measured on it; split fixed when written. Test rows are
+# scored once per change of the language and never used to adjust rules.
+# Sources (standard descriptions; no phonemizer): Landau et al. (1999),
+#   "Croatian", in the Handbook of the IPA; Kordić (2006), Serbo-Croatian;
+#   Wikipedia, "Croatian phonology" and "Help:IPA/Serbo-Croatian"; Hrvatski
+#   jezični portal (hjp.znanje.hr) for the place of the accent.
+# Notation: improved mode. Vowels a e i o u unreduced; h is x; r̩ is
+# syllabic r; ŋ before k and g; regressive voicing inside a word; long
+# vowels and pitch accents are not marked, only the place of the stress.
+# check=ipa: segments must equal one expected form after notational
+# normalisation (stress marks, tie bars, non-syllabic and syllabic marks
+# removed); the primary stress must fall on the same vowel. Alternatives are
+# separated by |.
+# id	word	expected
+hr-t01	kuća	ˈkutɕa
+hr-t02	ljubav	ˈʎubav
+hr-t03	njegov	ˈɲeɡov
+hr-t04	džep	ˈdʒep
+hr-t05	đak	ˈdʑak
+hr-t06	hrana	ˈxrana
+hr-t07	vrt	ˈvr̩t
+hr-t08	Hrvatska	ˈxr̩vatska
+hr-t09	četiri	ˈtʃetiri
+hr-t10	banka	ˈbaŋka
+hr-t11	vrijeme	ˈvrijeme
+hr-t12	mlijeko	ˈmlijeko
+hr-t13	čovjek	ˈtʃovjek
+hr-t14	televizija	teleˈvizija
+hr-t15	matematika	mateˈmatika
+hr-t16	temperatura	temperaˈtura
+hr-t17	Zagreb	ˈzaɡreb
+hr-t18	godina	ˈɡodina
+hr-t19	jezik	ˈjezik
+hr-t20	subota	ˈsubota
+hr-t21	pitanje	ˈpitaɲe
+hr-t22	odgovor	ˈodɡovor
+hr-t23	crkva	ˈtsr̩kva
+hr-t24	tisuća	ˈtisutɕa
+hr-t25	knjiga	ˈkɲiɡa
+hr-t26	gramatika	ɡraˈmatika
+hr-t27	glazba	ˈɡlazba
+hr-t28	zrakoplov	ˈzrakoplov
+hr-t29	tvrđava	ˈtvr̩dʑava
+hr-t30	pšenica	pʃeˈnitsa

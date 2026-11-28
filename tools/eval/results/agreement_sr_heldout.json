@@ -5,42 +5,42 @@
  "sentence_level": {
   "sentences": 2000,
   "reference_symbols": 67707,
-  "per": 0.0009452493833724726,
-  "per_without_stress": 0.0007663636046957188,
-  "exact_sentence": 0.9885,
-  "exact_sentence_without_stress": 0.991,
-  "piper_shape_per": 0.0009722202364782752,
-  "piper_shape_exact_sentence": 0.9865,
+  "per": 0.0009304798617572776,
+  "per_without_stress": 0.0007489462500435434,
+  "exact_sentence": 0.989,
+  "exact_sentence_without_stress": 0.9915,
+  "piper_shape_per": 0.0009579228800594771,
+  "piper_shape_exact_sentence": 0.987,
   "word_count_mismatch_sentences": 10,
   "errors_by_class": {
    "consonant": {
-    "count": 22,
-    "share": 0.34375,
-    "per_contribution": 0.00032492947553428746
+    "count": 21,
+    "share": 0.3333333333333333,
+    "per_contribution": 0.00031015995391909254
    },
    "stress": {
     "count": 20,
-    "share": 0.3125,
+    "share": 0.31746031746031744,
     "per_contribution": 0.0002953904323038977
    },
    "vowel": {
     "count": 16,
-    "share": 0.25,
+    "share": 0.25396825396825395,
     "per_contribution": 0.00023631234584311814
    },
    "word-boundary": {
     "count": 3,
-    "share": 0.046875,
+    "share": 0.047619047619047616,
     "per_contribution": 4.430856484558465e-05
    },
    "other": {
     "count": 2,
-    "share": 0.03125,
+    "share": 0.031746031746031744,
     "per_contribution": 2.9539043230389767e-05
    },
    "diacritic": {
     "count": 1,
-    "share": 0.015625,
+    "share": 0.015873015873015872,
     "per_contribution": 1.4769521615194884e-05
    }
   },
@@ -136,17 +136,13 @@
    {
     "edit": "̩→∅",
     "count": 1
-   },
-   {
-    "edit": "s→z",
-    "count": 1
    }
   ],
   "word_error_by_class": {
    "lexicon": {
     "words": 10813,
-    "wrong": 19,
-    "rate": 0.0017571441783038935
+    "wrong": 18,
+    "rate": 0.0016646629057615833
    }
   },
   "by_subset": {
@@ -157,8 +153,8 @@
    },
    "no-digits": {
     "sentences": 1985,
-    "per": 0.0005561986080002405,
-    "exact_sentence": 0.9899244332493703
+    "per": 0.0005411662131894232,
+    "exact_sentence": 0.9904282115869018
    }
   },
   "examples_of_disagreement": [
@@ -185,12 +181,6 @@
     "text": "Множина од \"коњ\" је \"коњи\".",
     "reference": "mnˈoʒɪnɐ ˈod kˈoɲ je kˈoɲɪ",
     "uccharan": "mnˈoʒɪnɐ ˈot kˈoɲ je kˈoɲɪ"
-   },
-   {
-    "id": "8823209",
-    "text": "Нисам добар с бројевима.",
-    "reference": "nˌɪsɐm dˈobɑr s brˈojevˌɪmɐ",
-    "uccharan": "nˌɪsɐm dˈobɑr z brˈojevˌɪmɐ"
    },
    {
     "id": "8906313",
@@ -233,6 +223,12 @@
     "text": "Pisac knjige \"Poslednji mohikanac\", Džejms Fenimor Kuper je bio prvi borac za zaštitu prirode.",
     "reference": "pˈisɐts kɲˈiɡɛ pˈoslɛdɲɪ mˈohɪkˌɐnɐts dʒˈejms fˈɛnɪmor kˈupɛr je bˌɪo prvˈi bˈorɐdʑ zˈa zˈaʃtɪtʊ prˈirodɛ",
     "uccharan": "pˈisɐts kɲˈiɡɛ pˈoslɛdɲɪ mˈohɪkˌɐnɐts dʒˈejms fˈɛnɪmor kˈupɛr je bˌɪo prvˈi bˈorɐtz zˈa zˈaʃtɪtʊ prˈirodɛ"
+   },
+   {
+    "id": "5925254",
+    "text": "Купи ово и оно. Уради ово и уради оно. Дакле, овако излгеда бити мушкарац и добити жену у свом животу.",
+    "reference": "kˈupɪ ˈovo ɪ ˈono ˈurɐdɪ ˈovo ɪ ˈurɐdɪ ˈono dˈaklɛ ˈovɐko ˈizl̩ɡˌɛdɐ bˈitɪ mˈuʃkɑrɐts ɪ dˈobɪtɪ ʒˈɛnʊ ʊ svˈom ʒˈivotʊ",
+    "uccharan": "kˈupɪ ˈovo ɪ ˈono ˈurɐdɪ ˈovo ɪ ˈurɐdɪ ˈono dˈaklɛ ˈovɐko ˈizlɡɛdɐ bˈitɪ mˈuʃkɑrɐts ɪ dˈobɪtɪ ʒˈɛnʊ ʊ svˈom ʒˈivotʊ"
    }
   ]
  }

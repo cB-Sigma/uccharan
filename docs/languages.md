@@ -84,6 +84,7 @@ Runs on that machine differ by about ±10 %.
 | Vietnamese (Southern) | `vi-vn-x-south` | `vi-vn-x-south` | FLORES-200, 1,012 sentences ✦ | 1.48 % ‖ | 1.24 % | 2.8× ‖ | none |
 | Ukrainian ⁂ | `uk` | `uk` | Tatoeba, 2,000 sentences | 5.14 % | 5.07 % | 1.1× | Piper `uk_UA` (lada, mykyta, oleksa, tetiana; `ukrainian_tts` reads letters, not phonemes) |
 | Serbian | `sr` | `sr` | Tatoeba, 2,000 sentences (84 % Cyrillic, 16 % Latin) | 0.09 % | 0.06 % | 1.5× † | Piper `sr_RS` (serbski_institut, 2 speakers) |
+| Croatian | `hr` | `hr` | Tatoeba, 2,000 sentences | 0.17 % | 0.13 % | 1.6× † | none (no Piper or other open voice found for Croatian) |
 | Korean (Hangul) | `ko` | `ko` ❖ | Tatoeba, 2,000 sentences; FLORES-200, 1,012 sentences | 0.13 %; 0.45 % | 0.13 %; 0.35 % | 2.6× ❖ | Piper `ko_KR` (kss), Kitten TTS 2 Mini (3 Korean voices) |
 | Mandarin Chinese (simplified and traditional characters) | `cmn` (`zh`) | `cmn` ✧ | Tatoeba, 2,000 sentences | 0.41 % | 0.37 % | 2.7× ✧ | Piper `zh_CN` (huayan); Kokoro's Chinese voices take misaki's own phonemes (see below) |
 | Cantonese (traditional and simplified characters) | `yue` (`zh-hk`) | `yue` ✧ | Tatoeba, 2,000 sentences | 0.26 % | 0.26 % | 1.8× ✧ | none (no open voice reads espeak-ng's `yue` phonemes; see below) |
@@ -1174,6 +1175,15 @@ before or after the amount, decimals with zarez, and abbreviations in both alpha
 and normalise-only mode; normalise-only mode writes the words in Cyrillic for a Cyrillic text.
 Known gaps: the place of the stress in native words with a rising accent outside the list
 (pšènica, rečènica), and length.
+
+**Croatian** (`hr`, also `hrv`, `hr-hr`; espeak voice `hr`) shares Serbian's rules
+(`lang/sh.lang`) and adds its own (`lang/hr.lang`): the ijekavian forms of the stress list
+(ljepòta, razùmijem, ponedjèljak, Euròpa, milìjun, sveučìlište), tisuća and milijun, the kuna (`kn`,
+`HRK`) and the Croatian month names (genitive in dates: dvanaesti svibnja). Compatible mode follows
+espeak-ng 1.52's `hr` voice: æ for unstressed a, the tap ɾ before a vowel after a consonant or at
+the start of a word, y as j next to a vowel in names, tko without stress, ts before ž as dʑ. CLDR's
+Croatian rules (`lang/numbers/ord-hr.txt`) write "dvadeset i jedan" with i; the voice says the
+digits without it. No open voice is known to be trained on the `hr` phonemes.
 
 **Spanish** (`es`) is the first language on the Latin-script engine (`crates/uccharan/src/latin.rs`):
 letter rules, the Spanish stress rule with written accents, secondary stress on alternate syllables,

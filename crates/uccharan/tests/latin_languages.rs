@@ -970,3 +970,31 @@ fn serbian() {
         assert_eq!(got, uccharan::profile::nfd(want), "{text}");
     }
 }
+
+#[test]
+fn croatian() {
+    // Compatible mode: the reference voice's æ for unstressed a and its
+    // tap after a consonant; improved mode with ijekavian forms.
+    check(
+        Lang::Hr,
+        &[
+            ("Dobar dan", "dˈobɑr dˈan"),
+            ("pravi", "pɾˈavɪ"),
+            ("vrijeme", "vɾˈijemɛ"),
+            ("Hvala ti", "xvˈalæ tˈi"),
+            ("otac živi", "ˈotædʑ ʒˈivɪ"),
+        ],
+    );
+    let p = Phonemizer::new();
+    let mut opt = Options::new(Lang::Hr);
+    opt.mode = uccharan::Mode::Improved;
+    for (text, want) in [
+        ("vrijeme", "vrˈijeme"),
+        ("Hrvatska", "xˈr̩vatska"),
+        ("ljepota", "ʎepˈota"),
+        ("banka", "bˈaŋka"),
+    ] {
+        let got = uccharan::profile::nfd(&p.phonemize(text, &opt));
+        assert_eq!(got, uccharan::profile::nfd(want), "{text}");
+    }
+}

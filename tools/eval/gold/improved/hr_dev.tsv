@@ -1,0 +1,39 @@
+# Croatian: improved-mode gold set, dev split (rules may be adjusted on it).
+# Written by hand with the test split; split fixed then.
+# Sources (standard descriptions; no phonemizer): Landau et al. (1999),
+#   "Croatian", in the Handbook of the IPA; Kordić (2006), Serbo-Croatian;
+#   Wikipedia, "Croatian phonology" and "Help:IPA/Serbo-Croatian"; Hrvatski
+#   jezični portal (hjp.znanje.hr) for the place of the accent.
+# Notation: improved mode. Vowels a e i o u unreduced; h is x; r̩ is
+# syllabic r; ŋ before k and g; regressive voicing inside a word; long
+# vowels and pitch accents are not marked, only the place of the stress.
+# check=ipa: segments must equal one expected form after notational
+# normalisation (stress marks, tie bars, non-syllabic and syllabic marks
+# removed); the primary stress must fall on the same vowel. Alternatives are
+# separated by |.
+# id	word	expected
+hr-d01	ljudi	ˈʎudi
+hr-d02	konj	ˈkoɲ
+hr-d03	hvala	ˈxvala
+hr-d04	prst	ˈpr̩st
+hr-d05	srce	ˈsr̩tse
+hr-d06	Engleska	ˈeŋɡleska
+hr-d07	podcijeniti	potˈtsijeniti
+hr-d08	povijest	ˈpovijest
+hr-d09	politika	poˈlitika
+hr-d10	kultura	kulˈtura
+hr-d11	Italija	iˈtalija
+hr-d12	ljepota	ʎeˈpota
+hr-d13	razumijem	raˈzumijem
+hr-d14	Europa	euˈropa
+hr-d15	ponedjeljak	poneˈdjeʎak
+hr-d16	sveučilište	sveuˈtʃiliʃte
+hr-d17	milijun	miˈlijun
+hr-d18	gospodin	ɡosˈpodin
+hr-d19	djevojka	ˈdjevojka
+hr-d20	prijatelj	ˈprijateʎ
+hr-d21	računalo	raˈtʃunalo
+hr-d22	jedanaest	jeˈdanaest
+hr-d23	oprostite	oˈprostite
+hr-d24	sto	ˈsto
+hr-d25	Rusija	ˈrusija

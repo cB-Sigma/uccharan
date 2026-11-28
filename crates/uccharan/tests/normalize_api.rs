@@ -973,6 +973,7 @@ fn latin_numbers_round_trip() {
         (Lang::Uk, 0.5),
         (Lang::Tl, 0.5),
         (Lang::Sr, 7.0),
+        (Lang::Hr, 10.0),
     ];
     for &(l, bound) in bounds {
         for mode in [Mode::Compatible, Mode::Improved] {

@@ -249,3 +249,11 @@ def test_serbian():
     assert uccharan.phonemize("Србија", lang="serbian", improved=True) == "sˈr̩bija"
     assert uccharan.normalize("21 KM", "sr").text == "dvadeset jedna marka"
     assert uccharan.normalize("Имам 5 €.", "sr").text == "Имам пет евра."
+
+
+def test_croatian():
+    # The Serbian rules with Croatian's own: ijekavian forms, tisuća, kuna.
+    assert "hr" in uccharan.LANGUAGES
+    assert uccharan.phonemize("pravi", lang="hr") == "pɾˈavɪ"
+    assert uccharan.phonemize("ljepota", lang="croatian", improved=True) == "ʎepˈota"
+    assert uccharan.normalize("2 kn", "hr").text == "dvije kune"
