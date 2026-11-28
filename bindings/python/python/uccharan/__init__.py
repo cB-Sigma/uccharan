@@ -25,11 +25,11 @@ from .packs import PackError
 
 __version__: str = _native.__version__
 
-Lang = Literal["en-us", "en-gb", "hi", "bn", "mr", "te", "ne", "kn", "ta", "ml", "as", "gu", "bho", "mai", "pa", "or", "kok", "si", "sa", "ur", "sd", "mag", "doi", "brx", "sat", "mni", "ks", "fa", "es", "de", "nl", "fr", "it", "pt-br", "pt", "pl", "tr", "cs", "sv", "ca", "ro", "hu", "fi", "nb", "da", "fr-be", "fr-ch", "el", "id", "ms", "sw", "ru", "uk", "ar", "vi", "vi-vn-x-south", "ko", "cmn", "yue", "tl", "he", "th", "ja", "lv", "sr", "hr", "bs", "ka", "lt", "sk"]
+Lang = Literal["en-us", "en-gb", "hi", "bn", "mr", "te", "ne", "kn", "ta", "ml", "as", "gu", "bho", "mai", "pa", "or", "kok", "si", "sa", "ur", "sd", "mag", "doi", "brx", "sat", "mni", "ks", "fa", "es", "de", "nl", "fr", "it", "pt-br", "pt", "pl", "tr", "cs", "sv", "ca", "ro", "hu", "fi", "nb", "da", "fr-be", "fr-ch", "el", "id", "ms", "sw", "ru", "uk", "ar", "vi", "vi-vn-x-south", "ko", "cmn", "yue", "tl", "he", "th", "ja", "lv", "sr", "hr", "bs", "ka", "lt", "sk", "kk"]
 Profile = Literal["espeak-ipa", "piper", "kokoro", "kitten", "matcha", "sherpa-onnx"]
 NormalizeMode = Literal["natural", "espeak", "off"]
 
-LANGUAGES: tuple[str, ...] = ("en-us", "en-gb", "hi", "bn", "mr", "te", "ne", "kn", "ta", "ml", "as", "gu", "bho", "mai", "pa", "or", "kok", "si", "sa", "ur", "sd", "mag", "doi", "brx", "sat", "mni", "ks", "fa", "es", "de", "nl", "fr", "it", "pt-br", "pt", "pl", "tr", "cs", "sv", "ca", "ro", "hu", "fi", "nb", "da", "fr-be", "fr-ch", "el", "id", "ms", "sw", "ru", "uk", "ar", "vi", "vi-vn-x-south", "ko", "cmn", "yue", "tl", "he", "th", "ja", "lv", "sr", "hr", "bs", "ka", "lt", "sk")
+LANGUAGES: tuple[str, ...] = ("en-us", "en-gb", "hi", "bn", "mr", "te", "ne", "kn", "ta", "ml", "as", "gu", "bho", "mai", "pa", "or", "kok", "si", "sa", "ur", "sd", "mag", "doi", "brx", "sat", "mni", "ks", "fa", "es", "de", "nl", "fr", "it", "pt-br", "pt", "pl", "tr", "cs", "sv", "ca", "ro", "hu", "fi", "nb", "da", "fr-be", "fr-ch", "el", "id", "ms", "sw", "ru", "uk", "ar", "vi", "vi-vn-x-south", "ko", "cmn", "yue", "tl", "he", "th", "ja", "lv", "sr", "hr", "bs", "ka", "lt", "sk", "kk")
 PROFILES: tuple[str, ...] = ("espeak-ipa", "piper", "kokoro", "kitten", "matcha", "sherpa-onnx")
 
 __all__ = [

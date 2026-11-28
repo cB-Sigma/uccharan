@@ -1,9 +1,9 @@
 # Languages
 
-uccharan phonemises 66 language tags. English (US and British) and Hindi have hand-built front
+uccharan phonemises 67 language tags. English (US and British) and Hindi have hand-built front
 ends with their own lexicons, and Arabic, Hebrew, Korean, Mandarin, Cantonese and Thai have their own readers; the others run on two shared engines, one for Brahmic and
-Perso-Arabic scripts and one for alphabets (Latin-script languages, Greek, Russian in
-Cyrillic and Georgian), each driven by a short language file of letters, rewrite rules, exceptions and number
+Perso-Arabic scripts and one for alphabets (Latin-script languages, Greek, Russian and Kazakh
+in Cyrillic, and Georgian), each driven by a short language file of letters, rewrite rules, exceptions and number
 words (`crates/uccharan/lang/*.lang`; see [adding-a-language.md](adding-a-language.md)).
 
 ## Agreement and speed
@@ -80,6 +80,7 @@ Runs on that machine differ by about ±10 %.
 | Latvian | `lv` | `lv` | FLORES-200, 1,012 sentences | 1.98 % | 1.43 % | 3.7× | Piper `lv_LV` (aivars) |
 | Lithuanian | `lt` | `lt` | FLORES-200, 1,012 sentences | 1.12 % | 0.98 % | 1.8× | none in bolo; Piper `lt_LT` (ingute, reginute1) use Piper's own Lithuanian phonemiser, not espeak-ng |
 | Georgian (Mkhedruli) | `ka` | `ka` ⊕ | Tatoeba, 2,000 sentences; FLORES-200, 1,012 sentences | 0.13 %; 0.41 % | 0.14 %; 0.24 % | 1.5× ⊕ | Piper `ka_GE` (natia) |
+| Kazakh (Cyrillic) | `kk` | `kk` ⊕ | Tatoeba, 2,000 sentences; FLORES-200, 1,012 sentences | 0.25 %; 0.39 % | 0.25 %; 0.30 % | 1.3× ⊕ | Piper `kk_KZ` (issai, iseke, raya) |
 | Arabic (Modern Standard), fully marked text | `ar` | `ar` ✧ | ClArTTS, 1,000 sentences | 0.49 % | 0.49 % | 2.6× ✧ | Piper `ar_JO` (kareem, 2) |
 | Arabic, text as written (mostly unmarked) | `ar` | `ar` ✧ | Tatoeba, 2,000 sentences | 31.0 % ✧ | 31.1 % | 2.6× ✧ | |
 | Vietnamese (Northern) | `vi` | `vi` | FLORES-200, 1,012 sentences | 1.39 % ‖ | 1.17 % | 3.1× ‖ | Piper `vi_VN` (3) |
@@ -114,7 +115,11 @@ trained on it. Improved mode is measured on a gold set instead (below).
 [`compare_ka.json`](../tools/bench/results/compare_ka.json)): 9.5 µs per sentence at the median
 against 14.2 µs, throughput 1.5× (2.1× with the batch call), Spanish 2.1× in the same run.
 espeak-ng's Georgian voice is one of its cheapest (254 k words per second), so the margin is
-smaller than in other languages.
+smaller than in other languages. Kazakh: the same library and machine,
+`tools/bench/compare.py --langs kk,ka,es --rounds 3 --threads 1` (load about 3.5;
+[`compare_kk.json`](../tools/bench/results/compare_kk.json)): 11.8 µs per sentence at the median
+against 14.7 µs, throughput 1.3× (1.7× with the batch call); Georgian 1.4× and Spanish 1.8× in
+the same run.
 
 ✧ Cantonese: espeak-ng 1.52.0 (library API, `espeakng-loader` wheel). 88.6 % of the held-out
 sentences come out identical; on the 1,590 sentences without Latin letters or digits the PER is
@@ -1110,6 +1115,40 @@ Held-out text: Tatoeba, 2,000 sentences, PER 0.13 % (99.7 % identical); FLORES-2
 (the reference 11 of 30: no ejectives). Every symbol uccharan writes for the held-out sentences
 in compatible mode is in the Piper voice's phoneme map; the ejective mark ʼ of improved mode is not
 (improved mode is not meant for that voice).
+
+**Kazakh** (`kk`, also `kk-kz`, `kaz`, `kazakh`; Cyrillic; espeak voice `kk`, as the Piper voices
+`kk_KZ-issai-high`, `kk_KZ-iseke-x_low` and `kk_KZ-raya-x_low` were trained) is read by letter
+rules on the alphabetic engine (`crates/uccharan/lang/kk.lang`, with `src/kk.rs`), written from
+McCollum and Chen (2021, "Kazakh", *JIPA* 51(2)), Muhamedowa (2016, *Kazakh: A Comprehensive
+Grammar*) and the Wikipedia pages "Kazakh phonology" and "Help:IPA/Kazakh"; espeak-ng was only run
+on the development sentences and on probe words to compare. **Compatible mode** keeps the
+reference voice's letters: у is always w, и is əj, ы an ə that never takes stress, ғ ʀ, ү u, л l
+before е і ә and ɫ elsewhere; its stress falls on the vowel before the first ə of the word, or on
+the last vowel when there is none (*машина* mˈɑʃəjnɑ, *балалар* bɑɫɑɫˈɑɾ), and a word whose first
+vowel is ə has none (*қызмет* qəzmet; new stress option `before-unstressable`). Its number words are
+its own (бір with r, екі jˈekɪ, 11-99 and the hundreds as one word with each part stressed,
+1000 бір мың, a full stop read *және* and the decimals digit by digit, *%* in English), a case
+ending after digits is read glued (*5-ке* bˈeskˈe), and a word typed with Latin letters among the
+Cyrillic ones (*тiлiн* with a Latin i, common in Tatoeba) is one word with the Latin letters said by
+their English names (təˈaɪɫəˈaɪnə), as the voice does. **Improved mode** reads у as ʊw or ɪw and
+и as əj or ɪj by the word's harmony (*су* sʊw, *келу* kelˈɪw, *тиын* təjˈən, *киім* kɪjˈɪm), ғ as ʁ,
+ү as ʏ, initial е о ө with their glides (*ел* jˈel, *оқу* woqˈʊw), l and ɫ by harmony, the stress on
+the last syllable (ə included: *қызмет* qəzmˈet); Latin letters typed in a Cyrillic word are read as
+the Cyrillic letters they stand for, and words with letters only Russian loanwords use (ё ц щ ъ ь
+э ф в ч: *компьютер*, *футбол*) are read by the Russian rules, as Kazakh speakers say them; the
+reference voice reads them letter by letter (*компьютер* kompʔjutˈeɾ). Numbers in improved and
+normalise-only mode follow CLDR (*жиырма бір*, *бір мың тоғыз жүз тоқсан тоғыз*), ordinals with
+the harmony of each number word (*5-ші* бесінші, *6-шы* алтыншы, *40-шы* қырқыншы), Roman numerals
+before a word as ordinals (*XXI ғасыр* жиырма бірінші ғасыр), and a case or plural ending after
+digits in the form the number word asks for (*5-ке* беске, *10-нан* оннан, *2024-тен* … жиырма
+төрттен, *6-ға* алтыға, also when the text writes another form of the ending); the decimal comma
+(*3,5* үш бүтін оннан бес), ₸ with tiyn, clock times, dates (*15.03.2024* екі мың жиырма төрт жылғы
+он бес наурыз). The Latin alphabet of 2021 is not read: the reference voice and its Piper voices
+read Latin letters as English, and it would need its own letter rules (left for later). Held-out: Tatoeba, 2,000 sentences, PER 0.25 % (97.5 %
+identical); FLORES-200 devtest, 0.39 % (0.30 % without digits). Improved mode: 29 of 30
+hand-written test words (the reference 15 of 30; failing: *су*, read with the front ɪw because
+the word has no other vowel). Every symbol uccharan writes for the held-out sentences in compatible
+mode is in the Piper voices' 130-symbol phoneme map.
 
 **Thai** (`th`, also `tha`, `th-th`, `thai`) has its own front end (`crates/uccharan/src/th/`),
 written for uccharan from the Wikipedia pages "Thai language", "Thai script", "Help:IPA/Thai" and

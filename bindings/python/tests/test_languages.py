@@ -292,3 +292,13 @@ def test_slovak():
     assert uccharan.phonemize("dievča", lang="sk") == "dʲiˈewtʃa"
     assert uccharan.phonemize("kôň", lang="slovak", improved=True) == "kˈu̯oɲ"
     assert uccharan.normalize("3 €", "sk").text == "tri eurá"
+
+
+def test_kazakh():
+    # The reference voice's letters in compatible mode, harmony in improved
+    # mode, case endings after digits in their harmonic form.
+    assert "kk" in uccharan.LANGUAGES
+    assert uccharan.phonemize("машина", lang="kk") == "mˈɑʃəjnɑ"
+    assert uccharan.phonemize("оқу", lang="kazakh", improved=True) == "woqˈʊw"
+    assert uccharan.normalize("5-ке", "kk").text == "беске"
+    assert uccharan.normalize("5-ші", "kk").text == "бесінші"

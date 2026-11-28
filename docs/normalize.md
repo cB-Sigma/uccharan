@@ -199,6 +199,15 @@ Number spans carry `value` (the digits read).
   tetri (*5,50 ₾* ხუთი ლარი და ორმოცდაათი თეთრი), $, €, £ and ₽ after the amount; clock times
   (*10:30* ათი საათი და ოცდაათი წუთი); dates (*12.05.2024* ორი ათას ოცდაოთხი წლის თორმეტი მაისი);
   *ა.შ.*, *ე.ი.*, *ე.წ.*, *მაგ.*, *ქ.*, *გვ.*, *ბ-ნი*, *ქ-ნი* and units.
+- **Kazakh** (kk): cardinals from Unicode CLDR (*21* жиырма бір, *1999* бір мың тоғыз жүз тоқсан
+  тоғыз); ordinals with the harmony of each number word (*5-ші* бесінші, *6-шы* алтыншы, *21-ші*
+  жиырма бірінші) and Roman numerals before a word in improved mode (*XXI ғасыр* жиырма бірінші
+  ғасыр); a case or plural ending after digits joined to the number word in its harmonic form
+  (*5-ке* беске, *10-нан* оннан, *6-ға* алтыға, *2024-тен* екі мың жиырма төрттен); the decimal
+  comma (*3,5* үш бүтін оннан бес) and thousands grouped by spaces in improved mode; *пайыз*; ₸
+  with tiyn (*5,50 ₸* бес теңге елу тиын), $, €, £ and ₽ after the amount; clock times (*10:30*
+  сағат он отыз); dates (*15.03.2024* екі мың жиырма төрт жылғы он бес наурыз); *т.б.*, *т.с.с.*,
+  *ж.*, *ғ.*, *млн*, *млрд* and units.
 - **Malay** (ms): as Indonesian with Malaysian conventions: the full stop is the decimal sign
   and the comma groups thousands (*2,400* dua ribu empat ratus, *3.5* tiga perpuluhan lima),
   *lapan*, *kosong*, *bilion*, `%` *peratus*, `RM` or `MYR` before an amount said as *ringgit*

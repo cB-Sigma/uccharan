@@ -1,0 +1,243 @@
+{
+ "language": "kk",
+ "reference": "espeak-ng 1.52.0 voice kk (library API)",
+ "set": "heldout",
+ "sentence_level": {
+  "sentences": 2000,
+  "reference_symbols": 94571,
+  "per": 0.002495479586765499,
+  "per_without_stress": 0.002384278213958865,
+  "exact_sentence": 0.975,
+  "exact_sentence_without_stress": 0.9815,
+  "piper_shape_per": 0.003590219746208604,
+  "piper_shape_exact_sentence": 0.9265,
+  "word_count_mismatch_sentences": 58,
+  "errors_by_class": {
+   "vowel": {
+    "count": 95,
+    "share": 0.4025423728813559,
+    "per_contribution": 0.0010045362743335694
+   },
+   "other": {
+    "count": 43,
+    "share": 0.18220338983050846,
+    "per_contribution": 0.0004546848399615104
+   },
+   "stress": {
+    "count": 38,
+    "share": 0.16101694915254236,
+    "per_contribution": 0.0004018145097334278
+   },
+   "word-boundary": {
+    "count": 32,
+    "share": 0.13559322033898305,
+    "per_contribution": 0.00033837011345972865
+   },
+   "consonant": {
+    "count": 23,
+    "share": 0.09745762711864407,
+    "per_contribution": 0.00024320351904918
+   },
+   "length": {
+    "count": 5,
+    "share": 0.0211864406779661,
+    "per_contribution": 5.2870330228082604e-05
+   }
+  },
+  "top_confusions": [
+   {
+    "edit": "i→∅",
+    "count": 36
+   },
+   {
+    "edit": "ː→e",
+    "count": 35
+   },
+   {
+    "edit": " →∅",
+    "count": 30
+   },
+   {
+    "edit": "ˈ→∅",
+    "count": 26
+   },
+   {
+    "edit": "ə→∅",
+    "count": 25
+   },
+   {
+    "edit": "ˈ→ˌ",
+    "count": 8
+   },
+   {
+    "edit": "e→∅",
+    "count": 8
+   },
+   {
+    "edit": "ʊ→o",
+    "count": 6
+   },
+   {
+    "edit": "ː→∅",
+    "count": 5
+   },
+   {
+    "edit": "ʃ→∅",
+    "count": 4
+   },
+   {
+    "edit": "w→∅",
+    "count": 4
+   },
+   {
+    "edit": "ɑ→∅",
+    "count": 4
+   },
+   {
+    "edit": "r→∅",
+    "count": 3
+   },
+   {
+    "edit": "ɪ→ɐ",
+    "count": 3
+   },
+   {
+    "edit": "s→∅",
+    "count": 3
+   },
+   {
+    "edit": "ɛ→∅",
+    "count": 3
+   },
+   {
+    "edit": "t→∅",
+    "count": 3
+   },
+   {
+    "edit": " →ɾ",
+    "count": 2
+   },
+   {
+    "edit": "∅→ ",
+    "count": 2
+   },
+   {
+    "edit": "∅→ˈ",
+    "count": 2
+   },
+   {
+    "edit": "ɪ→a",
+    "count": 2
+   },
+   {
+    "edit": "ə→æ",
+    "count": 1
+   },
+   {
+    "edit": "l→ɫ",
+    "count": 1
+   },
+   {
+    "edit": "ː→c",
+    "count": 1
+   },
+   {
+    "edit": "∅→a",
+    "count": 1
+   }
+  ],
+  "word_error_by_class": {
+   "lexicon": {
+    "words": 10926,
+    "wrong": 51,
+    "rate": 0.004667764964305327
+   }
+  },
+  "by_subset": {
+   "with-digits": {
+    "sentences": 92,
+    "per": 0.0022480695924152086,
+    "exact_sentence": 0.8695652173913043
+   },
+   "no-digits": {
+    "sentences": 1908,
+    "per": 0.0025254920559639555,
+    "exact_sentence": 0.980083857442348
+   }
+  },
+  "examples_of_disagreement": [
+   {
+    "id": "2743014",
+    "text": "Әлі жарық бoлатын.",
+    "reference": "ælˈɪ ʒˈɑɾəq bəˈəʊɫˈɑtən",
+    "uccharan": "ælˈɪ ʒˈɑɾəq bəˈoɫˈɑtən"
+   },
+   {
+    "id": "8310573",
+    "text": "Біздің YouTube-каналымызға жазылыңыз.",
+    "reference": "bɪzdˈɪŋ juː tjˈuːbkɑnˈɑɫəməzʀɑ ʒˈɑzəɫəŋəz",
+    "uccharan": "bɪzdˈɪŋ jˈuːtjuːbkɑnˈɑɫəməzʀɑ ʒˈɑzəɫəŋəz"
+   },
+   {
+    "id": "2742979",
+    "text": "Мeн саған ашуланбаймын.",
+    "reference": "məˈiːnə sɑʀˈɑn ɑʃwɫɑnbˈɑjmən",
+    "uccharan": "məˈenə sɑʀˈɑn ɑʃwɫɑnbˈɑjmən"
+   },
+   {
+    "id": "2079833",
+    "text": "ҚР Премьер-Министрі ЕурАзЭҚ Бас хатшысымен кездесу өткізді.",
+    "reference": "qərə pɾemʔˈeɾməjnəjstɾɪ ˈewɾ ˈɑz ˈeqə bˈɑs xˈɑtʃəsəmen kezdˈesw ɵtkɪzdˈɪ",
+    "uccharan": "qərə pɾemʔˈeɾməjnəjstɾɪ ewɾɑzˈeq bˈɑs xˈɑtʃəsəmen kezdˈesw ɵtkɪzdˈɪ"
+   },
+   {
+    "id": "2835800",
+    "text": "Кеше Алматыда «Қазақстан-2013» деп аталатын XI Қалақұрылысы форумы өз жұмысын бастады.",
+    "reference": "keʃˈe ɑɫmˈɑtədɑ qɑzɑqstˈɑn jˈekɪ mˈəŋ ˈonuʃ dˈep ɑtɑɫˈɑtən ˈɛks ˈaɪ qɑɫɑqˈʊɾəɫəsə fˈoɾwmə ˈɵz ʒˈʊməsən bɑstˈɑdə",
+    "uccharan": "keʃˈe ɑɫmˈɑtədɑ qɑzɑqstˈɑn jˈekɪ mˈəŋ ˈonuʃ dˈep ɑtɑɫˈɑtən ʃˈiː qɑɫɑqˈʊɾəɫəsə fˈoɾwmə ˈɵz ʒˈʊməsən bɑstˈɑdə"
+   },
+   {
+    "id": "2742975",
+    "text": "Көйлeктің жағасы тігулі тұр.",
+    "reference": "kˈɵjɫˈiːktˈɪŋ ʒɑʀˈɑsə tɪɡwlˈɪ tˈʊɾ",
+    "uccharan": "kˈɵjɫˈektˈɪŋ ʒɑʀˈɑsə tɪɡwlˈɪ tˈʊɾ"
+   },
+   {
+    "id": "1578894",
+    "text": "Коммуналдық қызметтер Талдықорғанды гүлдердің аcтында қалдырмақ.",
+    "reference": "kommwnˈɑɫdəq qəzmetteɾ tˈɑɫdəqoɾʀɑndə ɡuɫdeɾdˈɪŋ ˈɑsˈiːtəndɑ qˈɑɫdəɾmɑq",
+    "uccharan": "kommwnˈɑɫdəq qəzmetteɾ tˈɑɫdəqoɾʀɑndə ɡuɫdeɾdˈɪŋ ˈɑctəndɑ qˈɑɫdəɾmɑq"
+   },
+   {
+    "id": "5559737",
+    "text": "Қазақстан – ұшқан құстың қанаты талатын ұлан-ғайыр аймақтың иeci.",
+    "reference": "qɑzɑqstˈɑn ʊʃqˈɑn qˈʊstəŋ qɑnˈɑtə tɑɫˈɑtən ʊɫˈɑnʀˈɑjəɾ ɑjmˈɑqtəŋ əjˈɛsaɪ",
+    "uccharan": "qɑzɑqstˈɑn ʊʃqˈɑn qˈʊstəŋ qɑnˈɑtə tɑɫˈɑtən ʊɫˈɑnʀˈɑjəɾ ɑjmˈɑqtəŋ əjˈeci"
+   },
+   {
+    "id": "1550903",
+    "text": "Қазақстан – Орта Aзияның дамыған елдерiнiң бiрi.",
+    "reference": "qɑzɑqstˈɑn oɾtˈɑ ˈeɪzəjjanəŋ dˈɑməʀɑn eɫdˈeɾˈaɪnəˈaɪŋə bəˈaɪrəˈaɪ",
+    "uccharan": "qɑzɑqstˈɑn oɾtˈɑ ɐzəjjanəŋ dˈɑməʀɑn eɫdˈeɾˈaɪnəˈaɪŋə bəˈaɪrəˈaɪ"
+   },
+   {
+    "id": "1597417",
+    "text": "Ресейлік әнші МакSим қазақ дәстүрін үйреніп келеді.",
+    "reference": "ɾesejlˈɪk ænʃˈɪ mˈɑkˈɛsəjm qɑzˈɑq dæstuɾˈɪn ujɾenˈɪp keledˈɪ",
+    "uccharan": "ɾesejlˈɪk ænʃˈɪ mˈɑksəjm qɑzˈɑq dæstuɾˈɪn ujɾenˈɪp keledˈɪ"
+   },
+   {
+    "id": "1558532",
+    "text": "Менің жүрегім лүпілдеп тұр.",
+    "reference": "menˈɪŋ ʒuɾeɡˈɪm lupɪɫdˈep tˈʊɾ",
+    "uccharan": "menˈɪŋ ʒuɾeɡˈɪm ɫupɪɫdˈep tˈʊɾ"
+   },
+   {
+    "id": "1549897",
+    "text": "Aғаштан жасалған аяғы бар, әйнектен жасалған көзi бар ана саған келе жатыр.",
+    "reference": "ˈeɪʀɑʃtˈɑn ʒɑsɑɫʀˈɑn ɑjˈaʀə bˈɑɾ æjnektˈen ʒɑsɑɫʀˈɑn kˈɵzˈaɪ bˈɑɾ ɑnˈɑ sɑʀˈɑn kelˈe ʒˈɑtəɾ",
+    "uccharan": "ɐʀɑʃtˈɑn ʒɑsɑɫʀˈɑn ɑjˈaʀə bˈɑɾ æjnektˈen ʒɑsɑɫʀˈɑn kˈɵzˈaɪ bˈɑɾ ɑnˈɑ sɑʀˈɑn kelˈe ʒˈɑtəɾ"
+   }
+  ]
+ }
+}

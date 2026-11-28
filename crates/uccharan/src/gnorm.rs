@@ -350,6 +350,31 @@ fn push_number(
         Some((a, b)) if !b.is_empty() && b.bytes().all(|x| x.is_ascii_digit()) => (a, Some(b)),
         _ => (ascii.as_str(), None),
     };
+    // Several full stops with a decimal point ("15.03.2024", no date
+    // reading): the first part as a number, each further part as decimals
+    // after the word for the decimal sign, as the reference voices read it.
+    if !nums.decimal_comma && frac.is_none() && nums.dot_word.is_empty() {
+        let parts: Vec<&str> = ascii.split('.').collect();
+        if parts.len() > 2
+            && parts
+                .iter()
+                .all(|p| !p.is_empty() && p.bytes().all(|x| x.is_ascii_digit()))
+        {
+            push_number(out, nums, parts[0], spaced, compat, strict);
+            for p in &parts[1..] {
+                let mut words: Vec<(String, bool)> = Vec::new();
+                words.extend(nums.point.iter().map(|w| (w.clone(), false)));
+                fraction(nums, p, &mut words, compat);
+                out.extend(words.into_iter().map(|(w, glue)| {
+                    let mut it = Item::word(&w);
+                    it.glue = glue;
+                    it.number_tail = true;
+                    it
+                }));
+            }
+            return;
+        }
+    }
     let groups: Vec<&str> = int
         .split([',', ':', '/'])
         .filter(|g| !g.is_empty())
@@ -361,10 +386,9 @@ fn push_number(
     // a thousand and thirty).
     let one_number = int.contains(',')
         && !int.contains([':', '/'])
-        && groups
-            .iter()
-            .skip(1)
-            .all(|g| g.len() == 3 || (g.len() == 2 && !dots))
+        && groups.iter().skip(1).all(|g| {
+            g.len() == 3 || (g.len() == 2 && !dots && (nums.indian || !nums.no_lakh_groups))
+        })
         && !(strict && dots && nums.dot_no_groups);
     // Improved mode reads "2.5" in a language with a decimal comma as a
     // decimal number.
@@ -674,6 +698,13 @@ fn fraction(nums: &Numbers, f: &str, words: &mut Vec<(String, bool)>, compat: bo
                 nums.digits(f, words);
             }
         }
+        (Fraction::Prefix, Some(v)) if f.len() <= 5 => match nums.fraction_suffix.get(&f.len()) {
+            Some(word) => {
+                words.push((word.clone(), false));
+                nums.cardinal(v, words);
+            }
+            None => nums.digits(f, words),
+        },
         _ => nums.digits(f, words),
     }
     // The reference voices join the zeros, and a number of hundreds read
@@ -758,6 +789,25 @@ pub fn expand(
     };
     if let Some(words) = ordinal {
         return ordinal_items(&words);
+    }
+    // A case ending after digits ("5-ке", "2024-тен"): the number word with
+    // the ending in its harmonic form (Kazakh беске, екі мың жиырма төрттен).
+    if let Some((head, rest)) = text
+        .split_once('-')
+        .filter(|_| natural && nums.suffix_harmony)
+        .filter(|(h, _)| !h.is_empty() && h.bytes().all(|b| b.is_ascii_digit()))
+    {
+        let mut words = Vec::new();
+        push_number(&mut words, nums, head, false, compat, strict);
+        if let Some(last) = words.last() {
+            let stem = nums.written(&last.text);
+            if let Some(joined) = crate::kk::harmonise(&stem, rest) {
+                let k = words.len() - 1;
+                words[k] = Item::word(&joined);
+                words[k].generated = false;
+                return words;
+            }
+        }
     }
     // An ordinal before a hyphen and a word ("1er-mai", "2e-étage"): the
     // ordinal, then the rest as words of their own after the hyphen.
@@ -851,6 +901,12 @@ pub fn expand(
                     it.generated = false;
                     if i >= 2 && rs[i - 1].1 == "-" {
                         it.hyphen = true;
+                    }
+                    let letters_before = i > 0
+                        && !matches!(rs[i - 1].0, Script::Digit | Script::Other)
+                        && rs[i - 1].0 != *sc;
+                    if compat && nums.glue_scripts_compat && letters_before {
+                        it.glue = true;
                     }
                     out.push(it);
                 }

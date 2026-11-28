@@ -1,0 +1,46 @@
+# Kazakh (Cyrillic): improved-mode gold set, test split.
+# Written by hand from the sources below; the dev/test split was fixed when the
+# file was written. Test rows are scored once per change of the language and
+# never used to adjust rules.
+# Sources (standard descriptions; no phonemizer): McCollum & Chen (2021), "Kazakh",
+#   JIPA 51(2); Muhamedowa, Kazakh: A Comprehensive Grammar (2016), ch. 1;
+#   Wikipedia, Kazakh phonology and Help:IPA/Kazakh.
+# Notation: ы ə, і ɪ, ұ ʊ, ү ʏ, ө ɵ, ә æ, а ɑ; у as w after a vowel, ʊw or ɪw by
+# harmony elsewhere; и as əj or ɪj by harmony; ғ ʁ, қ q, ң ŋ; л ɫ in back-vowel
+# words, l in front ones; the glides before initial е о ө, where descriptions
+# give them, are accepted with and without. Stress on the last syllable.
+# check=ipa: segments must equal one expected form after notational
+# normalisation (stress marks, tie bars, non-syllabic and syllabic marks
+# removed; a long consonant written with ː counts as double); the primary
+# stress must fall on the same vowel. Alternatives are separated by |.
+# id	word	expected
+kk-t01	қала	qɑɫˈɑ
+kk-t02	бала	bɑɫˈɑ
+kk-t03	әке	ækˈe
+kk-t04	сөз	sˈɵz
+kk-t05	күн	kˈʏn
+kk-t06	құс	qˈʊs
+kk-t07	қыз	qˈəz
+kk-t08	кітап	kɪtˈɑp
+kk-t09	ауыл	ɑwˈəɫ
+kk-t10	су	sˈʊw
+kk-t11	тау	tˈɑw
+kk-t12	оқу	oqˈʊw | woqˈʊw
+kk-t13	келу	kelˈɪw
+kk-t14	киім	kɪjˈɪm
+kk-t15	сиыр	səjˈəɾ
+kk-t16	ғалым	ʁɑɫˈəm
+kk-t17	жаңа	ʒɑŋˈɑ
+kk-t18	өнер	ɵnˈeɾ | wɵnˈeɾ
+kk-t19	үй	ˈʏj
+kk-t20	ел	jˈel | ˈel
+kk-t21	Қазақстан	qɑzɑqstˈɑn
+kk-t22	мектеп	mektˈep
+kk-t23	сабақ	sɑbˈɑq
+kk-t24	тіл	tˈɪl
+kk-t25	жыл	ʒˈəɫ
+kk-t26	бүгін	bʏɡˈɪn
+kk-t27	ертең	jeɾtˈeŋ | eɾtˈeŋ
+kk-t28	қыркүйек	qəɾkʏjˈek
+kk-t29	һәм	hˈæm
+kk-t30	шай	ʃˈɑj

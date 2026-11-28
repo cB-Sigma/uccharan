@@ -188,6 +188,11 @@ pub struct Latin {
     initial_secondary: bool,
     two_syllable_secondary: bool,
     final_vowel_unstressed: bool,
+    /// `stress-options = before-unstressable` (final stress): the stress
+    /// falls on the vowel before the first vowel that may not take it, and
+    /// a word whose first vowel may not take it has none (the Kazakh
+    /// reference voice: машина mˈɑʃəjnɑ, қызмет qəzmet).
+    before_unstressable: bool,
     final_long: bool,
     schwa_final: bool,
     schwa_final_improved: bool,
@@ -235,6 +240,8 @@ pub struct Latin {
     /// `roman-latin = yes`: Roman numerals in Latin capitals are numbers of
     /// this language, which is written in another script (Georgian).
     roman_latin: bool,
+    /// `roman-latin = improved`: the same in improved mode only.
+    roman_latin_improved: bool,
     /// `[abbreviations]`: written abbreviations (lower case, with their
     /// full stops) and the words said for them (improved and normalise-only
     /// mode).
@@ -458,6 +465,7 @@ impl Latin {
             initial_secondary: opt("initial-secondary"),
             two_syllable_secondary: opt("two-syllable-secondary"),
             final_vowel_unstressed: opt("final-vowel-unstressed"),
+            before_unstressable: opt("before-unstressable"),
             final_long: opt("final-long"),
             schwa_final: opt("schwa-final"),
             schwa_final_improved: opt("schwa-final-improved"),
@@ -504,6 +512,9 @@ impl Latin {
                     // mode read the comma as the decimal sign.
                     let mut n = Numbers::parse(&f);
                     n.decimal_comma = true;
+                    if !n.point_improved.is_empty() {
+                        n.point = n.point_improved.clone();
+                    }
                     n.decimal_comma_natural.then_some(n)
                 }),
             spell: spell_names(&f, reader, false),
@@ -511,6 +522,7 @@ impl Latin {
             reader,
             compat_penult: meta.get("compat-stress").is_some_and(|v| v == "penult"),
             roman_latin: meta.get("roman-latin").is_some_and(|v| v == "yes"),
+            roman_latin_improved: meta.get("roman-latin").is_some_and(|v| v == "improved"),
             abbreviations: f
                 .lines("abbreviations")
                 .iter()
@@ -601,8 +613,12 @@ impl Latin {
     /// True when `word`, written in Latin capitals in text of a language of
     /// another script, is a Roman numeral this language reads (`roman-latin`:
     /// two letters or more, XX, XXI; a single letter is a letter).
-    pub fn reads_roman(&self, word: &str) -> bool {
-        self.roman_latin && word.chars().nth(1).is_some() && self.roman_number(word, true).is_some()
+    /// `roman-latin = improved`: in improved mode only (Kazakh: the
+    /// reference voice reads the numeral in English).
+    pub fn reads_roman(&self, word: &str, compat: bool) -> bool {
+        (self.roman_latin || (self.roman_latin_improved && !compat))
+            && word.chars().nth(1).is_some()
+            && self.roman_number(word, compat).is_some()
     }
 
     /// True for a word that the language's syllable spelling (`native-onsets`,
@@ -754,6 +770,11 @@ impl Latin {
             // The first free syllable, found by the scan below.
             Stress::Initial if self.auto_secondary => None,
             Stress::Initial => Some((0..n).find(|&k| free(k)).unwrap_or(0)),
+            Stress::Final if self.before_unstressable => match (0..n).position(|k| !free(k)) {
+                Some(0) => None,
+                Some(k) => Some(k - 1),
+                None => Some(n - 1),
+            },
             Stress::Final => Some((0..n).rev().find(|&k| free(k)).unwrap_or(n - 1)),
             Stress::Penult | Stress::Antepenult => {
                 let back = if self.stress == Stress::Penult { 2 } else { 3 };
@@ -808,7 +829,10 @@ impl Latin {
                 k += 2;
             }
         }
-        if self.auto_secondary {
+        // `before-unstressable`: a word whose first vowel may not take the
+        // stress keeps none.
+        let stressless = self.before_unstressable && primary.is_none();
+        if self.auto_secondary && !stressless {
             let mut next = if level.contains(&4) { 2 } else { 4 };
             if self.two_syllable_secondary && n == 2 {
                 if level[0] == 4 && level[1] < 0 {

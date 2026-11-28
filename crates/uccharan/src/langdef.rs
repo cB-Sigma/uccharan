@@ -177,6 +177,9 @@ pub enum Fraction {
     Romanian,
     /// One number with a suffix word; `true`: the suffix only after zeros.
     Suffix(bool),
+    /// The word of the place before one number (`fraction-suffixN` words;
+    /// Kazakh "оннан бес", five tenths).
+    Prefix,
 }
 
 /// Ordinal number words (`ordinal-…` lines of `[numbers]`), from the
@@ -428,6 +431,9 @@ pub struct Numbers {
     pub demote_tail: bool,
     /// Word(s) for the decimal point, minus and percent.
     pub point: Vec<String>,
+    /// `point-improved`: the word for the decimal sign where the comma is
+    /// read as it (`decimal comma-natural`; Kazakh бүтін).
+    pub point_improved: Vec<String>,
     /// Word(s) for a leading minus sign (empty: the sign is not read).
     pub minus: Vec<String>,
     /// `apostrophe keep`: an apostrophe between two letters stays in the
@@ -471,6 +477,18 @@ pub struct Numbers {
     /// are read naturally (improved and normalise-only mode); compatible
     /// mode keeps the reference voice's full stop (Georgian, Kazakh).
     pub decimal_comma_natural: bool,
+    /// `grouping no-lakh`: a comma before two digits does not group them
+    /// ("88,19" is two numbers, as the Kazakh reference voice reads it;
+    /// "1,00,000" is the Indian grouping of other languages).
+    pub no_lakh_groups: bool,
+    /// `glue-scripts compat`: in compatible mode the letters of another
+    /// script inside a word stay joined to the rest of it (Kazakh written
+    /// with a Latin i, тiлiн: the reference voice reads one word).
+    pub glue_scripts_compat: bool,
+    /// `number-suffix harmony`: a case or plural ending written after
+    /// digits ("5-ке") is joined to the number word in the form its vowel
+    /// harmony asks for (Kazakh беске; improved and normalise-only mode).
+    pub suffix_harmony: bool,
     /// `swap-tens und`: units are said before the tens, the tens as one
     /// word with this linking word in front ("ein" "undzwanzig").
     pub swap_tens: Option<String>,
@@ -625,6 +643,7 @@ impl Numbers {
             let words: Vec<String> = v.split_whitespace().map(str::to_string).collect();
             match k {
                 "point" => n.point = words,
+                "point-improved" => n.point_improved = words,
                 "currency" => {
                     if let Some((sign, rest)) = words.split_first() {
                         if let Some(c) = n.sign_of(sign) {
@@ -722,7 +741,12 @@ impl Numbers {
                 "apostrophe" => n.keep_apostrophe = v.trim() == "keep",
                 "percent" => n.percent = words,
                 "percent-before" => n.percent_before = words,
-                "grouping" => n.indian = v.trim() == "indian",
+                "glue-scripts" => n.glue_scripts_compat = v.trim() == "compat",
+                "number-suffix" => n.suffix_harmony = v.trim() == "harmony",
+                "grouping" => {
+                    n.indian = v.trim() == "indian";
+                    n.no_lakh_groups = v.trim() == "no-lakh";
+                }
                 "fraction" | "fraction-improved" => {
                     let fr = match v.trim() {
                         "number" => Fraction::Number(5),
@@ -730,6 +754,7 @@ impl Numbers {
                         "romanian" => Fraction::Romanian,
                         "suffix" => Fraction::Suffix(false),
                         "suffix-zero" => Fraction::Suffix(true),
+                        "prefix" => Fraction::Prefix,
                         _ => Fraction::Digits,
                     };
                     if k == "fraction" {

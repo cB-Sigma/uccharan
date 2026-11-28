@@ -1,0 +1,243 @@
+{
+ "language": "kk",
+ "reference": "espeak-ng 1.52.0 voice kk (library API)",
+ "set": "flores",
+ "sentence_level": {
+  "sentences": 1012,
+  "reference_symbols": 155478,
+  "per": 0.0039491117714403326,
+  "per_without_stress": 0.003250192777509531,
+  "exact_sentence": 0.8616600790513834,
+  "exact_sentence_without_stress": 0.8814229249011858,
+  "piper_shape_per": 0.00448032085697242,
+  "piper_shape_exact_sentence": 0.791501976284585,
+  "word_count_mismatch_sentences": 169,
+  "errors_by_class": {
+   "vowel": {
+    "count": 186,
+    "share": 0.30293159609120524,
+    "per_contribution": 0.0011963107320649867
+   },
+   "stress": {
+    "count": 168,
+    "share": 0.2736156351791531,
+    "per_contribution": 0.001080538725736117
+   },
+   "consonant": {
+    "count": 108,
+    "share": 0.1758957654723127,
+    "per_contribution": 0.000694632037973218
+   },
+   "word-boundary": {
+    "count": 102,
+    "share": 0.16612377850162866,
+    "per_contribution": 0.0006560413691969281
+   },
+   "other": {
+    "count": 35,
+    "share": 0.057003257328990226,
+    "per_contribution": 0.00022511223452835772
+   },
+   "length": {
+    "count": 15,
+    "share": 0.024429967426710098,
+    "per_contribution": 9.647667194072473e-05
+   }
+  },
+  "top_confusions": [
+   {
+    "edit": " →∅",
+    "count": 90
+   },
+   {
+    "edit": "ˈ→∅",
+    "count": 72
+   },
+   {
+    "edit": "ˈ→ˌ",
+    "count": 59
+   },
+   {
+    "edit": "a→∅",
+    "count": 28
+   },
+   {
+    "edit": "a→æ",
+    "count": 23
+   },
+   {
+    "edit": "s→∅",
+    "count": 19
+   },
+   {
+    "edit": "∅→ˈ",
+    "count": 18
+   },
+   {
+    "edit": "ə→∅",
+    "count": 17
+   },
+   {
+    "edit": "i→∅",
+    "count": 16
+   },
+   {
+    "edit": "ː→∅",
+    "count": 15
+   },
+   {
+    "edit": "l→∅",
+    "count": 15
+   },
+   {
+    "edit": "ʃ→∅",
+    "count": 14
+   },
+   {
+    "edit": "ɛ→∅",
+    "count": 12
+   },
+   {
+    "edit": "∅→ ",
+    "count": 12
+   },
+   {
+    "edit": "ə→ɐ",
+    "count": 11
+   },
+   {
+    "edit": "d→∅",
+    "count": 10
+   },
+   {
+    "edit": "ɪ→∅",
+    "count": 9
+   },
+   {
+    "edit": "i→ɪ",
+    "count": 9
+   },
+   {
+    "edit": "∅→ɫ",
+    "count": 9
+   },
+   {
+    "edit": "e→∅",
+    "count": 8
+   },
+   {
+    "edit": "ʒ→∅",
+    "count": 7
+   },
+   {
+    "edit": "i→ɐ",
+    "count": 7
+   },
+   {
+    "edit": "ː→g",
+    "count": 7
+   },
+   {
+    "edit": "ˌ→∅",
+    "count": 6
+   },
+   {
+    "edit": "∅→ɑ",
+    "count": 5
+   }
+  ],
+  "word_error_by_class": {
+   "lexicon": {
+    "words": 14082,
+    "wrong": 88,
+    "rate": 0.0062491123419968755
+   }
+  },
+  "by_subset": {
+   "with-digits": {
+    "sentences": 193,
+    "per": 0.007212643678160919,
+    "exact_sentence": 0.6994818652849741
+   },
+   "no-digits": {
+    "sentences": 819,
+    "per": 0.003008004773032367,
+    "exact_sentence": 0.8998778998778999
+   }
+  },
+  "examples_of_disagreement": [
+   {
+    "id": "flores-devtest-200",
+    "text": "Оларға кеше Super-G тізімінде әйелдер арасында тоғызыншы орынды иелеген Нидерландылық Анна Джохемсен кіреді, Финляндиялық Катя Сааринен ондықты аяқтады.",
+    "reference": "oɫɑɾʀˈɑ keʃˈe sˈuːpədʒˈiː tɪzɪmɪndˈe æjeɫdˈeɾ ɑɾˈɑsəndɑ tˈoʀəzənʃə ˈoɾəndə əjeleɡen nəjdeɾɫɑndəɫəq ɑnnˈɑ dʒoxemsˈen kɪɾedˈɪ fəjnɫjandəjjaɫəq kɑtjˈa sɑˈɑɾəjnen ˈondəqtə ɑjaqtˈɑdə",
+    "uccharan": "oɫɑɾʀˈɑ keʃˈe sˈuːpɐg tɪzɪmɪndˈe æjeɫdˈeɾ ɑɾˈɑsəndɑ tˈoʀəzənʃə ˈoɾəndə əjeleɡen nəjdeɾɫɑndəɫəq ɑnnˈɑ dʒoxemsˈen kɪɾedˈɪ fəjnɫjandəjjaɫəq kɑtjˈa sɑˈɑɾəjnen ˈondəqtə ɑjaqtˈɑdə"
+   },
+   {
+    "id": "flores-devtest-105",
+    "text": "АҚШ Қорғаныс министрлігінің АҚШ стратегиялық командасы қоқыстарды бақылауда.",
+    "reference": "ˈɑqəʃə qoɾʀˈɑnəs məjnəjstɾlɪɡɪnɪŋ ˈɑqəʃə sətɾɑtˈeɡəjjaɫəq komɑndˈɑsə qˈoqəstɑɾdə bˈɑqəɫɑwdɑ",
+    "uccharan": "ˌɑqəʃə qoɾʀˈɑnəs məjnəjstɾlɪɡɪnɪŋ ˌɑqəʃə stɾɑtˈeɡəjjaɫəq komɑndˈɑsə qˈoqəstɑɾdə bˈɑqəɫɑwdɑ"
+   },
+   {
+    "id": "flores-devtest-11",
+    "text": "Бір антидене коктейлі, ZMapp, бастапқыда салада үміт берді, бірақ ресми зерттеулер оның өлімді болдырмаудағы пайдасы азырақ екенін көрсетті.",
+    "reference": "bˈɪɾ ˈɑntəjdene koktejlˈɪ zˈɛd mˈap bɑstˈɑpqədɑ sɑɫɑdˈɑ umˈɪt beɾdˈɪ bɪɾˈɑq ɾˈesməj zeɾttewlˈeɾ ˈonəŋ ɵlɪmdˈɪ bˈoɫdəɾmɑwdɑʀə pɑjdˈɑsə ˈɑzəɾɑq ekenˈɪn kɵɾsettˈɪ",
+    "uccharan": "bˈɪɾ ˈɑntəjdene koktejlˈɪ zmˈæp bɑstˈɑpqədɑ sɑɫɑdˈɑ umˈɪt beɾdˈɪ bɪɾˈɑq ɾˈesməj zeɾttewlˈeɾ ˈonəŋ ɵlɪmdˈɪ bˈoɫdəɾmɑwdɑʀə pɑjdˈɑsə ˈɑzəɾɑq ekenˈɪn kɵɾsettˈɪ"
+   },
+   {
+    "id": "flores-devtest-618",
+    "text": "Жәндіктер ауаға шыққан бірінші жануарлар болған. Олардың ұшу қабілеті оларға жауларынан оңайырақ қашуға әрі тамақ пен аталықтарды/аналықтарды тиімдірек табуға көмектесті.",
+    "reference": "ʒændɪktˈeɾ ɑwɑʀˈɑ ʃəqqɑn bɪɾɪnʃˈɪ ʒɑnwɑɾɫˈɑɾ boɫʀˈɑn oɫˈɑɾdəŋ ˈʊʃw qɑbɪletˈɪ oɫɑɾʀˈɑ ʒɑwɫˈɑɾənɑn oŋˈɑjəɾɑq qɑʃwʀˈɑ æɾˈɪ tɑmˈɑq pˈen ɑtˈɑɫəqtɑɾdə slˈaʃ ɑnˈɑɫəqtɑɾdə təjɪmdɪɾek tɑbwʀˈɑ kɵmektestˈɪ",
+    "uccharan": "ʒændɪktˈeɾ ɑwɑʀˈɑ ʃəqqɑn bɪɾɪnʃˈɪ ʒɑnwɑɾɫˈɑɾ boɫʀˈɑn oɫˈɑɾdəŋ ˈʊʃw qɑbɪletˈɪ oɫɑɾʀˈɑ ʒɑwɫˈɑɾənɑn oŋˈɑjəɾɑq qɑʃwʀˈɑ æɾˈɪ tɑmˈɑq pˈen ɑtˈɑɫəqtɑɾdə ɑnˈɑɫəqtɑɾdə təjɪmdɪɾek tɑbwʀˈɑ kɵmektestˈɪ"
+   },
+   {
+    "id": "flores-devtest-151",
+    "text": "Medecines Sans Frontiere ұйымының төрағасы Ричард Веерман былай деді: «Ангола бұл аурудың тарауының ең жаман жағдайы болайын деп тұр, Анголадағы жағдай өте жаман болып тұр».",
+    "reference": "mˈɛdɪsˌiːnz sˈanz fɹˌʌntiˈeə ˈʊjəmənəŋ tɵɾɑʀˈɑsə ɾəjtʃɑɾd veeɾmˈɑn bəɫɑj dedˈɪ ɑnɡoɫˈɑ bˈʊɫ ˈɑwɾwdəŋ tɑɾˈɑwənəŋ ˈeŋ ʒɑmˈɑn ʒɑʀdˈɑjə boɫˈɑjən dˈep tˈʊɾ ɑnɡoɫɑdˈɑʀə ʒɑʀdˈɑj ɵtˈe ʒɑmˈɑn bˈoɫəp tˈʊɾ",
+    "uccharan": "mˈɛdɪsˌɪnz sˈænz fɹɒntjˈeə ˈʊjəmənəŋ tɵɾɑʀˈɑsə ɾəjtʃɑɾd veeɾmˈɑn bəɫɑj dedˈɪ ɑnɡoɫˈɑ bˈʊɫ ˈɑwɾwdəŋ tɑɾˈɑwənəŋ ˈeŋ ʒɑmˈɑn ʒɑʀdˈɑjə boɫˈɑjən dˈep tˈʊɾ ɑnɡoɫɑdˈɑʀə ʒɑʀdˈɑj ɵtˈe ʒɑmˈɑn bˈoɫəp tˈʊɾ"
+   },
+   {
+    "id": "flores-devtest-12",
+    "text": "PALM сынағында ZMapp басты препарат ретінде пайдаланылды, яғни ғалымдар оны негіз ретінде пайдаланып, басқа үш емдеу түрімен салыстырып көрді.",
+    "reference": "pˈɑːm sənɑʀəndɑ zˈɛd mˈap bˈɑstə pɾepɑɾˈɑt ɾetɪndˈe pɑjdɑɫˈɑnəɫdə jˈaʀnəj ʀˈɑɫəmdɑɾ ˈonə neɡˈɪz ɾetɪndˈe pɑjdɑɫˈɑnəp bɑsqˈɑ ˈuʃ emdˈew tuɾɪmˈen sˈɑɫəstəɾəp kɵɾdˈɪ",
+    "uccharan": "pˈɑːm sənɑʀəndɑ zmˈæp bˈɑstə pɾepɑɾˈɑt ɾetɪndˈe pɑjdɑɫˈɑnəɫdə jˈaʀnəj ʀˈɑɫəmdɑɾ ˈonə neɡˈɪz ɾetɪndˈe pɑjdɑɫˈɑnəp bɑsqˈɑ ˈuʃ emdˈew tuɾɪmˈen sˈɑɫəstəɾəp kɵɾdˈɪ"
+   },
+   {
+    "id": "flores-devtest-102",
+    "text": "Екеуінің де салмағы 1000 фунттан асатын және шамамен 17 500 миля/сағат жылдамдықпен қозғалатын жерсеріктер жерден 491 миля биіктікте соқтығысты.",
+    "reference": "ekewɪnˈɪŋ dˈe sɑɫmˈɑʀə bˈɪr mˈəŋ fwnttˈɑn ɑsˈɑtən ʒænˈe ʃɑmɑmˈen ˈonʒˈetɪ bˈesʒˈuz məjɫja slˈaʃ sɑʀˈɑt ʒəɫdɑmdəqpen qozʀɑɫˈɑtən ʒeɾseɾɪktˈeɾ ʒeɾdˈen tɵrtʒˈuz toqsˈɑnbˈɪr məjɫja bəjɪktɪkte sˈoqtəʀəstə",
+    "uccharan": "ekewɪnˈɪŋ dˈe sɑɫmˈɑʀə bˈɪr mˈəŋ fwnttˈɑn ɑsˈɑtən ʒænˈe ʃɑmɑmˈen ˈonʒˈetɪ bˈesʒˈuz məjɫja sɑʀˈɑt ʒəɫdɑmdəqpen qozʀɑɫˈɑtən ʒeɾseɾɪktˈeɾ ʒeɾdˈen tɵrtʒˈuz toqsˈɑnbˈɪr məjɫja bəjɪktɪkte sˈoqtəʀəstə"
+   },
+   {
+    "id": "flores-devtest-71",
+    "text": "Сейсенбі күні болған PMO-дағы NDP жетекшісі Джек Лейтонмен 25 минуттық кездесуден кейін Премьер-министр Стивен Харпер екінші рет оқылуы алдында үкіметтің «Таза ауа туралы акт» құжатын бүкіл партиялық комитеттің қарап шығуына жіберуге келісті.",
+    "reference": "sejsenbˈɪ kunˈɪ boɫʀˈɑn pˈiː ˈɛm ˈəʊdˈɑʀə ˈɛn dˈiː pˈiː ʒetekʃɪsˈɪ dʒˈek lejtonmˈen ʒəjərmˈɑbˈes məjnwttəq kezdeswdˈen kejˈɪn pɾemʔˈeɾməjnəjstɾ stəjven xɑɾpˈeɾ ekɪnʃˈɪ ɾˈet ˈoqəɫwə ˈɑɫdəndɑ ukɪmettˈɪŋ tɑzˈɑ ɑwˈɑ twɾˈɑɫə ˈɑkt qʊʒˈɑtən bukˈɪɫ pˈɑɾtəjjaɫəq kˈoməjtettɪŋ qɑɾˈɑp ʃəʀwənɑ ʒɪbeɾwɡˈe kelɪstˈɪ",
+    "uccharan": "sejsenbˈɪ kunˈɪ boɫʀˈɑn pˈiːməʊdˈɑʀə ˌɛndˌiːpˈiː ʒetekʃɪsˈɪ dʒˈek lejtonmˈen ʒəjərmˈɑbˈes məjnwttəq kezdeswdˈen kejˈɪn pɾemʔˈeɾməjnəjstɾ stəjven xɑɾpˈeɾ ekɪnʃˈɪ ɾˈet ˈoqəɫwə ˈɑɫdəndɑ ukɪmettˈɪŋ tɑzˈɑ ɑwˈɑ twɾˈɑɫə ˈɑkt qʊʒˈɑtən bukˈɪɫ pˈɑɾtəjjaɫəq kˈoməjtettɪŋ qɑɾˈɑp ʃəʀwənɑ ʒɪbeɾwɡˈe kelɪstˈɪ"
+   },
+   {
+    "id": "flores-devtest-778",
+    "text": "Негізгі жергілікті сыра – «Number One». Бұл күрделі сыра емес, бірақ жағымды және сергітеід. Тағы бір жергілікті сыра «Manta» деп аталады.",
+    "reference": "neɡɪzɡˈɪ ʒeɾɡɪlɪktˈɪ səɾɑ nˈʌmbə wˈɒn bˈʊɫ kuɾdelˈɪ səɾɑ emˈes bɪɾˈɑq ʒˈɑʀəmdə ʒænˈe seɾɡɪteˈɪd tˈɑʀə bˈɪɾ ʒeɾɡɪlɪktˈɪ səɾɑ mˈantə dˈep ɑtɑɫˈɑdə",
+    "uccharan": "neɡɪzɡˈɪ ʒeɾɡɪlɪktˈɪ səɾɑ nˈʌmbɐ wˌɒn bˈʊɫ kuɾdelˈɪ səɾɑ emˈes bɪɾˈɑq ʒˈɑʀəmdə ʒænˈe seɾɡɪteˈɪd tˈɑʀə bˈɪɾ ʒeɾɡɪlɪktˈɪ səɾɑ mˈæntɐ dˈep ɑtɑɫˈɑdə"
+   },
+   {
+    "id": "flores-devtest-720",
+    "text": "Бұл Генри Луис Гейтстің «Африкандық әлемнің ғажайыптары» деген PBS арнайы бағдарламасындағы негізгі тұрақтардың бірі еді.",
+    "reference": "bˈʊɫ ɡˈenɾəj ɫwəjs ɡejtstˈɪŋ ˈɑfɾəjkɑndəq ælemnˈɪŋ ʀɑʒˈɑjəptɑɾə deɡˈen pˈiː bˈiː ˈɛs ɑɾnˈɑjə bɑʀdɑɾɫɑmˈɑsəndɑʀə neɡɪzɡˈɪ tʊɾɑqtˈɑɾdəŋ bɪɾˈɪ edˈɪ",
+    "uccharan": "bˈʊɫ ɡˈenɾəj ɫwəjs ɡejtstˈɪŋ ˈɑfɾəjkɑndəq ælemnˈɪŋ ʀɑʒˈɑjəptɑɾə deɡˈen pˌiːbˌiːˈɛs ɑɾnˈɑjə bɑʀdɑɾɫɑmˈɑsəndɑʀə neɡɪzɡˈɪ tʊɾɑqtˈɑɾdəŋ bɪɾˈɪ edˈɪ"
+   },
+   {
+    "id": "flores-devtest-585",
+    "text": "Америка Құрама Штаттарында көптік склероздың (MS) шамамен 400 000 белгілі жағдайы тіркелген. Бұл оны жасырақ және орта жастағы ересектерде саны ең көп неврологиялық ауру етіп қалдырады. ",
+    "reference": "ɑmˈeɾəjkɑ qʊɾɑmˈɑ ʃtɑttˈɑɾəndɑ kɵptˈɪk səkleɾˈozdəŋ ˈɛm ˈɛs ʃɑmɑmˈen tɵrtʒˈuz nˈøɫnˈøɫ nˈøɫ beɫɡɪlˈɪ ʒɑʀdˈɑjə tɪɾkeɫɡˈen bˈʊɫ ˈonə ʒˈɑsəɾɑq ʒænˈe oɾtˈɑ ʒɑstˈɑʀə eɾesekteɾdˈe sˈɑnə ˈeŋ kˈɵp nevɾoɫˈoɡəjjaɫəq ˈɑwɾw etˈɪp qˈɑɫdəɾɑdə",
+    "uccharan": "ɑmˈeɾəjkɑ qʊɾɑmˈɑ ʃtɑttˈɑɾəndɑ kɵptˈɪk skleɾˈozdəŋ mˈɪz ʃɑmɑmˈen tɵrtʒˈuz nˈøɫnˈøɫ nˈøɫ beɫɡɪlˈɪ ʒɑʀdˈɑjə tɪɾkeɫɡˈen bˈʊɫ ˈonə ʒˈɑsəɾɑq ʒænˈe oɾtˈɑ ʒɑstˈɑʀə eɾesekteɾdˈe sˈɑnə ˈeŋ kˈɵp nevɾoɫˈoɡəjjaɫəq ˈɑwɾw etˈɪp qˈɑɫdəɾɑdə"
+   },
+   {
+    "id": "flores-devtest-213",
+    "text": "1980 жылдары ол \"Taxi\", \"Cheers\" және \"The Tracey Ullman Show\" сияқты шоуларда жұмыс істеді.",
+    "reference": "bˈɪr mˈəŋ tˈoʀəzʒˈuz seksˈen ʒəɫdɑɾə ˈoɫ tˈaksi tʃˈiəz ʒænˈe ðə tɹˈeɪsi ˈʌlmən ʃˈəʊ səjjaqtə ʃowɫɑɾdˈɑ ʒˈʊməs ɪstedˈɪ",
+    "uccharan": "bˈɪr mˈəŋ tˈoʀəzʒˈuz seksˈen ʒəɫdɑɾə ˈoɫ tˈæksɪ tʃˈiəz ʒænˈe ðə tɹˈeɪsɪ ˈʌlmən ʃˈəʊ səjjaqtə ʃowɫɑɾdˈɑ ʒˈʊməs ɪstedˈɪ"
+   }
+  ]
+ }
+}

@@ -307,3 +307,11 @@ test("Slovak: both modes and the normaliser", async () => {
   assert.equal(await uccharan.phonemize("kôň", { lang: "slovak", improved: true }), "kˈu̯oɲ");
   assert.equal((await uccharan.normalize("3 €", { lang: "sk" })).text, "tri eurá");
 });
+
+test("Kazakh: the voice's letters, harmony in improved mode, case endings after digits", async () => {
+  assert.ok(uccharan.LANGUAGES.includes("kk"));
+  assert.equal(await uccharan.phonemize("машина", { lang: "kk" }), "mˈɑʃəjnɑ");
+  assert.equal(await uccharan.phonemize("оқу", { lang: "kazakh", improved: true }), "woqˈʊw");
+  assert.equal((await uccharan.normalize("5-ке", { lang: "kk" })).text, "беске");
+  assert.equal((await uccharan.normalize("5-ші", { lang: "kk" })).text, "бесінші");
+});

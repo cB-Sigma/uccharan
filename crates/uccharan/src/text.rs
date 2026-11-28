@@ -90,6 +90,9 @@ pub enum Script {
 pub fn script_of(c: char) -> Script {
     match c {
         'a'..='z' | 'A'..='Z' | '\u{00c0}'..='\u{024f}' | '\u{1e00}'..='\u{1eff}' => Script::Latin,
+        // The schwa letter of Azerbaijani and Latin-script Kazakh (also
+        // typed for ә inside Cyrillic Kazakh words).
+        'ə' => Script::Latin,
         '0'..='9' => Script::Digit,
         // Greek letters; the numeral signs, the question mark and the ano
         // teleia of the block, and spacing accents, are punctuation.

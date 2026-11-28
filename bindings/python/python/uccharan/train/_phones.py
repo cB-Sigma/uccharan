@@ -98,7 +98,7 @@ _SCRIPT = {
     "OL": ("sat",),
     "MEETEI": ("mni",),
     "GREEK": ("el",),
-    "CYRILLIC": ("ru", "uk"),
+    "CYRILLIC": ("ru", "uk", "kk"),
     "CJK": ("ko", "cmn", "yue", "ja"),
     "HEBREW": ("he",),
     "THAI": ("th",),

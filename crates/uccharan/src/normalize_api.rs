@@ -1464,7 +1464,7 @@ impl Cx<'_> {
         if let Some(lat) = self
             .lang
             .latin()
-            .filter(|lat| latin_in_other && lat.reads_roman(t))
+            .filter(|lat| latin_in_other && lat.reads_roman(t, self.opt.mode != Mode::Improved))
         {
             let improved = self.opt.mode == Mode::Improved;
             if let Some(ws) = lat.roman_words(t, !improved) {

@@ -1,0 +1,411 @@
+# Kazakh in Cyrillic script. espeak-ng voice "kk". Written for uccharan
+# from descriptions of the language, not from any other phonemiser's
+# rules: McCollum and Chen, "Kazakh" (Journal of the International Phonetic
+# Association 51(2), 2021); Muhamedowa, "Kazakh: A Comprehensive Grammar"
+# (2016), ch. 1 (sounds, spelling, harmony) and the numerals; the Wikipedia
+# pages "Kazakh phonology", "Kazakh alphabets" and "Help:IPA/Kazakh". The
+# numbers follow Unicode CLDR (common/rbnf/kk.xml).
+#
+# The spelling is close to the sounds: nine vowels (а ә е ы і о ө ұ ү),
+# back and front words by vowel harmony, қ ғ in back words and к г in
+# front ones, у a glide (w after a vowel, ʊw or ɪw elsewhere) and и the
+# vowel and j (əj, ɪj). Stress falls on the last syllable.
+#
+# Compatible mode follows the reference voice: у is always w, и is əj, ы is
+# an ə that is never stressed, ғ is ʀ, ү is u, л is l before е і ә and ɫ
+# elsewhere; the stress falls on the vowel before the first ə of the word,
+# or on the last vowel when there is none, and a word whose first vowel is
+# ə has no stress (қызмет qəzmet). Russian letters are read letter by
+# letter (ь and ъ as ʔ). Improved mode reads у and и by the word's harmony,
+# ғ as ʁ, ү as ʏ, puts the stress on the last syllable, and reads words
+# with Russian letters (ё ц щ ъ ь э ф в ч) with the Russian rules, as
+# Kazakh speakers say Russian loanwords.
+
+[meta]
+tag = kk
+vowels = ɑ æ e ə ɪ o ɵ ʊ u ʏ ø a ᵊ
+unstressable = ᵊ
+stress = final
+secondary = none
+stress-options = before-unstressable compound-first
+spell-vowels = аәеиоөұүыіуэюяё
+letter-names = yes
+# Roman numerals (XXI ғасыр) are Kazakh ordinals in improved mode; the
+# reference voice reads them in English.
+roman-latin = improved
+
+[classes]
+V = а ә е и о ө ұ ү ы і у э ю я ё
+C = б в г ғ д ж з й к қ л м н ң п р с т ф х һ ц ч ш щ ъ ь
+# Back and front vowel letters (harmony).
+BV = а о ұ ы я ё
+FV = ә е ө ү і э
+# Letters after which л is l in the reference voice.
+LF = е і ә
+
+# Compatible mode: the reference voice's letters.
+[letters.compat]
+ы -> ᵊ
+и -> ᵊj
+у -> w
+ү -> u
+ғ -> ʀ
+л -> l / _ {LF}
+л -> ɫ
+ю -> ju
+я -> ja
+ё -> jo
+ь -> ʔ
+ъ -> ʔ
+щ -> ʃʃ
+
+# Improved mode: у and и by the harmony of the word (the nearest vowel
+# letter before them, else after), е and о at the start of a word with
+# their glides (ел jel, ол wol).
+[letters.improved]
+у -> w / {V} _
+у -> ʊw / {BV} {C}* _ | {BV} у {C}* _ | # _ {C}* {BV} | # {C}* _ {C}* {BV}
+у -> ɪw
+и -> əj / {BV} {C}* _ | # {C}* _ {C}* {BV}
+и -> ɪj
+е -> je / # _
+о -> wo / # _
+ө -> wɵ / # _
+ү -> ʏ
+ғ -> ʁ
+л -> ɫ / _ {BV} | {BV} _ | {BV} {C} _
+л -> l
+ю -> jʊw
+я -> jɑ
+ё -> jo
+ь -> 0
+ъ -> 0
+щ -> ɕː
+
+[pre]
+\# -> 0
+а -> ɑ
+ә -> æ
+е -> e
+ы -> ə
+і -> ɪ
+о -> o
+ө -> ɵ
+ұ -> ʊ
+ү -> ʏ
+э -> e
+б -> b
+в -> v
+г -> ɡ
+ғ -> ʁ
+д -> d
+ж -> ʒ
+з -> z
+й -> j
+к -> k
+қ -> q
+л -> l
+м -> m
+н -> n
+ң -> ŋ
+п -> p
+р -> ɾ
+с -> s
+т -> t
+ф -> f
+х -> x
+һ -> h
+ц -> ts
+ч -> tʃ
+ш -> ʃ
+# Letters of other Turkic alphabets typed for Kazakh ones.
+ӛ -> æ
+ҥ -> ŋ
+
+[post.compat]
+ᵊ -> ə
+
+[spell]
+# Letter names of capitals spelled as an abbreviation (ҚР, ТМД), as the
+# reference voice says them: a consonant with ə, a vowel by itself.
+а ˈɑ
+ә ˈæ
+б bə
+в və
+г ɡə
+ғ ʀə
+д də
+е ˈe
+ж ʒə
+з zə
+и əj
+й jə
+к kə
+қ qə
+л ɫə
+м mə
+н nə
+ң ŋə
+о ˈo
+ө ˈɵ
+п pə
+р rə
+с sə
+т tə
+у w
+ұ ˈʊ
+ү ˈu
+ф fə
+х xə
+һ hə
+ц tsə
+ч tʃə
+ш ʃə
+щ ʃtʃə
+ы ə
+і ˈɪ
+э ˈe
+ю jˈu
+я jˈa
+# Latin letters typed inside a Cyrillic word (тiлiн, мəтiн), compatible
+# mode: their English names, as the reference voice says them.
+i ˈaɪ
+ə ʃwˈɑː
+
+[numbers]
+# Number words: Unicode CLDR common/rbnf/kk.xml (lang/numbers/ord-kk.txt).
+# Compatible mode: the reference voice says 11-99 and the hundreds as one
+# word, each part stressed (он+бір ˈonbˈɪr, екі+жүз jˈekɪʒˈuz), and 1000 as
+# бір мың.
+0 нөл#
+1 бір#
+2 екі#
+3 үш
+4 төрт#
+5 бес
+6 алты
+7 жеті#
+8 сегіз#
+9 тоғыз
+10 он
+11 он+бір
+12 он+екі
+13 он+үш
+14 он+төрт
+15 он+бес
+16 он+алты
+17 он+жеті
+18 он+сегіз
+19 он+тоғыз
+20 жиырма#
+21 жиырма+бір
+22 жиырма+екі
+23 жиырма+үш
+24 жиырма+төрт
+25 жиырма+бес
+26 жиырма+алты
+27 жиырма+жеті
+28 жиырма+сегіз
+29 жиырма+тоғыз
+30 отыз
+31 отыз+бір
+32 отыз+екі
+33 отыз+үш
+34 отыз+төрт
+35 отыз+бес
+36 отыз+алты
+37 отыз+жеті
+38 отыз+сегіз
+39 отыз+тоғыз
+40 қырық#
+41 қырық+бір
+42 қырық+екі
+43 қырық+үш
+44 қырық+төрт
+45 қырық+бес
+46 қырық+алты
+47 қырық+жеті
+48 қырық+сегіз
+49 қырық+тоғыз
+50 елу
+51 елу+бір
+52 елу+екі
+53 елу+үш
+54 елу+төрт
+55 елу+бес
+56 елу+алты
+57 елу+жеті
+58 елу+сегіз
+59 елу+тоғыз
+60 алпыс#
+61 алпыс+бір
+62 алпыс+екі
+63 алпыс+үш
+64 алпыс+төрт
+65 алпыс+бес
+66 алпыс+алты
+67 алпыс+жеті
+68 алпыс+сегіз
+69 алпыс+тоғыз
+70 жетпіс
+71 жетпіс+бір
+72 жетпіс+екі
+73 жетпіс+үш
+74 жетпіс+төрт
+75 жетпіс+бес
+76 жетпіс+алты
+77 жетпіс+жеті
+78 жетпіс+сегіз
+79 жетпіс+тоғыз
+80 сексен
+81 сексен+бір
+82 сексен+екі
+83 сексен+үш
+84 сексен+төрт
+85 сексен+бес
+86 сексен+алты
+87 сексен+жеті
+88 сексен+сегіз
+89 сексен+тоғыз
+90 тоқсан
+91 тоқсан+бір
+92 тоқсан+екі
+93 тоқсан+үш
+94 тоқсан+төрт
+95 тоқсан+бес
+96 тоқсан+алты
+97 тоқсан+жеті
+98 тоқсан+сегіз
+99 тоқсан+тоғыз
+200 екі+жүз
+300 үш+жүз
+400 төрт+жүз
+500 бес+жүз
+600 алты+жүз
+700 жеті+жүз
+800 сегіз+жүз
+900 тоғыз+жүз
+100 жүз
+100+ жүз
+1000000 миллион#
+1000000+ миллион#
+1000000000 миллиард#
+1000000000+ миллиард#
+scale100 жүз
+scale1000 мың#
+scale1000000 миллион#
+scale1000000000 миллиард#
+# The reference voice reads the full stop as the decimal sign, said және,
+# and the decimals digit by digit; improved and normalise-only mode read
+# the decimal comma of Kazakh writing, said бүтін with the place word before
+# the decimals (3,5 үш бүтін оннан бес; CLDR).
+point және#
+point-improved бүтін
+fraction-improved prefix
+fraction-suffix1 оннан
+fraction-suffix2 жүзден
+fraction-suffix3 мыңнан
+decimal comma-natural
+# The reference voice reads "88,19" as two numbers, and a word written
+# with Latin letters among the Cyrillic ones (тiлiн) as one word.
+grouping no-lakh
+glue-scripts compat
+# A case or plural ending after digits (5-ке, 2024-тен) is joined to the
+# number word in its harmonic form (improved and normalise-only mode).
+number-suffix harmony
+group space-improved
+minus минус
+minus-compat no
+percent пайыз#
+# Ordinals (improved and normalise-only mode): 5-ші, 5-інші, 21-ші
+# (lang/numbers/ord-kk.txt, CLDR: бесінші, алтыншы, жиырма бірінші), and
+# Roman numerals before a word (XXI ғасыр жиырма бірінші ғасыр).
+ordinal-suffix -ші spellout-ordinal
+ordinal-suffix -шы spellout-ordinal
+ordinal-suffix -інші spellout-ordinal
+ordinal-suffix -ыншы spellout-ordinal
+ordinal-suffix -нші spellout-ordinal
+ordinal-suffix -ншы spellout-ordinal
+roman-ordinal spellout-ordinal
+# Money: the currency word after the amount, singular after a number as
+# Kazakh nouns are (бес теңге), the tiyn after it.
+currency ₸ теңге
+currency $ доллар
+currency € еуро
+currency £ фунт
+currency ₽ рубль
+currency-code KZT теңге
+cents-word ₸ тиын тиын
+cents-word $ цент цент
+cents-word € цент цент
+# Clock times (improved and normalise-only mode): 10:30 сағат он отыз.
+time colon
+time-before сағат
+
+[words]
+# Number words read from digits (marked `#` in [numbers]) and parts of
+# number words joined with + (`+`): compatible mode as the reference voice says them (its r in
+# бір, төрт, жиырма; жеті and сегіз stressed on the first syllable; үш and
+# төрт without stress inside a joined number), improved mode after `|`.
+нөл# nˈøɫ | nˈɵl
+бір# bˈɪr | bˈɪɾ
++бір bˈɪr | bˈɪɾ
+екі# jˈekɪ | jekˈɪ
++екі jˈekɪ | jekˈɪ
++үш uʃ | ˈʏʃ
+төрт# tˈɵrt | tˈɵɾt
++төрт tɵrt | tˈɵɾt
+жеті# ʒˈetɪ | ʒetˈɪ
++жеті ʒˈetɪ | ʒetˈɪ
+сегіз# sˈeɡɪz | seɡˈɪz
++сегіз sˈeɡɪz | seɡˈɪz
+жиырма# ʒəjərmˈɑ | ʒəjəɾmˈɑ
++жиырма ʒəjərmˈɑ | ʒəjəɾmˈɑ
+қырық# qˈərəq | qəɾˈəq
++қырық qˈərəq | qəɾˈəq
+алпыс# ˈɑlpəs | ɑɫpˈəs
++алпыс ˈɑlpəs | ɑɫpˈəs
+мың# mˈəŋ | mˈəŋ
+миллион# məjlɫəjˈon | mɪllɪˈon
+миллиард# məjlɫəjˈɑrd | mɪllɪˈɑɾd
+және# ʒænˈe | ʒænˈe
+# The reference voice says % in English.
+пайыз# pəsˈɛnt | pɑjˈəz
+
+[numbers.written]
+*+ _
+
+[dates]
+# Dates written with digits (improved and normalise-only mode): 15.03.2024
+# екі мың жиырма төрт жылғы он бес наурыз. Month names: Unicode CLDR
+# common/main/kk.xml (format, wide).
+pattern Y жылғы D M
+month1 қаңтар
+month2 ақпан
+month3 наурыз
+month4 сәуір
+month5 мамыр
+month6 маусым
+month7 шілде
+month8 тамыз
+month9 қыркүйек
+month10 қазан
+month11 қараша
+month12 желтоқсан
+
+# Abbreviations said as words (improved mode, normalise-only mode).
+[abbreviations]
+т.б. тағы басқа
+т.с.с. тағы сол сияқты
+т.е. яғни
+ж. жыл
+жж. жылдар
+ғ. ғасыр
+б.з.б. біздің заманымызға дейін
+млн миллион
+млрд миллиард
+мың. мың
+км километр
+см сантиметр
+мм миллиметр
+кг килограмм

@@ -877,6 +877,42 @@ fn georgian_forms() {
     }
 }
 
+/// Kazakh: CLDR numbers, ordinals and case endings after digits in their
+/// harmonic form, the decimal comma, tenge and tiyn, times, dates.
+#[test]
+fn kazakh_forms() {
+    for (t, want) in [
+        ("21", "жиырма бір"),
+        ("1999", "бір мың тоғыз жүз тоқсан тоғыз"),
+        ("5-ші", "бесінші"),
+        ("6-шы", "алтыншы"),
+        ("5-ке", "беске"),
+        ("10-нан", "оннан"),
+        ("2024-тен", "екі мың жиырма төрттен"),
+        ("50%", "елу пайыз"),
+        ("500 ₸", "бес жүз теңге"),
+        ("10:30", "сағат он отыз"),
+        ("15.03.2024", "екі мың жиырма төрт жылғы он бес наурыз"),
+    ] {
+        let n = norm(t, Lang::Kk);
+        check(t, &n);
+        assert_eq!(n.text, want, "{t}");
+    }
+    let o = NormOptions {
+        mode: Mode::Improved,
+        ..NormOptions::default()
+    };
+    for (t, want) in [
+        ("3,5", "үш бүтін оннан бес"),
+        ("5,50 ₸", "бес теңге елу тиын"),
+        ("XXI ғасыр", "жиырма бірінші ғасыр"),
+    ] {
+        let n = normalize(p(), t, Lang::Kk, &o);
+        check(t, &n);
+        assert_eq!(n.text, want, "{t}");
+    }
+}
+
 /// Numbers written in groups of three digits, decimals, percentages and
 /// currency signs, as the phonemiser reads them in each mode.
 #[test]
@@ -1039,6 +1075,7 @@ fn latin_numbers_round_trip() {
         (Lang::Bs, 12.0),
         (Lang::Sk, 12.0),
         (Lang::Ka, 5.0),
+        (Lang::Kk, 10.0),
     ];
     for &(l, bound) in bounds {
         for mode in [Mode::Compatible, Mode::Improved] {

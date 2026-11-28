@@ -690,6 +690,46 @@ fn georgian() {
     }
 }
 
+#[test]
+fn kazakh() {
+    // Compatible mode: the reference voice's letters (у w, и əj, ы an ə
+    // that never takes stress, ғ ʀ), stress on the vowel before the first ə
+    // or the last vowel, none when the first vowel is ə; its number words;
+    // Latin letters inside a word glued to it.
+    check(
+        Lang::Kk,
+        &[
+            ("балалар", "bɑɫɑɫˈɑɾ"),
+            ("сәлем", "sælˈem"),
+            ("машина", "mˈɑʃəjnɑ"),
+            ("қызмет", "qəzmet"),
+            ("оқу", "ˈoqw"),
+            ("ғалым", "ʀˈɑɫəm"),
+            ("21", "ʒəjərmˈɑbˈɪr"),
+            ("1999", "bˈɪr mˈəŋ tˈoʀəzʒˈuz toqsˈɑntˈoʀəz"),
+            ("5-ке", "bˈeskˈe"),
+            ("тiлiн", "təˈaɪɫəˈaɪnə"),
+        ],
+    );
+    let p = Phonemizer::new();
+    let mut o = Options::new(Lang::Kk);
+    o.mode = uccharan::Mode::Improved;
+    for (text, want) in [
+        ("қызмет", "qəzmˈet"),
+        ("оқу", "woqˈʊw"),
+        ("келу", "kelˈɪw"),
+        ("ғалым", "ʁɑɫˈəm"),
+        ("тiлiн", "tɪlˈɪn"),
+        ("5-ке", "beskˈe"),
+    ] {
+        assert_eq!(
+            uccharan::profile::nfd(&p.phonemize(text, &o)),
+            uccharan::profile::nfd(want),
+            "{text}"
+        );
+    }
+}
+
 /// Roman numerals and short capitals follow each voice in compatible mode:
 /// cardinals (Spanish, Portuguese, Czech), "römisch" and "romain" (German,
 /// French), ordinals (Italian, Danish), or letters (Swedish, Dutch, Finnish

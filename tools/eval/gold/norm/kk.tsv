@@ -1,0 +1,40 @@
+# Kazakh, written by hand (Muhamedowa, Kazakh: A Comprehensive Grammar, numerals and
+# case endings; Unicode CLDR kk) when the normaliser was first drafted; heldout rows
+# were not used to adjust it.
+# split	class	input	expected	options
+dev	cardinal	7	жеті	
+heldout	cardinal	18	он сегіз	
+dev	cardinal	21	жиырма бір	
+heldout	cardinal	47	қырық жеті	
+dev	cardinal	100	жүз	
+heldout	cardinal	345	үш жүз қырық бес	
+dev	cardinal	2024	екі мың жиырма төрт	
+heldout	cardinal	1999	бір мың тоғыз жүз тоқсан тоғыз || мың тоғыз жүз тоқсан тоғыз	
+dev	cardinal	1 500 000	бір миллион бес жүз мың || миллион бес жүз мың	mode=improved
+heldout	cardinal	3 000	үш мың	mode=improved
+dev	ordinal	5-ші	бесінші	
+heldout	ordinal	6-шы	алтыншы	
+dev	ordinal	21-ші	жиырма бірінші	
+heldout	ordinal	40-шы	қырқыншы || қырықыншы	
+dev	ordinal	XXI ғасыр	жиырма бірінші ғасыр	mode=improved
+heldout	ordinal	XIX ғасыр	он тоғызыншы ғасыр	mode=improved
+dev	suffix	5-ке	беске	
+heldout	suffix	10-нан	оннан	
+dev	suffix	2024-тен	екі мың жиырма төрттен	
+heldout	suffix	6-ға	алтыға	
+dev	suffix	20-да	жиырмада	
+heldout	suffix	4-ке	төртке	
+dev	decimal	3,5	үш бүтін оннан бес	mode=improved
+heldout	decimal	0,25	нөл бүтін жүзден жиырма бес	mode=improved
+dev	percent	50%	елу пайыз	
+heldout	percent	12%	он екі пайыз	
+dev	money	500 ₸	бес жүз теңге	
+heldout	money	5,50 ₸	бес теңге елу тиын	mode=improved
+dev	money	$20	жиырма доллар	mode=improved
+heldout	money	100 €	жүз еуро	
+dev	time	10:30	сағат он отыз	
+heldout	time	18:05	сағат он сегіз бес	
+dev	date	15.03.2024	екі мың жиырма төрт жылғы он бес наурыз	
+heldout	date	01.12.1991	бір мың тоғыз жүз тоқсан бір жылғы бір желтоқсан || мың тоғыз жүз тоқсан бір жылғы бір желтоқсан	
+dev	abbreviation	т.б.	тағы басқа	
+heldout	abbreviation	100 км	жүз километр	

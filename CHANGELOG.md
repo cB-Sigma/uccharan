@@ -51,6 +51,26 @@ All notable changes are listed here. The format follows
 - Improved mode reads a number at the end of a sentence after one of the language's ordinal
   context words as an ordinal, the full stop ending the sentence too ("maja 2024.", German
   "am 3.").
+- **Kazakh** (`kk`, also `kk-kz`, `kaz`, `kazakh`; Cyrillic; espeak voice `kk`, as the Piper voices
+  `kk_KZ-issai-high`, `kk_KZ-iseke-x_low`, `kk_KZ-raya-x_low`). Letter rules written from
+  descriptions of the language (McCollum and Chen 2021, Muhamedowa 2016; not from espeak-ng):
+  compatible mode with the reference voice's letters, its stress (on the vowel before the first ə,
+  none when the word starts with one) and number words, and its reading of Latin letters typed in
+  Cyrillic words; improved mode with у and и by vowel harmony, ʁ, ʏ, the initial glides, final
+  stress, Latin lookalikes read as Cyrillic and Russian loanwords by the Russian rules. CLDR numbers
+  and ordinals, case endings after digits in their harmonic form (*5-ке* беске, *10-нан* оннан),
+  the decimal comma, ₸ with tiyn, times, dates, abbreviations. Held-out Tatoeba (2,000 sentences)
+  against espeak-ng 1.52.0: PER 0.25 %; FLORES-200 (1,012): 0.39 % (0.30 % without digits);
+  improved-mode test words 29/30 (reference 15/30); normalise-only held-out rows 18/18; 1.3×
+  espeak-ng's throughput on one thread. Python, npm and demo; eval sets, gold sets, docs,
+  DATA_LICENSES.
+- Language files: `stress-options = before-unstressable`, `fraction prefix`, `point-improved`,
+  `grouping no-lakh`, `glue-scripts compat`, `number-suffix harmony` and `roman-latin = improved`
+  (see docs/adding-a-language.md). The Latin letter ə is a letter (it split words). A number with
+  several full stops in a language that reads the full stop as the decimal sign ("15.03.2024" in
+  compatible mode) is read part by part instead of being dropped (Swahili, and a Dogri version
+  number "4.1.1"; no other dev or held-out sentence changes).
+
 - **Bosnian** (`bs`, also `bos`, `bs-ba`, `bs-latn`, `bs-cyrl`, `bosnian`; espeak voice `bs`; no
   open voice is known to be trained on it), in Latin or Cyrillic script, on Serbian's rules with
   its own (`lang/bs.lang`): the reference voice's habits (as its Croatian voice, with šta

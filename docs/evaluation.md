@@ -838,6 +838,42 @@ same run). The first measurement was 0.5×: the Georgian letters were classified
 spelling check of every word did the same; explicit letter ranges and a cheaper test first made
 Georgian three times faster without changing any reading.
 
+### Kazakh (compatible and improved mode)
+
+Sentences: Tatoeba (`kaz`, split by a hash of the sentence id: 1,000 dev, 2,000 held out) and
+FLORES-200 devtest (`kaz_Cyrl`, 1,012 sentences; `FLORES_SECOND`). Reference: espeak-ng
+**1.52.0**, voice `kk`, through its library API (`espeakng-loader` wheel 0.2.4), the voice of the
+Piper voices `kk_KZ-issai-high`, `kk_KZ-iseke-x_low` and `kk_KZ-raya-x_low` (piper 0.2.0,
+130-symbol maps, which hold every symbol uccharan writes for the held-out sentences). Gold sets
+`tools/eval/gold/improved/kk_{dev,test}.tsv` (30 words each) and `tools/eval/gold/norm/kk.tsv`
+(18 dev, 18 held-out). The held-out sentences were scored once, and once more after two letters
+of other Turkic alphabets typed in two sentences (ӛ, ҥ) were mapped to ә and ң, a fix found in the
+Piper symbol check; the figures did not change.
+
+| set | PER | without stress | without digits | identical sentences |
+|---|---|---|---|---|
+| dev (Tatoeba, 1,000 sentences) | 0.10 % | 0.08 % | 0.04 % | 98.5 % |
+| held-out (Tatoeba, 2,000 sentences) | **0.25 %** | 0.24 % | 0.25 % | 97.5 % |
+| held-out (FLORES-200 devtest, 1,012 sentences) | **0.39 %** | 0.33 % | 0.30 % | 86.2 % |
+
+Of the Tatoeba sentences 4.2 % (dev) and 5.9 % (held-out) type a Latin i (or ə) inside Cyrillic words; compatible mode reads
+them as the voice does (one word, the Latin letters by their English names). What is left:
+English words, capital abbreviations whose letters the voice stresses differently (*АҚШ*
+ˈɑqəʃə, *ЕҰУ*), initials written together (*Л.Н.*), and a few words of the voice's own list.
+
+| gold set | reference | compatible | improved |
+|---|---|---|---|
+| words, dev (30) | 46.7 % | 46.7 % | 100 % |
+| words, test (30) | 50.0 % | 50.0 % | **96.7 %** |
+| normalise-only rows, dev (18) | | | 18 / 18 |
+| normalise-only rows, held-out (18) | | | **18 / 18** |
+
+Speed (`tools/bench/compare.py --langs kk,ka,es --rounds 3 --threads 1`, a shared 4-vCPU Linux
+machine, Intel Xeon 2.1 GHz, load about 3.5;
+[`compare_kk.json`](../tools/bench/results/compare_kk.json)): 11.8 µs per sentence at the median
+against espeak-ng's 14.7 µs, throughput **1.3×** (1.7× with the batch call; Georgian 1.4×,
+Spanish 1.8× in the same run).
+
 ### Mandarin (compatible and improved mode)
 
 Sentences: Tatoeba (`cmn`, simplified and traditional; 1,000 dev, 2,000 held-out, split by a hash

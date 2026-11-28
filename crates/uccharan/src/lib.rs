@@ -38,6 +38,7 @@ pub mod indic;
 pub mod ipa;
 pub mod ja;
 pub mod kaithi;
+pub mod kk;
 pub mod known;
 pub mod ko;
 pub mod kokoro;
@@ -247,6 +248,8 @@ languages! {
     Tl "tl" ["tgl", "fil", "tl-ph", "fil-ph", "tagalog", "filipino"] Latin, Some(include_str!("../lang/tl.lang"));
     /// Georgian in Mkhedruli (espeak voice `ka`).
     Ka "ka" ["ka-ge", "kat", "geo", "georgian"] Georgian, Some(include_str!("../lang/ka.lang"));
+    /// Kazakh in Cyrillic (espeak voice `kk`).
+    Kk "kk" ["kk-kz", "kaz", "kazakh"] Cyrillic, Some(include_str!("../lang/kk.lang"));
     /// Modern Hebrew, with or without its vowel points (see [`he`]).
     He "he" ["heb", "iw", "he-il", "hebrew"] Brahmic(0x0590), None;
     /// Thai, read by its own front end; its segmentation dictionary is the
@@ -852,6 +855,19 @@ impl Phonemizer {
             Some(t) => {
                 owned_composed = t;
                 owned_composed.as_str()
+            }
+            None => text,
+        };
+        // Latin letters typed among Cyrillic ones in a Kazakh word are the
+        // Cyrillic letters (improved mode).
+        let owned_kk;
+        let text = match (opt.lang == Lang::Kk && !compat)
+            .then(|| kk::fold_latin(text))
+            .flatten()
+        {
+            Some(t) => {
+                owned_kk = t;
+                owned_kk.as_str()
             }
             None => text,
         };
@@ -1469,6 +1485,11 @@ impl Phonemizer {
                 .map(text::script_of)
                 .find(|s| !matches!(s, text::Script::Digit | text::Script::Other))
                 .unwrap_or(text::Script::Latin);
+            // Russian loanwords in Kazakh (improved mode) are read by the
+            // Russian rules.
+            if opt.lang == Lang::Kk && !compat && !it.generated && kk::russian(&it.text) {
+                return Lang::Ru;
+            }
             if script == opt.lang.script() {
                 // Foreign words in Vietnamese text are read by English.
                 match opt.lang.latin() {
@@ -1479,7 +1500,21 @@ impl Phonemizer {
             } else if script == text::Script::Latin {
                 // Roman numerals in Georgian text (XXI საუკუნე) are
                 // Georgian numbers.
-                if opt.lang.latin().is_some_and(|l| l.reads_roman(&it.text)) {
+                if opt
+                    .lang
+                    .latin()
+                    .is_some_and(|l| l.reads_roman(&it.text, compat))
+                {
+                    return opt.lang;
+                }
+                // Latin letters inside a Kazakh word (тiлiн), glued to it in
+                // compatible mode, are read by the language's letter names.
+                if it.glue
+                    && opt
+                        .lang
+                        .latin()
+                        .is_some_and(|l| l.numbers.glue_scripts_compat)
+                {
                     return opt.lang;
                 }
                 if opt.lang.is_english() {

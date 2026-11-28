@@ -73,6 +73,7 @@ pub fn ordinal_rules_for(tag: &str) -> Option<&'static str> {
         "sk" => SK,
         "sv" => include_str!("../lang/numbers/ord-sv.txt"),
         "ka" => include_str!("../lang/numbers/ord-ka.txt"),
+        "kk" => include_str!("../lang/numbers/ord-kk.txt"),
         "tr" => include_str!("../lang/numbers/ord-tr.txt"),
         _ => return None,
     })

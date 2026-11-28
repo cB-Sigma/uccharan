@@ -5,7 +5,7 @@ build-backend = "maturin"
 [project]
 name = "uccharan"
 version = "1.0.0"
-description = "Phonemiser, text normaliser, transliterator and pronunciation engine for text-to-speech and speech recognition: 67 languages, Apache-2.0."
+description = "Phonemiser, text normaliser, transliterator and pronunciation engine for text-to-speech and speech recognition: 68 languages, Apache-2.0."
 readme = "README.md"
 requires-python = ">=3.9"
 license = "Apache-2.0"

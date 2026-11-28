@@ -129,7 +129,9 @@ stress-options = final-no-secondary   ; also: initial-secondary, two-syllable-se
                             ; syllable), schwa-final-improved (the same in improved mode
                             ; only), alternate-free (`secondary = alternate` starts at the
                             ; first syllable that may take stress and skips the ones that
-                            ; may not), compound-first (compatible mode: the first part of
+                            ; may not), before-unstressable (final stress: on the vowel
+                            ; before the first unstressable one, none when the word starts
+                            ; with one; the Kazakh voice), compound-first (compatible mode: the first part of
                             ; a number word joined with + keeps its primary stress too)
 respell-prefixes = di ke ber ; [respell] words are also found after these prefixes
 respell-suffixes = nya kan  ; … and before these suffixes (Indonesian mejanya)
@@ -182,7 +184,8 @@ number-rules = yes          ; improved and normalise-only mode spell numbers wit
                             ; file lang/numbers/<tag>.txt; [numbers] is the voice's
 number-join = keep          ; number words joined with + keep every part's stress
 roman-latin = yes           ; Roman numerals of two letters or more in Latin capitals are
-                            ; numbers of this language of another script (Georgian XXI)
+                            ; numbers of this language of another script (Georgian XXI);
+                            ; `improved`: in improved mode only (Kazakh)
 compat-stress = penult      ; a reader language's compatible mode stresses every word on
                             ; its second vowel from the end, as the reference voice does
                             ; (Ukrainian); the lists and the pack serve improved mode
@@ -237,7 +240,15 @@ fraction number             ; digits after the decimal sign: zeros as digits, th
                             ; `fraction romanian`: up to four, no leading zero;
                             ; `fraction suffix`: one number and the word of
                             ; `fraction-suffixN` (N digits: Hungarian "öt tized");
-                            ; `fraction suffix-zero`: the suffix only after zeros (Italian)
+                            ; `fraction suffix-zero`: the suffix only after zeros (Italian);
+                            ; `fraction prefix`: the place word before the number (Kazakh
+                            ; "оннан бес")
+point-improved бүтін        ; the decimal word with `decimal comma-natural`
+grouping no-lakh            ; a comma before two digits does not group them ("88,19")
+glue-scripts compat         ; compatible mode: letters of another script inside a word stay
+                            ; in the word (Kazakh тiлiн with a Latin i)
+number-suffix harmony       ; a case ending after digits joined to the number word in its
+                            ; harmonic form (Kazakh 5-ке беске; src/kk.rs)
 fraction-suffix3 millesimi  ; see `fraction suffix`
 dot-word punkt#             ; compatible mode: the word said for a full stop between digits
                             ; that does not group thousands ("2.5")
