@@ -1459,6 +1459,26 @@ impl Cx<'_> {
         let digits = has_digit(t);
         let script = chunk_script(t);
         let latin_in_other = script == Some(Script::Latin) && self.other_script();
+        // Roman numerals in Georgian text (XXI საუკუნე) are written as the
+        // language's number words.
+        if let Some(lat) = self
+            .lang
+            .latin()
+            .filter(|lat| latin_in_other && lat.reads_roman(t))
+        {
+            let improved = self.opt.mode == Mode::Improved;
+            if let Some(ws) = lat.roman_words(t, !improved) {
+                let nums = lat.numbers_written();
+                let items: Vec<Item> = ws.iter().map(|(w, _)| Item::word(w)).collect();
+                let out = self.join(&written_latin(items, nums), self.lang);
+                let kind = if improved {
+                    SpanKind::Ordinal
+                } else {
+                    SpanKind::Number
+                };
+                return self.piece(src, out, kind, self.lang, None);
+            }
+        }
         let l = if digits {
             dl
         } else if latin_in_other {

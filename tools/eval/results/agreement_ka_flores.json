@@ -1,0 +1,243 @@
+{
+ "language": "ka",
+ "reference": "espeak-ng 1.52.0 voice ka (library API)",
+ "set": "flores",
+ "sentence_level": {
+  "sentences": 1012,
+  "reference_symbols": 180563,
+  "per": 0.004053986697163871,
+  "per_without_stress": 0.0035920832797840894,
+  "exact_sentence": 0.8982213438735178,
+  "exact_sentence_without_stress": 0.9150197628458498,
+  "piper_shape_per": 0.005020441537203598,
+  "piper_shape_exact_sentence": 0.75,
+  "word_count_mismatch_sentences": 171,
+  "errors_by_class": {
+   "consonant": {
+    "count": 221,
+    "share": 0.30191256830601093,
+    "per_contribution": 0.0012239495356191467
+   },
+   "vowel": {
+    "count": 201,
+    "share": 0.27459016393442626,
+    "per_contribution": 0.0011131848717622105
+   },
+   "stress": {
+    "count": 176,
+    "share": 0.24043715846994534,
+    "per_contribution": 0.00097472904194104
+   },
+   "word-boundary": {
+    "count": 98,
+    "share": 0.13387978142076504,
+    "per_contribution": 0.0005427468528989882
+   },
+   "other": {
+    "count": 25,
+    "share": 0.03415300546448088,
+    "per_contribution": 0.00013845582982117044
+   },
+   "length": {
+    "count": 11,
+    "share": 0.015027322404371584,
+    "per_contribution": 6.0920565121315e-05
+   }
+  },
+  "top_confusions": [
+   {
+    "edit": " →∅",
+    "count": 90
+   },
+   {
+    "edit": "ˈ→∅",
+    "count": 81
+   },
+   {
+    "edit": "i→∅",
+    "count": 73
+   },
+   {
+    "edit": "a→∅",
+    "count": 40
+   },
+   {
+    "edit": "ˌ→ˈ",
+    "count": 37
+   },
+   {
+    "edit": "x→∅",
+    "count": 36
+   },
+   {
+    "edit": "r→∅",
+    "count": 29
+   },
+   {
+    "edit": "ˈ→ˌ",
+    "count": 24
+   },
+   {
+    "edit": "s→∅",
+    "count": 17
+   },
+   {
+    "edit": "a→æ",
+    "count": 16
+   },
+   {
+    "edit": "t→∅",
+    "count": 16
+   },
+   {
+    "edit": "l→∅",
+    "count": 16
+   },
+   {
+    "edit": "d→∅",
+    "count": 15
+   },
+   {
+    "edit": "ˌ→∅",
+    "count": 14
+   },
+   {
+    "edit": "ʰ→∅",
+    "count": 13
+   },
+   {
+    "edit": "n→∅",
+    "count": 13
+   },
+   {
+    "edit": "v→∅",
+    "count": 13
+   },
+   {
+    "edit": "m→∅",
+    "count": 12
+   },
+   {
+    "edit": "z→∅",
+    "count": 12
+   },
+   {
+    "edit": "ː→∅",
+    "count": 11
+   },
+   {
+    "edit": "ə→ɐ",
+    "count": 11
+   },
+   {
+    "edit": "e→∅",
+    "count": 9
+   },
+   {
+    "edit": "ɛ→∅",
+    "count": 8
+   },
+   {
+    "edit": "∅→ ",
+    "count": 8
+   },
+   {
+    "edit": "∅→ˈ",
+    "count": 8
+   }
+  ],
+  "word_error_by_class": {
+   "lexicon": {
+    "words": 14036,
+    "wrong": 45,
+    "rate": 0.0032060416072955257
+   }
+  },
+  "by_subset": {
+   "with-digits": {
+    "sentences": 201,
+    "per": 0.009606264743792408,
+    "exact_sentence": 0.7412935323383084
+   },
+   "no-digits": {
+    "sentences": 811,
+    "per": 0.0024167407704885117,
+    "exact_sentence": 0.93711467324291
+   }
+  },
+  "examples_of_disagreement": [
+   {
+    "id": "flores-devtest-151",
+    "text": "Medecines Sans Frontiere-ის სპიკერმა რიჩარდ ვერმანის მიხედვით: „ანგოლა ყველაზე უარესი ეპიდემიური აფეთქებისკენ მიექანება და აქ ისევ ძალიან მძიმე სიტუაცია რჩება“, — განაცხადა მან.",
+    "reference": "mˈɛdɪsˌiːnz sˈanz fɹˌʌntiˈeəˈis spˈikerma rˈitʃard vˈermanis mˈixedvitʰ ˈanɡola qvˈelaze ˈuarˌesi ˈepidˌemiˌuri ˈapʰetʰkʰˌebisken mˈiekʰˌaneba da ˈakʰ ˈisev dzˈalian mdzˈime sˈituˌatsʰia rtʃˈeba ɡˈanatsʰxˌada mˈan",
+    "uccharan": "mˈɛdɪsˌɪnz sˈænz fɹɒntjˈeəˈis spˈikerma rˈitʃard vˈermanis mˈixedvitʰ ˈanɡola qvˈelaze ˈuarˌesi ˈepidˌemiˌuri ˈapʰetʰkʰˌebisken mˈiekʰˌaneba da ˈakʰ ˈisev dzˈalian mdzˈime sˈituˌatsʰia rtʃˈeba ɡˈanatsʰxˌada mˈan"
+   },
+   {
+    "id": "flores-devtest-101",
+    "text": "ამის მიუხედავად, XDR-TB-ის პროცენტული მაჩვენებელი ტუბერკულოზით დაავადებული ადამიანების მთელ ჯგუფში მაინც დაბალია. სამხრეთ აფრიკაში ჯამში 330,000-იდან 6000 ადამიანი, ნებისმიერ კონკრეტულ მომენტში ინფიცირდება.",
+    "reference": "ˈamis mˈiuxˌedavad ˈɛks dˈiː ˈɑːtˈiːbˈiːˈis prˈotsʰentˌuli mˈatʃvenˌebeli tˈuberkˌulozitʰ dˈaavˌadebˌuli ˈadamˌianˌebis mtʰˈel dʒɡˈupʰʃi mˈaintsʰ dˈabalˌia sˈamxretʰ ˈapʰrikˌaʃi dʒˈamʃi sˌamas ˈotsʰdaˈatʰi ˈatʰasiˈidan ˈekʰvsi ˈatʰasi ˈadamˌiani nˈebismˌier kˈonkretul mˈomentʃi ˈinpʰitsʰˌirdeba",
+    "uccharan": "ˈamis mˈiuxˌedavad ˌɛksdˌiːˈɑːtˈiːbɪˈis prˈotsʰentˌuli mˈatʃvenˌebeli tˈuberkˌulozitʰ dˈaavˌadebˌuli ˈadamˌianˌebis mtʰˈel dʒɡˈupʰʃi mˈaintsʰ dˈabalˌia sˈamxretʰ ˈapʰrikˌaʃi dʒˈamʃi sˈamas ˈotsʰdaˈatʰi ˈatʰasiˈidan ˈekʰvsi ˈatʰasi ˈadamˌiani nˈebismˌier kˈonkretul mˈomentʃi ˈinpʰitsʰˌirdeba"
+   },
+   {
+    "id": "flores-devtest-6",
+    "text": "მისი თქმით მან WiFi-სთან დაკავშირებული კარის ზარი შექმნა.",
+    "reference": "mˈisi tʰkʰmˈitʰ mˈan wˈaɪ fˌaɪstʰˈan dˈakavʃˌirebˌuli kˈaris zˈari ʃˈekʰmna",
+    "uccharan": "mˈisi tʰkʰmˈitʰ mˈan wˈaɪfaɪstʰˈan dˈakavʃˌirebˌuli kˈaris zˈari ʃˈekʰmna"
+   },
+   {
+    "id": "flores-devtest-723",
+    "text": "პარკის ფართობია 19,500 კმ² და 14 სხვადასხვა ეკოზონად არის დაყოფილი, რომელთაგან თითოეულში სხვადასხვანაირი ველური ბუნება გვხვდება.",
+    "reference": "pˈarkis pʰˈartʰobˌia tsʰxrˈameti ˈatʰas xˈutʰasi kˌəmˈə ˈori da tʰˈotʰxmeti sxvˈadasxva ˈekozˌonad ˈaris dˈaqopʰˌili rˈomeltʰˌaɡan tʰˈitʰoˌeulʃi sxvˈadasxvˌanaˌiri vˈeluri bˈuneba ɡvxvdˈeba",
+    "uccharan": "pˈarkis pʰˈartʰobˌia tsʰxrˈameti ˈatʰas xˈutʰasi kˌəmˈə da tʰˈotʰxmeti sxvˈadasxva ˈekozˌonad ˈaris dˈaqopʰˌili rˈomeltʰˌaɡan tʰˈitʰoˌeulʃi sxvˈadasxvˌanaˌiri vˈeluri bˈuneba ɡvxvdˈeba"
+   },
+   {
+    "id": "flores-devtest-81",
+    "text": "აშშ-ის ქარიშხლების ეროვნული ცენტრის (NHC) განცხადებით, ამ დროისთვის ქარიშხალი ჯერი ხმელეთისთვის საფრთხეს არ წარმოადგენს.",
+    "reference": "ˈaʃʃˈis kʰˈariʃxlˌebis ˈerovnˌuli tsʰˈentris ˈɛn ˈeɪtʃ sˈiː ɡˈantsʰxadˌebitʰ ˈam drˈoistʰvis kʰˈariʃxˌali dʒˈeri xmˈeletʰˌistʰvis sˈapʰrətʰxes ˈar tsˈarmoˌadɡens",
+    "uccharan": "ˈaʃʃˈis kʰˈariʃxlˌebis ˈerovnˌuli tsʰˈentris ˌɛnˌeɪtʃsˈiː ɡˈantsʰxadˌebitʰ ˈam drˈoistʰvis kʰˈariʃxˌali dʒˈeri xmˈeletʰˌistʰvis sˈapʰrətʰxes ˈar tsˈarmoˌadɡens"
+   },
+   {
+    "id": "flores-devtest-71",
+    "text": "სამშაბათს, პროექტების მართვის ოფისში (PMO), ახალი დემოკრატიული პარტიის (NDP) ლიდერთან, ჯეკ ლეიტონთან 25-წუთიანი შეხვედრის შემდეგ, პრემიერ მინისტრი სტივენ ჰარპერი, კანონპროექტის მეორე წაკითხვამდე, დათანხმდა მთავრობის „სუფთა ჰაერის შესახებ კანონის“ განსახილველად გადაცემას ერთობლივ კომიტეტში.",
+    "reference": "sˈamʃabatʰs prˈoekʰtˌebis mˈartʰvis ˈopʰisʃi pˈiː ˈɛm ˈəʊ ˈaxali dˈemokrˌatiˌuli pˈartiis ˈɛn dˈiː pˈiː lˈidertʰan dʒˈek lˈeitˌontʰan ˈotsʰdaxˈutʰitsˈutʰiˌani ʃˈexvedris ʃˈemdeɡ prˈemier mˈinistri stˈiven hˈarperi kˈanonprˌoekʰtis mˈeore tsˈakitʰxvˌamde dˈatʰanxmda mtʰˈavrobis sˈupʰtʰa hˈaeris ʃˈesaxeb kˈanonis ɡˈansaxˌilvelad ɡˈadatsʰˌemas ˈertʰobliv kˈomitˌetʃi",
+    "uccharan": "sˈamʃabatʰs prˈoekʰtˌebis mˈartʰvis ˈopʰisʃi pˈiːməʊ ˈaxali dˈemokrˌatiˌuli pˈartiis ˌɛndˌiːpˈiː lˈidertʰan dʒˈek lˈeitˌontʰan ˈotsʰdaxˈutʰitsˈutʰiˌani ʃˈexvedris ʃˈemdeɡ prˈemier mˈinistri stˈiven hˈarperi kˈanonprˌoekʰtis mˈeore tsˈakitʰxvˌamde dˈatʰanxmda mtʰˈavrobis sˈupʰtʰa hˈaeris ʃˈesaxeb kˈanonis ɡˈansaxˌilvelad ɡˈadatsʰˌemas ˈertʰobliv kˈomitˌetʃi"
+   },
+   {
+    "id": "flores-devtest-960",
+    "text": "ის პარიზში ურთიერთობის ყველაზე კარგი ხერხად მიჩნეულია, თუმცა მიუხედავად ამისა, რომ ხშირად მხოლოდ დაუზუსტებელ სტერეოტიპს წარმოადგენს, ის მაინც „bien élevé“ (კარგად აღზრდილი) ადამიანივით მოქცევის საუკეთესო ვარიანტი შეიძლება იყოს. აღნიშნული საქმეს საგრძნობლად გაგიმარტივებთ.",
+    "reference": "ˈis pˈarizʃi ˈurtʰiˌertʰobis qvˈelaze kˈarɡi xˈerxad mˈitʃneˌulia tʰˈumtsʰa mˈiuxˌedavad ˈamisa rˈom xʃˈirad mxˈolod dˈauzˌustebel stˈereˌotips tsˈarmoˌadɡens ˈis mˈaintsʰ baɪˈɛn ɪlɪvˈeɪ kˈarɡad ˈaɣzrdili ˈadamˌianˌivitʰ mˈokʰtsʰevis sˈaukˌetʰeso vˈariˌanti ʃˈeidzlˌeba ˈiqos ˈaɣniʃnˌuli sˈakʰmes sˈaɡrədznoblad ɡˈaɡimˌartivebtʰ",
+    "uccharan": "ˈis pˈarizʃi ˈurtʰiˌertʰobis qvˈelaze kˈarɡi xˈerxad mˈitʃneˌulia tʰˈumtsʰa mˈiuxˌedavad ˈamisa rˈom xʃˈirad mxˈolod dˈauzˌustebel stˈereˌotips tsˈarmoˌadɡens ˈis mˈaintsʰ bˈiːn ɪlˈɛv kˈarɡad ˈaɣzrdili ˈadamˌianˌivitʰ mˈokʰtsʰevis sˈaukˌetʰeso vˈariˌanti ʃˈeidzlˌeba ˈiqos ˈaɣniʃnˌuli sˈakʰmes sˈaɡrədznoblad ɡˈaɡimˌartivebtʰ"
+   },
+   {
+    "id": "flores-devtest-182",
+    "text": "შეერთებული შტატების გეოლოგიურ სამსახურს (USGS) და მიწისძვრის საინფორამციო ეროვნულ ცენტრს ჯერ არ მიუღიათ უახლოესი ცნობები ზარალის შესახებ.",
+    "reference": "ʃˈeertʰˌebuli ʃtˈatebis ɡˈeolˌoɡiur sˈamsaxurs ˈʌsɡz da mˈitsisdzvris sˈainpʰˌoramtsʰˌio ˈerovnul tsʰˈentrs dʒˈer ˈar mˈiuɣˌiatʰ ˈuaxlˌoesi tsʰnˈobebi zˈaralis ʃˈesaxeb",
+    "uccharan": "ʃˈeertʰˌebuli ʃtˈatebis ɡˈeolˌoɡiur sˈamsaxurs jˈuːsz da mˈitsisdzvris sˈainpʰˌoramtsʰˌio ˈerovnul tsʰˈentrs dʒˈer ˈar mˈiuɣˌiatʰ ˈuaxlˌoesi tsʰnˈobebi zˈaralis ʃˈesaxeb"
+   },
+   {
+    "id": "flores-devtest-977",
+    "text": "ასევე, ეცადეთ განსხვავებულად წარმოთქვათ ბგერები r და rr. მაგალითად, caro ნიშნავს ძვირფასს, carro კი — ეტლს.",
+    "reference": "ˈaseve ˈetsʰadetʰ ɡˈansxvavˌebulad tsˈarmotʰkʰvatʰ bɡˈerebi ˈɑː da ˌɑːɹˈɑː mˈaɡalˌitʰad kˈaɹəʊ nˈiʃnavs dzvˈirpʰass kˈɑːɹəʊ kˈi ˈetls",
+    "uccharan": "ˈaseve ˈetsʰadetʰ ɡˈansxvavˌebulad tsˈarmotʰkʰvatʰ bɡˈerebi ˈɑː da ˌɑːˈɑː mˈaɡalˌitʰad kˈɑːɹəʊ nˈiʃnavs dzvˈirpʰass kˈɑːɹəʊ kˈi ˈetls"
+   },
+   {
+    "id": "flores-devtest-42",
+    "text": "ეს მას 802.11ა, 802.11ბ და 802.11გ პუნქტებთან შესაბამისობაში ყოფნის საშუალებას მისცემს, იმ შემთხვევაში, თუ სადგურს ორმაგი რადიო ექნება.",
+    "reference": "ˈes mˈas rvˌaas ˈori mtʰˌeli tʰˈertʰmetˌimeˈasedi ˈa rvˌaas ˈori mtʰˌeli tʰˈertʰmetˌimeˈasedi bˈə da rvˌaas ˈori mtʰˌeli tʰˈertʰmetˌimeˈasedi ɡˈə pˈunkʰtebtʰan ʃˈesabˌamisˌobaʃi qˈopʰnis sˈaʃuˌalebas mˈistsʰems ˈim ʃˈemtʰxvevˌaʃi tʰˈu sˈadɡurs ˈormaɡi rˈadio ˈekʰneba",
+    "uccharan": "ˈes mˈas rvˈaas ˈori mtʰˌeli tʰˈertʰmetimeˈasedi ˈa rvˈaas ˈori mtʰˌeli tʰˈertʰmetimeˈasedi bˈə da rvˈaas ˈori mtʰˌeli tʰˈertʰmetimeˈasedi ɡˈə pˈunkʰtebtʰan ʃˈesabˌamisˌobaʃi qˈopʰnis sˈaʃuˌalebas mˈistsʰems ˈim ʃˈemtʰxvevˌaʃi tʰˈu sˈadɡurs ˈormaɡi rˈadio ˈekʰneba"
+   },
+   {
+    "id": "flores-devtest-12",
+    "text": "ZMapp-ს მაკონტროლებელი ფუნქცია ჰქონდა PALM-ის კვლევის ფარგლებში, რაც ნიშნავდა იმას, რომ მეცნიერები მას სტანდარტულ კრიტერიუმად იყენებდნენ, რომელთანაც დანარჩენ სამ მკურნალობას ადარებდნენ.",
+    "reference": "zˈɛd mˈapsˈə mˈakontrˌolebˌeli pʰˈunkʰtsʰia hkʰˈonda pˈɑːmˈis kvlˈevis pʰˈarɡlebʃi rˈatsʰ nˈiʃnavda ˈimas rˈom mˈetsʰniˌerebi mˈas stˈandartul krˈiterˌiumad ˈiqenˌebdnen rˈomeltʰˌanatsʰ dˈanartʃen sˈam mkˈurnalˌobas ˈadarˌebdnen",
+    "uccharan": "zmˈæpsˈə mˈakontrˌolebˌeli pʰˈunkʰtsʰia hkʰˈonda pˈɑːmˈis kvlˈevis pʰˈarɡlebʃi rˈatsʰ nˈiʃnavda ˈimas rˈom mˈetsʰniˌerebi mˈas stˈandartul krˈiterˌiumad ˈiqenˌebdnen rˈomeltʰˌanatsʰ dˈanartʃen sˈam mkˈurnalˌobas ˈadarˌebdnen"
+   },
+   {
+    "id": "flores-devtest-249",
+    "text": "იაპონიის სამაუწყებლო კორპორაცია (NHK) ასევე იუწყება, რომ კაშივაზაკი კარივას ბირთვული ელექტროსადგური გამართულად მუშაობდა ნიიგიტას პრეფექტურაში.",
+    "reference": "ˈiapˌoniis sˈamaˌutsqeblo kˈorporˌatsʰia ˈɛn ˈeɪtʃ kˈeɪ ˈaseve ˈiutsqˌeba rˈom kˈaʃivˌazaki kˈarivas bˈirtʰvuli ˈelekʰtrˌosadɡˌuri ɡˈamartʰˌulad mˈuʃaˌobda nˈiiɡˌitas prˈepʰekʰtˌuraʃi",
+    "uccharan": "ˈiapˌoniis sˈamaˌutsqeblo kˈorporˌatsʰia ˌɛnˌeɪtʃkˈeɪ ˈaseve ˈiutsqˌeba rˈom kˈaʃivˌazaki kˈarivas bˈirtʰvuli ˈelekʰtrˌosadɡˌuri ɡˈamartʰˌulad mˈuʃaˌobda nˈiiɡˌitas prˈepʰekʰtˌuraʃi"
+   }
+  ]
+ }
+}

@@ -183,6 +183,14 @@ Number spans carry `value` (the digits read).
   after the amount in the form it takes (*21 $* divdesmit viens dolārs, *10 $* desmit dolāru, *1 £*
   viena mārciņa; *eiro* does not change); clock times *10:30*, and *10.30* after *plkst.*; *u.c.*,
   *utt.*, *u.tml.*, *piem.*, *t.i.*, *t.sk.*, *plkst.*, *prof.*, *Nr.*, *lpp.*.
+- **Georgian** (ka): vigesimal cardinals from Unicode CLDR (*21* ოცდაერთი, *99*
+  ოთხმოცდაცხრამეტი, *1999* ათას ცხრაას ოთხმოცდაცხრამეტი); ordinals written *მე-5*, *5-ე*
+  (მეხუთე), *1-ლი* (პირველი) and Roman numerals before a word (*XXI საუკუნე* ოცდამეერთე საუკუნე, in
+  improved mode), with მე- on the last word of a compound (ოცდამეერთე); the decimal comma (*3,5*
+  სამი მთელი ხუთი მეათედი) and thousands grouped by spaces in improved mode; *პროცენტი*; ₾ with
+  tetri (*5,50 ₾* ხუთი ლარი და ორმოცდაათი თეთრი), $, €, £ and ₽ after the amount; clock times
+  (*10:30* ათი საათი და ოცდაათი წუთი); dates (*12.05.2024* ორი ათას ოცდაოთხი წლის თორმეტი მაისი);
+  *ა.შ.*, *ე.ი.*, *ე.წ.*, *მაგ.*, *ქ.*, *გვ.*, *ბ-ნი*, *ქ-ნი* and units.
 - **Malay** (ms): as Indonesian with Malaysian conventions: the full stop is the decimal sign
   and the comma groups thousands (*2,400* dua ribu empat ratus, *3.5* tiga perpuluhan lima),
   *lapan*, *kosong*, *bilion*, `%` *peratus*, `RM` or `MYR` before an amount said as *ringgit*

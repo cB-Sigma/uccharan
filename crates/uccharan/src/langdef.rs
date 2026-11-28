@@ -462,6 +462,10 @@ pub struct Numbers {
     /// `decimal comma`: the comma is the decimal sign and the full stop
     /// groups thousands.
     pub decimal_comma: bool,
+    /// `decimal comma-natural`: the comma is the decimal sign where numbers
+    /// are read naturally (improved and normalise-only mode); compatible
+    /// mode keeps the reference voice's full stop (Georgian, Kazakh).
+    pub decimal_comma_natural: bool,
     /// `swap-tens und`: units are said before the tens, the tens as one
     /// word with this linking word in front ("ein" "undzwanzig").
     pub swap_tens: Option<String>,
@@ -545,6 +549,9 @@ pub struct Numbers {
     /// `roman-before w` / `roman-after w`: word(s) said with a Roman
     /// numeral in compatible mode ("römisch vier", "quatre romain").
     pub roman_before: Vec<String>,
+    /// `roman-ordinal SET`: improved mode reads a Roman numeral as the
+    /// ordinal of this rule set (Georgian XXI საუკუნე ოცდამეერთე).
+    pub roman_ordinal: Option<String>,
     /// See `roman_before`.
     pub roman_after: Vec<String>,
     /// `ordN word`: the ordinal a Roman numeral of value N is read as.
@@ -754,7 +761,11 @@ impl Numbers {
                 "minus-compat" => n.minus_silent_compat = v.trim() == "no",
                 "stress" => n.stress_last = v.trim() == "last",
                 "year-hundreds" => n.year_hundreds = v.trim() == "yes",
-                "decimal" => n.decimal_comma = v.trim() == "comma",
+                "decimal" => match v.trim() {
+                    "comma" => n.decimal_comma = true,
+                    "comma-natural" => n.decimal_comma_natural = true,
+                    _ => {}
+                },
                 "group" => match v.trim() {
                     "space" => n.group_space = true,
                     "space-improved" => n.group_space_improved = true,
@@ -770,6 +781,7 @@ impl Numbers {
                 },
                 "roman-skip" => n.roman_skip = words,
                 "roman-before" => n.roman_before = words,
+                "roman-ordinal" => n.roman_ordinal = words.first().cloned(),
                 "roman-after" => n.roman_after = words,
                 k if k.starts_with("ord") && k[3..].parse::<u64>().is_ok() => {
                     n.ordinals
@@ -929,7 +941,11 @@ impl Numbers {
             }
         }
         for l in f.lines("numbers.written") {
-            let Some((k, v)) = l.split_once(char::is_whitespace) else {
+            // `*FROM` alone deletes FROM (Georgian `*+`: ოცდა+ერთი ოცდაერთი).
+            let Some((k, v)) = l
+                .split_once(char::is_whitespace)
+                .or_else(|| l.starts_with('*').then_some((l.as_str(), "")))
+            else {
                 continue;
             };
             match k.strip_prefix('*') {
@@ -1322,6 +1338,13 @@ impl Numbers {
             }
         }
         self.table.get(&n.to_string())
+    }
+
+    /// The ordinal words of the Roman numeral `n` in improved mode
+    /// (`roman-ordinal`).
+    pub fn roman_ordinal_words(&self, n: u64) -> Option<String> {
+        let set = self.roman_ordinal.as_ref()?;
+        self.ordinal_words.as_ref()?.words(set, n)
     }
 
     /// The ordinal word a Roman numeral of this value is read as, if the

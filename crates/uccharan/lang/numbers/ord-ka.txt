@@ -1,0 +1,109 @@
+# Number words of 'ka'. %spellout-cardinal: the rule set of Unicode CLDR
+# common/rbnf/ka.xml (Unicode License v3, see NOTICE), with the hundreds
+# and thousands written as separate words (ას ერთი) as the grammars write
+# them, and 18 as თვრამეტი (CLDR has თრვამეტი). %spellout-ordinal:
+# written for uccharan from Aronson, "Georgian: A Reading Grammar" (1990),
+# and Hewitt, "Georgian: A Structural Reference Grammar" (1995): მე- before the number and -ე for its last vowel
+# (მეხუთე, მერვე, მეოცე), პირველი for 1, and in a compound number only
+# the last word made ordinal (ოცდამეერთე, ას მეათე, ორი ათას მეოცე).
+%spellout-cardinal:
+0: ნული;
+1: ერთი;
+2: ორი;
+3: სამი;
+4: ოთხი;
+5: ხუთი;
+6: ექვსი;
+7: შვიდი;
+8: რვა;
+9: ცხრა;
+10: ათი;
+11: თერთმეტი;
+12: თორმეტი;
+13: ცამეტი;
+14: თოთხმეტი;
+15: თხუთმეტი;
+16: თექვსმეტი;
+17: ჩვიდმეტი;
+18: თვრამეტი;
+19: ცხრამეტი;
+20/20: ოცი;
+21/20: ოცდა>>;
+40/20: ორმოცი;
+41/20: ორმოცდა>>;
+60/20: სამოცი;
+61/20: სამოცდა>>;
+80/20: ოთხმოცი;
+81/20: ოთხმოცდა>>;
+100: ას>%%hundred>;
+200: ორას>%%hundred>;
+300: სამას>%%hundred>;
+400: ოთხას>%%hundred>;
+500: ხუთას>%%hundred>;
+600: ექვსას>%%hundred>;
+700: შვიდას>%%hundred>;
+800: რვაას>%%hundred>;
+900: ცხრაას>%%hundred>;
+1000: ათას>%%th>;
+2000: << ათას>%%th>;
+1000000: << მილიონ>%%th>;
+1000000000: << მილიარდ>%%th>;
+1000000000000: << ტრილიონ>%%th>;
+%%hundred:
+0: ი;
+1: ' =%spellout-cardinal=;
+%%th:
+0: ი;
+1: ' =%spellout-cardinal=;
+%spellout-numbering:
+0: =%spellout-cardinal=;
+%spellout-ordinal:
+0: მენულე;
+1: პირველი;
+2: =%%ordinal-tail=;
+%%ordinal-tail:
+1: მეერთე;
+2: მეორე;
+3: მესამე;
+4: მეოთხე;
+5: მეხუთე;
+6: მეექვსე;
+7: მეშვიდე;
+8: მერვე;
+9: მეცხრე;
+10: მეათე;
+11: მეთერთმეტე;
+12: მეთორმეტე;
+13: მეცამეტე;
+14: მეთოთხმეტე;
+15: მეთხუთმეტე;
+16: მეთექვსმეტე;
+17: მეჩვიდმეტე;
+18: მეთვრამეტე;
+19: მეცხრამეტე;
+20/20: მეოცე;
+21/20: ოცდა>>;
+40/20: მეორმოცე;
+41/20: ორმოცდა>>;
+60/20: მესამოცე;
+61/20: სამოცდა>>;
+80/20: მეოთხმოცე;
+81/20: ოთხმოცდა>>;
+100: [ას|მეას]>%%hundred-ordinal>;
+200: [ორას|მეორას]>%%hundred-ordinal>;
+300: [სამას|მესამას]>%%hundred-ordinal>;
+400: [ოთხას|მეოთხას]>%%hundred-ordinal>;
+500: [ხუთას|მეხუთას]>%%hundred-ordinal>;
+600: [ექვსას|მეექვსას]>%%hundred-ordinal>;
+700: [შვიდას|მეშვიდას]>%%hundred-ordinal>;
+800: [რვაას|მერვაას]>%%hundred-ordinal>;
+900: [ცხრაას|მეცხრაას]>%%hundred-ordinal>;
+1000: [ათას|მეათას]>%%th-ordinal>;
+2000: <%spellout-cardinal< ათას>%%th-ordinal>;
+1000000: <%spellout-cardinal< მილიონ>%%th-ordinal>;
+%%hundred-ordinal:
+0: ე;
+1: ' =%%ordinal-tail=;
+%%th-ordinal:
+0: ე;
+1: ' =%%ordinal-tail=;

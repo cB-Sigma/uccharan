@@ -1,0 +1,149 @@
+{
+ "language": "ka",
+ "reference": "espeak-ng 1.52.0 voice ka (library API)",
+ "set": "heldout",
+ "sentence_level": {
+  "sentences": 2000,
+  "reference_symbols": 63552,
+  "per": 0.0013374874118831823,
+  "per_without_stress": 0.001386603560797944,
+  "exact_sentence": 0.997,
+  "exact_sentence_without_stress": 0.9975,
+  "piper_shape_per": 0.0018218807882670878,
+  "piper_shape_exact_sentence": 0.9815,
+  "word_count_mismatch_sentences": 17,
+  "errors_by_class": {
+   "consonant": {
+    "count": 39,
+    "share": 0.4588235294117647,
+    "per_contribution": 0.0006136706948640483
+   },
+   "vowel": {
+    "count": 27,
+    "share": 0.3176470588235294,
+    "per_contribution": 0.0004248489425981873
+   },
+   "stress": {
+    "count": 10,
+    "share": 0.11764705882352941,
+    "per_contribution": 0.00015735146022155086
+   },
+   "word-boundary": {
+    "count": 9,
+    "share": 0.10588235294117647,
+    "per_contribution": 0.00014161631419939578
+   }
+  },
+  "top_confusions": [
+   {
+    "edit": "i→∅",
+    "count": 18
+   },
+   {
+    "edit": " →∅",
+    "count": 9
+   },
+   {
+    "edit": "t→∅",
+    "count": 6
+   },
+   {
+    "edit": "s→∅",
+    "count": 6
+   },
+   {
+    "edit": "ˈ→∅",
+    "count": 6
+   },
+   {
+    "edit": "l→∅",
+    "count": 6
+   },
+   {
+    "edit": "a→∅",
+    "count": 6
+   },
+   {
+    "edit": "n→∅",
+    "count": 6
+   },
+   {
+    "edit": "e→∅",
+    "count": 3
+   },
+   {
+    "edit": "r→∅",
+    "count": 3
+   },
+   {
+    "edit": "d→∅",
+    "count": 3
+   },
+   {
+    "edit": "z→∅",
+    "count": 3
+   },
+   {
+    "edit": "x→∅",
+    "count": 3
+   },
+   {
+    "edit": "ˌ→∅",
+    "count": 3
+   },
+   {
+    "edit": "ʃ→∅",
+    "count": 3
+   },
+   {
+    "edit": "ˈ→ˌ",
+    "count": 1
+   }
+  ],
+  "word_error_by_class": {
+   "lexicon": {
+    "words": 7792,
+    "wrong": 1,
+    "rate": 0.00012833675564681725
+   }
+  },
+  "by_subset": {
+   "with-digits": {
+    "sentences": 11,
+    "per": 0.0,
+    "exact_sentence": 1.0
+   },
+   "no-digits": {
+    "sentences": 1989,
+    "per": 0.0013502136514542595,
+    "exact_sentence": 0.9969834087481146
+   }
+  },
+  "examples_of_disagreement": [
+   {
+    "id": "8486048",
+    "text": "მე ის მომწონს.ის ისეთი ლამაზია.",
+    "reference": "mˈe ˈis mˈomtsons tsˈertili ˈis ˈisetʰi lˈamazˌia",
+    "uccharan": "mˈe ˈis mˈomtsons ˈis ˈisetʰi lˈamazˌia"
+   },
+   {
+    "id": "8482690",
+    "text": "მე მინდოდა მასთან დამერეკა.გაქვს შენ მისი ტელეფონის ნომერი?",
+    "reference": "mˈe mˈindoda mˈastʰan dˈamerˌeka tsˈertili ɡˈakʰvs ʃˈen mˈisi tˈelepʰˌonis nˈomeri",
+    "uccharan": "mˈe mˈindoda mˈastʰan dˈamerˌeka ɡˈakʰvs ʃˈen mˈisi tˈelepʰˌonis nˈomeri"
+   },
+   {
+    "id": "8470237",
+    "text": "'' რატომ ხარ ტომ ასეთი მოღუშული?''- ''მარიას გამო.იმიტომ რომ ის არ მოვიდა''.",
+    "reference": "rˈatom xˈar tˈom ˈasetʰi mˈoɣuʃˌuli mˈarias ɡˈamo tsˈertili ˈimitom rˈom ˈis ˈar mˈovida",
+    "uccharan": "rˈatom xˈar tˈom ˈasetʰi mˈoɣuʃˌuli mˈarias ɡˈamo ˈimitom rˈom ˈis ˈar mˈovida"
+   },
+   {
+    "id": "8483207",
+    "text": "ეს არ წყვტს პრობლემებს.",
+    "reference": "ˈes ˈar tsˌəqˌəvˈətˌəsˈə prˈoblemebs",
+    "uccharan": "ˈes ˈar tsˌəqˌəvˌətˌəsˈə prˈoblemebs"
+   }
+  ]
+ }
+}

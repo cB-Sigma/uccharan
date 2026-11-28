@@ -229,6 +229,9 @@ pub struct Latin {
     /// stresses every word of several syllables on its second vowel from the
     /// end, as the reference voice does (Ukrainian).
     compat_penult: bool,
+    /// `roman-latin = yes`: Roman numerals in Latin capitals are numbers of
+    /// this language, which is written in another script (Georgian).
+    roman_latin: bool,
     /// `[abbreviations]`: written abbreviations (lower case, with their
     /// full stops) and the words said for them (improved and normalise-only
     /// mode).
@@ -488,11 +491,19 @@ impl Latin {
                 .get("number-rules")
                 .filter(|v| *v == "yes")
                 .and_then(|_| crate::rbnf::rules_for(meta.get("tag").map_or("", String::as_str)))
-                .map(|r| Numbers::parse(&f).with_speller(r)),
+                .map(|r| Numbers::parse(&f).with_speller(r))
+                .or_else(|| {
+                    // `decimal comma-natural`: improved and normalise-only
+                    // mode read the comma as the decimal sign.
+                    let mut n = Numbers::parse(&f);
+                    n.decimal_comma = true;
+                    n.decimal_comma_natural.then_some(n)
+                }),
             spell: spell_names(&f, reader, false),
             spell_compat: spell_names(&f, reader, true),
             reader,
             compat_penult: meta.get("compat-stress").is_some_and(|v| v == "penult"),
+            roman_latin: meta.get("roman-latin").is_some_and(|v| v == "yes"),
             abbreviations: f
                 .lines("abbreviations")
                 .iter()
@@ -578,6 +589,13 @@ impl Latin {
             }
         }
         best
+    }
+
+    /// True when `word`, written in Latin capitals in text of a language of
+    /// another script, is a Roman numeral this language reads (`roman-latin`:
+    /// two letters or more, XX, XXI; a single letter is a letter).
+    pub fn reads_roman(&self, word: &str) -> bool {
+        self.roman_latin && word.chars().nth(1).is_some() && self.roman_number(word, true).is_some()
     }
 
     /// True for a word that the language's syllable spelling (`native-onsets`,
@@ -1135,6 +1153,29 @@ impl Latin {
         (n <= max && !self.numbers.roman_skip.iter().any(|s| s == w)).then_some(n)
     }
 
+    /// The number words of a token read as a Roman numeral, with the words
+    /// the reference voice says before and after it in compatible mode.
+    pub fn roman_words(&self, w: &str, compat: bool) -> Option<Vec<(String, bool)>> {
+        let v = self.roman_number(w, compat)?;
+        let mut ws: Vec<(String, bool)> = Vec::new();
+        let said = |list: &[String]| -> Vec<(String, bool)> {
+            list.iter()
+                .filter(|_| compat)
+                .map(|w| (w.clone(), false))
+                .collect()
+        };
+        ws.extend(said(&self.numbers.roman_before));
+        match self.numbers.ordinal(v, compat) {
+            Some(o) => ws.push((o.to_string(), false)),
+            None => match self.numbers.roman_ordinal_words(v).filter(|_| !compat) {
+                Some(o) => ws.extend(o.split_whitespace().map(|w| (w.to_string(), false))),
+                None => self.numbers.cardinal(v, &mut ws),
+            },
+        }
+        ws.extend(said(&self.numbers.roman_after));
+        Some(ws)
+    }
+
     /// The word table's reading: the word as written when it is all in
     /// capitals, else in lower case (`lower`).
     fn listed(&self, w: &str, lower: &str, table: Option<&crate::data::Data>) -> Option<String> {
@@ -1347,9 +1388,10 @@ impl Latin {
         // Capitals of two or three letters are an abbreviation; longer ones
         // are read as a word when they have a vowel (`NATO`, `COVID`).
         let caps = (2..=3).contains(&n) && w.chars().all(|c| c.is_uppercase());
+        // (The vowel test first: it is cheap, `is_alphabetic` is not.)
         let no_vowel = n >= 2
-            && w.chars().all(char::is_alphabetic)
-            && !lower.chars().any(|c| self.spell_vowels.contains(c));
+            && !lower.chars().any(|c| self.spell_vowels.contains(c))
+            && w.chars().all(char::is_alphabetic);
         // A word of the language file is spelled only as a short abbreviation.
         let has_vowel = || lower.chars().any(|c| self.spell_vowels.contains(c));
         let abbreviation =
@@ -1671,20 +1713,7 @@ impl Latin {
         let mut out: Vec<crate::WordOut> = Vec::with_capacity(n);
         let mut fuse_at: Option<usize> = None;
         for (i, it) in items.iter().enumerate() {
-            if let Some(v) = self.roman_number(&it.text, compat) {
-                let mut ws: Vec<(String, bool)> = Vec::new();
-                let said = |list: &[String]| -> Vec<(String, bool)> {
-                    list.iter()
-                        .filter(|_| compat)
-                        .map(|w| (w.clone(), false))
-                        .collect()
-                };
-                ws.extend(said(&self.numbers.roman_before));
-                match self.numbers.ordinal(v, compat) {
-                    Some(o) => ws.push((o.to_string(), false)),
-                    None => self.numbers.cardinal(v, &mut ws),
-                }
-                ws.extend(said(&self.numbers.roman_after));
+            if let Some(ws) = self.roman_words(&it.text, compat) {
                 let last = ws.len() - 1;
                 for (k, (w, glue)) in ws.into_iter().enumerate() {
                     let mut ipa = self.word(&w, compat);

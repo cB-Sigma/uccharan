@@ -46,6 +46,28 @@ All notable changes are listed here. The format follows
 - Improved mode reads a number at the end of a sentence after one of the language's ordinal
   context words as an ordinal, the full stop ending the sentence too ("maja 2024.", German
   "am 3.").
+- **Georgian** (`ka`, also `ka-ge`, `kat`, `geo`, `georgian`; espeak voice `ka`, as the Piper voice
+  `ka_GE-natia-medium`). The alphabetic engine reads the new script `Georgian` (Mkhedruli, Mtavruli
+  capitals as Mkhedruli, Asomtavruli and Nuskhuri). Letter rules written from descriptions of the
+  language (Shosted and Chikovani 2006, Aronson 1990, Hewitt 1995; not from espeak-ng): the voiced,
+  aspirated and ejective series, the voice's initial stress with secondary stress on every other
+  syllable, clusters as written; compatible mode with the voice's symbols (ejectives without ʼ,
+  ჭ as c, ჩ as tʃ) and its ə in some r clusters, improved mode with ʼ, tʃʰ, χ and ʁ. Vigesimal
+  numbers from CLDR, ordinals (*მე-5*, *5-ე*, *1-ლი*, Roman numerals before a word) written for
+  uccharan, the decimal comma and space-grouped thousands in improved and normalise-only mode, ₾
+  with tetri, $ € £ ₽, clock times, dates, abbreviations. Held-out Tatoeba (2,000 sentences)
+  against espeak-ng 1.52.0: PER 0.13 %; FLORES-200 (1,012): 0.41 % (0.24 % without digits);
+  improved-mode test words 30/30 (reference 11/30); normalise-only held-out rows 18/18; 1.5×
+  espeak-ng's throughput on one thread. Python, npm and demo; eval sets, gold sets, docs,
+  DATA_LICENSES.
+- Language files: `decimal comma-natural` (the comma is the decimal sign in improved and
+  normalise-only mode only), `ordinal-prefix PREFIX %SET` (the ordinal of a rule set),
+  `roman-latin` and `roman-ordinal SET` (Roman numerals in Latin capitals read by a language of
+  another script, as ordinals in improved mode), and `*FROM` alone in `[numbers.written]` (FROM
+  deleted).
+- A soft hyphen (U+00AD) no longer splits a word, in every language (Indonesian dev set 0.80 % →
+  0.79 %; no other set changes).
+
 - **Latvian** (`lv`, also `lv-lv`, `lav`, `lvs`, `latvian`; espeak voice `lv`, as the Piper voice
   `lv_LV-aivars-medium`). Letter rules written from descriptions of the language (not from
   espeak-ng): initial stress, the macron vowels, ķ ģ ļ ņ, the affricates, o as uo or o, the open

@@ -816,6 +816,43 @@ fn tagalog_forms() {
     }
 }
 
+/// Georgian: vigesimal numbers, ordinals with მე- and -ე, the decimal comma,
+/// lari and tetri, clock times, dates and abbreviations.
+#[test]
+fn georgian_forms() {
+    for (t, want) in [
+        ("21", "ოცდაერთი"),
+        ("99", "ოთხმოცდაცხრამეტი"),
+        ("1999", "ათას ცხრაას ოთხმოცდაცხრამეტი"),
+        ("მე-5 კლასი", "მეხუთე კლასი"),
+        ("21-ე", "ოცდამეერთე"),
+        ("1-ლი", "პირველი"),
+        ("50%", "ორმოცდაათი პროცენტი"),
+        ("15 ₾", "თხუთმეტი ლარი"),
+        ("10:30", "ათი საათი და ოცდაათი წუთი"),
+        ("12.05.2024", "ორი ათას ოცდაოთხი წლის თორმეტი მაისი"),
+        ("და ა.შ.", "და ასე შემდეგ."),
+    ] {
+        let n = norm(t, Lang::Ka);
+        check(t, &n);
+        assert_eq!(n.text, want, "{t}");
+    }
+    let o = NormOptions {
+        mode: Mode::Improved,
+        ..NormOptions::default()
+    };
+    for (t, want) in [
+        ("3,5", "სამი მთელი ხუთი მეათედი"),
+        ("5,50 ₾", "ხუთი ლარი და ორმოცდაათი თეთრი"),
+        ("1 500 000", "ერთი მილიონ ხუთასი ათასი"),
+        ("XXI საუკუნე", "ოცდამეერთე საუკუნე"),
+    ] {
+        let n = normalize(p(), t, Lang::Ka, &o);
+        check(t, &n);
+        assert_eq!(n.text, want, "{t}");
+    }
+}
+
 /// Numbers written in groups of three digits, decimals, percentages and
 /// currency signs, as the phonemiser reads them in each mode.
 #[test]
@@ -975,6 +1012,7 @@ fn latin_numbers_round_trip() {
         (Lang::Sr, 7.0),
         (Lang::Hr, 10.0),
         (Lang::Bs, 12.0),
+        (Lang::Ka, 5.0),
     ];
     for &(l, bound) in bounds {
         for mode in [Mode::Compatible, Mode::Improved] {

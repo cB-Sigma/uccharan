@@ -284,3 +284,11 @@ test("Bosnian: both alphabets and the normaliser", async () => {
   assert.equal(await uccharan.phonemize("ljepota", { lang: "bosnian", improved: true }), "ʎepˈota");
   assert.equal((await uccharan.normalize("Имам 5 KM.", { lang: "bs" })).text, "Имам пет марака.");
 });
+
+test("Georgian: Mkhedruli, ejectives in improved mode, vigesimal numbers", async () => {
+  assert.ok(uccharan.LANGUAGES.includes("ka"));
+  assert.equal(await uccharan.phonemize("წყალი", { lang: "ka" }), "tsqˈali");
+  assert.equal(await uccharan.phonemize("წყალი", { lang: "georgian", improved: true }), "tsʼqʼˈali");
+  assert.equal((await uccharan.normalize("21", { lang: "ka" })).text, "ოცდაერთი");
+  assert.equal((await uccharan.normalize("მე-5 კლასი", { lang: "ka" })).text, "მეხუთე კლასი");
+});

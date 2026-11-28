@@ -1,0 +1,424 @@
+# Georgian (Standard Georgian, Mkhedruli script). espeak-ng voice "ka".
+# Written for uccharan from descriptions of the language, not from any
+# other phonemiser's rules: Shosted and Chikovani, "Standard Georgian"
+# (Journal of the International Phonetic Association 36(2), 2006);
+# Aronson, "Georgian: A Reading Grammar" (1990), lessons 1-3 (sounds,
+# spelling, stress) and the numerals; Hewitt, "Georgian: A Structural
+# Reference Grammar" (1995), ch. 1; the Wikipedia pages "Georgian
+# phonology", "Help:IPA/Georgian" and "Georgian numerals". The numbers
+# follow Unicode CLDR (common/rbnf/ka.xml).
+#
+# The spelling is phonemic: one letter per sound, five vowels, no
+# diphthong letters. Stops and affricates come in three series: voiced
+# (ბ დ გ ძ ჯ), aspirated (ფ თ ქ ც ჩ) and ejective (პ ტ კ წ ჭ ყ).
+# Compatible mode writes them as the reference voice does: aspirates with
+# ʰ (ჩ without it), ejectives as plain stops (ჭ as c). Improved mode
+# writes the ejectives with ʼ, ჩ as tʃʰ and ხ ღ as the uvular χ ʁ that
+# Shosted and Chikovani describe. Stress is weak; the voice puts the
+# primary stress on the first syllable and a secondary stress on every
+# other syllable after it, never on the last one. Consonant clusters
+# (მკვლევარი, გვფრცქვნი) are read as written, without added vowels.
+# Mtavruli capitals (ᲡᲐᲥᲐᲠᲗᲕᲔᲚᲝ) are read as the Mkhedruli letters.
+#
+# Numbers are vigesimal from 20 to 99: ოცი 20, ოცდაერთი 21 (twenty and
+# one), ოცდაათი 30 (twenty and ten), ორმოცი 40 (two twenties),
+# ოთხმოცდაცხრამეტი 99 (four twenties and nineteen). A word that ends
+# in ი loses it before more of the number (ას ერთი 101, ათას ცხრაას 1900).
+
+[meta]
+tag = ka
+vowels = a e i o u
+stress = initial
+secondary = auto
+stress-options = final-no-secondary compound-first
+letter-names = yes
+spell-vowels = აეიოუ
+spell-caps = no-vowel
+# Roman numerals of two letters or more (XXI საუკუნე) are Georgian numbers:
+# in compatible mode the reference voice's მესამე and the cardinal, in
+# improved mode the ordinal (ოცდამეერთე საუკუნე).
+roman-latin = yes
+
+[classes]
+V = ა ე ი ო უ
+C = ბ გ დ ვ ზ თ კ ლ მ ნ პ ჟ რ ს ტ ფ ქ ღ ყ შ ჩ ც ძ წ ჭ ხ ჯ ჰ
+
+# Compatible mode: the reference voice says a short ə after r when r
+# starts a word or follows a consonant and two consonants follow it
+# (გრძნობა ɡrədznˈoba, but გრძელი ɡrdzˈeli, მსხვერპლი msxvˈerpli).
+[letters.compat]
+რ -> რჷ / # _ {C} {C} | {C} _ {C} {C}
+
+[pre]
+# The mark of number words.
+\# -> 0
+# Vowels.
+ა -> a
+ე -> e
+ი -> i
+ო -> o
+უ -> u
+# Voiced stops and affricates.
+ბ -> b
+დ -> d
+გ -> ɡ
+ძ -> dz
+ჯ -> dʒ
+# Aspirated stops and affricates.
+ფ -> pʰ
+თ -> tʰ
+ქ -> kʰ
+ც -> tsʰ
+ჩ -> tʃʰ
+# Ejectives (ʼ is written in improved mode only, see [post.compat]).
+პ -> pʼ
+ტ -> tʼ
+კ -> kʼ
+წ -> tsʼ
+ჭ -> tʃʼ
+ყ -> qʼ
+# Fricatives, nasals, liquids.
+ვ -> v
+ზ -> z
+ს -> s
+შ -> ʃ
+ჟ -> ʒ
+ხ -> x
+ღ -> ɣ
+ჰ -> h
+მ -> m
+ნ -> n
+ლ -> l
+რ -> r
+# Letters of the older alphabet (in names and quotations).
+ჱ -> ej
+ჲ -> j
+ჳ -> wi
+ჴ -> q
+ჵ -> o
+ჶ -> f
+ჷ -> ə
+ჸ -> ʔ
+ჺ -> ʕ
+# Nuskhuri (ecclesiastical lower case) as Mkhedruli.
+ⴀ -> a
+ⴁ -> b
+ⴂ -> ɡ
+ⴃ -> d
+ⴄ -> e
+ⴅ -> v
+ⴆ -> z
+ⴇ -> tʰ
+ⴈ -> i
+ⴉ -> kʼ
+ⴊ -> l
+ⴋ -> m
+ⴌ -> n
+ⴍ -> o
+ⴎ -> pʼ
+ⴏ -> ʒ
+ⴐ -> r
+ⴑ -> s
+ⴒ -> tʼ
+ⴓ -> u
+ⴔ -> pʰ
+ⴕ -> kʰ
+ⴖ -> ɣ
+ⴗ -> qʼ
+ⴘ -> ʃ
+ⴙ -> tʃʰ
+ⴚ -> tsʰ
+ⴛ -> dz
+ⴜ -> tsʼ
+ⴝ -> tʃʼ
+ⴞ -> x
+ⴟ -> q
+ⴠ -> dʒ
+ⴡ -> h
+ⴢ -> o
+
+[post.compat]
+# The reference voice writes ejectives as plain stops, its ჭ as c and its
+# ჩ without aspiration.
+tʃʼ -> c
+tʃʰ -> tʃ
+ʼ -> 0
+
+[post.improved]
+# Improved mode: ხ and ღ are uvular (Shosted and Chikovani 2006).
+x -> χ
+ɣ -> ʁ
+
+
+[unstressed]
+და 0 0
+# The hundred before more of a number (ას ერთი).
+ას 0 0
+
+[spell]
+ა ˈa
+ბ bˈə
+გ ɡˈə
+დ dˈə
+ე ˈe
+ვ vˈə
+ზ zˈə
+თ tʰˈə
+ი ˈi
+კ kˈə
+ლ lˈə
+მ mˈə
+ნ nˈə
+ო ˈo
+პ pˈə
+ჟ ʒˈə
+რ rˈə
+ს sˈə
+ტ tˈə
+უ ˈu
+ფ pʰˈə
+ქ kʰˈə
+ღ ɣˈə
+ყ qˈə
+შ ʃˈə
+ჩ tʃˈə
+ც tsʰˈə
+ძ dzˈə
+წ tsˈə
+ჭ cˈə
+ხ xˈə
+ჯ dʒˈə
+ჰ hˈə
+
+[numbers]
+# Number words: Unicode CLDR common/rbnf/ka.xml (see lang/numbers/ord-ka.txt).
+# 21-99 are one word, the twenty and its და joined to the rest with +
+# (ოცდა+ერთი), each part keeping its stress as in the reference voice.
+0 ნული
+1 ერთი
+2 ორი
+3 სამი
+4 ოთხი
+5 ხუთი
+6 ექვსი
+7 შვიდი
+8 რვა
+9 ცხრა
+10 ათი
+11 თერთმეტი
+12 თორმეტი
+13 ცამეტი
+14 თოთხმეტი
+15 თხუთმეტი
+16 თექვსმეტი
+17 ჩვიდმეტი
+18 თვრამეტი
+19 ცხრამეტი
+20 ოცი
+21 ოცდა+ერთი
+22 ოცდა+ორი
+23 ოცდა+სამი
+24 ოცდა+ოთხი
+25 ოცდა+ხუთი
+26 ოცდა+ექვსი
+27 ოცდა+შვიდი
+28 ოცდა+რვა
+29 ოცდა+ცხრა
+30 ოცდა+ათი
+31 ოცდა+თერთმეტი
+32 ოცდა+თორმეტი
+33 ოცდა+ცამეტი
+34 ოცდა+თოთხმეტი
+35 ოცდა+თხუთმეტი
+36 ოცდა+თექვსმეტი
+37 ოცდა+ჩვიდმეტი
+38 ოცდა+თვრამეტი
+39 ოცდა+ცხრამეტი
+40 ორმოცი
+41 ორმოცდა+ერთი
+42 ორმოცდა+ორი
+43 ორმოცდა+სამი
+44 ორმოცდა+ოთხი
+45 ორმოცდა+ხუთი
+46 ორმოცდა+ექვსი
+47 ორმოცდა+შვიდი
+48 ორმოცდა+რვა
+49 ორმოცდა+ცხრა
+50 ორმოცდა+ათი
+51 ორმოცდა+თერთმეტი
+52 ორმოცდა+თორმეტი
+53 ორმოცდა+ცამეტი
+54 ორმოცდა+თოთხმეტი
+55 ორმოცდა+თხუთმეტი
+56 ორმოცდა+თექვსმეტი
+57 ორმოცდა+ჩვიდმეტი
+58 ორმოცდა+თვრამეტი
+59 ორმოცდა+ცხრამეტი
+60 სამოცი
+61 სამოცდა+ერთი
+62 სამოცდა+ორი
+63 სამოცდა+სამი
+64 სამოცდა+ოთხი
+65 სამოცდა+ხუთი
+66 სამოცდა+ექვსი
+67 სამოცდა+შვიდი
+68 სამოცდა+რვა
+69 სამოცდა+ცხრა
+70 სამოცდა+ათი
+71 სამოცდა+თერთმეტი
+72 სამოცდა+თორმეტი
+73 სამოცდა+ცამეტი
+74 სამოცდა+თოთხმეტი
+75 სამოცდა+თხუთმეტი
+76 სამოცდა+თექვსმეტი
+77 სამოცდა+ჩვიდმეტი
+78 სამოცდა+თვრამეტი
+79 სამოცდა+ცხრამეტი
+80 ოთხმოცი
+81 ოთხმოცდა+ერთი
+82 ოთხმოცდა+ორი
+83 ოთხმოცდა+სამი
+84 ოთხმოცდა+ოთხი
+85 ოთხმოცდა+ხუთი
+86 ოთხმოცდა+ექვსი
+87 ოთხმოცდა+შვიდი
+88 ოთხმოცდა+რვა
+89 ოთხმოცდა+ცხრა
+90 ოთხმოცდა+ათი
+91 ოთხმოცდა+თერთმეტი
+92 ოთხმოცდა+თორმეტი
+93 ოთხმოცდა+ცამეტი
+94 ოთხმოცდა+თოთხმეტი
+95 ოთხმოცდა+თხუთმეტი
+96 ოთხმოცდა+თექვსმეტი
+97 ოთხმოცდა+ჩვიდმეტი
+98 ოთხმოცდა+თვრამეტი
+99 ოთხმოცდა+ცხრამეტი
+100 ასი
+100+ ას
+200 ორასი
+200+ ორას
+300 სამასი
+300+ სამას
+400 ოთხასი
+400+ ოთხას
+500 ხუთასი
+500+ ხუთას
+600 ექვსასი
+600+ ექვსას
+700 შვიდასი
+700+ შვიდას
+800 რვაასი
+800+ რვაას
+900 ცხრაასი
+900+ ცხრაას
+1000000 ერთი მილიონი
+1000000+ ერთი მილიონ
+1000000000 ერთი მილიარდი
+1000000000+ ერთი მილიარდ
+scale100 ასი
+scale100+ ას
+scale1000 ათასი
+scale1000+ ათას
+scale1000000 მილიონი
+scale1000000+ მილიონ
+scale1000000000 მილიარდი
+scale1000000000+ მილიარდ
+# Decimals: X მთელი and the digits with the word of their place (3.5
+# სამი მთელი ხუთი მეათედი), as the reference voice reads a full stop.
+point მთელი#
+fraction suffix
+fraction-suffix1 მეათედი#
+fraction-suffix2 მეასედი#
+fraction-suffix3 მეათასედი#
+one-before-scale no
+# Improved and normalise-only mode: the comma is the decimal sign and a
+# space groups thousands (1 234 567; 3,5), as Georgian writes them; the
+# reference voice reads the full stop as the decimal sign.
+decimal comma-natural
+group space-improved
+minus მინუს
+minus-compat no
+percent პროცენტი
+# Ordinals (improved and normalise-only mode): მე-5 and 5-ე მეხუთე,
+# 1-ლი პირველი (lang/numbers/ord-ka.txt).
+ordinal-prefix მე- %spellout-ordinal
+ordinal-suffix -ე spellout-ordinal
+ordinal-suffix -ლი spellout-ordinal
+roman-before მესამე
+roman-ordinal spellout-ordinal
+# Money: the currency word after the amount, singular after a number as
+# Georgian nouns are (ხუთი ლარი), the cents after და (და ორმოცდაათი თეთრი).
+currency ₾ ლარი
+currency $ დოლარი
+currency € ევრო
+currency £ ფუნტი
+currency ₽ რუბლი
+currency-code GEL ლარი
+cents-and და
+cents-word ₾ თეთრი თეთრი
+cents-word $ ცენტი ცენტი
+cents-word € ცენტი ცენტი
+cents-word £ პენსი პენსი
+# Clock times (improved and normalise-only mode): 10:30 ათი საათი და
+# ოცდაათი წუთი.
+time colon
+time-hour საათი საათი
+time-hour-always yes
+time-and და
+time-minute წუთი
+
+[words]
+# The reference voice's ც in the twenties of 40, 60 and 80 is not
+# aspirated (ორმოცი ˈormotsi).
+ორმოცი ˈormotsi | ˈormotsʰi
+სამოცი sˈamotsi | sˈamotsʰi
+ოთხმოცი ˈotʰxmotsi | ˈotʰχmotsʰi
++ორმოცდა ˈormotsda | ˈormotsʰda
++სამოცდა sˈamotsda | sˈamotsʰda
++ოთხმოცდა ˈotʰxmotsda | ˈotʰχmotsʰda
++და da
+# The reference voice's stress in decimals (სამი მთელი ხუთი მეათედი).
+მთელი# mtʰˌeli | mtʰˈeli
+მეათედი# meˈatʰedi | mˈeatʰedi
+მეასედი# meˈasedi | mˈeasedi
+მეათასედი# meˈatʰasˌedi | mˈeatʰasˌedi
+
+[numbers.written]
+# The parts of 21-99 are written as one word (ოცდაერთი).
+*+
+
+[dates]
+# Dates written with digits (improved and normalise-only mode): 12.05.2024
+# ორი ათას ოცდაოთხი წლის თორმეტი მაისი. Month names: Unicode CLDR
+# common/main/ka.xml (format, wide).
+pattern Y წლის D M
+month1 იანვარი
+month2 თებერვალი
+month3 მარტი
+month4 აპრილი
+month5 მაისი
+month6 ივნისი
+month7 ივლისი
+month8 აგვისტო
+month9 სექტემბერი
+month10 ოქტომბერი
+month11 ნოემბერი
+month12 დეკემბერი
+
+# Abbreviations said as words (improved mode, normalise-only mode).
+[abbreviations]
+ა.შ. ასე შემდეგ
+ე.ი. ესე იგი
+ე.წ. ეგრეთ წოდებული
+მაგ. მაგალითად
+ქ. ქალაქი
+გვ. გვერდი
+ბ-ნი ბატონი
+ქ-ნი ქალბატონი
+სთ. საათი
+წთ. წუთი
+კმ კილომეტრი
+სმ სანტიმეტრი
+მმ მილიმეტრი
+კგ კილოგრამი

@@ -265,3 +265,13 @@ def test_bosnian():
     assert uccharan.phonemize("Добар дан", lang="bs") == "dˈobɑr dˈan"
     assert uccharan.phonemize("ljepota", lang="bosnian", improved=True) == "ʎepˈota"
     assert uccharan.normalize("Имам 5 KM.", "bs").text == "Имам пет марака."
+
+
+def test_georgian():
+    # Mkhedruli, the reference voice's symbols in compatible mode, ejectives
+    # in improved mode, vigesimal numbers.
+    assert "ka" in uccharan.LANGUAGES
+    assert uccharan.phonemize("წყალი", lang="ka") == "tsqˈali"
+    assert uccharan.phonemize("წყალი", lang="georgian", improved=True) == "tsʼqʼˈali"
+    assert uccharan.normalize("21", "ka").text == "ოცდაერთი"
+    assert uccharan.normalize("მე-5 კლასი", "ka").text == "მეხუთე კლასი"

@@ -648,6 +648,48 @@ fn tagalog() {
     }
 }
 
+#[test]
+fn georgian() {
+    // Mkhedruli letters, the three series of stops, initial stress with
+    // secondary stress on every other syllable, never on the last; the
+    // reference voice's ə in some r clusters; vigesimal numbers.
+    check(
+        Lang::Ka,
+        &[
+            ("გამარჯობა", "ɡˈamardʒˌoba"),
+            ("საქართველო", "sˈakʰartʰvˌelo"),
+            ("წყალი", "tsqˈali"),
+            ("ჭამა", "cˈama"),
+            ("ჩიტი", "tʃˈiti"),
+            ("მკვლევარი", "mkvlˈevari"),
+            ("გრძნობა", "ɡrədznˈoba"),
+            ("გრძელი", "ɡrdzˈeli"),
+            ("ᲡᲐᲥᲐᲠᲗᲕᲔᲚᲝ", "sˈakʰartʰvˌelo"),
+            ("21", "ˈotsʰdaˈertʰi"),
+            ("40", "ˈormotsi"),
+            ("1999", "ˈatʰas tsʰxrˈaas ˈotʰxmotsdatsʰxrˈameti"),
+            ("XXI საუკუნე", "mˈesame ˈotsʰdaˈertʰi sˈaukˌune"),
+        ],
+    );
+    let p = Phonemizer::new();
+    let mut o = Options::new(Lang::Ka);
+    o.mode = uccharan::Mode::Improved;
+    for (text, want) in [
+        ("წყალი", "tsʼqʼˈali"),
+        ("ჭიქა", "tʃʼˈikʰa"),
+        ("ჩიტი", "tʃʰˈitʼi"),
+        ("ღვინო ხე", "ʁvˈino χˈe"),
+        ("გრძნობა", "ɡrdznˈoba"),
+        ("XXI საუკუნე", "ˈotsʰdamˌeertʰe sˈaukʼˌune"),
+    ] {
+        assert_eq!(
+            uccharan::profile::nfd(&p.phonemize(text, &o)),
+            uccharan::profile::nfd(want),
+            "{text}"
+        );
+    }
+}
+
 /// Roman numerals and short capitals follow each voice in compatible mode:
 /// cardinals (Spanish, Portuguese, Czech), "römisch" and "romain" (German,
 /// French), ordinals (Italian, Danish), or letters (Swedish, Dutch, Finnish

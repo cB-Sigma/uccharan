@@ -939,11 +939,13 @@ pub fn expand_opts(
                     }
                 }
             },
-            // Other Indic scripts, Greek and Cyrillic are read by their own
-            // languages (see `gnorm`).
-            Script::Brahmic(_) | Script::Greek | Script::Cyrillic | Script::Han => {
-                cx.out.push(Item::raw(r))
-            }
+            // Other Indic scripts, Greek, Cyrillic and Georgian are read by
+            // their own languages (see `gnorm`).
+            Script::Brahmic(_)
+            | Script::Greek
+            | Script::Cyrillic
+            | Script::Georgian
+            | Script::Han => cx.out.push(Item::raw(r)),
             Script::Other => {
                 let c = r.chars().next().unwrap_or(' ');
                 match c {

@@ -113,7 +113,7 @@ macro_rules! languages {
     };
 }
 
-use text::Script::{Brahmic, Cyrillic, Devanagari, Greek, Han, Latin};
+use text::Script::{Brahmic, Cyrillic, Devanagari, Georgian, Greek, Han, Latin};
 
 languages! {
     /// General American English (espeak voice `en-us`).
@@ -245,6 +245,8 @@ languages! {
     /// Tagalog (Filipino). espeak-ng has no voice for it: both modes give
     /// the language file's reading.
     Tl "tl" ["tgl", "fil", "tl-ph", "fil-ph", "tagalog", "filipino"] Latin, Some(include_str!("../lang/tl.lang"));
+    /// Georgian in Mkhedruli (espeak voice `ka`).
+    Ka "ka" ["ka-ge", "kat", "geo", "georgian"] Georgian, Some(include_str!("../lang/ka.lang"));
     /// Modern Hebrew, with or without its vowel points (see [`he`]).
     He "he" ["heb", "iw", "he-il", "hebrew"] Brahmic(0x0590), None;
     /// Thai, read by its own front end; its segmentation dictionary is the
@@ -357,12 +359,15 @@ impl Lang {
         }))
     }
 
-    /// True for languages written in an alphabet (Latin, Greek or Cyrillic
-    /// letters), read by the [`latin`] engine when they have a language file.
+    /// True for languages written in an alphabet (Latin, Greek, Cyrillic or
+    /// Georgian letters), read by the [`latin`] engine when they have a language file.
     pub fn alphabetic(self) -> bool {
         matches!(
             self.script(),
-            text::Script::Latin | text::Script::Greek | text::Script::Cyrillic
+            text::Script::Latin
+                | text::Script::Greek
+                | text::Script::Cyrillic
+                | text::Script::Georgian
         )
     }
 
@@ -845,6 +850,15 @@ impl Phonemizer {
                 owned_composed.as_str()
             }
             None => text,
+        };
+        // A soft hyphen (U+00AD) only marks where a word may be broken:
+        // the word is read whole.
+        let owned_shy;
+        let text = if text.contains('\u{ad}') {
+            owned_shy = text.replace('\u{ad}', "");
+            owned_shy.as_str()
+        } else {
+            text
         };
         // Kaithi is read as the Devanagari it transliterates to.
         let owned_kaithi;
@@ -1459,6 +1473,11 @@ impl Phonemizer {
                     _ => opt.lang,
                 }
             } else if script == text::Script::Latin {
+                // Roman numerals in Georgian text (XXI საუკუნე) are
+                // Georgian numbers.
+                if opt.lang.latin().is_some_and(|l| l.reads_roman(&it.text)) {
+                    return opt.lang;
+                }
                 if opt.lang.is_english() {
                     opt.lang
                 } else {

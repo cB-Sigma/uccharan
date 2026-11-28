@@ -61,13 +61,14 @@ FLORES = {"bn": "ben_Beng", "mr": "mar_Deva", "ne": "npi_Deva", "gu": "guj_Gujr"
           "pt": "por_Latn", "nl": "nld_Latn", "pl": "pol_Latn", "ru": "rus_Cyrl", "tr": "tur_Latn", "sa": "san_Deva",
           "mai": "mai_Deva", "bho": "bho_Deva", "mag": "mag_Deva", "el": "ell_Grek", "fa": "pes_Arab",
           "id": "ind_Latn", "ms": "zsm_Latn", "sw": "swh_Latn", "vi": "vie_Latn", "ko": "kor_Hang",
-          "tl": "tgl_Latn", "th": "tha_Thai", "lv": "lvs_Latn"}
+          "tl": "tgl_Latn", "th": "tha_Thai", "lv": "lvs_Latn",
+          "ka": "kat_Geor", "kk": "kaz_Cyrl", "cy": "cym_Latn", "lb": "ltz_Latn"}
 
 # Languages with enough Tatoeba sentences that also get a second held-out set
 # of news text with numbers and names, ``<lang>_flores.tsv``, from the
 # FLORES-200 ``devtest`` split (CC BY-SA 4.0; evaluation only, ids
 # ``flores-devtest-``), never used for tuning.
-FLORES_SECOND = {"fa", "ko", "tl", "th"}
+FLORES_SECOND = {"fa", "ko", "tl", "th", "ka", "kk", "cy"}
 
 # IndicCorp v2 (AI4Bharat, CC0): uccharan tag -> file name, and a pattern
 # of Hindi function words that marks a line as Hindi rather than the language.
@@ -169,6 +170,14 @@ LANGS: dict[str, tuple[str, str, str]] = {
     "bs": ("bos", "bs", r"[a-zčćđšž]"),
     "sk": ("slk", "sk", r"[a-záäčďéíĺľňóôŕšťúýž]"),
     "sl": ("slv", "sl", r"[a-zčšž]"),
+    # Georgian in Mkhedruli (Mtavruli capitals fold to it).
+    "ka": ("kat", "ka", r"[ა-ჿ]"),
+    # Kazakh in Cyrillic, with the Kazakh letters.
+    "kk": ("kaz", "kk", r"[а-яёәғқңөұүһі]"),
+    # Welsh: Latin letters with the circumflex, acute, grave and diaeresis.
+    "cy": ("cym", "cy", r"[a-zâêîôûŵŷáéíóúẃýàèìòùẁỳäëïöüẅÿ]"),
+    # Luxembourgish: Latin letters with ä é ë and the German and French ones.
+    "lb": ("ltz", "lb", r"[a-zäéëèêöüûôçàß]"),
 }
 
 

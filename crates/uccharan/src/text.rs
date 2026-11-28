@@ -71,6 +71,9 @@ pub enum Script {
     Devanagari,
     /// Cyrillic (U+0400–U+052F; Russian, Ukrainian).
     Cyrillic,
+    /// Georgian: Mkhedruli and Mtavruli letters, and the older Asomtavruli
+    /// and Nuskhuri (U+10A0–U+10FF, U+1C90–U+1CBF, U+2D00–U+2D2F).
+    Georgian,
     /// Another Brahmic script block (Bengali U+0980, Gurmukhi U+0A00, …),
     /// named by the first code point of its block.
     Brahmic(u32),
@@ -92,6 +95,18 @@ pub fn script_of(c: char) -> Script {
         // teleia of the block, and spacing accents, are punctuation.
         '\u{0370}'..='\u{03ff}' | '\u{1f00}'..='\u{1fff}' if c.is_alphabetic() => Script::Greek,
         '\u{0400}'..='\u{0482}' | '\u{048a}'..='\u{052f}' => Script::Cyrillic,
+        // Georgian letters (Asomtavruli, Mkhedruli, Mtavruli, Nuskhuri);
+        // the paragraph separator ჻ is punctuation.
+        '\u{10a0}'..='\u{10c5}'
+        | '\u{10c7}'
+        | '\u{10cd}'
+        | '\u{10d0}'..='\u{10fa}'
+        | '\u{10fc}'..='\u{10ff}'
+        | '\u{1c90}'..='\u{1cba}'
+        | '\u{1cbd}'..='\u{1cbf}'
+        | '\u{2d00}'..='\u{2d25}'
+        | '\u{2d27}'
+        | '\u{2d2d}' => Script::Georgian,
         '\u{0900}'..='\u{0dff}' if indic_digit(c).is_some() => Script::Digit,
         '\u{0900}'..='\u{097f}' | '\u{200c}' | '\u{200d}' => Script::Devanagari,
         '\u{0980}'..='\u{0dff}' => Script::Brahmic(c as u32 & !0x7f),

@@ -1,9 +1,9 @@
 # Languages
 
-uccharan phonemises 61 language tags. English (US and British) and Hindi have hand-built front
+uccharan phonemises 62 language tags. English (US and British) and Hindi have hand-built front
 ends with their own lexicons, and Arabic, Hebrew, Korean, Mandarin, Cantonese and Thai have their own readers; the others run on two shared engines, one for Brahmic and
-Perso-Arabic scripts and one for alphabets (Latin-script languages, Greek, and Russian in
-Cyrillic), each driven by a short language file of letters, rewrite rules, exceptions and number
+Perso-Arabic scripts and one for alphabets (Latin-script languages, Greek, Russian in
+Cyrillic and Georgian), each driven by a short language file of letters, rewrite rules, exceptions and number
 words (`crates/uccharan/lang/*.lang`; see [adding-a-language.md](adding-a-language.md)).
 
 ## Agreement and speed
@@ -78,6 +78,7 @@ Runs on that machine differ by about ±10 %.
 | Russian ⁂ | `ru` | `ru` | Tatoeba, 2,000 sentences | 5.69 % (1.59 % with the stress pack) | 5.65 % (1.57 %) | 2.1× (1.7×) | Piper `ru_RU` (4: denis, dmitri, irina, ruslan) |
 | Swahili | `sw` | `sw` ♢ | FLORES-200, 1,012 sentences | 0.79 % | 0.34 % | 2.0× ♢ | Piper `sw_CD` (1) |
 | Latvian | `lv` | `lv` | FLORES-200, 1,012 sentences | 1.98 % | 1.43 % | 3.7× | Piper `lv_LV` (aivars) |
+| Georgian (Mkhedruli) | `ka` | `ka` ⊕ | Tatoeba, 2,000 sentences; FLORES-200, 1,012 sentences | 0.13 %; 0.41 % | 0.14 %; 0.24 % | 1.5× ⊕ | Piper `ka_GE` (natia) |
 | Arabic (Modern Standard), fully marked text | `ar` | `ar` ✧ | ClArTTS, 1,000 sentences | 0.49 % | 0.49 % | 2.6× ✧ | Piper `ar_JO` (kareem, 2) |
 | Arabic, text as written (mostly unmarked) | `ar` | `ar` ✧ | Tatoeba, 2,000 sentences | 31.0 % ✧ | 31.1 % | 2.6× ✧ | |
 | Vietnamese (Northern) | `vi` | `vi` | FLORES-200, 1,012 sentences | 1.39 % ‖ | 1.17 % | 3.1× ‖ | Piper `vi_VN` (3) |
@@ -104,6 +105,14 @@ the dictionary's words alone, see below) and its digits. Speed: `tools/bench/com
 at the median against 50.4 µs, throughput 3.7×. espeak-ng's Mandarin writes tones 1 and 4 with the
 same symbol (`5`) and has no third-tone sandhi; compatible mode keeps that, as the Piper voice was
 trained on it. Improved mode is measured on a gold set instead (below).
+
+⊕ Georgian: espeak-ng 1.52.0 (library API, `espeakng-loader` wheel 0.2.4). Speed:
+`tools/bench/compare.py --langs ka,es --rounds 3 --threads 1` on a shared 4-vCPU Linux machine
+(Intel Xeon 2.1 GHz, load about 3 from other agents' builds;
+[`compare_ka.json`](../tools/bench/results/compare_ka.json)): 9.5 µs per sentence at the median
+against 14.2 µs, throughput 1.5× (2.1× with the batch call), Spanish 2.1× in the same run.
+espeak-ng's Georgian voice is one of its cheapest (254 k words per second), so the margin is
+smaller than in other languages.
 
 ✧ Cantonese: espeak-ng 1.52.0 (library API, `espeakng-loader` wheel). 88.6 % of the held-out
 sentences come out identical; on the 1,590 sentences without Latin letters or digits the PER is
@@ -1043,6 +1052,37 @@ time or AM/PM (*14:00* alas dos ng hapon, *7:45 PM* alas siyete kuwarenta'y sing
 Dates written with digits are month/day/year, as in the Philippines (a first number above 12 is
 the day): *12/25/2024* ikadalawampu't lima ng Disyembre dalawang libo at dalawampu't apat. The
 colloquial a- dates (*a-singko ng Mayo*) are not used.
+
+**Georgian** (`ka`, also `ka-ge`, `kat`, `geo`, `georgian`; espeak voice `ka`, as the Piper
+voice `ka_GE-natia-medium` was trained) runs on the alphabetic engine with the new script
+`Georgian` (Mkhedruli U+10D0–U+10FF, Mtavruli capitals U+1C90–U+1CBF read as Mkhedruli, and the
+older Asomtavruli and Nuskhuri). The letter rules (`crates/uccharan/lang/ka.lang`) were written
+from Shosted and Chikovani (2006, "Standard Georgian", *JIPA* 36(2)), Aronson (1990, *Georgian: A
+Reading Grammar*), Hewitt (1995) and the Wikipedia pages "Georgian phonology" and
+"Help:IPA/Georgian"; espeak-ng was only run on the development sentences to compare. The spelling
+is one letter per sound; the stops and affricates come in three series, voiced (ბ დ გ ძ ჯ),
+aspirated (ფ თ ქ ც ჩ) and ejective (პ ტ კ წ ჭ ყ). Compatible mode writes them as the reference
+voice does: aspirates with ʰ but ჩ as plain tʃ, ejectives as plain stops and ჭ as c (*წყალი*
+tsqˈali, *ჭამა* cˈama). Improved mode writes the ejectives with ʼ, ჩ as tʃʰ and ხ ღ as the uvular χ
+ʁ (*წყალი* tsʼqʼˈali, *ჭიქა* tʃʼˈikʰa, *ღვინო* ʁvˈino). Stress is weak; descriptions put it on the
+first syllable or on the antepenult of longer words, and both modes follow the voice: primary
+stress on the first syllable and secondary stress on every other syllable after it, never on the
+last (*გაერთიანებული* ɡˈaertʰˌianˌebuli). Consonant clusters are read as written (*მკვლევარი*
+mkvlˈevari); compatible mode adds the reference voice's short ə after an r that starts a word or
+follows a consonant when two consonants follow it (*გრძნობა* ɡrədznˈoba, but *გრძელი* ɡrdzˈeli).
+Numbers are vigesimal from 20 to 99 (*ოცდაერთი* 21, *ორმოცი* 40, *ოთხმოცდაცხრამეტი* 99), with the
+reference voice's stress on each part of 21-99 and its unaspirated ც in ორმოც, სამოც, ოთხმოც;
+hundreds and thousands lose their final ი when more follows (*ას ერთი* 101, *ათას ცხრაას* 1900).
+Roman numerals of two letters or more in Georgian text (*XXI საუკუნე*) are read as Georgian
+numbers: compatible mode says the reference voice's მესამე and the cardinal, improved mode the
+ordinal (*ოცდამეერთე საუკუნე*); single letters stay English letters, as in the voice. Improved and
+normalise-only mode read the decimal comma and space-grouped thousands of Georgian writing (the
+reference voice reads a full stop as the decimal sign and a comma as a thousands separator).
+Held-out text: Tatoeba, 2,000 sentences, PER 0.13 % (99.7 % identical); FLORES-200 devtest,
+1,012 sentences, 0.41 % (0.24 % without digits). Improved mode: 30 of 30 hand-written test words
+(the reference 11 of 30: no ejectives). Every symbol uccharan writes for the held-out sentences
+in compatible mode is in the Piper voice's phoneme map; the ejective mark ʼ of improved mode is not
+(improved mode is not meant for that voice).
 
 **Thai** (`th`, also `tha`, `th-th`, `thai`) has its own front end (`crates/uccharan/src/th/`),
 written for uccharan from the Wikipedia pages "Thai language", "Thai script", "Help:IPA/Thai" and

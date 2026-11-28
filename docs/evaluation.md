@@ -759,6 +759,48 @@ Speed (`tools/bench/compare.py --langs lv`, one thread, a shared 4-vCPU Linux ma
 [`compare_lv.json`](../tools/bench/results/compare_lv.json)): 36.7 µs per sentence at the median
 against espeak-ng's 135.3 µs, throughput **3.7×** (4.2× with 4 workers).
 
+### Georgian (compatible and improved mode)
+
+Sentences: Tatoeba (`kat`, split by a hash of the sentence id: 1,000 dev, 2,000 held out) and,
+as a second held-out set of news text with numbers, FLORES-200 devtest (`kat_Geor`, 1,012
+sentences; `FLORES_SECOND`). Reference: espeak-ng **1.52.0**, voice `ka`, through its library API
+(`espeakng-loader` wheel 0.2.4), the voice the Piper voice `ka_GE-natia-medium` was trained with;
+every symbol uccharan writes for the held-out sentences in the Piper profile is in its phoneme
+map. Gold sets `tools/eval/gold/improved/ka_{dev,test}.tsv` (30 words each) and
+`tools/eval/gold/norm/ka.tsv` (18 dev, 18 held-out). The held-out sentences and the test words
+were scored once.
+
+| set | PER | without stress | without digits | identical sentences |
+|---|---|---|---|---|
+| dev (Tatoeba, 1,000 sentences) | 0.06 % | 0.06 % | — | 99.8 % |
+| held-out (Tatoeba, 2,000 sentences) | **0.13 %** | 0.14 % | 0.14 % | 99.7 % |
+| held-out (FLORES-200 devtest, 1,012 sentences) | **0.41 %** | 0.36 % | 0.24 % | 89.8 % |
+
+What is left on the news sentences: English words (the reference reads them with its `en` voice,
+uccharan with its British RP one), and the reference's readings of hundreds inside larger
+numbers (secondary stress, *400,000* ˌotxasi ˈatʰasi with x for თხ), of decimals with several
+digits, and of words glued to punctuation. These were found on the held-out set and left as they
+are.
+
+| gold set | reference | compatible | improved |
+|---|---|---|---|
+| words, dev (30) | 50.0 % | 50.0 % | 100 % |
+| words, test (30) | 36.7 % | 36.7 % | **100 %** |
+| normalise-only rows, dev (18) | | | 18 / 18 |
+| normalise-only rows, held-out (18) | | | **18 / 18** |
+
+The reference and compatible mode fail the words with ejectives, ჩ and the uvulars, which the
+voice writes without the marks; that is the voice's symbol set, kept in compatible mode.
+
+Speed (`tools/bench/compare.py --langs ka,es --rounds 3 --threads 1`, a shared 4-vCPU Linux
+machine, Intel Xeon 2.1 GHz, load about 3;
+[`compare_ka.json`](../tools/bench/results/compare_ka.json)): 9.5 µs per sentence at the median
+against espeak-ng's 14.2 µs, throughput **1.5×** (2.1× with the batch call; Spanish 2.1× in the
+same run). The first measurement was 0.5×: the Georgian letters were classified with
+`char::is_alphabetic`, which takes the slow Unicode table path for every letter, and the
+spelling check of every word did the same; explicit letter ranges and a cheaper test first made
+Georgian three times faster without changing any reading.
+
 ### Mandarin (compatible and improved mode)
 
 Sentences: Tatoeba (`cmn`, simplified and traditional; 1,000 dev, 2,000 held-out, split by a hash

@@ -1,0 +1,40 @@
+# Georgian, written by hand (Aronson, Georgian: A Reading Grammar, numerals; Hewitt,
+# Georgian: A Structural Reference Grammar; Unicode CLDR ka) when the normaliser was
+# first drafted; heldout rows were not used to adjust it.
+# split	class	input	expected	options
+dev	cardinal	7	შვიდი	
+heldout	cardinal	18	თვრამეტი	
+dev	cardinal	21	ოცდაერთი	
+heldout	cardinal	35	ოცდათხუთმეტი	
+dev	cardinal	40	ორმოცი	
+heldout	cardinal	57	ორმოცდაჩვიდმეტი	
+dev	cardinal	99	ოთხმოცდაცხრამეტი	
+heldout	cardinal	100	ასი	
+dev	cardinal	101	ას ერთი	
+heldout	cardinal	300	სამასი	
+dev	cardinal	1000	ათასი	
+heldout	cardinal	1999	ათას ცხრაას ოთხმოცდაცხრამეტი	
+dev	cardinal	2024	ორი ათას ოცდაოთხი	
+heldout	cardinal	1 500 000	ერთი მილიონ ხუთასი ათასი	mode=improved
+dev	ordinal	მე-5	მეხუთე	
+heldout	ordinal	მე-20	მეოცე	
+dev	ordinal	3-ე	მესამე	
+heldout	ordinal	1-ლი	პირველი	
+dev	ordinal	XXI საუკუნე	ოცდამეერთე საუკუნე	mode=improved
+heldout	ordinal	XIX საუკუნე	მეცხრამეტე საუკუნე	mode=improved
+dev	decimal	3,5	სამი მთელი ხუთი მეათედი	mode=improved
+heldout	decimal	0,25	ნული მთელი ოცდახუთი მეასედი	mode=improved
+dev	percent	50%	ორმოცდაათი პროცენტი	
+heldout	percent	12%	თორმეტი პროცენტი	
+dev	money	15 ₾	თხუთმეტი ლარი	
+heldout	money	5,50 ₾	ხუთი ლარი და ორმოცდაათი თეთრი	mode=improved
+dev	money	$20	ოცი დოლარი	mode=improved
+heldout	money	100 €	ასი ევრო	
+dev	time	10:30	ათი საათი და ოცდაათი წუთი	
+heldout	time	18:05	თვრამეტი საათი და ხუთი წუთი	
+dev	date	12.05.2024	ორი ათას ოცდაოთხი წლის თორმეტი მაისი	
+heldout	date	01.01.2000	ორი ათასი წლის ერთი იანვარი	
+dev	abbreviation	და ა.შ.	და ასე შემდეგ	
+heldout	abbreviation	მაგ. თბილისი	მაგალითად თბილისი	
+dev	abbreviation	ქ. თბილისი	ქალაქი თბილისი	
+heldout	abbreviation	100 კმ	ასი კილომეტრი	

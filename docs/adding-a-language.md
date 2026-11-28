@@ -111,7 +111,7 @@ words with the reference, then iterate on the dev set with
 ### Latin-script languages and Greek
 
 A Latin-script language (Spanish, German, Czech, …) is registered with the script `Latin` and read
-by `latin.rs`; so is Greek, registered with the script `Greek` (Greek words inside text of another
+by `latin.rs`; so is Greek, registered with the script `Greek` (and Georgian, with the script `Georgian`) (Greek words inside text of another
 language are then read by the Greek rules, as Latin-script words inside Greek text are read by
 English). Its file has the same sections, with letter rules instead of a letter table, and
 these `[meta]` options:
@@ -179,6 +179,8 @@ native-codas = c ch m …     ; that is not one is read by English (Vietnamese v
 number-rules = yes          ; improved and normalise-only mode spell numbers with the rule
                             ; file lang/numbers/<tag>.txt; [numbers] is the voice's
 number-join = keep          ; number words joined with + keep every part's stress
+roman-latin = yes           ; Roman numerals of two letters or more in Latin capitals are
+                            ; numbers of this language of another script (Georgian XXI)
 compat-stress = penult      ; a reader language's compatible mode stresses every word on
                             ; its second vowel from the end, as the reference voice does
                             ; (Ukrainian); the lists and the pack serve improved mode
@@ -216,7 +218,8 @@ compat-stress = penult      ; a reader language's compatible mode stresses every
 [spelling.improved]         ; `LETTERS FROM TO`: improved mode replaces FROM by TO in the reading
                             ; of a word written with LETTERS (French `gn nj ɲ`)
 [numbers]                   ; as above, plus:
-decimal comma               ; the comma is the decimal sign
+decimal comma               ; the comma is the decimal sign (`comma-natural`: in
+                            ; improved and normalise-only mode only, Georgian)
 swap-tens und               ; units before tens (German)
 year-hundreds yes           ; 1100–1999 counted in hundreds (Dutch)
 many1000 tysięcy            ; the scale word after counts not ending in 2, 3, 4 (Slavic)
@@ -274,7 +277,9 @@ unit-first yes              ; improved and normalise-only mode say a unit of
                             ; [abbreviations] before the number written before it
                             ; (Swahili "5 km" kilomita tano)
 ordinal-prefix ke- ke       ; "ke-3": the word glued to the number (Indonesian ketiga);
-ordinal-prefix1 pertama     ; … or the words given for one value
+ordinal-prefix1 pertama     ; … or the words given for one value; `ordinal-prefix მე-
+                            ; %spellout-ordinal`: the ordinal of that rule set (Georgian)
+roman-ordinal SET           ; improved mode reads a Roman numeral as an ordinal of SET
 and-below-ten na            ; a word between a hundred or more and a one-digit rest
                             ; (Swahili "mia moja na moja")
 currency € ¤euro#           ; the word said for a currency sign: where the sign stands in
@@ -345,7 +350,8 @@ currency-rules ₴ spellout-cardinal-feminine ; the amount before this currency'
                             ; where it is not the word without its marks (`#`, `num`, and
                             ; the variant suffixes `v2`, `2`, `x`, `-h`): `tusen# ett`;
                             ; `*FROM TO` replaces inside a word (`_` is a space, `FROM$`
-                            ; only at its end: Spanish `*+ì+ _y_`, Italian `*otre$ otré`);
+                            ; only at its end: Spanish `*+ì+ _y_`, Italian `*otre$ otré`;
+                            ; `*FROM` alone deletes it: Georgian `*+`);
                             ; a number table of lookup keys (si, sd) gives every key its word
 ```
 

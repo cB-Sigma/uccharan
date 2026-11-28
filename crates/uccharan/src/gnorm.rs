@@ -588,6 +588,20 @@ fn prefix_ordinal(text: &str, nums: &Numbers) -> Option<Vec<Item>> {
         return None;
     }
     let n: u64 = rest.parse().ok()?;
+    // `ordinal-prefix მე- %spellout-ordinal`: the ordinal of a rule set
+    // (Georgian მე-5 მეხუთე).
+    if let Some(set) = word.strip_prefix('%') {
+        let w = nums.ordinal_words.as_ref()?.words(set, n)?;
+        return Some(
+            w.split_whitespace()
+                .map(|x| {
+                    let mut it = Item::word(x);
+                    it.generated = false;
+                    it
+                })
+                .collect(),
+        );
+    }
     if let Some(w) = nums.ordinal_prefix_words.get(&n) {
         return Some(
             w.split_whitespace()
@@ -820,6 +834,7 @@ pub fn expand(
             Script::Latin
             | Script::Greek
             | Script::Cyrillic
+            | Script::Georgian
             | Script::Devanagari
             | Script::Han
             | Script::Brahmic(_) => {

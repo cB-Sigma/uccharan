@@ -1,0 +1,134 @@
+{
+ "machine": {
+  "cpu": "x86_64",
+  "logical_cpus": 4,
+  "python": "3.13.18",
+  "system": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39"
+ },
+ "reference": "espeak-ng 1.52.0 shared library via ctypes",
+ "languages": {
+  "ka": {
+   "uccharan": {
+    "sentences": 2000,
+    "words": 7972,
+    "latency_us_p50": 9.462997695663944,
+    "latency_us_p99": 29.685998015338555,
+    "latency_us_mean": 10.580992005998269,
+    "words_per_second_1_thread": 376713.260698087,
+    "sentences_per_second_1_thread": 94509.097014071,
+    "method": "best of N fresh processes, engines alternating; warm-up on 1 000 development sentences; each held-out sentence timed once",
+    "disk": {
+     "library_bytes": 9794624,
+     "data_bytes": 0,
+     "note": "language data for en-US, en-GB and Hindi is inside the library"
+    },
+    "words_per_second_by_workers": {
+     "1": 531126.6393535574
+    },
+    "parallel_method": "native threads sharing one handle (batch call)",
+    "cold_start_ms": 3.117497995845042,
+    "init_plus_first_call_ms": 1.752255000610603,
+    "rss_after_init_mb": 4.54296875,
+    "rss_after_run_mb": 5.6953125,
+    "rss_method": "/proc/self/status VmRSS",
+    "scaling_vs_1_worker": {
+     "1": 1.0
+    }
+   },
+   "reference": {
+    "sentences": 2000,
+    "words": 7972,
+    "latency_us_p50": 14.152999938232824,
+    "latency_us_p99": 45.06999903242104,
+    "latency_us_mean": 15.71063405390305,
+    "words_per_second_1_thread": 253713.50298938085,
+    "sentences_per_second_1_thread": 63651.15478910709,
+    "method": "best of N fresh processes, engines alternating; warm-up on 1 000 development sentences; each held-out sentence timed once",
+    "disk": {
+     "library_bytes": 661568,
+     "data_bytes": 18373365,
+     "note": "all languages; the data directory is required at run time"
+    },
+    "words_per_second_by_workers": {
+     "1": 253082.1550127178
+    },
+    "parallel_method": "separate processes (library is not thread-safe)",
+    "cold_start_ms": 3.201491999789141,
+    "init_plus_first_call_ms": 4.238666999299312,
+    "rss_after_init_mb": 3.55078125,
+    "rss_after_run_mb": 4.40234375,
+    "rss_method": "/proc/self/status VmRSS"
+   },
+   "speedup": {
+    "latency_p50": 1.4956148562434812,
+    "latency_p99": 1.518224147597587,
+    "throughput_1_thread": 1.4847978379528908,
+    "throughput_max_workers": 2.098633304773572,
+    "init_plus_first_call": 2.418978400873318
+   }
+  },
+  "es": {
+   "uccharan": {
+    "sentences": 1012,
+    "words": 26081,
+    "latency_us_p50": 45.87199873640202,
+    "latency_us_p99": 117.75299935834482,
+    "latency_us_mean": 49.50814334431911,
+    "words_per_second_1_thread": 520555.556915103,
+    "sentences_per_second_1_thread": 20198.697273804082,
+    "method": "best of N fresh processes, engines alternating; warm-up on 1 000 development sentences; each held-out sentence timed once",
+    "disk": {
+     "library_bytes": 9794624,
+     "data_bytes": 0,
+     "note": "language data for en-US, en-GB and Hindi is inside the library"
+    },
+    "words_per_second_by_workers": {
+     "1": 542659.5172804531
+    },
+    "parallel_method": "native threads sharing one handle (batch call)",
+    "cold_start_ms": 0.17607299741939642,
+    "init_plus_first_call_ms": 1.8845790000341367,
+    "rss_after_init_mb": 4.37109375,
+    "rss_after_run_mb": 5.5703125,
+    "rss_method": "/proc/self/status VmRSS",
+    "scaling_vs_1_worker": {
+     "1": 1.0
+    }
+   },
+   "reference": {
+    "sentences": 1012,
+    "words": 26081,
+    "latency_us_p50": 98.75500109046698,
+    "latency_us_p99": 227.17399770044722,
+    "latency_us_mean": 104.73262747779481,
+    "words_per_second_1_thread": 246071.73285993282,
+    "sentences_per_second_1_thread": 9548.122911477782,
+    "method": "best of N fresh processes, engines alternating; warm-up on 1 000 development sentences; each held-out sentence timed once",
+    "disk": {
+     "library_bytes": 661568,
+     "data_bytes": 18373365,
+     "note": "all languages; the data directory is required at run time"
+    },
+    "words_per_second_by_workers": {
+     "1": 236708.67214852796
+    },
+    "parallel_method": "separate processes (library is not thread-safe)",
+    "cold_start_ms": 5.757425999036059,
+    "init_plus_first_call_ms": 3.7958479988446925,
+    "rss_after_init_mb": 3.328125,
+    "rss_after_run_mb": 4.41015625,
+    "rss_method": "/proc/self/status VmRSS"
+   },
+   "speedup": {
+    "latency_p50": 2.1528384158264138,
+    "latency_p99": 1.929241708817229,
+    "throughput_1_thread": 2.115462637114072,
+    "throughput_max_workers": 2.292520643011971,
+    "init_plus_first_call": 2.014162313586183
+   }
+  }
+ },
+ "machine_scaling_control": {
+  "1": 1.0
+ }
+}
