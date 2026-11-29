@@ -180,6 +180,23 @@ def test_packs_command_copies_packs_for_offline_use(tmp_path, capsys):
     assert packs.installed("de") and not packs.installed("no-such")
 
 
+def test_packs_all_leaves_out_the_share_alike_packs(monkeypatch, tmp_path):
+    from uccharan import packs
+
+    asked: list[str] = []
+    monkeypatch.setattr(packs, "download", lambda names, directory=None: asked.extend(names) or [])
+    assert packs.main(["--all", "--dir", str(tmp_path)]) == 0
+    assert asked and "de" in asked and "ja" in asked
+    for name in ("stress-ru", "stress-uk", "wikipron-en-us", "xlit-hi"):
+        assert name in packs.SHARE_ALIKE and name not in asked
+    assert not packs.SHARE_ALIKE & set(asked)
+    # named, a share-alike pack is still fetched
+    asked.clear()
+    assert packs.main(["--dir", str(tmp_path), "stress-ru"]) == 0
+    assert asked == ["stress-ru"]
+    assert packs.SHARE_ALIKE <= set(packs.PACKS)
+
+
 def _cli_stdin(data: bytes, *args: str) -> subprocess.CompletedProcess:
     return subprocess.run([sys.executable, "-m", "uccharan", *args], input=data, capture_output=True)
 

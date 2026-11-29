@@ -110,6 +110,29 @@ PACKS: dict[str, tuple[str, int]] = {
     # @@END@@
 }
 
+# The CC BY-SA 4.0 (share-alike) packs, named one by one; written by tools/packs.py. They are never
+# part of ``--all`` and are fetched only when asked for by name.
+SHARE_ALIKE: frozenset[str] = frozenset(
+    {
+        # @@SHARE_ALIKE@@
+        "stress-ru",
+        "stress-uk",
+        "wikipron-en-gb",
+        "wikipron-en-us",
+        "wikipron-hi",
+        "xlit-bn",
+        "xlit-gu",
+        "xlit-hi",
+        "xlit-kn",
+        "xlit-ml",
+        "xlit-mr",
+        "xlit-pa",
+        "xlit-ta",
+        "xlit-te",
+        # @@END_SHARE_ALIKE@@
+    }
+)
+
 
 class PackError(RuntimeError):
     """A pack could not be found, downloaded or verified."""
@@ -210,7 +233,7 @@ def download(names: "list[str] | tuple[str, ...]", directory: "str | os.PathLike
 
 
 def _optional(name: str) -> bool:
-    return name.startswith(("wikipron-", "xlit-"))
+    return name in SHARE_ALIKE
 
 
 def main(argv: "list[str] | None" = None) -> int:
@@ -221,7 +244,11 @@ def main(argv: "list[str] | None" = None) -> int:
         description="List uccharan's language packs, or download some for offline use.",
     )
     ap.add_argument("names", nargs="*", help="packs to download (language tags such as de, fr, ur; kokoro-en-us; xlit-hi)")
-    ap.add_argument("--all", action="store_true", help="every Apache-2.0 pack (not the CC BY-SA wikipron-* and xlit-* packs)")
+    ap.add_argument(
+        "--all",
+        action="store_true",
+        help="every pack except the CC BY-SA 4.0 ones (wikipron-*, xlit-*, stress-ru, stress-uk), which are fetched only when named",
+    )
     ap.add_argument("--dir", help="directory to write to (default: the cache); name it in UCCHARAN_DATA_DIR later")
     args = ap.parse_args(argv)
     names = list(args.names) + ([n for n in PACKS if not _optional(n)] if args.all else [])

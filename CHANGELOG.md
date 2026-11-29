@@ -5,6 +5,17 @@ All notable changes are listed here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- `python -m uccharan.packs --all` downloaded the CC BY-SA 4.0 stress packs `stress-ru` and
+  `stress-uk`: share-alike packs were recognised by the name prefixes `wikipron-` and `xlit-`.
+  Which packs are share-alike is now one explicit list in `tools/packs.py` (the WikiPron,
+  transliteration and stress packs), written with the pack sums into `uccharan.packs.SHARE_ALIKE`
+  (Python), `uccharan::packs::SHARE_ALIKE` and `share_alike()` (Rust) and `SHARE_ALIKE` in
+  `packs.js` (npm). `--all` leaves all of them out; they are still fetched when named. The CLI's
+  `--packs` listing marks them `(CC BY-SA 4.0)`, as the Python listing does. A test checks the list
+  against every pack that DATA_LICENSES.md gives as CC BY-SA.
+
 ## [1.1.0] - 2026-11-28
 
 Adds 29 languages and one variety (30 new tags; 73 languages in all): Greek `el`, Persian `fa`,

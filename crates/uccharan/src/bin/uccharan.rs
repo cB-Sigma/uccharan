@@ -98,7 +98,12 @@ fn main() {
                     } else {
                         "not installed"
                     };
-                    println!("{:16} {:>9} bytes  {state}", k.name, k.size);
+                    let note = if uccharan::packs::share_alike(k.name) {
+                        "  (CC BY-SA 4.0)"
+                    } else {
+                        ""
+                    };
+                    println!("{:16} {:>9} bytes  {state}{note}", k.name, k.size);
                 }
                 return;
             }

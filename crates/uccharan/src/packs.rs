@@ -38,6 +38,17 @@ pub fn pack(name: &str) -> Option<&'static Pack> {
     PACKS.iter().find(|p| p.name == name)
 }
 
+/// The packs under CC BY-SA 4.0 (share-alike, not Apache-2.0), named one by
+/// one: the WikiPron, transliteration and Russian and Ukrainian stress packs.
+/// They are never fetched as part of "every pack", only when asked for by
+/// name.
+pub static SHARE_ALIKE: &[&str] = include!("share_alike_list.rs");
+
+/// True when the pack is under CC BY-SA 4.0 (see [`SHARE_ALIKE`]).
+pub fn share_alike(name: &str) -> bool {
+    SHARE_ALIKE.contains(&name)
+}
+
 /// Model packs that are not published, with the script of the uccharan
 /// repository that builds each one.
 const WITHDRAWN: &[(&str, &str)] = &[
@@ -390,5 +401,54 @@ mod tests {
         assert!(pack("en-us").is_some() && pack("de").is_some());
         assert!(PACKS.iter().all(|p| p.sha256.len() == 64 && p.size > 0));
         assert!(url("de").ends_with("/de.ucd"));
+    }
+
+    /// Every pack that DATA_LICENSES.md lists under CC BY-SA is in
+    /// SHARE_ALIKE, and every name there is such a pack.
+    #[test]
+    fn share_alike_packs_match_the_data_licences() {
+        let text = include_str!("../DATA_LICENSES.md");
+        let mut listed = std::collections::BTreeSet::new();
+        for row in text.lines().filter(|l| l.starts_with('|')) {
+            let cells: Vec<&str> = row.trim_matches('|').split('|').collect();
+            let (Some(files), Some(licence)) = (cells.first(), cells.last()) else {
+                continue;
+            };
+            if !licence.contains("CC BY-SA") {
+                continue;
+            }
+            for token in files.split('`').skip(1).step_by(2) {
+                let Some(stem) = token
+                    .rsplit('/')
+                    .next()
+                    .and_then(|f| f.strip_suffix(".ucd"))
+                else {
+                    continue;
+                };
+                if pack(stem).is_some() {
+                    listed.insert(stem);
+                }
+            }
+        }
+        for name in ["stress-ru", "stress-uk", "wikipron-en-us", "xlit-hi"] {
+            assert!(
+                listed.contains(name),
+                "{name} not found as CC BY-SA in DATA_LICENSES.md"
+            );
+        }
+        for name in &listed {
+            assert!(
+                share_alike(name),
+                "{name} is CC BY-SA in DATA_LICENSES.md but not in SHARE_ALIKE"
+            );
+        }
+        for name in SHARE_ALIKE {
+            assert!(pack(name).is_some(), "{name} in SHARE_ALIKE is not a pack");
+            assert!(
+                listed.contains(name),
+                "{name} in SHARE_ALIKE is not listed as CC BY-SA in DATA_LICENSES.md"
+            );
+        }
+        assert!(!share_alike("de") && !share_alike("ja"));
     }
 }

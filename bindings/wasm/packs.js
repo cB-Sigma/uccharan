@@ -173,3 +173,20 @@ export const PACKS = Object.freeze({
   "size": 7025004
  }
 });
+// The CC BY-SA 4.0 (share-alike) packs: fetched only when asked for by name.
+export const SHARE_ALIKE = Object.freeze([
+ "stress-ru",
+ "stress-uk",
+ "wikipron-en-gb",
+ "wikipron-en-us",
+ "wikipron-hi",
+ "xlit-bn",
+ "xlit-gu",
+ "xlit-hi",
+ "xlit-kn",
+ "xlit-ml",
+ "xlit-mr",
+ "xlit-pa",
+ "xlit-ta",
+ "xlit-te"
+]);

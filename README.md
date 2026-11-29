@@ -143,7 +143,7 @@ language is used, check against a SHA-256 sum and cache. For offline machines:
 
 ```sh
 python -m uccharan.packs                 # list the packs and which are installed
-python -m uccharan.packs --dir DIR --all # download into DIR, then set UCCHARAN_DATA_DIR=DIR
+python -m uccharan.packs --dir DIR --all # download into DIR (not the CC BY-SA packs), then set UCCHARAN_DATA_DIR=DIR
 ```
 
 In Rust, the `download` feature fetches packs on first use and `bundle` compiles every word table
