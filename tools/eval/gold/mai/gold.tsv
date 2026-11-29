@@ -9,7 +9,7 @@
 # read as expected were rewritten to the corrected description, both halves, so the held-out half is no longer unseen
 # for them. A final short i/u of a native word is said before its consonant (अछि əicʰ, राति ɾaːit, सासु saːus; Grierson
 # 1909 section 10; the standard of the Maithili linguists of Nepal, section 9; Wikipedia "Maithili language"), learned words
-# keep it (आदि, विद्यापति); नहि एहि ओहि जाहि = nəi əi oːi ɟəi; -हुँ after a consonant = əũ; ए ओ after a vowel are
+# keep it (आदि, विद्यापति); नहि = nəi, एहि ओहि जाहि as written (a native speaker's reading); -हुँ after a consonant = əũ; ए ओ after a vowel are
 # short glides (कएल kəel); e o three syllables or more from the end are short (एकटा ekʈaː; Grierson's rule of the short
 # antepenultimate); avagraha = long əː; श ष = s, व = b. The W items are Wiktionary's and were not touched.
 # Maithili sentence gold set: short sentences written for this set on the patterns of Yadav 1996 (A Reference Grammar
@@ -184,9 +184,9 @@ w-हुनक	word	हुनक	hʊnək	pron	FLORES-200 mai_Deva (CC BY-SA 4.0)
 w-जेकर	word	जेकर	ɟeːkəɾ	pron	FLORES-200 mai_Deva (CC BY-SA 4.0), word attested; pronunciation hand-written	dev
 w-जकरा	word	जकरा	ɟəkɾaː	pron	FLORES-200 mai_Deva (CC BY-SA 4.0), word attested; pronunciation hand-written	heldout
 w-अहां	word	अहां	əhãː	pron	FLORES-200 mai_Deva (CC BY-SA 4.0), word attested; pronunciation hand-written	heldout
-w-एहि	word	एहि	əi	finali	FLORES-200 mai_Deva (CC BY-SA 4.0), word attested; pronunciation hand-written	heldout
-w-ओहि	word	ओहि	oːi	finali	FLORES-200 mai_Deva (CC BY-SA 4.0), word attested; pronunciation hand-written	heldout
-w-जाहि	word	जाहि	ɟəi	finali	FLORES-200 mai_Deva (CC BY-SA 4.0), word attested; pronunciation hand-written	dev
+w-एहि	word	एहि	eːhɪ	finali	FLORES-200 mai_Deva (CC BY-SA 4.0), word attested; pronunciation hand-written	heldout
+w-ओहि	word	ओहि	oːhɪ	finali	FLORES-200 mai_Deva (CC BY-SA 4.0), word attested; pronunciation hand-written	heldout
+w-जाहि	word	जाहि	ɟaːhɪ	finali	FLORES-200 mai_Deva (CC BY-SA 4.0), word attested; pronunciation hand-written	dev
 w-जहि	word	जहि	ɟəi	finali	FLORES-200 mai_Deva (CC BY-SA 4.0), word attested; pronunciation hand-written	dev
 w-एहन	word	एहन	eːhən	pron	FLORES-200 mai_Deva (CC BY-SA 4.0), word attested; pronunciation hand-written	heldout
 w-कोनो	word	कोनो	koːnoː	pron	FLORES-200 mai_Deva (CC BY-SA 4.0), word attested; pronunciation hand-written	heldout

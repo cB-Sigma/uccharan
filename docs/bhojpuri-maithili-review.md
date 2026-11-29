@@ -44,7 +44,8 @@ These are the choices a native speaker should confirm or correct (expected readi
     auxiliaries; ं after a long vowel as a nasal vowel (जांच ɟãːc) but n before s (फ्रांसीसी).
 16. **Magahi** compounds and reduplication: लसलस ləsləs, नौकरी nəukɾiː or nəukəɾiː, निकलल
     nikləl or nikələl, एंहे ẽːheː or eːnheː.
-17. **Maithili function words**: नहि nəi (नै), एहि əi (ऐ), ओहि oːi, जाहि ɟəi, ताहि təi; तखनहि
+17. **Maithili function words**: नहि nəi (नै); एहि ओहि जाहि ताहि as written, eːhɪ oːhɪ
+    (a native speaker's reading; the standard's ऐ, जै were tried and rejected); तखनहि
     təkʰnəi, कतहु kətəu, कहलहुँ kəhələũ (the same standard, section 8 and its word list); छन्हि
     cʰəin. Is the h of a verb stem kept (रहि ɾəih, कहि kəih, चाहि caːih)?
 18. **Maithili sounds**: श ष as s (देश deːs, भाषा bʰaːsaː; Yadav 1996 as cited by Wikipedia:

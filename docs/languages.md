@@ -1541,7 +1541,7 @@ experimental romanised-Bhojpuri path (`--hinglish`). Bhojpuri has one sibilant (
 the second vowel of गइल and अउर may be written long (गईल, अऊर). Maithili says a word-final short
 i or u of a native word before the consonant it is written after (अछि əicʰ, छथि cʰəitʰ, राति ɾaːit,
 आँखि ãikʰ, मधु məudʰ, काल्हि kaːilh; learned words such as संस्कृति, शक्ति and स्थिति keep it in
-place), reads नहि एहि जाहि as nəi əi ɟəi, श ष as s, व as b and क्ष as cʰ, makes ए ओ after a vowel a
+place), reads नहि as nəi, श ष as s, व as b and क्ष as cʰ, makes ए ओ after a vowel a
 short glide (कएल kəel), shortens e and o three syllables or more from the end (एकरा ekɾaː) and
 holds the vowel of the avagraha (कऽ kəː); compatible mode keeps the reading of the letters as
 written (अछि ˈʌcʰɪ). Sources and the points a native speaker should check are in

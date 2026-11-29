@@ -396,17 +396,9 @@ fn magahi(hi: &Hindi<'_>, w: &str) -> String {
 }
 
 /// Maithili words read as their everyday shorter spelling (the standard of
-/// the Maithili linguists of Nepal, section 8, "ध्वनि-लोप": नहि is नै, and
-/// its word list pairs जाहि with जइ / जै and ताहि with तइ / तै; the same
-/// text writes ऐ for एहि).
+/// the Maithili linguists of Nepal, section 8, "ध्वनि-लोप": नहि is नै).
+/// एहि ओहि जाहि ताहि are not here: a native speaker says them as written.
 const WORDS_MAI: &[(&str, &str)] = &[
-    ("अहि", "ऐ"),
-    ("एहि", "ऐ"),
-    ("ओहि", "ओइ"),
-    ("जहि", "जै"),
-    ("जाहि", "जै"),
-    ("तहि", "तै"),
-    ("ताहि", "तै"),
     ("नहि", "नै"),
     ("नहिं", "नै"),
     ("नहिँ", "नै"),
@@ -416,6 +408,11 @@ const WORDS_MAI: &[(&str, &str)] = &[
 /// short i or u in place; the words with a Sanskrit-only letter or a
 /// conjunct are recognised by [`mai_learned`] and need no entry.
 const MAI_LEARNED: &[&str] = &[
+    // Pronoun forms said as written, by a native speaker's ear.
+    "एहि",
+    "ओहि",
+    "जाहि",
+    "ताहि",
     "अति",
     "गति",
     "पति",
@@ -535,8 +532,6 @@ const MAI_BEFORE_K: &[&str] = &[
     "आँखि",
     "आंखि",
     "आगि",
-    "एहि",
-    "ओहि",
     "चारि",
     "दालि",
     "पाँखि",
@@ -1314,8 +1309,10 @@ mod tests {
         }
         // Words read as their shorter spelling, and the endings that lose h.
         assert_eq!(w("नहि"), "nəi");
-        assert_eq!(w("एहि"), "əi");
-        assert_eq!(w("जाहि"), "ɟəi");
+        // The pronoun forms keep their h and their vowel.
+        assert_eq!(w("एहि"), "eːhɪ");
+        assert_eq!(w("ओहि"), "oːhɪ");
+        assert_eq!(w("जाहि"), "ɟaːhɪ");
         assert_eq!(w("तखनहि"), "tʌkʰnəi");
         assert_eq!(w("कतहु"), "kʌtəu");
         assert_eq!(w("कहलहुँ"), "kʌhələu\u{303}");

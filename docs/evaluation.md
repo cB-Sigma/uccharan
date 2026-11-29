@@ -1269,7 +1269,7 @@ speaker corrected the reading (əicʰ: the vowel is said before the consonant), 
 confirms (Grierson 1909, section 10; the standard of the Maithili linguists of Nepal, section 9;
 Wikipedia, "Maithili language"). The hand-written items that the first version read as expected
 were rewritten to the corrected description (61 of the 276 hand-written words and 116 of the 151
-sentences, in both halves: the moved vowel, नहि एहि जाहि, -हुँ, ए ओ after a vowel, the short antepenultimate, the
+sentences, in both halves: the moved vowel, नहि, -हुँ, ए ओ after a vowel, the short antepenultimate, the
 long avagraha vowel, श ष as s, व as b), so for them the held-out half is no longer unseen and the
 rows say only that the rules do what the description says. The 134 Wiktionary words were not
 touched: improved mode reads 119 of them as Wiktionary does (88.8 %), the first version 110

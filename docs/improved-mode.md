@@ -38,7 +38,7 @@ three languages as themselves (sources and open points in
 | --- | --- | --- |
 | ऐ औ, vowel letters after a vowel | Hindi `ɛː` `ɔː` (`ऐसन` → `ˈɛːsən`) | `əi` `əu`; इ उ as vowels of their own (`गइल` → `ɡˈʌil`) |
 | Maithili final short ि ु | where it is written (`अछि` → `ˈʌcʰɪ`, `राति` → `ɾˈaːtɪ`) | before the consonant in native words (`ʌicʰ`, `ɾˈaːit`, `मधु` → `mˈʌudʰ`), in place in learned words (`संस्कृति`, `शक्ति`) |
-| Maithili नहि एहि जाहि, -हुँ | as written | `nəi` `əi` `ɟəi`, `कहलहुँ` → `kˈʌhəlˌəũ` |
+| Maithili नहि, -हुँ | as written | `nəi`, `कहलहुँ` → `kˈʌhəlˌəũ` |
 | श ष | `ʃ` `ʂ` | `s` in all three languages |
 | Maithili व, क्ष | `ʋ`, `kʃ` | `b` (`विद्या` → `bˈɪdjaː`), `cʰ` (`शिक्षा` → `sˈɪcʰːaː`) |
 | Avagraha | not said | a said final vowel (`चलऽ` → `cˈʌlə`), held in Maithili (`कऽ` → `kəː`) |

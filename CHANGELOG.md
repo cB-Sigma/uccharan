@@ -17,8 +17,8 @@ All notable changes are listed here. The format follows
   (1909), the writing and pronunciation standard of the Maithili linguists of Nepal (section 9),
   Wikipedia's Maithili phonology. Compatible mode is unchanged and remains the reading of the
   letters (अछि `ˈʌcʰɪ`).
-- Maithili improved mode, from the same review: नहि एहि ओहि जाहि ताहि are `nəi` `əi` `oːi` `ɟəi`
-  `təi`; the endings -हि -हु -हुँ after a consonant lose their h (तखनहि, कतहु, कहलहुँ
+- Maithili improved mode, from the same review: नहि is `nəi` (एहि ओहि जाहि ताहि are said
+  as written, `ˈeːhɪ`); the endings -हि -हु -हुँ after a consonant lose their h (तखनहि, कतहु, कहलहुँ
   `kˈʌhəlˌəũ`); श ष are `s`, व is `b` except in स्व द्व, क्ष is `cʰ` (शिक्षा `sˈɪcʰːaː`); ए ओ after
   a vowel are short glides (कएल `kˈəel`, आओत `ˈaːot`); e and o three syllables or more from the
   end are short (एकरा `ˈekɾˌaː`, Grierson's rule of the short antepenultimate); the avagraha vowel
