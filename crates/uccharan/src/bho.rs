@@ -398,11 +398,7 @@ fn magahi(hi: &Hindi<'_>, w: &str) -> String {
 /// Maithili words read as their everyday shorter spelling (the standard of
 /// the Maithili linguists of Nepal, section 8, "ध्वनि-लोप": नहि is नै).
 /// एहि ओहि जाहि ताहि are not here: a native speaker says them as written.
-const WORDS_MAI: &[(&str, &str)] = &[
-    ("नहि", "नै"),
-    ("नहिं", "नै"),
-    ("नहिँ", "नै"),
-];
+const WORDS_MAI: &[(&str, &str)] = &[("नहि", "नै"), ("नहिं", "नै"), ("नहिँ", "नै")];
 
 /// Learned (tatsama) and borrowed Maithili words that keep their final
 /// short i or u in place; the words with a Sanskrit-only letter or a
