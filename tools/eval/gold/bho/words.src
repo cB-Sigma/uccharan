@@ -7,6 +7,7 @@
 # इ उ after a vowel are their own vowel, ड़ ढ़ = ɽ ɽʰ, avagraha = pronounced final ə, final inherent vowel silent
 # after a single consonant, Hindi-type medial schwa deletion, nasal vowels from chandrabindu and from anusvara
 # before a fricative or at the end). Notation: espeak-style Hindi symbols (c ɟ ʋ ɾ ʃ), aspiration ʰ.
+# Revised 2026-11-29: श is s in four items (कौशल, वैश्विक, शैली and one sentence), as Bhojpuri has one sibilant.
 # Category tags: hiatus, diph, flap, avagraha, verb, cop, noun, adj, pron, post, num, misc.
 अउर əuɾ hiatus F
 अउरी əuɾiː hiatus F
@@ -133,17 +134,17 @@
 जैसे ɟəiseː diph F
 नौ nəu diph F
 मैदान məidaːn diph F
-कौशल kəuʃəl diph F
+कौशल kəusəl diph F
 नौकरी nəukəɾiː diph F
 जैविक ɟəiʋɪk diph F
 तैयार təijaːɾ diph F
 सौर səuɾ diph F
 औपचारिक əupcaːɾɪk diph F
-वैश्विक ʋəiʃʋɪk diph F
+वैश्विक ʋəisʋɪk diph F
 बौद्ध bəuddʰ diph F
 भौतिक bʰəutɪk diph F
 पैटर्न pəiʈəɾn diph F
-शैली ʃəiliː diph F
+शैली səiliː diph F
 चौड़ा cəuɽaː diph F
 मौजूदा məuɟuːdaː diph F
 तैरे təiɾeː diph F

@@ -20,6 +20,7 @@
 //! * Maithili says a final short i u written ि ु before the consonant it
 //!   is written after (अछि əicʰ; see [`maithili`]) and keeps a word-final
 //!   inherent vowel after a conjunct;
+//! * श and ष are s in all three languages;
 //! * the copula, auxiliaries and pronouns are unstressed;
 //! * numbers keep the Hindi reading except for the words that differ.
 
@@ -30,6 +31,17 @@ use crate::{Lang, WordOut};
 /// Words without stress in improved mode (copula, auxiliaries, pronouns,
 /// postpositions, particles).
 const UNSTRESSED_BHO: &[&str] = &[
+    "इ",
+    "मे",
+    "बाटी",
+    "बाटीं",
+    "बाड़ें",
+    "बाड़ऽ",
+    "हई",
+    "हईं",
+    "हउए",
+    "हवन",
+    "हवें",
     "आ",
     "उ",
     "ऊ",
@@ -231,6 +243,9 @@ const UNSTRESSED_MAG: &[&str] = &[
     "हइ",
     "हई",
     "हय",
+    "हकई",
+    "हकइ",
+    "हकय",
     "हका",
     "हके",
     "हको",
@@ -314,7 +329,10 @@ fn magahi(hi: &Hindi<'_>, w: &str) -> String {
     let bare_before = before.is_some_and(is_consonant);
     let ai_ending = bare_before
         && n >= 2
-        && (matches!(last, Some('ई' | 'इ'))
+        && ((matches!(last, Some('ई' | 'इ'))
+            // Of the two-letter words only the copula (हई, छई): मई, नई and
+            // कई end in a long ī.
+            && (n > 2 || matches!(cs[0], 'ह' | 'छ' | 'थ')))
             || (last == Some('य') && (n == 2 || matches!(before, Some('ल' | 'त' | 'क')))));
     let mut ipa = if ai_ending {
         // Read with a final -ā, then turn it into the diphthong.
@@ -857,7 +875,11 @@ pub fn word(hi: &Hindi<'_>, w: &str, lang: Lang) -> String {
     match lang {
         Lang::Mag => magahi(hi, w),
         Lang::Mai => maithili(hi, w),
-        _ => base_word(hi, w, lang),
+        // Bhojpuri has one sibilant: श and ष are said s (Grierson,
+        // "Bihari", Encyclopaedia Britannica 1911: "the sibilants ś and s
+        // are both pronounced as a dental s"; Bhojpuri writers spell देस,
+        // सहर, सुरू, कोसिस).
+        _ => base_word(hi, w, lang).replace(['ʃ', 'ʂ'], "s"),
     }
 }
 
@@ -879,6 +901,27 @@ fn base_word(hi: &Hindi<'_>, w: &str, lang: Lang) -> String {
             .replace('ऒ', "ओ")
             .replace('ॊ', "ो");
         respelled.as_str()
+    } else {
+        stem
+    };
+    // Bhojpuri and Magahi writers also spell the second vowel of गइल, कइल,
+    // अउर, आउर with the long letter (गईल, कईल, अऊर, आऊर): the same word.
+    let respelled_iu;
+    let stem = if !maithili && stem.contains(['ई', 'ऊ']) {
+        let cs: Vec<char> = stem.chars().collect();
+        respelled_iu = (0..cs.len())
+            .map(|i| {
+                let medial = i > 0
+                    && (is_consonant(cs[i - 1]) || matches!(cs[i - 1], '़' | 'अ' | 'आ'))
+                    && cs.get(i + 1).is_some_and(|&c| is_consonant(c));
+                match cs[i] {
+                    'ई' if medial => 'इ',
+                    'ऊ' if medial => 'उ',
+                    c => c,
+                }
+            })
+            .collect::<String>();
+        respelled_iu.as_str()
     } else {
         stem
     };
@@ -1190,6 +1233,12 @@ mod tests {
         assert!(w("चलऽ").ends_with('ə'));
         assert!(w("ऐसन").starts_with("əi"));
         assert!(w("बाड़े").contains('ɽ'));
+        // The long letter for the second vowel of गइल, अउर; one sibilant.
+        assert_eq!(w("गईल"), w("गइल"));
+        assert_eq!(w("अऊर"), w("अउर"));
+        assert_eq!(w("कई"), "kʌiː");
+        assert_eq!(w("देश"), "deːs");
+        assert_eq!(w("एवं"), "eːʋəm");
     }
 
     #[test]

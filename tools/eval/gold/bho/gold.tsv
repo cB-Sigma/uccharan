@@ -7,6 +7,7 @@
 # इ उ after a vowel are their own vowel, ड़ ढ़ = ɽ ɽʰ, avagraha = pronounced final ə, final inherent vowel silent
 # after a single consonant, Hindi-type medial schwa deletion, nasal vowels from chandrabindu and from anusvara
 # before a fricative or at the end). Notation: espeak-style Hindi symbols (c ɟ ʋ ɾ ʃ), aspiration ʰ.
+# Revised 2026-11-29: श is s in four items (कौशल, वैश्विक, शैली and one sentence), as Bhojpuri has one sibilant.
 # Category tags: hiatus, diph, flap, avagraha, verb, cop, noun, adj, pron, post, num, misc.
 # Bhojpuri sentence gold set: short sentences written for this set on the patterns of Shukla 1981 (Bhojpuri
 # Grammar) and Grierson's LSI vol. V part II (1903, public domain), with vocabulary attested in FLORES-200 bho_Deva
@@ -138,17 +139,17 @@ w-पैर	word	पैर	pəiɾ	diph	FLORES-200 bho_Deva (CC BY-SA 4.0), word 
 w-जैसे	word	जैसे	ɟəiseː	diph	FLORES-200 bho_Deva (CC BY-SA 4.0), word attested; pronunciation hand-written	heldout
 w-नौ	word	नौ	nəu	diph	FLORES-200 bho_Deva (CC BY-SA 4.0), word attested; pronunciation hand-written	heldout
 w-मैदान	word	मैदान	məidaːn	diph	FLORES-200 bho_Deva (CC BY-SA 4.0), word attested; pronunciation hand-written	heldout
-w-कौशल	word	कौशल	kəuʃəl	diph	FLORES-200 bho_Deva (CC BY-SA 4.0), word attested; pronunciation hand-written	heldout
+w-कौशल	word	कौशल	kəusəl	diph	FLORES-200 bho_Deva (CC BY-SA 4.0), word attested; pronunciation hand-written	heldout
 w-नौकरी	word	नौकरी	nəukəɾiː	diph	FLORES-200 bho_Deva (CC BY-SA 4.0), word attested; pronunciation hand-written	heldout
 w-जैविक	word	जैविक	ɟəiʋɪk	diph	FLORES-200 bho_Deva (CC BY-SA 4.0), word attested; pronunciation hand-written	heldout
 w-तैयार	word	तैयार	təijaːɾ	diph	FLORES-200 bho_Deva (CC BY-SA 4.0), word attested; pronunciation hand-written	dev
 w-सौर	word	सौर	səuɾ	diph	FLORES-200 bho_Deva (CC BY-SA 4.0), word attested; pronunciation hand-written	heldout
 w-औपचारिक	word	औपचारिक	əupcaːɾɪk	diph	FLORES-200 bho_Deva (CC BY-SA 4.0), word attested; pronunciation hand-written	heldout
-w-वैश्विक	word	वैश्विक	ʋəiʃʋɪk	diph	FLORES-200 bho_Deva (CC BY-SA 4.0), word attested; pronunciation hand-written	heldout
+w-वैश्विक	word	वैश्विक	ʋəisʋɪk	diph	FLORES-200 bho_Deva (CC BY-SA 4.0), word attested; pronunciation hand-written	heldout
 w-बौद्ध	word	बौद्ध	bəuddʰ	diph	FLORES-200 bho_Deva (CC BY-SA 4.0), word attested; pronunciation hand-written	dev
 w-भौतिक	word	भौतिक	bʰəutɪk	diph	FLORES-200 bho_Deva (CC BY-SA 4.0), word attested; pronunciation hand-written	dev
 w-पैटर्न	word	पैटर्न	pəiʈəɾn	diph	FLORES-200 bho_Deva (CC BY-SA 4.0), word attested; pronunciation hand-written	heldout
-w-शैली	word	शैली	ʃəiliː	diph	FLORES-200 bho_Deva (CC BY-SA 4.0), word attested; pronunciation hand-written	dev
+w-शैली	word	शैली	səiliː	diph	FLORES-200 bho_Deva (CC BY-SA 4.0), word attested; pronunciation hand-written	dev
 w-चौड़ा	word	चौड़ा	cəuɽaː	diph	FLORES-200 bho_Deva (CC BY-SA 4.0), word attested; pronunciation hand-written	dev
 w-मौजूदा	word	मौजूदा	məuɟuːdaː	diph	FLORES-200 bho_Deva (CC BY-SA 4.0), word attested; pronunciation hand-written	heldout
 w-तैरे	word	तैरे	təiɾeː	diph	FLORES-200 bho_Deva (CC BY-SA 4.0), word attested; pronunciation hand-written	heldout
@@ -509,7 +510,7 @@ s-059	sentence	गाँव में मेला लागल बा।	ɡãː
 s-060	sentence	लइकन खेलत बाड़न।	ləikən kʰeːlət baːɽən	sentence	written for this set (see header)	dev
 s-061	sentence	बूढ़ आदमी बइठल बाड़न।	buːɽʰ aːdmiː bəiʈʰəl baːɽən	sentence	written for this set (see header)	heldout
 s-062	sentence	मेहरारू गीत गावत बाड़ी।	meːhəɾaːɾuː ɡiːt ɡaːʋət baːɽiː	sentence	written for this set (see header)	dev
-s-063	sentence	भइया शहर में नौकरी करेलन।	bʰəijaː ʃəhəɾ mẽː nəukəɾiː kəɾeːlən	sentence	written for this set (see header)	heldout
+s-063	sentence	भइया शहर में नौकरी करेलन।	bʰəijaː səhəɾ mẽː nəukəɾiː kəɾeːlən	sentence	written for this set (see header)	heldout
 s-064	sentence	बहिन के बियाह होई।	bəhɪn keː bɪjaːh hoːiː	sentence	written for this set (see header)	heldout
 s-065	sentence	बियाह में सभे नाचल।	bɪjaːh mẽː səbʰeː naːcəl	sentence	written for this set (see header)	dev
 s-066	sentence	ई गीत बहुत पुरान ह।	iː ɡiːt bəhʊt pʊɾaːn hə	sentence	written for this set (see header)	dev

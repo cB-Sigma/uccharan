@@ -4,7 +4,7 @@
  "systems": {
   "espeak-ng hi (fallback)": {
    "word_accuracy": 0.6294642857142857,
-   "sentence_per": 0.05537459283387622,
+   "sentence_per": 0.05591748099891422,
    "sentence_exact": 0.2804878048780488,
    "by_category": {
     "hiatus": 0.78,
@@ -23,7 +23,7 @@
   },
   "uccharan compatible": {
    "word_accuracy": 0.6383928571428571,
-   "sentence_per": 0.05537459283387622,
+   "sentence_per": 0.05591748099891422,
    "sentence_exact": 0.2804878048780488,
    "by_category": {
     "hiatus": 0.78,
