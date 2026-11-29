@@ -5,6 +5,8 @@ All notable changes are listed here. The format follows
 
 ## [Unreleased]
 
+## [1.2.2] - 2026-11-29
+
 ### Fixed
 
 - Maithili improved mode read a word-final short i or u where it is written (अछि `ʌcʰɪ`, छथि
