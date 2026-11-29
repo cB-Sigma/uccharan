@@ -113,8 +113,7 @@ pip install uccharan torch huggingface-hub loguru numpy transformers attrs addic
 pip install "en_core_web_sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl"
 ```
 
-`uccharan.compat.misaki` is new after uccharan 1.1.0: until the next release, install uccharan
-from this repository.
+`uccharan.compat.misaki` needs uccharan 1.2 or later (`pip install "uccharan>=1.2"`).
 
 `attrs` is imported by kokoro but not declared by it (it normally arrives with phonemizer-fork);
 `spacy-curated-transformers` is needed only for `KPipeline(..., trf=True)`.

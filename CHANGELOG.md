@@ -5,6 +5,8 @@ All notable changes are listed here. The format follows
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-11-29
+
 ### Added
 
 - `uccharan.compat.misaki` (Python): `UccharanFallback` and `UccharanG2P`, stand-ins for misaki's
