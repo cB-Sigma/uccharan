@@ -123,8 +123,8 @@ Number spans carry `value` (the digits read).
 
 | Option (Python / JSON) | Values | Default |
 | --- | --- | --- |
-| `digits` | `context`, `request`, or a language tag | `context`: the request language, except that a number next to a Latin-script word in Indic text is read in English ("कुल 12 students" → "कुल twelve students"); a Latin-script request language always reads its own numbers |
-| `en_scale` (`enScale` in JS) | `auto`, `indian`, `international` | `auto`: lakh and crore for numbers written with Indian grouping (`5,00,000`) and for English inside Indic text, else thousand/million |
+| `digits` | `context`, `request`, or a language tag | `context`: the request language, except that a number next to a Latin-script word in the text of an Indian language (Hindi, Bengali, Tamil, Urdu and the other languages of India, as code-mixed Indian text is read) is read in English ("कुल 12 students" → "कुल twelve students"); every other request language reads its own numbers next to Latin-script words, whatever its script ("Я купил 25 apples" → "Я купил двадцать пять apples", "나는 25 apples" → "나는 이십오 apples"), and so do digits written on a Latin-script word in Arabic and Hebrew text ("iPhone15" → "iPhone خمسة عشر") |
+| `en_scale` (`enScale` in JS) | `auto`, `indian`, `international` | `auto`: lakh and crore for numbers written with Indian grouping (`5,00,000`) and for English inside the text of an Indian language, else thousand/million |
 | `latin` | `keep`, `transliterate`, `spell` | `keep`: Latin-script words stay in Latin, as Indian TTS models are trained; `transliterate` respells them in the request script ("office" → "ऑफ़िस", "UPI" → "यू पी आई") for voices without Latin letters; `spell` reads them letter by letter |
 | `urls` | `read`, `keep`, `drop` | `read`: "w w w dot example dot com", "ram ऐट द रेट gmail डॉट com" |
 | `improved` (`mode` in JSON) | bool | keeps known brand names whole ("iPhone") |

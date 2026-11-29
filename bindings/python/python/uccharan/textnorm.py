@@ -145,7 +145,7 @@ def normalize(
     """The spoken form of ``text`` for a voice that reads text.
 
     ``digits``: ``context`` (request language; English next to Latin words
-    in Indic text), ``request``, or a language tag. ``en_scale``: ``auto``,
+    in the text of an Indian language only), ``request``, or a language tag. ``en_scale``: ``auto``,
     ``indian`` (lakh, crore) or ``international``. ``latin``: ``keep``,
     ``transliterate`` or ``spell`` (Latin words in other scripts). ``urls``:
     ``read``, ``keep`` or ``drop``. ``respell``: ``native``,

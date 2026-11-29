@@ -1206,6 +1206,30 @@ impl Phonemizer {
                             continue;
                         }
                     }
+                    // "iPhone15" in Hebrew text: the digits in Hebrew.
+                    if opt.normalize != Normalize::Off {
+                        let natural = opt.normalize == Normalize::Natural;
+                        if let Some(runs) = norm::latin_digit_runs(&chunk.text) {
+                            for (digits, r) in runs {
+                                match digits.then(|| he::norm::read(&[r], 0, natural)).flatten() {
+                                    Some(n) => {
+                                        items.extend(n.words.iter().map(|w| norm::Item::word(w)))
+                                    }
+                                    None => items.extend(norm::expand_with(
+                                        &text::Chunk {
+                                            text: r.to_string(),
+                                            dot: false,
+                                            tight: false,
+                                        },
+                                        opt.embedded_english,
+                                        opt.normalize,
+                                        !compat,
+                                    )),
+                                }
+                            }
+                            continue;
+                        }
+                    }
                     if he::has_hebrew(&chunk.text) {
                         items.push(norm::Item {
                             text: chunk.text.clone(),
@@ -1223,6 +1247,29 @@ impl Phonemizer {
                         if let Some(r) = ar::norm::read(&ar_texts, ci, ar_style) {
                             items.extend(r.words.iter().map(|w| norm::Item::word(w)));
                             skip = r.used.saturating_sub(1);
+                            continue;
+                        }
+                    }
+                    // "iPhone15" in Arabic text: the digits in Arabic.
+                    if opt.normalize != Normalize::Off {
+                        if let Some(runs) = norm::latin_digit_runs(&chunk.text) {
+                            for (digits, r) in runs {
+                                match digits.then(|| ar::norm::read(&[r], 0, ar_style)).flatten() {
+                                    Some(n) => {
+                                        items.extend(n.words.iter().map(|w| norm::Item::word(w)))
+                                    }
+                                    None => items.extend(norm::expand_with(
+                                        &text::Chunk {
+                                            text: r.to_string(),
+                                            dot: false,
+                                            tight: false,
+                                        },
+                                        opt.embedded_english,
+                                        opt.normalize,
+                                        !compat,
+                                    )),
+                                }
+                            }
                             continue;
                         }
                     }

@@ -38,7 +38,7 @@ impl Item {
             number_tail: false,
         }
     }
-    fn raw(t: &str) -> Item {
+    pub(crate) fn raw(t: &str) -> Item {
         Item {
             text: t.to_string(),
             spell: false,
@@ -664,6 +664,32 @@ pub fn join_signs_after(chunks: &[Chunk], signs: &[&str]) -> Vec<Chunk> {
         out.push(c.clone());
     }
     out
+}
+
+/// A word of Latin letters with digits written on it ("iPhone15",
+/// "COVID-19") split into its runs of letters and of digits (`true` for
+/// digits), the hyphens left out. `None` for anything else (no letters, no
+/// digits, or other signs, as in addresses and units with a dot).
+pub fn latin_digit_runs(s: &str) -> Option<Vec<(bool, &str)>> {
+    if !s.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'-')
+        || !s.bytes().any(|b| b.is_ascii_digit())
+        || !s.bytes().any(|b| b.is_ascii_alphabetic())
+    {
+        return None;
+    }
+    let mut out = Vec::new();
+    let b = s.as_bytes();
+    let mut start = 0;
+    for i in 1..=b.len() {
+        let kind = |k: usize| (b[k] == b'-', b[k].is_ascii_digit());
+        if i == b.len() || kind(i) != kind(start) {
+            if b[start] != b'-' {
+                out.push((b[start].is_ascii_digit(), &s[start..i]));
+            }
+            start = i;
+        }
+    }
+    Some(out)
 }
 
 fn split_number(s: &str) -> Option<(&str, Option<&str>)> {

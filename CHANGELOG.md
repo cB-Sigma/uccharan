@@ -14,6 +14,17 @@ All notable changes are listed here. The format follows
   also reads £, ¥ and ₩ after the amount, Tagalog reads "10 %" as "10%" (sampung porsiyento),
   and the phonemiser's improved mode says the rupee sign after the amount in the other Indian
   languages ("100 ₹"), as normalise-only mode does. The held-out sentences are read as before.
+- Normalise-only mode (`digits: context`, the default) read a number next to a Latin-script
+  word in English in every language not written in Latin script ("Я купил 25 apples" →
+  "Я купил twenty five apples"); the documented rule is for the text of Indian languages only.
+  Russian, Ukrainian, Kazakh, Greek, Georgian, Arabic, Hebrew, Persian, Korean and the other
+  languages now read their own numbers there ("двадцать пять apples", "이십오 apples"), and
+  English numbers inside them no longer take lakh and crore (`en_scale: auto`). Digits written
+  on a Latin-script word in Arabic and Hebrew text ("iPhone15", "COVID-19") are read in Arabic
+  and Hebrew, by the phonemiser (it read them in English) and by normalise-only mode (it left the
+  digits as they were). The phonemiser's held-out sentences are read as before; normalise-only
+  output changed on 9 Greek, 1 Persian, 3 Georgian, 6 Kazakh and 17 Korean held-out and FLORES
+  sentences, all numbers that were read in English.
 
 ## [1.2.0] - 2026-11-29
 

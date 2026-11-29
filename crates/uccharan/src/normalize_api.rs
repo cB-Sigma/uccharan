@@ -29,7 +29,10 @@ use std::sync::Arc;
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Default)]
 pub enum DigitLang {
     /// The request language, except that numbers next to Latin-script
-    /// words inside an Indic-language text are read in English.
+    /// words inside the text of an Indian language (Hindi, Bengali, Tamil,
+    /// Urdu, ...) are read in English. Other languages written in another
+    /// script than Latin (Russian, Greek, Arabic, Korean, ...) read their
+    /// own numbers there too.
     #[default]
     Context,
     /// Always the request language.
@@ -42,7 +45,8 @@ pub enum DigitLang {
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Default)]
 pub enum EnScale {
     /// Lakh and crore for numbers written with Indian grouping
-    /// (`5,00,000`) and inside Indic-language texts; else international.
+    /// (`5,00,000`) and inside the text of an Indian language; else
+    /// international.
     #[default]
     Auto,
     /// Always lakh and crore ("five lakh").
@@ -610,6 +614,35 @@ fn is_number(s: &str) -> bool {
             .all(|c| c.is_ascii_digit() || matches!(c, ',' | '.' | crate::gnorm::GROUPED))
 }
 
+/// The languages of India (and the other Indian-subcontinent languages
+/// with an Indic reader), whose code-mixed text reads a number next to an
+/// English word in English, with lakh and crore.
+fn indian(l: Lang) -> bool {
+    l.hindi_like()
+        || l.hindi_voice()
+        || matches!(
+            l,
+            Lang::Bn
+                | Lang::Mr
+                | Lang::Te
+                | Lang::Ne
+                | Lang::Kn
+                | Lang::Ta
+                | Lang::Ml
+                | Lang::As
+                | Lang::Gu
+                | Lang::Or
+                | Lang::Kok
+                | Lang::Si
+                | Lang::Ur
+                | Lang::Sd
+                | Lang::Pa
+                | Lang::Sat
+                | Lang::Mni
+                | Lang::Ks
+        )
+}
+
 /// Script class of a chunk: its first letter's script.
 fn chunk_script(s: &str) -> Option<Script> {
     s.chars()
@@ -743,7 +776,10 @@ impl Cx<'_> {
             DigitLang::Fixed(l) => l,
             DigitLang::Request => req,
             DigitLang::Context => {
-                if req.script() == Script::Latin || self.opt.latin != LatinPolicy::Keep {
+                // Only Indian languages read a number next to a Latin-script
+                // word in English (code-mixed Indian text); every other
+                // request language reads its own numbers.
+                if !indian(req) || self.opt.latin != LatinPolicy::Keep {
                     return req;
                 }
                 let sc =
@@ -1244,7 +1280,7 @@ impl Cx<'_> {
             let indian = match self.opt.en_scale {
                 EnScale::Indian => true,
                 EnScale::International => false,
-                EnScale::Auto => !self.lang.is_english() || indian_grouping(&a),
+                EnScale::Auto => indian(self.lang) || indian_grouping(&a),
             };
             return crate::norm::expand_opts(c, l, Normalize::Natural, improved, indian);
         }
@@ -1256,6 +1292,29 @@ impl Cx<'_> {
             let nums = lat.numbers_written();
             let items = crate::gnorm::expand(c, nums, false, !improved, true, prev);
             return written_latin(items, nums);
+        }
+        // "iPhone15" in Arabic or Hebrew text: the letters as written, the
+        // digits in the language.
+        if matches!(l, Lang::Ar | Lang::He) {
+            if let Some(runs) = crate::norm::latin_digit_runs(&c.text) {
+                let mut items = Vec::new();
+                for (digits, r) in runs {
+                    let words = if !digits {
+                        None
+                    } else if l == Lang::Ar {
+                        crate::ar::norm::read(&[r], 0, crate::ar::norm::Style::Full)
+                            .map(|n| crate::ar::strip_marks(&n.words.join(" ")))
+                    } else {
+                        crate::he::norm::read(&[r], 0, true)
+                            .map(|n| crate::he::strip_marks(&n.words.join(" ")))
+                    };
+                    match words {
+                        Some(w) => items.extend(w.split(' ').map(Item::word)),
+                        None => items.push(Item::raw(r)),
+                    }
+                }
+                return items;
+            }
         }
         if l == Lang::He {
             let r = crate::he::norm::read(&[c.text.as_str()], 0, true);

@@ -1595,3 +1595,50 @@ fn currency_sign_written_apart_after_the_amount() {
         }
     }
 }
+
+/// A number next to a Latin-script word is read in the request language
+/// (Russian, Greek, Arabic, Korean, ...), digits written on a Latin word
+/// too ("iPhone15", "COVID-19"); only the Indian languages read it in English
+/// by default (`digits: context`).
+#[test]
+fn latin_words_keep_the_numbers_of_the_request_language() {
+    for (t, l, want) in [
+        (
+            "Я купил 25 apples",
+            Lang::Ru,
+            "Я купил двадцать пять apples",
+        ),
+        ("Купив 25 apples", Lang::Uk, "Купив двадцять пʼять apples"),
+        ("Αγόρασα 25 apples", Lang::El, "Αγόρασα είκοσι πέντε apples"),
+        ("나는 25 apples", Lang::Ko, "나는 이십오 apples"),
+        ("من 25 apples", Lang::Fa, "من بیست و پنج apples"),
+        ("لدي 25 apples", Lang::Ar, "لدي خمسة وعشرون apples"),
+        ("לי 25 apples", Lang::He, "לי עשרים וחמש apples"),
+        ("Мен 25 apples", Lang::Kk, "Мен жиырма бес apples"),
+        ("მე 25 apples", Lang::Ka, "მე ოცდახუთი apples"),
+        ("لدي iPhone15", Lang::Ar, "لدي iPhone خمسة عشر"),
+        ("לי iPhone15", Lang::He, "לי iPhone חמש עשרה"),
+        ("कुल 12 students", Lang::Hi, "कुल twelve students"),
+        ("நான் 25 apples", Lang::Ta, "நான் twenty five apples"),
+    ] {
+        let n = norm(t, l);
+        check(t, &n);
+        assert_eq!(n.text, want, "{t} ({l:?})");
+    }
+    // The phonemiser reads them in the request language in both modes.
+    for (t, l) in [
+        ("لدي iPhone15 و COVID-19", Lang::Ar),
+        ("יש לי iPhone15 ו COVID-19", Lang::He),
+        ("Я купил 25 apples", Lang::Ru),
+        ("나는 25 apples", Lang::Ko),
+    ] {
+        for mode in [Mode::Compatible, Mode::Improved] {
+            let mut o = Options::new(l);
+            o.mode = mode;
+            let ipa = p().phonemize(t, &o);
+            for en in ["fɪft", "nˈaɪnt", "twˈɛnt", "fˈaɪv"] {
+                assert!(!ipa.contains(en), "{t} ({l:?}, {mode:?}): {ipa}");
+            }
+        }
+    }
+}
