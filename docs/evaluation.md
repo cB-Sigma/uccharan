@@ -1252,16 +1252,33 @@ sonorants = consonant + h.
 | --- | ---: | ---: | ---: |
 | Bhojpuri words (224) | 62.9 % | 63.8 % | **96.4 %** |
 | — ऐ औ words / avagraha / flaps / copula | 0 / 0 / 50 / 78 % | 0 / 17 / 50 / 78 % | **86 / 100 / 95 / 100 %** |
-| Bhojpuri sentences (82): PER / identical | 5.54 % / 28.0 % | 5.54 % / 28.0 % | **0.43 % / 91.5 %** |
-| Maithili words (226) | 68.6 % | 66.4 % | **93.4 %** |
-| — Wiktionary words / final i u / ऐ औ | 62 / 72 / 0 % | 56 / 72 / 0 % | **82 / 100 / 100 %** |
-| Maithili sentences (71): PER / identical | 5.66 % / 32.4 % | 5.60 % / 32.4 % | **0.29 % / 94.4 %** |
+| Bhojpuri sentences (82): PER / identical | 5.59 % / 28.0 % | 5.59 % / 28.0 % | **0.43 % / 91.5 %** |
+| Maithili words (226) | 56.2 % | 54.0 % | **96.0 %** |
+| — Wiktionary words / final i u / ऐ औ | 62 / 31 / 0 % | 56 / 31 / 0 % | **90 / 97 / 100 %** |
+| Maithili sentences (71): PER / identical | 12.55 % / 5.6 % | 12.61 % / 5.6 % | **0.36 % / 94.4 %** |
 
 The Bhojpuri held-out half was scored twice: first after the Bhojpuri work (words 96.0 %, sentence
 PER 0.65 %, identical 89.0 %), then after the Maithili work, which added Maithili past endings to
 the shared -ल- rule and the geminate notation to the comparison; the table gives the second
 scoring. Development halves: Bhojpuri words 98.6 % (fallback 64.3 %), sentence PER 0.56 %
-(4.50 %); Maithili words 92.9 % (67.4 %), sentence PER 0.39 % (6.15 %). Hiatus versus diphthong
+(4.50 %); Maithili words 95.1 % (58.2 %), sentence PER 0.34 % (13.48 %).
+
+The Maithili rows are from the revision of 2026-11-29. The first version kept a final short i or u
+where it is written (अछि əcʰɪ, छथि cʰətʰɪ), and so did its hand-written gold items; a native
+speaker corrected the reading (əicʰ: the vowel is said before the consonant), which the literature
+confirms (Grierson 1909, section 10; the standard of the Maithili linguists of Nepal, section 9;
+Wikipedia, "Maithili language"). The hand-written items that the first version read as expected
+were rewritten to the corrected description (61 of the 276 hand-written words and 116 of the 151
+sentences, in both halves: the moved vowel, नहि एहि जाहि, -हुँ, ए ओ after a vowel, the short antepenultimate, the
+long avagraha vowel, श ष as s, व as b), so for them the held-out half is no longer unseen and the
+rows say only that the rules do what the description says. The 134 Wiktionary words were not
+touched: improved mode reads 119 of them as Wiktionary does (88.8 %), the first version 110
+(82.1 %); the rest differ in notation (a breve on a glide, ɪɪ for a long vowel) or in a final
+inherent vowel. On the earlier gold set the first version scored words 93.4 %, sentence PER 0.29 %.
+Four Bhojpuri items were revised the same day (श as s in कौशल, वैश्विक, शैली and one sentence);
+the Bhojpuri rows are otherwise as first measured. In FLORES-200 text improved mode now reads
+29 % of Maithili words, 3.4 % of Bhojpuri words and 1.6 % of Magahi words differently from
+1.2.1; compatible mode is unchanged on every sentence of the three sets. Hiatus versus diphthong
 (गइल) is not visible in this broad comparison, only in stress. Speech recognisers checked (model
 cards, 2026-11-14): MMS-1B-all has Maithili and Magahi adapters but no Bhojpuri (CC BY-NC 4.0);
 AI4Bharat IndicConformer has a Maithili model (MIT) but no Bhojpuri; for Bhojpuri there are

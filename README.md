@@ -307,7 +307,7 @@ standard phonology (never from a phonemiser), held out from the work on the rule
 | — names not in CMUdict (41) | 34.1 % | 19.5 % | **68.3 %** |
 | African names (195) | 45.6 % | 41.5 % | **75.9 %** |
 | Bhojpuri words (224) | 62.9 % | 63.8 % | **96.4 %** |
-| Maithili words (226) | 68.6 % | 66.4 % | **93.4 %** |
+| Maithili words (226) | 56.2 % | 54.0 % | **96.0 %** |
 | Magahi words (270) | 64.4 % | 70.0 % | **98.5 %** |
 | Dogri words (70) | 44.3 % | 44.3 % | **97.1 %** |
 | Bodo words (79) | 2.5 % | 2.5 % | **98.7 %** |

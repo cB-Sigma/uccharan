@@ -5,6 +5,43 @@ All notable changes are listed here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- Maithili improved mode read a word-final short i or u where it is written (अछि `ʌcʰɪ`, छथि
+  `cʰʌtʰɪ`, राति `ɾˈaːtɪ`, आबि `ˈaːbɪ`); a native speaker reported that अछि is said "aichh".
+  The vowel of a native word is now said before the consonant it is written after: अछि `ʌicʰ`,
+  छथि `cʰʌitʰ`, राति `ɾˈaːit`, आबि `ˈaːib`, आँखि `ˈãikʰ`, पानि `pˈaːin`, मधु `mˈʌudʰ`, काल्हि
+  `kˈaːilh`, कहलनि `kˈʌhəlˌəin`, and before a case marker (रातिक, पानिमे). Learned words keep it
+  in place: after a conjunct (शक्ति, स्थिति, वस्तु), with ऋ ष ण क्ष ज्ञ (संस्कृति), nouns in -ति and
+  -धि (अनुमति, अवधि) and a list (यदि, आदि, गति, नीति, गुरु …). Sources: Grierson's Maithili grammar
+  (1909), the writing and pronunciation standard of the Maithili linguists of Nepal (section 9),
+  Wikipedia's Maithili phonology. Compatible mode is unchanged and remains the reading of the
+  letters (अछि `ˈʌcʰɪ`).
+- Maithili improved mode, from the same review: नहि एहि ओहि जाहि ताहि are `nəi` `əi` `oːi` `ɟəi`
+  `təi`; the endings -हि -हु -हुँ after a consonant lose their h (तखनहि, कतहु, कहलहुँ
+  `kˈʌhəlˌəũ`); श ष are `s`, व is `b` except in स्व द्व, क्ष is `cʰ` (शिक्षा `sˈɪcʰːaː`); ए ओ after
+  a vowel are short glides (कएल `kˈəel`, आओत `ˈaːot`); e and o three syllables or more from the
+  end are short (एकरा `ˈekɾˌaː`, Grierson's rule of the short antepenultimate); the avagraha vowel
+  is held (कऽ `kəː`); तैँ is `təĩ`; कें सें तें छैथ are unstressed like केँ सँ.
+- Bhojpuri improved mode: श ष are `s` (देश `dˈeːs`), as in Magahi; गईल, कईल, अऊर, आऊर are read
+  as गइल, कइल, अउर, आउर (the same in Magahi); more forms of the copula are unstressed (हई, हईं,
+  बाटी, बाड़ें).
+- Bhojpuri, Maithili and Magahi improved mode: a final anusvara after a consonant is m in a word
+  of two letters or more (एवं `ˈeːʋəm`, स्वयं; it was dropped: `ˈeːʋ`).
+- Magahi: numbers in digits were read with the Hindi words (2 `dˈoː`, 6, 11) although the Magahi
+  ones were listed; they are now दू, छव, एगारह, in the phonemiser's improved mode and in
+  normalise-only mode. मई, नई, कई end in ī (they took the verb ending `əi`).
+- Bhojpuri, Maithili and Magahi number words: पाँच has its nasal vowel (`pˈãc`, was `pˈaːɲc`);
+  Maithili says चारि, पन्द्रह, सोड़ह, उनैस, साठि, सत्तरि for 4, 15, 16, 19, 60, 70. The number
+  words are now rewritten only for a number written in digits: a word the author wrote (दो,
+  दूसरा, पहला) is read as written (it was changed to दू, दूसर, पहिला).
+
+### Changed
+
+- The hand-written Maithili gold items were rewritten to the corrected description (61 words and
+  116 sentences, both halves), and four Bhojpuri items (श as s); the Wiktionary items were not
+  touched (Maithili: 119 of 134 read as Wiktionary does, 110 before). See docs/evaluation.md.
+
 ## [1.2.1] - 2026-11-29
 
 ### Fixed

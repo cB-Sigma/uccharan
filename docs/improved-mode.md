@@ -28,6 +28,26 @@ naturally in **both** modes unless you ask for the reference's readings (`normal
 | English words in Hindi text | British English phonemes, including ones a Hindi voice never saw (`ɒ`, `əʊ`, `ɹ`, `w`) | mapped into the Hindi phone set (retroflex stops, `eː` `oː`, `ʋ`, `ɾ`) |
 | Romanised Hindi | read as English | with `hinglish`: detected and read as Hindi (experimental) |
 
+## Bhojpuri, Maithili and Magahi
+
+Compatible mode is the reference's Hindi-voice reading of the letters; improved mode reads the
+three languages as themselves (sources and open points in
+[bhojpuri-maithili-review.md](bhojpuri-maithili-review.md)).
+
+| What | Compatible | Improved |
+| --- | --- | --- |
+| ऐ औ, vowel letters after a vowel | Hindi `ɛː` `ɔː` (`ऐसन` → `ˈɛːsən`) | `əi` `əu`; इ उ as vowels of their own (`गइल` → `ɡˈʌil`) |
+| Maithili final short ि ु | where it is written (`अछि` → `ˈʌcʰɪ`, `राति` → `ɾˈaːtɪ`) | before the consonant in native words (`ʌicʰ`, `ɾˈaːit`, `मधु` → `mˈʌudʰ`), in place in learned words (`संस्कृति`, `शक्ति`) |
+| Maithili नहि एहि जाहि, -हुँ | as written | `nəi` `əi` `ɟəi`, `कहलहुँ` → `kˈʌhəlˌəũ` |
+| श ष | `ʃ` `ʂ` | `s` in all three languages |
+| Maithili व, क्ष | `ʋ`, `kʃ` | `b` (`विद्या` → `bˈɪdjaː`), `cʰ` (`शिक्षा` → `sˈɪcʰːaː`) |
+| Avagraha | not said | a said final vowel (`चलऽ` → `cˈʌlə`), held in Maithili (`कऽ` → `kəː`) |
+| Copula, pronouns, postpositions | stressed | unstressed |
+| Numbers in digits | Hindi words | the language's own where they differ (दू, छव, एगारह; Maithili चारि, साठि) |
+
+The Maithili final vowel is the difference between what the letters say and what speakers say;
+compatible mode still gives the reading of the letters (*achhi* for अछि).
+
 ## Persian
 
 | What | Compatible | Improved |

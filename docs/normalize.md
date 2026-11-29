@@ -141,6 +141,9 @@ Number spans carry `value` (the digits read).
   रुपये/पैसे, `रु.`, dates with month names, बजकर … मिनट times, the clock idioms before बजे
   (साढ़े दस, सवा चार, पौने पाँच), fractional idioms before a scale word (डेढ़ लाख, ढाई करोड़),
   10-digit mobile numbers and `+91` numbers digit by digit, ordinals with -वां/-वीं, Devanagari digits.
+  Bhojpuri, Maithili and Magahi say a number written in digits with their own words where these
+  differ from Hindi (दू, एगारह, पाँच; Bhojpuri and Magahi छव; Maithili चारि, साठि, सत्तरि, उनैस);
+  a number word the author wrote is left as written.
 - **Latin-script languages** (es, de, nl, fr, fr-be, fr-ch, it, pt-br, pt, pl, tr, cs, sv, ca,
   ro, hu, fi, nb, da): numbers with the phonemiser's number rules of the language (the
   `[numbers]` section of its language file), written in the language's spelling: *Ich habe

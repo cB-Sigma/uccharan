@@ -19,9 +19,21 @@ These are the choices a native speaker should confirm or correct (expected readi
 9. **Stress**: improved mode leaves the copula (बा, बानी, बाड़े, हवे), pronouns (हम, ऊ, ई) and
    postpositions unstressed; other words take Hindi-type stress. Is there a word class this is wrong for?
 10. **Kaithi**: the letters DDDHA (U+1109A) and RHA (U+1109C) are read as ड़ and ढ़.
-11. **Maithili** (first version): final short ि ु are kept (अछि əcʰɪ), ऐ औ as əi əu; number words
-    दू, एगारह, पहिल, दोसर, तेसर, चारिम. Which of these are right, and what else differs most from
-    Hindi in your reading?
+11. **Maithili, final short ि ु** (corrected 2026-11-29 by a native speaker: अछि is əicʰ, "aichh").
+    A final short i or u of a native word is said before the consonant it is written after: अछि
+    əicʰ, छथि cʰəitʰ, राति ɾaːit, आँखि ãikʰ, पानि paːin, मधु məudʰ, बालु baːul, काल्हि kaːilh,
+    कहलनि kəhələin, पोखरि poːkʰəiɾ, and before a case marker (रातिक ɾaːitək). Sources: Grierson
+    (1909, section 10: these vowels are "only half-pronounced … barely audible"); the standard of
+    the Maithili linguists of Nepal, based on R. Yadav's views (section 9, ध्वनि स्थानान्तरण: शनि
+    शइन, पानि पाइन, दालि दाइल, माटि माइट, काछु काउछ, मासु माउस, "but not in tatsama words": रश्मि,
+    सुधांशु); Wikipedia, "Maithili language" (अछि अइछ, रवि रइब, मधु मउध, बालु बाउल, from the
+    Central Institute of Indian Languages; "Maithili grammar" adds that southern dialects keep or
+    lengthen the vowel instead). To check: (a) which learned words keep the vowel: the rule keeps
+    it after a conjunct (शक्ति, स्थिति, वस्तु), in words with ऋ ष ण क्ष ज्ञ, in -ति and -धि nouns of
+    three letters or more (अनुमति, समिति, अवधि), in -तु -यु -शु, and in a list (यदि, आदि, गति, नीति,
+    कवि, गुरु, साधु, हेतु, किछु …); जाति is kept; शनि, रवि, मधु, बिधि move theirs; (b) i after i and i after
+    a long vowel: लिखि liːkʰ, पीबि piːb, देखि deːikʰ, सूति suːit; (c) plural लोकनि loːkəin, which
+    Grierson gives with a full i; (d) किछु, आगु, पाछु, चारु, दुनु are kept as written.
 12. **Magahi** (first version, from Verma 2003, Aryani 1965 and Grierson): श ष read s and ण read
     n (देश deːs, कारण kaːɾən) — is that your everyday reading of Sanskrit loans, or ʃ and ɳ?
     Sanskrit loans starting with व read b (विशेष biseːs, व्यवस्था bjəwəstʰaː) — always?
@@ -32,3 +44,21 @@ These are the choices a native speaker should confirm or correct (expected readi
     auxiliaries; ं after a long vowel as a nasal vowel (जांच ɟãːc) but n before s (फ्रांसीसी).
 16. **Magahi** compounds and reduplication: लसलस ləsləs, नौकरी nəukɾiː or nəukəɾiː, निकलल
     nikləl or nikələl, एंहे ẽːheː or eːnheː.
+17. **Maithili function words**: नहि nəi (नै), एहि əi (ऐ), ओहि oːi, जाहि ɟəi, ताहि təi; तखनहि
+    təkʰnəi, कतहु kətəu, कहलहुँ kəhələũ (the same standard, section 8 and its word list); छन्हि
+    cʰəin. Is the h of a verb stem kept (रहि ɾəih, कहि kəih, चाहि caːih)?
+18. **Maithili sounds**: श ष as s (देश deːs, भाषा bʰaːsaː; Yadav 1996 as cited by Wikipedia:
+    "typically pronounced as a dental fricative /s/ in most styles"; Grierson and the standard also
+    give kh for ष: सन्तोष "सन्तोख", वर्षा: which do you say?); व as b except in स्व द्व (विद्या
+    bɪdjaː, नव nəb, देवता debtaː; the standard, section 3); क्ष as cʰ, doubled inside a word (क्षेत्र
+    cʰeːtɾə, शिक्षा sɪcʰːaː; Grierson: "like च्छ"); य at the start of a word is left as j although
+    the standard notes ज in places (यदि "जदि"); ण stays ɳ; ड़ ढ़ stay flaps.
+19. **Maithili vowels**: ए ओ after another vowel as short glides (कएल kəel, आएल aːel, आओत aːot,
+    भए bʰəe); e and o three or more syllables from the end short (एकरा ekɾaː, ओकरा okɾaː, देखलक
+    dekʰələk, देखैत dekʰəit; Grierson's rule of the short antepenultimate; ā ī ū are not shortened
+    yet); the avagraha vowel long (कऽ kəː, लऽ ləː, चलऽ cələː); सँ sə̃, केँ kẽː, तैँ təĩ.
+20. **Numbers in digits**: Maithili चारि (caːiɾ), पाँच, छह, साठि, सत्तरि, उनैस, सोड़ह and सौ (or
+    सए / सै?); Bhojpuri and Magahi दू, छव, एगारह, the rest as in Hindi (Bhojpuri पनरह, सोरह, नव,
+    सइ are not used yet). A number word the author wrote is read as written.
+21. **Bhojpuri**: श ष as s (देश deːs, भाषा bʰaːsaː), as Bhojpuri writers often spell (देस, सहर,
+    सुरू); गईल, कईल, अऊर read as गइल, कइल, अउर.

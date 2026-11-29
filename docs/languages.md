@@ -321,7 +321,8 @@ number words.
 
 **Magahi** (`mag`) is read like Bhojpuri and Maithili: compatible mode is the Hindi voice's
 reading; improved mode adds Magahi's own rules to the shared Bihari ones (no ʃ ʂ ɳ, verb endings
-in -əi such as हलई hələi and गेलय ɡeːləi, a said final short ि ु, मे for में). On a held-out
+in -əi such as हलई hələi and गेलय ɡeːləi, a said final short ि ु, मे for में); numbers in digits
+take the Magahi words (दू, छव, एगारह). On a held-out
 Magahi gold set (270 words, 73 sentences) improved mode gets 98.5 % of words right against
 64.4 % for the Hindi voice, and sentence PER 0.71 % against 7.67 %.
 
@@ -1536,22 +1537,33 @@ Hindi voice, so compatible mode reproduces that Hindi reading (the rows above me
 pronounced final ə, ड़ ढ़ as flaps, chandrabindu as a nasal vowel, the vowel before the past
 suffix -ल- kept (रहलन ɾəhələn), unstressed copula and pronouns, Bhojpuri number words (दू, छव,
 एगारह, पहिला), Kaithi script (U+11080–U+110CF) read as the Devanagari it transliterates to, and an
-experimental romanised-Bhojpuri path (`--hinglish`); Maithili also keeps word-final short i and u
-(अछि əcʰɪ). Hand-written gold sets, split before any work ([tools/eval/gold/bho](../tools/eval/gold/bho):
+experimental romanised-Bhojpuri path (`--hinglish`). Bhojpuri has one sibilant (श ष are s), and
+the second vowel of गइल and अउर may be written long (गईल, अऊर). Maithili says a word-final short
+i or u of a native word before the consonant it is written after (अछि əicʰ, छथि cʰəitʰ, राति ɾaːit,
+आँखि ãikʰ, मधु məudʰ, काल्हि kaːilh; learned words such as संस्कृति, शक्ति and स्थिति keep it in
+place), reads नहि एहि जाहि as nəi əi ɟəi, श ष as s, व as b and क्ष as cʰ, makes ए ओ after a vowel a
+short glide (कएल kəel), shortens e and o three syllables or more from the end (एकरा ekɾaː) and
+holds the vowel of the avagraha (कऽ kəː); compatible mode keeps the reading of the letters as
+written (अछि ˈʌcʰɪ). Sources and the points a native speaker should check are in
+[docs/bhojpuri-maithili-review.md](bhojpuri-maithili-review.md). Hand-written gold sets, split before any work ([tools/eval/gold/bho](../tools/eval/gold/bho):
 437 words, 153 sentences; [tools/eval/gold/mai](../tools/eval/gold/mai): 410 words, 134 of them with
 Wiktionary's pronunciations via WikiPron, and 151 sentences), held-out halves:
 
 | Held-out | Hindi-voice fallback (espeak-ng `hi`) | uccharan compatible | **uccharan improved** |
 | --- | ---: | ---: | ---: |
 | Bhojpuri words (224), exact | 62.9 % | 63.8 % | **96.4 %** |
-| Bhojpuri sentences (82): PER / identical | 5.54 % / 28.0 % | 5.54 % / 28.0 % | **0.43 % / 91.5 %** |
-| Maithili words (226), exact | 68.6 % | 66.4 % | **93.4 %** |
-| — of which Wiktionary pronunciations | 62 % | 56 % | **82 %** |
-| Maithili sentences (71): PER / identical | 5.66 % / 32.4 % | 5.60 % / 32.4 % | **0.29 % / 94.4 %** |
+| Bhojpuri sentences (82): PER / identical | 5.59 % / 28.0 % | 5.59 % / 28.0 % | **0.43 % / 91.5 %** |
+| Maithili words (226), exact | 56.2 % | 54.0 % | **96.0 %** |
+| — of which Wiktionary pronunciations | 62 % | 56 % | **90 %** |
+| Maithili sentences (71): PER / identical | 12.55 % / 5.6 % | 12.61 % / 5.6 % | **0.36 % / 94.4 %** |
 
 Apart from the Wiktionary items, the gold sets encode the grammars' descriptions as written down by
 us, so they show that improved mode implements them, not that a native speaker would accept every
-form; items to check with a native speaker are listed in
+form. The first Maithili version showed why: it kept the final short i and u where they are written
+(अछि əcʰɪ), its gold set said the same, and a native speaker corrected both (əicʰ). The hand-written
+Maithili items were then rewritten to the corrected description, in both halves, so their held-out
+half is no longer unseen; only the Wiktionary items are independent of the rules (119 of all 134
+right, 110 before). Items to check with a native speaker are listed in
 [docs/bhojpuri-maithili-review.md](bhojpuri-maithili-review.md).
 
 ### Arabic
