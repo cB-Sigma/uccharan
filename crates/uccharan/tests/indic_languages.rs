@@ -159,6 +159,40 @@ fn bhojpuri_and_maithili() {
     assert_eq!(Lang::parse("maithili"), Some(Lang::Mai));
 }
 
+/// Maithili says a final short i or u before the consonant it is written
+/// after (अछि "aichh"); compatible mode keeps the reading of the letters.
+#[test]
+fn maithili_final_short_vowels() {
+    let p = Phonemizer::new();
+    let mut improved = Options::new(Lang::Mai);
+    improved.mode = Mode::Improved;
+    let strip = |s: String| s.replace(['ˈ', 'ˌ'], "");
+    assert_eq!(
+        strip(p.phonemize("आइ मौसम बड्ड नीक अछि।", &improved)),
+        "aːi məusəm bʌɖː niːk ʌicʰ."
+    );
+    for (word, ipa) in [
+        ("अछि", "ʌicʰ"),
+        ("छथि", "cʰʌitʰ"),
+        ("राति", "ɾaːit"),
+        ("आबि", "aːib"),
+        ("आँखि", "a\u{303}ikʰ"),
+        ("मधु", "mʌudʰ"),
+        ("काल्हि", "kaːilh"),
+        ("नहि", "nəi"),
+        ("संस्कृति", "sʌnskɾɪtɪ"),
+        ("शक्ति", "sʌktɪ"),
+        ("स्थिति", "stʰɪtɪ"),
+    ] {
+        assert_eq!(strip(p.phonemize(word, &improved)), ipa, "{word}");
+    }
+    let compatible = Options::new(Lang::Mai);
+    for (word, ipa) in [("अछि", "ˈʌcʰɪ"), ("छथि", "cʰˈʌtʰɪ"), ("राति", "ɾˈaːtɪ")]
+    {
+        assert_eq!(p.phonemize(word, &compatible), ipa, "{word}");
+    }
+}
+
 #[test]
 fn punjabi_odia() {
     check(

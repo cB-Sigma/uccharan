@@ -83,6 +83,9 @@ test("Bhojpuri, Maithili and Magahi load the Hindi data and need no file of thei
     assert.ok(out.length > 0, lang);
   }
   assert.equal(uccharan.isLoaded("hi"), true);
+  // Maithili: a final short i is said before its consonant in improved mode.
+  assert.equal(await uccharan.phonemize("अछि", { lang: "mai", improved: true }), "ʌicʰ");
+  assert.equal(await uccharan.phonemize("अछि", { lang: "mai" }), "ˈʌcʰɪ");
 });
 
 test("Dogri: Hindi reading in compatible mode, tone in improved mode", async () => {

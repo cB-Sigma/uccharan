@@ -1,155 +1,155 @@
 # Maithili sentence gold set: short sentences written for this set on the patterns of Yadav 1996 (A Reference Grammar
 # of Maithili) and Grierson's LSI V.2 (1903, public domain), vocabulary attested in FLORES-200 mai_Deva (CC BY-SA 4.0);
-# hand-written broad pronunciation (conventions as words.src; final i/u written in place). Written 2026-11-14 before
-# any Maithili tuning. Format: sentence <TAB> pronunciation.
+# hand-written broad pronunciation (conventions as words.src). Written 2026-11-14 before any Maithili tuning; revised
+# 2026-11-29 with words.src (see its header). Format: sentence <TAB> pronunciation.
 हम मैथिली बजैत छी।	həm məitʰɪliː bəɟəit cʰiː
 अहाँ केहन छी?	əhãː keːhən cʰiː
 हम नीक छी।	həm niːk cʰiː
-अहाँक नाम की अछि?	əhãːk naːm kiː əcʰɪ
-हमर नाम राम अछि।	həməɾ naːm ɾaːm əcʰɪ
+अहाँक नाम की अछि?	əhãːk naːm kiː əicʰ
+हमर नाम राम अछि।	həməɾ naːm ɾaːm əicʰ
 ओ गाम गेलाह।	oː ɡaːm ɡeːlaːh
-हमरा भूख लागल अछि।	həmɾaː bʰuːkʰ laːɡəl əcʰɪ
-ई हमर घर अछि।	iː həməɾ ɡʰəɾ əcʰɪ
-अहाँ कतए जाइत छी?	əhãː kətəeː ɟaːɪt cʰiː
+हमरा भूख लागल अछि।	həmɾaː bʰuːkʰ laːɡəl əicʰ
+ई हमर घर अछि।	iː həməɾ ɡʰəɾ əicʰ
+अहाँ कतए जाइत छी?	əhãː kətəe ɟaːɪt cʰiː
 हम बजार जाइत छी।	həm bəɟaːɾ ɟaːɪt cʰiː
-ओ काल्हि आएल छलाह।	oː kaːlʰɪ aːeːl cʰəlaːh
-बच्चा स्कूल गेल अछि।	bəccaː skuːl ɡeːl əcʰɪ
-माय भोजन बनबैत छथि।	maːj bʰoːɟən bənbəit cʰətʰɪ
-बाबू खेत मे छथि।	baːbuː kʰeːt meː cʰətʰɪ
-एतए आउ।	eːtəeː aːʊ
+ओ काल्हि आएल छलाह।	oː kaːilh aːel cʰəlaːh
+बच्चा स्कूल गेल अछि।	bəccaː skuːl ɡeːl əicʰ
+माय भोजन बनबैत छथि।	maːj bʰoːɟən bənbəit cʰəitʰ
+बाबू खेत मे छथि।	baːbuː kʰeːt meː cʰəitʰ
+एतए आउ।	etəe aːʊ
 जल्दी चलू।	ɟəldiː cəluː
 किताब पढ़ू।	kɪtaːb pəɽʰuː
-बैसू, पानि पीबू।	bəisuː paːnɪ piːbuː
-हम काल्हि जाएब।	həm kaːlʰɪ ɟaːeːb
-ओ नहि आओत।	oː nəhɪ aːoːt
-हमर गाम छोट अछि।	həməɾ ɡaːm cʰoːʈ əcʰɪ
-हुनकर बेटा पढ़ैत अछि।	hʊnkəɾ beːʈaː pəɽʰəit əcʰɪ
-ओकरा लग पाइ नहि अछि।	oːkɾaː ləɡ paːɪ nəhɪ əcʰɪ
-ई काज बहुत नीक अछि।	iː kaːɟ bəhʊt niːk əcʰɪ
-आइ बहुत गर्मी अछि।	aːɪ bəhʊt ɡəɾmiː əcʰɪ
-राति मे जाड़ लगैत अछि।	ɾaːtɪ meː ɟaːɽ ləɡəit əcʰɪ
-बरखा भ रहल अछि।	bəɾkʰaː bʰə ɾəhəl əcʰɪ
-पोखरि मे माछ अछि।	poːkʰəɾɪ meː maːcʰ əcʰɪ
-गाछ पर चिड़ै बैसल अछि।	ɡaːcʰ pəɾ cɪɽəi bəisəl əcʰɪ
-कुकुर भुकैत अछि।	kʊkʊɾ bʰʊkəit əcʰɪ
-गाय दूध दैत अछि।	ɡaːj duːdʰ dəit əcʰɪ
+बैसू, पानि पीबू।	bəisuː paːin piːbuː
+हम काल्हि जाएब।	həm kaːilh ɟaːeb
+ओ नहि आओत।	oː nəi aːot
+हमर गाम छोट अछि।	həməɾ ɡaːm cʰoːʈ əicʰ
+हुनकर बेटा पढ़ैत अछि।	hʊnkəɾ beːʈaː pəɽʰəit əicʰ
+ओकरा लग पाइ नहि अछि।	okɾaː ləɡ paːɪ nəi əicʰ
+ई काज बहुत नीक अछि।	iː kaːɟ bəhʊt niːk əicʰ
+आइ बहुत गर्मी अछि।	aːɪ bəhʊt ɡəɾmiː əicʰ
+राति मे जाड़ लगैत अछि।	ɾaːit meː ɟaːɽ ləɡəit əicʰ
+बरखा भ रहल अछि।	bəɾkʰaː bʰə ɾəhəl əicʰ
+पोखरि मे माछ अछि।	poːkʰəiɾ meː maːcʰ əicʰ
+गाछ पर चिड़ै बैसल अछि।	ɡaːcʰ pəɾ cɪɽəi bəisəl əicʰ
+कुकुर भुकैत अछि।	kʊkʊɾ bʰʊkəit əicʰ
+गाय दूध दैत अछि।	ɡaːj duːdʰ dəit əicʰ
 हम भात खाइत छी।	həm bʰaːt kʰaːɪt cʰiː
-ओ माछ नहि खाइत छथि।	oː maːcʰ nəhɪ kʰaːɪt cʰətʰɪ
-अहाँक घर कतए अछि?	əhãːk ɡʰəɾ kətəeː əcʰɪ
-हमर घर दरभंगा मे अछि।	həməɾ ɡʰəɾ dəɾbʰəŋɡaː meː əcʰɪ
-ओ मधुबनी सँ आएल छथि।	oː mədʰʊbəniː sə̃ aːeːl cʰətʰɪ
-जनकपुर पैघ शहर अछि।	ɟənəkpʊɾ pəiɡʰ ʃəhəɾ əcʰɪ
-सड़क पर गाड़ी चलैत अछि।	səɽək pəɾ ɡaːɽiː cələit əcʰɪ
-ओ कपड़ा धोबैत छथि।	oː kəpɽaː dʰoːbəit cʰətʰɪ
+ओ माछ नहि खाइत छथि।	oː maːcʰ nəi kʰaːɪt cʰəitʰ
+अहाँक घर कतए अछि?	əhãːk ɡʰəɾ kətəe əicʰ
+हमर घर दरभंगा मे अछि।	həməɾ ɡʰəɾ dəɾbʰəŋɡaː meː əicʰ
+ओ मधुबनी सँ आएल छथि।	oː mədʰʊbəniː sə̃ aːel cʰəitʰ
+जनकपुर पैघ शहर अछि।	ɟənəkpʊɾ pəiɡʰ səhəɾ əicʰ
+सड़क पर गाड़ी चलैत अछि।	səɽək pəɾ ɡaːɽiː cələit əicʰ
+ओ कपड़ा धोबैत छथि।	oː kəpɽaː dʰobəit cʰəitʰ
 हम कनेक थाकल छी।	həm kəneːk tʰaːkəl cʰiː
-अहाँ कहिया एलहुँ?	əhãː kəhɪjaː eːləhʊ̃
-हम परसू एलहुँ।	həm pəɾsuː eːləhʊ̃
+अहाँ कहिया एलहुँ?	əhãː kəhɪjaː eləũ
+हम परसू एलहुँ।	həm pəɾsuː eləũ
 की भेल?	kiː bʰeːl
-किछु नहि भेल।	kɪcʰʊ nəhɪ bʰeːl
-ओ एहन किएक कएलनि?	oː eːhən kɪeːk kəeːlənɪ
-हमरा नहि बूझल अछि।	həmɾaː nəhɪ buːɟʰəl əcʰɪ
+किछु नहि भेल।	kɪcʰʊ nəi bʰeːl
+ओ एहन किएक कएलनि?	oː eːhən kɪek kəeləin
+हमरा नहि बूझल अछि।	həmɾaː nəi buːɟʰəl əicʰ
 अहाँ सत्य कहैत छी।	əhãː sətjə kəhəit cʰiː
-ई बात ठीक नहि अछि।	iː baːt ʈʰiːk nəhɪ əcʰɪ
-हुनकर माय बीमार छथि।	hʊnkəɾ maːj biːmaːɾ cʰətʰɪ
+ई बात ठीक नहि अछि।	iː baːt ʈʰiːk nəi əicʰ
+हुनकर माय बीमार छथि।	hʊnkəɾ maːj biːmaːɾ cʰəitʰ
 डाक्टर केँ बजाउ।	ɖaːktəɾ kẽː bəɟaːʊ
 दबाइ खा लिअ।	dəbaːɪ kʰaː lɪə
-हम अहाँक बाट तकैत छलहुँ।	həm əhãːk baːʈ təkəit cʰələhʊ̃
-सभ लोक आबि गेलाह।	səbʰ loːk aːbɪ ɡeːlaːh
-गाम मे मेला लागल अछि।	ɡaːm meː meːlaː laːɡəl əcʰɪ
-बच्चा सभ खेलाइत अछि।	bəccaː səbʰ kʰeːlaːɪt əcʰɪ
-बूढ़ लोक बैसल छथि।	buːɽʰ loːk bəisəl cʰətʰɪ
-स्त्रीगण गीत गबैत छथि।	stɾiːɡəɳ ɡiːt ɡəbəit cʰətʰɪ
-भैया शहर मे नोकरी करैत छथि।	bʰəijaː ʃəhəɾ meː noːkəɾiː kəɾəit cʰətʰɪ
-बहिनक बियाह हएत।	bəhɪnək bɪjaːh həeːt
+हम अहाँक बाट तकैत छलहुँ।	həm əhãːk baːʈ təkəit cʰələũ
+सभ लोक आबि गेलाह।	səbʰ loːk aːib ɡeːlaːh
+गाम मे मेला लागल अछि।	ɡaːm meː meːlaː laːɡəl əicʰ
+बच्चा सभ खेलाइत अछि।	bəccaː səbʰ kʰelaːit əicʰ
+बूढ़ लोक बैसल छथि।	buːɽʰ loːk bəisəl cʰəitʰ
+स्त्रीगण गीत गबैत छथि।	stɾiːɡəɳ ɡiːt ɡəbəit cʰəitʰ
+भैया शहर मे नोकरी करैत छथि।	bʰəijaː səhəɾ meː noːkəɾiː kəɾəit cʰəitʰ
+बहिनक बियाह हएत।	bəhɪnək bɪjaːh həet
 बियाह मे सभ नाचल।	bɪjaːh meː səbʰ naːcəl
-ई गीत बहुत पुरान अछि।	iː ɡiːt bəhʊt pʊɾaːn əcʰɪ
-हमरा मैथिली गीत नीक लगैत अछि।	həmɾaː məitʰɪliː ɡiːt niːk ləɡəit əcʰɪ
-ओ पटना मे पढ़ैत छथि।	oː pəʈnaː meː pəɽʰəit cʰətʰɪ
-कॉलेज बहुत दूर अछि।	kɔːleːɟ bəhʊt duːɾ əcʰɪ
+ई गीत बहुत पुरान अछि।	iː ɡiːt bəhʊt pʊɾaːn əicʰ
+हमरा मैथिली गीत नीक लगैत अछि।	həmɾaː məitʰɪliː ɡiːt niːk ləɡəit əicʰ
+ओ पटना मे पढ़ैत छथि।	oː pəʈnaː meː pəɽʰəit cʰəitʰ
+कॉलेज बहुत दूर अछि।	kɔːleːɟ bəhʊt duːɾ əicʰ
 हम साइकिल सँ जाइत छी।	həm saːɪkɪl sə̃ ɟaːɪt cʰiː
 अहाँ चाह पीब?	əhãː caːh piːb
 हँ, कनेक दिअ।	hə̃ kəneːk dɪə
-नहि, एखन नहि।	nəhɪ eːkʰən nəhɪ
+नहि, एखन नहि।	nəi eːkʰən nəi
 भोर मे उठू।	bʰoːɾ meː ʊʈʰuː
-साँझ मे घूमए चलू।	sãːɟʰ meː ɡʰuːməeː cəluː
-सूर्य उगल अछि।	suːɾjə ʊɡəl əcʰɪ
-चान निकलल अछि।	caːn nɪkələl əcʰɪ
-अकास मे तरेगन चमकैत अछि।	əkaːs meː təɾeːɡən cəmkəit əcʰɪ
-हवा तेज चलैत अछि।	həʋaː teːɟ cələit əcʰɪ
-किसान धान रोपैत छथि।	kɪsaːn dʰaːn ɾoːpəit cʰətʰɪ
-गहूमक फसल तैयार अछि।	ɡəhuːmək pʰəsəl təijaːɾ əcʰɪ
-बड़द खेत जोतैत अछि।	bəɽəd kʰeːt ɟoːtəit əcʰɪ
-महिंस पानि मे बैसल अछि।	məhɪ̃s paːnɪ meː bəisəl əcʰɪ
-हम दूटा आम खएलहुँ।	həm duːʈaː aːm kʰəeːləhʊ̃
-ओ तीन दिन सँ बीमार छथि।	oː tiːn dɪn sə̃ biːmaːɾ cʰətʰɪ
+साँझ मे घूमए चलू।	sãːɟʰ meː ɡʰuːməe cəluː
+सूर्य उगल अछि।	suːɾjə ʊɡəl əicʰ
+चान निकलल अछि।	caːn nɪkələl əicʰ
+अकास मे तरेगन चमकैत अछि।	əkaːs meː təɾeːɡən cəmkəit əicʰ
+हवा तेज चलैत अछि।	həbaː teːɟ cələit əicʰ
+किसान धान रोपैत छथि।	kɪsaːn dʰaːn ɾopəit cʰəitʰ
+गहूमक फसल तैयार अछि।	ɡəhuːmək pʰəsəl təijaːɾ əicʰ
+बड़द खेत जोतैत अछि।	bəɽəd kʰeːt ɟotəit əicʰ
+महिंस पानि मे बैसल अछि।	məhɪ̃s paːin meː bəisəl əicʰ
+हम दूटा आम खएलहुँ।	həm duːʈaː aːm kʰəeləũ
+ओ तीन दिन सँ बीमार छथि।	oː tiːn dɪn sə̃ biːmaːɾ cʰəitʰ
 पाँच बजे आउ।	pãːc bəɟeː aːʊ
 दस टाका लागत।	dəs ʈaːkaː laːɡət
-सए लोक आएल छलाह।	səeː loːk aːeːl cʰəlaːh
+सए लोक आएल छलाह।	səe loːk aːel cʰəlaːh
 पहिल दिन नीक रहल।	pəhɪl dɪn niːk ɾəhəl
-दोसर बच्चा छोट अछि।	doːsəɾ bəccaː cʰoːʈ əcʰɪ
-एकटा खिस्सा सुनाउ।	eːkʈaː kʰɪssaː sʊnaːʊ
-एकटा राजा छलाह।	eːkʈaː ɾaːɟaː cʰəlaːh
-राजाक तीन टा बेटा छलनि।	ɾaːɟaːk tiːn ʈaː beːʈaː cʰələnɪ
+दोसर बच्चा छोट अछि।	doːsəɾ bəccaː cʰoːʈ əicʰ
+एकटा खिस्सा सुनाउ।	ekʈaː kʰɪssaː sʊnaːʊ
+एकटा राजा छलाह।	ekʈaː ɾaːɟaː cʰəlaːh
+राजाक तीन टा बेटा छलनि।	ɾaːɟaːk tiːn ʈaː beːʈaː cʰələin
 सभ सँ छोट बेटा बड़ चलाक छल।	səbʰ sə̃ cʰoːʈ beːʈaː bəɽ cəlaːk cʰəl
 ओ जंगल गेलाह।	oː ɟəŋɡəl ɡeːlaːh
-ओतए एकटा बाघ छल।	oːtəeː eːkʈaː baːɡʰ cʰəl
-बाघ ओकरा देखलक।	baːɡʰ oːkɾaː deːkʰəlak
-बच्चा गाछ पर चढ़ि गेल।	bəccaː ɡaːcʰ pəɾ cəɽʰɪ ɡeːl
-बाघ भागि गेल।	baːɡʰ bʰaːɡɪ ɡeːl
-ओ घर घुरि आएल।	oː ɡʰəɾ ɡʰʊɾɪ aːeːl
-माय बहुत खुश भेलीह।	maːj bəhʊt kʰʊʃ bʰeːliːh
-सभ मिलि कए भोजन कएलक।	səbʰ mɪlɪ kəeː bʰoːɟən kəeːlək
+ओतए एकटा बाघ छल।	otəe ekʈaː baːɡʰ cʰəl
+बाघ ओकरा देखलक।	baːɡʰ okɾaː deːkʰəlak
+बच्चा गाछ पर चढ़ि गेल।	bəccaː ɡaːcʰ pəɾ cəiɽʰ ɡeːl
+बाघ भागि गेल।	baːɡʰ bʰaːiɡ ɡeːl
+ओ घर घुरि आएल।	oː ɡʰəɾ ɡʰʊiɾ aːel
+माय बहुत खुश भेलीह।	maːj bəhʊt kʰʊs bʰeːliːh
+सभ मिलि कए भोजन कएलक।	səbʰ miːl kəe bʰoːɟən kəelək
 ई खिस्सा समाप्त भेल।	iː kʰɪssaː səmaːpt bʰeːl
 अहाँ केँ की चाही?	əhãː kẽː kiː caːhiː
-हमरा एकटा किताब चाही।	həmɾaː eːkʈaː kɪtaːb caːhiː
-ई किताब ककर अछि?	iː kɪtaːb kəkəɾ əcʰɪ
-ई किताब हमर अछि।	iː kɪtaːb həməɾ əcʰɪ
-ओकरा कहू जे आबए।	oːkɾaː kəhuː ɟeː aːbəeː
-हम ओकरा सँ गप करब।	həm oːkɾaː sə̃ ɡəp kəɾəb
+हमरा एकटा किताब चाही।	həmɾaː ekʈaː kɪtaːb caːhiː
+ई किताब ककर अछि?	iː kɪtaːb kəkəɾ əicʰ
+ई किताब हमर अछि।	iː kɪtaːb həməɾ əicʰ
+ओकरा कहू जे आबए।	okɾaː kəhuː ɟeː aːbəe
+हम ओकरा सँ गप करब।	həm okɾaː sə̃ ɡəp kəɾəb
 अहाँ हमर बात सुनू।	əhãː həməɾ baːt sʊnuː
 हम अहाँ केँ चिट्ठी लिखब।	həm əhãː kẽː cɪʈʈʰiː lɪkʰəb
-चिट्ठी काल्हि भेटत।	cɪʈʈʰiː kaːlʰɪ bʰeːʈət
-मौसम आइ नीक अछि।	məusəm aːɪ niːk əcʰɪ
-फैसला काल्हि हएत।	pʰəislaː kaːlʰɪ həeːt
-सैनिक सीमा पर छथि।	səinɪk siːmaː pəɾ cʰətʰɪ
-स्त्रीगण पोखरि दिस गेलीह।	stɾiːɡəɳ poːkʰəɾɪ dɪs ɡeːliːh
-पैदल चलब नीक अछि।	pəidəl cələb niːk əcʰɪ
-पएर मे दर्द अछि।	pəeːɾ meː dəɾd əcʰɪ
-ई जगह बहुत सुन्दर अछि।	iː ɟəɡəh bəhʊt sʊndəɾ əcʰɪ
-पहाड़ पर बर्फ खसल अछि।	pəhaːɽ pəɾ bəɾpʰ kʰəsəl əcʰɪ
-भीड़ मे नहि जाउ।	bʰiːɽ meː nəhɪ ɟaːʊ
-बाढ़ि मे गाम डूबि गेल।	baːɽʰɪ meː ɡaːm ɖuːbɪ ɡeːl
-सरकार मदति करत।	səɾkaːɾ mədətɪ kəɾət
-लोक सड़क बनबैत अछि।	loːk səɽək bənbəit əcʰɪ
-ई सड़क पटना जाइत अछि।	iː səɽək pəʈnaː ɟaːɪt əcʰɪ
-रेल कखन आओत?	ɾeːl kəkʰən aːoːt
-रेल देरी सँ आबैत अछि।	ɾeːl deːɾiː sə̃ aːbəit əcʰɪ
-हम टिकट लऽ लेलहुँ।	həm ʈɪkəʈ lə leːləhʊ̃
-अहाँ कहिया आएब?	əhãː kəhɪjaː aːeːb
-हम अगिला सप्ताह आएब।	həm əɡɪlaː səptaːh aːeːb
-घर मे सभ ठीक अछि।	ɡʰəɾ meː səbʰ ʈʰiːk əcʰɪ
+चिट्ठी काल्हि भेटत।	cɪʈʈʰiː kaːilh bʰeːʈət
+मौसम आइ नीक अछि।	məusəm aːɪ niːk əicʰ
+फैसला काल्हि हएत।	pʰəislaː kaːilh həet
+सैनिक सीमा पर छथि।	səinɪk siːmaː pəɾ cʰəitʰ
+स्त्रीगण पोखरि दिस गेलीह।	stɾiːɡəɳ poːkʰəiɾ dɪs ɡeːliːh
+पैदल चलब नीक अछि।	pəidəl cələb niːk əicʰ
+पएर मे दर्द अछि।	pəeɾ meː dəɾd əicʰ
+ई जगह बहुत सुन्दर अछि।	iː ɟəɡəh bəhʊt sʊndəɾ əicʰ
+पहाड़ पर बर्फ खसल अछि।	pəhaːɽ pəɾ bəɾpʰ kʰəsəl əicʰ
+भीड़ मे नहि जाउ।	bʰiːɽ meː nəi ɟaːʊ
+बाढ़ि मे गाम डूबि गेल।	baːiɽʰ meː ɡaːm ɖuːib ɡeːl
+सरकार मदति करत।	səɾkaːɾ mədəit kəɾət
+लोक सड़क बनबैत अछि।	loːk səɽək bənbəit əicʰ
+ई सड़क पटना जाइत अछि।	iː səɽək pəʈnaː ɟaːɪt əicʰ
+रेल कखन आओत?	ɾeːl kəkʰən aːot
+रेल देरी सँ आबैत अछि।	ɾeːl deːɾiː sə̃ aːbəit əicʰ
+हम टिकट लऽ लेलहुँ।	həm ʈɪkəʈ ləː leləũ
+अहाँ कहिया आएब?	əhãː kəhɪjaː aːeb
+हम अगिला सप्ताह आएब।	həm əɡɪlaː səptaːh aːeb
+घर मे सभ ठीक अछि।	ɡʰəɾ meː səbʰ ʈʰiːk əicʰ
 अहाँ केँ प्रणाम।	əhãː kẽː pɾəɳaːm
 जय सीताराम।	ɟəj siːtaːɾaːm
-भगवान भला करथि।	bʰəɡʋaːn bʰəlaː kəɾətʰɪ
+भगवान भला करथि।	bʰəɡbaːn bʰəlaː kəɾəitʰ
 हम गरीब लोक छी।	həm ɡəɾiːb loːk cʰiː
-ओ पैघ लोक छथि।	oː pəiɡʰ loːk cʰətʰɪ
-ओकर बात नहि मानू।	oːkəɾ baːt nəhɪ maːnuː
+ओ पैघ लोक छथि।	oː pəiɡʰ loːk cʰəitʰ
+ओकर बात नहि मानू।	oːkəɾ baːt nəi maːnuː
 हमरा पर भरोसा करू।	həmɾaː pəɾ bʰəɾoːsaː kəɾuː
 अहाँ हमर भाय छी।	əhãː həməɾ bʰaːj cʰiː
-ओ हमर मीत छथि।	oː həməɾ miːt cʰətʰɪ
-मित्रता पैघ चीज अछि।	mɪtɾətaː pəiɡʰ ciːɟ əcʰɪ
-हमर भाषा मीठ अछि।	həməɾ bʰaːʃaː miːʈʰ əcʰɪ
-मैथिली करोड़ लोक बजैत छथि।	məitʰɪliː kəɾoːɽ loːk bəɟəit cʰətʰɪ
-ई भाषा बिहार आ नेपाल मे बाजल जाइत अछि।	iː bʰaːʃaː bɪhaːɾ aː neːpaːl meː baːɟəl ɟaːɪt əcʰɪ
-पहिने ई भाषा तिरहुता मे लिखल जाइत छल।	pəhɪneː iː bʰaːʃaː tɪɾəhʊtaː meː lɪkʰəl ɟaːɪt cʰəl
-आब देवनागरी मे लिखल जाइत अछि।	aːb deːʋnaːɡəɾiː meː lɪkʰəl ɟaːɪt əcʰɪ
-विद्यापति मैथिलीक कवि छलाह।	ʋɪdjaːpətɪ məitʰɪliːk kəʋɪ cʰəlaːh
-मिथिला पेंटिंग प्रसिद्ध अछि।	mɪtʰɪlaː peːɳʈɪŋɡ pɾəsɪddʰ əcʰɪ
-माछ आ मखान मिथिलाक पहिचान अछि।	maːcʰ aː məkʰaːn mɪtʰɪlaːk pəhɪcaːn əcʰɪ
-छठि पाबनि मे सभ घाट जाइत छथि।	cʰəʈʰɪ paːbənɪ meː səbʰ ɡʰaːʈ ɟaːɪt cʰətʰɪ
-पोखरि मे कमल फुलाएल अछि।	poːkʰəɾɪ meː kəməl pʰʊlaːeːl əcʰɪ
+ओ हमर मीत छथि।	oː həməɾ miːt cʰəitʰ
+मित्रता पैघ चीज अछि।	mɪtɾətaː pəiɡʰ ciːɟ əicʰ
+हमर भाषा मीठ अछि।	həməɾ bʰaːsaː miːʈʰ əicʰ
+मैथिली करोड़ लोक बजैत छथि।	məitʰɪliː kəɾoːɽ loːk bəɟəit cʰəitʰ
+ई भाषा बिहार आ नेपाल मे बाजल जाइत अछि।	iː bʰaːsaː bɪhaːɾ aː neːpaːl meː baːɟəl ɟaːɪt əicʰ
+पहिने ई भाषा तिरहुता मे लिखल जाइत छल।	pəhɪneː iː bʰaːsaː tɪɾəhʊtaː meː lɪkʰəl ɟaːɪt cʰəl
+आब देवनागरी मे लिखल जाइत अछि।	aːb deːbnaːɡəɾiː meː lɪkʰəl ɟaːɪt əicʰ
+विद्यापति मैथिलीक कवि छलाह।	bɪdjaːpətɪ məitʰɪliːk kəbɪ cʰəlaːh
+मिथिला पेंटिंग प्रसिद्ध अछि।	mɪtʰɪlaː peːɳʈɪŋɡ pɾəsɪddʰ əicʰ
+माछ आ मखान मिथिलाक पहिचान अछि।	maːcʰ aː məkʰaːn mɪtʰɪlaːk pəhɪcaːn əicʰ
+छठि पाबनि मे सभ घाट जाइत छथि।	cʰəiʈʰ paːbəin meː səbʰ ɡʰaːʈ ɟaːɪt cʰəitʰ
+पोखरि मे कमल फुलाएल अछि।	poːkʰəiɾ meː kəməl pʰʊlaːel əicʰ
 हम दलान पर बैसल छी।	həm dəlaːn pəɾ bəisəl cʰiː
-पाहुन आएल छथि।	paːhʊn aːeːl cʰətʰɪ
+पाहुन आएल छथि।	paːhʊn aːel cʰəitʰ
 दही चूड़ा खाउ।	dəhiː cuːɽaː kʰaːʊ
 हम मैथिली लिखैत छी।	həm məitʰɪliː lɪkʰəit cʰiː
-ई गाम सुन्दर अछि।	iː ɡaːm sʊndəɾ əcʰɪ
+ई गाम सुन्दर अछि।	iː ɡaːm sʊndəɾ əicʰ

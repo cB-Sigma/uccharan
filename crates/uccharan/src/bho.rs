@@ -7,8 +7,9 @@
 //! uccharan's improved Hindi reading and applies what the languages' grammars
 //! describe differently (Shukla 1981, *Bhojpuri Grammar*; Tiwari 1960, *The
 //! Origin and Development of Bhojpuri*; Grierson, *Linguistic Survey of
-//! India* V.2, 1903; Jha 1958, *The Formation of the Maithili Language*;
-//! Yadav 1996, *A Reference Grammar of Maithili*; Masica 1991):
+//! India* V.2, 1903, and *An Introduction to the Maithili Dialect*, 2nd ed.
+//! 1909; Jha 1958, *The Formation of the Maithili Language*; Yadav 1996, *A
+//! Reference Grammar of Maithili*; Masica 1991):
 //!
 //! * a vowel letter इ उ after another vowel is a vowel of its own (hiatus),
 //!   not the second half of a Hindi-style diphthong: गइल ɡəil, रउआ ɾəuaː;
@@ -16,8 +17,9 @@
 //! * the avagraha ऽ after a word marks a pronounced final short vowel
 //!   (imperatives and the 2nd person: चलऽ cələ, देखऽ deːkʰə);
 //! * ड़ ढ़ are flaps ɽ ɽʱ;
-//! * Maithili keeps a final short i u written ि ु (Hindi drops or
-//!   lengthens them) and a word-final inherent vowel after a conjunct;
+//! * Maithili says a final short i u written ि ु before the consonant it
+//!   is written after (अछि əicʰ; see [`maithili`]) and keeps a word-final
+//!   inherent vowel after a conjunct;
 //! * the copula, auxiliaries and pronouns are unstressed;
 //! * numbers keep the Hindi reading except for the words that differ.
 
@@ -74,6 +76,20 @@ const UNSTRESSED_BHO: &[&str] = &[
 ];
 
 const UNSTRESSED_MAI: &[&str] = &[
+    "अइछ",
+    "ऐछ",
+    "कऽ",
+    "कें",
+    "छनि",
+    "छन्हि",
+    "छैथ",
+    "तऽ",
+    "तें",
+    "तेँ",
+    "नइ",
+    "नै",
+    "सऽ",
+    "सें",
     "आ",
     "ई",
     "ओ",
@@ -102,7 +118,8 @@ const UNSTRESSED_MAI: &[&str] = &[
     "हम",
     "हमर",
     "अछि",
-    "ओ",
+    "एहि",
+    "ओहि",
     "भेल",
     "छथिन",
     "अहाँ",
@@ -161,6 +178,8 @@ const PAST_ENDINGS: &[&str] = &[
     "लक",
     "लथि",
     "लहुँ",
+    "लौँ",
+    "लौं",
     "लीह",
 ];
 
@@ -358,12 +377,488 @@ fn magahi(hi: &Hindi<'_>, w: &str) -> String {
     ipa
 }
 
+/// Maithili words read as their everyday shorter spelling (the standard of
+/// the Maithili linguists of Nepal, section 8, "ध्वनि-लोप": नहि is नै, and
+/// its word list pairs जाहि with जइ / जै and ताहि with तइ / तै; the same
+/// text writes ऐ for एहि).
+const WORDS_MAI: &[(&str, &str)] = &[
+    ("अहि", "ऐ"),
+    ("एहि", "ऐ"),
+    ("ओहि", "ओइ"),
+    ("जहि", "जै"),
+    ("जाहि", "जै"),
+    ("तहि", "तै"),
+    ("ताहि", "तै"),
+    ("नहि", "नै"),
+    ("नहिं", "नै"),
+    ("नहिँ", "नै"),
+];
+
+/// Learned (tatsama) and borrowed Maithili words that keep their final
+/// short i or u in place; the words with a Sanskrit-only letter or a
+/// conjunct are recognised by [`mai_learned`] and need no entry.
+const MAI_LEARNED: &[&str] = &[
+    "अति",
+    "गति",
+    "पति",
+    "मति",
+    "यति",
+    "रति",
+    "कदापि",
+    "यद्यपि",
+    // Numbers "all two, three, four" and words usually written with ऊ ई.
+    "आगु",
+    "कनि",
+    "किछु",
+    "चारु",
+    "तीनु",
+    "दुनु",
+    "दूनु",
+    "पाछु",
+    "अतिथि",
+    "अनु",
+    "अपि",
+    "अरुचि",
+    "अवधि",
+    "आदि",
+    "इत्यादि",
+    "उपाधि",
+    "कपि",
+    "कवि",
+    "कटु",
+    "कोटि",
+    "गिरि",
+    "गुरु",
+    "घरेलु",
+    "छवि",
+    "तथापि",
+    "तनु",
+    "तरु",
+    "तिथि",
+    "दयालु",
+    "धनु",
+    "नाभि",
+    "निधि",
+    "पहलु",
+    "बलि",
+    "बहु",
+    "भानु",
+    "भूमि",
+    "मनु",
+    "मुनि",
+    "मेरु",
+    "यदि",
+    "रघु",
+    "राशि",
+    "राहु",
+    "रुचि",
+    "लघु",
+    "लिपि",
+    "विधि",
+    "शुचि",
+    "साधु",
+    "सूचि",
+    "हरि",
+    "हानि",
+    "हिंदु",
+    "हेतु",
+    // The conjunction कि written on the word before.
+    "किएकि",
+    "कियाकि",
+    "चूँकि",
+    "चूंकि",
+    "जबकि",
+    "जेकि",
+    "जेनाकि",
+    "ताकि",
+    "बल्कि",
+    "बाकि",
+    "हालाँकि",
+    "हालांकि",
+    // An anusvara before the last consonant (native आंखि, फंसि move theirs).
+    "किंतु",
+    "क्रांति",
+    "जंतु",
+    "तंतु",
+    "परंतु",
+    "बंधु",
+    "बिंदु",
+    "भ्रांति",
+    "शांति",
+    "संधि",
+    "सिंधु",
+];
+
+/// Learned heads of compounds (गतिविधि, रणनीति, जलवायु, राष्ट्रपति …).
+const MAI_LEARNED_HEADS: &[&str] = &[
+    "अवधि",
+    "गुरु",
+    "जाति",
+    "धातु",
+    "नीति",
+    "निधि",
+    "भूमि",
+    "रीति",
+    "लिपि",
+    "वायु",
+    "विधि",
+    "समिति",
+    "सूचि",
+];
+
+/// Native words in -ति of three letters or more (the others are Sanskrit
+/// abstract nouns: अनुमति, नियति, समिति).
+const MAI_NATIVE_TI: &[&str] = &["अधराति", "मदति", "सम्पति", "बिपति", "विपति"];
+
+/// Native nouns and pronouns whose genitive in -क is common (the vowel
+/// moves inside the word too: हारिक is said हाइरक); a list, because most
+/// words in -िक are Sanskrit adjectives (आरम्भिक, आधुनिक).
+const MAI_BEFORE_K: &[&str] = &[
+    "आँखि",
+    "आंखि",
+    "आगि",
+    "एहि",
+    "ओहि",
+    "चारि",
+    "दालि",
+    "पाँखि",
+    "पाखि",
+    "पानि",
+    "बाढ़ि",
+    "माटि",
+    "राति",
+    "लोकनि",
+    "हारि",
+];
+
+/// Case markers written on the noun (the standard writes रामसँ, घरमे).
+const MAI_CLITICS: &[&str] = &["मे", "में", "सँ", "केँ", "कें", "पर", "टा"];
+
+/// Is this Maithili word in short ि or ु a learned one, which keeps the
+/// vowel where it is written? The standard of the Maithili linguists of
+/// Nepal (section 9) moves the vowel only in "words that have become
+/// Maithili" and names the tatsama words रश्मि and सुधांशु as untouched.
+fn mai_learned(w: &str, cs: &[char]) -> bool {
+    let n = cs.len();
+    if MAI_LEARNED.contains(&w) || MAI_LEARNED_HEADS.iter().any(|h| w.ends_with(h)) {
+        return true;
+    }
+    // Letters of Sanskrit and of foreign words, or a conjunct at the start
+    // of the word.
+    if mai_learned_shape(w, cs) {
+        return true;
+    }
+    // A conjunct before the last vowel, unless it ends in ह (काल्हि, छन्हि).
+    if n >= 4 && cs[n - 3] == '्' && cs[n - 2] != 'ह' {
+        return true;
+    }
+    let last = cs[n - 2];
+    let letters: usize = cs
+        .iter()
+        .filter(|&&c| is_consonant(c) || is_vowel_letter(c))
+        .count();
+    match (last, cs[n - 1]) {
+        // Sanskrit abstract nouns in -ति and -धि, and nouns in -तु -यु -शु.
+        ('त', 'ि') => letters >= 3 && !MAI_NATIVE_TI.contains(&w) && !w.ends_with("राति"),
+        ('ध', 'ि') => letters >= 3,
+        ('त' | 'य' | 'श', 'ु') => true,
+        _ => false,
+    }
+}
+
+fn is_vowel_letter(c: char) -> bool {
+    ('अ'..='औ').contains(&c)
+}
+
+/// The Maithili move of a final short i or u to before the consonant it is
+/// written after: अछि əicʰ, राति ɾaːit, मधु məudʰ (see [`maithili`]). `ipa`
+/// ends in that vowel. `None` when the word has no vowel to lean on or ends
+/// in a cluster other than a sonorant and h.
+fn epenthesis(ipa: &str) -> Option<String> {
+    let mut cs: Vec<char> = ipa.chars().collect();
+    let v = match cs.last()? {
+        'ɪ' | 'i' => 'i',
+        'ʊ' | 'u' => 'u',
+        _ => return None,
+    };
+    cs.pop();
+    if matches!(cs.last(), Some('ˈ' | 'ˌ')) {
+        cs.pop();
+    }
+    let vowelish = |c: char| is_vowel_ipa(c) || c == 'ː' || c == '\u{303}';
+    let k = cs.iter().rposition(|&c| vowelish(c))?;
+    let cluster: Vec<char> = cs[k + 1..]
+        .iter()
+        .copied()
+        .filter(|c| !matches!(c, 'ʰ' | 'ʱ' | 'ˈ' | 'ˌ'))
+        .collect();
+    if !matches!(cluster.as_slice(), [_] | [_, 'h' | 'ɦ']) {
+        return None;
+    }
+    let j = cs[..=k].iter().rposition(|&c| is_vowel_ipa(c))?;
+    let same = matches!((cs[j], v), ('ɪ' | 'i', 'i') | ('ʊ' | 'u', 'u'));
+    if same {
+        // The same vowel twice is one long vowel (लिखि liːkʰ); after a
+        // diphthong that already ends in it nothing is added (सकैथि).
+        let second_half = j > 0 && is_vowel_ipa(cs[j - 1]);
+        if !second_half && !cs[j..=k].contains(&'ː') {
+            cs[j] = v;
+            cs.insert(j + 1, 'ː');
+        }
+    } else {
+        cs.insert(k + 1, v);
+    }
+    Some(cs.into_iter().collect())
+}
+
+/// Maithili व is said b (the standard, section 3: विद्या, नव, देवता are
+/// said बिद्या, नब, देबता), except as the glide of a conjunct (स्व, द्व).
+fn mai_b(ipa: String, cs: &[char]) -> String {
+    let glide: Vec<bool> = cs
+        .iter()
+        .enumerate()
+        .filter(|(_, &c)| c == 'व')
+        .map(|(i, _)| i >= 2 && cs[i - 1] == '्' && !matches!(cs[i - 2], 'र' | 'ल'))
+        .collect();
+    let sounds = ipa.chars().filter(|&c| c == 'ʋ' || c == 'w').count();
+    if glide.is_empty() || sounds != glide.len() {
+        return ipa;
+    }
+    let mut k = 0;
+    ipa.chars()
+        .map(|c| {
+            if c == 'ʋ' || c == 'w' {
+                k += 1;
+                if glide[k - 1] {
+                    c
+                } else {
+                    'b'
+                }
+            } else {
+                c
+            }
+        })
+        .collect()
+}
+
+/// Improved reading of one Maithili word. On top of the shared Bihari
+/// reading ([`base_word`]):
+///
+/// * a final short i or u after a consonant is said before that consonant:
+///   अछि əicʰ, छथि cʰəitʰ, राति ɾaːit, आँखि ãikʰ, पानि paːin, मधु məudʰ,
+///   बालु baːul, काल्हि kaːilh, and inside the word before a case marker
+///   (हारिक "हाइरक"). Grierson (*An Introduction to the Maithili Dialect*,
+///   2nd ed. 1909, section 10) heard these vowels as "only half-pronounced
+///   … barely audible"; today they are said before the consonant
+///   (Central Institute of Indian Languages, "Maithili", as cited by
+///   Wikipedia, "Maithili language", Phonology: अछि is commonly अइछ, रवि
+///   रइब, मधु मउध, बालु बाउल; the standard of the Maithili linguists of
+///   Nepal, based on R. Yadav's views, section 9 "ध्वनि स्थानान्तरण": शनि
+///   शइन, पानि पाइन, दालि दाइल, माटि माइट, काछु काउछ, मासु माउस;
+///   Wiktionary gives both readings for चारि, राति, साठि, सत्तरि). Learned
+///   words keep the vowel in place ([`mai_learned`]); so does compatible
+///   mode, which is the reading of the letters as written;
+/// * the endings -हि -हु -हुँ after a consonant lose their h (तखनहि, कतहु,
+///   कहलहुँ are said तखनै, कतौ, कहलौँ) and न्हि is नि (the same standard,
+///   section 8);
+/// * श and ष are s (Yadav 1996, pp. 15–27: they are "typically pronounced
+///   as a dental fricative /s/ in most styles"; Grierson, section 25), क्ष is
+///   cʰ, doubled inside a word (Grierson: "pronounced like च्छ", लक्ष्मी
+///   Lacchmi), and व is b;
+/// * ए and ओ written after another vowel are short glides (कएल kəel, आएल
+///   aːel, आओत aːot: Wikipedia lists əe̯ aːe̯ aːo̯ among the diphthongs);
+/// * a word-final anusvara after a consonant is m (एवं, स्वयं).
+fn maithili(hi: &Hindi<'_>, w: &str) -> String {
+    let w = WORDS_MAI
+        .iter()
+        .find(|(from, _)| *from == w)
+        .map_or(w, |(_, to)| to);
+    let cs: Vec<char> = w.chars().collect();
+    // A case marker written on a word in short i or u.
+    for cl in MAI_CLITICS.iter().chain(&["क"]) {
+        let Some(stem) = w.strip_suffix(cl) else {
+            continue;
+        };
+        let sc: Vec<char> = stem.chars().collect();
+        let moves = if *cl == "क" {
+            MAI_BEFORE_K.contains(&stem)
+        } else {
+            mai_moves(stem, &sc)
+        };
+        if moves {
+            let head = maithili(hi, stem);
+            let tail = if *cl == "क" {
+                let vowel_last = head
+                    .chars()
+                    .last()
+                    .is_some_and(|c| is_vowel_ipa(c) || c == 'ː');
+                if vowel_last { "k" } else { "ək" }.to_string()
+            } else {
+                crate::ipa::strip_stress(&maithili(hi, cl))
+            };
+            return format!("{head}{tail}");
+        }
+    }
+    let n = cs.len();
+    let mut sp = w.to_string();
+    // क्ष: छ at the start of a word, च्छ inside.
+    if sp.contains("क्ष") {
+        if let Some(rest) = sp.strip_prefix("क्ष") {
+            sp = format!("छ{rest}");
+        }
+        sp = sp.replace("क्ष", "च्छ");
+    }
+    let bare = |i: usize| i < n && is_consonant(cs[i]);
+    let moves = mai_moves(w, &cs);
+    if moves && n >= 4 && cs[n - 3] == '्' && cs[n - 2] == 'ह' && cs[n - 4] == 'न' {
+        // न्हि is नि.
+        sp = cs[..n - 3].iter().chain(&cs[n - 1..]).collect();
+    }
+    // -हि -हु -हुँ after a consonant, in a word of three letters or more.
+    let (body, nasal) = match cs.last() {
+        Some('ँ' | 'ं') => (n - 1, true),
+        _ => (n, false),
+    };
+    let h_ending = body >= 4
+        && cs[body - 2] == 'ह'
+        && matches!(cs[body - 1], 'ि' | 'ु')
+        && bare(body - 3)
+        && (nasal || moves)
+        && (!nasal || cs[body - 1] == 'ु');
+    let ipa = if h_ending {
+        let mut r: String = cs[..body - 2].iter().collect();
+        r.push(if cs[body - 1] == 'ि' { 'ै' } else { 'ौ' });
+        if nasal {
+            r.push('ँ');
+        }
+        base_word(hi, &r, Lang::Mai)
+    } else {
+        let r = base_word(hi, &sp, Lang::Mai);
+        if moves {
+            epenthesis(&r).unwrap_or(r)
+        } else {
+            r
+        }
+    };
+    let ipa = if mai_learned_shape(w, &cs) {
+        ipa
+    } else {
+        short_antepenult(ipa, &cs)
+    };
+    mai_b(ipa.replace(['ʃ', 'ʂ'], "s"), &cs)
+}
+
+/// A word with a letter or an initial conjunct of Sanskrit or of a foreign
+/// language (the part of [`mai_learned`] that does not look at the ending).
+fn mai_learned_shape(w: &str, cs: &[char]) -> bool {
+    w.contains([
+        'ऋ', 'ृ', 'ष', 'ण', 'ः', '\u{0958}', '\u{0959}', '\u{095a}', '\u{095b}', '\u{095e}',
+    ]) || (1..cs.len()).any(|i| cs[i] == '़' && !matches!(cs[i - 1], 'ड' | 'ढ'))
+        || w.contains("ज्ञ")
+        || w.contains("क्ष")
+        || cs.get(1) == Some(&'्')
+}
+
+/// Grierson's "rule of the short antepenultimate" (1909, sections 32–34;
+/// first seen by Hoernle) for e and o, the two vowels whose shortening the
+/// spelling cannot show: a long vowel three or more syllables from the end
+/// of a native word is short (एकरा ekɾaː against एकर eːkəɾ; ओकरा, तोहरा,
+/// देखलक, देखैत). Syllables are counted as he counts them: every written
+/// vowel and inherent vowel except a final silent one and a final short i
+/// or u, and ऐ औ as two. Wiktionary's Maithili pronunciations follow the
+/// same rule.
+fn short_antepenult(ipa: String, cs: &[char]) -> String {
+    let n = cs.len();
+    // (is e or o, syllables) per written vowel, in order.
+    let mut nuclei: Vec<(bool, usize)> = Vec::new();
+    let mut i = 0;
+    while i < n {
+        let c = cs[i];
+        if is_consonant(c) {
+            let mut j = i + 1;
+            if cs.get(j) == Some(&'़') {
+                j += 1;
+            }
+            match cs.get(j) {
+                Some('्') => {}
+                Some(&m) if ('ा'..='ौ').contains(&m) => {
+                    let last_short = j == n - 1 && matches!(m, 'ि' | 'ु');
+                    if !last_short {
+                        nuclei.push((
+                            matches!(m, 'े' | 'ो'),
+                            if matches!(m, 'ै' | 'ौ') { 2 } else { 1 },
+                        ));
+                    }
+                    j += 1;
+                }
+                // The inherent vowel, silent at the end of the word.
+                _ if j < n => nuclei.push((false, 1)),
+                _ => {}
+            }
+            i = j;
+        } else {
+            if is_vowel_letter(c) {
+                nuclei.push((
+                    matches!(c, 'ए' | 'ओ'),
+                    if matches!(c, 'ऐ' | 'औ') { 2 } else { 1 },
+                ));
+            }
+            i += 1;
+        }
+    }
+    let total: usize = nuclei.iter().map(|x| x.1).sum();
+    let mut after = total;
+    // Which of the word's e and o are short, in order.
+    let mut short: Vec<bool> = Vec::new();
+    for &(eo, syl) in &nuclei {
+        after -= syl;
+        if eo {
+            short.push(after >= 2);
+        }
+    }
+    if !short.contains(&true) {
+        return ipa;
+    }
+    let chars: Vec<char> = ipa.chars().collect();
+    let sounds = chars.iter().filter(|&&c| c == 'e' || c == 'o').count();
+    if sounds != short.len() {
+        return ipa;
+    }
+    let mut out = String::with_capacity(ipa.len());
+    let mut k = 0;
+    let mut drop = false;
+    for c in chars {
+        if drop && c == 'ː' {
+            drop = false;
+            continue;
+        }
+        drop = false;
+        if c == 'e' || c == 'o' {
+            drop = short[k];
+            k += 1;
+        }
+        out.push(c);
+    }
+    out
+}
+
+/// Does this Maithili word end in a short i or u that moves before its
+/// consonant?
+fn mai_moves(w: &str, cs: &[char]) -> bool {
+    let n = cs.len();
+    n >= 3
+        && matches!(cs[n - 1], 'ि' | 'ु')
+        && (is_consonant(cs[n - 2]) || cs[n - 2] == '़')
+        && !mai_learned(w, cs)
+}
+
 /// Improved reading of one Devanagari word.
 pub fn word(hi: &Hindi<'_>, w: &str, lang: Lang) -> String {
-    if lang == Lang::Mag {
-        return magahi(hi, w);
+    match lang {
+        Lang::Mag => magahi(hi, w),
+        Lang::Mai => maithili(hi, w),
+        _ => base_word(hi, w, lang),
     }
-    base_word(hi, w, lang)
 }
 
 /// The Bhojpuri / Maithili reading (Magahi builds on it, without the
@@ -386,6 +881,22 @@ fn base_word(hi: &Hindi<'_>, w: &str, lang: Lang) -> String {
         respelled.as_str()
     } else {
         stem
+    };
+    // A final anusvara after a consonant, in a word of two consonants or
+    // more, is the m of a Sanskrit word (एवं, स्वयं), not a nasal vowel.
+    let respelled_m;
+    let stem = match stem.strip_suffix('ं') {
+        Some(s)
+            if s.chars().last().is_some_and(is_consonant)
+                && s.chars()
+                    .filter(|&c| is_consonant(c) || is_vowel_letter(c))
+                    .count()
+                    >= 2 =>
+        {
+            respelled_m = format!("{s}म");
+            respelled_m.as_str()
+        }
+        _ => stem,
     };
     let mut ipa = match past_stem(stem) {
         Some(st) if lang != Lang::Mag && hi.lookup(stem).is_none() => hi.word_seam(stem, st),
@@ -422,7 +933,14 @@ fn base_word(hi: &Hindi<'_>, w: &str, lang: Lang) -> String {
     if stem.contains(['औ', 'ौ']) {
         ipa = ipa.replace("ɔː", "əu");
     }
+    // The nasal diphthongs (Maithili तैँ, कहलौँ).
+    ipa = ipa
+        .replace("ɛ\u{303}ː", "əi\u{303}")
+        .replace("ɛ\u{303}", "əi\u{303}")
+        .replace("ɔ\u{303}ː", "əu\u{303}")
+        .replace("ɔ\u{303}", "əu\u{303}");
     if maithili {
+        ipa = short_glides(&ipa);
         // A final short i or u written ि ु is said (Hindi lengthens or drops it).
         let last = stem.chars().last();
         if last == Some('ि') && !ipa.ends_with('ɪ') && !ipa.ends_with('i') {
@@ -440,8 +958,58 @@ fn base_word(hi: &Hindi<'_>, w: &str, lang: Lang) -> String {
         if !ends_vowel {
             ipa.push('ə');
         }
+        // Maithili holds it: कऽ, लऽ (the standard of the Maithili linguists
+        // of Nepal, section 8: the vowel before the mark "is said long";
+        // Wikipedia's vowel table has əː for अऽ).
+        if maithili && ipa.ends_with(['ə', 'ʌ']) {
+            ipa.push('ː');
+        }
     }
     ipa
+}
+
+/// Maithili ए and ओ written after another vowel: a short glide in the same
+/// syllable (कएल kəel, आओत aːot), with the stress on the vowel before it.
+fn short_glides(ipa: &str) -> String {
+    let cs: Vec<char> = ipa.chars().collect();
+    let mut out: Vec<char> = Vec::with_capacity(cs.len());
+    let mut i = 0;
+    while i < cs.len() {
+        let c = cs[i];
+        let long = cs.get(i + 1) == Some(&'ː') && cs.get(i + 2) != Some(&'\u{303}');
+        if matches!(c, 'e' | 'o') && long {
+            let mark = matches!(out.last(), Some('ˈ' | 'ˌ'));
+            let before = out.len() - usize::from(mark);
+            // The sound before: a vowel, with its length and nasal marks.
+            let mut b = before;
+            while b > 0 && matches!(out[b - 1], 'ː' | '\u{303}') {
+                b -= 1;
+            }
+            let after_vowel = b > 0 && is_vowel_ipa(out[b - 1]);
+            if after_vowel {
+                if mark {
+                    // The stress moves to the vowel the glide leans on.
+                    let m = out.pop().unwrap();
+                    let mut j = out.len() - 1;
+                    while j > 0 && !is_vowel_ipa(out[j]) {
+                        j -= 1;
+                    }
+                    while j > 0 && is_vowel_ipa(out[j - 1]) {
+                        j -= 1;
+                    }
+                    if j == 0 || !matches!(out[j - 1], 'ˈ' | 'ˌ') {
+                        out.insert(j, m);
+                    }
+                }
+                out.push(c);
+                i += 2;
+                continue;
+            }
+        }
+        out.push(c);
+        i += 1;
+    }
+    out.into_iter().collect()
 }
 
 /// Rewrite Hindi number words left by the number reader (improved mode).
@@ -622,6 +1190,89 @@ mod tests {
         assert!(w("चलऽ").ends_with('ə'));
         assert!(w("ऐसन").starts_with("əi"));
         assert!(w("बाड़े").contains('ɽ'));
+    }
+
+    #[test]
+    fn maithili_final_short_vowels() {
+        let hi = Hindi::new(None);
+        let w = |s: &str| crate::ipa::strip_stress(&word(&hi, s, Lang::Mai));
+        // The vowel is said before the consonant it is written after.
+        for (word, ipa) in [
+            ("अछि", "ʌicʰ"),
+            ("छथि", "cʰʌitʰ"),
+            ("राति", "ɾaːit"),
+            ("आबि", "aːib"),
+            ("आँखि", "a\u{303}ikʰ"),
+            ("पानि", "paːin"),
+            ("मधु", "mʌudʰ"),
+            ("बालु", "baːul"),
+            ("काल्हि", "kaːilh"),
+            ("कहलनि", "kʌhələin"),
+            ("छन्हि", "cʰʌin"),
+            ("पोखरि", "poːkʰəiɾ"),
+            ("सुनि", "sʊin"),
+            ("लिखि", "liːkʰ"),
+            ("सकैथि", "səkəitʰ"),
+            ("रातिक", "ɾaːitək"),
+            ("पानिमे", "paːinmeː"),
+        ] {
+            assert_eq!(w(word), ipa, "{word}");
+        }
+        // Learned words keep it in place.
+        for word in [
+            "संस्कृति",
+            "शक्ति",
+            "स्थिति",
+            "व्यक्ति",
+            "अनुमति",
+            "गति",
+            "नीति",
+            "रणनीति",
+            "यदि",
+            "आदि",
+            "विधि",
+            "वस्तु",
+            "गुरु",
+            "मृत्यु",
+            "हालांकि",
+            "यद्यपि",
+            "शांति",
+            "किछु",
+        ] {
+            let r = w(word);
+            assert!(r.ends_with('ɪ') || r.ends_with('ʊ'), "{word}: {r}");
+        }
+        // Words read as their shorter spelling, and the endings that lose h.
+        assert_eq!(w("नहि"), "nəi");
+        assert_eq!(w("एहि"), "əi");
+        assert_eq!(w("जाहि"), "ɟəi");
+        assert_eq!(w("तखनहि"), "tʌkʰnəi");
+        assert_eq!(w("कतहु"), "kʌtəu");
+        assert_eq!(w("कहलहुँ"), "kʌhələu\u{303}");
+        // A verb stem in ह keeps it.
+        assert_eq!(w("रहि"), "ɾʌih");
+    }
+
+    #[test]
+    fn maithili_sounds() {
+        let hi = Hindi::new(None);
+        let w = |s: &str| crate::ipa::strip_stress(&word(&hi, s, Lang::Mai));
+        assert_eq!(w("देश"), "deːs");
+        assert_eq!(w("भाषा"), "bʰaːsaː");
+        assert_eq!(w("विद्या"), "bɪdjaː");
+        assert_eq!(w("नव"), "nʌb");
+        assert_eq!(w("स्वयं"), "sʋʌjəm");
+        assert_eq!(w("क्षेत्र"), "cʰeːtɾə");
+        assert_eq!(w("शिक्षा"), "sɪcʰːaː");
+        assert_eq!(w("कएल"), "kəel");
+        assert_eq!(w("आओत"), "aːot");
+        assert_eq!(w("कऽ"), "kəː");
+        assert_eq!(w("तैँ"), "təi\u{303}");
+        // The short antepenultimate.
+        assert_eq!(w("एकरा"), "ekɾaː");
+        assert_eq!(w("एकर"), "eːkəɾ");
+        assert_eq!(w("देखलक"), "dekʰələk");
+        assert_eq!(w("उल्लेख"), "ʊlːeːkʰ");
     }
 
     #[test]

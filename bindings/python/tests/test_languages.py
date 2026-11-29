@@ -206,6 +206,15 @@ def test_tagalog():
     assert uccharan.normalize("3:30", "tl").text == "alas tres y medya"
 
 
+def test_maithili_final_short_vowels():
+    # A final short i or u is said before its consonant in improved mode;
+    # compatible mode keeps the reading of the letters.
+    assert uccharan.phonemize("अछि", lang="mai", improved=True) == "ʌicʰ"
+    assert uccharan.phonemize("राति", lang="mai", improved=True) == "ɾˈaːit"
+    assert uccharan.phonemize("संस्कृति", lang="mai", improved=True).endswith("ɪ")
+    assert uccharan.phonemize("अछि", lang="mai") == "ˈʌcʰɪ"
+
+
 def test_thai():
     # Segmentation, the tone rules, numbers in Thai words.
     assert "th" in uccharan.LANGUAGES
