@@ -1496,7 +1496,7 @@ impl Phonemizer {
                     };
                     let start = items.len();
                     items.extend(norm::expand_with(chunk, nl, opt.normalize, !compat));
-                    if !compat && matches!(opt.lang, Lang::Bho | Lang::Mai) {
+                    if !compat && matches!(opt.lang, Lang::Bho | Lang::Mai | Lang::Mag) {
                         bho::adapt_numbers(&mut items[start..], opt.lang);
                     }
                 }

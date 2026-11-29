@@ -1457,7 +1457,7 @@ fn indic_numbers_in_their_own_script() {
         (Lang::Sd, Some(45.5), 45.5),
         (Lang::Bho, Some(13.0), 1.0),
         (Lang::Mai, Some(12.5), 1.0),
-        (Lang::Mag, Some(11.5), 1.0),
+        (Lang::Mag, Some(13.0), 1.0),
         (Lang::Doi, Some(11.5), 1.0),
         (Lang::Brx, Some(11.5), 1.0),
         (Lang::Sat, Some(1.0), 1.0),

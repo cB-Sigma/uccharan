@@ -1364,7 +1364,7 @@ impl Cx<'_> {
         // the reference does) and in their own words in improved mode.
         if l.hindi_like() || (l.hindi_voice() && !improved) || l.indic().is_none() {
             let mut items = crate::norm::expand_with(c, Lang::Hi, Normalize::Natural, improved);
-            if matches!(l, Lang::Bho | Lang::Mai) {
+            if matches!(l, Lang::Bho | Lang::Mai | Lang::Mag) {
                 crate::bho::adapt_numbers(&mut items, l);
             }
             return items;

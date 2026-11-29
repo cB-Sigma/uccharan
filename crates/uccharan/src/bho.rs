@@ -1055,15 +1055,36 @@ fn short_glides(ipa: &str) -> String {
     out.into_iter().collect()
 }
 
-/// Rewrite Hindi number words left by the number reader (improved mode).
+/// More number words; पाँच has a nasal vowel in all three languages. Maithili: चारि, साठि, सत्तरि, उनैस, पन्द्रह, सोड़ह
+/// (Wikipedia, "Maithili grammar", Numerals; the Maithili numerals of
+/// Wiktionary).
+const DIGITS_ALL: &[(&str, &str)] = &[("पांच", "पाँच")];
+const DIGITS_MAI: &[(&str, &str)] = &[
+    ("चार", "चारि"),
+    ("पंद्रह", "पन्द्रह"),
+    ("सोलह", "सोड़ह"),
+    ("उन्नीस", "उनैस"),
+    ("साठ", "साठि"),
+    ("सत्तर", "सत्तरि"),
+];
+
+/// Rewrite the Hindi number words that the number reader wrote for a number
+/// in digits (improved mode); a number word the author wrote is read as
+/// written.
 pub fn adapt_numbers(items: &mut [Item], lang: Lang) {
     let table = match lang {
         Lang::Mai => NUMBERS_MAI,
         Lang::Mag => NUMBERS_MAG,
         _ => NUMBERS_BHO,
     };
-    for it in items {
-        if let Some((_, to)) = table.iter().find(|(from, _)| *from == it.text) {
+    let digits: &[(&str, &str)] = if lang == Lang::Mai { DIGITS_MAI } else { &[] };
+    for it in items.iter_mut().filter(|it| it.generated) {
+        if let Some((_, to)) = table
+            .iter()
+            .chain(DIGITS_ALL)
+            .chain(digits)
+            .find(|(from, _)| *from == it.text)
+        {
             it.text = (*to).to_string();
         }
     }
@@ -1322,6 +1343,28 @@ mod tests {
         assert_eq!(w("एकर"), "eːkəɾ");
         assert_eq!(w("देखलक"), "dekʰələk");
         assert_eq!(w("उल्लेख"), "ʊlːeːkʰ");
+    }
+
+    #[test]
+    fn number_words_from_digits_only() {
+        let it = |t: &str, generated: bool| {
+            let mut i = Item::word(t);
+            i.generated = generated;
+            i
+        };
+        let mut items = vec![
+            it("दो", false),
+            it("दो", true),
+            it("चार", true),
+            it("पांच", true),
+        ];
+        adapt_numbers(&mut items, Lang::Mai);
+        let texts: Vec<&str> = items.iter().map(|i| i.text.as_str()).collect();
+        assert_eq!(texts, ["दो", "दू", "चारि", "पाँच"]);
+        let mut items = vec![it("दो", true), it("छह", true)];
+        adapt_numbers(&mut items, Lang::Mag);
+        assert_eq!(items[0].text, "दू");
+        assert_eq!(items[1].text, "छव");
     }
 
     #[test]

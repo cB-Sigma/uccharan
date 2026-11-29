@@ -191,6 +191,11 @@ fn maithili_final_short_vowels() {
     {
         assert_eq!(p.phonemize(word, &compatible), ipa, "{word}");
     }
+    // Numbers in digits take the Maithili words; Magahi its own.
+    assert_eq!(strip(p.phonemize("4", &improved)), "caːiɾ");
+    let mut mag = Options::new(Lang::Mag);
+    mag.mode = Mode::Improved;
+    assert_eq!(strip(p.phonemize("2", &mag)), "duː");
 }
 
 #[test]
