@@ -5,6 +5,16 @@ All notable changes are listed here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- A currency sign written apart after the amount ("25 €", "3 $") was dropped in Persian, Korean
+  and the languages read with Hindi numbers (Hindi, Bhojpuri, Maithili, Magahi, and Sanskrit,
+  Dogri and Bodo in compatible mode), in the phonemiser and in normalise-only mode: it is now read
+  as when it is written on the amount (*25 €* بیست و پنج یورو, 이십오 유로, पच्चीस यूरो). Korean
+  also reads £, ¥ and ₩ after the amount, Tagalog reads "10 %" as "10%" (sampung porsiyento),
+  and the phonemiser's improved mode says the rupee sign after the amount in the other Indian
+  languages ("100 ₹"), as normalise-only mode does. The held-out sentences are read as before.
+
 ## [1.2.0] - 2026-11-29
 
 ### Added

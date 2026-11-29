@@ -1014,6 +1014,27 @@ impl Cx<'_> {
                 );
             }
         }
+        // "25 €" in Persian, Korean and the languages read with Hindi
+        // numbers: the amount and its sign, read as "25€".
+        if let Some(sign) = next {
+            let improved = self.opt.mode == Mode::Improved;
+            if is_number(t)
+                && !ch.dot
+                && crate::norm::signs_after_amount(dl, improved).contains(&sign)
+            {
+                let c = Chunk {
+                    text: format!("{t}{sign}"),
+                    dot: false,
+                    tight: false,
+                };
+                let items = self.expand(&c, dl);
+                let out = self.join(&items, dl);
+                return (
+                    2,
+                    self.piece(src.start..end_of(i + 1), out, SpanKind::Money, dl, Some(t)),
+                );
+            }
+        }
         // "25,50 €": an amount and its currency sign.
         if let (Some(lat), Some(sign)) = (dl.latin(), next) {
             let code = lat.numbers.code_sign(sign);

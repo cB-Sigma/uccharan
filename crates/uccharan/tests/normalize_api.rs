@@ -1531,3 +1531,67 @@ fn korean_forms() {
         assert_eq!(n.text, want, "{t}");
     }
 }
+
+/// A currency sign written apart after the amount ("25 €") is read as when
+/// it is written on it ("25€"), in both modes of the phonemiser and in
+/// normalise-only mode: Persian, Korean, the languages read with Hindi
+/// numbers, and the rupee sign of the other Indian languages.
+#[test]
+fn currency_sign_written_apart_after_the_amount() {
+    let improved = NormOptions {
+        mode: Mode::Improved,
+        ..NormOptions::default()
+    };
+    for (t, l, want) in [
+        ("25 €", Lang::Fa, "بیست و پنج یورو"),
+        ("۲۵ €", Lang::Fa, "بیست و پنج یورو"),
+        ("3 $", Lang::Fa, "سه دلار"),
+        ("25 €", Lang::Ko, "이십오 유로"),
+        ("3 $", Lang::Ko, "삼 달러"),
+        ("500 ¥", Lang::Ko, "오백엔"),
+        ("25 €", Lang::Hi, "पच्चीस यूरो"),
+        ("2 £", Lang::Hi, "दो पाउंड"),
+        ("25 €", Lang::Bho, "पच्चीस यूरो"),
+        ("10 %", Lang::Tl, "sampung porsiyento"),
+    ] {
+        for o in [NormOptions::default(), improved.clone()] {
+            let n = normalize(p(), t, l, &o);
+            check(t, &n);
+            assert_eq!(n.text, want, "{t} ({l:?}, {:?})", o.mode);
+            assert!(n
+                .spans
+                .iter()
+                .any(|s| matches!(s.kind, SpanKind::Money | SpanKind::Percent)));
+        }
+    }
+    // Sanskrit reads Hindi numbers (and their currency words) in compatible
+    // mode only.
+    assert_eq!(norm("25 €", Lang::Sa).text, "पच्चीस यूरो");
+    for (spaced, glued, l, modes) in [
+        ("25 €", "25€", Lang::Fa, &[Mode::Improved][..]),
+        ("3 $", "3$", Lang::Fa, &[Mode::Improved]),
+        ("25 €", "25€", Lang::Ko, &[Mode::Improved]),
+        ("3 $", "3$", Lang::Ko, &[Mode::Improved]),
+        ("25 €", "25€", Lang::Hi, &[Mode::Compatible, Mode::Improved]),
+        (
+            "25 €",
+            "25€",
+            Lang::Mai,
+            &[Mode::Compatible, Mode::Improved],
+        ),
+        ("25 €", "25€", Lang::Doi, &[Mode::Compatible]),
+        ("100 ₹", "₹100", Lang::Gu, &[Mode::Improved]),
+        ("100 ₹", "₹100", Lang::Ta, &[Mode::Improved]),
+        ("10 %", "10%", Lang::Tl, &[Mode::Compatible, Mode::Improved]),
+    ] {
+        for &mode in modes {
+            let mut o = Options::new(l);
+            o.mode = mode;
+            let a = p().phonemize(spaced, &o);
+            let b = p().phonemize(glued, &o);
+            let bare = p().phonemize(spaced.trim_matches(|c: char| !c.is_ascii_digit()), &o);
+            assert_eq!(a, b, "{spaced} ({l:?}, {mode:?})");
+            assert_ne!(a, bare, "{spaced} ({l:?}, {mode:?}): the sign is read");
+        }
+    }
+}

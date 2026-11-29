@@ -7,7 +7,7 @@
 //! Indian digit grouping (`1,00,000`) and Devanagari digits. Everything else
 //! falls back to reading runs of letters, digits and named symbols in order.
 
-use crate::text::{runs, Chunk, Script};
+use crate::text::{self, runs, Chunk, Script};
 use crate::{Lang, Normalize};
 
 /// One word-like unit handed to a language module.
@@ -612,6 +612,52 @@ pub fn join_currency(chunks: &[Chunk]) -> Vec<Chunk> {
                 && split_number(&prev.text).is_some()
             {
                 prev.text.push_str(&c.text);
+                continue;
+            }
+        }
+        out.push(c.clone());
+    }
+    out
+}
+
+/// The currency signs that the number reader of `lang` reads when they are
+/// written straight after an amount ("25€"), for languages other than
+/// English and the Latin-script ones (which join them themselves).
+/// `own_numbers`: Sanskrit, Dogri and Bodo read numbers in their own words
+/// (improved mode), which have no currency words, rather than in Hindi.
+pub fn signs_after_amount(lang: Lang, own_numbers: bool) -> &'static [&'static str] {
+    match lang {
+        Lang::Fa => &["﷼", "$", "€"],
+        Lang::Ko => &["₩", "$", "€", "£", "¥"],
+        l if l.hindi_like() || (l.hindi_voice() && !own_numbers) => &["$", "£", "€", "₹"],
+        _ => &[],
+    }
+}
+
+/// True when `s` is an amount written with digits (ASCII, Indic or
+/// Arabic-Indic) and group or decimal signs.
+fn is_amount(s: &str) -> bool {
+    s.chars()
+        .next()
+        .is_some_and(|c| text::indic_digit(c).is_some() || c.is_ascii_digit())
+        && s.chars().all(|c| {
+            c.is_ascii_digit()
+                || text::indic_digit(c).is_some()
+                || matches!(c, ',' | '.' | '٬' | '٫' | '/')
+        })
+        && !s.ends_with(['.', ',', '/'])
+}
+
+/// An amount followed by a currency sign written apart ("25 €", "۲۵ €")
+/// joined into one chunk ("25€"), for a reader that knows the sign after
+/// the amount (`signs`, from [`signs_after_amount`]).
+pub fn join_signs_after(chunks: &[Chunk], signs: &[&str]) -> Vec<Chunk> {
+    let mut out: Vec<Chunk> = Vec::with_capacity(chunks.len());
+    for c in chunks {
+        if let Some(prev) = out.last_mut() {
+            if signs.contains(&c.text.as_str()) && !prev.dot && is_amount(&prev.text) {
+                prev.text.push_str(&c.text);
+                prev.dot = c.dot;
                 continue;
             }
         }

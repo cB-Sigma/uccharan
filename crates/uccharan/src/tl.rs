@@ -628,14 +628,19 @@ pub fn read(texts: &[&str], i: usize) -> Option<Reading> {
     if let Some(w) = date(raw) {
         return reading(1, w, SpanKind::Date, raw);
     }
-    // Percentages.
-    if let Some(p) = raw.strip_suffix('%') {
+    // Percentages ("10%", and "10 %" with the sign written apart).
+    let (p, used) = match raw.strip_suffix('%') {
+        Some(p) => (Some(p), 1),
+        None if next == Some("%") && number(raw).is_some() => (Some(raw), 2),
+        None => (None, 1),
+    };
+    if let Some(p) = p {
         let (w, d) = number(p)?;
         let words = match d {
             Some(_) => format!("{} porsiyento", link(&decimal(w, d))),
             None => format!("{} porsiyento", link(&cardinal(w))),
         };
-        return reading(1, words, SpanKind::Percent, p);
+        return reading(used, words, SpanKind::Percent, p);
     }
     // "50 pesos": Spanish-derived words, as with the sign.
     if let Some((w, None)) = number(raw) {

@@ -1114,6 +1114,15 @@ impl Phonemizer {
                     with_sign = norm::join_currency(chunks);
                     &with_sign
                 }
+                // "25 €" in Persian, Korean and the languages read with
+                // Hindi numbers: the reader knows "25€".
+                None if opt.normalize == Normalize::Natural
+                    && !norm::signs_after_amount(opt.lang, !compat).is_empty() =>
+                {
+                    with_sign =
+                        norm::join_signs_after(chunks, norm::signs_after_amount(opt.lang, !compat));
+                    &with_sign
+                }
                 _ => chunks,
             };
             let mut skip_next = false;
@@ -1412,7 +1421,19 @@ impl Phonemizer {
                         .text
                         .strip_prefix('₹')
                         .is_some_and(|a| a.starts_with(|c: char| c.is_numeric()));
-                    if !compat && rupees && items.len() > start {
+                    // "100 ₹": the sign written apart after the amount.
+                    let rupees_after = !compat
+                        && natural
+                        && next == Some("₹")
+                        && !chunk.dot
+                        && chunk
+                            .text
+                            .chars()
+                            .all(|c| c.is_numeric() || c == ',' || c == '.');
+                    if rupees_after && items.len() > start {
+                        skip_next = true;
+                    }
+                    if !compat && (rupees || rupees_after) && items.len() > start {
                         if let Some(w) = Lang::parse(&g.tag).and_then(normalize_api::rupee_word) {
                             items.push(norm::Item::word(w));
                         }

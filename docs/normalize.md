@@ -333,7 +333,8 @@ Number spans carry `value` (the digits read).
   چهار, 1000 هزار), in both modes (the phonemiser's compatible mode keeps the reference voice's
   number words); ordinals written with -م, -ام or -مین (۳م سوم, ۳۰ام سی‌ام, ۲۱مین بیست و یکمین);
   decimals with ٫ or a slash between two numbers (۳٫۵ and ۳/۵ سه ممیز پنج); `%` درصد; clock
-  times (۱۰:۳۰ ده و سی دقیقه, ۶:۰۰ شش); amounts with ﷼ (ریال), $ (دلار) and € (یورو); dates
+  times (۱۰:۳۰ ده و سی دقیقه, ۶:۰۰ شش); amounts with ﷼ (ریال), $ (دلار) and € (یورو), before or
+  after the amount, on it or apart (۲۵ € بیست و پنج یورو); dates
   year/month/day or day/month/year with / - or ., the day as an ordinal and the month by name:
   the Solar Hijri months of Iran's calendar for years below 1700 (۱۴۰۲/۰۵/۱۲ دوازدهم مرداد هزار و
   چهارصد و دو), the Gregorian ones (CLDR) from 1700 (12/05/2024 دوازدهم مه دو هزار و بیست و چهار).
@@ -377,7 +378,7 @@ Number spans carry `value` (the digits read).
   and a few more; Sino-Korean ones (also the default): 원 분 년 월 일 층 번 초 회 호 도 위 세 주
   개월 퍼센트 …. 6월 유월, 10월 시월; ordinals with 번째 or 째 (1번째 첫번째, 2번째 두번째) and 제
   (제3장 제삼 장); decimals with 점 and the digits one by one (3.14 삼 점 일사); money (₩25,000 이만
-  오천원, 1000원 천원, $5 오 달러, € £ ¥); per cent (오십 퍼센트); dates (2024.3.1, 2024-03-01,
+  오천원, 1000원 천원, $5 오 달러, € £ ¥, also after the amount: 25 € 이십오 유로); per cent (오십 퍼센트); dates (2024.3.1, 2024-03-01,
   2024/03/01 이천이십사년 삼월 일일); clock times with native hours and Sino-Korean minutes (10:30
   열시 삼십분); ranges (3~5명 세에서 다섯명); fractions (1/2 이분의 일); telephone numbers digit by
   digit with 공 (010-1234-5678 공일공 일이삼사 오육칠팔); units (5km 오 킬로미터). Chinese characters
