@@ -469,6 +469,9 @@ the command line):
 Integration guides: [sherpa-onnx](docs/integrations/sherpa-onnx.md),
 [Piper](docs/integrations/piper.md), [Kokoro](docs/integrations/kokoro.md),
 [bolo](docs/integrations/bolo.md). Details of each profile: [docs/profiles.md](docs/profiles.md).
+To run Kokoro's own `KPipeline` without espeak-ng, `uccharan.compat.misaki` replaces misaki's
+espeak-ng fallback and its espeak-ng G2P (Spanish, French, Hindi, Italian, Brazilian Portuguese):
+see [Kokoro: without espeak-ng](docs/integrations/kokoro.md#without-espeak-ng).
 
 ## Normalise-only mode
 

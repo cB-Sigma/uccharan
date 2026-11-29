@@ -5,6 +5,21 @@ All notable changes are listed here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- `uccharan.compat.misaki` (Python): `UccharanFallback` and `UccharanG2P`, stand-ins for misaki's
+  `EspeakFallback` (English words outside misaki's dictionaries) and `EspeakG2P` (the languages
+  Kokoro reads through espeak-ng: Spanish, French, Hindi, Italian, Brazilian Portuguese), with the
+  same interface and misaki's symbol tables, backed by compatible mode. `install()` makes
+  `kokoro.KPipeline` build them instead of the espeak-ng ones; `use_uccharan(pipeline)` switches an
+  existing pipeline. Tested with kokoro 0.9.4 and misaki 0.9.4; a `--no-deps` recipe installs
+  Kokoro without phonemizer-fork and espeakng-loader. On held-out sets the fallback gives
+  espeak-ng's token for 75.0 % (en-US) and 73.6 % (en-GB) of the fallback calls in sentences, and
+  the G2P's token error against `EspeakG2P` is 0.11 % (Hindi) to 0.53 % (French). The old module
+  `uccharan.compat` (`EspeakBackend`) is unchanged, now as a package. New tools
+  `tools/eval/misaki_compat_eval.py` and `tools/eval/misaki_compat_e2e.py`; see
+  docs/integrations/kokoro.md, "Without espeak-ng".
+
 ### Fixed
 
 - `python -m uccharan.packs --all` downloaded the CC BY-SA 4.0 stress packs `stress-ru` and

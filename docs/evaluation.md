@@ -2140,6 +2140,10 @@ clause, and *lives*/*live*.
 Words outside misaki's dictionaries are where the two fallbacks differ (espeak-ng's spelling rules
 against uccharan's CMUdict-based lexicon and rules), mostly foreign names.
 
+Kokoro's own pipeline with uccharan in place of misaki's espeak-ng fallback and espeak-ng G2P
+(`uccharan.compat.misaki`) is measured in [Kokoro: without espeak-ng](integrations/kokoro.md#agreement-with-the-espeak-ng-path)
+(`tools/eval/misaki_compat_eval.py`, `tools/eval/misaki_compat_e2e.py`).
+
 ### English: speed against misaki
 
 ```sh

@@ -61,6 +61,10 @@ backend = EspeakBackend("en-us", preserve_punctuation=True, with_stress=True)
 backend.phonemize(["Hello, world."], strip=True)             # ['həlˈoʊ, wˈɜːld.']
 ```
 
+For Kokoro's `KPipeline` without espeak-ng, `uccharan.compat.misaki` has stand-ins for misaki's
+`EspeakFallback` and `EspeakG2P`; call `install()` before importing kokoro
+([guide](https://github.com/cB-Sigma/uccharan/blob/main/docs/integrations/kokoro.md#without-espeak-ng)).
+
 A command-line program is installed as `uccharan` (`uccharan -l hi -p piper "नमस्ते"`).
 It reads standard input as UTF-8, or as UTF-16 or UTF-32 with a byte order mark (as Notepad and
 PowerShell write files), and always writes UTF-8.

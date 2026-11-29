@@ -22,7 +22,7 @@ import re
 from collections.abc import Iterable
 from typing import Union
 
-from . import _native, _need
+from .. import _native, _need
 
 _VOWEL = "aeiouæɑɒɐɔəɚɛɜɪʊʌᵻ"
 _STRESS = "ˈˌ"

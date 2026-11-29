@@ -65,6 +65,13 @@ licensed under the Apache License, Version 2.0. The port follows its
 dictionary lookup, stress, suffix, number and sub-word logic; spaCy's tagger
 and the espeak-ng fallback were replaced.
 
+bindings/python/python/uccharan/compat/misaki.py reproduces the symbol
+replacements of misaki 0.9.4's espeak module (https://github.com/hexgrad/misaki,
+misaki/espeak.py: the espeak-ng to misaki table of EspeakFallback and the
+espeak-ng to Kokoro table of EspeakG2P), Copyright hexgrad, licensed under the
+Apache License, Version 2.0, applied in the same order so that its classes give
+the same symbols as misaki's. No espeak-ng or phonemizer code is used.
+
 Third-party data: misaki's English dictionaries
 ------------------------------------------------
 

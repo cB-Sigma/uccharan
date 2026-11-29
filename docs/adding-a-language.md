@@ -51,7 +51,7 @@ Kn "kn" ["kn-in", "kan"] Brahmic(0x0c80), Some(include_str!("../lang/kn.lang"));
 ```
 
 (variant, canonical tag, other accepted names, script, language file). Add the tag to the language
-lists of the Python package (`bindings/python/python/uccharan/__init__.py`, `compat.py`) and the
+lists of the Python package (`bindings/python/python/uccharan/__init__.py`, `compat/__init__.py`) and the
 npm package (`bindings/wasm/index.js`).
 
 ## 4. Write the language file

@@ -1,0 +1,367 @@
+{
+ "set": "heldout",
+ "machine": "Intel(R) Xeon(R) Processor @ 2.10GHz, 4 logical CPUs, Linux 6.18.44-fc-v880",
+ "python": "3.12.13",
+ "uccharan": "1.1.0",
+ "misaki": "0.9.4",
+ "phonemizer": "3.3.2",
+ "espeak_ng": "1.52.0",
+ "espeak_ng_library": "espeakng-loader 0.2.4",
+ "english": [
+  {
+   "accent": "en-us",
+   "fallback_sentences": {
+    "distinct_tokens": 132,
+    "calls": 376,
+    "exact_distinct": 0.5378787878787878,
+    "exact_calls": 0.75,
+    "exact_distinct_ignoring_stress": 0.5606060606060606,
+    "token_error_rate_distinct": 0.1797520661157025,
+    "ms_per_token_espeak": 0.07891471212436348,
+    "ms_per_token_uccharan": 0.03864159090440036
+   },
+   "fallback_words": {
+    "distinct_tokens": 583,
+    "calls": 583,
+    "exact_distinct": 0.3053173241852487,
+    "exact_calls": 0.3053173241852487,
+    "exact_distinct_ignoring_stress": 0.34305317324185247,
+    "token_error_rate_distinct": 0.24918793503480277,
+    "ms_per_token_espeak": 0.07629859176804889,
+    "ms_per_token_uccharan": 0.0488934168093711
+   },
+   "sentences": 3000,
+   "sentences_exact": 0.9713333333333334,
+   "sentences_with_fallback": 315,
+   "those_exact": 0.726984126984127,
+   "ms_per_sentence_g2p_espeak_fallback": 2.138808588681665,
+   "ms_per_sentence_g2p_uccharan_fallback": 2.126821123005963
+  },
+  {
+   "accent": "en-gb",
+   "fallback_sentences": {
+    "distinct_tokens": 143,
+    "calls": 387,
+    "exact_distinct": 0.5384615384615384,
+    "exact_calls": 0.7364341085271318,
+    "exact_distinct_ignoring_stress": 0.5664335664335665,
+    "token_error_rate_distinct": 0.18691588785046728,
+    "ms_per_token_espeak": 0.05116400699569987,
+    "ms_per_token_uccharan": 0.022598965035438442
+   },
+   "fallback_words": {
+    "distinct_tokens": 574,
+    "calls": 574,
+    "exact_distinct": 0.28222996515679444,
+    "exact_calls": 0.28222996515679444,
+    "exact_distinct_ignoring_stress": 0.32578397212543553,
+    "token_error_rate_distinct": 0.28084818407399054,
+    "ms_per_token_espeak": 0.0491961358886506,
+    "ms_per_token_uccharan": 0.02861836236968865
+   },
+   "sentences": 3000,
+   "sentences_exact": 0.9673333333333334,
+   "sentences_with_fallback": 326,
+   "those_exact": 0.6993865030674846,
+   "ms_per_sentence_g2p_espeak_fallback": 2.1711512716634993,
+   "ms_per_sentence_g2p_uccharan_fallback": 2.1601123220004106
+  }
+ ],
+ "other": [
+  {
+   "language": "es",
+   "sentences": 1012,
+   "exact": 0.6847826086956522,
+   "token_error_rate": 0.004575007356656247,
+   "token_error_rate_ignoring_stress": 0.002926005918638158,
+   "ms_per_sentence_espeak": 0.2491343181812949,
+   "ms_per_sentence_uccharan": 0.18023986758958682,
+   "top_differences": [
+    [
+     "ˈ→∅",
+     138
+    ],
+    [
+     "∅→ˈ",
+     68
+    ],
+    [
+     "e→ɛ",
+     56
+    ],
+    [
+     "ɛ→e",
+     47
+    ],
+    [
+     "ˈ→ˌ",
+     38
+    ],
+    [
+     "∅→ˌ",
+     28
+    ],
+    [
+     "ʃ→s",
+     26
+    ],
+    [
+     "ŋ→n",
+     26
+    ],
+    [
+     "∅→ɡ",
+     25
+    ],
+    [
+     "ˌ→∅",
+     25
+    ],
+    [
+     "e→∅",
+     25
+    ],
+    [
+     "∅→e",
+     24
+    ]
+   ]
+  },
+  {
+   "language": "fr-fr",
+   "sentences": 1012,
+   "exact": 0.6739130434782609,
+   "token_error_rate": 0.005292969936740908,
+   "token_error_rate_ignoring_stress": 0.004395055393900932,
+   "ms_per_sentence_espeak": 0.423792803360132,
+   "ms_per_sentence_uccharan": 0.18374020750911318,
+   "top_differences": [
+    [
+     "z→∅",
+     168
+    ],
+    [
+     "ˈ→∅",
+     53
+    ],
+    [
+     "∅→z",
+     45
+    ],
+    [
+     "∅→ˈ",
+     38
+    ],
+    [
+     "t→∅",
+     35
+    ],
+    [
+     " →∅",
+     20
+    ],
+    [
+     "ˌ→ˈ",
+     18
+    ],
+    [
+     "ˌ→∅",
+     17
+    ],
+    [
+     "s→∅",
+     17
+    ],
+    [
+     "∅→ ",
+     14
+    ],
+    [
+     "∅→ə",
+     13
+    ],
+    [
+     "ɛ→∅",
+     10
+    ]
+   ]
+  },
+  {
+   "language": "hi",
+   "sentences": 3000,
+   "exact": 0.9906666666666667,
+   "token_error_rate": 0.0011042842909332448,
+   "token_error_rate_ignoring_stress": 0.0008635004981733643,
+   "ms_per_sentence_espeak": 0.07923261099980057,
+   "ms_per_sentence_uccharan": 0.02575584366665377,
+   "top_differences": [
+    [
+     "ˈ→∅",
+     15
+    ],
+    [
+     "ə→∅",
+     8
+    ],
+    [
+     "a→∅",
+     7
+    ],
+    [
+     "a→ə",
+     6
+    ],
+    [
+     "ː→∅",
+     6
+    ],
+    [
+     "ˌ→ˈ",
+     5
+    ],
+    [
+     "t→ʈ",
+     4
+    ],
+    [
+     "n→∅",
+     4
+    ],
+    [
+     " →∅",
+     4
+    ],
+    [
+     "∅→ˈ",
+     3
+    ],
+    [
+     "ʰ→∅",
+     3
+    ],
+    [
+     "χ→∅",
+     3
+    ]
+   ]
+  },
+  {
+   "language": "it",
+   "sentences": 1012,
+   "exact": 0.7450592885375494,
+   "token_error_rate": 0.004637908557056658,
+   "token_error_rate_ignoring_stress": 0.002953494006483842,
+   "ms_per_sentence_espeak": 0.4176311907115528,
+   "ms_per_sentence_uccharan": 0.26068773418909236,
+   "top_differences": [
+    [
+     "ˈ→∅",
+     157
+    ],
+    [
+     "∅→ˈ",
+     92
+    ],
+    [
+     "ɛ→e",
+     39
+    ],
+    [
+     "ː→∅",
+     32
+    ],
+    [
+     "a→∅",
+     30
+    ],
+    [
+     " →∅",
+     30
+    ],
+    [
+     "u→ʊ",
+     24
+    ],
+    [
+     "ʊ→u",
+     24
+    ],
+    [
+     "ɔ→o",
+     22
+    ],
+    [
+     "ˈ→ˌ",
+     21
+    ],
+    [
+     "e→ɛ",
+     20
+    ],
+    [
+     "i→ɪ",
+     15
+    ]
+   ]
+  },
+  {
+   "language": "pt-br",
+   "sentences": 1012,
+   "exact": 0.6472332015810277,
+   "token_error_rate": 0.005133872044570297,
+   "token_error_rate_ignoring_stress": 0.002612979717752147,
+   "ms_per_sentence_espeak": 0.3598308992090449,
+   "ms_per_sentence_uccharan": 0.16987846936759388,
+   "top_differences": [
+    [
+     "ˌ→∅",
+     146
+    ],
+    [
+     "ˈ→∅",
+     119
+    ],
+    [
+     "∅→ˈ",
+     92
+    ],
+    [
+     "∅→ˌ",
+     51
+    ],
+    [
+     "j→y",
+     40
+    ],
+    [
+     " →∅",
+     19
+    ],
+    [
+     "y→j",
+     18
+    ],
+    [
+     "ɛ→i",
+     18
+    ],
+    [
+     "s→z",
+     17
+    ],
+    [
+     "w→ʊ",
+     17
+    ],
+    [
+     "ˈ→ˌ",
+     17
+    ],
+    [
+     "∅→æ",
+     14
+    ]
+   ]
+  }
+ ]
+}

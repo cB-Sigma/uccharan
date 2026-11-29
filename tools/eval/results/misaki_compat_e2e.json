@@ -1,0 +1,80 @@
+{
+ "machine": "Intel(R) Xeon(R) Processor @ 2.10GHz, 4 logical CPUs, Linux 6.18.44-fc-v880",
+ "kokoro": "0.9.4",
+ "misaki": "0.9.4",
+ "torch": "2.15.0+cpu",
+ "asr": "faster-whisper:base",
+ "languages": [
+  {
+   "language": "en-us",
+   "voice": "af_heart",
+   "sentences": 20,
+   "wer_espeak": 0.0935672514619883,
+   "seconds_espeak": 43.70776536699941,
+   "wer_uccharan": 0.09941520467836257,
+   "seconds_uccharan": 43.38045519200023,
+   "identical_phonemes": 17
+  },
+  {
+   "language": "en-gb",
+   "voice": "bf_emma",
+   "sentences": 20,
+   "wer_espeak": 0.11042944785276074,
+   "seconds_espeak": 40.972868766999454,
+   "wer_uccharan": 0.10429447852760736,
+   "seconds_uccharan": 39.9124086009997,
+   "identical_phonemes": 15
+  },
+  {
+   "language": "es",
+   "voice": "ef_dora",
+   "sentences": 20,
+   "wer_espeak": 0.05238095238095238,
+   "seconds_espeak": 75.93019386299966,
+   "wer_uccharan": 0.06428571428571428,
+   "seconds_uccharan": 75.34971982500065,
+   "identical_phonemes": 17
+  },
+  {
+   "language": "fr",
+   "voice": "ff_siwis",
+   "sentences": 20,
+   "wer_espeak": 0.13262599469496023,
+   "seconds_espeak": 70.27354962400022,
+   "wer_uccharan": 0.13262599469496023,
+   "seconds_uccharan": 71.73422725599994,
+   "identical_phonemes": 15
+  },
+  {
+   "language": "hi",
+   "voice": "hf_alpha",
+   "sentences": 20,
+   "wer_espeak": 1.0,
+   "seconds_espeak": 39.913841880999826,
+   "wer_uccharan": 0.9823008849557522,
+   "seconds_uccharan": 42.43036185899928,
+   "identical_phonemes": 20
+  },
+  {
+   "language": "it",
+   "voice": "if_sara",
+   "sentences": 20,
+   "wer_espeak": 0.09192200557103064,
+   "seconds_espeak": 70.21963876599966,
+   "wer_uccharan": 0.06963788300835655,
+   "seconds_uccharan": 67.28375228200002,
+   "identical_phonemes": 16
+  },
+  {
+   "language": "pt-br",
+   "voice": "pf_dora",
+   "sentences": 20,
+   "wer_espeak": 0.07142857142857142,
+   "seconds_espeak": 69.23996053100018,
+   "wer_uccharan": 0.07714285714285714,
+   "seconds_uccharan": 68.80747250400054,
+   "identical_phonemes": 15
+  }
+ ],
+ "note": "hi: Whisper base does not transcribe the Hindi voice in Devanagari, so both WERs are near 1; the 20 phoneme strings were identical, so the audio was too."
+}

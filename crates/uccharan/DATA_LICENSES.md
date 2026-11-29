@@ -280,6 +280,7 @@ misaki's code is also Apache-2.0 and was ported with attribution (see `NOTICE`).
 | --- | --- | --- | --- |
 | `crates/uccharan/src/profile.rs` (`KOKORO_VOCAB`) | Symbol → id table of Kokoro-82M | `config.json` of hexgrad/Kokoro-82M | Apache-2.0 |
 | `crates/uccharan/src/profile.rs` (StyleTTS2-style table) | Symbol order used by Kitten TTS 0.8 and Matcha-TTS | KittenML/KittenTTS (Apache-2.0), shivammehta25/Matcha-TTS (MIT) | Apache-2.0 / MIT |
+| `bindings/python/python/uccharan/compat/misaki.py` | misaki's espeak → misaki (English fallback) and espeak → Kokoro (other languages) symbol replacements, in misaki's order | `misaki/espeak.py` of misaki 0.9.4 (hexgrad/misaki) | Apache-2.0 |
 
 Piper `phoneme_id_map`s are not stored; they are read from the voice's own
 `.onnx.json` at run time.
