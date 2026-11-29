@@ -5,6 +5,8 @@ All notable changes are listed here. The format follows
 
 ## [Unreleased]
 
+## [1.2.1] - 2026-11-29
+
 ### Fixed
 
 - A currency sign written apart after the amount ("25 €", "3 $") was dropped in Persian, Korean
