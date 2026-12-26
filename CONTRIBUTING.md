@@ -65,7 +65,7 @@ By contributing you agree that your contribution is licensed under the Apache Li
    (`pypi`, `crates`, `npm`; default all three). Each registry job is independent and skips a
    version that is already published.
 3. The GitHub release and its tag `vX.Y.Z` are created only by a run that includes `pypi`, after
-   the PyPI upload succeeded; the wheels, the sdist, the C library for each platform, the npm
+   the PyPI upload succeeded; the wheels, the sdist, the C library for each platform (Android and iOS included), the npm
    tarball and the language packs (`*.ucd` with `packs.sha256`) are attached to it. The wheel
    downloads en-GB and the Kokoro English packs from this release, so between the PyPI upload and
    the release (a few minutes) those two need `UCCHARAN_DATA_DIR`.

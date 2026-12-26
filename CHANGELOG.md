@@ -21,6 +21,14 @@ All notable changes are listed here. The format follows
   French, Hindi, Italian, Brazilian Portuguese and Mandarin; `tools/zh_kokoro.py` writes
   `data/sources/cmn/kokoro.tsv`.
 
+- **Android and iOS builds of the C library** on each release: `uccharan-android-<version>.zip`
+  (`libuccharan.so` and `libuccharan.a` for `arm64-v8a`, `armeabi-v7a` and `x86_64`, 16 KB pages,
+  Android 7.0 and later) and `uccharan-ios-<version>.zip` (`Uccharan.xcframework`: a static library
+  for devices and simulators, iOS 13 and later, with a module map for Swift). Built by
+  `tools/mobile/build-android.sh` and `tools/mobile/build-ios.sh`, which CI runs on every change.
+- **Wheels for musl libc** (Alpine Linux), x86-64 and arm64: `pip install uccharan` there no longer
+  builds from source.
+
 ### Changed
 
 - **Spanish, French, Italian, Portuguese and Hindi in the `kokoro` profile** are written as
