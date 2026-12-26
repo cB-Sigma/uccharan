@@ -465,25 +465,173 @@ fn kokoro_english(ipa: &str, gb: bool) -> String {
     s
 }
 
-/// Hindi (and embedded English) in espeak-style notation → Kokoro symbols:
-/// the published espeak → Kokoro mapping for non-English languages.
-fn kokoro_espeak(ipa: &str, english_word: bool) -> String {
-    let mut s = ipa.to_string();
-    if english_word {
-        for (a, b) in [
-            ("aɪ", "I"),
-            ("aʊ", "W"),
-            ("dʒ", "ʤ"),
-            ("eɪ", "A"),
-            ("oʊ", "O"),
-            ("əʊ", "Q"),
-            ("tʃ", "ʧ"),
-            ("ɔɪ", "Y"),
-        ] {
+/// Punctuation that misaki's espeak-ng front end keeps in place.
+const KOKORO_MARKS: &str = ";:,.!?¡¿—…\"«»“”(){}[]";
+
+/// English phonemes the reference writes as one unit (with a tie mark).
+const EN_TIE_ALWAYS: [&str; 11] = [
+    "tʃ", "dʒ", "aɪ", "aʊ", "eɪ", "oʊ", "əʊ", "ɔɪ", "iə", "eə", "ʊə",
+];
+/// English units only when no vowel follows (else the r or l starts the next syllable).
+const EN_TIE_US: [&str; 5] = ["ːɹ", "ɪɹ", "ʊɹ", "ɛɹ", "əl"];
+const EN_TIE_GB: [&str; 1] = ["əl"];
+const EN_VOWELS: &str = "aeiouæɑɒɐɔəɚɛɜɪʊʌᵻ";
+
+/// Multi-letter phonemes that are one unit in the reference output of each
+/// language, as far as misaki's espeak → Kokoro table renames them: affricates
+/// everywhere; the falling diphthongs of Spanish and Portuguese; Italian's
+/// geminate s and its z affricates; French has none of its own.
+fn kokoro_units(lang: Lang) -> &'static [&'static str] {
+    match lang {
+        Lang::Es => &["tʃ", "dʒ", "aɪ", "aʊ", "eɪ"],
+        Lang::It => &["tʃ", "dʒ", "ts", "dz", "ss", "aɪ", "eɪ"],
+        Lang::PtBr | Lang::Pt => &["tʃ", "dʒ", "aɪ", "aʊ", "eɪ", "ɔɪ"],
+        Lang::Fr => &["aɪ", "aʊ", "eɪ", "oʊ", "əʊ", "ɔɪ"],
+        Lang::Hi => &[],
+        _ => &["tʃ", "dʒ", "aɪ", "aʊ", "eɪ", "ɔɪ"],
+    }
+}
+
+/// `s` with `^` between the letters of each unit, scanning left to right.
+/// `guarded` units count only when no vowel follows them.
+fn tie_units(s: &str, units: &[&str], guarded: &[&str]) -> String {
+    let mut out = String::with_capacity(s.len() + 8);
+    let mut i = 0;
+    'scan: while i < s.len() {
+        let rest = &s[i..];
+        for (k, u) in units.iter().chain(guarded).enumerate() {
+            if !rest.starts_with(u) {
+                continue;
+            }
+            if k >= units.len() {
+                let next = rest[u.len()..].chars().find(|c| !crate::ipa::is_stress(*c));
+                if next.is_some_and(|c| EN_VOWELS.contains(c)) {
+                    continue;
+                }
+            }
+            let first = u.chars().next().map_or(0, char::len_utf8);
+            out.push_str(&u[..first]);
+            out.push('^');
+            out.push_str(&u[first..]);
+            i += u.len();
+            continue 'scan;
+        }
+        let c = rest.chars().next().unwrap_or(' ');
+        out.push(c);
+        i += c.len_utf8();
+    }
+    out
+}
+
+/// misaki's espeak → Kokoro replacements (`EspeakG2P`), in its order.
+const KOKORO_ESPEAK_TABLE: [(&str, &str); 11] = [
+    ("a^ɪ", "I"),
+    ("a^ʊ", "W"),
+    ("d^z", "ʣ"),
+    ("d^ʒ", "ʤ"),
+    ("e^ɪ", "A"),
+    ("o^ʊ", "O"),
+    ("s^s", "S"),
+    ("t^s", "ʦ"),
+    ("t^ʃ", "ʧ"),
+    ("ə^ʊ", "Q"),
+    ("ɔ^ɪ", "Y"),
+];
+
+/// One word in espeak-style notation → Kokoro symbols, the way misaki's
+/// espeak-ng front end writes the languages Kokoro reads through it: the
+/// word's units are found from its own language (`word_lang`; English words
+/// inside other text keep English units), then renamed.
+fn kokoro_espeak(ipa: &str, word_lang: Lang) -> String {
+    let tied = if word_lang.is_english() {
+        if word_lang == Lang::EnUs {
+            tie_units(ipa, &EN_TIE_ALWAYS, &EN_TIE_US)
+        } else {
+            tie_units(ipa, &EN_TIE_ALWAYS, &EN_TIE_GB)
+        }
+    } else if word_lang == Lang::Fr && ipa.chars().any(|c| "ɪʊɹʌæɒɜθðɐ".contains(c)) {
+        // An English loanword read by the French rules: its affricates are units too.
+        tie_units(ipa, &["aɪ", "aʊ", "eɪ", "oʊ", "əʊ", "ɔɪ", "tʃ", "dʒ"], &[])
+    } else {
+        tie_units(ipa, kokoro_units(word_lang), &[])
+    };
+    let mut s = tied;
+    for (a, b) in KOKORO_ESPEAK_TABLE {
+        if s.contains(a) {
             s = s.replace(a, b);
         }
     }
-    s.replace('-', "")
+    s.replace(['^', '-'], "")
+}
+
+/// The words of an analysed stretch in Kokoro symbols, separated by spaces.
+/// Words written together (`pit-stop`) are renamed as one, as the reference
+/// output is.
+fn kokoro_espeak_words(sentences: &[Sentence], out: &mut String) {
+    let mut first = true;
+    let mut unit = String::new();
+    let mut unit_lang: Option<Lang> = None;
+    for w in sentences.iter().flat_map(|s| &s.clauses).flat_map(|c| &c.words) {
+        if w.ipa.is_empty() {
+            continue;
+        }
+        let joined = w.glue && !first;
+        if !joined || unit_lang != Some(w.lang) {
+            if let Some(l) = unit_lang.take() {
+                out.push_str(&kokoro_espeak(&unit, l));
+                unit.clear();
+            }
+            if !first && !joined {
+                out.push(' ');
+            }
+        }
+        first = false;
+        unit.push_str(&w.ipa);
+        unit_lang = Some(w.lang);
+    }
+    if let Some(l) = unit_lang {
+        out.push_str(&kokoro_espeak(&unit, l));
+    }
+}
+
+/// Kokoro tokens for text in a language Kokoro reads through espeak-ng
+/// (Spanish, French, Hindi, Italian, Brazilian Portuguese; any other language
+/// is written the same way), as misaki's `EspeakG2P` gives them: punctuation
+/// stays where it is written (`¡ˈola, mˈundo!`), parentheses and quotation
+/// marks included, and the stretches between are read by `analyze` and
+/// renamed with misaki's table. Symbols outside the vocabulary are dropped.
+pub fn kokoro_espeak_text(text: &str, analyze: &dyn Fn(&str) -> Vec<Sentence>) -> String {
+    // misaki's bracket handling: guillemets become curly quotes.
+    let text = text.replace('«', "“").replace('»', "”");
+    let mut out = String::with_capacity(text.len() * 2);
+    let is_sep = |c: char| c.is_whitespace() || KOKORO_MARKS.contains(c);
+    let mut piece = String::new();
+    let mut rest = text.as_str();
+    while !rest.is_empty() {
+        // A run of marks and white space with at least one mark is kept as
+        // written; white space alone belongs to the stretch around it.
+        let run = rest.find(|c: char| !is_sep(c)).unwrap_or(rest.len());
+        let (head, tail) = rest.split_at(run);
+        if head.chars().any(|c| KOKORO_MARKS.contains(c)) {
+            if !piece.trim().is_empty() {
+                kokoro_espeak_words(&analyze(piece.trim()), &mut out);
+            }
+            piece.clear();
+            out.push_str(head);
+        } else {
+            piece.push_str(head);
+        }
+        let word = tail.find(is_sep).unwrap_or(tail.len());
+        piece.push_str(&tail[..word]);
+        rest = &tail[word..];
+    }
+    if !piece.trim().is_empty() {
+        kokoro_espeak_words(&analyze(piece.trim()), &mut out);
+    }
+    nfd(out.trim())
+        .chars()
+        .filter(|c| KOKORO_VOCAB.iter().any(|v| v.0 == *c))
+        .collect()
 }
 
 /// Kokoro token string for the analysed text. `lang` is the request language.
@@ -503,7 +651,7 @@ pub fn kokoro_tokens(sentences: &[Sentence], lang: Lang) -> String {
                 let t = if lang.is_english() && w.lang.is_english() {
                     kokoro_english(&w.ipa, lang == Lang::EnGb)
                 } else {
-                    kokoro_espeak(&w.ipa, w.lang.is_english())
+                    kokoro_espeak(&w.ipa, w.lang)
                 };
                 out.push_str(&t);
             }
