@@ -129,6 +129,24 @@ in simplified characters, so misaki reads traditional text character by characte
 end where misaki passes the letters through. Kokoro v1.1-zh, which uses a different symbol set,
 is not served.
 
+## Through the voices
+
+Thirty held-out sentences per language through Kokoro-82M, synthesised once from misaki's phonemes
+and once from the profile's, both transcribed by Whisper small
+(`tools/eval/kokoro_langs_e2e.py`; [evaluation](../evaluation.md#other-languages-agreement-with-misaki)).
+Word error rate against the written sentence; character error rate for Mandarin:
+
+| Language, voice | Identical phoneme strings | Error rate, misaki's phonemes | Error rate, uccharan's |
+| --- | ---: | ---: | ---: |
+| Spanish, `ef_dora` | 24 / 30 | 2.7 % | 2.4 % |
+| French, `ff_siwis` | 20 / 30 | 7.4 % | 8.8 % |
+| Hindi, `hf_alpha` | 30 / 30 | 40.2 % | 39.1 % |
+| Italian, `if_sara` | 22 / 30 | 3.7 % | 3.8 % |
+| Brazilian Portuguese, `pf_dora` | 23 / 30 | 4.8 % | 5.4 % |
+| Mandarin, `zf_xiaoxiao` (characters) | 15 / 30 | 23.8 % | 24.1 % |
+
+A smoke test: the differences are a few words either way, and nobody listened.
+
 ## Without espeak-ng
 
 Kokoro's own `KPipeline` calls espeak-ng (GPL, through misaki and `phonemizer-fork`) in two places:

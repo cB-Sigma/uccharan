@@ -1,0 +1,76 @@
+{
+ "machine": "Intel(R) Xeon(R) Processor @ 2.10GHz, 4 logical CPUs, Linux 6.18.44-fc-v5705",
+ "uccharan": "1.2.2",
+ "kokoro": "0.9.4",
+ "misaki": "0.9.4",
+ "torch": "2.16.0+cpu",
+ "asr": "faster-whisper:Systran/faster-whisper-small",
+ "languages": [
+  {
+   "language": "es",
+   "voice": "ef_dora",
+   "sentences": 30,
+   "unit": "words",
+   "error_rate_misaki": 0.0274,
+   "seconds_misaki": 148.2,
+   "error_rate_uccharan": 0.0242,
+   "seconds_uccharan": 143.6,
+   "identical_phonemes": 24
+  },
+  {
+   "language": "fr",
+   "voice": "ff_siwis",
+   "sentences": 30,
+   "unit": "words",
+   "error_rate_misaki": 0.074,
+   "seconds_misaki": 142.5,
+   "error_rate_uccharan": 0.0878,
+   "seconds_uccharan": 140.1,
+   "identical_phonemes": 20
+  },
+  {
+   "language": "hi",
+   "voice": "hf_alpha",
+   "sentences": 30,
+   "unit": "words",
+   "error_rate_misaki": 0.4022,
+   "seconds_misaki": 107.6,
+   "error_rate_uccharan": 0.3913,
+   "seconds_uccharan": 100.4,
+   "identical_phonemes": 30
+  },
+  {
+   "language": "it",
+   "voice": "if_sara",
+   "sentences": 30,
+   "unit": "words",
+   "error_rate_misaki": 0.0366,
+   "seconds_misaki": 155.0,
+   "error_rate_uccharan": 0.0383,
+   "seconds_uccharan": 143.4,
+   "identical_phonemes": 22
+  },
+  {
+   "language": "pt-br",
+   "voice": "pf_dora",
+   "sentences": 30,
+   "unit": "words",
+   "error_rate_misaki": 0.0481,
+   "seconds_misaki": 126.2,
+   "error_rate_uccharan": 0.0538,
+   "seconds_uccharan": 130.0,
+   "identical_phonemes": 23
+  },
+  {
+   "language": "cmn",
+   "voice": "zf_xiaoxiao",
+   "sentences": 30,
+   "unit": "characters",
+   "error_rate_misaki": 0.2378,
+   "seconds_misaki": 115.2,
+   "error_rate_uccharan": 0.2414,
+   "seconds_uccharan": 114.2,
+   "identical_phonemes": 15
+  }
+ ]
+}

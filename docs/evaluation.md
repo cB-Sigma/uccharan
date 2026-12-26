@@ -2189,7 +2189,27 @@ mostly in where words end: jieba joins characters that are in no dictionary with
 model, which uccharan does not have, and it reads traditional text character by character, where
 uccharan reads it as the simplified text. Japanese is not in this table: its `kokoro` output has
 not been compared with misaki's (which needs UniDic); its readings are measured in the
-[Japanese section](#japanese). None of these was run through a Kokoro voice.
+[Japanese section](#japanese).
+
+Through Kokoro-82M (`tools/eval/kokoro_langs_e2e.py`, `tools/eval/results/kokoro_langs_e2e.json`;
+kokoro 0.9.4 on the CPU, same machine and day): 30 held-out sentences per language without digits
+(Mandarin: in simplified characters), synthesised once from misaki's phonemes and once from the
+profile's, both transcribed by Whisper small (faster-whisper, int8). Word error rate against the
+written sentence; character error rate for Mandarin.
+
+| Language, voice | Identical phoneme strings | Error rate, misaki's phonemes | Error rate, uccharan's |
+| --- | ---: | ---: | ---: |
+| Spanish, `ef_dora` | 24 / 30 | 2.7 % | 2.4 % |
+| French, `ff_siwis` | 20 / 30 | 7.4 % | 8.8 % |
+| Hindi, `hf_alpha` | 30 / 30 | 40.2 % | 39.1 % |
+| Italian, `if_sara` | 22 / 30 | 3.7 % | 3.8 % |
+| Brazilian Portuguese, `pf_dora` | 23 / 30 | 4.8 % | 5.4 % |
+| Mandarin, `zf_xiaoxiao` (characters) | 15 / 30 | 23.8 % | 24.1 % |
+
+Thirty sentences are a smoke test, not a significance test: every difference is a few words either
+way. Hindi's two readings differ only because Whisper's output varies between runs (the phoneme
+strings are the same); its level, like Mandarin's, is the recogniser's on this voice. No human
+listened to any of it.
 
 Kokoro's own pipeline with uccharan in place of misaki's espeak-ng fallback and espeak-ng G2P
 (`uccharan.compat.misaki`) is measured in [Kokoro: without espeak-ng](integrations/kokoro.md#agreement-with-the-espeak-ng-path)
