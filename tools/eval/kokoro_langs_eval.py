@@ -86,6 +86,12 @@ def run(lang: str, which: str, limit: int, show: int, compat: bool) -> dict:
     hyps = [hyp_fn(t) for t in texts]
     t_hyp = time.perf_counter() - t0
     errs = total = same = 0
+    # Mandarin: without the spaces between words, and on the sentences written
+    # in simplified characters only (the reference splits traditional text into
+    # single characters, which uccharan reads as their simplified forms).
+    ns_errs = ns_total = ns_same = 0
+    simp_errs = simp_total = simp_same = simp_n = 0
+    trad = traditional() if lang == "cmn" else set()
     ops: Counter = Counter()
     shown = 0
     for text, r, h in zip(texts, refs, hyps):
@@ -94,6 +100,16 @@ def run(lang: str, which: str, limit: int, show: int, compat: bool) -> dict:
         errs += d
         total += len(rs)
         same += d == 0
+        if lang == "cmn":
+            d2, _ = align([c for c in rs if c != " "], [c for c in hs if c != " "])
+            ns_errs += d2
+            ns_total += sum(c != " " for c in rs)
+            ns_same += d2 == 0
+            if not trad.intersection(text):
+                simp_n += 1
+                simp_errs += d
+                simp_total += len(rs)
+                simp_same += d == 0
         for op in script:
             ops[op] += 1
         if d and shown < show:
@@ -102,7 +118,7 @@ def run(lang: str, which: str, limit: int, show: int, compat: bool) -> dict:
     if show:
         for (op, a, b), n in ops.most_common(25):
             print(f"  {n:5d} {op} {a!r} {b!r}")
-    return {
+    out = {
         "language": lang,
         "set": which,
         "sentences": len(texts),
@@ -111,6 +127,28 @@ def run(lang: str, which: str, limit: int, show: int, compat: bool) -> dict:
         "ms_per_sentence_reference": round(1000 * t_ref / max(len(texts), 1), 3),
         "ms_per_sentence_uccharan": round(1000 * t_hyp / max(len(texts), 1), 3),
     }
+    if lang == "cmn":
+        out.update(
+            {
+                "token_error_rate_without_spaces": round(ns_errs / max(ns_total, 1), 5),
+                "identical_sentences_without_spaces": round(ns_same / max(len(texts), 1), 4),
+                "simplified_sentences": simp_n,
+                "simplified_token_error_rate": round(simp_errs / max(simp_total, 1), 5),
+                "simplified_identical_sentences": round(simp_same / max(simp_n, 1), 4),
+            }
+        )
+    return out
+
+
+def traditional() -> set[str]:
+    """The characters that have a simplified form in the pack's character table."""
+    out = set()
+    path = DATA.parents[2] / "data" / "sources" / "cmn" / "chars.tsv"
+    for line in path.open(encoding="utf-8"):
+        f = line.rstrip("\n").split("\t")
+        if not line.startswith("#") and len(f) > 3 and f[3]:
+            out.add(f[0])
+    return out
 
 
 def main() -> None:
@@ -135,6 +173,13 @@ def main() -> None:
             f"identical {100 * r['identical_sentences']:.1f} %  "
             f"ms/sentence {r['ms_per_sentence_reference']:.2f} / {r['ms_per_sentence_uccharan']:.2f}"
         )
+        if lang == "cmn":
+            print(
+                f"       without spaces: token error {100 * r['token_error_rate_without_spaces']:.2f} %, "
+                f"identical {100 * r['identical_sentences_without_spaces']:.1f} %;  "
+                f"simplified only (n={r['simplified_sentences']}): token error "
+                f"{100 * r['simplified_token_error_rate']:.2f} %, identical {100 * r['simplified_identical_sentences']:.1f} %"
+            )
     if args.out:
         import uccharan
 

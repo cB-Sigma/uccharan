@@ -1950,6 +1950,16 @@ impl Phonemizer {
                 .filter(|c| profile::KOKORO_VOCAB.iter().any(|v| v.0 == *c))
                 .collect();
         }
+        if prof == profile::Profile::Kokoro && opt.lang == Lang::Cmn {
+            // misaki's Chinese front end, as the Kokoro Chinese voices were trained.
+            self.want(Lang::Cmn, true);
+            let d = self.data[Lang::Cmn.index()].get();
+            let english = |t: &str| self.kokoro_english(t, Lang::EnUs);
+            return profile::nfd(&zh::misaki(text, d, &english))
+                .chars()
+                .filter(|c| profile::KOKORO_VOCAB.iter().any(|v| v.0 == *c))
+                .collect();
+        }
         if prof == profile::Profile::Kokoro && !opt.lang.is_english() {
             // misaki's espeak-ng front end, as Kokoro's Spanish, French,
             // Hindi, Italian and Portuguese voices were trained.

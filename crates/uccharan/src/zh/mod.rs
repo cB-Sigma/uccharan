@@ -761,3 +761,205 @@ fn context_yue(t: &Tables, words: &mut [Word]) {
         }
     }
 }
+
+/// A pinyin syllable in the symbols of misaki's Chinese front end (its
+/// adaptation of pinyin-to-ipa, MIT: glides j w ɥ, ɨ for both apical vowels,
+/// the diphthongs without their marks), with the tone as an arrow after the
+/// vowel: → first, ↗ second, ↓ third, ↘ fourth, none for the neutral tone.
+fn misaki_syllable(syl: &str, tone: u8, out: &mut String) {
+    let whole = match syl {
+        "o" => "ɔ0",
+        "m" => "m0",
+        "n" => "n0",
+        "ng" => "ŋ0",
+        "hm" => "hm0",
+        "hng" => "hŋ0",
+        "r" => "ɚ0",
+        _ => "",
+    };
+    let (ini, fin) = pinyin::split(syl);
+    let (head, body) = if whole.is_empty() {
+        let head = match ini {
+            "b" => "p",
+            "p" => "pʰ",
+            "d" => "t",
+            "t" => "tʰ",
+            "g" => "k",
+            "k" => "kʰ",
+            "h" => "x",
+            "j" => "ʨ",
+            "q" => "ʨʰ",
+            "x" => "ɕ",
+            "zh" => "ꭧ",
+            "ch" => "ꭧʰ",
+            "sh" => "ʂ",
+            "r" => "ɻ",
+            "z" => "ʦ",
+            "c" => "ʦʰ",
+            other => other,
+        };
+        let body = match fin.as_str() {
+            "a" => "a0",
+            "ai" | "iai" => "ai0",
+            "an" => "a0n",
+            "ang" => "a0ŋ",
+            "ao" => "au0",
+            "e" => "ɤ0",
+            "ê" => "ɛ0",
+            "ei" => "ei0",
+            "en" => "ə0n",
+            "eng" => "ə0ŋ",
+            "er" => "ɚ0",
+            "i" if matches!(ini, "zh" | "ch" | "sh" | "r" | "z" | "c" | "s") => "ɨ0",
+            "i" => "i0",
+            "ia" => "ja0",
+            "ian" => "jɛ0n",
+            "iang" => "ja0ŋ",
+            "iao" => "jau0",
+            "ie" => "je0",
+            "in" => "i0n",
+            "ing" => "i0ŋ",
+            "iong" => "jʊ0ŋ",
+            "iu" | "iou" => "jou0",
+            "ong" => "ʊ0ŋ",
+            "ou" => "ou0",
+            "u" => "u0",
+            "ua" => "wa0",
+            "uai" => "wai0",
+            "uan" => "wa0n",
+            "uang" => "wa0ŋ",
+            "ui" | "uei" => "wei0",
+            "un" | "uen" => "wə0n",
+            "ueng" => "wə0ŋ",
+            "uo" | "o" | "io" => "wo0",
+            "ü" => "y0",
+            "üe" | "ue" => "ɥe0",
+            "üan" => "ɥɛ0n",
+            "ün" => "y0n",
+            _ => "",
+        };
+        (head, body)
+    } else {
+        ("", whole)
+    };
+    if body.is_empty() {
+        return;
+    }
+    let arrow = match tone {
+        1 => "→",
+        2 => "↗",
+        3 => "↓",
+        4 => "↘",
+        _ => "",
+    };
+    out.push_str(head);
+    out.push_str(&body.replace('0', arrow));
+}
+
+/// Mandarin in the symbols Kokoro's Chinese voices were trained on: the
+/// output of misaki's Chinese front end as kokoro builds it for Kokoro-82M
+/// (jieba's words, each word's syllables written together with no tone
+/// sandhi beyond the lexical 一 and 不, words separated by spaces,
+/// punctuation as the Western marks). Numbers are read out first. `english`
+/// reads a stretch of Latin letters (misaki passes the letters through,
+/// which a Kokoro voice cannot say).
+pub fn misaki(text: &str, pack: Option<&Data>, english: &dyn Fn(&str) -> Option<String>) -> String {
+    let Some(t) = pack.and_then(Tables::new) else {
+        return String::new();
+    };
+    let wide: String = text.chars().map(fullwidth).collect();
+    let mut s = String::with_capacity(wide.len() + 16);
+    let mut at = 0;
+    for p in norm::pieces(&wide, norm::Style::Natural { yao: false }) {
+        s.push_str(&wide[at..p.range.start]);
+        s.push_str(&p.words);
+        at = p.range.end;
+    }
+    s.push_str(&wide[at..]);
+    let mut out = String::with_capacity(s.len() * 3);
+    let chars: Vec<char> = s.chars().collect();
+    let mut i = 0;
+    while i < chars.len() {
+        let c = chars[i];
+        if is_han(c) {
+            let end = chars[i..]
+                .iter()
+                .position(|&x| !is_han(x))
+                .map_or(chars.len(), |k| i + k);
+            // No context rules: misaki reads each word by itself.
+            let words = words_of(&t, &chars[i..end]);
+            for (k, w) in words.iter().enumerate() {
+                if k > 0 {
+                    out.push(' ');
+                }
+                let simp: Vec<u16> = w
+                    .chars
+                    .iter()
+                    .map(|&c| u16::try_from(t.simplified(c) as u32).unwrap_or(0))
+                    .collect();
+                if let Some(r) = t.kokoro_reading(&simp) {
+                    for id in r.chunks_exact(2).map(|b| u16::from_le_bytes([b[0], b[1]])) {
+                        misaki_syllable(t.syllable(id), (id & 7) as u8, &mut out);
+                    }
+                    continue;
+                }
+                for syl in &w.syls {
+                    misaki_syllable(t.syllable(syl.id), syl.tone(), &mut out);
+                    if syl.erhua {
+                        // pypinyin reads the suffix as its own syllable.
+                        misaki_syllable("er", 2, &mut out);
+                    }
+                }
+            }
+            i = end;
+            continue;
+        }
+        if c.is_ascii_alphabetic() {
+            let end = chars[i..]
+                .iter()
+                .position(|&x| !(x.is_ascii_alphabetic() || matches!(x, '\'' | '-' | ' ')))
+                .map_or(chars.len(), |k| i + k);
+            let run: String = chars[i..end].iter().collect();
+            if let Some(e) = english(run.trim()) {
+                if !out.is_empty() && !out.ends_with(' ') {
+                    out.push(' ');
+                }
+                out.push_str(e.trim());
+                out.push(' ');
+            }
+            i = end;
+            continue;
+        }
+        let mark = match c {
+            '、' | '，' => ", ",
+            '。' | '．' | '｡' => ". ",
+            '！' => "! ",
+            '：' => ": ",
+            '；' => "; ",
+            '？' => "? ",
+            '«' | '《' | '「' | '【' | '『' => " “",
+            '»' | '》' | '」' | '】' | '』' => "” ",
+            '（' => " (",
+            '）' => ") ",
+            _ => "",
+        };
+        if mark.is_empty() {
+            out.push(c);
+        } else {
+            out.push_str(mark);
+        }
+        i += 1;
+    }
+    // Single spaces, none before a closing mark.
+    let mut tidy = String::with_capacity(out.len());
+    for c in out.trim().chars() {
+        if c == ' ' && tidy.ends_with(' ') {
+            continue;
+        }
+        if matches!(c, ',' | '.' | '!' | '?' | ':' | ';' | '”' | ')') && tidy.ends_with(' ') {
+            tidy.pop();
+        }
+        tidy.push(c);
+    }
+    tidy
+}

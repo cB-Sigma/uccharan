@@ -571,7 +571,11 @@ fn kokoro_espeak_words(sentences: &[Sentence], out: &mut String) {
     let mut first = true;
     let mut unit = String::new();
     let mut unit_lang: Option<Lang> = None;
-    for w in sentences.iter().flat_map(|s| &s.clauses).flat_map(|c| &c.words) {
+    for w in sentences
+        .iter()
+        .flat_map(|s| &s.clauses)
+        .flat_map(|c| &c.words)
+    {
         if w.ipa.is_empty() {
             continue;
         }
