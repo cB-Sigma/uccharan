@@ -40,3 +40,8 @@ node_modules/
 .vscode/
 *.swp
 /bindings/wasm/data/
+
+# mobile packages built by tools/mobile
+/out/
+/uccharan-android-*/
+/uccharan-ios-*/

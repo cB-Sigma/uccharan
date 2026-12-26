@@ -107,6 +107,28 @@ jobs:
           cargo build --release -p uccharan
           python tools/eval/gold_eval.py
 
+  mobile:
+    # the same scripts the release runs, so that a release is not the first time they are tried
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: "Android libraries (arm64-v8a, armeabi-v7a, x86_64)", os: ubuntu-latest, script: build-android.sh, targets: "aarch64-linux-android armv7-linux-androideabi x86_64-linux-android" }
+          - { name: "iOS framework (devices and simulators)",             os: macos-latest,  script: build-ios.sh,     targets: "aarch64-apple-ios aarch64-apple-ios-sim x86_64-apple-ios" }
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install the Rust toolchain
+        run: |
+          rustup toolchain install stable --profile minimal
+          rustup default stable
+          rustup target add ${{ matrix.targets }}
+      - name: Build and package
+        run: ANDROID_NDK_HOME="${ANDROID_NDK_LATEST_HOME:-}" tools/mobile/${{ matrix.script }}
+      - name: Package contents
+        run: unzip -l out/*.zip
+
   wasm:
     name: WebAssembly (build + node tests + demo site)
     runs-on: ubuntu-latest

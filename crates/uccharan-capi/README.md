@@ -44,6 +44,27 @@ from the release on first use (`UCCHARAN_OFFLINE=1` forbids it), or load a file 
 and Wiktionary packs (`wikipron-*.ucd`) are CC BY-SA 4.0 and never compiled in; load one with
 `uccharan_load_pack`.
 
+## Android and iOS
+
+Each [release](https://github.com/cB-Sigma/uccharan/releases) has the library built for phones,
+with English, Hindi and the Kokoro English data compiled in as on the desktop.
+
+**Android** (`uccharan-android-<version>.zip`): `jniLibs/<ABI>/libuccharan.so` for `arm64-v8a`,
+`armeabi-v7a` and `x86_64` (16 KB pages, Android 7.0 and later; it needs only the system's libc,
+libm and libdl), `lib/<ABI>/libuccharan.a` for static linking, and `include/uccharan.h`. Copy
+`jniLibs` into `app/src/main/`, and call the functions from your JNI code (link it with
+`-luccharan`) or from Kotlin through JNA.
+
+**iOS** (`uccharan-ios-<version>.zip`): `Uccharan.xcframework`, a static library for devices and
+for the simulator on Apple silicon and Intel Macs (iOS 13 and later), with the header and a module
+map. Add it to the target in Xcode, then `import Uccharan` in Swift and call the C functions.
+
+A phone has no `UCCHARAN_DATA_DIR` to speak of: ship the word tables you need (`fr.ucd`, `cmn.ucd`
+… from the same release) in the app's assets or bundle, read each into memory and pass the bytes
+to `uccharan_load_pack` before the language's first use. To build them yourself:
+`tools/mobile/build-android.sh` (with `ANDROID_NDK_HOME` set) and `tools/mobile/build-ios.sh` (on a
+Mac with Xcode).
+
 ## Licence
 
 Licence: Apache-2.0. Includes data from the CMU Pronouncing Dictionary (BSD-2-Clause) and misaki (Apache-2.0); see NOTICE.
