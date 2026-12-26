@@ -2237,28 +2237,35 @@ nothing; reading misaki's JSON instead (`load_misaki`) takes about 0.2 s and 50 
 ### End-to-end through a Kokoro voice
 
 ```sh
-python tools/eval/kokoro_e2e.py --model kokoro-v1.0-int8 --lang en-us --reference misaki-output.jsonl \
-    --asr whisper-onnx:/models/whisper-base/base --sid 3 --n 300 --out tools/eval/results
+ASR_THREADS=4 python tools/eval/kokoro_e2e.py --model kokoro-v1.0-int8 --lang en-us --reference misaki-output.jsonl \
+    --asr faster-whisper:Systran/faster-whisper-large-v3 --sid 3 --n 300 --out tools/eval/results
 ```
 
 300 held-out sentences per language (without digits) through the int8 Kokoro v1.0 multi-language
-model in sherpa-onnx 2.0.1 (`phoneme_codepoints`), once from the reference front end's tokens and
-once from uccharan's, transcribed by the same recogniser. Speaker ids are sherpa-onnx's indices into
-the model's `voices.bin`.
+model in sherpa-onnx 2.0.4 (`phoneme_codepoints`), once from the reference front end's tokens and
+once from uccharan's, transcribed by the same recogniser, Whisper large-v3 (faster-whisper, int8).
+Speaker ids are sherpa-onnx's indices into the model's `voices.bin`.
 
-Run for 0.1.0 and not repeated for 0.2.0 (the Kokoro English agreement above is unchanged).
+Run on the code after 1.2.2, one run per language:
 
 | Language | Speaker id | Reference front end | Identical tokens | WER reference | WER uccharan | Difference [95 % CI] | Better / worse |
 | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: |
-| en-US | 3 | misaki 0.9.4 | 287 / 300 | 2.95 % | **2.91 %** | −0.04 [−0.16, +0.08] | 2 / 1 |
-| en-GB | 21 | misaki 0.9.4 | 277 / 300 | **2.08 %** | 2.12 % | +0.04 [−0.08, +0.16] | 1 / 2 |
-| Hindi | 32 | espeak-ng 1.52 `hi` + published mapping | 224 / 300 | 10.35 % | **10.25 %** | −0.10 [−0.55, +0.36] | 8 / 5 |
+| en-US | 3 | misaki 0.9.4 | 287 / 300 | 1.22 % | **0.98 %** | −0.24 [−0.51, −0.04] | 4 / 0 |
+| en-GB | 21 | misaki 0.9.4 | 277 / 300 | **0.71 %** | 0.79 % | +0.08 [−0.04, +0.24] | 1 / 3 |
+| Hindi | 32 | espeak-ng 1.52 `hi` + published mapping | 3 / 300 | **9.99 %** | 10.09 % | +0.10 [−0.79, +0.96] | 16 / 19 |
 
-Hindi tokens differ more often than the agreement figures suggest because the reference side here
-was rebuilt from espeak-ng's unpunctuated output (plus a final full stop), while uccharan keeps
-clause punctuation: ignoring punctuation, 298 of the 300 token strings are identical. The uccharan English side was run
-with misaki's JSON dictionaries loaded; the built-in compiled copy gives byte-identical tokens on
-all 6 000 English evaluation sentences.
+- **English.** The American interval lies just below zero, but it comes from four of the thirteen
+  sentences whose tokens differ, in one run; read it as "no worse", not as a gain. The built-in
+  dictionaries were used.
+- **Hindi.** Almost every token string differs, and almost only in its last symbol: the reference
+  side here is espeak-ng's unpunctuated output with a full stop added, while the `kokoro` profile
+  now writes Hindi as misaki does, which drops the danda and keeps `?`, `!` and commas. So this row
+  mostly compares a sentence with and without a final full stop. The comparison with misaki's own
+  Hindi output is in "Other languages: agreement with misaki" above.
+- Up to 1.2.2 this table was made with Whisper base (English) and a Whisper tiny Hindi fine-tune,
+  for 0.1.0. Those runs gave 2.95 % and 2.91 % (en-US), 2.08 % and 2.12 % (en-GB), 10.35 % and
+  10.25 % (Hindi), with no interval excluding zero; the files are kept in
+  `tools/eval/results/small-recogniser/`.
 
 ## 7. Sound-alike matching
 
