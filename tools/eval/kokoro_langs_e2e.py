@@ -10,12 +10,13 @@ Needs kokoro 0.9.4, misaki 0.9.4 with its espeak-ng and Chinese dependencies,
 faster-whisper and jiwer; the models are downloaded from Hugging Face on first
 use. Audio is not kept.
 
-    python tools/eval/kokoro_langs_e2e.py --asr faster-whisper:Systran/faster-whisper-small --n 30 --out tools/eval/results
+    python tools/eval/kokoro_langs_e2e.py --asr faster-whisper:Systran/faster-whisper-large-v3 --n 30 --out tools/eval/results
 """
 
 from __future__ import annotations
 
 import argparse
+import gc
 import json
 import time
 from pathlib import Path
@@ -86,6 +87,9 @@ def main() -> int:
             out[f"seconds_{name}"] = round(time.perf_counter() - t0, 1)
         out["identical_phonemes"] = sum(a == b for a, b in zip(phonemes["misaki"], phonemes["uccharan"]))
         res["languages"].append(out)
+        # A large recogniser per language adds up: let this one go before the next is loaded.
+        del asr
+        gc.collect()
         print(json.dumps(out, ensure_ascii=False), flush=True)
     if args.out:
         args.out.mkdir(parents=True, exist_ok=True)

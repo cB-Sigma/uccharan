@@ -132,18 +132,18 @@ is not served.
 ## Through the voices
 
 Thirty held-out sentences per language through Kokoro-82M, synthesised once from misaki's phonemes
-and once from the profile's, both transcribed by Whisper small
+and once from the profile's, both transcribed by Whisper large-v3
 (`tools/eval/kokoro_langs_e2e.py`; [evaluation](../evaluation.md#other-languages-agreement-with-misaki)).
 Word error rate against the written sentence; character error rate for Mandarin:
 
 | Language, voice | Identical phoneme strings | Error rate, misaki's phonemes | Error rate, uccharan's |
 | --- | ---: | ---: | ---: |
-| Spanish, `ef_dora` | 24 / 30 | 2.7 % | 2.4 % |
-| French, `ff_siwis` | 20 / 30 | 7.4 % | 8.8 % |
-| Hindi, `hf_alpha` | 30 / 30 | 40.2 % | 39.1 % |
-| Italian, `if_sara` | 22 / 30 | 3.7 % | 3.8 % |
-| Brazilian Portuguese, `pf_dora` | 23 / 30 | 4.8 % | 5.4 % |
-| Mandarin, `zf_xiaoxiao` (characters) | 15 / 30 | 23.8 % | 24.1 % |
+| Spanish, `ef_dora` | 24 / 30 | 1.1 % | 1.1 % |
+| French, `ff_siwis` | 20 / 30 | 3.1 % | 3.4 % |
+| Hindi, `hf_alpha` | 30 / 30 | 12.5 % | 13.0 % |
+| Italian, `if_sara` | 22 / 30 | 1.6 % | 1.7 % |
+| Brazilian Portuguese, `pf_dora` | 23 / 30 | 2.3 % | 2.5 % |
+| Mandarin, `zf_xiaoxiao` (characters) | 15 / 30 | 1.4 % | 1.3 % |
 
 A smoke test: the differences are a few words either way, and nobody listened.
 
