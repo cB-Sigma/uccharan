@@ -32,7 +32,7 @@ Notes:
 - Keep the default `compatible` mode for existing voices.
 
 This is the path that was tested end to end: 500 held-out sentences per language through
-`en_US-amy-low` and `hi_IN-rohan-medium` with sherpa-onnx 2.0.1; see
+`en_US-amy-low` and `hi_IN-rohan-medium` with sherpa-onnx 2.0.4; see
 [../evaluation.md](../evaluation.md). To repeat it: `tools/eval/e2e_tts_asr.py`.
 
 From JavaScript (sherpa-onnx's WebAssembly or Node builds) the same lists come from

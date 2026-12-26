@@ -1,42 +1,42 @@
 {
  "language": "hi",
  "voice": "hi_IN-rohan-medium.onnx",
- "tts": "sherpa-onnx 2.0.1 (phoneme_codepoints)",
- "asr": "faster-whisper:faster-whisper-tiny-hindi",
+ "tts": "sherpa-onnx 2.0.4 (phoneme_codepoints)",
+ "asr": "faster-whisper:faster-whisper-large-v3",
  "reference": "espeak-ng 1.52.0 voice hi",
  "sentences": 500,
- "audio_minutes": 17.310720332577475,
- "sentences_with_identical_phonemes": 495,
+ "audio_minutes": 17.23489417989418,
+ "sentences_with_identical_phonemes": 494,
  "reference_phonemes": {
   "sentences": 500,
-  "wer": 0.08946877912395154,
-  "cer": 0.028293859027088357
+  "wer": 0.11614111770215423,
+  "cer": 0.03831062281515303
  },
  "uccharan_phonemes": {
   "sentences": 500,
-  "wer": 0.08822615719167444,
-  "cer": 0.02779747553538505
+  "wer": 0.11707773961910709,
+  "cer": 0.03852464864093601
  },
- "wer_difference_uccharan_minus_reference": -0.001242621932277102,
+ "wer_difference_uccharan_minus_reference": 0.0009366219169528595,
  "wer_difference_95ci_paired_bootstrap": [
-  -0.003202049311559398,
-  0.0
+  -0.0006121824303642485,
+  0.002789832610043397
  ],
  "subset_where_phonemes_differ": {
   "reference_phonemes": {
-   "sentences": 5,
-   "wer": 0.23255813953488372,
-   "cer": 0.07920792079207921
+   "sentences": 6,
+   "wer": 0.18867924528301888,
+   "cer": 0.060836501901140684
   },
   "uccharan_phonemes": {
-   "sentences": 5,
-   "wer": 0.13953488372093023,
-   "cer": 0.04455445544554455
+   "sentences": 6,
+   "wer": 0.24528301886792453,
+   "cer": 0.07224334600760456
   }
  },
  "better_worse_same_sentences": {
-  "uccharan_better": 2,
-  "uccharan_worse": 0,
-  "same": 498
+  "uccharan_better": 1,
+  "uccharan_worse": 3,
+  "same": 496
  }
 }

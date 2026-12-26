@@ -287,10 +287,10 @@ How to read it:
   distinct word forms, and each new form goes through the letter-to-sound model.
 - **Voices.** End to end (voice plus speech recogniser, 200 to 500 held-out sentences per voice)
   the word error rate with uccharan's phonemes is within the confidence interval of espeak-ng's
-  for the voices tried: Piper `amy-low` 2.94 % → 2.97 %, `lessac-medium` 4.30 % → 4.21 %,
-  `alba-medium` 7.36 % → 7.47 %, `hi_IN-rohan-medium` 8.95 % → 8.82 %, `es_ES-davefx-medium`
-  13.23 % → 12.90 %, `de_DE-thorsten-medium` 21.76 % → 20.99 %, `fr_FR-siwis-medium` 19.28 % →
-  19.39 %, `it_IT-paola-medium` 30.02 % → 29.91 % (a small recogniser), and three Kokoro
+  for the voices tried: Piper `amy-low` 1.56 % → 1.59 %, `lessac-medium` 1.56 % → 1.47 %,
+  `alba-medium` 2.64 % → 2.53 %, `hi_IN-rohan-medium` 11.61 % → 11.71 %, `es_ES-davefx-medium`
+  3.43 % → 3.20 %, `de_DE-thorsten-medium` 5.61 % → 5.79 %, `fr_FR-siwis-medium` 5.18 % →
+  4.90 %, `it_IT-paola-medium` 5.68 % → 5.90 % (Whisper large-v3), and three Kokoro
   speakers. That is eight Piper voices (English, Hindi, Spanish, German, French, Italian) and one
   Kokoro speaker each for American English, British English and Hindi; no voice of the other
   languages has been run end to end
