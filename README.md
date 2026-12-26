@@ -138,7 +138,7 @@ system libraries a static link needs are printed by
 **Language data.** English and Hindi are built in, and so is every language read by rules alone:
 the other Indian languages, Bhojpuri, Maithili and Magahi (which use Hindi's data), Dogri, Bodo,
 Santali, Manipuri and Kashmiri. The word tables of the European languages, Urdu, Sindhi and Persian
-and the Mandarin and Cantonese packs are small packs (46 KB to 1.7 MB) that the Python and npm packages download the first time the
+and the Mandarin and Cantonese packs are small packs (46 KB to 2.0 MB) that the Python and npm packages download the first time the
 language is used, check against a SHA-256 sum and cache. For offline machines:
 
 ```sh
@@ -463,7 +463,7 @@ the command line):
 | `espeak-ipa` (default) | IPA string, words separated by spaces | anything that used `phonemizer`'s espeak backend |
 | `piper` | one string per sentence; `piper_ids()` maps it through a voice's `phoneme_id_map` | Piper voices |
 | `sherpa-onnx` | one codepoint list per sentence | sherpa-onnx ≥ 2.0 `phoneme_codepoints` |
-| `kokoro` | Kokoro tokens; `kokoro_ids()` | Kokoro-82M (English through the built-in misaki port) |
+| `kokoro` | Kokoro tokens; `kokoro_ids()` | Kokoro-82M: English, Spanish, French, Hindi, Italian, Brazilian Portuguese, Mandarin and Japanese, each as the front end its voices were trained on writes it |
 | `kitten`, `matcha` | phoneme string; `kitten_ids()`, `matcha_ids()` | Kitten TTS 0.8, Matcha-TTS |
 
 Integration guides: [sherpa-onnx](docs/integrations/sherpa-onnx.md),
@@ -582,7 +582,7 @@ and nothing downloads it unless you ask.
 | --- | --- | ---: | --- | --- |
 | `en-us`, `en-gb`, `hi` | English lexicons and letter-to-sound models, Hindi exceptions | 0.7 MB, 0.7 MB, 3 KB | Apache-2.0 (includes CMUdict, BSD-2-Clause) | yes (the wheel fetches `en-gb` on first use) |
 | `de`, `nl`, `fr`, `it`, `pt-br`, `pt`, `pl`, `tr`, `cs`, `sv`, `ca`, `ro`, `hu`, `fi`, `nb`, `da`, `ur`, `sd`, `fa`, `he` | word table of the language: a letter-to-sound model and its exceptions (Persian: also the vowelled list of improved mode; Hebrew: its list of frequent words with their points) | 8.5 KB to 1.2 MB each, 5.4 MB together | Apache-2.0 | **fetched the first time the language is used** (wheel, npm package; crate with the `download` feature), or compiled in with the crate's `bundle` feature |
-| `cmn` | Mandarin: segmentation dictionary (jieba's words), character and word readings, the reference voice's readings for compatible mode | 1.7 MB | Apache-2.0 (jieba MIT, Unihan Unicode License v3, AOSP PinyinIME Apache-2.0) | fetched the first time the language is used, like the word tables, or compiled in with `bundle` |
+| `cmn` | Mandarin: segmentation dictionary (jieba's words), character and word readings, the reference voice's readings for compatible mode, the readings Kokoro's Chinese voices were trained on | 2.0 MB | Apache-2.0 (jieba MIT, Unihan Unicode License v3, AOSP PinyinIME Apache-2.0, readings derived from pypinyin MIT) | fetched the first time the language is used, like the word tables, or compiled in with `bundle` |
 | `th` | Thai: segmentation dictionary (64.6 k words with corpus frequencies, PyThaiNLP) and respellings of 123 words | 0.9 MB | CC0-1.0 (word list), Apache-2.0 (respellings) | fetched the first time the language is used, like the word tables, or compiled in with `bundle` |
 | `ja` | Japanese dictionary: Open JTalk's NAIST-jdic with pronunciations and accent types, and its connection costs | 8.4 MB | BSD-3-Clause (NAIST; Nagoya Institute of Technology) | **fetched the first time Japanese is used** (wheel; crate with the `download` feature); not in the npm package (pass its bytes to `loadLanguage("ja", …)` or serve it as `data/ja.ucd`) |
 | `yue` | Cantonese: word list with readings and changed tones, frequencies and character readings (rime-cantonese), the reference voice's readings for compatible mode | 1.3 MB | CC BY 4.0 (rime-cantonese, attribution in `NOTICE`), Unihan Unicode License v3 | fetched the first time the language is used, like the word tables, or compiled in with `bundle` |
