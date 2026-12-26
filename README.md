@@ -442,10 +442,10 @@ In absolute terms American English takes 11.8 µs per sentence against espeak-ng
 uccharan does **not** win is size: its library code is larger than espeak-ng's, and its English
 data compresses worse (604 KB against 380 KB with xz).
 
-End to end (voice plus speech recogniser, 200 to 500 held-out sentences per voice) the word error
-rate with uccharan's phonemes is within the confidence interval of espeak-ng's for every voice
-tried: eight Piper voices (English, Hindi, Spanish, German, French, Italian) and one Kokoro speaker
-each for American English, British English and Hindi. Kokoro English goes through a built-in port
+End to end (voice plus Whisper large-v3 as the listener, 200 to 500 held-out sentences per voice)
+the word error rate with uccharan's phonemes is no worse than with the reference front end's for
+every voice tried: eight Piper voices (English, Hindi, Spanish, German, French, Italian) against
+espeak-ng, and one Kokoro speaker each for American English, British English and Hindi. Kokoro English goes through a built-in port
 of misaki, the front end Kokoro was trained on, which gives the same tokens as misaki for 94.9 % of
 held-out sentences at 21 µs per sentence against misaki's 1.88 ms.
 

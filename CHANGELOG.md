@@ -31,6 +31,10 @@ All notable changes are listed here. The format follows
 
 ### Changed
 
+- The end-to-end voice tests (eight Piper voices, three Kokoro speakers) were run again with
+  Whisper large-v3 as the recogniser in place of Whisper base and tiny. The word error rates in
+  `docs/evaluation.md` are lower (1.5 % to 5.9 % for the Piper voices outside Hindi); the
+  conclusion is unchanged. The earlier result files are in `tools/eval/results/small-recogniser/`.
 - **Spanish, French, Italian, Portuguese and Hindi in the `kokoro` profile** are written as
   misaki's `EspeakG2P` writes them, which is what Kokoro's voices for these languages were trained
   on: each language's affricates, falling diphthongs and geminate s become Kokoro's single symbols
