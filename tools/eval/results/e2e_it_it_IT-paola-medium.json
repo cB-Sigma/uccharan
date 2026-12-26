@@ -1,42 +1,42 @@
 {
  "language": "it",
  "voice": "it_IT-paola-medium.onnx",
- "tts": "sherpa-onnx 2.0.1 (phoneme_codepoints)",
- "asr": "whisper-onnx:base",
+ "tts": "sherpa-onnx 2.0.4 (phoneme_codepoints)",
+ "asr": "faster-whisper:faster-whisper-large-v3",
  "reference": "espeak-ng 1.52.0 voice it",
  "sentences": 200,
- "audio_minutes": 19.189950869236586,
+ "audio_minutes": 19.197332577475436,
  "sentences_with_identical_phonemes": 159,
  "reference_phonemes": {
   "sentences": 200,
-  "wer": 0.3002165674066053,
-  "cer": 0.10512820512820513
+  "wer": 0.0568489442338928,
+  "cer": 0.01773142112125163
  },
  "uccharan_phonemes": {
   "sentences": 200,
-  "wer": 0.29913373037357877,
-  "cer": 0.10451977401129943
+  "wer": 0.05901461829994586,
+  "cer": 0.018252933507170794
  },
- "wer_difference_uccharan_minus_reference": -0.0010828370330265291,
+ "wer_difference_uccharan_minus_reference": 0.0021656740660530582,
  "wer_difference_95ci_paired_bootstrap": [
-  -0.009809264305177113,
-  0.007863340563991324
+  -0.0033259423503325942,
+  0.008216926869350863
  ],
  "subset_where_phonemes_differ": {
   "reference_phonemes": {
    "sentences": 41,
-   "wer": 0.3856041131105398,
-   "cer": 0.15379825653798257
+   "wer": 0.10154241645244216,
+   "cer": 0.03549190535491906
   },
   "uccharan_phonemes": {
    "sentences": 41,
-   "wer": 0.38046272493573263,
-   "cer": 0.15089248650892487
+   "wer": 0.11182519280205655,
+   "cer": 0.03798256537982565
   }
  },
  "better_worse_same_sentences": {
-  "uccharan_better": 18,
-  "uccharan_worse": 13,
-  "same": 169
+  "uccharan_better": 7,
+  "uccharan_worse": 11,
+  "same": 182
  }
 }
