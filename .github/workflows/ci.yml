@@ -106,26 +106,28 @@ jobs:
         run: |
           cargo build --release -p uccharan
           python tools/eval/gold_eval.py
+      # On this job's Mac, not a job of its own: macOS runners are scarce, and a
+      # second job waiting for one was cancelled after fifteen minutes in the queue.
+      - name: iOS framework (the script the release runs; devices and simulators)
+        if: runner.os == 'macOS'
+        run: |
+          rustup target add aarch64-apple-ios aarch64-apple-ios-sim x86_64-apple-ios
+          tools/mobile/build-ios.sh
+          unzip -l out/uccharan-ios-*.zip
 
-  mobile:
-    # the same scripts the release runs, so that a release is not the first time they are tried
-    name: ${{ matrix.name }}
-    runs-on: ${{ matrix.os }}
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - { name: "Android libraries (arm64-v8a, armeabi-v7a, x86_64)", os: ubuntu-latest, script: build-android.sh, targets: "aarch64-linux-android armv7-linux-androideabi x86_64-linux-android" }
-          - { name: "iOS framework (devices and simulators)",             os: macos-latest,  script: build-ios.sh,     targets: "aarch64-apple-ios aarch64-apple-ios-sim x86_64-apple-ios" }
+  android:
+    # the same script the release runs, so that a release is not the first time it is tried
+    name: Android libraries (arm64-v8a, armeabi-v7a, x86_64)
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
       - name: Install the Rust toolchain
         run: |
           rustup toolchain install stable --profile minimal
           rustup default stable
-          rustup target add ${{ matrix.targets }}
+          rustup target add aarch64-linux-android armv7-linux-androideabi x86_64-linux-android
       - name: Build and package
-        run: ANDROID_NDK_HOME="${ANDROID_NDK_LATEST_HOME:-}" tools/mobile/${{ matrix.script }}
+        run: ANDROID_NDK_HOME="$ANDROID_NDK_LATEST_HOME" tools/mobile/build-android.sh
       - name: Package contents
         run: unzip -l out/*.zip
 
