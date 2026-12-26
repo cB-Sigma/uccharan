@@ -15,6 +15,10 @@
 //!   by their characters: `u8 n | 0x80 (has a reading)`, `u8 cost`
 //!   (−10 ln p), `n × u16` the characters after the first, and with the flag
 //!   `(n + 1) × u16` readings.
+//! * `ZHKO` (Mandarin, optional): the words and characters that misaki's
+//!   Chinese front end reads differently, for the `kokoro` profile. `u32 n`,
+//!   `n × u32` byte offsets into the entries, then the entries sorted by
+//!   their characters: `u8 len`, `len × u16` characters, `len × u16` readings.
 
 use crate::data::Data;
 
@@ -34,6 +38,7 @@ pub struct Tables<'a> {
     syl: &'a str,
     chars: &'a [u8],
     words: &'a [u8],
+    kokoro: &'a [u8],
     /// The compatible-mode readings (the pack's lexicon).
     pub data: &'a Data,
 }
@@ -57,8 +62,34 @@ impl<'a> Tables<'a> {
             syl,
             chars: data.section(b"ZHCH")?,
             words: data.section(b"ZHWD")?,
+            kokoro: data.section(b"ZHKO").unwrap_or(&[]),
             data,
         })
+    }
+
+    /// The readings of a word (its characters in simplified form) in the
+    /// `kokoro` profile, when they are not the pack's own: two bytes each.
+    pub fn kokoro_reading(&self, word: &[u16]) -> Option<&'a [u8]> {
+        let n = u32_at(self.kokoro, 0) as usize;
+        let body = 4 + n * 4;
+        let entry = |k: usize| -> (usize, usize) {
+            let at = body + u32_at(self.kokoro, 4 + k * 4) as usize;
+            (at + 1, self.kokoro.get(at).copied().unwrap_or(0) as usize)
+        };
+        let (mut lo, mut hi) = (0usize, n);
+        while lo < hi {
+            let mid = (lo + hi) / 2;
+            let (at, len) = entry(mid);
+            let key = (0..len).map(|i| u16_at(self.kokoro, at + i * 2));
+            match key.cmp(word.iter().copied()) {
+                std::cmp::Ordering::Less => lo = mid + 1,
+                std::cmp::Ordering::Greater => hi = mid,
+                std::cmp::Ordering::Equal => {
+                    return self.kokoro.get(at + len * 2..at + len * 4);
+                }
+            }
+        }
+        None
     }
 
     /// The syllable (without tone) of a reading.

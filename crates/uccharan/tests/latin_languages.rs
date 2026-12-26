@@ -1332,3 +1332,44 @@ fn icelandic() {
         );
     }
 }
+
+/// The `kokoro` profile for the languages Kokoro reads through espeak-ng:
+/// each language's affricates, diphthongs and geminates renamed with misaki's
+/// table, punctuation where it is written.
+#[test]
+fn kokoro_profile_renames_units_as_misaki_does() {
+    use uccharan::profile::Profile;
+    let p = Phonemizer::new();
+    for (lang, text, want) in [
+        (
+            Lang::It,
+            "Ciao, questa pizza è buonissima, grazie ragazzi.",
+            "ʧˈao, kwˌesta pˈiʦːa e bʊonˈiSima, ɡrˈaʦje raɡˈaʦːɪ.",
+        ),
+        (
+            Lang::PtBr,
+            "Olá, tudo bem? Não sei, mas acho que sim.",
+            "olˈa, tˈudʊ bˈAŋ? nˌɐ\u{303}ʊ\u{303} sˈA, maz ˈaʃʊ ky sˈiŋ.",
+        ),
+        (
+            Lang::Es,
+            "¡Hola, mundo! El niño llegó (muchas gracias).",
+            "ˈola, mˈundo! el nˈiɲo ʎeɣˈo (mˈuʧas ɣɾˈaθjas).",
+        ),
+        (
+            Lang::Fr,
+            "Bonjour, j'utilise Windows et un «chien» brun.",
+            "bɔ\u{303}ʒˈuʁ, ʒytilˈiz wˈɪndQz e ˈœ\u{303} “ʃjˈɛ\u{303}” bʁˈœ\u{303}.",
+        ),
+    ] {
+        let got = p.render(text, &Options::new(lang), Profile::Kokoro, true);
+        assert_eq!(got, want, "{}", lang.tag());
+        assert!(uccharan::profile::unmapped(&got, Profile::Kokoro).is_empty());
+    }
+    // Hindi keeps espeak-ng's symbols; an English word inside it gets Kokoro's.
+    let hi = Options::new(Lang::Hi);
+    assert_eq!(
+        p.render("नमस्ते दुनिया, आप कैसे हैं?", &hi, Profile::Kokoro, true),
+        "nəmˈʌsteː dˈʊnɪjˌaː, ˌaːp kˈɛːseː hɛ\u{303}?"
+    );
+}
