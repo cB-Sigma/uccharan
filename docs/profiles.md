@@ -45,19 +45,35 @@ Kokoro's vocabulary (114 symbols) uses single letters for English diphthongs and
 (`A` = eɪ, `I` = aɪ, `O` = oʊ, `Q` = əʊ, `W` = aʊ, `Y` = ɔɪ, `ʤ`, `ʧ`), `T` for the American flap
 and `ᵊ` for the reduced vowel before a syllabic consonant.
 
-- **Hindi**: Kokoro's Hindi was trained on espeak-ng `hi` output passed through a short published
-  mapping. uccharan's Hindi output through the same mapping is what this profile emits, and it
-  agrees closely with the reference at token level.
+- **Spanish, French, Hindi, Italian, Brazilian Portuguese**: Kokoro's voices for these were
+  trained on misaki's `EspeakG2P`: espeak-ng's output with each affricate, falling diphthong and
+  geminate s renamed to one symbol (`tʃ` → `ʧ`, `ts` → `ʦ`, `ss` → `S`, `eɪ` → `A`, `aɪ` → `I` …),
+  and punctuation left where it is written, quotation marks and parentheses included. The profile
+  writes uccharan's reading of the language the same way; which letter pairs are one sound comes
+  from each language's phoneme inventory, and English words inside the text keep English units.
+  Hindi has no renamed units of its own. Any other language is written by the same rule, though no
+  Kokoro voice was trained on it.
 - **English**: Kokoro's English was trained on misaki's output, not on espeak-ng. The profile runs
   uccharan's port of misaki's English G2P with misaki 0.9.4's dictionaries (built in) and matches
   misaki on 94.9 % of held-out sentences. A build without the dictionaries falls back to
   converting uccharan's espeak-style English, which stays in the vocabulary but follows a
   different convention. See [integrations/kokoro.md](integrations/kokoro.md).
 
-- **Mandarin**: not served yet. Kokoro's Chinese voices were trained on misaki's own Chinese front
-  end (pypinyin readings turned into IPA with tone arrows), not on espeak-ng; the `kokoro` profile
-  maps uccharan's compatible-mode Mandarin into the vocabulary, which those voices did not learn.
-  The Piper `zh_CN` voices read espeak-ng `cmn`, which is compatible mode.
+- **Mandarin**: Kokoro-82M's Chinese voices (`zf_xiaobei`, `zm_yunxi` …) were trained on misaki's
+  Chinese front end, not on espeak-ng: jieba's words, each word read by pypinyin on its own and
+  written in IPA with the tone as an arrow after the vowel (→ first, ↗ second, ↓ third, ↘ fourth,
+  none for the neutral tone), the syllables of a word written together, words separated by spaces,
+  punctuation as the Western marks. The profile writes that: `你好，我是中国人。` →
+  `ni↓xau↓, wo↓ ʂɨ↘ ꭧʊ→ŋkwo↗ ɻə↗n.` The readings are the dictionary forms the voices heard
+  (朋友 `pʰə↗ŋjou↓`, 一些 `i→ɕje→`), not the spoken neutral tones and sandhi of improved mode; the
+  `cmn` pack carries the 15,450 words and characters where the two differ. Three things are done
+  differently from misaki on purpose: traditional characters are read as their simplified forms
+  (misaki splits traditional text into single characters); numbers are read as they are said
+  (两千 for 2000, where misaki's converter writes 二千); and Latin words go through the Kokoro
+  English front end (misaki passes the letters through as if they were phonemes). The spaces
+  between words differ where jieba joins characters that are in no dictionary (names mostly).
+  Kokoro v1.1-zh uses a different symbol set and is not served. The Piper `zh_CN` voices read
+  espeak-ng `cmn`, which is compatible mode. See [integrations/kokoro.md](integrations/kokoro.md).
 - **Japanese**: Kokoro's Japanese voices (`jf_alpha`, `jf_gongitsune`, `jf_nezumi`,
   `jf_tebukuro`, `jm_kumo`) were trained on misaki's Japanese front end, which writes kana in
   its own symbols, not on espeak-ng. The profile writes those symbols (misaki's table, with its

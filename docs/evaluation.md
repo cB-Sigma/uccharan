@@ -2157,6 +2157,40 @@ clause, and *lives*/*live*.
 Words outside misaki's dictionaries are where the two fallbacks differ (espeak-ng's spelling rules
 against uccharan's CMUdict-based lexicon and rules), mostly foreign names.
 
+### Other languages: agreement with misaki
+
+```sh
+python tools/eval/kokoro_langs_eval.py --set heldout --out tools/eval/results
+```
+
+The `kokoro` profile against the front end each language's Kokoro voices were trained on: misaki
+0.9.4's `EspeakG2P` (phonemizer-fork 3.3.2, espeak-ng 1.52.0 as bundled by espeakng-loader 0.2.4)
+for Spanish, French, Hindi, Italian and Brazilian Portuguese, and its `ZHG2P()` (jieba 0.42.1,
+pypinyin 0.56.0, cn2an 0.5.24) for Mandarin, all run only as yardsticks. Token error = edit
+distance over the NFD symbols Kokoro has an id for / reference length, spaces and punctuation
+included. Measured on 2026-12-26 on an Intel Xeon @ 2.10 GHz (4 logical CPUs, shared), Python
+3.12.3, this tree (`tools/eval/results/kokoro_langs_heldout.json`); rules and tables were tuned on
+the development sets only.
+
+| Language | Held-out set | Token error | Identical sentences | ms per sentence misaki / uccharan |
+| --- | --- | ---: | ---: | ---: |
+| Spanish | FLORES-200, 1 012 | 0.46 % | 68.5 % | 0.14 / 0.06 |
+| French | FLORES-200, 1 012 | 0.53 % | 67.4 % | 0.33 / 0.07 |
+| Hindi | Tatoeba, 3 000 | 0.11 % | 99.1 % | 0.04 / 0.01 |
+| Italian | FLORES-200, 1 012 | 0.46 % | 74.5 % | 0.21 / 0.04 |
+| Brazilian Portuguese | FLORES-200, 1 012 | 0.51 % | 64.7 % | 0.23 / 0.05 |
+| Mandarin | Tatoeba, 2 000 | 2.40 % | 44.1 % | 0.80 / 0.02 |
+| — without the spaces between words | | 0.69 % | 82.7 % | |
+| — the 1 057 sentences in simplified characters only | | 1.27 % | 64.5 % | |
+
+The five espeak-ng languages are compatible mode's own differences from espeak-ng; the figures
+equal those of `uccharan.compat.misaki` in Python, which does the same renaming. Mandarin differs
+mostly in where words end: jieba joins characters that are in no dictionary with a statistical
+model, which uccharan does not have, and it reads traditional text character by character, where
+uccharan reads it as the simplified text. Japanese is not in this table: its `kokoro` output has
+not been compared with misaki's (which needs UniDic); its readings are measured in the
+[Japanese section](#japanese). None of these was run through a Kokoro voice.
+
 Kokoro's own pipeline with uccharan in place of misaki's espeak-ng fallback and espeak-ng G2P
 (`uccharan.compat.misaki`) is measured in [Kokoro: without espeak-ng](integrations/kokoro.md#agreement-with-the-espeak-ng-path)
 (`tools/eval/misaki_compat_eval.py`, `tools/eval/misaki_compat_e2e.py`).
