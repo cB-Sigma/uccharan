@@ -5,6 +5,8 @@ All notable changes are listed here. The format follows
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-27
+
 ### Added
 
 - **Mandarin in the `kokoro` profile.** `phonemize(text, "cmn", "kokoro")` writes what Kokoro-82M's
@@ -20,7 +22,6 @@ All notable changes are listed here. The format follows
 - `tools/eval/kokoro_langs_eval.py` measures the `kokoro` profile against misaki for Spanish,
   French, Hindi, Italian, Brazilian Portuguese and Mandarin; `tools/zh_kokoro.py` writes
   `data/sources/cmn/kokoro.tsv`.
-
 - **Android and iOS builds of the C library** on each release: `uccharan-android-<version>.zip`
   (`libuccharan.so` and `libuccharan.a` for `arm64-v8a`, `armeabi-v7a` and `x86_64`, 16 KB pages,
   Android 7.0 and later) and `uccharan-ios-<version>.zip` (`Uccharan.xcframework`: a static library

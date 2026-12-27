@@ -363,7 +363,7 @@ transcribed by the same recogniser, Whisper large-v3 (faster-whisper, int8), and
 the text. When both phoneme streams are identical the audio is synthesised once and used for both.
 The interval is a 95 % paired bootstrap over sentences of WER(uccharan) − WER(reference).
 
-Run on the code after 1.2.2, one run per voice:
+Run on 1.3.0, one run per voice:
 
 | Voice | Identical phonemes | WER reference | WER uccharan | Difference [95 % CI] | Sentences better / worse |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -2246,7 +2246,7 @@ model in sherpa-onnx 2.0.4 (`phoneme_codepoints`), once from the reference front
 once from uccharan's, transcribed by the same recogniser, Whisper large-v3 (faster-whisper, int8).
 Speaker ids are sherpa-onnx's indices into the model's `voices.bin`.
 
-Run on the code after 1.2.2, one run per language:
+Run on 1.3.0, one run per language:
 
 | Language | Speaker id | Reference front end | Identical tokens | WER reference | WER uccharan | Difference [95 % CI] | Better / worse |
 | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: |

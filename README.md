@@ -111,7 +111,7 @@ C: `libuccharan` + `uccharan.h` on each
 | **JavaScript** (browser, Node 18+) | `npm install uccharan` |
 | **Homebrew** (macOS, Linux) | `brew install cb-sigma/tap/uccharan`: the command, `libuccharan` and `uccharan.h`, built from source |
 | **C** | `libuccharan` and `uccharan.h` for Linux, macOS and Windows on each [release](https://github.com/cB-Sigma/uccharan/releases), or `cargo build --release -p uccharan-capi` |
-| **Android, iOS** | the C library for `arm64-v8a`, `armeabi-v7a` and `x86_64` (`uccharan-android-<version>.zip`) and `Uccharan.xcframework` (`uccharan-ios-<version>.zip`) on each release after 1.2.2; see [the C library's notes](crates/uccharan-capi/README.md#android-and-ios) |
+| **Android, iOS** | the C library for `arm64-v8a`, `armeabi-v7a` and `x86_64` (`uccharan-android-<version>.zip`) and `Uccharan.xcframework` (`uccharan-ios-<version>.zip`) on each release from 1.3.0; see [the C library's notes](crates/uccharan-capi/README.md#android-and-ios) |
 
 <details>
 <summary><b>Building against the C library with MSVC on Windows</b></summary>
