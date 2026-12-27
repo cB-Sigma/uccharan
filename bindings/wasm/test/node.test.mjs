@@ -356,3 +356,16 @@ test("Luxembourgish: the voice's notation, numbers with the n-rule inside them",
   assert.equal(await uccharan.phonemize("Buch", { lang: "luxembourgish", improved: true }), "bˈuχ");
   assert.equal((await uccharan.normalize("45", { lang: "lb" })).text, "fënnefavéierzeg");
 });
+
+test("Kokoro profile: each language as the front end its voices were trained on writes it", async () => {
+  const k = (text, lang) => uccharan.phonemize(text, { lang, profile: "kokoro" });
+  assert.equal(await k("Ciao, questa pizza è buonissima, grazie ragazzi.", "it"), "ʧˈao, kwˌesta pˈiʦːa e bʊonˈiSima, ɡrˈaʦje raɡˈaʦːɪ.");
+  assert.equal(await k("Olá, tudo bem? Não sei, mas acho que sim.", "pt-br"), "olˈa, tˈudʊ bˈAŋ? nˌɐ\u0303ʊ\u0303 sˈA, maz ˈaʃʊ ky sˈiŋ.");
+  assert.equal(await k("¡Hola, mundo! El niño llegó (muchas gracias).", "es"), "ˈola, mˈundo! el nˈiɲo ʎeɣˈo (mˈuʧas ɣɾˈaθjas).");
+  assert.equal(await k("你好，我是中国人。", "zh"), "ni↓xau↓, wo↓ ʂɨ↘ ꭧʊ→ŋkwo↗ ɻə↗n.");
+  assert.equal(await k("我的朋友有一些东西。", "cmn"), "wo↓ tɤ pʰə↗ŋjou↓ jou↓ i→ɕje→ tʊ→ŋɕi→.");
+  // Latin words inside Mandarin: the Kokoro English data is fetched for them.
+  assert.equal(await k("我用Windows。", "cmn"), "wo↓ jʊ↘ŋ wˈɪndOz.");
+  const ids = uccharan.kokoroIds(await k("你好", "cmn"));
+  assert.equal(ids.length, 9);
+});

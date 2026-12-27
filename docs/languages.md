@@ -96,7 +96,7 @@ Runs on that machine differ by about ±10 %.
 | Slovak | `sk` | `sk` | Tatoeba, 2,000 sentences | 0.46 % | 0.21 % | 1.35× † | Piper `sk_SK` (lili) |
 | Slovenian | `sl` | `sl` | Tatoeba, 1,727 sentences (all of its held-out half) | 0.72 % | 0.68 % | 1.27× † | Piper `sl_SI` (artur) |
 | Korean (Hangul) | `ko` | `ko` ❖ | Tatoeba, 2,000 sentences; FLORES-200, 1,012 sentences | 0.13 %; 0.45 % | 0.13 %; 0.35 % | 2.6× ❖ | Piper `ko_KR` (kss), Kitten TTS 2 Mini (3 Korean voices) |
-| Mandarin Chinese (simplified and traditional characters) | `cmn` (`zh`) | `cmn` ✧ | Tatoeba, 2,000 sentences | 0.41 % | 0.37 % | 2.7× ✧ | Piper `zh_CN` (huayan); Kokoro's Chinese voices take misaki's own phonemes (see below) |
+| Mandarin Chinese (simplified and traditional characters) | `cmn` (`zh`) | `cmn` ✧ | Tatoeba, 2,000 sentences | 0.41 % | 0.37 % | 2.7× ✧ | Piper `zh_CN` (huayan); Kokoro `zf_*`, `zm_*` (through the `kokoro` profile, which writes misaki's Chinese phonemes) |
 | Cantonese (traditional and simplified characters) | `yue` (`zh-hk`) | `yue` ✧ | Tatoeba, 2,000 sentences | 0.26 % | 0.26 % | 1.8× ✧ | none (no open voice reads espeak-ng's `yue` phonemes; see below) |
 | Tagalog (Filipino) | `tl` | none ✱ | Tatoeba, 2,000 sentences; FLORES-200, 1,012 sentences | — ✱ | — | — ✱ | none |
 | Hebrew, text as written (unpointed), rule layer | `he` | none ⌘ | Tatoeba, 2,000 sentences | 15.4 % ⌘ | — | 1.4× ⌘ | Piper `he_IL` (saspeech) |
@@ -287,10 +287,10 @@ How to read it:
   distinct word forms, and each new form goes through the letter-to-sound model.
 - **Voices.** End to end (voice plus speech recogniser, 200 to 500 held-out sentences per voice)
   the word error rate with uccharan's phonemes is within the confidence interval of espeak-ng's
-  for the voices tried: Piper `amy-low` 2.94 % → 2.97 %, `lessac-medium` 4.30 % → 4.21 %,
-  `alba-medium` 7.36 % → 7.47 %, `hi_IN-rohan-medium` 8.95 % → 8.82 %, `es_ES-davefx-medium`
-  13.23 % → 12.90 %, `de_DE-thorsten-medium` 21.76 % → 20.99 %, `fr_FR-siwis-medium` 19.28 % →
-  19.39 %, `it_IT-paola-medium` 30.02 % → 29.91 % (a small recogniser), and three Kokoro
+  for the voices tried: Piper `amy-low` 1.56 % → 1.59 %, `lessac-medium` 1.56 % → 1.47 %,
+  `alba-medium` 2.64 % → 2.53 %, `hi_IN-rohan-medium` 11.61 % → 11.71 %, `es_ES-davefx-medium`
+  3.43 % → 3.20 %, `de_DE-thorsten-medium` 5.61 % → 5.79 %, `fr_FR-siwis-medium` 5.18 % →
+  4.90 %, `it_IT-paola-medium` 5.68 % → 5.90 % (Whisper large-v3), and three Kokoro
   speakers. That is eight Piper voices (English, Hindi, Spanish, German, French, Italian) and one
   Kokoro speaker each for American English, British English and Hindi; no voice of the other
   languages has been run end to end
@@ -1658,7 +1658,7 @@ reduced stress of listed words, its number words), only its rules for words it d
 
 `cmn` (also `zh`, `zh-cn`, `zh-hans`, `zh-sg`, `zh-tw`, `zh-hant`, `zho`, `chi`): Mandarin in
 simplified or traditional characters, read by its own front end (`crates/uccharan/src/zh/`) from
-the `cmn` pack (1.7 MB, fetched on first use like the other word tables; nothing Mandarin is
+the `cmn` pack (2.0 MB, fetched on first use like the other word tables; nothing Mandarin is
 compiled into the WebAssembly core but the reader). Traditional text is read with the
 pronunciations of mainland Putonghua (its characters are looked up by their simplified forms);
 Taiwanese Guoyu readings (垃圾 lèsè, 和 hàn) are not modelled.
@@ -1691,8 +1691,12 @@ Taiwanese Guoyu readings (垃圾 lèsè, 和 hàn) are not modelled.
 - **Without the pack** nothing is read (characters have no letters to fall back on); the pack is
   found like the other word tables (`ensure`, `UCCHARAN_DATA_DIR`, the cache, or `bundle`).
 - **Not done yet**: a polyphone model for the readings no list has (g2pW); CC-CEDICT's readings
-  (CC BY-SA, only possible as a separate pack); Kokoro's Chinese phonemes (misaki's pinyin-to-IPA
-  with tone arrows), so the `kokoro` profile has no Mandarin. Cantonese is its own language, `yue` (below).
+  (CC BY-SA, only possible as a separate pack); jieba's model for words that are in no dictionary,
+  which decides some of the spaces in the `kokoro` profile. Cantonese is its own language, `yue` (below).
+- **Kokoro.** The `kokoro` profile writes Mandarin as misaki's Chinese front end does (jieba's
+  words, pypinyin's readings, IPA with tone arrows), which is what Kokoro-82M's Chinese voices
+  were trained on: see [profiles](profiles.md#kokoro) and
+  [the Kokoro guide](integrations/kokoro.md#mandarin).
 
 Gold set (`tools/eval/zh_gold.py`, 160 hand-written sentences with polyphones, sandhi, neutral
 tones, erhua, numbers and traditional characters; pinyin as said): held-out half, syllables

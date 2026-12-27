@@ -59,6 +59,7 @@ _ready: set[tuple[str, str]] = set()
 
 
 _LATIN = re.compile(r"[A-Za-z]")
+_MANDARIN = ("cmn", "zh", "zh-cn", "zh-hans", "zh-sg", "zh-tw", "zh-hant", "zho", "chi", "cmn-hans", "cmn-hant", "mandarin", "chinese")
 
 
 def _need(lang: str, profile: str = "espeak-ipa", text: object = "") -> None:
@@ -71,6 +72,13 @@ def _need(lang: str, profile: str = "espeak-ipa", text: object = "") -> None:
     if key not in _ready:
         _packs.ensure(lang, profile)
         _ready.add(key)
+    if profile == "kokoro" and lang.lower().replace("_", "-") in _MANDARIN:
+        # Latin words inside Mandarin go through the Kokoro English front end.
+        if ("en-us", "kokoro") not in _ready:
+            texts = [text] if isinstance(text, str) else text
+            if any(_LATIN.search(t) for t in texts):  # type: ignore[union-attr]
+                _need("en-us", "kokoro")
+        return
     if ("en-gb", "") not in _ready and lang.lower().replace("_", "-") not in ("en", "en-us", "en-gb", "en-gb-x-rp", "en-uk", "a", "b", "es", "es-es", "spa", "spanish", "de", "de-de", "deu", "german", "nl", "nl-nl", "nl-be", "nld", "dutch", "fr", "fr-fr", "fra", "french", "it", "it-it", "ita", "italian", "pt-br", "por-br", "brazilian", "pt", "pt-pt", "por", "portuguese", "pl", "pl-pl", "pol", "polish", "tr", "tr-tr", "tur", "turkish", "cs", "cs-cz", "ces", "cze", "sr", "srp", "sr-rs", "sr-latn", "sr-cyrl", "sr-latn-rs", "sr-cyrl-rs", "sr-me", "serbian", "hr", "hrv", "hr-hr", "croatian", "bs", "bos", "bs-ba", "bs-latn", "bs-cyrl", "bosnian", "sk", "slk", "slo", "sk-sk", "slovak", "sl", "slv", "sl-si", "slovenian", "slovene", "czech", "sv", "sv-se", "swe", "swedish", "ca", "ca-es", "cat", "catalan", "ro", "ro-ro", "ron", "rum", "romanian", "hu", "hu-hu", "hun", "hungarian", "fi", "fi-fi", "fin", "finnish", "nb", "nb-no", "no", "nob", "nor", "norwegian", "da", "da-dk", "dan", "danish", "fr-be", "fr-ch", "id", "id-id", "ind", "indonesian", "ms", "ms-my", "msa", "zsm", "may", "malay", "sw", "sw-ke", "sw-tz", "sw-cd", "swa", "swh", "swahili", "kiswahili", "ru", "uk", "tl", "tl-ph", "tgl", "fil", "fil-ph", "tagalog", "filipino", "lv", "lv-lv", "lav", "lvs", "latvian", "lt", "lt-lt", "lit", "lithuanian", "et", "et-ee", "est", "ekk", "estonian", "is", "is-is", "isl", "ice", "icelandic", "cy", "cy-gb", "cym", "wel", "welsh", "lb", "lb-lu", "ltz", "luxembourgish", "letzeburgesch"):
         texts = [text] if isinstance(text, str) else text
         if any(_LATIN.search(t) for t in texts):  # type: ignore[union-attr]

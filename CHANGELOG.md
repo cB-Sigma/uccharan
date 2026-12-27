@@ -5,7 +5,49 @@ All notable changes are listed here. The format follows
 
 ## [Unreleased]
 
-## [1.2.2] - 2026-11-29
+## [1.3.0] - 2026-12-27
+
+### Added
+
+- **Mandarin in the `kokoro` profile.** `phonemize(text, "cmn", "kokoro")` writes what Kokoro-82M's
+  Chinese voices were trained on, misaki's Chinese front end: jieba's words, each read by itself,
+  in IPA with the tone as an arrow after the vowel (`你好，我是中国人。` →
+  `ni↓xau↓, wo↓ ʂɨ↘ ꭧʊ→ŋkwo↗ ɻə↗n.`). The `cmn` pack gains the 15,450 words and characters that
+  pypinyin, the reader inside misaki, reads differently from the pack (朋友 with a full third tone,
+  一些 with an unchanged 一), and grows from 1.7 to 2.0 MB. Against misaki on 2 000 held-out
+  sentences: token error 2.40 %, 0.69 % without the spaces between words, 1.27 % on the sentences
+  in simplified characters. Traditional text is read as the simplified text, numbers as they are
+  said, and Latin words by the Kokoro English front end, all three unlike misaki. Until now the
+  profile mapped compatible-mode Mandarin into the vocabulary, which those voices never heard.
+- `tools/eval/kokoro_langs_eval.py` measures the `kokoro` profile against misaki for Spanish,
+  French, Hindi, Italian, Brazilian Portuguese and Mandarin; `tools/zh_kokoro.py` writes
+  `data/sources/cmn/kokoro.tsv`.
+- **Android and iOS builds of the C library** on each release: `uccharan-android-<version>.zip`
+  (`libuccharan.so` and `libuccharan.a` for `arm64-v8a`, `armeabi-v7a` and `x86_64`, 16 KB pages,
+  Android 7.0 and later) and `uccharan-ios-<version>.zip` (`Uccharan.xcframework`: a static library
+  for devices and simulators, iOS 13 and later, with a module map for Swift). Built by
+  `tools/mobile/build-android.sh` and `tools/mobile/build-ios.sh`, which CI runs on every change.
+- **Wheels for musl libc** (Alpine Linux), x86-64 and arm64: `pip install uccharan` there no longer
+  builds from source.
+
+### Changed
+
+- The end-to-end voice tests (eight Piper voices, three Kokoro speakers) were run again with
+  Whisper large-v3 as the recogniser in place of Whisper base and tiny. The word error rates in
+  `docs/evaluation.md` are lower (1.5 % to 5.9 % for the Piper voices outside Hindi); the
+  conclusion is unchanged. The earlier result files are in `tools/eval/results/small-recogniser/`.
+- **Spanish, French, Italian, Portuguese and Hindi in the `kokoro` profile** are written as
+  misaki's `EspeakG2P` writes them, which is what Kokoro's voices for these languages were trained
+  on: each language's affricates, falling diphthongs and geminate s become Kokoro's single symbols
+  (`tʃ` → `ʧ`, `ts` → `ʦ`, `ss` → `S`, `eɪ` → `A` …; Italian *pizza* `pˈiʦːa`, Portuguese *sei*
+  `sˈA`), and punctuation stays where it is written, quotation marks and parentheses included.
+  Before, only `uccharan.compat.misaki` in Python did this, and the profile itself (Rust,
+  JavaScript, C, the command line, `phonemize(…, "kokoro")` in Python) left espeak-ng's notation
+  in place. Against misaki on held-out sentences: token error 0.46 % (Spanish), 0.53 % (French),
+  0.11 % (Hindi), 0.46 % (Italian), 0.51 % (Brazilian Portuguese). Word lists and `--ids` go
+  through the same code.
+
+## [1.2.2] - 2026-12-10
 
 ### Fixed
 

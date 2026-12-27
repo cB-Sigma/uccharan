@@ -1,8 +1,15 @@
 # Kokoro
 
-Kokoro-82M takes ids from a 114-symbol vocabulary, wrapped in the pad id 0. Its English voices were
-trained on the output of **misaki**; its Hindi voices on espeak-ng's `hi` output passed through a
-short published mapping. uccharan has a front end for each.
+Kokoro-82M takes ids from a 114-symbol vocabulary, wrapped in the pad id 0. Each of its languages
+was trained on the output of a different front end of **misaki**, and the `kokoro` profile has one
+for each:
+
+| Kokoro `lang_code` | Language | What the voices were trained on | `phonemize(text, lang, "kokoro")` |
+| --- | --- | --- | --- |
+| `a`, `b` | English (US, British) | misaki's English G2P | `en-us`, `en-gb`: a port of it, with its dictionaries |
+| `e`, `f`, `h`, `i`, `p` | Spanish, French, Hindi, Italian, Brazilian Portuguese | espeak-ng through misaki's `EspeakG2P` | `es`, `fr`, `hi`, `it`, `pt-br`: uccharan's compatible mode with the same renaming |
+| `z` | Mandarin | misaki's Chinese front end (jieba, pypinyin, IPA with tone arrows) | `cmn` (`zh`) |
+| `j` | Japanese | misaki's Japanese front end | `ja` (see [languages](../languages.md#japanese)) |
 
 ## English: the Kokoro English front end
 
@@ -49,15 +56,96 @@ A build without the dictionaries (Rust: no `embed-kokoro` feature) falls back to
 uccharan's espeak-style English to Kokoro symbols, a different convention (69.5 % of frequent words
 equal misaki's entry).
 
-## Hindi
+## Spanish, French, Hindi, Italian, Brazilian Portuguese
 
-uccharan's compatible Hindi through the published espeak → Kokoro mapping. On 3 000 held-out
-sentences it equals the reference-through-mapping string for 98.8 % of sentences (token error rate
-0.13 %); every token is in the vocabulary.
+uccharan's compatible mode, written the way misaki's `EspeakG2P` writes espeak-ng's output: each
+language's affricates, falling diphthongs and geminate s as one symbol, punctuation where it is
+written.
 
 ```python
-tokens = uccharan.phonemize("नमस्ते दुनिया, आप कैसे हैं?", "hi", "kokoro")
+uccharan.phonemize("Ciao, questa pizza è buonissima, grazie ragazzi.", "it", "kokoro")
+# 'ʧˈao, kwˌesta pˈiʦːa e bʊonˈiSima, ɡrˈaʦje raɡˈaʦːɪ.'
+uccharan.phonemize("Olá, tudo bem? Não sei, mas acho que sim.", "pt-br", "kokoro")
+# 'olˈa, tˈudʊ bˈAŋ? nˌɐ̃ʊ̃ sˈA, maz ˈaʃʊ ky sˈiŋ.'
+uccharan.phonemize("नमस्ते दुनिया, आप कैसे हैं?", "hi", "kokoro")
+# 'nəmˈʌsteː dˈʊnɪjˌaː, ˌaːp kˈɛːseː hɛ̃?'
 ```
+
+```sh
+uccharan -l es -p kokoro "¡Hola, mundo!"        # ˈola, mˈundo!   (Kokoro has no id for ¡)
+```
+
+The same in Rust (`Phonemizer::render(text, &opt, Profile::Kokoro, true)`), JavaScript
+(`phonemize(text, { lang: "it", profile: "kokoro" })`) and C. Numbers are read as the caller's
+`normalize` setting says; the voices heard espeak-ng's readings (`normalize="espeak"`).
+
+Against misaki's `EspeakG2P` on held-out sentences (FLORES-200, 1 012 per language; Hindi: 3 000
+Tatoeba sentences), counting the symbols Kokoro has an id for
+(`tools/eval/kokoro_langs_eval.py`; [evaluation](../evaluation.md#other-languages-agreement-with-misaki)):
+
+| Language | Token error | Identical sentences |
+| --- | ---: | ---: |
+| Spanish | 0.46 % | 68.5 % |
+| French | 0.53 % | 67.4 % |
+| Hindi | 0.11 % | 99.1 % |
+| Italian | 0.46 % | 74.5 % |
+| Brazilian Portuguese | 0.51 % | 64.7 % |
+
+What differs is compatible mode's own distance from espeak-ng (stress, open and close e and o,
+French liaison). Until 1.2.2 the profile left these languages in espeak-ng's notation (`tʃ`, `ts`,
+`eɪ` as two symbols each) and kept only the punctuation that ends a clause; only
+`uccharan.compat.misaki` in Python renamed them.
+
+## Mandarin
+
+misaki's Chinese front end as kokoro 0.9.4 builds it for Kokoro-82M (`ZHG2P()`): jieba's words,
+each read by itself with pypinyin, pinyin written in IPA with a tone arrow after the vowel, the
+syllables of a word written together.
+
+```python
+uccharan.phonemize("你好，我是中国人。", "cmn", "kokoro")      # 'ni↓xau↓, wo↓ ʂɨ↘ ꭧʊ→ŋkwo↗ ɻə↗n.'
+uccharan.phonemize("我的朋友有一些东西。", "cmn", "kokoro")    # 'wo↓ tɤ pʰə↗ŋjou↓ jou↓ i→ɕje→ tʊ→ŋɕi→.'
+```
+
+The words are the `cmn` pack's (jieba's dictionary). The readings are pypinyin's: where they are
+not the pack's own (lexical neutral tones, 一 and 不, 儿), the pack has them in a table of 15,450
+words and characters (`data/sources/cmn/kokoro.tsv`, written by `tools/zh_kokoro.py`). No sandhi
+is applied between words, as in misaki.
+
+Against misaki on 2 000 held-out Tatoeba sentences:
+
+| | Token error | Identical sentences |
+| --- | ---: | ---: |
+| All sentences | 2.40 % | 44.1 % |
+| — without the spaces between words | 0.69 % | 82.7 % |
+| Sentences in simplified characters only (1 057) | 1.27 % | 64.5 % |
+
+Most of what differs is where a word ends. jieba joins runs of characters that are in no
+dictionary with a statistical model (names: 汤姆租 as one word); uccharan leaves them apart.
+Traditional text differs more because the two do different things with it: jieba's dictionary is
+in simplified characters, so misaki reads traditional text character by character (樂 in 音樂 as
+`lɤ↘`), where uccharan reads it as the simplified text (音乐, `ɥe↘`). Numbers are read as said
+(两千, where misaki's converter writes 二千), and Latin words are read by the Kokoro English front
+end where misaki passes the letters through. Kokoro v1.1-zh, which uses a different symbol set,
+is not served.
+
+## Through the voices
+
+Thirty held-out sentences per language through Kokoro-82M, synthesised once from misaki's phonemes
+and once from the profile's, both transcribed by Whisper large-v3
+(`tools/eval/kokoro_langs_e2e.py`; [evaluation](../evaluation.md#other-languages-agreement-with-misaki)).
+Word error rate against the written sentence; character error rate for Mandarin:
+
+| Language, voice | Identical phoneme strings | Error rate, misaki's phonemes | Error rate, uccharan's |
+| --- | ---: | ---: | ---: |
+| Spanish, `ef_dora` | 24 / 30 | 1.1 % | 1.1 % |
+| French, `ff_siwis` | 20 / 30 | 3.1 % | 3.4 % |
+| Hindi, `hf_alpha` | 30 / 30 | 12.5 % | 13.0 % |
+| Italian, `if_sara` | 22 / 30 | 1.6 % | 1.7 % |
+| Brazilian Portuguese, `pf_dora` | 23 / 30 | 2.3 % | 2.5 % |
+| Mandarin, `zf_xiaoxiao` (characters) | 15 / 30 | 1.4 % | 1.3 % |
+
+A smoke test: the differences are a few words either way, and nobody listened.
 
 ## Without espeak-ng
 
@@ -65,6 +153,8 @@ Kokoro's own `KPipeline` calls espeak-ng (GPL, through misaki and `phonemizer-fo
 `misaki.espeak.EspeakFallback` reads English words that are not in misaki's dictionaries, and
 `misaki.espeak.EspeakG2P` is the whole front end for the languages Kokoro reads through espeak-ng
 (`e` Spanish, `f` French, `h` Hindi, `i` Italian, `p` Brazilian Portuguese in kokoro 0.9.4).
+If you feed the model yourself, `phonemize(text, lang, "kokoro")` above is all you need; this
+section is for code that keeps Kokoro's own `KPipeline`.
 `uccharan.compat.misaki` has a stand-in for each, with the same constructor arguments, call and
 return value, written in misaki's symbols: `UccharanFallback(british=False)` (`fallback(token)` →
 `(phonemes, 2)`) and `UccharanG2P(language="es")` (`g2p(text)` → `(phonemes, None)`). They run
