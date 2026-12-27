@@ -95,3 +95,36 @@ def test_install_and_misaki_g2p(monkeypatch):
     g2p = en.G2P(trf=False, british=False, fallback=espeak.EspeakFallback(british=False), unk="")
     ps, tokens = g2p("Zyzzyva is a word.")
     assert ps.startswith("zˈɪzɪvə ")
+
+
+@pytest.mark.parametrize(
+    "lang, name, text",
+    [
+        ("es", "es", "¡Hola! ¿Qué tal? «Sí» (no) — dijo… Hay muchos chicos y ciudades."),
+        ("fr", "fr-fr", "Bonjour, un enfant brun. Le match du weekend avec Windows."),
+        ("hi", "hi", "नमस्ते चाचा जी, आप कैसे हैं? Facebook"),
+        ("it", "it", "Ciao, questa pizza è buonissima: un pit-stop per gli ex-studenti."),
+        ("pt-br", "pt-br", "Olá, tudo bem? Não sei, mas acho que sim; o leite e a noite."),
+    ],
+)
+def test_kokoro_profile_is_the_same_front_end(lang, name, text):
+    """phonemize(…, "kokoro") gives what UccharanG2P gives, less the symbols Kokoro has no id for."""
+    import uccharan
+
+    kept = "".join(c for c in UccharanG2P(name)(text)[0] if len(uccharan.kokoro_ids(c)) == 3)
+    assert uccharan.phonemize(text, lang, "kokoro", normalize="espeak") == " ".join(kept.split())
+
+
+def test_kokoro_profile_mandarin():
+    import uccharan
+
+    assert uccharan.phonemize("你好，我是中国人。", "cmn", "kokoro") == "ni↓xau↓, wo↓ ʂɨ↘ ꭧʊ→ŋkwo↗ ɻə↗n."
+    assert uccharan.phonemize("我的朋友有一些东西。", "zh", "kokoro") == "wo↓ tɤ pʰə↗ŋjou↓ jou↓ i→ɕje→ tʊ→ŋɕi→."
+    ids = uccharan.kokoro_ids(uccharan.phonemize("你好", "cmn", "kokoro"))
+    assert ids[0] == ids[-1] == 0 and len(ids) == 9
+
+
+def test_kokoro_profile_mandarin_reads_latin_words_as_english():
+    import uccharan
+
+    assert uccharan.phonemize("我用Windows。", "cmn", "kokoro") == "wo↓ jʊ↘ŋ wˈɪndOz."

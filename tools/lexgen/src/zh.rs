@@ -1,7 +1,7 @@
 //! The Mandarin and Cantonese packs `cmn.ucd` and `yue.ucd` (see
 //! `uccharan::zh::dict` for the format) from data/sources/<tag>: chars.tsv,
 //! words.tsv and compat.tsv, written by tools/zh_lexicon.py and
-//! tools/yue_lexicon.py.
+//! tools/yue_lexicon.py, and for Mandarin kokoro.tsv (tools/zh_kokoro.py).
 
 use std::collections::BTreeMap;
 use std::path::Path;
@@ -64,6 +64,17 @@ pub fn build(root: &Path, tag: &str) -> Vec<u8> {
         if let Some(r) = w.get(2) {
             r.split(' ').for_each(&mut note);
         }
+    }
+    // Mandarin: the readings Kokoro's Chinese voices were trained on, where
+    // they are not the pack's.
+    let kokoro_path = dir.join("kokoro.tsv");
+    let kokoro = if kokoro_path.exists() {
+        rows(&kokoro_path)
+    } else {
+        Vec::new()
+    };
+    for w in &kokoro {
+        w[1].split(' ').for_each(&mut note);
     }
     all.sort();
     let mut syl = Syllables { list: all };
@@ -164,6 +175,32 @@ pub fn build(root: &Path, tag: &str) -> Vec<u8> {
         zhwd.extend(s.to_le_bytes());
     }
     zhwd.extend(body);
+    // ZHKO
+    let mut zhko = Vec::new();
+    if !kokoro.is_empty() {
+        let mut list: Vec<(Vec<u16>, Vec<u16>)> = Vec::new();
+        for w in &kokoro {
+            let cs: Vec<u32> = w[0].chars().map(|c| c as u32).collect();
+            let r: Vec<u16> = w[1].split(' ').map(|x| syl.id(x)).collect();
+            if cs.iter().any(|&c| c > 0xffff) || cs.len() > 32 {
+                continue;
+            }
+            assert_eq!(r.len(), cs.len(), "kokoro.tsv: {}: reading length", w[0]);
+            list.push((cs.iter().map(|&c| c as u16).collect(), r));
+        }
+        list.sort();
+        list.dedup_by(|b, a| a.0 == b.0);
+        let mut body: Vec<u8> = Vec::new();
+        zhko.extend((list.len() as u32).to_le_bytes());
+        for (cs, r) in &list {
+            zhko.extend((body.len() as u32).to_le_bytes());
+            body.push(cs.len() as u8);
+            for v in cs.iter().chain(r) {
+                body.extend(v.to_le_bytes());
+            }
+        }
+        zhko.extend(body);
+    }
     // ZHSY
     let mut zhsy = Vec::new();
     for s in &syl.list {
@@ -181,7 +218,8 @@ pub fn build(root: &Path, tag: &str) -> Vec<u8> {
     } else {
         "jieba dictionary (MIT); Unicode Han Database (Unicode License v3); AOSP PinyinIME \
          word list (Apache-2.0); hand-written readings; compatible readings derived from \
-         running espeak-ng 1.52.0 on the characters and words"
+         running espeak-ng 1.52.0 on the characters and words; Kokoro readings derived from \
+         running pypinyin 0.56.0 (MIT) on the words"
     };
     b.key_filter(10)
         .meta("lang", tag)
@@ -189,5 +227,8 @@ pub fn build(root: &Path, tag: &str) -> Vec<u8> {
         .section(*b"ZHSY", zhsy)
         .section(*b"ZHCH", zhch)
         .section(*b"ZHWD", zhwd);
+    if !zhko.is_empty() {
+        b.section(*b"ZHKO", zhko);
+    }
     b.build().expect("build zh pack")
 }

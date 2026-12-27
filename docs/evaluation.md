@@ -352,55 +352,53 @@ with its spelling rules while uccharan uses CMUdict's entry; which of the two is
 ## 2. End-to-end: real voices, real speech recognition
 
 ```sh
-python tools/eval/e2e_tts_asr.py --lang en-us --voice en_US-amy-low.onnx \
-    --asr whisper-onnx:/models/whisper-base/base --n 500 --out tools/eval/results
+ASR_THREADS=4 python tools/eval/e2e_tts_asr.py --lang en-us --voice en_US-amy-low.onnx \
+    --asr faster-whisper:Systran/faster-whisper-large-v3 --n 500 --out tools/eval/results
 ```
 
-500 held-out sentences per voice (without digits, so that number reading does not dominate) are
-synthesised twice through **sherpa-onnx 2.0.1** with `GenerationConfig.phoneme_codepoints`: once
-from the reference's phonemes (rebuilt in Piper's shape), once from uccharan's. Both recordings are
-transcribed by the same recogniser and scored against the text. When both phoneme streams are
-identical the audio is synthesised once and used for both. The interval is a 95 % paired bootstrap
-over sentences of WER(uccharan) − WER(reference).
+Held-out sentences (without digits, so that number reading does not dominate) are synthesised twice
+through **sherpa-onnx 2.0.4** with `GenerationConfig.phoneme_codepoints`: once from the
+reference's phonemes (rebuilt in Piper's shape), once from uccharan's. Both recordings are
+transcribed by the same recogniser, Whisper large-v3 (faster-whisper, int8), and scored against
+the text. When both phoneme streams are identical the audio is synthesised once and used for both.
+The interval is a 95 % paired bootstrap over sentences of WER(uccharan) − WER(reference).
 
-| Voice | ASR | Identical phonemes | WER reference | WER uccharan | Difference [95 % CI] | Sentences better / worse |
-| --- | --- | ---: | ---: | ---: | ---: | ---: |
-| `en_US-amy-low` (0.2.0) | Whisper base (int8, sherpa-onnx) | 383 / 500 | **2.94 %** | 2.97 % | +0.02 [−0.21, +0.25] | 10 / 11 |
-| `en_US-lessac-medium` (0.1.0) | Whisper base | 377 / 500 | 4.30 % | **4.21 %** | −0.09 [−0.50, +0.30] | 16 / 12 |
-| `en_GB-alba-medium` (0.1.0) | Whisper base | 347 / 500 | **7.36 %** | 7.47 % | +0.11 [−0.55, +0.77] | 29 / 25 |
-| `hi_IN-rohan-medium` (0.1.0) | Whisper tiny, Hindi fine-tune (faster-whisper) | 495 / 500 | 8.95 % | **8.82 %** | −0.12 [−0.32, 0.00] | 2 / 0 |
-| `es_ES-davefx-medium` (after 0.5.0) | Whisper base | 159 / 200 | 13.23 % | **12.90 %** | −0.33 [−0.81, +0.12] | 17 / 9 |
-| `de_DE-thorsten-medium` (after 0.5.0) | Whisper base | 136 / 200 | 21.76 % | **20.99 %** | −0.77 [−1.77, +0.24] | 29 / 20 |
-| `fr_FR-siwis-medium` (after 0.5.0) | Whisper base | 136 / 200 | **19.28 %** | 19.39 % | +0.10 [−0.82, +1.04] | 24 / 28 |
-| `it_IT-paola-medium` (after 0.5.0) | Whisper base | 159 / 200 | 30.02 % | **29.91 %** | −0.11 [−0.98, +0.79] | 18 / 13 |
+Run on 1.3.0, one run per voice:
+
+| Voice | Identical phonemes | WER reference | WER uccharan | Difference [95 % CI] | Sentences better / worse |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `en_US-amy-low` | 383 / 500 | **1.56 %** | 1.59 % | +0.02 [−0.19, +0.27] | 7 / 6 |
+| `en_US-lessac-medium` | 383 / 500 | 1.56 % | **1.47 %** | −0.09 [−0.32, +0.12] | 7 / 3 |
+| `en_GB-alba-medium` | 352 / 500 | 2.64 % | **2.53 %** | −0.11 [−0.37, +0.11] | 11 / 7 |
+| `hi_IN-rohan-medium` | 494 / 500 | **11.61 %** | 11.71 % | +0.09 [−0.06, +0.28] | 1 / 3 |
+| `es_ES-davefx-medium` | 159 / 200 | 3.43 % | **3.20 %** | −0.23 [−0.53, +0.03] | 9 / 5 |
+| `de_DE-thorsten-medium` | 136 / 200 | **5.61 %** | 5.79 % | +0.18 [−0.39, +0.80] | 16 / 20 |
+| `fr_FR-siwis-medium` | 136 / 200 | 5.18 % | **4.90 %** | −0.29 [−0.78, +0.15] | 11 / 7 |
+| `it_IT-paola-medium` | 159 / 200 | **5.68 %** | 5.90 % | +0.22 [−0.33, +0.82] | 7 / 11 |
 
 Reading the table honestly:
 
 - In every row the confidence interval contains zero, which is the claim:
   voices driven by uccharan are understood as well as when driven by the reference. "Better" is
   not claimed; the small negative differences are not significant.
-- The recognisers are small (base and tiny models) because the machine has no GPU. Larger
-  recognisers would have lower absolute WER; the comparison between the two columns is what
-  matters.
-- **The amy-low runs, all of them.** Synthesis in sherpa-onnx's VITS is random (the same
-  phonemes give different audio from run to run; checked), so repeated runs of the same build
-  differ. For 0.2.0 the run was repeated three times while compatible mode was still being fixed:
-  2.97 % → 3.17 % (+0.21, CI [−0.09, +0.52]) and 3.06 % → 3.36 % (+0.30, CI [+0.05, +0.57] — a
-  significant loss) on builds before the last fixes, then 2.94 % → 2.97 % (+0.02, CI [−0.21,
-  +0.25]) on the released build (the row above). The fixes in between came from the sentences
-  that came out worse (*beyond*, *realize*, *strength*, *deodorant*, *Mary's*, *n't have*); names
-  such as *Gabor*, *Tatoeba* and *Skura*, which the reference reads by its spelling rules and
-  uccharan by CMUdict or its letter-to-sound tables, still differ. For 0.1.0 the run gave
-  3.17 % → 2.97 % after a first run of 3.13 % → 3.56 % that led to three name corrections. The
-  lessac, alba and rohan rows are from 0.1.0 (those voices were not re-run for 0.2.0; their
-  phoneme streams changed only slightly — agreement in section 1).
-- **Spanish, German, French and Italian** (200 held-out FLORES-200 sentences without digits each,
-  one run, Whisper base int8 transcribing in the voice's language): no difference is significant.
-  The WER levels are high because Whisper base is weak on synthetic speech in these languages
-  (Italian most of all); the comparison between the columns is what matters. Telugu, Marathi,
-  Bengali and Urdu could not be checked offline: Piper has no Marathi, Bengali or Urdu voice, and
-  the installed recognisers (Whisper base and tiny) do not transcribe Telugu (they answer in other
-  scripts).
+- **The recogniser matters for the level, not for the comparison.** Up to 1.2.2 this table was
+  made with small recognisers (Whisper base; for Hindi a Whisper tiny fine-tune), because the
+  machine has no GPU. Those runs gave much higher word error rates for the same voices (2.9 % to
+  7.5 % for English, 13 % for Spanish, 19 % for French, 21 % for German, 30 % for Italian), most
+  of it the recogniser's own mistakes, and the same conclusion: no interval excluded zero. The
+  Hindi fine-tune gave a lower figure (8.9 %) than large-v3 does (11.6 %). Those result files
+  are kept in `tools/eval/results/small-recogniser/`.
+- **Run-to-run variation.** Synthesis in sherpa-onnx's VITS is random (the same phonemes give
+  different audio from run to run; checked), so repeated runs of the same build differ. During
+  0.2.0, with Whisper base, three runs of amy-low on successive builds gave differences of +0.21
+  (CI [−0.09, +0.52]), +0.30 (CI [+0.05, +0.57], a significant loss) and, after the last fixes,
+  +0.02 (CI [−0.21, +0.25]). The fixes in between came from the sentences that came out worse
+  (*beyond*, *realize*, *strength*, *deodorant*, *Mary's*, *n't have*); names such as *Gabor*,
+  *Tatoeba* and *Skura*, which the reference reads by its spelling rules and uccharan by CMUdict
+  or its letter-to-sound tables, still differ.
+- **Spanish, German, French and Italian** use 200 held-out FLORES-200 sentences without digits
+  each. Telugu, Marathi, Bengali and Urdu were not checked: Piper has no Marathi, Bengali or Urdu
+  voice, and no Telugu run has been made with the larger recogniser.
 - A human listening test was **not** done.
 
 ## 3. Profile conformance
@@ -2122,7 +2120,7 @@ on the opt-level "s" build, about 80 KB less.
 | WebAssembly core < 3 MB (2.5 MB until 53 languages, 2 MB until 44) | 2.61 MiB with 69 languages (2,740,552 bytes with Kazakh; Slovenian's language file and CLDR rules 28 KB, measured before Kazakh was merged); 2.57 MiB with 67 languages (2,690,809 bytes; Georgian, Lithuanian and Slovak added since 64, 76 KB together; Slovak's language file and CLDR rules about 30 KB); 2.49 MiB with 64 languages (2,614,451 bytes, Bosnian's language file and rules added, 26 KB); 2.47 MiB with 63 languages (2,588,407 bytes, Croatian's language file and CLDR rules added, 27 KB); 2.44 MiB with 62 languages (2,561,229 bytes: Serbian's rules and Cyrillic step 37 KB, measured before Latvian was merged, Latvian 18 KB); 2.39 MiB with 60 languages (2,505,726 bytes, Cantonese's reader added, 20 KB; its tables are the `yue` pack); 2.37 MiB with 59 (2,485,526 bytes, Japanese's reader added, 79 KB; its dictionary is the `ja` pack; 2.30 MiB with 58 (2,406,925 bytes, Thai's reader and number reader added, 43 KB; its dictionary is the `th` pack; 2.25 MiB with 57, 2,363,760 bytes, built with opt-level "s" since the `wasm-release` profile; 2.73 MiB, 2,863,738 bytes, at opt-level 3 with Hebrew's reader added, 61 KB; its word list is a pack; 2.67 MiB with 56, 2,802,173 bytes, Tagalog added; 2.64 MiB with 55 (2,767,398 bytes, Mandarin's reader added; its tables are the `cmn` pack); 2.58 MiB with 54 (2,700,848 bytes, Korean added with its hanja table), 2.45 MiB with 53, 2.42 MiB with 52, 2.33 MiB with 49, 439 KiB with two; the French and Vietnamese accents keep one copy of their base language file) | yes |
 | en-US sentence PER ≤ 5 % vs reference | 1.16 % | yes |
 | Hindi PER ≤ 5 % vs reference | 0.09 % | yes |
-| End-to-end WER within +0.5 (en) / +1.0 (hi) on two Piper voices per language | en-US: amy-low +0.02 (0.2.0; earlier 0.2.0 builds +0.21 and +0.30), lessac −0.09 (0.1.0); en-GB: one voice, +0.11 (interval up to +0.77); hi: one voice, −0.12 | en-US yes; en-GB and Hindi on one voice only |
+| End-to-end WER within +0.5 (en) / +1.0 (hi) on two Piper voices per language | en-US: amy-low +0.02, lessac −0.09; en-GB: one voice, −0.11; hi: one voice, +0.09 (Whisper large-v3, section 2) | en-US yes; en-GB and Hindi on one voice only |
 | Zero out-of-table symbols | none, except U+0329 on 130-symbol Piper maps (shared with the reference) | yes, with that note |
 | Faster than the reference on every axis | latency, throughput (one and several workers), start-up, memory: yes. Size: Hindi yes; English pack smaller raw but **larger compressed**, code larger | all speed axes yes; size only partly |
 
@@ -2157,6 +2155,61 @@ clause, and *lives*/*live*.
 Words outside misaki's dictionaries are where the two fallbacks differ (espeak-ng's spelling rules
 against uccharan's CMUdict-based lexicon and rules), mostly foreign names.
 
+### Other languages: agreement with misaki
+
+```sh
+python tools/eval/kokoro_langs_eval.py --set heldout --out tools/eval/results
+```
+
+The `kokoro` profile against the front end each language's Kokoro voices were trained on: misaki
+0.9.4's `EspeakG2P` (phonemizer-fork 3.3.2, espeak-ng 1.52.0 as bundled by espeakng-loader 0.2.4)
+for Spanish, French, Hindi, Italian and Brazilian Portuguese, and its `ZHG2P()` (jieba 0.42.1,
+pypinyin 0.56.0, cn2an 0.5.24) for Mandarin, all run only as yardsticks. Token error = edit
+distance over the NFD symbols Kokoro has an id for / reference length, spaces and punctuation
+included. Measured on 2026-12-26 on an Intel Xeon @ 2.10 GHz (4 logical CPUs, shared), Python
+3.12.3, this tree (`tools/eval/results/kokoro_langs_heldout.json`); rules and tables were tuned on
+the development sets only.
+
+| Language | Held-out set | Token error | Identical sentences | ms per sentence misaki / uccharan |
+| --- | --- | ---: | ---: | ---: |
+| Spanish | FLORES-200, 1 012 | 0.46 % | 68.5 % | 0.14 / 0.06 |
+| French | FLORES-200, 1 012 | 0.53 % | 67.4 % | 0.33 / 0.07 |
+| Hindi | Tatoeba, 3 000 | 0.11 % | 99.1 % | 0.04 / 0.01 |
+| Italian | FLORES-200, 1 012 | 0.46 % | 74.5 % | 0.21 / 0.04 |
+| Brazilian Portuguese | FLORES-200, 1 012 | 0.51 % | 64.7 % | 0.23 / 0.05 |
+| Mandarin | Tatoeba, 2 000 | 2.40 % | 44.1 % | 0.80 / 0.02 |
+| — without the spaces between words | | 0.69 % | 82.7 % | |
+| — the 1 057 sentences in simplified characters only | | 1.27 % | 64.5 % | |
+
+The five espeak-ng languages are compatible mode's own differences from espeak-ng; the figures
+equal those of `uccharan.compat.misaki` in Python, which does the same renaming. Mandarin differs
+mostly in where words end: jieba joins characters that are in no dictionary with a statistical
+model, which uccharan does not have, and it reads traditional text character by character, where
+uccharan reads it as the simplified text. Japanese is not in this table: its `kokoro` output has
+not been compared with misaki's (which needs UniDic); its readings are measured in the
+[Japanese section](#japanese).
+
+Through Kokoro-82M (`tools/eval/kokoro_langs_e2e.py`, `tools/eval/results/kokoro_langs_e2e.json`;
+kokoro 0.9.4 on the CPU, same machine and day): 30 held-out sentences per language without digits
+(Mandarin: in simplified characters), synthesised once from misaki's phonemes and once from the
+profile's, both transcribed by Whisper large-v3 (faster-whisper, int8). Word error rate against the
+written sentence; character error rate for Mandarin.
+
+| Language, voice | Identical phoneme strings | Error rate, misaki's phonemes | Error rate, uccharan's |
+| --- | ---: | ---: | ---: |
+| Spanish, `ef_dora` | 24 / 30 | 1.1 % | 1.1 % |
+| French, `ff_siwis` | 20 / 30 | 3.1 % | 3.4 % |
+| Hindi, `hf_alpha` | 30 / 30 | 12.5 % | 13.0 % |
+| Italian, `if_sara` | 22 / 30 | 1.6 % | 1.7 % |
+| Brazilian Portuguese, `pf_dora` | 23 / 30 | 2.3 % | 2.5 % |
+| Mandarin, `zf_xiaoxiao` (characters) | 15 / 30 | 1.4 % | 1.3 % |
+
+Thirty sentences are a smoke test, not a significance test: every difference is a word or two
+either way. Hindi's two figures differ although its thirty phoneme strings are the same, so half a
+point is what one run differs from another by. The recogniser matters for the level and not for
+the comparison: Whisper small on the same sentences gave two to three times these error rates
+(Hindi 40 %, Mandarin 24 %), again the same for both sides. No human listened to any of it.
+
 Kokoro's own pipeline with uccharan in place of misaki's espeak-ng fallback and espeak-ng G2P
 (`uccharan.compat.misaki`) is measured in [Kokoro: without espeak-ng](integrations/kokoro.md#agreement-with-the-espeak-ng-path)
 (`tools/eval/misaki_compat_eval.py`, `tools/eval/misaki_compat_e2e.py`).
@@ -2184,28 +2237,35 @@ nothing; reading misaki's JSON instead (`load_misaki`) takes about 0.2 s and 50 
 ### End-to-end through a Kokoro voice
 
 ```sh
-python tools/eval/kokoro_e2e.py --model kokoro-v1.0-int8 --lang en-us --reference misaki-output.jsonl \
-    --asr whisper-onnx:/models/whisper-base/base --sid 3 --n 300 --out tools/eval/results
+ASR_THREADS=4 python tools/eval/kokoro_e2e.py --model kokoro-v1.0-int8 --lang en-us --reference misaki-output.jsonl \
+    --asr faster-whisper:Systran/faster-whisper-large-v3 --sid 3 --n 300 --out tools/eval/results
 ```
 
 300 held-out sentences per language (without digits) through the int8 Kokoro v1.0 multi-language
-model in sherpa-onnx 2.0.1 (`phoneme_codepoints`), once from the reference front end's tokens and
-once from uccharan's, transcribed by the same recogniser. Speaker ids are sherpa-onnx's indices into
-the model's `voices.bin`.
+model in sherpa-onnx 2.0.4 (`phoneme_codepoints`), once from the reference front end's tokens and
+once from uccharan's, transcribed by the same recogniser, Whisper large-v3 (faster-whisper, int8).
+Speaker ids are sherpa-onnx's indices into the model's `voices.bin`.
 
-Run for 0.1.0 and not repeated for 0.2.0 (the Kokoro English agreement above is unchanged).
+Run on 1.3.0, one run per language:
 
 | Language | Speaker id | Reference front end | Identical tokens | WER reference | WER uccharan | Difference [95 % CI] | Better / worse |
 | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: |
-| en-US | 3 | misaki 0.9.4 | 287 / 300 | 2.95 % | **2.91 %** | −0.04 [−0.16, +0.08] | 2 / 1 |
-| en-GB | 21 | misaki 0.9.4 | 277 / 300 | **2.08 %** | 2.12 % | +0.04 [−0.08, +0.16] | 1 / 2 |
-| Hindi | 32 | espeak-ng 1.52 `hi` + published mapping | 224 / 300 | 10.35 % | **10.25 %** | −0.10 [−0.55, +0.36] | 8 / 5 |
+| en-US | 3 | misaki 0.9.4 | 287 / 300 | 1.22 % | **0.98 %** | −0.24 [−0.51, −0.04] | 4 / 0 |
+| en-GB | 21 | misaki 0.9.4 | 277 / 300 | **0.71 %** | 0.79 % | +0.08 [−0.04, +0.24] | 1 / 3 |
+| Hindi | 32 | espeak-ng 1.52 `hi` + published mapping | 3 / 300 | **9.99 %** | 10.09 % | +0.10 [−0.79, +0.96] | 16 / 19 |
 
-Hindi tokens differ more often than the agreement figures suggest because the reference side here
-was rebuilt from espeak-ng's unpunctuated output (plus a final full stop), while uccharan keeps
-clause punctuation: ignoring punctuation, 298 of the 300 token strings are identical. The uccharan English side was run
-with misaki's JSON dictionaries loaded; the built-in compiled copy gives byte-identical tokens on
-all 6 000 English evaluation sentences.
+- **English.** The American interval lies just below zero, but it comes from four of the thirteen
+  sentences whose tokens differ, in one run; read it as "no worse", not as a gain. The built-in
+  dictionaries were used.
+- **Hindi.** Almost every token string differs, and almost only in its last symbol: the reference
+  side here is espeak-ng's unpunctuated output with a full stop added, while the `kokoro` profile
+  now writes Hindi as misaki does, which drops the danda and keeps `?`, `!` and commas. So this row
+  mostly compares a sentence with and without a final full stop. The comparison with misaki's own
+  Hindi output is in "Other languages: agreement with misaki" above.
+- Up to 1.2.2 this table was made with Whisper base (English) and a Whisper tiny Hindi fine-tune,
+  for 0.1.0. Those runs gave 2.95 % and 2.91 % (en-US), 2.08 % and 2.12 % (en-GB), 10.35 % and
+  10.25 % (Hindi), with no interval excluding zero; the files are kept in
+  `tools/eval/results/small-recogniser/`.
 
 ## 7. Sound-alike matching
 

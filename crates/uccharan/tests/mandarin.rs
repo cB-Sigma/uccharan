@@ -108,3 +108,29 @@ fn without_the_pack_nothing_is_read() {
     let p = Phonemizer::empty();
     assert_eq!(p.phonemize("你好", &Options::new(Lang::Cmn)), "");
 }
+
+#[test]
+fn kokoro_profile_writes_misakis_chinese_symbols() {
+    use uccharan::profile::Profile;
+    let p = Phonemizer::new();
+    let o = Options::new(Lang::Cmn);
+    let k = |t: &str| p.render(t, &o, Profile::Kokoro, true);
+    // Words written together, the tone as an arrow after the vowel, Western punctuation.
+    assert_eq!(k("你好，我是中国人。"), "ni↓xau↓, wo↓ ʂɨ↘ ꭧʊ→ŋkwo↗ ɻə↗n.");
+    // The dictionary tones the voices were trained on, not the spoken neutral
+    // tone or the changed tone of 一 (improved mode has those).
+    assert_eq!(
+        k("我的朋友有一些东西。"),
+        "wo↓ tɤ pʰə↗ŋjou↓ jou↓ i→ɕje→ tʊ→ŋɕi→."
+    );
+    assert_eq!(k("他说：“你好”。"), "tʰa→ ʂwo→: “ni↓xau↓”.");
+    // Traditional characters read as their simplified forms; numbers read out.
+    assert_eq!(k("我們有3個朋友"), k("我们有三个朋友"));
+    // Latin letters go through the Kokoro English front end.
+    assert_eq!(k("我用Windows。"), "wo↓ jʊ↘ŋ wˈɪndOz.");
+    assert!(
+        uccharan::profile::unmapped(&k("去年，超过2800万人（很多）！"), Profile::Kokoro).is_empty()
+    );
+    let ids = uccharan::profile::kokoro_ids(&k("你好"));
+    assert_eq!((ids[0], *ids.last().unwrap(), ids.len()), (0, 0, 9));
+}

@@ -368,13 +368,10 @@ fn main() {
                     .collect::<Vec<_>>()
                     .join(" | ")
             }
-            // Japanese: misaki's Japanese symbols, not the espeak mapping.
-            profile::Profile::Kokoro if lang == Lang::Ja => {
+            // The front end each Kokoro voice was trained on, as for the token string.
+            profile::Profile::Kokoro => {
                 join(&profile::kokoro_ids(&p.render(line, &opt, kind, true)))
             }
-            profile::Profile::Kokoro => join(&profile::kokoro_ids(&profile::kokoro_tokens(
-                &sentences, lang,
-            ))),
             profile::Profile::Kitten => join(&profile::kitten_ids(&profile::espeak_ipa(
                 &sentences, true, None,
             ))),

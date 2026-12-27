@@ -2366,23 +2366,34 @@ pub fn render_with_wordlists(
     // Replace matches with placeholders the pipeline passes through as one
     // word, then put the entry's phonemes in their place.
     let mut s = String::new();
+    // The same text with phoneme entries left as written.
+    let mut plain = String::new();
     let mut ipa_of: Vec<(String, String, Lang)> = Vec::new();
     let mut pos = 0;
     for h in &hits {
         s.push_str(&text[pos..h.start]);
+        plain.push_str(&text[pos..h.start]);
         let e = &refs[h.list].entries[h.entry];
         match (&e.ipa, &e.say) {
             (Some(ipa), _) => {
                 let p = placeholder(ipa_of.len());
                 s.push_str(&p);
+                plain.push_str(&text[h.start..h.end]);
                 ipa_of.push((p, ipa.clone(), e.lang.unwrap_or(opt.lang)));
             }
-            (None, Some(say)) => s.push_str(say),
-            (None, None) => s.push_str(&text[h.start..h.end]),
+            (None, Some(say)) => {
+                s.push_str(say);
+                plain.push_str(say);
+            }
+            (None, None) => {
+                s.push_str(&text[h.start..h.end]);
+                plain.push_str(&text[h.start..h.end]);
+            }
         }
         pos = h.end;
     }
     s.push_str(&text[pos..]);
+    plain.push_str(&text[pos..]);
     if prof == crate::profile::Profile::Kokoro && opt.lang.is_english() && ph.has_misaki(opt.lang) {
         // Kokoro's English front end: substitute in its token stream.
         if let Some(mut k) = ph.kokoro_english(&s, opt.lang) {
@@ -2397,23 +2408,35 @@ pub fn render_with_wordlists(
             return k;
         }
     }
-    let mut sentences = ph.analyze(&s, opt);
-    for sent in &mut sentences {
-        for c in &mut sent.clauses {
-            for w in &mut c.words {
-                if let Some((_, ipa, l)) = ipa_of
-                    .iter()
-                    .find(|(p, _, _)| w.text.starts_with(p.as_str()))
-                {
-                    w.ipa = ipa.replace([' ', '-'], "");
-                    w.lang = *l;
-                    w.text = text_placeholder_restore(&w.text);
+    let analyze = |t: &str| {
+        let mut sentences = ph.analyze(t, opt);
+        for sent in &mut sentences {
+            for c in &mut sent.clauses {
+                for w in &mut c.words {
+                    if let Some((_, ipa, l)) = ipa_of
+                        .iter()
+                        .find(|(p, _, _)| w.text.starts_with(p.as_str()))
+                    {
+                        w.ipa = ipa.replace([' ', '-'], "");
+                        w.lang = *l;
+                        w.text = text_placeholder_restore(&w.text);
+                    }
                 }
+                // Placeholders split into pieces by the reader are not expected,
+                // but never let one leak out.
             }
-            // Placeholders split into pieces by the reader are not expected,
-            // but never let one leak out.
         }
+        sentences
+    };
+    if prof == crate::profile::Profile::Kokoro && !opt.lang.is_english() {
+        if matches!(opt.lang, Lang::Ja | Lang::Cmn) {
+            // misaki's own front ends read the text; entries that say how a
+            // word is written are in it already, phoneme entries do not apply.
+            return ph.render(&plain, opt, prof, punctuation);
+        }
+        return crate::profile::kokoro_espeak_text(&s, &analyze);
     }
+    let sentences = analyze(&s);
     match prof {
         crate::profile::Profile::EspeakIpa => crate::profile::espeak_ipa(
             &sentences,

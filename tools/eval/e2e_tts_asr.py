@@ -25,6 +25,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import random
 import re
 import time
@@ -116,7 +117,7 @@ def make_asr(spec: str, lang: str):
         import numpy as np
         from faster_whisper import WhisperModel
 
-        model = WhisperModel(path, device="cpu", compute_type="int8", cpu_threads=2)
+        model = WhisperModel(path, device="cpu", compute_type="int8", cpu_threads=int(os.environ.get("ASR_THREADS", "2")))
 
         def run(samples, rate):
             x = np.asarray(samples, dtype=np.float32)

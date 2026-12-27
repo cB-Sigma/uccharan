@@ -106,11 +106,12 @@ C: `libuccharan` + `uccharan.h` on each
 
 | | |
 | --- | --- |
-| **Python** 3.9+ (Linux, macOS, Windows) | `pip install uccharan` or `uv add uccharan`; installs the `uccharan` and `uccharan-train` commands too |
+| **Python** 3.9+ (Linux with glibc or musl, macOS, Windows) | `pip install uccharan` or `uv add uccharan`; installs the `uccharan` and `uccharan-train` commands too |
 | **Rust** | `cargo add uccharan`; the command line with `cargo install uccharan` |
 | **JavaScript** (browser, Node 18+) | `npm install uccharan` |
 | **Homebrew** (macOS, Linux) | `brew install cb-sigma/tap/uccharan`: the command, `libuccharan` and `uccharan.h`, built from source |
 | **C** | `libuccharan` and `uccharan.h` for Linux, macOS and Windows on each [release](https://github.com/cB-Sigma/uccharan/releases), or `cargo build --release -p uccharan-capi` |
+| **Android, iOS** | the C library for `arm64-v8a`, `armeabi-v7a` and `x86_64` (`uccharan-android-<version>.zip`) and `Uccharan.xcframework` (`uccharan-ios-<version>.zip`) on each release from 1.3.0; see [the C library's notes](crates/uccharan-capi/README.md#android-and-ios) |
 
 <details>
 <summary><b>Building against the C library with MSVC on Windows</b></summary>
@@ -138,7 +139,7 @@ system libraries a static link needs are printed by
 **Language data.** English and Hindi are built in, and so is every language read by rules alone:
 the other Indian languages, Bhojpuri, Maithili and Magahi (which use Hindi's data), Dogri, Bodo,
 Santali, Manipuri and Kashmiri. The word tables of the European languages, Urdu, Sindhi and Persian
-and the Mandarin and Cantonese packs are small packs (46 KB to 1.7 MB) that the Python and npm packages download the first time the
+and the Mandarin and Cantonese packs are small packs (46 KB to 2.0 MB) that the Python and npm packages download the first time the
 language is used, check against a SHA-256 sum and cache. For offline machines:
 
 ```sh
@@ -441,10 +442,10 @@ In absolute terms American English takes 11.8 µs per sentence against espeak-ng
 uccharan does **not** win is size: its library code is larger than espeak-ng's, and its English
 data compresses worse (604 KB against 380 KB with xz).
 
-End to end (voice plus speech recogniser, 200 to 500 held-out sentences per voice) the word error
-rate with uccharan's phonemes is within the confidence interval of espeak-ng's for every voice
-tried: eight Piper voices (English, Hindi, Spanish, German, French, Italian) and one Kokoro speaker
-each for American English, British English and Hindi. Kokoro English goes through a built-in port
+End to end (voice plus Whisper large-v3 as the listener, 200 to 500 held-out sentences per voice)
+the word error rate with uccharan's phonemes is no worse than with the reference front end's for
+every voice tried: eight Piper voices (English, Hindi, Spanish, German, French, Italian) against
+espeak-ng, and one Kokoro speaker each for American English, British English and Hindi. Kokoro English goes through a built-in port
 of misaki, the front end Kokoro was trained on, which gives the same tokens as misaki for 94.9 % of
 held-out sentences at 21 µs per sentence against misaki's 1.88 ms.
 
@@ -463,7 +464,7 @@ the command line):
 | `espeak-ipa` (default) | IPA string, words separated by spaces | anything that used `phonemizer`'s espeak backend |
 | `piper` | one string per sentence; `piper_ids()` maps it through a voice's `phoneme_id_map` | Piper voices |
 | `sherpa-onnx` | one codepoint list per sentence | sherpa-onnx ≥ 2.0 `phoneme_codepoints` |
-| `kokoro` | Kokoro tokens; `kokoro_ids()` | Kokoro-82M (English through the built-in misaki port) |
+| `kokoro` | Kokoro tokens; `kokoro_ids()` | Kokoro-82M: English, Spanish, French, Hindi, Italian, Brazilian Portuguese, Mandarin and Japanese, each as the front end its voices were trained on writes it |
 | `kitten`, `matcha` | phoneme string; `kitten_ids()`, `matcha_ids()` | Kitten TTS 0.8, Matcha-TTS |
 
 Integration guides: [sherpa-onnx](docs/integrations/sherpa-onnx.md),
@@ -582,7 +583,7 @@ and nothing downloads it unless you ask.
 | --- | --- | ---: | --- | --- |
 | `en-us`, `en-gb`, `hi` | English lexicons and letter-to-sound models, Hindi exceptions | 0.7 MB, 0.7 MB, 3 KB | Apache-2.0 (includes CMUdict, BSD-2-Clause) | yes (the wheel fetches `en-gb` on first use) |
 | `de`, `nl`, `fr`, `it`, `pt-br`, `pt`, `pl`, `tr`, `cs`, `sv`, `ca`, `ro`, `hu`, `fi`, `nb`, `da`, `ur`, `sd`, `fa`, `he` | word table of the language: a letter-to-sound model and its exceptions (Persian: also the vowelled list of improved mode; Hebrew: its list of frequent words with their points) | 8.5 KB to 1.2 MB each, 5.4 MB together | Apache-2.0 | **fetched the first time the language is used** (wheel, npm package; crate with the `download` feature), or compiled in with the crate's `bundle` feature |
-| `cmn` | Mandarin: segmentation dictionary (jieba's words), character and word readings, the reference voice's readings for compatible mode | 1.7 MB | Apache-2.0 (jieba MIT, Unihan Unicode License v3, AOSP PinyinIME Apache-2.0) | fetched the first time the language is used, like the word tables, or compiled in with `bundle` |
+| `cmn` | Mandarin: segmentation dictionary (jieba's words), character and word readings, the reference voice's readings for compatible mode, the readings Kokoro's Chinese voices were trained on | 2.0 MB | Apache-2.0 (jieba MIT, Unihan Unicode License v3, AOSP PinyinIME Apache-2.0, readings derived from pypinyin MIT) | fetched the first time the language is used, like the word tables, or compiled in with `bundle` |
 | `th` | Thai: segmentation dictionary (64.6 k words with corpus frequencies, PyThaiNLP) and respellings of 123 words | 0.9 MB | CC0-1.0 (word list), Apache-2.0 (respellings) | fetched the first time the language is used, like the word tables, or compiled in with `bundle` |
 | `ja` | Japanese dictionary: Open JTalk's NAIST-jdic with pronunciations and accent types, and its connection costs | 8.4 MB | BSD-3-Clause (NAIST; Nagoya Institute of Technology) | **fetched the first time Japanese is used** (wheel; crate with the `download` feature); not in the npm package (pass its bytes to `loadLanguage("ja", …)` or serve it as `data/ja.ucd`) |
 | `yue` | Cantonese: word list with readings and changed tones, frequencies and character readings (rime-cantonese), the reference voice's readings for compatible mode | 1.3 MB | CC BY 4.0 (rime-cantonese, attribution in `NOTICE`), Unihan Unicode License v3 | fetched the first time the language is used, like the word tables, or compiled in with `bundle` |

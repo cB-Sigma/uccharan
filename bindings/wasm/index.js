@@ -229,6 +229,8 @@ export async function phonemize(text, options = {}) {
   wasmReady = true;
   await Promise.all(languagesFor(text, options.lang).map((l) => loadLanguage(l)));
   if (options.profile === "kokoro" && canonical(options.lang ?? "en-us").startsWith("en")) await loadKokoro(options.lang ?? "en-us");
+  // Latin words inside Mandarin go through the Kokoro English front end.
+  if (options.profile === "kokoro" && canonical(options.lang ?? "en-us") === "cmn" && /[A-Za-z]/.test(text)) await loadKokoro("en-us");
   return run(text, options);
 }
 
