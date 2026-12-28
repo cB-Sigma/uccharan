@@ -5,6 +5,8 @@ All notable changes are listed here. The format follows
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-12-28
+
 ### Added
 
 - **Vietnamese tones as numbers**: `tone_numbers(ipa)` in Python, `toneNumbers` in JavaScript and
