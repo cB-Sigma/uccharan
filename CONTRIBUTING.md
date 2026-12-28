@@ -57,8 +57,8 @@ By contributing you agree that your contribution is licensed under the Apache Li
 ## Releasing (maintainers)
 
 1. Bump the version in `Cargo.toml` (`[workspace.package]`), `bindings/python/pyproject.toml`,
-   `bindings/wasm/package.json` and the `uccharan_core` dependency of `crates/uccharan-capi`, and
-   add a `CHANGELOG.md` section. If the language data changed, rebuild it
+   `bindings/wasm/package.json`, `CITATION.cff` (`version` and `date-released`) and the
+   `uccharan_core` dependency of `crates/uccharan-capi`, and add a `CHANGELOG.md` section. If the language data changed, rebuild it
    (`cargo run --release -p uccharan-lexgen`) and refresh the pack sums (`python tools/packs.py`);
    CI checks both.
 2. Actions → Release → Run workflow on `main`. The `targets` input chooses the registries

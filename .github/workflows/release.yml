@@ -51,12 +51,13 @@ jobs:
           test -n "$version"
           echo "version=${version}" >> "$GITHUB_OUTPUT"
           echo "workspace version: ${version}"
-      - name: Python and npm packages carry the same version
+      - name: Python and npm packages and CITATION.cff carry the same version
         env:
           VERSION: ${{ steps.version.outputs.version }}
         run: |
           grep -q "^version = \"$VERSION\"" bindings/python/pyproject.toml
           grep -q "\"version\": \"$VERSION\"" bindings/wasm/package.json
+          grep -q "^version: \"$VERSION\"" CITATION.cff
       - name: Check that the tag matches the version
         if: startsWith(github.ref, 'refs/tags/v')
         run: |
