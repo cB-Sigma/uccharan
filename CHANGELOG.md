@@ -5,6 +5,38 @@ All notable changes are listed here. The format follows
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-12-28
+
+### Added
+
+- **Vietnamese tones as numbers**: `tone_numbers(ipa)` in Python, `toneNumbers` in JavaScript and
+  `uccharan::vi::tone_numbers` in Rust rewrite improved-mode output with one symbol per tone, 1 to 6,
+  after the syllable or before the vowel.
+- `tools/eval/wikipron_audit.py` compares every language with Wiktionary's pronunciations, to find
+  mistakes that espeak-ng makes too, and `tools/eval/nst_check.py` compares Norwegian, Swedish and
+  Danish with the NST lexicons.
+
+### Changed
+
+- **Eight languages are read better in improved mode.** Compatible mode, the default, is unchanged,
+  so existing voices sound the same. A voice you train on improved mode's output of these languages
+  from an older version should stay on that version.
+  - **Bengali** is read as it is spoken: আপনি *apni*, not *aponi*; কেমন *kæmon*, not *kemon*. On 11,871
+    dictionary words kept out of training 80.1 % are right, up from 36.9 %; most of running text is in
+    the dictionary itself.
+  - **Nepali** no longer says a vowel after most final consonants (घर *ghar*): 85.9 % of 9,645 unseen
+    words right, up from 41.2 %.
+  - **Norwegian Bokmål** is read from the National Library of Norway's lexicon: *ikke* ends in ə, not
+    *a*, and *kj* is ç.
+  - **Assamese** has its own s and x where it had Bengali's sounds: 84.1 % of unseen words right, up
+    from 29.7 %.
+  - **Marathi** (72.8 to 88.8 % of unseen words right), **Gujarati** (69.5 to 86.6 %) and **Punjabi**
+    (52.2 to 80.0 %) drop the silent vowels inside words and get nasals right before stops. Punjabi has
+    its tones inside words too, Gujarati its ળ and flapped ડ, Marathi its final vowel after two
+    consonants.
+  - **Danish** loses the stray glottal stops that espeak-ng prints before vowels.
+  Bengali and Nepali are built in (122 KB); Norwegian's pack grows from 97 to 358 KB.
+
 ## [1.3.0] - 2026-12-27
 
 ### Added

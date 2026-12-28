@@ -682,3 +682,62 @@ fn korean() {
         assert_eq!(got, uccharan::profile::nfd(want), "ko improved {t}");
     }
 }
+
+#[test]
+fn bengali_improved_mode_reads_words_as_spoken() {
+    let p = Phonemizer::new();
+    let mut opt = Options::new(Lang::Bn);
+    let compatible = p.phonemize("আপনি কেমন আছেন?", &opt);
+    assert_eq!(compatible, "ˌapɔnˌi kˈemɔn ˈatʃʰen?");
+    opt.mode = Mode::Improved;
+    for (text, want) in [
+        // The inherent vowel: silent, o, or ɔ.
+        ("আপনি", "ˌapni"),
+        ("মঙ্গলবার", "mˈɔŋɡolbaɾ"),
+        ("রাজধানী", "ɾˈadʒdʰani"),
+        // এ as e or æ.
+        ("কেমন", "kˈæmon"),
+        ("দেশ", "dˈeʃ"),
+        // Conjuncts whose second letter is silent.
+        ("বিশ্ব", "bˈiʃʃo"),
+        ("আত্মা", "ˈatta"),
+        // The flap and the nasal vowel, from the spelling.
+        ("বড়", "bˈɔɽo"),
+        ("চাঁদ", "tʃˈa\u{303}d"),
+        // Both ways of writing ড় in Unicode.
+        ("বড\u{9bc}", "bˈɔɽo"),
+        // A number is read as its words.
+        ("২১", "ˈekuʃ"),
+    ] {
+        assert_eq!(p.phonemize(text, &opt), want, "{text}");
+    }
+}
+
+#[test]
+fn improved_mode_drops_the_vowels_that_speakers_drop() {
+    let p = Phonemizer::new();
+    for (lang, text, compatible, improved) in [
+        (Lang::Ne, "घर", "ɡʰˈʌɾə", "ɡʰˈʌɾ"),
+        (Lang::Ne, "नेपालमा", "neːpˈaːləmˌaː", "nˈepaːlmaː"),
+        (Lang::Gu, "ખાટલો", "kʰaːʈˈʌloː", "kʰˈaːʈloː"),
+        (Lang::Pa, "ਕਮਰਾ", "kˈʌməɾˌa", "kˈʌmɾaː"),
+        (Lang::Mr, "सफरचंद", "sˌəpʰəɾəcˈʌnd", "sˌəpʰəɾcˈʌndə"),
+        (Lang::Gu, "ઘોડો", "ɡʰˈoːɖoː", "ɡʰˈoːɽoː"),
+        (Lang::Gu, "ગાંડું", "ɡˈʌ\u{303}ɖu\u{303}", "ɡˈaːɳɖu\u{303}"),
+        (Lang::Pa, "ਬਾਘ", "bˈaɡʰ", "bˈa\u{301}ːɡ"),
+        (Lang::Pa, "ਪੜ੍ਹਾਈ", "pər.hˈai", "pəɽˈa\u{300}ːiː"),
+        (Lang::Pa, "ਉਣੱਤੀ", "ʊɳˈʌtːi", "ʊɳˈʌtːiː"),
+        (Lang::Pa, "ਸ਼ਹਿਰ", "ʃˈʌhɪɾ", "ʃˈɛ\u{301}ːɾ"),
+        (Lang::Mr, "अंक", "ˈʌŋk", "ˈʌŋkə"),
+        (Lang::Mr, "कसं", "kˈʌsən", "kˈʌsə"),
+        (Lang::Mr, "जीव", "ɟiˈiːv", "ɟˈiːv"),
+        (Lang::As, "নাপিত", "nˈapitˌo", "nˈapit"),
+        (Lang::As, "চাকৈ", "tʃˈakoj", "sˈakoj"),
+        (Lang::As, "শিপিনী", "ʃˈipinˌi", "xˈipinˌi"),
+    ] {
+        let mut opt = Options::new(lang);
+        assert_eq!(p.phonemize(text, &opt), compatible, "{text}");
+        opt.mode = Mode::Improved;
+        assert_eq!(p.phonemize(text, &opt), improved, "{text}");
+    }
+}

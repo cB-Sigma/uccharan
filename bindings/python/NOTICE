@@ -413,3 +413,26 @@ Open JTalk (COPYING):
   /* OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE           */
   /* POSSIBILITY OF SUCH DAMAGE.                                       */
   /* ----------------------------------------------------------------- */
+
+------------------------------------------------------------------------------
+Bengali pronunciation dictionary (crates/uccharan/src/spoken/bn.ucd, made from
+data/sources/bn/lexicon.tsv)
+
+  Copyright 2015, 2016 Google Inc. All Rights Reserved.
+  https://github.com/google/language-resources (bn/data/lexicon.tsv)
+
+  Licensed under a Creative Commons Attribution 4.0 International License,
+  https://creativecommons.org/licenses/by/4.0/. The dictionary was changed: a
+  letter-to-sound model was made from it, its symbols are written as IPA, and
+  the flap and the nasal vowels were added from the spelling.
+
+------------------------------------------------------------------------------
+Nepali pronunciation dictionary (crates/uccharan/src/spoken/ne.ucd, made from
+data/sources/ne/lexicon.tsv)
+
+  Copyright 2018 Google Inc. All Rights Reserved.
+  https://github.com/google/language-resources (ne/data/lexicon.tsv)
+
+  Licensed under a Creative Commons Attribution 4.0 International License,
+  https://creativecommons.org/licenses/by/4.0/. The dictionary was changed: a
+  letter-to-sound model was made from it, and its symbols are written as IPA.

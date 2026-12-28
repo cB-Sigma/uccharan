@@ -4,6 +4,9 @@
 tag = mr
 block = 0900
 stress = weight
+improved-deletion = spoken
+improved-nasals = homorganic
+improved-final-keep = cluster
 deletion = medial
 inherent = ə ʌ
 anusvara = split
@@ -99,12 +102,15 @@ trill = n m j l v ʃ s h ɳ ʂ z f ɾ ɭ x ɣ
 # Markers written by the [pre] rules (never in real text).
 J ɟ consonant
 D d consonant
+Ə ə sign
 Ī i sign
 
 [classes]
 C = क ख ग घ ङ च छ ज झ ञ ट ठ ड ढ ण त थ द ध न प फ ब भ म य र ल ळ व श ष स ह
 S = ˈ ˌ
 NV = a i u o ɔ ɛ ə ʌ
+BV = a u o ʊ ɔ ə ʌ
+SON = श ष स ह र ल व
 
 [pre]
 ज्ञ -> D्ण्य
@@ -114,6 +120,17 @@ NV = a i u o ɔ ɛ ə ʌ
 जी -> JĪी
 ट्य -> ट्ट्य
 जि -> Jिि
+
+[pre.improved]
+ऱ -> र
+# A final अं is a long ə (कसं); before sibilants, h, r, l and v the nasal is
+# a glide (संरचना səu-).
+ं -> Ə / {C} _ #
+अं -> औ / _ {SON}
+ं -> ौ / {C} _ {SON}
+# ज is palatal next to another consonant and before e (Wiktionary's readings);
+# elsewhere the spelling does not tell and z is the more common one.
+ज -> J / _ ् | ् _ | _ े | _ ै
 
 [pre.compat]
 # ज before i-vowels is palatal in the reference, which also repeats the vowel.
@@ -136,6 +153,16 @@ c -> cʰ / _ cʰ
 ɖ -> ɖʰ / _ ɖʰ
 
 [post.improved]
+# The reference writes the i of जी twice.
+i -> 0 / ɟ _ {S} i
+ã -> ãː
+aɪ -> əɪ
+aʊ -> əʊ
+c -> ts / _ əʊ | _ {S} əʊ
+ɟʰ -> zʰ / _ {BV} | _ {S} {BV}
+cʰ -> c / _ cʰ
+ʈʰ -> ʈ / _ ʈʰ
+ɖʰ -> ɖ / _ ɖʰ
 r.h -> ɽʰ
 r. -> ɽ
 

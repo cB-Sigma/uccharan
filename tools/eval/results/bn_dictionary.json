@@ -1,0 +1,15 @@
+{
+ "command": "uccharan-lexgen spoken-eval bn",
+ "dictionary": "Google Bengali pronunciation dictionary, 59,930 words",
+ "held_out_words": 11871,
+ "compatible": {
+  "words_right_pct": 36.9,
+  "words_right_o_merged_pct": 51.8,
+  "phoneme_error_rate_pct": 12.94
+ },
+ "improved_model_without_these_words": {
+  "words_right_pct": 80.1,
+  "words_right_o_merged_pct": 86.5,
+  "phoneme_error_rate_pct": 2.99
+ }
+}

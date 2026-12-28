@@ -219,6 +219,22 @@ pub struct Indic {
     /// `improved-numbers = written`: improved mode reads numbers as the
     /// written number words of `numbers_text`, not as number keys.
     pub improved_written_numbers: bool,
+    /// `improved-reader = spoken`: improved mode reads words with
+    /// [`crate::spoken`] and falls back to the letter rules.
+    spoken: Option<&'static crate::spoken::Reader>,
+    /// `improved-deletion = spoken`: improved mode drops the inherent vowels
+    /// that speakers drop ([`Indic::delete_spoken`]) before it sets the stress.
+    delete_spoken: bool,
+    /// `improved-tones = punjabi`: improved mode reads breathy letters inside
+    /// a word as tones ([`crate::pa`]).
+    punjabi_tones: bool,
+    /// `improved-nasals = homorganic`: improved mode says a nasal vowel before
+    /// a stop as a vowel and the nasal of that stop (Marathi आंबा *āmbā*).
+    stop_nasals: bool,
+    /// `improved-final-keep`: `cluster` keeps the final inherent vowel after
+    /// any two consonants (Marathi अंक *ankə*); a list of consonants adds
+    /// these to `final-release`.
+    final_keep: Vec<String>,
     /// Consonants written differently as the first member of a cluster
     /// (`ɾ=rr`: र् prints rr).
     cluster_first: Vec<(String, String)>,
@@ -433,6 +449,19 @@ impl Indic {
             final_keep_after: list(&meta, "final-keep-after"),
             ascii_digits_english: meta.get("ascii-digits").is_some_and(|v| v == "en"),
             improved_written_numbers: meta.get("improved-numbers").is_some_and(|v| v == "written"),
+            punjabi_tones: meta.get("improved-tones").is_some_and(|v| v == "punjabi"),
+            stop_nasals: meta
+                .get("improved-nasals")
+                .is_some_and(|v| v == "homorganic"),
+            final_keep: meta
+                .get("improved-final-keep")
+                .map(|v| v.split_whitespace().map(str::to_string).collect())
+                .unwrap_or_default(),
+            delete_spoken: meta.get("improved-deletion").is_some_and(|v| v == "spoken"),
+            spoken: meta
+                .get("improved-reader")
+                .and(meta.get("tag"))
+                .and_then(|tag| crate::spoken::reader(tag)),
             cluster_first: list(&meta, "cluster-first")
                 .iter()
                 .filter_map(|x| {
@@ -1006,6 +1035,48 @@ impl Indic {
         }
     }
 
+    /// The inherent vowels that speakers drop (Ohala 1983, "Aspects of Hindi
+    /// Phonology", for Hindi; the rule is shared by its neighbours): at the
+    /// end of the word, and between a vowel with one consonant (or a nasal
+    /// and a consonant) before and one consonant with a vowel after, starting
+    /// from the end, so that of two in a row the second goes (Gujarati
+    /// અછબડા *achhabda*).
+    fn delete_spoken(&self, ph: &mut Vec<Ph>) {
+        let droppable = |p: &Ph| p.schwa && !p.independent && !p.nasal;
+        let n = ph.len();
+        let total = ph.iter().filter(|p| p.vowel).count();
+        if n >= 3 && total > 1 && droppable(&ph[n - 1]) {
+            let cluster = self.final_keep.iter().any(|k| k == "cluster");
+            let release = ph[n - 2].conjunct
+                && (cluster
+                    || self.final_keep.contains(&ph[n - 2].s)
+                    || self.final_release(&ph[n - 3], &ph[n - 2]))
+                || cluster && !ph[n - 2].vowel && (ph[n - 3].nasal || !ph[n - 3].vowel);
+            let kept = !ph[n - 2].conjunct && self.final_keep_after.contains(&ph[n - 2].s);
+            if !release && !kept {
+                ph.pop();
+            }
+        }
+        let mut i = ph.len();
+        while i > 2 {
+            i -= 1;
+            if !droppable(&ph[i]) || i + 2 >= ph.len() {
+                continue;
+            }
+            // A double consonant (`long`) is two.
+            let one_after = !ph[i + 1].vowel && !ph[i + 1].long && ph[i + 2].vowel;
+            let nasal = |p: &Ph| matches!(p.s.as_str(), "n" | "m" | "ŋ" | "ɳ" | "ɲ");
+            let one_before = !ph[i - 1].vowel
+                && (ph[i - 2].vowel
+                    || self.punjabi_tones && i >= 3 && nasal(&ph[i - 2]) && ph[i - 3].vowel
+                    // Punjabi, after a double letter: ਕੱਟਣਾ kəʈʈɳaː.
+                    || self.punjabi_tones && ph[i - 1].s.starts_with(&ph[i - 2].s));
+            if one_after && one_before {
+                ph.remove(i);
+            }
+        }
+    }
+
     fn render(&self, ph: &[Ph]) -> String {
         let mut out = String::with_capacity(ph.len() * 3);
         // A lone consonant letter keeps the unstressed form of its vowel.
@@ -1066,7 +1137,7 @@ impl Indic {
     /// [`Indic::word`]; `number` says the word was written as digits, which
     /// selects `@word` entries of the exceptions lexicon first.
     pub fn word_as(&self, word: &str, compat: bool, number: bool) -> String {
-        if number {
+        if number && (compat || self.spoken.is_none() && !self.punjabi_tones) {
             if let Some((c, i)) = self.words.get(&format!("@{word}")) {
                 return if compat { c } else { i }.clone();
             }
@@ -1092,6 +1163,11 @@ impl Indic {
                 }
             }
         }
+        if let Some(r) = self.spoken.filter(|_| !compat) {
+            if let Some(w) = r.read(word) {
+                return w;
+            }
+        }
         if let Some((c, i)) = self.words.get(word) {
             let w = if compat { c } else { i };
             if !w.is_empty() {
@@ -1106,6 +1182,13 @@ impl Indic {
             }
             None => word,
         };
+        let tones = self.punjabi_tones && !compat;
+        let doubled = if tones {
+            crate::pa::doubled(word)
+        } else {
+            String::new()
+        };
+        let word = if tones { &doubled } else { word };
         let cs: Vec<char> = word
             .chars()
             .filter(|c| !matches!(c, '\u{200c}' | '\u{200d}'))
@@ -1128,13 +1211,17 @@ impl Indic {
         self.geminates(&mut ph);
         let n = ph.len();
         let y_final = self.y_final
+            && (compat || !self.delete_spoken)
             && n >= 4
             && ph[n - 1].schwa
             && ph[n - 2].s == "j"
             && !ph[n - 2].conjunct
             && ph[n - 3].schwa
             && !ph[n - 3].independent;
-        if self.delete_first {
+        let delete_spoken = self.delete_spoken && !compat;
+        if delete_spoken {
+            self.delete_spoken(&mut ph);
+        } else if self.delete_first {
             self.delete(&mut ph);
         }
         self.assign_stress(&mut ph);
@@ -1143,7 +1230,7 @@ impl Indic {
             v.s = "ɛ".into();
             v.schwa = false;
         }
-        if !self.delete_first {
+        if !self.delete_first && !delete_spoken {
             self.delete(&mut ph);
         }
         if y_final {
@@ -1159,6 +1246,11 @@ impl Indic {
         };
         if !mode.is_empty() {
             s = mode.apply(&s, &self.classes);
+        }
+        if tones {
+            s = crate::pa::spoken(&s);
+        } else if self.stop_nasals && !compat {
+            s = crate::pa::stop_nasals(&s);
         }
         s
     }

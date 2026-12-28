@@ -10,6 +10,7 @@ inherent = ə ʌ
 anusvara = split
 anusvara-after-vowel = n
 visarga = silent
+improved-reader = spoken
 lengthen-before-y = k c ʈ t p
 cluster-first = ɾ=rr
 secondary-after-cluster = same ʂ

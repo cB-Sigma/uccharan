@@ -369,3 +369,14 @@ test("Kokoro profile: each language as the front end its voices were trained on 
   const ids = uccharan.kokoroIds(await k("你好", "cmn"));
   assert.equal(ids.length, 9);
 });
+
+test("Bengali improved mode reads words as spoken", async () => {
+  assert.equal(await uccharan.phonemize("আপনি কেমন আছেন?", { lang: "bn", improved: true }), "ˌapni kˈæmon ˈatʃʰen?");
+});
+
+test("Vietnamese tones as numbers", async () => {
+  const ipa = await uccharan.phonemize("mạ mã", { lang: "vi", improved: true });
+  assert.equal(uccharan.toneNumbers(ipa), "mˈaː6 mˈaː4");
+  assert.equal(uccharan.toneNumbers(ipa, { place: "vowel" }), "m6aː m4aː");
+  assert.throws(() => uccharan.toneNumbers(ipa, { place: "start" }));
+});

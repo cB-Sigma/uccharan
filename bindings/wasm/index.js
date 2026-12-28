@@ -274,6 +274,17 @@ export function matchaIds(phonemes) {
   return Array.from(wasm.matchaIds(phonemes));
 }
 
+/**
+ * Vietnamese improved-mode output with each tone as one number (1 to 6):
+ * after the syllable (`place: "end"`, `mˈaː6`) or before the vowel in place
+ * of the stress mark (`place: "vowel"`, `m6aː`).
+ */
+export function toneNumbers(ipa, options = {}) {
+  const place = options.place ?? "end";
+  if (place !== "end" && place !== "vowel") throw new Error(`uccharan: place must be "end" or "vowel", not "${place}"`);
+  return wasm.toneNumbers(ipa, options.lang ?? "vi", place === "vowel");
+}
+
 /** Library version (available after init). */
 export async function version() {
   await init();

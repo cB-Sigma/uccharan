@@ -65,8 +65,8 @@ export const PACKS = Object.freeze({
   "size": 1914413
  },
  "nb": {
-  "sha256": "ae2b27494d29c31042a0d12d9120e216753942b30bb9534b40cfaa5c192c788f",
-  "size": 99555
+  "sha256": "5fc4c96d82e288050f78b6aaa94a96484ebe07f79f12b8a78b3f46d10eb4c8f1",
+  "size": 366499
  },
  "nl": {
   "sha256": "74ac5c59314639fcc79c0b8880c25c5036c27c5acea4e762ce6cf1e876bd6ca0",

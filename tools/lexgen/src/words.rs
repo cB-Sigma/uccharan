@@ -16,7 +16,11 @@ pub fn build(root: &Path, lang: &str, source: &str) -> Vec<u8> {
         .map(|(k, v)| (k.to_string(), v.to_string()))
         .collect();
     let mut b = Builder::new();
-    add_lexicon(root, lang, &mut b);
+    if lang == "nb" {
+        b.section(*b"IMPR", improved_image(root, lang, &rows));
+    } else {
+        add_lexicon(root, lang, &mut b);
+    }
     b.meta("lang", lang);
     b.meta("format", "1");
     b.meta("source", source);
@@ -118,6 +122,58 @@ fn add_lexicon(root: &Path, lang: &str, b: &mut Builder) {
         n += 1;
     }
     b.meta("improved", &n.to_string());
+}
+
+/// The image that only improved mode reads: a letter-to-sound model of
+/// `lexicon.tsv` (word, reading, `1` when the word occurs in running text)
+/// and those words of running text that the model misses. A dictionary gives
+/// every word its stress; the small words that have none in a sentence, by
+/// their reading in `words.tsv` (`running`), are listed without it.
+fn improved_image(root: &Path, lang: &str, running: &[(String, String)]) -> Vec<u8> {
+    let path = root.join("data/sources").join(lang).join("lexicon.tsv");
+    let text = std::fs::read_to_string(&path).unwrap_or_else(|e| panic!("{path:?}: {e}"));
+    let rows: Vec<(&str, &str, bool)> = text
+        .lines()
+        .filter(|l| !l.is_empty() && !l.starts_with('#'))
+        .filter_map(|l| {
+            let mut f = l.split('\t');
+            Some((f.next()?, f.next()?, f.next()? == "1"))
+        })
+        .collect();
+    let pairs: Vec<(String, String)> = rows
+        .iter()
+        .map(|(w, r, _)| (w.to_string(), r.to_string()))
+        .collect();
+    let latin = uccharan::Lang::parse(lang)
+        .and_then(uccharan::Lang::latin)
+        .expect("a language of the Latin script");
+    let (letters, model) = crate::g2p::train(&pairs, 2, &crate::g2p::SHAPES, Some(latin));
+    let mut b = Builder::new();
+    b.lts(model.outputs, model.tables);
+    b.meta("letters", &letters);
+    b.meta("stress", "latent");
+    b.meta("format", "1");
+    b.key_filter(8);
+    let model = Data::from_vec(b.build().expect("build")).expect("image");
+    let small: std::collections::HashSet<&str> = running
+        .iter()
+        .filter(|(_, r)| !r.contains('ˈ'))
+        .map(|(w, _)| w.as_str())
+        .collect();
+    let mut kept = 0usize;
+    for (w, r, _) in rows.iter().filter(|x| x.2) {
+        let r = if small.contains(w) {
+            r.replace(['ˈ', 'ˌ'], "")
+        } else {
+            r.to_string()
+        };
+        if latin.model_word(w, &model).as_deref() != Some(&r) {
+            b.entry(w, &r);
+            kept += 1;
+        }
+    }
+    eprintln!("{lang}, improved mode: {} words, {kept} listed", rows.len());
+    b.build().expect("build")
 }
 
 /// A reading without the marks of a latent liaison consonant.

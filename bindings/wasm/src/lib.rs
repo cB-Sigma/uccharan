@@ -134,6 +134,18 @@ pub fn kokoro_ids(tokens: &str) -> Vec<i32> {
         .collect()
 }
 
+/// Vietnamese tones as numbers.
+#[wasm_bindgen(js_name = toneNumbers)]
+pub fn tone_numbers(ipa: &str, lang_tag: &str, before_vowel: bool) -> Result<String, JsError> {
+    use uccharan::vi::TonePlace;
+    let place = if before_vowel {
+        TonePlace::Vowel
+    } else {
+        TonePlace::End
+    };
+    Ok(uccharan::vi::tone_numbers(ipa, lang(lang_tag)?, place))
+}
+
 /// Kitten TTS 0.8 input ids for a phoneme string.
 #[wasm_bindgen(js_name = kittenIds)]
 pub fn kitten_ids(phonemes: &str) -> Vec<i32> {

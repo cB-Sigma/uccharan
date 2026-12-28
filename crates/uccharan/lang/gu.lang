@@ -5,6 +5,9 @@
 tag = gu
 block = 0a80
 stress = penult
+improved-deletion = spoken
+improved-nasals = homorganic
+improved-final-keep = ʋ w v
 deletion = medial
 inherent = ə ʌ
 anusvara = split
@@ -97,6 +100,9 @@ trill = n m j l ʋ ʃ s h ɳ ʂ z ɾ
 
 [classes]
 S = ˈ ˌ
+V = a e i o u ɪ ʊ ɛ ɔ ə ʌ
+RET = ɖ ʈ ʰ
+KK = k ɡ c ɟ t d p b m s ʃ z l ɾ r
 
 [pre]
 જ્ઞ -> ગ્ણ
@@ -107,6 +113,16 @@ iː -> i / _ # | {!S} _ | # _
 ɪ̃ -> ĩ
 ãː -> ʌ̃
 c -> cʰ / _ cʰ
+
+[post.improved]
+# ાં is a long nasal a (the reference reads it as a short one).
+ʌ̃ -> ãː
+# ળ and, after a vowel, ડ and ઢ are flaps.
+r. -> ɭ
+ɖ -> ɽ / {V} _ {!RET} | {V} ː _ {!RET} | {V} _ # | {V} ː _ # | {KK} _ {V} | {KK} _ {S} {V}
+aɪ -> əɪ
+aʊ -> əʊ
+cʰ -> c / _ cʰ
 
 [numbers]
 # Number words 0-99 from Unicode CLDR common/rbnf/gu.xml (Unicode License v3).

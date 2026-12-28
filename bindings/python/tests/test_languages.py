@@ -1,5 +1,7 @@
 """The data-driven Indic languages need no pack and route Latin words to English."""
 
+import pytest
+
 import uccharan
 
 
@@ -355,3 +357,18 @@ def test_luxembourgish():
     assert uccharan.phonemize("Haus", lang="lb") == "hˈæːʊs"
     assert uccharan.phonemize("Buch", lang="luxembourgish", improved=True) == "bˈuχ"
     assert uccharan.normalize("45", "lb").text == "fënnefavéierzeg"
+
+
+def test_bengali_improved_mode_reads_words_as_spoken():
+    assert uccharan.phonemize("আপনি কেমন আছেন?", "bn") == "ˌapɔnˌi kˈemɔn ˈatʃʰen?"
+    assert uccharan.phonemize("আপনি কেমন আছেন?", "bn", improved=True) == "ˌapni kˈæmon ˈatʃʰen?"
+
+
+def test_vietnamese_tone_numbers():
+    ipa = uccharan.phonemize("mạ mã", "vi", improved=True)
+    assert uccharan.tone_numbers(ipa) == "mˈaː6 mˈaː4"
+    assert uccharan.tone_numbers(ipa, place="vowel") == "m6aː m4aː"
+    south = uccharan.phonemize("mạ mã", "vi-vn-x-south", improved=True)
+    assert uccharan.tone_numbers(south, "vi-vn-x-south") == "mˈaː6 mˈaː3"
+    with pytest.raises(ValueError):
+        uccharan.tone_numbers(ipa, place="start")

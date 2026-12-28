@@ -258,7 +258,8 @@ Every call that reads text takes a **mode**. The two modes answer different ques
   Kokoro, Kitten TTS, Matcha-TTS and sherpa-onnx voices learned. Feed a voice anything else and it
   can mispronounce or garble the sounds it never saw.
 - **Improved mode** answers *"how is this actually said?"* It fixes what espeak-ng gets wrong:
-  homographs in context, names, Hindi schwa deletion and nasals, the languages espeak-ng can only
+  homographs in context, names, the silent vowels of Hindi, Bengali, Nepali, Gujarati, Punjabi and
+  Marathi, Assamese consonants, Norwegian vowels, the languages espeak-ng can only
   read with its Hindi voice, and number words in the South Indian languages.
 
 ### Which one to use

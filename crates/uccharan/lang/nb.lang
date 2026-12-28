@@ -35,138 +35,146 @@ x -> ks
 z -> s
 w -> v
 
+[words.improved]
+# Slips and spelling readings of the NST lexicon in number words.
+tjue çˈʉːə
+sytten sˈʏtən
+elleve ˈɛlvə
+
 [words]
+# Number words: the reference reads their final -e as a; improved mode has the NST
+# lexicon's sounds (and tjue with its ç).
 null# nˈʉl
 én# ˈeːn
 to# tˈuː
 tre# trˈeː
-fire# fˈiːrɛ
+fire# fˈiːrɛ | fˈiːrə
 fem# fˈɛm
 seks# sˈɛks
 sju# ʃˈʉː
-åtte# ˈɔtːa
+åtte# ˈɔtːa | ˈɔtə
 ni# nˈiː
 ti# tˈiː
-elleve# ˈɛlva
-tolv# tˈɔlv
-tretten# trˈɛtːən
-fjorten# fjˈʊrtən
+elleve# ˈɛlva | ˈɛlvə
+tolv# tˈɔlv | tˈɔl
+tretten# trˈɛtːən | trˈɛtən
+fjorten# fjˈʊrtən | fjˈʊʈən
 femten# fˈɛmtən
-seksten# sˈɛkstən
-sytten# sˈytːən
-atten# ˈɑtːən
-nitten# nˈɪtːən
-tjue# ʂˈʉːa
-tjueén# ʂˈʉːaˈeːn
-tjueto# ʂˈʉːatˈuː
-tjuetre# ʂˈʉːatrˈeː
-tjuefire# ʂˈʉːafˈiːrɛ
-tjuefem# ʂˈʉːafˈɛm
-tjueseks# ʂˈʉːasˈɛks
-tjuesju# ʂˈʉːaʃˈʉː
-tjueåtte# ʂˈʉːaˈɔtːa
-tjueni# ʂˈʉːanˈiː
-tretti# trˈɛtːiː
-trettién# trˈɛtːiːˈeːn
-trettito# trˈɛtːiːtˈuː
-trettitre# trˈɛtːiːtrˈeː
-trettifire# trˈɛtːiːfˈiːrɛ
-trettifem# trˈɛtːiːfˈɛm
-trettiseks# trˈɛtːiːsˈɛks
-trettisju# trˈɛtːiːʃˈʉː
-trettiåtte# trˈɛtːiːˈɔtːa
-trettini# trˈɛtːiːnˈiː
-førti# fˈøːrtiː
-førtién# fˈøːrtiːˈeːn
-førtito# fˈøːrtiːtˈuː
-førtitre# fˈøːrtiːtrˈeː
-førtifire# fˈøːrtiːfˈiːrɛ
-førtifem# fˈøːrtiːfˈɛm
-førtiseks# fˈøːrtiːsˈɛks
-førtisju# fˈøːrtiːʃˈʉː
-førtiåtte# fˈøːrtiːˈɔtːa
-førtini# fˈøːrtiːnˈiː
-femti# fˈɛmtiː
-femtién# fˈɛmtiːˈeːn
-femtito# fˈɛmtiːtˈuː
-femtitre# fˈɛmtiːtrˈeː
-femtifire# fˈɛmtiːfˈiːrɛ
-femtifem# fˈɛmtiːfˈɛm
-femtiseks# fˈɛmtiːsˈɛks
-femtisju# fˈɛmtiːʃˈʉː
-femtiåtte# fˈɛmtiːˈɔtːa
-femtini# fˈɛmtiːnˈiː
-seksti# sˈɛkstiː
-sekstién# sˈɛkstiːˈeːn
-sekstito# sˈɛkstiːtˈuː
-sekstitre# sˈɛkstiːtrˈeː
-sekstifire# sˈɛkstiːfˈiːrɛ
-sekstifem# sˈɛkstiːfˈɛm
-sekstiseks# sˈɛkstiːsˈɛks
-sekstisju# sˈɛkstiːʃˈʉː
-sekstiåtte# sˈɛkstiːˈɔtːa
-sekstini# sˈɛkstiːnˈiː
-sytti# sˈytːiː
-syttién# sˈytːiːˈeːn
-syttito# sˈytːiːtˈuː
-syttitre# sˈytːiːtrˈeː
-syttifire# sˈytːiːfˈiːrɛ
-syttifem# sˈytːiːfˈɛm
-syttiseks# sˈytːiːsˈɛks
-syttisju# sˈytːiːʃˈʉː
-syttiåtte# sˈytːiːˈɔtːa
-syttini# sˈytːiːnˈiː
-åtti# ˈɔtːiː
-åttién# ˈɔtːiːˈeːn
-åttito# ˈɔtːiːtˈuː
-åttitre# ˈɔtːiːtrˈeː
-åttifire# ˈɔtːiːfˈiːrɛ
-åttifem# ˈɔtːiːfˈɛm
-åttiseks# ˈɔtːiːsˈɛks
-åttisju# ˈɔtːiːʃˈʉː
-åttiåtte# ˈɔtːiːˈɔtːa
-åttini# ˈɔtːiːnˈiː
-nitti# nˈɪtːiː
-nittién# nˈɪtːiːˈeːn
-nittito# nˈɪtːiːtˈuː
-nittitre# nˈɪtːiːtrˈeː
-nittifire# nˈɪtːiːfˈiːrɛ
-nittifem# nˈɪtːiːfˈɛm
-nittiseks# nˈɪtːiːsˈɛks
-nittisju# nˈɪtːiːʃˈʉː
-nittiåtte# nˈɪtːiːˈɔtːa
-nittini# nˈɪtːiːnˈiː
+seksten# sˈɛkstən | sˈæɪstən
+sytten# sˈytːən | sˈʏtən
+atten# ˈɑtːən | ˈɑtən
+nitten# nˈɪtːən | nˈɪtən
+tjue# ʂˈʉːa | çˈʉːə
+tjueén# ʂˈʉːaˈeːn | çˈʉːəˈeːn
+tjueto# ʂˈʉːatˈuː | çˈʉːətˈuː
+tjuetre# ʂˈʉːatrˈeː | çˈʉːətrˈeː
+tjuefire# ʂˈʉːafˈiːrɛ | çˈʉːəfˈiːrə
+tjuefem# ʂˈʉːafˈɛm | çˈʉːəfˈɛm
+tjueseks# ʂˈʉːasˈɛks | çˈʉːəsˈɛks
+tjuesju# ʂˈʉːaʃˈʉː | çˈʉːəʃˈʉː
+tjueåtte# ʂˈʉːaˈɔtːa | çˈʉːəˈɔtə
+tjueni# ʂˈʉːanˈiː | çˈʉːənˈiː
+tretti# trˈɛtːiː | trˈɛtɪ
+trettién# trˈɛtːiːˈeːn | trˈɛtɪˈeːn
+trettito# trˈɛtːiːtˈuː | trˈɛtɪtˈuː
+trettitre# trˈɛtːiːtrˈeː | trˈɛtɪtrˈeː
+trettifire# trˈɛtːiːfˈiːrɛ | trˈɛtɪfˈiːrə
+trettifem# trˈɛtːiːfˈɛm | trˈɛtɪfˈɛm
+trettiseks# trˈɛtːiːsˈɛks | trˈɛtɪsˈɛks
+trettisju# trˈɛtːiːʃˈʉː | trˈɛtɪʃˈʉː
+trettiåtte# trˈɛtːiːˈɔtːa | trˈɛtɪˈɔtə
+trettini# trˈɛtːiːnˈiː | trˈɛtɪnˈiː
+førti# fˈøːrtiː | fˈœʈɪ
+førtién# fˈøːrtiːˈeːn | fˈœʈɪˈeːn
+førtito# fˈøːrtiːtˈuː | fˈœʈɪtˈuː
+førtitre# fˈøːrtiːtrˈeː | fˈœʈɪtrˈeː
+førtifire# fˈøːrtiːfˈiːrɛ | fˈœʈɪfˈiːrə
+førtifem# fˈøːrtiːfˈɛm | fˈœʈɪfˈɛm
+førtiseks# fˈøːrtiːsˈɛks | fˈœʈɪsˈɛks
+førtisju# fˈøːrtiːʃˈʉː | fˈœʈɪʃˈʉː
+førtiåtte# fˈøːrtiːˈɔtːa | fˈœʈɪˈɔtə
+førtini# fˈøːrtiːnˈiː | fˈœʈɪnˈiː
+femti# fˈɛmtiː | fˈɛmtɪ
+femtién# fˈɛmtiːˈeːn | fˈɛmtɪˈeːn
+femtito# fˈɛmtiːtˈuː | fˈɛmtɪtˈuː
+femtitre# fˈɛmtiːtrˈeː | fˈɛmtɪtrˈeː
+femtifire# fˈɛmtiːfˈiːrɛ | fˈɛmtɪfˈiːrə
+femtifem# fˈɛmtiːfˈɛm | fˈɛmtɪfˈɛm
+femtiseks# fˈɛmtiːsˈɛks | fˈɛmtɪsˈɛks
+femtisju# fˈɛmtiːʃˈʉː | fˈɛmtɪʃˈʉː
+femtiåtte# fˈɛmtiːˈɔtːa | fˈɛmtɪˈɔtə
+femtini# fˈɛmtiːnˈiː | fˈɛmtɪnˈiː
+seksti# sˈɛkstiː | sˈɛkstɪ
+sekstién# sˈɛkstiːˈeːn | sˈɛkstɪˈeːn
+sekstito# sˈɛkstiːtˈuː | sˈɛkstɪtˈuː
+sekstitre# sˈɛkstiːtrˈeː | sˈɛkstɪtrˈeː
+sekstifire# sˈɛkstiːfˈiːrɛ | sˈɛkstɪfˈiːrə
+sekstifem# sˈɛkstiːfˈɛm | sˈɛkstɪfˈɛm
+sekstiseks# sˈɛkstiːsˈɛks | sˈɛkstɪsˈɛks
+sekstisju# sˈɛkstiːʃˈʉː | sˈɛkstɪʃˈʉː
+sekstiåtte# sˈɛkstiːˈɔtːa | sˈɛkstɪˈɔtə
+sekstini# sˈɛkstiːnˈiː | sˈɛkstɪnˈiː
+sytti# sˈytːiː | sˈʏtɪ
+syttién# sˈytːiːˈeːn | sˈʏtɪˈeːn
+syttito# sˈytːiːtˈuː | sˈʏtɪtˈuː
+syttitre# sˈytːiːtrˈeː | sˈʏtɪtrˈeː
+syttifire# sˈytːiːfˈiːrɛ | sˈʏtɪfˈiːrə
+syttifem# sˈytːiːfˈɛm | sˈʏtɪfˈɛm
+syttiseks# sˈytːiːsˈɛks | sˈʏtɪsˈɛks
+syttisju# sˈytːiːʃˈʉː | sˈʏtɪʃˈʉː
+syttiåtte# sˈytːiːˈɔtːa | sˈʏtɪˈɔtə
+syttini# sˈytːiːnˈiː | sˈʏtɪnˈiː
+åtti# ˈɔtːiː | ˈɔtɪ
+åttién# ˈɔtːiːˈeːn | ˈɔtɪˈeːn
+åttito# ˈɔtːiːtˈuː | ˈɔtɪtˈuː
+åttitre# ˈɔtːiːtrˈeː | ˈɔtɪtrˈeː
+åttifire# ˈɔtːiːfˈiːrɛ | ˈɔtɪfˈiːrə
+åttifem# ˈɔtːiːfˈɛm | ˈɔtɪfˈɛm
+åttiseks# ˈɔtːiːsˈɛks | ˈɔtɪsˈɛks
+åttisju# ˈɔtːiːʃˈʉː | ˈɔtɪʃˈʉː
+åttiåtte# ˈɔtːiːˈɔtːa | ˈɔtɪˈɔtə
+åttini# ˈɔtːiːnˈiː | ˈɔtɪnˈiː
+nitti# nˈɪtːiː | nˈɪtɪ
+nittién# nˈɪtːiːˈeːn | nˈɪtɪˈeːn
+nittito# nˈɪtːiːtˈuː | nˈɪtɪtˈuː
+nittitre# nˈɪtːiːtrˈeː | nˈɪtɪtrˈeː
+nittifire# nˈɪtːiːfˈiːrɛ | nˈɪtɪfˈiːrə
+nittifem# nˈɪtːiːfˈɛm | nˈɪtɪfˈɛm
+nittiseks# nˈɪtːiːsˈɛks | nˈɪtɪsˈɛks
+nittisju# nˈɪtːiːʃˈʉː | nˈɪtɪʃˈʉː
+nittiåtte# nˈɪtːiːˈɔtːa | nˈɪtɪˈɔtə
+nittini# nˈɪtːiːnˈiː | nˈɪtɪnˈiː
 hundre# ˈɛt
-hundre2# hˈʉndra
-hundrev22# hˈʉndrauːɡ
-to-hundre# tˈuːhˈʉndra
-to-hundrev2# tˈuːhˈʉndrauːɡ
-tre-hundre# trˈeːhˈʉndra
-tre-hundrev2# trˈeːhˈʉndrauːɡ
-fire-hundre# fˈiːrɛhˈʉndra
-fire-hundrev2# fˈiːrɛhˈʉndrauːɡ
-fem-hundre# fˈɛmhˈʉndra
-fem-hundrev2# fˈɛmhˈʉndrauːɡ
-seks-hundre# sˈɛkshˈʉndra
-seks-hundrev2# sˈɛkshˈʉndrauːɡ
-sju-hundre# ʃˈʉːhˈʉndra
-sju-hundrev2# ʃˈʉːhˈʉndrauːɡ
-åtte-hundre# ˈɔtːahˈʉndra
-åtte-hundrev2# ˈɔtːahˈʉndrauːɡ
-ni-hundre# nˈiːhˈʉndra
-ni-hundrev2# nˈiːhˈʉndrauːɡ
-hundrev2# hˈʉndra
+hundre2# hˈʉndra | hˈʉndrə
+hundrev22# hˈʉndrauːɡ | hˈʉndrəoː
+to-hundre# tˈuːhˈʉndra | tˈuːhˈʉndrə
+to-hundrev2# tˈuːhˈʉndrauːɡ | tˈuːhˈʉndrəoː
+tre-hundre# trˈeːhˈʉndra | trˈeːhˈʉndrə
+tre-hundrev2# trˈeːhˈʉndrauːɡ | trˈeːhˈʉndrəoː
+fire-hundre# fˈiːrɛhˈʉndra | fˈiːrəhˈʉndrə
+fire-hundrev2# fˈiːrɛhˈʉndrauːɡ | fˈiːrəhˈʉndrəoː
+fem-hundre# fˈɛmhˈʉndra | fˈɛmhˈʉndrə
+fem-hundrev2# fˈɛmhˈʉndrauːɡ | fˈɛmhˈʉndrəoː
+seks-hundre# sˈɛkshˈʉndra | sˈɛkshˈʉndrə
+seks-hundrev2# sˈɛkshˈʉndrauːɡ | sˈɛkshˈʉndrəoː
+sju-hundre# ʃˈʉːhˈʉndra | ʃˈʉːhˈʉndrə
+sju-hundrev2# ʃˈʉːhˈʉndrauːɡ | ʃˈʉːhˈʉndrəoː
+åtte-hundre# ˈɔtːahˈʉndra | ˈɔtəhˈʉndrə
+åtte-hundrev2# ˈɔtːahˈʉndrauːɡ | ˈɔtəhˈʉndrəoː
+ni-hundre# nˈiːhˈʉndra | nˈiːhˈʉndrə
+ni-hundrev2# nˈiːhˈʉndrauːɡ | nˈiːhˈʉndrəoː
+hundrev2# hˈʉndra | hˈʉndrə
 and# uːɡ
 tusen# ˈɛt
 tusen2# tˈʉːsən
 tusenv2# tˈʉːsən
 enmillion# ˈeːn
-enmillion2# mˈɪlliːˌuːn
-millioner# mˈɪlliːˌuːnər
-komma# kɔmmɑ
+enmillion2# mˈɪlliːˌuːn | mɪlɪˈuːn
+millioner# mˈɪlliːˌuːnər | mɪlɪˈuːnər
+komma# kɔmmɑ | kɔmɑ
 punktum# pʉŋktˌʉːm
 minus# mˈiːnʉːs
-prosent# prˈuːsˈɛnt
+prosent# prˈuːsˈɛnt | prʊsˈɛnt
 
 [numbers]
 # Ordinals written with digits (words: lang/numbers/ord-nb.txt; compat:

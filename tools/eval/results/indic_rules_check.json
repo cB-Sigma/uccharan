@@ -1,0 +1,53 @@
+{
+ "words": "held out: SHA-256 of the word divisible by 3; the rules were tuned on the others",
+ "as": {
+  "held_out": 1007,
+  "compatible": {
+   "words_right_as_written_pct": 18.8,
+   "words_right_pct": 29.7
+  },
+  "improved": {
+   "words_right_as_written_pct": 77.4,
+   "words_right_pct": 84.1
+  }
+ },
+ "gu": {
+  "held_out": 1367,
+  "compatible": {
+   "words_right_as_written_pct": 55.5,
+   "words_right_pct": 69.5
+  },
+  "improved": {
+   "words_right_as_written_pct": 67.1,
+   "words_right_pct": 86.6
+  }
+ },
+ "mr": {
+  "held_out": 1355,
+  "compatible": {
+   "words_right_as_written_pct": 64.9,
+   "words_right_pct": 72.8
+  },
+  "improved": {
+   "words_right_as_written_pct": 77.1,
+   "words_right_pct": 88.8
+  }
+ },
+ "pa": {
+  "held_out": 429,
+  "compatible": {
+   "words_right_as_written_pct": 38.0,
+   "words_right_pct": 52.2,
+   "tone_right_pct": 86.9,
+   "toned_words": 65,
+   "toned_words_marked": 0
+  },
+  "improved": {
+   "words_right_as_written_pct": 50.1,
+   "words_right_pct": 80.0,
+   "tone_right_pct": 96.3,
+   "toned_words": 65,
+   "toned_words_marked": 59
+  }
+ }
+}

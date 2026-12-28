@@ -349,6 +349,51 @@ with its spelling rules while uccharan uses CMUdict's entry; which of the two is
 5. **Hindi**: stress on long compounds and a handful of loanwords; English words inside Hindi
    sentences (`en` voice quirks).
 
+### Against Wiktionary: finding what espeak-ng also gets wrong
+
+The figures above say how closely uccharan follows espeak-ng. They cannot show a mistake that both
+make: Bengali agreed with espeak-ng on 99.6 % of sounds while reading a third of its words as
+Bengalis say them. `tools/eval/wikipron_audit.py` compares with Wiktionary's pronunciations instead
+([WikiPron](https://github.com/CUNY-CL/wikipron) lists, CC BY-SA, downloaded and not stored here;
+up to 1,500 words per language; [`wikipron_audit.json`](../tools/eval/results/wikipron_audit.json)).
+
+It finds languages to look at; it does not rank them. The two write sounds in different detail, and
+only part of that is discounted: the unreleased finals of
+Vietnamese and the tones of Mandarin put those languages near the top without being mistakes. The
+clearest sign of a real one is words with **more vowels than Wiktionary has**, an inherent vowel read
+where speakers drop it:
+
+| Language | Extra vowel, compatible | Extra vowel, improved |
+| --- | ---: | ---: |
+| Nepali | 22.7 % | 2.6 % |
+| Assamese | 21.7 % | 3.9 % |
+| Punjabi | 20.4 % | 1.6 % |
+| Gujarati | 16.3 % | 1.6 % |
+| Bengali | 13.3 % | 2.1 % |
+| Hindi | 8.4 % | 2.7 % |
+| Marathi | 4.8 % | 1.3 % |
+
+Compatible mode keeps the mistake on purpose, because existing voices were trained with it.
+
+### Norwegian, Swedish and Danish against a national lexicon
+
+Wiktionary could not say how good these three are, so `tools/eval/nst_check.py` compares them with
+the NST pronunciation lexicons of the National Library of Norway (public domain). Stress, length and
+known differences of notation are left out
+([`nst_check.json`](../tools/eval/results/nst_check.json)). Share of sounds that differ in the words
+of the FLORES development sentences:
+
+| Language | compatible | improved |
+| --- | ---: | ---: |
+| Swedish | 1.9 % | 1.9 % |
+| Danish | 9.7 % | 9.7 % |
+| Norwegian | 13.9 % | 0.1 % |
+
+Swedish is good. Most of what is counted against Danish is where *r* is written after a vowel, and
+some is real (*en*, *nogle*, *tilbage*). Norwegian was wrong, and improved mode now reads from this
+same lexicon: its 0.1 % shows that the words are covered, not how new words are read, for which see
+[languages](languages.md).
+
 ## 2. End-to-end: real voices, real speech recognition
 
 ```sh
