@@ -11,6 +11,7 @@ authors:
     family-names: "Gautam"
 version: "1.4.0"
 date-released: "2026-12-28"
+doi: 10.5281/zenodo.25708505
 license: Apache-2.0
 repository-code: "https://github.com/cB-Sigma/uccharan"
 url: "https://cb-sigma.github.io/uccharan/"
