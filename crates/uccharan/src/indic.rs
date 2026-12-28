@@ -219,6 +219,12 @@ pub struct Indic {
     /// `improved-numbers = written`: improved mode reads numbers as the
     /// written number words of `numbers_text`, not as number keys.
     pub improved_written_numbers: bool,
+    /// `improved-reader = spoken`: improved mode reads words with
+    /// [`crate::spoken`] and falls back to the letter rules.
+    spoken: Option<&'static crate::spoken::Reader>,
+    /// `improved-deletion = spoken`: improved mode drops the inherent vowels
+    /// that speakers drop ([`Indic::delete_spoken`]) before it sets the stress.
+    delete_spoken: bool,
     /// Consonants written differently as the first member of a cluster
     /// (`ɾ=rr`: र् prints rr).
     cluster_first: Vec<(String, String)>,
@@ -433,6 +439,11 @@ impl Indic {
             final_keep_after: list(&meta, "final-keep-after"),
             ascii_digits_english: meta.get("ascii-digits").is_some_and(|v| v == "en"),
             improved_written_numbers: meta.get("improved-numbers").is_some_and(|v| v == "written"),
+            delete_spoken: meta.get("improved-deletion").is_some_and(|v| v == "spoken"),
+            spoken: meta
+                .get("improved-reader")
+                .and(meta.get("tag"))
+                .and_then(|tag| crate::spoken::reader(tag)),
             cluster_first: list(&meta, "cluster-first")
                 .iter()
                 .filter_map(|x| {
@@ -1006,6 +1017,39 @@ impl Indic {
         }
     }
 
+    /// The inherent vowels that speakers drop (Ohala 1983, "Aspects of Hindi
+    /// Phonology", for Hindi; the rule is shared by its neighbours): at the
+    /// end of the word, and between a vowel with one consonant (or a nasal
+    /// and a consonant) before and one consonant with a vowel after, starting
+    /// from the end, so that of two in a row the second goes (Gujarati
+    /// અછબડા *achhabda*).
+    fn delete_spoken(&self, ph: &mut Vec<Ph>) {
+        let droppable = |p: &Ph| p.schwa && !p.independent && !p.nasal;
+        let n = ph.len();
+        let total = ph.iter().filter(|p| p.vowel).count();
+        if n >= 3 && total > 1 && droppable(&ph[n - 1]) {
+            let release = ph[n - 2].conjunct && self.final_release(&ph[n - 3], &ph[n - 2]);
+            let kept = !ph[n - 2].conjunct && self.final_keep_after.contains(&ph[n - 2].s);
+            if !release && !kept {
+                ph.pop();
+            }
+        }
+        let mut i = ph.len();
+        while i > 2 {
+            i -= 1;
+            if !droppable(&ph[i]) || i + 2 >= ph.len() {
+                continue;
+            }
+            let one_after = !ph[i + 1].vowel && ph[i + 2].vowel;
+            let nasal = |p: &Ph| matches!(p.s.as_str(), "n" | "m" | "ŋ" | "ɳ" | "ɲ");
+            let one_before = !ph[i - 1].vowel
+                && (ph[i - 2].vowel || i >= 3 && nasal(&ph[i - 2]) && ph[i - 3].vowel);
+            if one_after && one_before {
+                ph.remove(i);
+            }
+        }
+    }
+
     fn render(&self, ph: &[Ph]) -> String {
         let mut out = String::with_capacity(ph.len() * 3);
         // A lone consonant letter keeps the unstressed form of its vowel.
@@ -1066,7 +1110,7 @@ impl Indic {
     /// [`Indic::word`]; `number` says the word was written as digits, which
     /// selects `@word` entries of the exceptions lexicon first.
     pub fn word_as(&self, word: &str, compat: bool, number: bool) -> String {
-        if number {
+        if number && (compat || self.spoken.is_none()) {
             if let Some((c, i)) = self.words.get(&format!("@{word}")) {
                 return if compat { c } else { i }.clone();
             }
@@ -1090,6 +1134,11 @@ impl Indic {
                     let right = self.word_uncached(b, compat);
                     return format!("{left} {right}").trim().to_string();
                 }
+            }
+        }
+        if let Some(r) = self.spoken.filter(|_| !compat) {
+            if let Some(w) = r.read(word) {
+                return w;
             }
         }
         if let Some((c, i)) = self.words.get(word) {
@@ -1134,7 +1183,10 @@ impl Indic {
             && !ph[n - 2].conjunct
             && ph[n - 3].schwa
             && !ph[n - 3].independent;
-        if self.delete_first {
+        let delete_spoken = self.delete_spoken && !compat;
+        if delete_spoken {
+            self.delete_spoken(&mut ph);
+        } else if self.delete_first {
             self.delete(&mut ph);
         }
         self.assign_stress(&mut ph);
@@ -1143,7 +1195,7 @@ impl Indic {
             v.s = "ɛ".into();
             v.schwa = false;
         }
-        if !self.delete_first {
+        if !self.delete_first && !delete_spoken {
             self.delete(&mut ph);
         }
         if y_final {

@@ -24,6 +24,7 @@ mod g2p;
 mod hi;
 mod ja;
 mod lts;
+mod spoken;
 mod stress;
 mod th;
 mod wikipron;
@@ -401,6 +402,10 @@ fn main() {
     let out_path = |name: &str| {
         let built_in =
             matches!(name, "en-us.ucd" | "en-gb.ucd" | "hi.ucd") || name.starts_with("kokoro-");
+        // Read by improved mode alone, never a pack to load or download.
+        if let Some(name) = name.strip_prefix("spoken/") {
+            return root.join("crates/uccharan/src/spoken").join(name);
+        }
         if built_in { &built_in_dir } else { &tables_dir }.join(name)
     };
     match cmd {
@@ -462,6 +467,12 @@ fn main() {
                     None,
                     Box::new(|| build_kokoro(&root, true)),
                 ));
+            }
+            for (name, tag) in [("spoken/bn.ucd", "bn"), ("spoken/ne.ucd", "ne")] {
+                if only.as_deref().is_none_or(|o| o == tag) {
+                    let root = &root;
+                    jobs.push((name, None, Box::new(move || spoken::build(root, tag))));
+                }
             }
             // Word tables.
             let tables = [
@@ -737,6 +748,10 @@ fn main() {
                     100.0 * edits as f64 / len as f64
                 );
             }
+        }
+        "spoken-eval" => {
+            let tag = std::env::args().nth(2).unwrap_or_else(|| "bn".into());
+            spoken::eval(&root, &tag);
         }
         "g2p-eval" => {
             // g2p-eval LANG FILE [MIN_COUNT]: hold out every tenth word of a

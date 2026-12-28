@@ -1,0 +1,67 @@
+{
+ "method": "Wiktionary words (WikiPron) of tools/eval/wikipron_audit.py whose SHA-256 is divisible by 3; the rules were tuned on the other words only",
+ "gu": {
+  "compatible": {
+   "words": 1367,
+   "sound_errors_pct": 10.3,
+   "words_right_pct": 55.5,
+   "extra_vowel_pct": 15.9,
+   "missing_vowel_pct": 1.7
+  },
+  "improved": {
+   "words": 1367,
+   "sound_errors_pct": 8.2,
+   "words_right_pct": 63.6,
+   "extra_vowel_pct": 1.0,
+   "missing_vowel_pct": 4.0
+  }
+ },
+ "pa": {
+  "compatible": {
+   "words": 429,
+   "sound_errors_pct": 17.1,
+   "words_right_pct": 38.0,
+   "extra_vowel_pct": 20.3,
+   "missing_vowel_pct": 10.3
+  },
+  "improved": {
+   "words": 429,
+   "sound_errors_pct": 14.9,
+   "words_right_pct": 45.9,
+   "extra_vowel_pct": 2.6,
+   "missing_vowel_pct": 13.5
+  }
+ },
+ "as": {
+  "compatible": {
+   "words": 1007,
+   "sound_errors_pct": 47.9,
+   "words_right_pct": 18.8,
+   "extra_vowel_pct": 23.5,
+   "missing_vowel_pct": 3.8
+  },
+  "improved": {
+   "words": 1007,
+   "sound_errors_pct": 6.5,
+   "words_right_pct": 77.4,
+   "extra_vowel_pct": 5.1,
+   "missing_vowel_pct": 5.5
+  }
+ },
+ "mr": {
+  "compatible": {
+   "words": 1355,
+   "sound_errors_pct": 8.2,
+   "words_right_pct": 64.9,
+   "extra_vowel_pct": 5.5,
+   "missing_vowel_pct": 8.6
+  },
+  "improved": {
+   "words": 1355,
+   "sound_errors_pct": 7.8,
+   "words_right_pct": 66.9,
+   "extra_vowel_pct": 1.6,
+   "missing_vowel_pct": 9.7
+  }
+ }
+}

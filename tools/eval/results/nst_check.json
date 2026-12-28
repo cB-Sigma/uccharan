@@ -1,0 +1,74 @@
+{
+ "nb": {
+  "lexicon_words": {
+   "words": 4670,
+   "compatible": {
+    "sounds_wrong_pct": 14.6,
+    "words_right_pct": 26.3
+   },
+   "improved": {
+    "sounds_wrong_pct": 1.4,
+    "words_right_pct": 88.7
+   }
+  },
+  "running_text": {
+   "words": 17765,
+   "compatible": {
+    "sounds_wrong_pct": 13.9,
+    "words_right_pct": 55.6
+   },
+   "improved": {
+    "sounds_wrong_pct": 0.1,
+    "words_right_pct": 99.8
+   }
+  }
+ },
+ "sv": {
+  "lexicon_words": {
+   "words": 4847,
+   "compatible": {
+    "sounds_wrong_pct": 3.3,
+    "words_right_pct": 74.9
+   },
+   "improved": {
+    "sounds_wrong_pct": 3.3,
+    "words_right_pct": 74.9
+   }
+  },
+  "running_text": {
+   "words": 14718,
+   "compatible": {
+    "sounds_wrong_pct": 1.9,
+    "words_right_pct": 92.7
+   },
+   "improved": {
+    "sounds_wrong_pct": 1.9,
+    "words_right_pct": 92.7
+   }
+  }
+ },
+ "da": {
+  "lexicon_words": {
+   "words": 3850,
+   "compatible": {
+    "sounds_wrong_pct": 9.0,
+    "words_right_pct": 44.9
+   },
+   "improved": {
+    "sounds_wrong_pct": 9.0,
+    "words_right_pct": 44.9
+   }
+  },
+  "running_text": {
+   "words": 18161,
+   "compatible": {
+    "sounds_wrong_pct": 9.7,
+    "words_right_pct": 67.6
+   },
+   "improved": {
+    "sounds_wrong_pct": 9.7,
+    "words_right_pct": 67.6
+   }
+  }
+ }
+}

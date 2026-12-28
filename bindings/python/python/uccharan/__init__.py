@@ -51,6 +51,7 @@ __all__ = [
     "phonemize_batch",
     "piper_ids",
     "sentences",
+    "tone_numbers",
     "unmapped",
 ]
 
@@ -274,6 +275,19 @@ def kitten_ids(phonemes: str) -> list[int]:
 def matcha_ids(phonemes: str) -> list[int]:
     """Matcha-TTS input ids (interspersed with the blank id 0)."""
     return _native.matcha_ids(phonemes)
+
+
+def tone_numbers(ipa: str, lang: str = "vi", *, place: str = "end") -> str:
+    """Vietnamese improved-mode output with each tone as one number.
+
+    ngang 1, huyền 2, hỏi 3, ngã 4, sắc 5, nặng 6; in ``vi-vn-x-south`` hỏi
+    and ngã are both 3. ``place="end"`` writes the number after the syllable
+    (``mˈaː6``), ``place="vowel"`` before the vowel in place of the stress
+    mark (``m6aː``)::
+
+        tone_numbers(phonemize("mạ", "vi", improved=True))
+    """
+    return _native.tone_numbers(ipa, lang, place)
 
 
 def unmapped(text: str, profile: str) -> list[str]:

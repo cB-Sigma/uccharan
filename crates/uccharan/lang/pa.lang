@@ -4,6 +4,7 @@
 tag = pa
 block = 0a00
 stress = weight
+improved-deletion = spoken
 deletion = final
 inherent = ə ʌ
 anusvara = split

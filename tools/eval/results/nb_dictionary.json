@@ -1,0 +1,9 @@
+{
+ "command": "uccharan-lexgen g2p-eval nb LEXICON 2 (LEXICON: columns 1 and 2 of data/sources/nb/lexicon.tsv)",
+ "dictionary": "NST pronunciation lexicon for Norwegian Bokmål, the 130,892 words of data/sources/nb/lexicon.tsv",
+ "held_out_words": 13079,
+ "improved_model_without_these_words": {
+  "words_right_with_stress_and_length_pct": 71.2,
+  "words_right_without_stress_pct": 76.0
+ }
+}

@@ -4,6 +4,7 @@
 tag = mr
 block = 0900
 stress = weight
+improved-deletion = spoken
 deletion = medial
 inherent = ə ʌ
 anusvara = split
@@ -136,6 +137,8 @@ c -> cʰ / _ cʰ
 ɖ -> ɖʰ / _ ɖʰ
 
 [post.improved]
+# The reference writes the i of जी twice.
+i -> 0 / ɟ _ {S} i
 r.h -> ɽʰ
 r. -> ɽ
 

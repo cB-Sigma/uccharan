@@ -1326,6 +1326,68 @@ a word that the dictionary does not split well (names and loanwords are read by 
 syllable by syllable), compound words split into their parts (*สิบเอ็ด* as two words: the
 phonemes are right, each part is stressed), and the tones of unstressed syllables in rapid speech.
 
+**Bengali** (`bn`). The spelling does not say whether a consonant's inherent vowel is read ɔ, o or
+not at all, nor whether এ is e or æ. Compatible mode guesses as the espeak-ng voice does, and is
+often wrong (আপনি ˈapɔnˌi for *apni*, চলবে tʃˈɔlɔbˌe for *cholbe*); existing Piper voices were
+trained on that, so it stays. **Improved mode** reads words with a letter-to-sound model and a list
+of the words it misses (`crates/uccharan/src/spoken/bn.ucd`, 82 KB, built in: nothing to download), both
+made by `tools/lexgen/src/spoken.rs` from Google's Bengali pronunciation dictionary (59,930 words,
+standard language of Bangladesh, CC BY 4.0). Trained without every fifth word and scored on those
+11,871 (`cargo run --release -p uccharan-lexgen -- spoken-eval bn`;
+[`bn_dictionary.json`](../tools/eval/results/bn_dictionary.json)):
+
+| | Words right | ɔ and o taken as one | Phoneme error rate |
+| --- | ---: | ---: | ---: |
+| compatible | 36.9 % | 51.8 % | 12.94 % |
+| improved | **80.1 %** | 86.5 % | 2.99 % |
+
+The shipped model is trained on every word, so words of the dictionary itself are right by
+construction: 91 % of the words of the Tatoeba and FLORES test sentences are in it. The 80 % is
+what to expect of the rest, names and rare words. Most of what is left is ɔ against o,
+where speakers and dictionaries differ too. The nasal vowels (চাঁদ tʃˈãd) and the flap ɽ (বড় bˈɔɽo)
+follow the spelling: the dictionary leaves both out, as many speakers in Bangladesh do. Of words with
+two readings (verb forms such as করে kɔɾe, koɾe) the dictionary's first is given; the sentence is not
+looked at. Stress is on the first syllable. No Bengali speaker has judged the output, and no voice has
+been trained on it. The idea to look at this came from `Akib-Raihan-4`'s Bangla rules for
+Chotu-TTS.
+
+**Nepali** (`ne`). Compatible mode reads the inherent vowel at the end of most words, as the espeak-ng
+voice does (घर ɡʰˈʌɾə). **Improved mode** reads them as speakers do (घर ɡʰˈʌɾ, बजार bˈʌdzaːɾ, पृथ्वी
+pɾˈitʰbi), in the same way as Bengali: a model and the words it misses (`src/spoken/ne.ucd`, 40 KB,
+built in) from Google's Nepali pronunciation dictionary (48,558 words, CC BY 4.0). A word with an
+ending (-को, -हरू, -मा, -ले, -लाई) is read as the word and then the ending. On 9,645 words kept out of
+training ([`ne_dictionary.json`](../tools/eval/results/ne_dictionary.json)) 85.9 % are right (41.2 % in
+compatible mode), with 2.12 % of phonemes wrong (11.96 %); 74 % of the words of the FLORES test
+sentences are in the dictionary itself. च ज are written ts dz, as Nepali says them, and the stress is
+on the first syllable. No Nepali speaker has judged the output.
+
+**Assamese, Gujarati, Punjabi and Marathi in improved mode.** Gujarati, Punjabi and Marathi now drop
+the inherent vowel inside a word where speakers do (ખાટલો kʰˈaːʈloː, not kʰaːʈˈʌloː; ਕਮਰਾ kˈʌmɾaː).
+Assamese has its own consonants instead of Bengali's: চ and ছ are s, শ ষ স are x, there is one series
+of t and d, and ত or হ at the end of a word has no vowel after it (Mahanta 2012, "Assamese", *JIPA*
+42). Words right against Wiktionary, on words the rules were not tuned on
+([`indic_vowels_heldout.json`](../tools/eval/results/indic_vowels_heldout.json)):
+
+| | Words | compatible | improved |
+| --- | ---: | ---: | ---: |
+| Assamese | 1,007 | 18.8 % | **77.4 %** |
+| Gujarati | 1,367 | 55.5 % | **63.6 %** |
+| Punjabi | 429 | 38.0 % | **45.9 %** |
+| Marathi | 1,355 | 64.9 % | **66.9 %** |
+
+Part of what is left is how Wiktionary writes sounds (a short vowel after a final consonant in
+Punjabi, for example), and Punjabi tone is only partly read.
+
+**Norwegian and Danish in improved mode.** The espeak-ng voice reads the weak *-e* of Norwegian as
+*a* (ikke ˌɪkːa) and *kj* as x. Improved mode reads Bokmål from the NST pronunciation lexicon of the
+National Library of Norway (public domain): a model of 130,892 words, and the words of running text
+that it misses, inside `nb.ucd`. Of 13,079 words kept out of training the model gets 71.2 % entirely
+right, stress and length included, and 76.0 % with stress left out
+([`nb_dictionary.json`](../tools/eval/results/nb_dictionary.json)). The two word tones are not
+written. For Danish, improved mode only takes out the glottal stops that espeak-ng prints before
+ordinary vowels (fotosyntese fˈʔotʔosˌʔyntʔesə); Danish stød is not written. How the three
+Scandinavian languages compare with those lexicons is in [evaluation](evaluation.md).
+
 **Vietnamese** (`vi`, also `vi-vn`, `vie`, `vietnamese`: the Northern, Hanoi standard; and
 `vi-vn-x-south`, also `vi-south`: the Southern, Saigon variety) runs on the Latin-script engine from
 letter rules alone (`lang/vi.lang`, and `lang/vi-vn-x-south.lang` read after it), written from Kirby
@@ -1373,6 +1435,12 @@ with secondary stress). Voices trained on espeak-ng `vi` output: Piper `vi_VN-va
 map, which has none of the digits 1-7: those voices were trained without the tone symbols other than
 sắc's ɜ, and Piper drops them for them as it did in training); no voice was trained on
 `vi-vn-x-south`.
+
+*Tones as numbers.* `tone_numbers(ipa)` (Python; `toneNumbers` in JavaScript,
+`uccharan::vi::tone_numbers` in Rust) rewrites improved-mode output with one symbol per tone, which is
+easier to train a voice on: ngang 1, huyền 2, hỏi 3, ngã 4, sắc 5, nặng 6 (in the South hỏi and ngã
+are both 3). After the syllable by default (`mˈaː6`), or before the vowel in place of the stress mark
+(`place="vowel"`, `m6aː`).
 
 **Ukrainian** (`uk`, also `ukr`, `uk-ua`; espeak voice `uk`) uses the same reader (`reader = uk`)
 with the phonology of Ukrainian: no аканье (unstressed а [ɐ], е [e], и [ɪ]), г [ɦ] and ґ [ɡ], и

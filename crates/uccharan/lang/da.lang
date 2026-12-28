@@ -511,3 +511,11 @@ month9 september
 month10 oktober
 month11 november
 month12 december
+
+[post.improved]
+# The reference prints a glottal stop (ʔ or ?) before the vowels e i o u œ y a,
+# where Danish has none (fotosyntese "fˈʔotʔosˌʔyntʔesə"), and writes ɛ with
+# the Greek letter.
+ʔ -> 0
+? -> 0
+ε -> ɛ

@@ -22,6 +22,8 @@
 //! * `META` — UTF-8 `key=value` lines (language, build provenance).
 //! * `BLM1` — a Bloom filter over the lexicon's keys (optional): a word that
 //!   fails it is not in the lexicon, so most misses decode nothing.
+//! * `IMPR` — a whole second image, the word list and model that only
+//!   improved mode reads (optional).
 
 use std::borrow::Cow;
 use std::fmt;
@@ -69,6 +71,8 @@ pub struct Data {
     /// `input=rules` in `META`: the model reads the letter rules' reading
     /// of a word, not its spelling.
     reads_rules: bool,
+    /// The `IMPR` section.
+    improved: Option<std::sync::Arc<Data>>,
 }
 
 #[derive(Clone, Copy)]
@@ -179,6 +183,7 @@ impl Data {
         let mut ltsm = None;
         let mut meta = (0, 0);
         let mut bloom = (0, 0, 0);
+        let mut improved = None;
         for i in 0..n {
             let at = 8 + i * 12;
             let tag = b.get(at..at + 4).ok_or(DataError("truncated"))?;
@@ -194,6 +199,13 @@ impl Data {
                 b"META" => meta = (off, len),
                 b"BLM1" if len > 4 => bloom = (off + 4, len - 4, rd_u32(b, off)?.min(16)),
                 b"NAMC" => namc = (off, len),
+                b"IMPR" => {
+                    let image = match &bytes {
+                        Cow::Borrowed(all) => Cow::Borrowed(&all[off..end]),
+                        Cow::Owned(all) => Cow::Owned(all[off..end].to_vec()),
+                    };
+                    improved = Some(std::sync::Arc::new(Self::nested(image)?));
+                }
                 b"KNWN" => {
                     crate::known::validate(&b[off..end])?;
                     knwn = (off, len);
@@ -223,7 +235,22 @@ impl Data {
             letters,
             stress_latent,
             reads_rules,
+            improved,
         })
+    }
+
+    /// The image of an `IMPR` section, which has none itself.
+    fn nested(bytes: Cow<'static, [u8]>) -> Result<Self, DataError> {
+        let n = rd_u32(&bytes, 4)? as usize;
+        if (0..n).any(|i| bytes.get(8 + i * 12..12 + i * 12) == Some(b"IMPR")) {
+            return Err(DataError("nested image"));
+        }
+        Self::new(bytes)
+    }
+
+    /// The word list and model of improved mode, when the image has them.
+    pub fn improved(&self) -> Option<&Data> {
+        self.improved.as_deref()
     }
 
     fn parse_lts(b: &[u8], off: usize, len: usize) -> Result<LtsHeader, DataError> {

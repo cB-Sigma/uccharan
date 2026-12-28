@@ -1373,3 +1373,18 @@ fn kokoro_profile_renames_units_as_misaki_does() {
         "nəmˈʌsteː dˈʊnɪjˌaː, ˌaːp kˈɛːseː hɛ\u{303}?"
     );
 }
+
+#[test]
+fn norwegian_and_danish_improved_mode() {
+    let p = Phonemizer::new();
+    let mut opt = Options::new(Lang::Nb);
+    assert_eq!(p.phonemize("ikke kirke", &opt), "ˌɪkːa xˈɪrka");
+    opt.mode = uccharan::Mode::Improved;
+    assert_eq!(p.phonemize("ikke kirke", &opt), "ɪkə çˈɪrkə");
+    assert_eq!(p.phonemize("25 skole", &opt), "çˈʉːəfˈɛm skˈuːlə");
+    let mut opt = Options::new(Lang::Da);
+    assert!(p.phonemize("fotosyntese", &opt).contains('ʔ'));
+    opt.mode = uccharan::Mode::Improved;
+    let said = p.phonemize("fotosyntese", &opt);
+    assert!(!said.contains(['ʔ', '?']), "{said}");
+}

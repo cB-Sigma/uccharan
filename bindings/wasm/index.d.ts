@@ -70,6 +70,8 @@ export function kokoroIds(tokens: string): number[];
 export function kittenIds(phonemes: string): number[];
 /** Matcha-TTS input ids (interspersed with the blank id 0). */
 export function matchaIds(phonemes: string): number[];
+/** Vietnamese improved-mode output with each tone as one number, 1 to 6 (after `init`). */
+export function toneNumbers(ipa: string, options?: { lang?: "vi" | "vi-vn-x-south"; place?: "end" | "vowel" }): string;
 /** Library version. */
 export function version(): Promise<string>;
 

@@ -172,6 +172,20 @@ fn sentences(
     Ok(py.detach(|| profile::piper_sentences(&engine().analyze(text, &opt))))
 }
 
+/// Vietnamese tones as numbers.
+#[pyfunction]
+fn tone_numbers(ipa: &str, lang: &str, place: &str) -> PyResult<String> {
+    use uccharan::vi::TonePlace;
+    let l = Lang::parse(lang)
+        .ok_or_else(|| PyValueError::new_err(format!("unknown language {lang:?}")))?;
+    let place = match place {
+        "end" => TonePlace::End,
+        "vowel" => TonePlace::Vowel,
+        _ => return Err(PyValueError::new_err("place must be \"end\" or \"vowel\"")),
+    };
+    Ok(uccharan::vi::tone_numbers(ipa, l, place))
+}
+
 /// Unicode codepoints per sentence, for sherpa-onnx `phoneme_codepoints`.
 #[pyfunction]
 #[pyo3(signature = (text, lang, normalize, improved, hinglish))]
@@ -451,6 +465,7 @@ fn _native(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(missing_packs, m)?)?;
     m.add_function(wrap_pyfunction!(sentences, m)?)?;
     m.add_function(wrap_pyfunction!(codepoints, m)?)?;
+    m.add_function(wrap_pyfunction!(tone_numbers, m)?)?;
     m.add_function(wrap_pyfunction!(analyze, m)?)?;
     m.add_function(wrap_pyfunction!(piper_ids, m)?)?;
     m.add_function(wrap_pyfunction!(kokoro_ids, m)?)?;

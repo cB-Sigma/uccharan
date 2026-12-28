@@ -79,10 +79,13 @@ spell-if = ় ড় ঢ়
 # Markers written by the [pre] rules below (never in real text).
 S s consonant
 Y ː consonant
+Ö ʊ sign
+Ǒ ʊ vowel
 Æ æ sign
 Ǽ æ vowel
 
 [classes]
+LOW = a e ɛ o ɔ ə æ ʊ
 C = ৰ ৱ ক খ গ ঘ ঙ চ ছ জ ঝ ঞ ট ঠ ড ঢ ণ ত থ দ ধ ন প ফ ব ভ ম য র ল শ ষ স হ ড় ঢ় য়
 M = া ি ী ু ূ ৃ ে ৈ ো ৌ
 V = a e i o u ɔ æ
@@ -117,11 +120,22 @@ K = χ w k ɡ ŋ t ʃ ʰ ɟ n ʈ ɖ d p f b m ɾ r l h j s ː . ʒ
 ্য -> ্ষ / ষ _ # | ষ _ {M} # | ষ _ া #
 ্য -> ্র / র _ # | র _ {M} # | র _ া #
 ্য -> ্Y / _ # | _ {M} # | _ া #
-# Word-final ত and হ keep a vowel, written o.
-ত -> তো / _ #
-হ -> হো / _ #
+# Word-final ত and হ (see below).
+ত -> তØ / _ #
+হ -> হØ / _ #
+
+[pre.improved]
+# ও is ʊ in Assamese; o is the raised inherent vowel (Mahanta 2012,
+# "Assamese", JIPA 42).
+ও -> Ǒ
+ো -> Ö
+Ø -> 0
+# স before a stop, and conjuncts with it, are s; alone it is x.
+স -> S / _ ্ক | _ ্খ | _ ্ট | _ ্ঠ | _ ্প | _ ্ফ | _ ্ম | _ ্ন | _ ্ল
 
 [pre.compat]
+# The reference keeps a vowel after word-final ত and হ, written o.
+Ø -> ো
 # A bare ৱ is read wa followed by the vowel ɔ.
 ৱ -> ৱাঅ / _ {C} | _ #
 ঁ -> 0 / ও _
@@ -277,6 +291,28 @@ minus বিয়োগ
 percent শতকরা
 
 [post.improved]
+# Assamese has no palatal stops: চ and ছ are s, জ ঝ য are z, and শ ষ স are x.
+# It has one alveolar series where the script has dentals and retroflexes
+# (Mahanta 2012). The reference reads these letters as Bengali ones.
+tʃʰ -> s
+tʃ -> s
+ɟʰ -> z
+ɟ -> z
+dʒ -> z
+ʃ -> x
+χ -> x
+ʈʰ -> tʰ
+ʈ -> t
+ɖʰ -> dʰ
+ɖ -> d
+ɽʰ -> ɹ
+ɽ -> ɹ
+r -> ɹ
+f -> pʰ
+ɾ -> ɹ
+ə -> ɔ
+# e before i and u, ɛ elsewhere.
+e -> ɛ / _ # | _ {K}* {S}* {LOW}
 # The flap letters ড় ঢ় as IPA (the reference prints "r." and "hr.").
 hr. -> ɽʰ
 r. -> ɽ

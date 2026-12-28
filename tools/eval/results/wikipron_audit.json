@@ -1,0 +1,1858 @@
+{
+ "sd": {
+  "list": "snd_arab_broad",
+  "compatible": {
+   "words": 235,
+   "sound_errors_pct": 31.7,
+   "words_right_pct": 17.0,
+   "extra_vowel_pct": 13.2,
+   "missing_vowel_pct": 35.3,
+   "most_common": [
+    "->ʊ 59",
+    "r>r 29",
+    "->t 21",
+    "->ə 20"
+   ]
+  },
+  "improved": {
+   "words": 235,
+   "sound_errors_pct": 31.7,
+   "words_right_pct": 17.0,
+   "extra_vowel_pct": 13.2,
+   "missing_vowel_pct": 35.3,
+   "most_common": [
+    "->ʊ 59",
+    "r>r 29",
+    "->t 21",
+    "->ə 20"
+   ]
+  }
+ },
+ "vi": {
+  "list": "vie_latn_hanoi_narrow",
+  "compatible": {
+   "words": 1500,
+   "sound_errors_pct": 25.7,
+   "words_right_pct": 51.5,
+   "extra_vowel_pct": 28.3,
+   "missing_vowel_pct": 0.1,
+   "most_common": [
+    "->ʔ 290",
+    "->m 77",
+    "ɛ>ə 76",
+    "->w 62"
+   ]
+  },
+  "improved": {
+   "words": 1500,
+   "sound_errors_pct": 26.8,
+   "words_right_pct": 48.9,
+   "extra_vowel_pct": 2.4,
+   "missing_vowel_pct": 0.1,
+   "most_common": [
+    "->ʔ 283",
+    "->t 124",
+    "->w 89",
+    "->m 77"
+   ]
+  }
+ },
+ "cmn": {
+  "list": "cmn_hani_standard_broad",
+  "compatible": {
+   "words": 1500,
+   "sound_errors_pct": 34.5,
+   "words_right_pct": 7.9,
+   "extra_vowel_pct": 55.2,
+   "missing_vowel_pct": 6.5,
+   "most_common": [
+    "u>ʊ 435",
+    "t>ʈ 340",
+    "i>ɪ 316",
+    "->⁽ 261"
+   ]
+  },
+  "improved": {
+   "words": 1500,
+   "sound_errors_pct": 26.1,
+   "words_right_pct": 13.5,
+   "extra_vowel_pct": 0.9,
+   "missing_vowel_pct": 46.1,
+   "most_common": [
+    "->⁻ 998",
+    "a>ɑ 458",
+    "u>u 360",
+    "i>ɪ 318"
+   ]
+  }
+ },
+ "kk": {
+  "list": "kaz_cyrl_narrow",
+  "compatible": {
+   "words": 1500,
+   "sound_errors_pct": 29.2,
+   "words_right_pct": 14.1,
+   "extra_vowel_pct": 0.1,
+   "missing_vowel_pct": 16.3,
+   "most_common": [
+    "j>j 248",
+    "ɑ>a 232",
+    "ɑ>ɐ 223",
+    "e>ɪ 216"
+   ]
+  },
+  "improved": {
+   "words": 1500,
+   "sound_errors_pct": 26.1,
+   "words_right_pct": 19.1,
+   "extra_vowel_pct": 0.2,
+   "missing_vowel_pct": 5.0,
+   "most_common": [
+    "j>j 275",
+    "ɑ>ə 187",
+    "ə>ɯ 177",
+    "ɑ>a 164"
+   ]
+  }
+ },
+ "vi-vn-x-south": {
+  "list": "vie_latn_saigon_narrow",
+  "compatible": {
+   "words": 1500,
+   "sound_errors_pct": 33.0,
+   "words_right_pct": 37.4,
+   "extra_vowel_pct": 32.3,
+   "missing_vowel_pct": 0.1,
+   "most_common": [
+    "->ʔ 255",
+    "->w 119",
+    "->j 109",
+    "->m 88"
+   ]
+  },
+  "improved": {
+   "words": 1500,
+   "sound_errors_pct": 25.9,
+   "words_right_pct": 52.7,
+   "extra_vowel_pct": 4.6,
+   "missing_vowel_pct": 0.1,
+   "most_common": [
+    "->ʔ 256",
+    "->w 180",
+    "->j 123",
+    "->m 88"
+   ]
+  }
+ },
+ "he": {
+  "list": "heb_hebr_broad",
+  "compatible": {
+   "words": 1500,
+   "sound_errors_pct": 25.5,
+   "words_right_pct": 29.2,
+   "extra_vowel_pct": 30.9,
+   "missing_vowel_pct": 3.2,
+   "most_common": [
+    "a>- 514",
+    "a>e 481",
+    "o>u 214",
+    "a>i 183"
+   ]
+  },
+  "improved": {
+   "words": 1500,
+   "sound_errors_pct": 24.7,
+   "words_right_pct": 30.2,
+   "extra_vowel_pct": 30.9,
+   "missing_vowel_pct": 3.3,
+   "most_common": [
+    "a>- 514",
+    "a>e 480",
+    "o>u 214",
+    "a>i 184"
+   ]
+  }
+ },
+ "ar": {
+  "list": "ara_arab_broad",
+  "compatible": {
+   "words": 1500,
+   "sound_errors_pct": 21.0,
+   "words_right_pct": 30.9,
+   "extra_vowel_pct": 16.1,
+   "missing_vowel_pct": 21.3,
+   "most_common": [
+    "->a 341",
+    "->j 298",
+    "a>- 226",
+    "a>u 213"
+   ]
+  },
+  "improved": {
+   "words": 1500,
+   "sound_errors_pct": 20.5,
+   "words_right_pct": 31.1,
+   "extra_vowel_pct": 12.7,
+   "missing_vowel_pct": 21.9,
+   "most_common": [
+    "->a 348",
+    "->j 281",
+    "a>u 215",
+    "a>i 214"
+   ]
+  }
+ },
+ "lb": {
+  "list": "ltz_latn_broad",
+  "compatible": {
+   "words": 1500,
+   "sound_errors_pct": 21.5,
+   "words_right_pct": 37.2,
+   "extra_vowel_pct": 5.1,
+   "missing_vowel_pct": 14.2,
+   "most_common": [
+    "ə>ə 418",
+    "ɑ>ɑ 120",
+    "->t 112",
+    "ɪ>ɪ 104"
+   ]
+  },
+  "improved": {
+   "words": 1500,
+   "sound_errors_pct": 20.2,
+   "words_right_pct": 39.8,
+   "extra_vowel_pct": 4.7,
+   "missing_vowel_pct": 14.2,
+   "most_common": [
+    "ə>ə 418",
+    "ʁ>r 125",
+    "ɑ>ɑ 120",
+    "ɪ>ɪ 104"
+   ]
+  }
+ },
+ "ur": {
+  "list": "urd_arab_broad",
+  "compatible": {
+   "words": 1500,
+   "sound_errors_pct": 19.5,
+   "words_right_pct": 35.0,
+   "extra_vowel_pct": 8.6,
+   "missing_vowel_pct": 7.9,
+   "most_common": [
+    "a>ə 313",
+    "->d 130",
+    "->t 96",
+    "ə>- 90"
+   ]
+  },
+  "improved": {
+   "words": 1500,
+   "sound_errors_pct": 19.5,
+   "words_right_pct": 35.0,
+   "extra_vowel_pct": 8.6,
+   "missing_vowel_pct": 7.9,
+   "most_common": [
+    "a>ə 313",
+    "->d 130",
+    "->t 96",
+    "ə>- 90"
+   ]
+  }
+ },
+ "da": {
+  "list": "dan_latn_broad",
+  "compatible": {
+   "words": 1500,
+   "sound_errors_pct": 21.5,
+   "words_right_pct": 27.6,
+   "extra_vowel_pct": 11.9,
+   "missing_vowel_pct": 14.5,
+   "most_common": [
+    "->ˀ 227",
+    "->r 195",
+    "ʔ>r 149",
+    "ʌ>ɔ 110"
+   ]
+  },
+  "improved": {
+   "words": 1500,
+   "sound_errors_pct": 18.5,
+   "words_right_pct": 34.0,
+   "extra_vowel_pct": 15.5,
+   "missing_vowel_pct": 0.9,
+   "most_common": [
+    "->ˀ 241",
+    "->r 240",
+    "ʌ>ɔ 110",
+    "ð>ð 94"
+   ]
+  }
+ },
+ "pa": {
+  "list": "pan_guru_broad",
+  "compatible": {
+   "words": 1307,
+   "sound_errors_pct": 17.4,
+   "words_right_pct": 37.6,
+   "extra_vowel_pct": 20.4,
+   "missing_vowel_pct": 9.2,
+   "most_common": [
+    "ə>- 218",
+    "->ə 131",
+    "->t 123",
+    "->d 102"
+   ]
+  },
+  "improved": {
+   "words": 1307,
+   "sound_errors_pct": 15.4,
+   "words_right_pct": 45.4,
+   "extra_vowel_pct": 2.7,
+   "missing_vowel_pct": 12.8,
+   "most_common": [
+    "->ə 184",
+    "->t 129",
+    "->d 110",
+    "->ᵊ 89"
+   ]
+  }
+ },
+ "nb": {
+  "list": "nob_latn_broad",
+  "compatible": {
+   "words": 1500,
+   "sound_errors_pct": 27.4,
+   "words_right_pct": 15.1,
+   "extra_vowel_pct": 12.1,
+   "missing_vowel_pct": 1.1,
+   "most_common": [
+    "a>a 276",
+    "a>ɑ 161",
+    "ɑ>ɑ 148",
+    "ɛ>ɛ 129"
+   ]
+  },
+  "improved": {
+   "words": 1500,
+   "sound_errors_pct": 15.4,
+   "words_right_pct": 36.7,
+   "extra_vowel_pct": 10.9,
+   "missing_vowel_pct": 1.5,
+   "most_common": [
+    "ɑ>ɑ 312",
+    "ə>e 143",
+    "ə>- 133",
+    "ə>ɛ 100"
+   ]
+  }
+ },
+ "ta": {
+  "list": "tam_taml_broad",
+  "compatible": {
+   "words": 1500,
+   "sound_errors_pct": 15.0,
+   "words_right_pct": 32.6,
+   "extra_vowel_pct": 0.0,
+   "missing_vowel_pct": 1.1,
+   "most_common": [
+    "a>ɐ 422",
+    "->t 225",
+    "k>- 137",
+    "ʈ>ʈ 108"
+   ]
+  },
+  "improved": {
+   "words": 1500,
+   "sound_errors_pct": 15.0,
+   "words_right_pct": 32.6,
+   "extra_vowel_pct": 0.0,
+   "missing_vowel_pct": 1.1,
+   "most_common": [
+    "a>ɐ 422",
+    "->t 225",
+    "k>- 137",
+    "ʈ>ʈ 108"
+   ]
+  }
+ },
+ "lt": {
+  "list": "lit_latn_narrow",
+  "compatible": {
+   "words": 1500,
+   "sound_errors_pct": 16.2,
+   "words_right_pct": 17.0,
+   "extra_vowel_pct": 17.9,
+   "missing_vowel_pct": 0.4,
+   "most_common": [
+    "u>u 410",
+    "i>i 388",
+    "o>ɔ 287",
+    "e>æ 248"
+   ]
+  },
+  "improved": {
+   "words": 1500,
+   "sound_errors_pct": 14.8,
+   "words_right_pct": 17.1,
+   "extra_vowel_pct": 4.1,
+   "missing_vowel_pct": 0.4,
+   "most_common": [
+    "u>u 410",
+    "i>i 388",
+    "o>ɔ 287",
+    "e>æ 248"
+   ]
+  }
+ },
+ "en-gb": {
+  "list": "eng_latn_uk_broad",
+  "compatible": {
+   "words": 1500,
+   "sound_errors_pct": 13.8,
+   "words_right_pct": 46.1,
+   "extra_vowel_pct": 10.5,
+   "missing_vowel_pct": 7.5,
+   "most_common": [
+    "ɪ>i 264",
+    "ə>- 76",
+    "ɪ>ə 44",
+    "i>ɪ 41"
+   ]
+  },
+  "improved": {
+   "words": 1500,
+   "sound_errors_pct": 13.8,
+   "words_right_pct": 46.1,
+   "extra_vowel_pct": 10.5,
+   "missing_vowel_pct": 7.5,
+   "most_common": [
+    "ɪ>i 264",
+    "ə>- 76",
+    "ɪ>ə 44",
+    "i>ɪ 41"
+   ]
+  }
+ },
+ "ru": {
+  "list": "rus_cyrl_narrow",
+  "compatible": {
+   "words": 1500,
+   "sound_errors_pct": 20.5,
+   "words_right_pct": 9.8,
+   "extra_vowel_pct": 0.0,
+   "missing_vowel_pct": 0.1,
+   "most_common": [
+    "ʌ>ɐ 593",
+    "ɭ>ɫ 337",
+    "i>i 257",
+    "i>e 183"
+   ]
+  },
+  "improved": {
+   "words": 1500,
+   "sound_errors_pct": 13.7,
+   "words_right_pct": 27.1,
+   "extra_vowel_pct": 0.0,
+   "missing_vowel_pct": 0.1,
+   "most_common": [
+    "ə>ɐ 212",
+    "ɪ>e 183",
+    "i>i 143",
+    "ɪ>i 128"
+   ]
+  }
+ },
+ "en-us": {
+  "list": "eng_latn_us_broad",
+  "compatible": {
+   "words": 1500,
+   "sound_errors_pct": 13.2,
+   "words_right_pct": 51.7,
+   "extra_vowel_pct": 7.3,
+   "missing_vowel_pct": 13.6,
+   "most_common": [
+    "ɪ>i 61",
+    "ɚ>ə 60",
+    "ɪ>ə 58",
+    "->a 39"
+   ]
+  },
+  "improved": {
+   "words": 1500,
+   "sound_errors_pct": 13.2,
+   "words_right_pct": 51.7,
+   "extra_vowel_pct": 7.3,
+   "missing_vowel_pct": 13.6,
+   "most_common": [
+    "ɪ>i 61",
+    "ɚ>ə 60",
+    "ɪ>ə 58",
+    "->a 39"
+   ]
+  }
+ },
+ "si": {
+  "list": "sin_sinh_broad",
+  "compatible": {
+   "words": 343,
+   "sound_errors_pct": 12.7,
+   "words_right_pct": 54.5,
+   "extra_vowel_pct": 0.3,
+   "missing_vowel_pct": 8.7,
+   "most_common": [
+    "ə>ə 159",
+    "ɐ>ə 32",
+    "->ə 20",
+    "->a 9"
+   ]
+  },
+  "improved": {
+   "words": 343,
+   "sound_errors_pct": 12.8,
+   "words_right_pct": 53.9,
+   "extra_vowel_pct": 0.3,
+   "missing_vowel_pct": 8.7,
+   "most_common": [
+    "ə>ə 159",
+    "ɐ>ə 32",
+    "->ə 20",
+    "->a 9"
+   ]
+  }
+ },
+ "sv": {
+  "list": "swe_latn_broad",
+  "compatible": {
+   "words": 1500,
+   "sound_errors_pct": 12.8,
+   "words_right_pct": 51.2,
+   "extra_vowel_pct": 2.7,
+   "missing_vowel_pct": 0.4,
+   "most_common": [
+    "a>ɑ 92",
+    "i>ɪ 88",
+    "ə>e 71",
+    "s>- 67"
+   ]
+  },
+  "improved": {
+   "words": 1500,
+   "sound_errors_pct": 12.8,
+   "words_right_pct": 51.2,
+   "extra_vowel_pct": 2.7,
+   "missing_vowel_pct": 0.4,
+   "most_common": [
+    "a>ɑ 92",
+    "i>ɪ 88",
+    "ə>e 71",
+    "s>- 67"
+   ]
+  }
+ },
+ "ml": {
+  "list": "mal_mlym_broad",
+  "compatible": {
+   "words": 1500,
+   "sound_errors_pct": 13.0,
+   "words_right_pct": 42.7,
+   "extra_vowel_pct": 0.1,
+   "missing_vowel_pct": 4.9,
+   "most_common": [
+    "->t 219",
+    "->k 147",
+    "ɾ>r 137",
+    "ə>a 107"
+   ]
+  },
+  "improved": {
+   "words": 1500,
+   "sound_errors_pct": 12.5,
+   "words_right_pct": 44.3,
+   "extra_vowel_pct": 0.1,
+   "missing_vowel_pct": 4.9,
+   "most_common": [
+    "->t 224",
+    "->k 147",
+    "ɾ>r 137",
+    "ə>a 107"
+   ]
+  }
+ },
+ "fa": {
+  "list": "fas_arab_broad",
+  "compatible": {
+   "words": 1500,
+   "sound_errors_pct": 13.1,
+   "words_right_pct": 48.2,
+   "extra_vowel_pct": 3.9,
+   "missing_vowel_pct": 2.3,
+   "most_common": [
+    "e>i 276",
+    "->ʔ 246",
+    "u>o 71",
+    "i>e 59"
+   ]
+  },
+  "improved": {
+   "words": 1500,
+   "sound_errors_pct": 12.5,
+   "words_right_pct": 49.3,
+   "extra_vowel_pct": 3.5,
+   "missing_vowel_pct": 2.5,
+   "most_common": [
+    "e>i 279",
+    "->ʔ 246",
+    "u>o 72",
+    "i>e 59"
+   ]
+  }
+ },
+ "uk": {
+  "list": "ukr_cyrl_narrow",
+  "compatible": {
+   "words": 1500,
+   "sound_errors_pct": 14.7,
+   "words_right_pct": 16.2,
+   "extra_vowel_pct": 0.0,
+   "missing_vowel_pct": 26.2,
+   "most_common": [
+    "a>a 494",
+    "ɪ>ɪ 238",
+    "j>j 223",
+    "j>- 146"
+   ]
+  },
+  "improved": {
+   "words": 1500,
+   "sound_errors_pct": 12.5,
+   "words_right_pct": 29.7,
+   "extra_vowel_pct": 2.2,
+   "missing_vowel_pct": 17.6,
+   "most_common": [
+    "u>u 263",
+    "ɪ>ɪ 238",
+    "j>j 223",
+    "ɐ>a 198"
+   ]
+  }
+ },
+ "sw": {
+  "list": "swa_latn_broad",
+  "compatible": {
+   "words": 295,
+   "sound_errors_pct": 10.1,
+   "words_right_pct": 64.7,
+   "extra_vowel_pct": 6.1,
+   "missing_vowel_pct": 0.0,
+   "most_common": [
+    "n>- 23",
+    "b>b 23",
+    "m>ᵐ 20",
+    "ɡ>ɠ 19"
+   ]
+  },
+  "improved": {
+   "words": 295,
+   "sound_errors_pct": 10.1,
+   "words_right_pct": 64.7,
+   "extra_vowel_pct": 5.8,
+   "missing_vowel_pct": 0.0,
+   "most_common": [
+    "n>- 23",
+    "b>b 23",
+    "m>ᵐ 20",
+    "ɡ>ɠ 19"
+   ]
+  }
+ },
+ "ne": {
+  "list": "nep_deva_narrow",
+  "compatible": {
+   "words": 1500,
+   "sound_errors_pct": 16.7,
+   "words_right_pct": 39.3,
+   "extra_vowel_pct": 22.7,
+   "missing_vowel_pct": 5.6,
+   "most_common": [
+    "ə>- 211",
+    "ɾ>ɾ 173",
+    "->t 170",
+    "u>- 149"
+   ]
+  },
+  "improved": {
+   "words": 1500,
+   "sound_errors_pct": 9.6,
+   "words_right_pct": 62.6,
+   "extra_vowel_pct": 2.6,
+   "missing_vowel_pct": 15.5,
+   "most_common": [
+    "ɾ>ɾ 172",
+    "j>j 74",
+    "h>- 70",
+    "j>- 52"
+   ]
+  }
+ },
+ "pt": {
+  "list": "por_latn_po_broad",
+  "compatible": {
+   "words": 1500,
+   "sound_errors_pct": 8.8,
+   "words_right_pct": 51.2,
+   "extra_vowel_pct": 35.2,
+   "missing_vowel_pct": 0.5,
+   "most_common": [
+    "e>ɨ 137",
+    "ʊ>w 119",
+    "i>j 117",
+    "u>ɔ 86"
+   ]
+  },
+  "improved": {
+   "words": 1500,
+   "sound_errors_pct": 9.3,
+   "words_right_pct": 56.5,
+   "extra_vowel_pct": 18.1,
+   "missing_vowel_pct": 0.7,
+   "most_common": [
+    "ɐ>e 140",
+    "j>- 136",
+    "i>j 101",
+    "u>ɔ 86"
+   ]
+  }
+ },
+ "cy": {
+  "list": "cym_latn_nw_broad",
+  "compatible": {
+   "words": 1500,
+   "sound_errors_pct": 8.7,
+   "words_right_pct": 57.7,
+   "extra_vowel_pct": 5.4,
+   "missing_vowel_pct": 1.2,
+   "most_common": [
+    "ɨ>ɪ 167",
+    "u>u 67",
+    "h>- 65",
+    "ʊ>u 60"
+   ]
+  },
+  "improved": {
+   "words": 1500,
+   "sound_errors_pct": 9.3,
+   "words_right_pct": 53.9,
+   "extra_vowel_pct": 5.3,
+   "missing_vowel_pct": 1.3,
+   "most_common": [
+    "ɪ>ɪ 188",
+    "ə>e 119",
+    "ʊ>u 97",
+    "t>d 47"
+   ]
+  }
+ },
+ "de": {
+  "list": "deu_latn_broad",
+  "compatible": {
+   "words": 1500,
+   "sound_errors_pct": 9.4,
+   "words_right_pct": 46.5,
+   "extra_vowel_pct": 12.5,
+   "missing_vowel_pct": 11.8,
+   "most_common": [
+    "ə>- 182",
+    "ɾ>ɐ 141",
+    "e>ə 53",
+    "ɾ>r 45"
+   ]
+  },
+  "improved": {
+   "words": 1500,
+   "sound_errors_pct": 9.0,
+   "words_right_pct": 48.5,
+   "extra_vowel_pct": 13.9,
+   "missing_vowel_pct": 7.7,
+   "most_common": [
+    "ə>- 182",
+    "ʁ>ɐ 73",
+    "ʁ>r 55",
+    "e>ə 53"
+   ]
+  }
+ },
+ "bn": {
+  "list": "ben_beng_rarh_broad",
+  "compatible": {
+   "words": 1500,
+   "sound_errors_pct": 16.9,
+   "words_right_pct": 38.1,
+   "extra_vowel_pct": 13.3,
+   "missing_vowel_pct": 13.0,
+   "most_common": [
+    "ɔ>o 352",
+    "ɔ>- 205",
+    "->d 154",
+    "ɾ>r 95"
+   ]
+  },
+  "improved": {
+   "words": 1500,
+   "sound_errors_pct": 8.7,
+   "words_right_pct": 63.4,
+   "extra_vowel_pct": 2.1,
+   "missing_vowel_pct": 11.5,
+   "most_common": [
+    "o>ɔ 172",
+    "ɾ>r 105",
+    "ɔ>o 53",
+    "j>e 34"
+   ]
+  }
+ },
+ "mr": {
+  "list": "mar_deva_broad",
+  "compatible": {
+   "words": 1500,
+   "sound_errors_pct": 9.2,
+   "words_right_pct": 62.1,
+   "extra_vowel_pct": 4.8,
+   "missing_vowel_pct": 10.5,
+   "most_common": [
+    "->ə 152",
+    "->d 148",
+    "->t 109",
+    "ə>- 61"
+   ]
+  },
+  "improved": {
+   "words": 1500,
+   "sound_errors_pct": 8.7,
+   "words_right_pct": 64.1,
+   "extra_vowel_pct": 1.0,
+   "missing_vowel_pct": 11.0,
+   "most_common": [
+    "->d 160",
+    "->ə 156",
+    "->t 110",
+    "a>ə 48"
+   ]
+  }
+ },
+ "lv": {
+  "list": "lav_latn_narrow",
+  "compatible": {
+   "words": 1500,
+   "sound_errors_pct": 9.1,
+   "words_right_pct": 59.9,
+   "extra_vowel_pct": 6.8,
+   "missing_vowel_pct": 2.1,
+   "most_common": [
+    "e>æ 127",
+    "o>ɔ 106",
+    "r>r 88",
+    "e>e 81"
+   ]
+  },
+  "improved": {
+   "words": 1500,
+   "sound_errors_pct": 8.7,
+   "words_right_pct": 61.5,
+   "extra_vowel_pct": 6.8,
+   "missing_vowel_pct": 2.1,
+   "most_common": [
+    "e>æ 127",
+    "o>ɔ 106",
+    "r>r 88",
+    "e>e 81"
+   ]
+  }
+ },
+ "tr": {
+  "list": "tur_latn_broad",
+  "compatible": {
+   "words": 1500,
+   "sound_errors_pct": 8.7,
+   "words_right_pct": 58.3,
+   "extra_vowel_pct": 0.7,
+   "missing_vowel_pct": 0.7,
+   "most_common": [
+    "k>c 297",
+    "a>ɑ 210",
+    "ɫ>l 102",
+    "ɔ>ɔ 40"
+   ]
+  },
+  "improved": {
+   "words": 1500,
+   "sound_errors_pct": 8.7,
+   "words_right_pct": 58.3,
+   "extra_vowel_pct": 0.7,
+   "missing_vowel_pct": 0.7,
+   "most_common": [
+    "k>c 297",
+    "a>ɑ 210",
+    "ɫ>l 102",
+    "ɔ>ɔ 40"
+   ]
+  }
+ },
+ "gu": {
+  "list": "guj_gujr_broad",
+  "compatible": {
+   "words": 1500,
+   "sound_errors_pct": 10.0,
+   "words_right_pct": 57.2,
+   "extra_vowel_pct": 16.3,
+   "missing_vowel_pct": 1.5,
+   "most_common": [
+    "ʌ>- 186",
+    "->d 149",
+    "->t 112",
+    "ʌ>ɑ 58"
+   ]
+  },
+  "improved": {
+   "words": 1500,
+   "sound_errors_pct": 7.9,
+   "words_right_pct": 65.4,
+   "extra_vowel_pct": 0.9,
+   "missing_vowel_pct": 3.5,
+   "most_common": [
+    "->d 154",
+    "->t 114",
+    "ʌ>ɑ 57",
+    "->ə 54"
+   ]
+  }
+ },
+ "nl": {
+  "list": "nld_latn_broad",
+  "compatible": {
+   "words": 1500,
+   "sound_errors_pct": 7.4,
+   "words_right_pct": 55.4,
+   "extra_vowel_pct": 0.9,
+   "missing_vowel_pct": 1.5,
+   "most_common": [
+    "ɪ>i 169",
+    "ɛ>ə 99",
+    "ɪ>e 78",
+    "d>t 68"
+   ]
+  },
+  "improved": {
+   "words": 1500,
+   "sound_errors_pct": 7.4,
+   "words_right_pct": 55.4,
+   "extra_vowel_pct": 0.9,
+   "missing_vowel_pct": 1.5,
+   "most_common": [
+    "ɪ>i 169",
+    "ɛ>ə 99",
+    "ɪ>e 78",
+    "d>t 68"
+   ]
+  }
+ },
+ "te": {
+  "list": "tel_telu_broad",
+  "compatible": {
+   "words": 1500,
+   "sound_errors_pct": 9.7,
+   "words_right_pct": 52.3,
+   "extra_vowel_pct": 1.5,
+   "missing_vowel_pct": 0.0,
+   "most_common": [
+    "->t 144",
+    "n>m 93",
+    "->ɲ 68",
+    "n>t 64"
+   ]
+  },
+  "improved": {
+   "words": 1500,
+   "sound_errors_pct": 7.3,
+   "words_right_pct": 60.7,
+   "extra_vowel_pct": 1.5,
+   "missing_vowel_pct": 0.0,
+   "most_common": [
+    "->t 207",
+    "->d 62",
+    "l>- 53",
+    "ʈ>- 51"
+   ]
+  }
+ },
+ "is": {
+  "list": "isl_latn_broad",
+  "compatible": {
+   "words": 1500,
+   "sound_errors_pct": 8.3,
+   "words_right_pct": 54.3,
+   "extra_vowel_pct": 15.3,
+   "missing_vowel_pct": 0.3,
+   "most_common": [
+    "ɪ>i 281",
+    "r>- 100",
+    "h>- 78",
+    "y>y 55"
+   ]
+  },
+  "improved": {
+   "words": 1500,
+   "sound_errors_pct": 7.3,
+   "words_right_pct": 58.5,
+   "extra_vowel_pct": 0.1,
+   "missing_vowel_pct": 0.3,
+   "most_common": [
+    "ɪ>i 281",
+    "h>- 67",
+    "y>y 55",
+    "f>v 53"
+   ]
+  }
+ },
+ "sk": {
+  "list": "slk_latn_broad",
+  "compatible": {
+   "words": 1500,
+   "sound_errors_pct": 6.4,
+   "words_right_pct": 64.0,
+   "extra_vowel_pct": 1.7,
+   "missing_vowel_pct": 0.3,
+   "most_common": [
+    "t>c 228",
+    "i>ɪ 130",
+    "l>ʎ 92",
+    "d>ɟ 74"
+   ]
+  },
+  "improved": {
+   "words": 1500,
+   "sound_errors_pct": 7.1,
+   "words_right_pct": 60.5,
+   "extra_vowel_pct": 5.5,
+   "missing_vowel_pct": 0.1,
+   "most_common": [
+    "t>c 228",
+    "i>ɪ 130",
+    "l>ʎ 92",
+    "u>v 80"
+   ]
+  }
+ },
+ "sl": {
+  "list": "slv_latn_broad",
+  "compatible": {
+   "words": 1500,
+   "sound_errors_pct": 5.5,
+   "words_right_pct": 67.2,
+   "extra_vowel_pct": 1.1,
+   "missing_vowel_pct": 0.1,
+   "most_common": [
+    "e>ɛ 153",
+    "o>o 106",
+    "ɛ>ə 81",
+    "ɔ>o 67"
+   ]
+  },
+  "improved": {
+   "words": 1500,
+   "sound_errors_pct": 6.3,
+   "words_right_pct": 63.4,
+   "extra_vowel_pct": 9.7,
+   "missing_vowel_pct": 0.0,
+   "most_common": [
+    "e>ɛ 157",
+    "o>o 117",
+    "u>ʋ 94",
+    "ɛ>ə 81"
+   ]
+  }
+ },
+ "as": {
+  "list": "asm_beng_broad",
+  "compatible": {
+   "words": 1500,
+   "sound_errors_pct": 44.5,
+   "words_right_pct": 34.8,
+   "extra_vowel_pct": 21.7,
+   "missing_vowel_pct": 4.9,
+   "most_common": [
+    "ɔ>ɔ 526",
+    "ɾ>- 317",
+    "n>- 227",
+    "k>- 202"
+   ]
+  },
+  "improved": {
+   "words": 1500,
+   "sound_errors_pct": 6.2,
+   "words_right_pct": 78.4,
+   "extra_vowel_pct": 3.9,
+   "missing_vowel_pct": 5.9,
+   "most_common": [
+    "ɔ>- 64",
+    "->o 49",
+    "i>ɪ 42",
+    "o>ɪ 25"
+   ]
+  }
+ },
+ "hi": {
+  "list": "hin_deva_broad",
+  "compatible": {
+   "words": 1500,
+   "sound_errors_pct": 8.0,
+   "words_right_pct": 58.4,
+   "extra_vowel_pct": 8.4,
+   "missing_vowel_pct": 2.8,
+   "most_common": [
+    "->t 174",
+    "->d 149",
+    "ə>- 102",
+    "->ŋ 39"
+   ]
+  },
+  "improved": {
+   "words": 1500,
+   "sound_errors_pct": 6.1,
+   "words_right_pct": 66.1,
+   "extra_vowel_pct": 2.7,
+   "missing_vowel_pct": 2.1,
+   "most_common": [
+    "->t 185",
+    "->d 146",
+    "->ə 32",
+    "->ŋ 30"
+   ]
+  }
+ },
+ "it": {
+  "list": "ita_latn_broad",
+  "compatible": {
+   "words": 1500,
+   "sound_errors_pct": 6.0,
+   "words_right_pct": 56.1,
+   "extra_vowel_pct": 9.9,
+   "missing_vowel_pct": 0.5,
+   "most_common": [
+    "->t 172",
+    "i>j 109",
+    "e>ɛ 81",
+    "->d 68"
+   ]
+  },
+  "improved": {
+   "words": 1500,
+   "sound_errors_pct": 6.0,
+   "words_right_pct": 56.3,
+   "extra_vowel_pct": 9.3,
+   "missing_vowel_pct": 0.9,
+   "most_common": [
+    "->t 171",
+    "i>j 111",
+    "e>ɛ 81",
+    "->d 68"
+   ]
+  }
+ },
+ "cs": {
+  "list": "ces_latn_narrow",
+  "compatible": {
+   "words": 1500,
+   "sound_errors_pct": 6.0,
+   "words_right_pct": 61.5,
+   "extra_vowel_pct": 2.3,
+   "missing_vowel_pct": 0.1,
+   "most_common": [
+    "i>i 552",
+    "->j 31",
+    "e>- 14",
+    "v>f 14"
+   ]
+  },
+  "improved": {
+   "words": 1500,
+   "sound_errors_pct": 6.0,
+   "words_right_pct": 61.5,
+   "extra_vowel_pct": 2.3,
+   "missing_vowel_pct": 0.1,
+   "most_common": [
+    "i>i 552",
+    "->j 31",
+    "e>- 14",
+    "v>f 14"
+   ]
+  }
+ },
+ "th": {
+  "list": "tha_thai_broad",
+  "compatible": {
+   "words": 1499,
+   "sound_errors_pct": 5.9,
+   "words_right_pct": 80.6,
+   "extra_vowel_pct": 3.0,
+   "missing_vowel_pct": 9.0,
+   "most_common": [
+    "->a 138",
+    "o>a 43",
+    "->t 37",
+    "a>- 30"
+   ]
+  },
+  "improved": {
+   "words": 1499,
+   "sound_errors_pct": 5.9,
+   "words_right_pct": 80.6,
+   "extra_vowel_pct": 3.0,
+   "missing_vowel_pct": 9.0,
+   "most_common": [
+    "->a 138",
+    "o>a 43",
+    "->t 37",
+    "a>- 30"
+   ]
+  }
+ },
+ "pt-br": {
+  "list": "por_latn_bz_broad",
+  "compatible": {
+   "words": 1500,
+   "sound_errors_pct": 5.8,
+   "words_right_pct": 63.1,
+   "extra_vowel_pct": 36.5,
+   "missing_vowel_pct": 0.7,
+   "most_common": [
+    "ʊ>w 223",
+    "->j 67",
+    "ʊ>u 50",
+    "m>- 41"
+   ]
+  },
+  "improved": {
+   "words": 1500,
+   "sound_errors_pct": 5.8,
+   "words_right_pct": 63.1,
+   "extra_vowel_pct": 36.5,
+   "missing_vowel_pct": 0.7,
+   "most_common": [
+    "ʊ>w 223",
+    "->j 67",
+    "ʊ>u 50",
+    "m>- 41"
+   ]
+  }
+ },
+ "tl": {
+  "list": "tgl_latn_broad",
+  "compatible": {
+   "words": 1500,
+   "sound_errors_pct": 5.6,
+   "words_right_pct": 63.7,
+   "extra_vowel_pct": 0.8,
+   "missing_vowel_pct": 0.1,
+   "most_common": [
+    "->ʔ 436",
+    "j>- 87",
+    "w>- 34",
+    "ʔ>- 23"
+   ]
+  },
+  "improved": {
+   "words": 1500,
+   "sound_errors_pct": 5.6,
+   "words_right_pct": 63.7,
+   "extra_vowel_pct": 0.8,
+   "missing_vowel_pct": 0.1,
+   "most_common": [
+    "->ʔ 436",
+    "j>- 87",
+    "w>- 34",
+    "ʔ>- 23"
+   ]
+  }
+ },
+ "ko": {
+  "list": "kor_hang_narrow",
+  "compatible": {
+   "words": 1500,
+   "sound_errors_pct": 13.0,
+   "words_right_pct": 39.0,
+   "extra_vowel_pct": 0.0,
+   "missing_vowel_pct": 0.1,
+   "most_common": [
+    "q>ɡ 274",
+    "h>ɕ 160",
+    "d>t 122",
+    "h>ɦ 114"
+   ]
+  },
+  "improved": {
+   "words": 1500,
+   "sound_errors_pct": 5.4,
+   "words_right_pct": 71.9,
+   "extra_vowel_pct": 0.0,
+   "missing_vowel_pct": 0.1,
+   "most_common": [
+    "n>ɲ 64",
+    "l>ʎ 59",
+    "ʌ>ɘ 49",
+    "h>β 42"
+   ]
+  }
+ },
+ "ms": {
+  "list": "msa_latn_broad",
+  "compatible": {
+   "words": 1500,
+   "sound_errors_pct": 4.8,
+   "words_right_pct": 75.3,
+   "extra_vowel_pct": 2.2,
+   "missing_vowel_pct": 0.5,
+   "most_common": [
+    "ə>e 136",
+    "o>u 76",
+    "ə>a 68",
+    "ɪ>i 17"
+   ]
+  },
+  "improved": {
+   "words": 1500,
+   "sound_errors_pct": 5.4,
+   "words_right_pct": 72.7,
+   "extra_vowel_pct": 2.2,
+   "missing_vowel_pct": 0.5,
+   "most_common": [
+    "ə>e 124",
+    "o>u 78",
+    "e>i 77",
+    "ə>a 64"
+   ]
+  }
+ },
+ "id": {
+  "list": "ind_latn_broad",
+  "compatible": {
+   "words": 1500,
+   "sound_errors_pct": 5.1,
+   "words_right_pct": 71.9,
+   "extra_vowel_pct": 0.6,
+   "missing_vowel_pct": 0.6,
+   "most_common": [
+    "ə>ɛ 88",
+    "ə>e 82",
+    "ɛ>e 82",
+    "ɛ>ɛ 62"
+   ]
+  },
+  "improved": {
+   "words": 1500,
+   "sound_errors_pct": 5.1,
+   "words_right_pct": 72.1,
+   "extra_vowel_pct": 0.6,
+   "missing_vowel_pct": 0.2,
+   "most_common": [
+    "ə>e 129",
+    "ə>ɛ 124",
+    "o>ɔ 63",
+    "i>ɪ 47"
+   ]
+  }
+ },
+ "ja": {
+  "list": "jpn_hira_narrow",
+  "compatible": {
+   "words": 1500,
+   "sound_errors_pct": 6.7,
+   "words_right_pct": 63.5,
+   "extra_vowel_pct": 10.2,
+   "missing_vowel_pct": 0.6,
+   "most_common": [
+    "ɯ>ɨ 311",
+    "o>- 55",
+    "d>- 45",
+    "n>ɲ 30"
+   ]
+  },
+  "improved": {
+   "words": 1500,
+   "sound_errors_pct": 4.8,
+   "words_right_pct": 72.2,
+   "extra_vowel_pct": 3.3,
+   "missing_vowel_pct": 1.3,
+   "most_common": [
+    "ɯ>ɨ 311",
+    "i>- 19",
+    "d>- 13",
+    "ɯ>- 12"
+   ]
+  }
+ },
+ "hu": {
+  "list": "hun_latn_narrow",
+  "compatible": {
+   "words": 1500,
+   "sound_errors_pct": 4.5,
+   "words_right_pct": 68.6,
+   "extra_vowel_pct": 0.2,
+   "missing_vowel_pct": 0.0,
+   "most_common": [
+    "->j 152",
+    "n>ŋ 61",
+    "l>- 52",
+    "ɡ>k 47"
+   ]
+  },
+  "improved": {
+   "words": 1500,
+   "sound_errors_pct": 4.5,
+   "words_right_pct": 68.6,
+   "extra_vowel_pct": 0.2,
+   "missing_vowel_pct": 0.0,
+   "most_common": [
+    "->j 152",
+    "n>ŋ 61",
+    "l>- 52",
+    "ɡ>k 47"
+   ]
+  }
+ },
+ "ka": {
+  "list": "kat_geor_narrow",
+  "compatible": {
+   "words": 1500,
+   "sound_errors_pct": 4.8,
+   "words_right_pct": 68.5,
+   "extra_vowel_pct": 0.7,
+   "missing_vowel_pct": 0.0,
+   "most_common": [
+    "l>ɫ 222",
+    "v>v 144",
+    "d>t 121",
+    "v>f 37"
+   ]
+  },
+  "improved": {
+   "words": 1500,
+   "sound_errors_pct": 4.5,
+   "words_right_pct": 70.5,
+   "extra_vowel_pct": 0.1,
+   "missing_vowel_pct": 0.0,
+   "most_common": [
+    "l>ɫ 222",
+    "v>v 144",
+    "d>t 121",
+    "v>f 37"
+   ]
+  }
+ },
+ "kn": {
+  "list": "kan_knda_broad",
+  "compatible": {
+   "words": 1500,
+   "sound_errors_pct": 3.8,
+   "words_right_pct": 83.6,
+   "extra_vowel_pct": 0.1,
+   "missing_vowel_pct": 0.0,
+   "most_common": [
+    "->t 99",
+    "->d 84",
+    "ɐ>ɑ 40",
+    "a>ɐ 32"
+   ]
+  },
+  "improved": {
+   "words": 1500,
+   "sound_errors_pct": 3.8,
+   "words_right_pct": 83.6,
+   "extra_vowel_pct": 0.1,
+   "missing_vowel_pct": 0.0,
+   "most_common": [
+    "->t 99",
+    "->d 84",
+    "ɐ>ɑ 40",
+    "a>ɐ 32"
+   ]
+  }
+ },
+ "fi": {
+  "list": "fin_latn_broad",
+  "compatible": {
+   "words": 1500,
+   "sound_errors_pct": 3.6,
+   "words_right_pct": 68.0,
+   "extra_vowel_pct": 0.3,
+   "missing_vowel_pct": 0.1,
+   "most_common": [
+    "->ˣ 232",
+    "l>- 111",
+    "n>- 58",
+    "s>- 44"
+   ]
+  },
+  "improved": {
+   "words": 1500,
+   "sound_errors_pct": 3.6,
+   "words_right_pct": 68.0,
+   "extra_vowel_pct": 0.3,
+   "missing_vowel_pct": 0.1,
+   "most_common": [
+    "->ˣ 232",
+    "l>- 111",
+    "n>- 58",
+    "s>- 44"
+   ]
+  }
+ },
+ "ca": {
+  "list": "cat_latn_narrow",
+  "compatible": {
+   "words": 1500,
+   "sound_errors_pct": 3.6,
+   "words_right_pct": 75.1,
+   "extra_vowel_pct": 0.5,
+   "missing_vowel_pct": 0.4,
+   "most_common": [
+    "ə>a 54",
+    "d>t 32",
+    "ɛ>ə 28",
+    "a>ə 28"
+   ]
+  },
+  "improved": {
+   "words": 1500,
+   "sound_errors_pct": 3.6,
+   "words_right_pct": 75.1,
+   "extra_vowel_pct": 0.5,
+   "missing_vowel_pct": 0.4,
+   "most_common": [
+    "ə>a 54",
+    "d>t 32",
+    "ɛ>ə 28",
+    "a>ə 28"
+   ]
+  }
+ },
+ "fr": {
+  "list": "fra_latn_broad",
+  "compatible": {
+   "words": 1500,
+   "sound_errors_pct": 3.5,
+   "words_right_pct": 81.5,
+   "extra_vowel_pct": 3.3,
+   "missing_vowel_pct": 3.8,
+   "most_common": [
+    "o>o 56",
+    "n>- 22",
+    "ɛ>e 19",
+    "j>ɲ 18"
+   ]
+  },
+  "improved": {
+   "words": 1500,
+   "sound_errors_pct": 3.1,
+   "words_right_pct": 83.1,
+   "extra_vowel_pct": 2.9,
+   "missing_vowel_pct": 3.7,
+   "most_common": [
+    "o>o 56",
+    "ɛ>e 19",
+    "->ə 18",
+    "b>p 12"
+   ]
+  }
+ },
+ "el": {
+  "list": "ell_grek_broad",
+  "compatible": {
+   "words": 1500,
+   "sound_errors_pct": 3.6,
+   "words_right_pct": 74.9,
+   "extra_vowel_pct": 3.1,
+   "missing_vowel_pct": 2.5,
+   "most_common": [
+    "r>r 147",
+    "s>z 73",
+    "->n 56",
+    "i>ʝ 22"
+   ]
+  },
+  "improved": {
+   "words": 1500,
+   "sound_errors_pct": 2.7,
+   "words_right_pct": 80.6,
+   "extra_vowel_pct": 2.0,
+   "missing_vowel_pct": 2.9,
+   "most_common": [
+    "r>r 147",
+    "->n 56",
+    "->i 22",
+    "->m 15"
+   ]
+  }
+ },
+ "ks": {
+  "list": "kas_arab_broad",
+  "compatible": {
+   "words": 637,
+   "sound_errors_pct": 2.5,
+   "words_right_pct": 90.4,
+   "extra_vowel_pct": 0.2,
+   "missing_vowel_pct": 0.6,
+   "most_common": [
+    "ʋ>w 11",
+    "r>ɾ 11",
+    "a>ɑ 11",
+    "->ŋ 6"
+   ]
+  },
+  "improved": {
+   "words": 637,
+   "sound_errors_pct": 2.5,
+   "words_right_pct": 90.4,
+   "extra_vowel_pct": 0.2,
+   "missing_vowel_pct": 0.6,
+   "most_common": [
+    "ʋ>w 11",
+    "r>ɾ 11",
+    "a>ɑ 11",
+    "->ŋ 6"
+   ]
+  }
+ },
+ "yue": {
+  "list": "yue_hani_standard_broad",
+  "compatible": {
+   "words": 1500,
+   "sound_errors_pct": 41.5,
+   "words_right_pct": 4.4,
+   "extra_vowel_pct": 67.1,
+   "missing_vowel_pct": 0.5,
+   "most_common": [
+    "a>a 572",
+    "n>n 379",
+    "a>- 354",
+    "->t 320"
+   ]
+  },
+  "improved": {
+   "words": 1500,
+   "sound_errors_pct": 2.5,
+   "words_right_pct": 85.5,
+   "extra_vowel_pct": 0.1,
+   "missing_vowel_pct": 0.7,
+   "most_common": [
+    "y>i 112",
+    "->⁻ 75",
+    "a>ɐ 12",
+    "ɛ>ɪ 7"
+   ]
+  }
+ },
+ "pl": {
+  "list": "pol_latn_broad",
+  "compatible": {
+   "words": 1500,
+   "sound_errors_pct": 2.5,
+   "words_right_pct": 81.5,
+   "extra_vowel_pct": 0.3,
+   "missing_vowel_pct": 0.0,
+   "most_common": [
+    "->j 126",
+    "->w 87",
+    "->n 16",
+    "ʑ>z 15"
+   ]
+  },
+  "improved": {
+   "words": 1500,
+   "sound_errors_pct": 2.5,
+   "words_right_pct": 81.5,
+   "extra_vowel_pct": 0.3,
+   "missing_vowel_pct": 0.0,
+   "most_common": [
+    "->j 126",
+    "->w 87",
+    "->n 16",
+    "ʑ>z 15"
+   ]
+  }
+ },
+ "et": {
+  "list": "est_latn_broad",
+  "compatible": {
+   "words": 1500,
+   "sound_errors_pct": 2.4,
+   "words_right_pct": 84.2,
+   "extra_vowel_pct": 5.1,
+   "missing_vowel_pct": 0.3,
+   "most_common": [
+    "s>- 34",
+    "l>- 29",
+    "m>- 28",
+    "n>- 26"
+   ]
+  },
+  "improved": {
+   "words": 1500,
+   "sound_errors_pct": 1.9,
+   "words_right_pct": 87.6,
+   "extra_vowel_pct": 1.7,
+   "missing_vowel_pct": 0.3,
+   "most_common": [
+    "l>- 37",
+    "s>- 34",
+    "m>- 28",
+    "n>- 26"
+   ]
+  }
+ },
+ "sa": {
+  "list": "san_deva_broad",
+  "compatible": {
+   "words": 1500,
+   "sound_errors_pct": 14.9,
+   "words_right_pct": 34.3,
+   "extra_vowel_pct": 4.8,
+   "missing_vowel_pct": 45.4,
+   "most_common": [
+    "->ɐ 750",
+    "->t 133",
+    "->d 115",
+    "ɾ>r 105"
+   ]
+  },
+  "improved": {
+   "words": 1500,
+   "sound_errors_pct": 1.4,
+   "words_right_pct": 92.9,
+   "extra_vowel_pct": 4.1,
+   "missing_vowel_pct": 0.0,
+   "most_common": [
+    "ɦ>h 21",
+    "ʃ>- 21",
+    "i>j 21",
+    "u>w 19"
+   ]
+  }
+ },
+ "ro": {
+  "list": "ron_latn_broad",
+  "compatible": {
+   "words": 1500,
+   "sound_errors_pct": 1.2,
+   "words_right_pct": 91.6,
+   "extra_vowel_pct": 6.6,
+   "missing_vowel_pct": 9.3,
+   "most_common": [
+    "j>j 33",
+    "ɪ>i 20",
+    "->i 17",
+    "ʊ>u 14"
+   ]
+  },
+  "improved": {
+   "words": 1500,
+   "sound_errors_pct": 1.2,
+   "words_right_pct": 91.6,
+   "extra_vowel_pct": 6.6,
+   "missing_vowel_pct": 9.3,
+   "most_common": [
+    "j>j 33",
+    "ɪ>i 20",
+    "->i 17",
+    "ʊ>u 14"
+   ]
+  }
+ },
+ "es": {
+  "list": "spa_latn_ca_broad",
+  "compatible": {
+   "words": 1500,
+   "sound_errors_pct": 0.9,
+   "words_right_pct": 92.6,
+   "extra_vowel_pct": 1.9,
+   "missing_vowel_pct": 0.3,
+   "most_common": [
+    "k>ɡ 47",
+    "u>w 14",
+    "p>b 14",
+    "i>j 10"
+   ]
+  },
+  "improved": {
+   "words": 1500,
+   "sound_errors_pct": 0.8,
+   "words_right_pct": 93.5,
+   "extra_vowel_pct": 1.0,
+   "missing_vowel_pct": 0.3,
+   "most_common": [
+    "k>ɡ 47",
+    "p>b 14",
+    "i>j 10",
+    "k>- 6"
+   ]
+  }
+ },
+ "hr": {
+  "list": "hbs_latn_broad",
+  "compatible": {
+   "words": 1500,
+   "sound_errors_pct": 0.5,
+   "words_right_pct": 96.9,
+   "extra_vowel_pct": 0.7,
+   "missing_vowel_pct": 0.0,
+   "most_common": [
+    "f>ʋ 10",
+    "i>- 9",
+    "l>- 7",
+    "j>ʎ 7"
+   ]
+  },
+  "improved": {
+   "words": 1500,
+   "sound_errors_pct": 0.4,
+   "words_right_pct": 97.3,
+   "extra_vowel_pct": 0.7,
+   "missing_vowel_pct": 0.0,
+   "most_common": [
+    "i>- 11",
+    "f>ʋ 10",
+    "t>d 6",
+    "v>v 3"
+   ]
+  }
+ },
+ "sr": {
+  "list": "hbs_cyrl_broad",
+  "compatible": {
+   "words": 1500,
+   "sound_errors_pct": 0.6,
+   "words_right_pct": 96.4,
+   "extra_vowel_pct": 0.7,
+   "missing_vowel_pct": 0.3,
+   "most_common": [
+    "l>- 14",
+    "j>ʎ 14",
+    "t>d 9",
+    "f>ʋ 9"
+   ]
+  },
+  "improved": {
+   "words": 1500,
+   "sound_errors_pct": 0.3,
+   "words_right_pct": 97.3,
+   "extra_vowel_pct": 0.7,
+   "missing_vowel_pct": 0.3,
+   "most_common": [
+    "i>- 11",
+    "t>d 9",
+    "f>ʋ 9",
+    "->ə 5"
+   ]
+  }
+ }
+}

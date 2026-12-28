@@ -1,0 +1,13 @@
+{
+ "command": "uccharan-lexgen spoken-eval ne",
+ "dictionary": "Google Nepali pronunciation dictionary, 48,558 words",
+ "held_out_words": 9645,
+ "compatible": {
+  "words_right_pct": 41.2,
+  "phoneme_error_rate_pct": 11.96
+ },
+ "improved_model_without_these_words": {
+  "words_right_pct": 85.9,
+  "phoneme_error_rate_pct": 2.12
+ }
+}

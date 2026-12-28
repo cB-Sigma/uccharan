@@ -1510,6 +1510,30 @@ impl Latin {
         r
     }
 
+    /// The reading of a word by the pack's improved-mode list and model.
+    /// `None` leaves the word to the ordinary order: letters by themselves,
+    /// abbreviations, and what the model has no letters for.
+    fn read_improved(
+        &self,
+        w: &str,
+        lower: &str,
+        compat: bool,
+        table: &crate::data::Data,
+    ) -> Option<String> {
+        let caps = w.chars().all(|c| !c.is_lowercase());
+        if lower.chars().nth(1).is_none() || (caps && w != lower) {
+            return None;
+        }
+        let mut found = String::new();
+        if table.lookup_uncached(lower, &mut found) {
+            return Some(found);
+        }
+        if self.words.contains_key(lower) || self.spelled(w, lower, false, compat).is_some() {
+            return None;
+        }
+        self.model_lower(lower, table)
+    }
+
     fn read_plain(
         &self,
         w: &str,
@@ -1520,6 +1544,12 @@ impl Latin {
         if !compat {
             if let Some(r) = self.words_improved.get(lower) {
                 return r.clone();
+            }
+            if let Some(r) = table
+                .and_then(crate::data::Data::improved)
+                .and_then(|t| self.read_improved(w, lower, compat, t))
+            {
+                return r;
             }
         }
         let own = self.words.contains_key(lower);
