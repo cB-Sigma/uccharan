@@ -19,6 +19,7 @@
   <a href="https://pypi.org/project/uccharan/"><img alt="PyPI" src="https://img.shields.io/pypi/v/uccharan?color=1f62b3"></a>
   <a href="https://crates.io/crates/uccharan"><img alt="crates.io" src="https://img.shields.io/crates/v/uccharan?color=1f62b3"></a>
   <a href="https://www.npmjs.com/package/uccharan"><img alt="npm" src="https://img.shields.io/npm/v/uccharan?color=1f62b3"></a>
+  <a href="https://doi.org/10.5281/zenodo.25708505"><img alt="DOI" src="https://zenodo.org/badge/DOI/10.5281/zenodo.25708505.svg"></a>
 </p>
 
 <p align="center">
