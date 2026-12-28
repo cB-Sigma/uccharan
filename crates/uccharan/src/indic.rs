@@ -225,6 +225,16 @@ pub struct Indic {
     /// `improved-deletion = spoken`: improved mode drops the inherent vowels
     /// that speakers drop ([`Indic::delete_spoken`]) before it sets the stress.
     delete_spoken: bool,
+    /// `improved-tones = punjabi`: improved mode reads breathy letters inside
+    /// a word as tones ([`crate::pa`]).
+    punjabi_tones: bool,
+    /// `improved-nasals = homorganic`: improved mode says a nasal vowel before
+    /// a stop as a vowel and the nasal of that stop (Marathi आंबा *āmbā*).
+    stop_nasals: bool,
+    /// `improved-final-keep`: `cluster` keeps the final inherent vowel after
+    /// any two consonants (Marathi अंक *ankə*); a list of consonants adds
+    /// these to `final-release`.
+    final_keep: Vec<String>,
     /// Consonants written differently as the first member of a cluster
     /// (`ɾ=rr`: र् prints rr).
     cluster_first: Vec<(String, String)>,
@@ -439,6 +449,14 @@ impl Indic {
             final_keep_after: list(&meta, "final-keep-after"),
             ascii_digits_english: meta.get("ascii-digits").is_some_and(|v| v == "en"),
             improved_written_numbers: meta.get("improved-numbers").is_some_and(|v| v == "written"),
+            punjabi_tones: meta.get("improved-tones").is_some_and(|v| v == "punjabi"),
+            stop_nasals: meta
+                .get("improved-nasals")
+                .is_some_and(|v| v == "homorganic"),
+            final_keep: meta
+                .get("improved-final-keep")
+                .map(|v| v.split_whitespace().map(str::to_string).collect())
+                .unwrap_or_default(),
             delete_spoken: meta.get("improved-deletion").is_some_and(|v| v == "spoken"),
             spoken: meta
                 .get("improved-reader")
@@ -1028,7 +1046,12 @@ impl Indic {
         let n = ph.len();
         let total = ph.iter().filter(|p| p.vowel).count();
         if n >= 3 && total > 1 && droppable(&ph[n - 1]) {
-            let release = ph[n - 2].conjunct && self.final_release(&ph[n - 3], &ph[n - 2]);
+            let cluster = self.final_keep.iter().any(|k| k == "cluster");
+            let release = ph[n - 2].conjunct
+                && (cluster
+                    || self.final_keep.contains(&ph[n - 2].s)
+                    || self.final_release(&ph[n - 3], &ph[n - 2]))
+                || cluster && !ph[n - 2].vowel && (ph[n - 3].nasal || !ph[n - 3].vowel);
             let kept = !ph[n - 2].conjunct && self.final_keep_after.contains(&ph[n - 2].s);
             if !release && !kept {
                 ph.pop();
@@ -1040,10 +1063,14 @@ impl Indic {
             if !droppable(&ph[i]) || i + 2 >= ph.len() {
                 continue;
             }
-            let one_after = !ph[i + 1].vowel && ph[i + 2].vowel;
+            // A double consonant (`long`) is two.
+            let one_after = !ph[i + 1].vowel && !ph[i + 1].long && ph[i + 2].vowel;
             let nasal = |p: &Ph| matches!(p.s.as_str(), "n" | "m" | "ŋ" | "ɳ" | "ɲ");
             let one_before = !ph[i - 1].vowel
-                && (ph[i - 2].vowel || i >= 3 && nasal(&ph[i - 2]) && ph[i - 3].vowel);
+                && (ph[i - 2].vowel
+                    || self.punjabi_tones && i >= 3 && nasal(&ph[i - 2]) && ph[i - 3].vowel
+                    // Punjabi, after a double letter: ਕੱਟਣਾ kəʈʈɳaː.
+                    || self.punjabi_tones && ph[i - 1].s.starts_with(&ph[i - 2].s));
             if one_after && one_before {
                 ph.remove(i);
             }
@@ -1110,7 +1137,7 @@ impl Indic {
     /// [`Indic::word`]; `number` says the word was written as digits, which
     /// selects `@word` entries of the exceptions lexicon first.
     pub fn word_as(&self, word: &str, compat: bool, number: bool) -> String {
-        if number && (compat || self.spoken.is_none()) {
+        if number && (compat || self.spoken.is_none() && !self.punjabi_tones) {
             if let Some((c, i)) = self.words.get(&format!("@{word}")) {
                 return if compat { c } else { i }.clone();
             }
@@ -1155,6 +1182,13 @@ impl Indic {
             }
             None => word,
         };
+        let tones = self.punjabi_tones && !compat;
+        let doubled = if tones {
+            crate::pa::doubled(word)
+        } else {
+            String::new()
+        };
+        let word = if tones { &doubled } else { word };
         let cs: Vec<char> = word
             .chars()
             .filter(|c| !matches!(c, '\u{200c}' | '\u{200d}'))
@@ -1177,6 +1211,7 @@ impl Indic {
         self.geminates(&mut ph);
         let n = ph.len();
         let y_final = self.y_final
+            && (compat || !self.delete_spoken)
             && n >= 4
             && ph[n - 1].schwa
             && ph[n - 2].s == "j"
@@ -1211,6 +1246,11 @@ impl Indic {
         };
         if !mode.is_empty() {
             s = mode.apply(&s, &self.classes);
+        }
+        if tones {
+            s = crate::pa::spoken(&s);
+        } else if self.stop_nasals && !compat {
+            s = crate::pa::stop_nasals(&s);
         }
         s
     }

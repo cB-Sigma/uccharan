@@ -1361,22 +1361,34 @@ compatible mode), with 2.12 % of phonemes wrong (11.96 %); 74 % of the words of 
 sentences are in the dictionary itself. च ज are written ts dz, as Nepali says them, and the stress is
 on the first syllable. No Nepali speaker has judged the output.
 
-**Assamese, Gujarati, Punjabi and Marathi in improved mode.** Gujarati, Punjabi and Marathi now drop
-the inherent vowel inside a word where speakers do (ખાટલો kʰˈaːʈloː, not kʰaːʈˈʌloː; ਕਮਰਾ kˈʌmɾaː).
-Assamese has its own consonants instead of Bengali's: চ and ছ are s, শ ষ স are x, there is one series
-of t and d, and ত or হ at the end of a word has no vowel after it (Mahanta 2012, "Assamese", *JIPA*
-42). Words right against Wiktionary, on words the rules were not tuned on
-([`indic_vowels_heldout.json`](../tools/eval/results/indic_vowels_heldout.json)):
+**Assamese, Gujarati, Marathi and Punjabi in improved mode** are read by rules; there is no open
+pronunciation dictionary for them. Gujarati, Marathi and Punjabi drop the inherent vowel inside a
+word where speakers do (ખાટલો kʰˈaːʈloː, not kʰaːʈˈʌloː; ਕਮਰਾ kˈʌmɾaː), and a nasal sign before a stop
+is the nasal of that stop (आंबा ˈambaː, ગાંડું ɡˈaːɳɖũ). Besides:
+
+- **Assamese** has its own consonants instead of Bengali's: চ and ছ are s, শ ষ স are x, there is one
+  series of t and d, and ত or হ at the end of a word has no vowel after it (Mahanta 2012,
+  "Assamese", *JIPA* 42).
+- **Gujarati** ળ is ɭ, and ડ after a vowel is the flap ɽ (ઘોડો ɡʰˈoːɽoː).
+- **Marathi** keeps the final vowel after two consonants (अंक ˈʌŋkə); a final अं is that vowel, not n
+  (कसं kˈʌsə); the nasal before s, h, r, l and v is a glide (संरचना səʊɾˈʌcnaː). Whether च and ज are
+  *ch*, *j* or *ts*, *dz* is not in the spelling: improved mode guesses, and is often wrong there.
+- **Punjabi** has tones where it writes ਘ ਝ ਢ ਧ ਭ and ਹ inside a word: high on the vowel before
+  (ਬਾਘ bˈáːɡ, ਸ਼ਹਿਰ ʃˈɛ́ːɾ), low on a stressed long vowel after (ਪੜ੍ਹਾਈ pəɽˈàːiː); ੱ is a double consonant
+  everywhere (ਦੁੱਧ dˈʊ́dd). Of 65 held-out words with a tone in Wiktionary 59 get one.
+
+Words right against Wiktionary, on words the rules were not tuned on, with differences of notation
+set aside (`tools/eval/indic_rules_check.py`, which lists them;
+[`indic_rules_check.json`](../tools/eval/results/indic_rules_check.json) also has the stricter score):
 
 | | Words | compatible | improved |
 | --- | ---: | ---: | ---: |
-| Assamese | 1,007 | 18.8 % | **77.4 %** |
-| Gujarati | 1,367 | 55.5 % | **63.6 %** |
-| Punjabi | 429 | 38.0 % | **45.9 %** |
-| Marathi | 1,355 | 64.9 % | **66.9 %** |
+| Marathi | 1,355 | 72.8 % | **88.8 %** |
+| Gujarati | 1,367 | 69.5 % | **86.6 %** |
+| Assamese | 1,007 | 29.7 % | **84.1 %** |
+| Punjabi | 429 | 52.2 % | **80.0 %** |
 
-Part of what is left is how Wiktionary writes sounds (a short vowel after a final consonant in
-Punjabi, for example), and Punjabi tone is only partly read.
+No speaker of these languages has judged the output.
 
 **Norwegian and Danish in improved mode.** The espeak-ng voice reads the weak *-e* of Norwegian as
 *a* (ikke ˌɪkːa) and *kj* as x. Improved mode reads Bokmål from the NST pronunciation lexicon of the

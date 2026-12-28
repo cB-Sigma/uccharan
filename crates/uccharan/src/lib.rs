@@ -52,6 +52,7 @@ pub mod model;
 pub mod names;
 pub mod norm;
 pub mod normalize_api;
+mod pa;
 pub mod packs;
 pub mod profile;
 pub mod rbnf;

@@ -5,6 +5,7 @@ tag = pa
 block = 0a00
 stress = weight
 improved-deletion = spoken
+improved-tones = punjabi
 deletion = final
 inherent = ə ʌ
 anusvara = split
@@ -267,6 +268,8 @@ D -> t
 P -> p
 
 [post.improved]
+# No vowel inside a final s-t (ਮਸਤ, ਦੋਸਤ) or r-th (ਅਰਥ).
+ə -> 0 / s _ t #  | ɾ _ tʰ #
 # A word-initial voiced aspirate: voiceless unaspirated stop and a low
 # tone on the next vowel; ਓ is long.
 ʌ̃ -> ʌ̀̃ / {M} {S}* _ | {M} ɾ {S}* _

@@ -289,35 +289,6 @@
    ]
   }
  },
- "pa": {
-  "list": "pan_guru_broad",
-  "compatible": {
-   "words": 1307,
-   "sound_errors_pct": 17.4,
-   "words_right_pct": 37.6,
-   "extra_vowel_pct": 20.4,
-   "missing_vowel_pct": 9.2,
-   "most_common": [
-    "ə>- 218",
-    "->ə 131",
-    "->t 123",
-    "->d 102"
-   ]
-  },
-  "improved": {
-   "words": 1307,
-   "sound_errors_pct": 15.4,
-   "words_right_pct": 45.4,
-   "extra_vowel_pct": 2.7,
-   "missing_vowel_pct": 12.8,
-   "most_common": [
-    "->ə 184",
-    "->t 129",
-    "->d 110",
-    "->ᵊ 89"
-   ]
-  }
- },
  "nb": {
   "list": "nob_latn_broad",
   "compatible": {
@@ -489,6 +460,35 @@
     "ɚ>ə 60",
     "ɪ>ə 58",
     "->a 39"
+   ]
+  }
+ },
+ "pa": {
+  "list": "pan_guru_broad",
+  "compatible": {
+   "words": 1307,
+   "sound_errors_pct": 17.4,
+   "words_right_pct": 37.6,
+   "extra_vowel_pct": 20.4,
+   "missing_vowel_pct": 9.2,
+   "most_common": [
+    "ə>- 218",
+    "->ə 131",
+    "->t 123",
+    "->d 102"
+   ]
+  },
+  "improved": {
+   "words": 1307,
+   "sound_errors_pct": 13.0,
+   "words_right_pct": 52.0,
+   "extra_vowel_pct": 1.6,
+   "missing_vowel_pct": 13.3,
+   "most_common": [
+    "->ə 176",
+    "->t 120",
+    "->d 91",
+    "->ᵊ 83"
    ]
   }
  },
@@ -811,35 +811,6 @@
    ]
   }
  },
- "mr": {
-  "list": "mar_deva_broad",
-  "compatible": {
-   "words": 1500,
-   "sound_errors_pct": 9.2,
-   "words_right_pct": 62.1,
-   "extra_vowel_pct": 4.8,
-   "missing_vowel_pct": 10.5,
-   "most_common": [
-    "->ə 152",
-    "->d 148",
-    "->t 109",
-    "ə>- 61"
-   ]
-  },
-  "improved": {
-   "words": 1500,
-   "sound_errors_pct": 8.7,
-   "words_right_pct": 64.1,
-   "extra_vowel_pct": 1.0,
-   "missing_vowel_pct": 11.0,
-   "most_common": [
-    "->d 160",
-    "->ə 156",
-    "->t 110",
-    "a>ə 48"
-   ]
-  }
- },
  "lv": {
   "list": "lav_latn_narrow",
   "compatible": {
@@ -895,35 +866,6 @@
     "a>ɑ 210",
     "ɫ>l 102",
     "ɔ>ɔ 40"
-   ]
-  }
- },
- "gu": {
-  "list": "guj_gujr_broad",
-  "compatible": {
-   "words": 1500,
-   "sound_errors_pct": 10.0,
-   "words_right_pct": 57.2,
-   "extra_vowel_pct": 16.3,
-   "missing_vowel_pct": 1.5,
-   "most_common": [
-    "ʌ>- 186",
-    "->d 149",
-    "->t 112",
-    "ʌ>ɑ 58"
-   ]
-  },
-  "improved": {
-   "words": 1500,
-   "sound_errors_pct": 7.9,
-   "words_right_pct": 65.4,
-   "extra_vowel_pct": 0.9,
-   "missing_vowel_pct": 3.5,
-   "most_common": [
-    "->d 154",
-    "->t 114",
-    "ʌ>ɑ 57",
-    "->ə 54"
    ]
   }
  },
@@ -1043,6 +985,35 @@
    ]
   }
  },
+ "gu": {
+  "list": "guj_gujr_broad",
+  "compatible": {
+   "words": 1500,
+   "sound_errors_pct": 10.0,
+   "words_right_pct": 57.2,
+   "extra_vowel_pct": 16.3,
+   "missing_vowel_pct": 1.5,
+   "most_common": [
+    "ʌ>- 186",
+    "->d 149",
+    "->t 112",
+    "ʌ>ɑ 58"
+   ]
+  },
+  "improved": {
+   "words": 1500,
+   "sound_errors_pct": 6.7,
+   "words_right_pct": 68.9,
+   "extra_vowel_pct": 1.6,
+   "missing_vowel_pct": 3.0,
+   "most_common": [
+    "->d 153",
+    "->t 111",
+    "->ə 45",
+    "ɽ>ɽ 38"
+   ]
+  }
+ },
  "sl": {
   "list": "slv_latn_broad",
   "compatible": {
@@ -1127,6 +1098,35 @@
     "->d 146",
     "->ə 32",
     "->ŋ 30"
+   ]
+  }
+ },
+ "mr": {
+  "list": "mar_deva_broad",
+  "compatible": {
+   "words": 1500,
+   "sound_errors_pct": 9.2,
+   "words_right_pct": 62.1,
+   "extra_vowel_pct": 4.8,
+   "missing_vowel_pct": 10.5,
+   "most_common": [
+    "->ə 152",
+    "->d 148",
+    "->t 109",
+    "ə>- 61"
+   ]
+  },
+  "improved": {
+   "words": 1500,
+   "sound_errors_pct": 6.1,
+   "words_right_pct": 74.3,
+   "extra_vowel_pct": 1.3,
+   "missing_vowel_pct": 4.4,
+   "most_common": [
+    "->d 160",
+    "->t 111",
+    "->ə 57",
+    "z>ʑ 52"
    ]
   }
  },

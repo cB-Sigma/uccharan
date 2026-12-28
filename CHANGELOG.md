@@ -28,9 +28,12 @@ All notable changes are listed here. The format follows
     words right, up from 41.2 %.
   - **Norwegian Bokmål** is read from the National Library of Norway's lexicon: *ikke* ends in ə, not
     *a*, and *kj* is ç.
-  - **Assamese** has its own s and x where it had Bengali's sounds: 77.4 % of unseen words right, up
-    from 18.8 %.
-  - **Gujarati, Punjabi and Marathi** drop the silent vowels inside words.
+  - **Assamese** has its own s and x where it had Bengali's sounds: 84.1 % of unseen words right, up
+    from 29.7 %.
+  - **Marathi** (72.8 to 88.8 % of unseen words right), **Gujarati** (69.5 to 86.6 %) and **Punjabi**
+    (52.2 to 80.0 %) drop the silent vowels inside words and get nasals right before stops. Punjabi has
+    its tones inside words too, Gujarati its ળ and flapped ડ, Marathi its final vowel after two
+    consonants.
   - **Danish** loses the stray glottal stops that espeak-ng prints before vowels.
   Bengali and Nepali are built in (122 KB); Norwegian's pack grows from 97 to 358 KB.
 

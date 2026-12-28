@@ -367,11 +367,11 @@ where speakers drop it:
 | --- | ---: | ---: |
 | Nepali | 22.7 % | 2.6 % |
 | Assamese | 21.7 % | 3.9 % |
-| Punjabi | 20.4 % | 2.7 % |
-| Gujarati | 16.3 % | 0.9 % |
+| Punjabi | 20.4 % | 1.6 % |
+| Gujarati | 16.3 % | 1.6 % |
 | Bengali | 13.3 % | 2.1 % |
 | Hindi | 8.4 % | 2.7 % |
-| Marathi | 4.8 % | 1.0 % |
+| Marathi | 4.8 % | 1.3 % |
 
 Compatible mode keeps the mistake on purpose, because existing voices were trained with it.
 
