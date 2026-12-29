@@ -195,6 +195,40 @@ pub fn mark_name(
     fallback(kind, &w, n, list)
 }
 
+/// `word`, whose writer marked the stress (`коне́чно`), with the spelling the
+/// list gives it by sound (`коне́шно`) where the list agrees about the vowels and
+/// the stress; otherwise as it is. In compatible mode only что and чтобы, the
+/// ones the reference voice still knows when they are marked.
+pub fn respell_marked(kind: Kind, word: &str, list: &StressList, compat: bool) -> String {
+    let strip = |w: &str| w.replace(ACUTE, "");
+    let vowels = |w: &str| w.chars().filter(|&c| kind.is_vowel(c)).collect::<String>();
+    // The vowel that is marked, counted from 1.
+    let stress = |w: &str| {
+        w.find(ACUTE)
+            .map(|i| w[..i].chars().filter(|&c| kind.is_vowel(c)).count())
+    };
+    word.split('-')
+        .map(|part| {
+            let plain = strip(part);
+            if compat && !matches!(plain.as_str(), "что" | "чтобы") {
+                return part.to_string();
+            }
+            let Some(said) = list.words.get(&plain) else {
+                return part.to_string();
+            };
+            if vowels(&strip(said)) != vowels(&plain) {
+                return part.to_string();
+            }
+            match stress(part) {
+                None => strip(said),
+                s if s == stress(said) => said.clone(),
+                _ => part.to_string(),
+            }
+        })
+        .collect::<Vec<_>>()
+        .join("-")
+}
+
 /// `w` with its second vowel from the end marked (the first of a word of
 /// two), as the reference's Ukrainian voice stresses the words it does not
 /// list (`compat-stress = penult`).
@@ -1424,6 +1458,33 @@ mod tests {
     }
     fn uk(w: &str) -> String {
         read(Kind::Uk, w, Style::Improved)
+    }
+
+    #[test]
+    fn marked_words_keep_their_special_spelling() {
+        let list = StressList::parse(
+            &["что=што́ чтобы=што́бы конечно=коне́шно ничто=ништо́ все=всё за́мок".into()],
+            &[],
+            &[],
+        );
+        let r = |w: &str, compat| respell_marked(Kind::Ru, w, &list, compat);
+        for (w, want) in [
+            ("что́", "што́"),
+            ("что́бы", "што́бы"),
+            ("коне́чно", "коне́шно"),
+            ("кое-что́", "кое-што́"),
+            ("что-либо́", "што-либо́"),
+            // Another vowel or another stress than the list's: as written.
+            ("все́", "все́"),
+            ("замо́к", "замо́к"),
+            ("за́мок", "за́мок"),
+            ("молоко́", "молоко́"),
+        ] {
+            assert_eq!(r(w, false), want, "{w}");
+        }
+        // The reference voice knows only что and чтобы when they are marked.
+        assert_eq!(r("что́", true), "што́");
+        assert_eq!(r("коне́чно", true), "коне́чно");
     }
 
     #[test]

@@ -947,7 +947,7 @@ the reference 17 of 30). Normalise-only mode: 15 of 15 held-out rows of `tools/e
 reader of its own (`crates/uccharan/src/cyr.rs`, option `reader = ru`), because the stress is not
 written and decides the vowels. The stress comes, in order, from a stress mark in the text
 (`моло́ко`) or a ё, the language file's list of 1.4 k frequent words (`[stress]`, which writes out the 0.7 k the later steps would stress otherwise; written for this
-project, with respellings such as что = што, конечно = конешно, and names written with a capital:
+project, with respellings such as что = што, конечно = конешно, used also when the word has its stress marked, and names written with a capital:
 `Тому` the dative of Tom, against `тому` in `тому назад`), the optional stress pack, endings that
 fix the stress (`-ация`, `-ение`, `-ировать`; inflectional endings leave it on the stem), and a
 default. The pack (`uccharan.load_pack("stress-ru")`, `loadStress("ru")` in JavaScript, `--pack

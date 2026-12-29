@@ -389,3 +389,13 @@ def test_misaki_drop_in_keeps_numbers_whole():
     g2p = UccharanG2P(language="it")
     assert g2p("9.000 persone")[0] == uccharan.phonemize("9.000 persone", "it", profile="kokoro")
     assert g2p("uno, due. 3, 4")[0].count(",") == 2
+
+
+def test_russian_words_with_marked_stress():
+    def say(w, improved):
+        return uccharan.phonemize(w, "ru", improved=improved)
+
+    for plain, marked in [("конечно", "коне́чно"), ("скучно", "ску́чно"), ("чтобы", "что́бы")]:
+        assert say(marked, True) == say(plain, True)
+    assert say("что́", False) == "ʃtˈo"
+    assert say("за́мок", True) != say("замо́к", True)
