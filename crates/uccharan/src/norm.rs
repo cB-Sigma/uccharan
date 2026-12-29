@@ -614,6 +614,16 @@ pub fn join_currency(chunks: &[Chunk]) -> Vec<Chunk> {
                 prev.text.push_str(&c.text);
                 continue;
             }
+            // "US$ 50": the letters and sign, then the amount.
+            if dollar_letters(&prev.text).is_some_and(|x| x.1.len() == 1)
+                && !prev.dot
+                && c.text.starts_with(|x: char| x.is_ascii_digit())
+                && split_number(&c.text).is_some()
+            {
+                prev.text.push_str(&c.text);
+                prev.dot = c.dot;
+                continue;
+            }
         }
         out.push(c.clone());
     }
@@ -1201,8 +1211,63 @@ fn unit(cx: &mut Ctx, sym: &str, plural: bool) -> bool {
     true
 }
 
+/// Dollars (and the real) written with letters before the sign: the letters,
+/// what English and Hindi say before the word for dollar.
+const DOLLARS: &[(&str, &str, &str)] = &[
+    ("US$", "US", "अमेरिकी"),
+    ("AU$", "Australian", "ऑस्ट्रेलियाई"),
+    ("A$", "Australian", "ऑस्ट्रेलियाई"),
+    ("CA$", "Canadian", "कनाडाई"),
+    ("C$", "Canadian", "कनाडाई"),
+    ("NZ$", "New Zealand", "न्यूज़ीलैंड"),
+    ("HK$", "Hong Kong", "हॉन्गकॉन्ग"),
+    ("S$", "Singapore", "सिंगापुर"),
+    ("R$", "Brazilian", "ब्राज़ीलियाई"),
+];
+
+/// `text` split at the letters of a dollar sign ("US$50": their place in
+/// [`DOLLARS`] and "$50"), when an amount follows or nothing.
+pub(crate) fn dollar_letters(text: &str) -> Option<(usize, &str)> {
+    let k = DOLLARS.iter().position(|d| text.starts_with(d.0))?;
+    let rest = &text[DOLLARS[k].0.len() - 1..];
+    (rest.len() == 1 || rest[1..].starts_with(|c: char| c.is_numeric())).then_some((k, rest))
+}
+
+/// The words for the letters of the dollar sign number `k`, put before the
+/// first word for dollar in `items`; the real has its own word.
+fn name_dollars(items: &mut Vec<Item>, k: usize, hindi: bool) {
+    let dollar = |i: &Item| matches!(i.text.as_str(), "dollar" | "dollars" | "डॉलर");
+    let Some(at) = items.iter().position(dollar) else {
+        return;
+    };
+    let (sign, english, hi) = DOLLARS[k];
+    if sign == "R$" {
+        let word = match items[at].text.as_str() {
+            "dollar" => "real",
+            "dollars" => "reais",
+            _ => "रियाल",
+        };
+        items[at] = Item::word(word);
+    }
+    let words = if hindi { hi } else { english };
+    for w in words.split(' ').rev() {
+        items.insert(at, Item::word(w));
+    }
+}
+
 /// Natural readings of whole-chunk patterns. Returns false when none applies.
 fn special(cx: &mut Ctx, s: &str, lower: &str) -> bool {
+    // "US$50": as "$50", with the country before the word for dollar.
+    if let Some((k, rest)) = dollar_letters(s).filter(|x| x.1.len() > 1) {
+        let from = cx.out.len();
+        if !special(cx, rest, &rest.to_lowercase()) {
+            return false;
+        }
+        let mut said = cx.out.split_off(from);
+        name_dollars(&mut said, k, cx.hi());
+        cx.out.append(&mut said);
+        return true;
+    }
     let b = s.as_bytes();
     let first = s.chars().next().unwrap_or(' ');
     // An amount with its sign after it ("25€", "25 €" joined): read as

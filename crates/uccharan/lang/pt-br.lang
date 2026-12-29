@@ -570,6 +570,9 @@ currency ¢ ¤centavos#
 # the amount (`currency-plural`, `currency-singular`, `currency-many` by
 # the `plural` rule); `currency-count` gives the words for an amount
 # before a currency word ("1 €", `*`: every currency).
+# The Brazilian real, written R$ ("R$ 1.250,00": mil duzentos e cinquenta reais).
+currency-code R$ real
+currency-plural R$ reais
 currency-plural € euros
 currency-plural $ dólares
 currency-plural £ libras
