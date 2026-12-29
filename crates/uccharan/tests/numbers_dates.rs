@@ -960,3 +960,47 @@ fn kokoro_reads_a_number_as_one() {
     assert_eq!(en("₹5 crore."), en("5 crore rupees."));
     assert_eq!(en("US$50"), en("50 U.S. dollars"));
 }
+
+/// The currency and percent words that the reference voices leave out.
+#[test]
+fn signs_are_said_in_improved_mode() {
+    let n = |lang: Lang, text: &str| {
+        let o = NormOptions {
+            mode: Mode::Improved,
+            ..NormOptions::default()
+        };
+        normalize(p(), text, lang, &o).text
+    };
+    for (lang, text, want) in [
+        (Lang::Ta, "$5", "ஐந்து டாலர்"),
+        (Lang::Ta, "5 €", "ஐந்து யூரோ"),
+        (Lang::Ta, "$5 மில்லியன்", "ஐந்து மில்லியன் டாலர்"),
+        (Lang::Bn, "£5", "পাঁচ পাউন্ড"),
+        (Lang::Mr, "5€", "पाच युरो"),
+        (Lang::Gu, "5%", "પાંચ ટકા"),
+        (Lang::Ur, "$5", "پانچ ڈالر"),
+        (Lang::Pl, "5 €", "pięć euro"),
+        (Lang::Nb, "£5 og 20€", "fem pund og tjue euro"),
+        (Lang::Tl, "5 €", "limang euro"),
+        (Lang::Th, "5 €", "ห้ายูโร"),
+        (Lang::EnUs, "¥500", "five hundred yen"),
+        (Lang::Hi, "¥500", "पांच सौ येन"),
+    ] {
+        assert_eq!(n(lang, text), want, "{lang:?} {text}");
+    }
+    // Every language says dollars, euros and per cent, before the amount and
+    // after it (Manipuri has no plain word for the first two).
+    for lang in Lang::ALL {
+        let said = |t: &str| ipa(lang, Mode::Improved, t);
+        let five = said("5");
+        for text in ["$5", "5 $", "5$", "€5", "5 €", "5€", "5%", "5 %"] {
+            if lang == Lang::Mni && !text.contains('%') {
+                continue;
+            }
+            assert_ne!(said(text), five, "{lang:?} {text}");
+        }
+    }
+    // Compatible mode leaves them out where the reference voice does.
+    let c = |t: &str| ipa(Lang::Ta, Mode::Compatible, t);
+    assert_eq!(c("$5"), c("5"));
+}

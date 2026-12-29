@@ -597,7 +597,7 @@ impl Ctx {
 
 /// True when `t` is a currency sign the English reader knows.
 pub fn is_en_currency_sign(t: &str) -> bool {
-    matches!(t, "$" | "£" | "€" | "₹" | "¢")
+    matches!(t, "$" | "£" | "€" | "₹" | "¢" | "¥")
 }
 
 /// English chunks of an amount followed by its currency sign ("25 €")
@@ -639,7 +639,10 @@ pub fn signs_after_amount(lang: Lang, own_numbers: bool) -> &'static [&'static s
     match lang {
         Lang::Fa => &["﷼", "$", "€"],
         Lang::Ko => &["₩", "$", "€", "£", "¥"],
-        l if l.hindi_like() || (l.hindi_voice() && !own_numbers) => &["$", "£", "€", "₹"],
+        l if l.hindi_like() || (l.hindi_voice() && !own_numbers) => &["$", "£", "€", "₹", "¥"],
+        l if own_numbers && crate::normalize_api::money_word(l, '$').is_some() => {
+            &["₹", "$", "€", "£", "¥"]
+        }
         _ => &[],
     }
 }
@@ -1275,7 +1278,7 @@ fn special(cx: &mut Ctx, s: &str, lower: &str) -> bool {
     if let Some(sign) = s
         .chars()
         .last()
-        .filter(|c| matches!(c, '$' | '£' | '€' | '₹' | '¢'))
+        .filter(|c| matches!(c, '$' | '£' | '€' | '₹' | '¢' | '¥'))
     {
         let num = &s[..s.len() - sign.len_utf8()];
         if first.is_ascii_digit() && sign == '¢' && !cx.hi() {
@@ -1291,7 +1294,7 @@ fn special(cx: &mut Ctx, s: &str, lower: &str) -> bool {
         }
     }
     // Currency: $5, $5.50, ₹1,00,000, £3.2m
-    if matches!(first, '$' | '£' | '€' | '₹') {
+    if matches!(first, '$' | '£' | '€' | '₹' | '¥') {
         let rest = &s[first.len_utf8()..];
         let (num, mult) = match rest.to_lowercase().as_str() {
             r if r.ends_with("bn") => (&rest[..rest.len() - 2], "billion"),
@@ -1305,6 +1308,7 @@ fn special(cx: &mut Ctx, s: &str, lower: &str) -> bool {
                 '$' => ("dollar", "dollars", "cent", "cents", "डॉलर", "सेंट"),
                 '£' => ("pound", "pounds", "penny", "pence", "पाउंड", "पेंस"),
                 '€' => ("euro", "euros", "cent", "cents", "यूरो", "सेंट"),
+                '¥' => ("yen", "yen", "sen", "sen", "येन", "सेन"),
                 _ => ("rupee", "rupees", "paisa", "paise", "रुपये", "पैसे"),
             };
             let whole: u64 = int.replace(',', "").parse().unwrap_or(0);

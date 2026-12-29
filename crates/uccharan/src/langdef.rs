@@ -1063,6 +1063,18 @@ impl Numbers {
         })
     }
 
+    /// An amount with a sign that is a `currency-code` written right after it
+    /// ("5€"), with the code's private-use sign.
+    pub fn amount_code(&self, text: &str) -> Option<String> {
+        self.codes.iter().find_map(|(code, c)| {
+            let amount = text.strip_suffix(code.as_str())?;
+            (!code.contains(char::is_alphanumeric)
+                && amount.starts_with(|x: char| x.is_ascii_digit())
+                && amount.ends_with(|x: char| x.is_ascii_digit()))
+            .then(|| format!("{amount}{c}"))
+        })
+    }
+
     /// True when the number `text` (with `dot`, a full stop after it) and
     /// the abbreviation `unit` after it are said unit first (`unit-first`).
     pub fn unit_before(&self, text: &str, dot: bool, unit: &str) -> bool {

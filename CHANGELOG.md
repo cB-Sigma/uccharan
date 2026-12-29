@@ -21,6 +21,10 @@ All notable changes are listed here. The format follows
   reads it as espeak-ng does, improved mode as a list.
 - **Digits are never left out.** "1.234,56" was read as nothing in languages with a decimal point (all of
   South Asia's), and "1.2.3" or "10.0.0.1" in Korean.
+- **Currency and percent words that were left out** in improved mode: "$5" was just "five" in 20 South
+  Asian languages (now ஐந்து டாலர், পাঁচ ডলার), "%" silent in Gujarati, Punjabi, Odia, Urdu and
+  Sanskrit, "5 €" in Polish, Norwegian, Tagalog, Thai and Japanese, ¥ in English and Hindi. The names are
+  from Unicode CLDR.
 - **R$, US$, A$, CA$, HK$, NZ$ and S$**: R$ 1.250,00 is "mil duzentos e cinquenta reais" in improved mode
   and `normalize()` (compatible mode keeps espeak-ng's letters); US$50 is "fifty U S dollars". The other
   dollars are named in English and Hindi only.

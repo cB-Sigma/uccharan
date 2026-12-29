@@ -1113,11 +1113,8 @@ impl Cx<'_> {
         // "25 €" in Persian, Korean and the languages read with Hindi
         // numbers: the amount and its sign, read as "25€".
         if let Some(sign) = next {
-            let improved = self.opt.mode == Mode::Improved;
-            if is_number(t)
-                && !ch.dot
-                && crate::norm::signs_after_amount(dl, improved).contains(&sign)
-            {
+            let own = self.opt.mode == Mode::Improved || !dl.hindi_voice();
+            if is_number(t) && !ch.dot && crate::norm::signs_after_amount(dl, own).contains(&sign) {
                 let c = Chunk {
                     text: format!("{t}{sign}"),
                     dot: false,
@@ -1322,7 +1319,7 @@ impl Cx<'_> {
                 _ => "rupees",
             }
         } else {
-            rupee_word(l).unwrap_or("")
+            money_word(l, '₹').unwrap_or("")
         };
         if !name.is_empty() {
             words.push(' ');
@@ -1454,10 +1451,8 @@ impl Cx<'_> {
             }
         }
         // Currency signs the generic reader leaves out.
-        if c.text.starts_with('₹') {
-            if let Some(w) = rupee_word(l) {
-                items.push(Item::word(w));
-            }
+        if let Some(w) = sign_word(l, &c.text, nums).filter(|_| !items.is_empty()) {
+            items.push(Item::word(w));
         }
         items
     }
@@ -1878,24 +1873,71 @@ fn indian_grouping(a: &str) -> bool {
         && groups[1..groups.len() - 1].iter().all(|g| g.len() == 2)
 }
 
-pub(crate) fn rupee_word(l: Lang) -> Option<&'static str> {
-    Some(match l {
-        Lang::Mr | Lang::Kok => "रुपये",
-        Lang::Ne => "रुपैयाँ",
-        Lang::Bn => "টাকা",
-        Lang::As => "টকা",
-        Lang::Gu => "રૂપિયા",
-        Lang::Pa => "ਰੁਪਏ",
-        Lang::Or => "ଟଙ୍କା",
-        Lang::Te => "రూపాయలు",
-        Lang::Kn => "ರೂಪಾಯಿ",
-        Lang::Ta => "ரூபாய்",
-        Lang::Ml => "രൂപ",
-        Lang::Si => "රුපියල්",
-        Lang::Ur => "روپے",
-        Lang::Sd => "رپيا",
+/// The word for a currency sign after an amount, in the languages whose
+/// number reader leaves the sign out: ₹ $ € £ ¥. The names are those of Unicode
+/// CLDR (`common/main/*.xml`) without the country ("அமெரிக்க டாலர்": டாலர்),
+/// but for the rupee as each language says it on its own.
+pub(crate) fn money_word(l: Lang, sign: char) -> Option<&'static str> {
+    let words: [&str; 5] = match l {
+        Lang::Mr => ["रुपये", "डॉलर", "युरो", "पाऊंड", "येन"],
+        Lang::Kok => ["रुपये", "डॉलर", "युरो", "पावंड", "येन"],
+        Lang::Ne => ["रुपैयाँ", "डलर", "युरो", "पाउण्ड", "येन"],
+        Lang::Bn => ["টাকা", "ডলার", "ইউরো", "পাউন্ড", "ইয়েন"],
+        Lang::As => ["টকা", "ডলাৰ", "ইউৰো", "পাউণ্ড", "য়েন"],
+        Lang::Gu => ["રૂપિયા", "ડૉલર", "યુરો", "પાઉન્ડ", "યેન"],
+        Lang::Pa => ["ਰੁਪਏ", "ਡਾਲਰ", "ਯੂਰੋ", "ਪੌਂਡ", "ਯੇਨ"],
+        Lang::Or => ["ଟଙ୍କା", "ଡଲାର୍", "ୟୁରୋ", "ପାଉଣ୍ଡ୍", "ୟେନ୍"],
+        Lang::Te => ["రూపాయలు", "డాలర్లు", "యూరోలు", "పౌండ్లు", "యెన్"],
+        Lang::Kn => ["ರೂಪಾಯಿ", "ಡಾಲರ್", "ಯೂರೊ", "ಪೌಂಡ್", "ಯೆನ್"],
+        Lang::Ta => ["ரூபாய்", "டாலர்", "யூரோ", "பவுண்டு", "யென்"],
+        Lang::Ml => ["രൂപ", "ഡോളർ", "യൂറോ", "പൗണ്ട്", "യെൻ"],
+        Lang::Si => ["රුපියල්", "ඩොලර්", "යුරෝ", "පවුම්", "යෙන්"],
+        Lang::Ur => ["روپے", "ڈالر", "یورو", "پاؤنڈ", "ین"],
+        Lang::Sd => ["رپيا", "ڊالر", "يورو", "پائونڊ", "يين"],
+        Lang::Ks => ["رۄپَے", "ڈالر", "یوٗرو", "پوٗنڈ", "یَن"],
+        // (CLDR has no plain Sanskrit word for the euro and the pound.)
+        Lang::Sa => ["रूप्यकाणि", "डॉलर", "यूरो", "पाउंड", "येन"],
+        Lang::Doi => ["रपेऽ", "डालर", "यूरो", "पाउंड", "येन"],
+        Lang::Brx => ["रुपी", "डलार", "इउर’", "पाउण्ड", "येन"],
+        Lang::Sat => ["ᱴᱟᱠᱟ", "ᱰᱚᱞᱟᱨ", "ᱭᱩᱨᱚ", "ᱯᱟᱣᱩᱸᱰ", "ᱭᱮᱱ"],
         _ => return None,
-    })
+    };
+    Some(words["₹$€£¥".chars().position(|c| c == sign)?])
+}
+
+/// The word for "%" of the written numbers, in the languages whose reference
+/// voice leaves the sign out.
+fn percent_word(l: Lang) -> Option<&'static str> {
+    match l {
+        Lang::Ur => return Some("فیصد"), // (Unicode CLDR)
+        Lang::Sa => return Some("प्रतिशतम्"),
+        _ => {}
+    }
+    let written = l.indic()?.numbers_text.as_ref()?;
+    written.percent.first().map(String::as_str)
+}
+
+/// The word for the sign of `chunk` ("$5", "5€", "5%") that the generic number
+/// reader leaves out; `said`: the signs it does say.
+pub(crate) fn sign_word(
+    l: Lang,
+    chunk: &str,
+    said: &crate::langdef::Numbers,
+) -> Option<&'static str> {
+    let first = chunk.chars().next()?;
+    let last = chunk.chars().next_back()?;
+    let known = |c: char| said.currency.iter().any(|x| x.0 == c);
+    if last == '%' && (first.is_numeric() || chunk == "%") {
+        return percent_word(l)
+            .filter(|_| said.percent.is_empty() && said.percent_before.is_empty());
+    }
+    let before = chunk.chars().nth(1).is_some_and(char::is_numeric);
+    if before && !first.is_numeric() && !known(first) {
+        return money_word(l, first);
+    }
+    (first.is_numeric() && !known(last))
+        .then(|| money_word(l, last))
+        .flatten()
 }
 
 /// "1.5" -> डेढ़, "2.5" -> ढाई, "3.5" -> साढ़े तीन, "4.25" -> सवा चार,
@@ -2025,7 +2067,7 @@ fn classify(t: &str, l: Lang, items: &[Item]) -> SpanKind {
     let a = ascii_digits(t);
     let lower = a.to_lowercase();
     let first = a.chars().next().unwrap_or(' ');
-    if matches!(first, '$' | '£' | '€' | '₹') {
+    if matches!(first, '$' | '£' | '€' | '₹' | '¥') {
         return SpanKind::Money;
     }
     if lower.ends_with('%') {

@@ -1479,26 +1479,15 @@ impl Phonemizer {
                             it.generated = false;
                         }
                     }
-                    // Improved mode says the rupee sign, which the generic
-                    // reader leaves out (as normalize() does).
-                    let rupees = chunk
-                        .text
-                        .strip_prefix('₹')
-                        .is_some_and(|a| a.starts_with(|c: char| c.is_numeric()));
-                    // "100 ₹": the sign written apart after the amount.
-                    let rupees_after = !compat
-                        && natural
-                        && next == Some("₹")
-                        && !chunk.dot
-                        && chunk
-                            .text
-                            .chars()
-                            .all(|c| c.is_numeric() || c == ',' || c == '.');
-                    if rupees_after && items.len() > start {
-                        skip_next = true;
-                    }
-                    if !compat && (rupees || rupees_after) && items.len() > start {
-                        if let Some(w) = Lang::parse(&g.tag).and_then(normalize_api::rupee_word) {
+                    // Improved mode says the currency and percent signs that
+                    // the generic reader leaves out (as normalize() does).
+                    let after_number = chunk.text == "%"
+                        && ci > 0
+                        && chunks[ci - 1].text.ends_with(char::is_numeric);
+                    if !compat && (items.len() > start || after_number) {
+                        if let Some(w) = Lang::parse(&g.tag)
+                            .and_then(|l| normalize_api::sign_word(l, &chunk.text, nums))
+                        {
                             items.push(norm::Item::word(w));
                         }
                     }

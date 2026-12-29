@@ -37,6 +37,8 @@ const SCALES: &[(&str, &[(u64, &str)])] = &[
     (
         "mr",
         &[
+            (1_000_000, "दशलक्ष मिलियन"),
+            (1_000_000_000, "बिलियन"),
             (1_000, "हजार"),
             (100_000, "लाख"),
             (10_000_000, "कोटी"),
@@ -50,6 +52,7 @@ const SCALES: &[(&str, &[(u64, &str)])] = &[
     (
         "ne",
         &[
+            (1_000_000, "मिलियन"),
             (1_000, "हजार"),
             (100_000, "लाख"),
             (10_000_000, "करोड"),
@@ -58,7 +61,13 @@ const SCALES: &[(&str, &[(u64, &str)])] = &[
     ),
     (
         "bn",
-        &[(1_000, "হাজার"), (100_000, "লাখ লক্ষ"), (10_000_000, "কোটি")],
+        &[
+            (1_000_000, "মিলিয়ন"),
+            (1_000_000_000, "বিলিয়ন"),
+            (1_000, "হাজার"),
+            (100_000, "লাখ লক্ষ"),
+            (10_000_000, "কোটি"),
+        ],
     ),
     (
         "as",
@@ -67,6 +76,8 @@ const SCALES: &[(&str, &[(u64, &str)])] = &[
     (
         "gu",
         &[
+            (1_000_000, "મિલિયન"),
+            (1_000_000_000, "બિલિયન"),
             (1_000, "હજાર"),
             (100_000, "લાખ"),
             (10_000_000, "કરોડ"),
@@ -76,6 +87,7 @@ const SCALES: &[(&str, &[(u64, &str)])] = &[
     (
         "pa",
         &[
+            (1_000_000, "ਮਿਲੀਅਨ"),
             (1_000, "ਹਜਾਰ"),
             (100_000, "ਲੱਖ"),
             (10_000_000, "ਕਰੋੜ"),
@@ -89,6 +101,8 @@ const SCALES: &[(&str, &[(u64, &str)])] = &[
     (
         "te",
         &[
+            (1_000_000, "మిలియన్"),
+            (1_000_000_000, "బిలియన్"),
             (1_000, "వేలు వేల"),
             (100_000, "లక్ష లక్షలు లక్షల"),
             (10_000_000, "కోటి కోట్లు కోట్ల"),
@@ -96,11 +110,19 @@ const SCALES: &[(&str, &[(u64, &str)])] = &[
     ),
     (
         "kn",
-        &[(1_000, "ಸಾವಿರ"), (100_000, "ಲಕ್ಷ"), (10_000_000, "ಕೋಟಿ")],
+        &[
+            (1_000_000, "ಮಿಲಿಯನ್"),
+            (1_000_000_000, "ಬಿಲಿಯನ್"),
+            (1_000, "ಸಾವಿರ"),
+            (100_000, "ಲಕ್ಷ"),
+            (10_000_000, "ಕೋಟಿ"),
+        ],
     ),
     (
         "ta",
         &[
+            (1_000_000, "மில்லியன்"),
+            (1_000_000_000, "பில்லியன்"),
             (1_000, "ஆயிரம்"),
             (100_000, "லட்சம் இலட்சம்"),
             (10_000_000, "கோடி"),
@@ -108,11 +130,19 @@ const SCALES: &[(&str, &[(u64, &str)])] = &[
     ),
     (
         "ml",
-        &[(1_000, "ആയിരം"), (100_000, "ലക്ഷം"), (10_000_000, "കോടി")],
+        &[
+            (1_000_000, "ദശലക്ഷം മില്യൺ"),
+            (1_000_000_000, "ബില്യൺ"),
+            (1_000, "ആയിരം"),
+            (100_000, "ലക്ഷം"),
+            (10_000_000, "കോടി"),
+        ],
     ),
     (
         "ur",
         &[
+            (1_000_000, "ملین"),
+            (1_000_000_000, "بلین"),
             (1_000, "ہزار"),
             (100_000, "لاکھ"),
             (10_000_000, "کروڑ"),
@@ -342,7 +372,7 @@ fn sign_of<'a>(t: &'a str, lang: Lang, nums: Option<&Numbers>) -> Option<(Sign, 
     let c = t.chars().next()?;
     let known = match nums {
         Some(n) => n.currency.iter().any(|x| x.0 == c),
-        None => matches!(c, '$' | '£' | '€' | '₹'),
+        None => matches!(c, '$' | '£' | '€' | '₹' | '¥'),
     };
     if known {
         return Some((Sign::Plain(c), &t[c.len_utf8()..]));
@@ -381,9 +411,9 @@ pub(crate) fn money(
     numbers: Option<&Numbers>,
     read: &dyn Fn(&str) -> Vec<Item>,
 ) -> Option<(usize, Vec<Item>)> {
-    let rupees = crate::normalize_api::rupee_word(lang);
+    let own = |c: char| crate::normalize_api::money_word(lang, c);
     let indian = numbers.is_none() && !lang.is_english() && !lang.hindi_like();
-    if (indian && rupees.is_none()) || numbers.is_some_and(|n| n.currency_before) {
+    if (indian && own('₹').is_none()) || numbers.is_some_and(|n| n.currency_before) {
         return None;
     }
     let first = texts.first()?;
@@ -453,10 +483,8 @@ pub(crate) fn money(
         return Some((used, out));
     }
     if indian {
-        if !matches!(sign, Sign::Plain('₹')) {
-            return None;
-        }
-        out.push(word(rupees?));
+        let Sign::Plain(c) = sign else { return None };
+        out.push(word(own(c)?));
         return Some((used, out));
     }
     let hindi = lang.hindi_like();
@@ -464,10 +492,12 @@ pub(crate) fn money(
         ('£', false) => "pounds",
         ('€', false) => "euros",
         ('₹', false) => "rupees",
+        ('¥', false) => "yen",
         (_, false) => "dollars",
         ('£', true) => "पाउंड",
         ('€', true) => "यूरो",
         ('₹', true) => "रुपये",
+        ('¥', true) => "येन",
         (_, true) => "डॉलर",
     };
     match sign {
@@ -487,7 +517,7 @@ pub(crate) fn money(
 /// "two dollars million", "rupee five hundred" and "U S dollar fifty". Plain
 /// amounts in $, £ and € are left to it.
 pub(crate) fn english_amounts(text: &str) -> std::borrow::Cow<'_, str> {
-    if !text.contains(['$', '£', '€', '₹']) {
+    if !text.contains(['$', '£', '€', '₹', '¥']) {
         return text.into();
     }
     let mut out = String::with_capacity(text.len() + 16);
@@ -558,6 +588,7 @@ fn english_amount(s: &str) -> Option<(String, usize)> {
             (format!("{country} "), unit.to_string(), "cents")
         }
         Sign::Plain('₹') => (String::new(), "rupees".into(), "paise"),
+        Sign::Plain('¥') => (String::new(), "yen".into(), "sen"),
         // Read by misaki, but for a scale word.
         Sign::Plain(_) if scale.is_none() => return None,
         Sign::Plain('£') => (String::new(), "pounds".into(), ""),

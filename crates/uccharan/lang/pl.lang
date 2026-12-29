@@ -453,6 +453,9 @@ currency $ ¤dolar#
 currency £ ¤funt#
 currency ¥ ¤jen#
 currency ¢ ¤cent#
+# The reference voice has no word for this sign (a `currency-code` is read in
+# improved and normalise-only mode alone).
+currency-code € euro
 # Improved mode and normalise-only mode: the currency word agrees with
 # the amount (`currency-plural`, `currency-singular`, `currency-many` by
 # the `plural` rule); `currency-count` gives the words for an amount

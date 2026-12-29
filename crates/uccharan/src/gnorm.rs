@@ -817,6 +817,14 @@ pub fn expand(
             };
             return expand(&c, nums, ascii_english, compat, natural, prev);
         }
+        // "5€" where the sign is a `currency-code`: read as "5" and its sign.
+        if let Some(text) = nums.amount_code(&chunk.text) {
+            let c = Chunk {
+                text,
+                ..chunk.clone()
+            };
+            return expand(&c, nums, ascii_english, compat, natural, prev);
+        }
         // "ke-3": an ordinal written with a prefix (Indonesian ketiga).
         if let Some(items) = prefix_ordinal(&chunk.text, nums) {
             return items;

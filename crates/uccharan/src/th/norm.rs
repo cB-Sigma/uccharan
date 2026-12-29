@@ -333,10 +333,32 @@ fn number_run(run: &str, before: &str, after: &str) -> Option<(String, usize)> {
     Some((decimal(w, d), 0))
 }
 
+fn is_sign(s: &str) -> bool {
+    matches!(s, "฿" | "$" | "€" | "£" | "¥" | "₹")
+}
+
+fn is_plain_amount(s: &str) -> bool {
+    s.starts_with(|c: char| c.is_ascii_digit())
+        && s.ends_with(|c: char| c.is_ascii_digit())
+        && s.chars()
+            .all(|c| c.is_ascii_digit() || matches!(c, ',' | '.'))
+}
+
 /// The text of chunk `texts[i]` with its numbers, money, dates, times and
 /// abbreviations in words, and how many chunks that used.
 pub fn read(texts: &[&str], i: usize) -> (String, usize) {
     let raw = ascii(texts[i]);
+    // "5 €": the sign after its amount, read as "€5".
+    if let Some(sign) = texts.get(i + 1).filter(|s| is_sign(s)) {
+        if is_plain_amount(&raw) {
+            return (read(&[&format!("{sign}{raw}")], 0).0, 2);
+        }
+    }
+    if let Some((k, _)) = raw.char_indices().next_back() {
+        if is_sign(&raw[k..]) && is_plain_amount(&raw[..k]) {
+            return (read(&[&format!("{}{}", &raw[k..], &raw[..k])], 0).0, 1);
+        }
+    }
     let prev = i
         .checked_sub(1)
         .map_or(String::new(), |k| texts[k].to_string());

@@ -390,14 +390,26 @@ fn reading(used: usize, words: String, kind: SpanKind, value: &str) -> Option<Re
     })
 }
 
+/// The word for the sign of a foreign currency (Unicode CLDR `fil.xml`).
+fn foreign(sign: &str) -> Option<&'static str> {
+    Some(match sign {
+        "$" | "US$" => "dolyar",
+        "€" => "euro",
+        "£" => "pound",
+        "¥" => "yen",
+        "₹" => "rupee",
+        _ => return None,
+    })
+}
+
 /// Money: ₱, P and PHP before the amount; Spanish-derived words below a
 /// thousand pesos, Tagalog from a thousand on; centavos in Spanish.
-fn money(amount: &str, dollars: bool) -> Option<String> {
+fn money(amount: &str, unit: Option<&str>) -> Option<String> {
     let (w, d) = number(amount)?;
-    if dollars {
+    if let Some(unit) = unit {
         return Some(match d {
-            Some(_) => format!("{} dolyar", decimal(w, d)),
-            None => format!("{} dolyar", link(&cardinal(w))),
+            Some(_) => format!("{} {unit}", decimal(w, d)),
+            None => format!("{} {unit}", link(&cardinal(w))),
         });
     }
     let cents = match d {
@@ -539,12 +551,12 @@ pub fn read(texts: &[&str], i: usize) -> Option<Reading> {
             if cur == "P" && !amount.starts_with(|c: char| c.is_ascii_digit()) {
                 return None;
             }
-            let w = money(amount, false)?;
+            let w = money(amount, None)?;
             return reading(2, w, SpanKind::Money, amount);
         }
-        if raw == "$" || raw == "US$" {
+        if let Some(unit) = foreign(raw) {
             let amount = texts.get(i + 1)?;
-            let w = money(amount, true)?;
+            let w = money(amount, Some(unit))?;
             return reading(2, w, SpanKind::Money, amount);
         }
         return None;
@@ -552,21 +564,36 @@ pub fn read(texts: &[&str], i: usize) -> Option<Reading> {
     let next = texts.get(i + 1).copied();
     let prev = i.checked_sub(1).map(|k| texts[k]);
     // Money.
-    for (sign, dollars) in [
-        ("₱", false),
-        ("PHP", false),
-        ("Php", false),
-        ("P", false),
-        ("US$", true),
-        ("$", true),
+    for (sign, unit) in [
+        ("₱", None),
+        ("PHP", None),
+        ("Php", None),
+        ("P", None),
+        ("US$", Some("dolyar")),
+        ("$", Some("dolyar")),
+        ("€", Some("euro")),
+        ("£", Some("pound")),
+        ("¥", Some("yen")),
+        ("₹", Some("rupee")),
     ] {
         if let Some(amount) = raw.strip_prefix(sign) {
             let amount = amount.trim_end_matches(".00").trim_end_matches(".-");
             if amount.starts_with(|c: char| c.is_ascii_digit()) {
-                if let Some(w) = money(amount, dollars) {
+                if let Some(w) = money(amount, unit) {
                     return reading(1, w, SpanKind::Money, amount);
                 }
             }
+        }
+    }
+    // "5 €", "5€": the sign after the amount.
+    if let Some(unit) = next.and_then(foreign) {
+        if let Some(w) = money(raw, Some(unit)) {
+            return reading(2, w, SpanKind::Money, raw);
+        }
+    }
+    if let Some((k, _)) = raw.char_indices().next_back() {
+        if let Some(w) = foreign(&raw[k..]).and_then(|u| money(&raw[..k], Some(u))) {
+            return reading(1, w, SpanKind::Money, &raw[..k]);
         }
     }
     // "ika-3": an ordinal, linked to the word it counts.
