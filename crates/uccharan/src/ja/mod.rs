@@ -372,7 +372,17 @@ fn pieces(text: &str) -> Vec<Piece> {
             }
         }
         if c.is_ascii_digit() {
-            let (used, t, k) = read_number(&cs, i, prev_month);
+            let (mut used, mut t, mut k) = read_number(&cs, i, prev_month);
+            // "5 €", "5€": the sign after its amount.
+            let gap = usize::from(cs.get(i + used) == Some(&' '));
+            let sign = cs.get(i + used + gap).copied().unwrap_or(' ');
+            if let Some(word) = currency(sign).filter(|w| *w != "円") {
+                if !cs.get(i + used + gap + 1).is_some_and(char::is_ascii_digit) {
+                    k += word;
+                    t.extend(&cs[i + used..=i + used + gap]);
+                    used += gap + 1;
+                }
+            }
             prev_month = t.ends_with('月');
             out.push(Piece::Read(t, k, i, i + used));
             i += used;

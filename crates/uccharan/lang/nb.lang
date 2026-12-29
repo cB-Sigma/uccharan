@@ -414,6 +414,11 @@ enmillion2# million
 # The words the reference voice says for currency signs, where the sign
 # stands (improved mode: after the amount).
 currency $ ¤dollar#
+# The reference voice has no word for these signs (a `currency-code` is read in
+# improved and normalise-only mode alone).
+currency-code € euro
+currency-code £ pund
+currency-code ¥ yen
 # Improved mode and normalise-only mode: the currency word agrees with
 # the amount (`currency-plural`, `currency-singular`, `currency-many` by
 # the `plural` rule); `currency-count` gives the words for an amount

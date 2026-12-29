@@ -276,7 +276,12 @@ fn whole_amount(s: &str, nums: &Numbers) -> Option<u64> {
 /// The words for the currency `sign` after the whole amount `n` (natural
 /// readings: the plural where the language has one), with the word that
 /// goes between them (`currency-of`).
-fn currency_words(nums: &Numbers, sign: char, words: &[String], n: Option<u64>) -> Vec<Item> {
+pub(crate) fn currency_words(
+    nums: &Numbers,
+    sign: char,
+    words: &[String],
+    n: Option<u64>,
+) -> Vec<Item> {
     let mut out: Vec<Item> = Vec::new();
     let Some(n) = n else {
         return words.iter().map(|w| Item::word(w)).collect();
@@ -319,9 +324,58 @@ fn count_words(out: &mut Vec<Item>, at: usize, nums: &Numbers, sign: char, n: Op
     }));
 }
 
+/// "1.234,56", written with the marks of a decimal comma, in the other
+/// convention ("1234.56"); `None` for anything else.
+pub(crate) fn turned_marks(s: &str) -> Option<String> {
+    let (whole, part) = s.split_once(',')?;
+    let groups: Vec<&str> = whole.split('.').collect();
+    let digits = |x: &str| !x.is_empty() && x.bytes().all(|b| b.is_ascii_digit());
+    (groups.len() > 1
+        && digits(part)
+        && groups.iter().all(|g| digits(g))
+        && groups[0].len() <= 3
+        && groups[1..].iter().all(|g| g.len() == 3))
+    .then(|| format!("{}.{part}", groups.concat()))
+}
+
+/// The words of a number ([`push_known`]). A number that it cannot make sense
+/// of is read part by part: digits are never left out.
+fn push_number(
+    out: &mut Vec<Item>,
+    nums: &Numbers,
+    s: &str,
+    spaced: bool,
+    compat: bool,
+    strict: bool,
+) {
+    let start = out.len();
+    push_known(out, nums, s, spaced, compat, strict);
+    if out.len() > start {
+        return;
+    }
+    if !nums.decimal_comma {
+        let ascii: String = s
+            .chars()
+            .map(|c| digit(c).map_or(c, |d| char::from(b'0' + d)))
+            .collect();
+        if let Some(t) = turned_marks(&ascii) {
+            push_known(out, nums, &t, spaced, compat, strict);
+            if out.len() > start {
+                return;
+            }
+        }
+    }
+    let parts: Vec<&str> = s.split(|c: char| digit(c).is_none()).collect();
+    if parts.len() > 1 {
+        for p in parts.into_iter().filter(|p| !p.is_empty()) {
+            push_known(out, nums, p, spaced, compat, strict);
+        }
+    }
+}
+
 /// `compat`: a group of three digits with a leading zero is read as the
 /// reference voices read it ("000" zero-zero zero, "012" zero twelve).
-fn push_number(
+fn push_known(
     out: &mut Vec<Item>,
     nums: &Numbers,
     s: &str,
@@ -346,6 +400,28 @@ fn push_number(
     } else {
         ascii
     };
+    // "1,2,3" with a decimal comma is no number: the reference voices read the
+    // first two as a decimal and the rest one by one, improved mode a list.
+    if nums.decimal_comma && ascii.matches('.').count() > 1 {
+        let parts: Vec<&str> = s.split(',').collect();
+        if parts
+            .iter()
+            .all(|p| p.starts_with(char::is_numeric) && p.ends_with(char::is_numeric))
+        {
+            let start = if strict {
+                parts[0].len() + 1 + parts[1].len()
+            } else {
+                0
+            };
+            if strict {
+                push_number(out, nums, &s[..start], spaced, compat, strict);
+            }
+            for p in parts.iter().skip(if strict { 2 } else { 0 }) {
+                push_number(out, nums, p, spaced, compat, strict);
+            }
+            return;
+        }
+    }
     let (int, frac) = match ascii.split_once('.') {
         Some((a, b)) if !b.is_empty() && b.bytes().all(|x| x.is_ascii_digit()) => (a, Some(b)),
         _ => (ascii.as_str(), None),
@@ -741,6 +817,14 @@ pub fn expand(
             };
             return expand(&c, nums, ascii_english, compat, natural, prev);
         }
+        // "5€" where the sign is a `currency-code`: read as "5" and its sign.
+        if let Some(text) = nums.amount_code(&chunk.text) {
+            let c = Chunk {
+                text,
+                ..chunk.clone()
+            };
+            return expand(&c, nums, ascii_english, compat, natural, prev);
+        }
         // "ke-3": an ordinal written with a prefix (Indonesian ketiga).
         if let Some(items) = prefix_ordinal(&chunk.text, nums) {
             return items;
@@ -959,7 +1043,7 @@ pub fn expand(
                         // A code ("Rp") is said after the amount in every
                         // mode that reads codes; `currency-before yes` keeps
                         // the word before it (Swahili "shilingi mia tano").
-                        let code = nums.codes.iter().any(|x| x.1 == c);
+                        let code = c != '$' && nums.codes.iter().any(|x| x.1 == c);
                         if (!compat || code)
                             && !nums.currency_before
                             && before

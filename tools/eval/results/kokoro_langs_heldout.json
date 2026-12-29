@@ -1,65 +1,65 @@
 {
-  "uccharan": "1.2.2",
+  "uccharan": "1.4.1",
   "misaki": "0.9.4",
   "results": [
     {
       "language": "cmn",
       "set": "heldout",
       "sentences": 2000,
-      "token_error_rate": 0.02404,
+      "token_error_rate": 0.02488,
       "identical_sentences": 0.4415,
-      "ms_per_sentence_reference": 0.801,
-      "ms_per_sentence_uccharan": 0.016,
-      "token_error_rate_without_spaces": 0.00692,
-      "identical_sentences_without_spaces": 0.8265,
+      "ms_per_sentence_reference": 0.73,
+      "ms_per_sentence_uccharan": 0.014,
+      "token_error_rate_without_spaces": 0.0077,
+      "identical_sentences_without_spaces": 0.826,
       "simplified_sentences": 1057,
-      "simplified_token_error_rate": 0.01274,
+      "simplified_token_error_rate": 0.01362,
       "simplified_identical_sentences": 0.6452
     },
     {
       "language": "es",
       "set": "heldout",
       "sentences": 1012,
-      "token_error_rate": 0.00456,
-      "identical_sentences": 0.6848,
-      "ms_per_sentence_reference": 0.137,
-      "ms_per_sentence_uccharan": 0.055
+      "token_error_rate": 0.00531,
+      "identical_sentences": 0.6769,
+      "ms_per_sentence_reference": 0.166,
+      "ms_per_sentence_uccharan": 0.052
     },
     {
       "language": "fr",
       "set": "heldout",
       "sentences": 1012,
-      "token_error_rate": 0.0053,
-      "identical_sentences": 0.6739,
-      "ms_per_sentence_reference": 0.331,
-      "ms_per_sentence_uccharan": 0.072
+      "token_error_rate": 0.00595,
+      "identical_sentences": 0.669,
+      "ms_per_sentence_reference": 0.269,
+      "ms_per_sentence_uccharan": 0.063
     },
     {
       "language": "hi",
       "set": "heldout",
       "sentences": 3000,
-      "token_error_rate": 0.0011,
-      "identical_sentences": 0.9907,
-      "ms_per_sentence_reference": 0.045,
-      "ms_per_sentence_uccharan": 0.011
+      "token_error_rate": 0.0014,
+      "identical_sentences": 0.99,
+      "ms_per_sentence_reference": 0.042,
+      "ms_per_sentence_uccharan": 0.013
     },
     {
       "language": "it",
       "set": "heldout",
       "sentences": 1012,
-      "token_error_rate": 0.00463,
-      "identical_sentences": 0.7451,
-      "ms_per_sentence_reference": 0.215,
+      "token_error_rate": 0.00713,
+      "identical_sentences": 0.7233,
+      "ms_per_sentence_reference": 0.204,
       "ms_per_sentence_uccharan": 0.045
     },
     {
       "language": "pt-br",
       "set": "heldout",
       "sentences": 1012,
-      "token_error_rate": 0.00513,
-      "identical_sentences": 0.6472,
-      "ms_per_sentence_reference": 0.232,
-      "ms_per_sentence_uccharan": 0.051
+      "token_error_rate": 0.00676,
+      "identical_sentences": 0.6374,
+      "ms_per_sentence_reference": 0.243,
+      "ms_per_sentence_uccharan": 0.052
     }
   ]
 }

@@ -604,11 +604,34 @@ fn kokoro_espeak_words(sentences: &[Sentence], out: &mut String) {
 /// stays where it is written (`¡ˈola, mˈundo!`), parentheses and quotation
 /// marks included, and the stretches between are read by `analyze` and
 /// renamed with misaki's table. Symbols outside the vocabulary are dropped.
+///
+/// One difference from `EspeakG2P`, on purpose: it also cuts at the marks
+/// inside a number, and so reads "1,25,000" as one, twenty-five, zero zero
+/// zero and "10:30" as two numbers. Here a mark between two digits stays with
+/// its number.
 pub fn kokoro_espeak_text(text: &str, analyze: &dyn Fn(&str) -> Vec<Sentence>) -> String {
     // misaki's bracket handling: guillemets become curly quotes.
     let text = text.replace('«', "“").replace('»', "”");
     let mut out = String::with_capacity(text.len() * 2);
     let is_sep = |c: char| c.is_whitespace() || KOKORO_MARKS.contains(c);
+    // The end of the word at the start of `s`: the first separator that is
+    // not a mark between two digits.
+    let word_end = |s: &str| {
+        let mut before = ' ';
+        for (i, c) in s.char_indices() {
+            if is_sep(c) {
+                let after = s[i + c.len_utf8()..].chars().next();
+                let inside = matches!(c, ',' | '.' | ':')
+                    && before.is_numeric()
+                    && after.is_some_and(char::is_numeric);
+                if !inside {
+                    return i;
+                }
+            }
+            before = c;
+        }
+        s.len()
+    };
     let mut piece = String::new();
     let mut rest = text.as_str();
     while !rest.is_empty() {
@@ -625,7 +648,7 @@ pub fn kokoro_espeak_text(text: &str, analyze: &dyn Fn(&str) -> Vec<Sentence>) -
         } else {
             piece.push_str(head);
         }
-        let word = tail.find(is_sep).unwrap_or(tail.len());
+        let word = word_end(tail);
         piece.push_str(&tail[..word]);
         rest = &tail[word..];
     }

@@ -2211,22 +2211,24 @@ The `kokoro` profile against the front end each language's Kokoro voices were tr
 for Spanish, French, Hindi, Italian and Brazilian Portuguese, and its `ZHG2P()` (jieba 0.42.1,
 pypinyin 0.56.0, cn2an 0.5.24) for Mandarin, all run only as yardsticks. Token error = edit
 distance over the NFD symbols Kokoro has an id for / reference length, spaces and punctuation
-included. Measured on 2026-12-26 on an Intel Xeon @ 2.10 GHz (4 logical CPUs, shared), Python
-3.12.3, this tree (`tools/eval/results/kokoro_langs_heldout.json`); rules and tables were tuned on
+included. Measured on 2026-12-29 with 1.4.1, on a shared cloud machine with 4 logical CPUs, Python
+3.12 (`tools/eval/results/kokoro_langs_heldout.json`); rules and tables were tuned on
 the development sets only.
 
 | Language | Held-out set | Token error | Identical sentences | ms per sentence misaki / uccharan |
 | --- | --- | ---: | ---: | ---: |
-| Spanish | FLORES-200, 1 012 | 0.46 % | 68.5 % | 0.14 / 0.06 |
-| French | FLORES-200, 1 012 | 0.53 % | 67.4 % | 0.33 / 0.07 |
-| Hindi | Tatoeba, 3 000 | 0.11 % | 99.1 % | 0.04 / 0.01 |
-| Italian | FLORES-200, 1 012 | 0.46 % | 74.5 % | 0.21 / 0.04 |
-| Brazilian Portuguese | FLORES-200, 1 012 | 0.51 % | 64.7 % | 0.23 / 0.05 |
-| Mandarin | Tatoeba, 2 000 | 2.40 % | 44.1 % | 0.80 / 0.02 |
-| — without the spaces between words | | 0.69 % | 82.7 % | |
-| — the 1 057 sentences in simplified characters only | | 1.27 % | 64.5 % | |
+| Spanish | FLORES-200, 1 012 | 0.53 % | 67.7 % | 0.17 / 0.05 |
+| French | FLORES-200, 1 012 | 0.60 % | 66.9 % | 0.27 / 0.06 |
+| Hindi | Tatoeba, 3 000 | 0.14 % | 99.0 % | 0.04 / 0.01 |
+| Italian | FLORES-200, 1 012 | 0.71 % | 72.3 % | 0.20 / 0.04 |
+| Brazilian Portuguese | FLORES-200, 1 012 | 0.68 % | 63.7 % | 0.24 / 0.05 |
+| Mandarin | Tatoeba, 2 000 | 2.49 % | 44.1 % | 0.73 / 0.01 |
+| — without the spaces between words | | 0.77 % | 82.6 % | |
+| — the 1 057 sentences in simplified characters only | | 1.36 % | 64.5 % | |
 
-The five espeak-ng languages are compatible mode's own differences from espeak-ng; the figures
+The five espeak-ng languages are compatible mode's own differences from espeak-ng and, since 1.4.1,
+the numbers that misaki cuts apart ("9.000" as nine, zero zero zero), which uccharan reads whole:
+that is why agreement is slightly lower than for 1.3.0 (Italian 0.71 % for 0.46 %). They
 equal those of `uccharan.compat.misaki` in Python, which does the same renaming. Mandarin differs
 mostly in where words end: jieba joins characters that are in no dictionary with a statistical
 model, which uccharan does not have, and it reads traditional text character by character, where

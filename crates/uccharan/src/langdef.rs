@@ -469,7 +469,8 @@ pub struct Numbers {
     /// din.", "50 KM"), read in improved mode
     /// and normalise-only mode like a sign (compatible mode reads the
     /// letters as written); each code stands for a private-use sign in
-    /// `currency`, and the `currency-…` lines name it by its code.
+    /// `currency`, and the `currency-…` lines name it by its code. "US$" and
+    /// "$US" stand for `$` in every language that has it.
     pub codes: Vec<(String, char)>,
     /// `unit-first yes`: a number followed by an abbreviation of
     /// `[abbreviations]` ("5 km") is said abbreviation first (Swahili
@@ -1023,6 +1024,12 @@ impl Numbers {
         for w in words {
             n.tokens.insert(w.trim_end_matches('#').to_string());
         }
+        // The US dollar with its letters, where the language has a word for $.
+        if n.currency.iter().any(|x| x.0 == '$') {
+            for code in ["US$", "$US"] {
+                n.codes.push((code.to_string(), '$'));
+            }
+        }
         n
     }
 
@@ -1053,6 +1060,18 @@ impl Numbers {
                 .or_else(|| rest.strip_suffix(".-"))
                 .unwrap_or(rest);
             Some(format!("{c}{rest}"))
+        })
+    }
+
+    /// An amount with a sign that is a `currency-code` written right after it
+    /// ("5€"), with the code's private-use sign.
+    pub fn amount_code(&self, text: &str) -> Option<String> {
+        self.codes.iter().find_map(|(code, c)| {
+            let amount = text.strip_suffix(code.as_str())?;
+            (!code.contains(char::is_alphanumeric)
+                && amount.starts_with(|x: char| x.is_ascii_digit())
+                && amount.ends_with(|x: char| x.is_ascii_digit()))
+            .then(|| format!("{amount}{c}"))
         })
     }
 
