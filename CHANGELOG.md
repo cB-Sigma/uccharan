@@ -5,6 +5,16 @@ All notable changes are listed here. The format follows
 
 ## [Unreleased]
 
+## [1.4.2] - 2026-12-29
+
+### Fixed
+
+- **Russian words with their stress marked** kept the letters of the spelling where the word is said
+  otherwise: "коне́чно" with ч (now kɐnʲˈeʂnə, as "конечно" was), and the same for что́, что́бы, ничто́,
+  ску́чно, наро́чно, яи́чница and the others in the list. Compatible mode changes only for что́ and что́бы,
+  the ones espeak-ng reads this way when they are marked.
+- Russian "ничто" is said with ш (nʲɪʂtˈo) in both modes, as espeak-ng says it.
+
 ## [1.4.1] - 2026-12-29
 
 ### Fixed

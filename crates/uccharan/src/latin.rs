@@ -990,7 +990,9 @@ impl Latin {
                 // A clitic: its respelling, read without stress.
                 let r = crate::cyr::mark(kind, clitic, &self.stress_list, None);
                 format!("°{r}")
-            } else if base.contains('\u{301}') || base.contains('ё') {
+            } else if base.contains('\u{301}') {
+                crate::cyr::respell_marked(kind, base, &self.stress_list, compat)
+            } else if base.contains('ё') {
                 base.to_string()
             } else {
                 crate::cyr::mark(kind, base, &self.stress_list, None)
