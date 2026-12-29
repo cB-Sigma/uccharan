@@ -380,3 +380,9 @@ test("Vietnamese tones as numbers", async () => {
   assert.equal(uccharan.toneNumbers(ipa, { place: "vowel" }), "m6aː m4aː");
   assert.throws(() => uccharan.toneNumbers(ipa, { place: "start" }));
 });
+
+test("amounts before a scale word", async () => {
+  assert.equal((await uccharan.normalize("$2 million", { lang: "en-us" })).text, "two million dollars");
+  assert.equal(nfd((await uccharan.normalize("₹5 करोड़", { lang: "hi" })).text), nfd("पांच करोड़ रुपये"));
+  assert.notEqual(await uccharan.phonemize("1,2,3", { lang: "fr" }), "");
+});

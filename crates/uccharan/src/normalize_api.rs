@@ -930,6 +930,66 @@ impl Cx<'_> {
                 );
             }
         }
+        // "₹5 करोड़", "$2 million", "2 Millionen €".
+        let near: Vec<(&str, bool)> = v[i..]
+            .iter()
+            .take(3)
+            .map(|x| (x.1.text.as_str(), x.1.dot))
+            .collect();
+        let written = dl.latin().map(|l| l.numbers_written());
+        let scaled = crate::scale::money(&near, dl, written, &|t| {
+            let c = Chunk {
+                text: t.to_string(),
+                dot: false,
+                tight: false,
+            };
+            self.expand(&c, dl)
+        });
+        if let Some((used, items)) = scaled {
+            let amount = near[..used].iter().find_map(|x| {
+                let a = x.0.trim_start_matches(|c: char| !c.is_numeric());
+                (!a.is_empty()).then_some(a)
+            });
+            let items = match written {
+                Some(nums) => written_latin(items, nums),
+                None => items,
+            };
+            let out = self.join(&items, dl);
+            return (
+                used,
+                self.piece(
+                    src.start..end_of(i + used - 1),
+                    out,
+                    SpanKind::Money,
+                    dl,
+                    amount,
+                ),
+            );
+        }
+        // "US$ 50": the letters and sign of a dollar before a number.
+        if let Some(num) = next.filter(|n| is_number(n)) {
+            if (dl.is_english() || dl.hindi_like())
+                && crate::norm::dollar_letters(t).is_some_and(|x| x.1.len() == 1)
+            {
+                let c = Chunk {
+                    text: format!("{t}{num}"),
+                    dot: false,
+                    tight: false,
+                };
+                let items = self.expand(&c, dl);
+                let out = self.join(&items, dl);
+                return (
+                    2,
+                    self.piece(
+                        src.start..end_of(i + 1),
+                        out,
+                        SpanKind::Money,
+                        dl,
+                        Some(num),
+                    ),
+                );
+            }
+        }
         // "Rs. 250", "रु. 250", "INR 900": a currency word before a number.
         if CURRENCY_WORDS.contains(&t.to_lowercase().as_str())
             && next.is_some_and(is_number)
@@ -1840,7 +1900,7 @@ pub(crate) fn rupee_word(l: Lang) -> Option<&'static str> {
 
 /// "1.5" -> डेढ़, "2.5" -> ढाई, "3.5" -> साढ़े तीन, "4.25" -> सवा चार,
 /// "4.75" -> पौने पाँच (before a scale word or for a clock time).
-fn hindi_fraction(a: &str) -> Option<String> {
+pub(crate) fn hindi_fraction(a: &str) -> Option<String> {
     let (i, f) = a.split_once('.')?;
     let n: u64 = i.parse().ok()?;
     if n >= 100 {

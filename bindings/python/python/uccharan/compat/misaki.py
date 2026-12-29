@@ -48,7 +48,10 @@ KOKORO_ESPEAK_LANGUAGES = {"e": "es", "f": "fr-fr", "h": "hi", "i": "it", "p": "
 # Punctuation that phonemizer keeps in place when misaki asks it to preserve
 # punctuation; the text between the marks is phonemised piece by piece.
 _MARKS = ';:,.!?¡¿—…"«»“”(){}[]'
-_SPLIT = re.compile("(\\s*[" + re.escape(_MARKS) + "](?:\\s*[" + re.escape(_MARKS) + "])*\\s*)")
+# A mark between two digits belongs to the number ("9.000", "10:30"); misaki
+# cuts there too, and reads nine, zero zero zero.
+_MARK = "(?!(?<=\\d)[,.:]\\d)[" + re.escape(_MARKS) + "]"
+_SPLIT = re.compile("(\\s*" + _MARK + "(?:\\s*" + _MARK + ")*\\s*)")
 _FLAG = re.compile(r"\(([a-z-]+)\)")
 
 # espeak voice names misaki uses → uccharan language codes.

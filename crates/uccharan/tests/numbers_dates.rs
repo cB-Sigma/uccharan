@@ -805,3 +805,158 @@ fn slovenian_numbers_money_dates() {
         assert_eq!(norm(Lang::Sl, t), want, "{t}");
     }
 }
+
+/// An amount before a scale word: the currency belongs to the whole amount.
+#[test]
+fn currency_after_a_scale_word() {
+    for (lang, text, want) in [
+        (Lang::Hi, "₹5 करोड़", "पांच करोड़ रुपये"),
+        (Lang::Hi, "₹ 5 करोड़", "पांच करोड़ रुपये"),
+        (Lang::Hi, "₹2.5 लाख", "ढाई लाख रुपये"),
+        (Lang::Hi, "रु. 50 लाख", "पचास लाख रुपये"),
+        (Lang::Mr, "₹5 कोटी", "पाच कोटी रुपये"),
+        (Lang::Bn, "₹5 কোটি", "পাঁচ কোটি টাকা"),
+        (Lang::Ta, "₹5 கோடி", "ஐந்து கோடி ரூபாய்"),
+        (Lang::Gu, "₹5 કરોડ", "પાંચ કરોડ રૂપિયા"),
+        (Lang::EnUs, "$2 million", "two million dollars"),
+        (
+            Lang::EnUs,
+            "£3.5 billion",
+            "three point five billion pounds",
+        ),
+        (Lang::EnUs, "Rs. 5 crore", "five crore rupees"),
+        (Lang::EnUs, "$1 trillion", "one trillion dollars"),
+        (Lang::Es, "2 millones €", "dos millones de euros"),
+        (Lang::Es, "$2 millones", "dos millones de dólares"),
+        (Lang::Fr, "2 millions €", "deux millions d'euros"),
+        (Lang::De, "€2 Millionen", "zwei Millionen Euro"),
+        (Lang::It, "2 milioni €", "due milioni di euro"),
+        (Lang::PtBr, "R$ 2 milhões", "dois milhões de reais"),
+    ] {
+        let n = norm(lang, text);
+        assert_eq!(n, want, "{lang:?} {text}");
+        assert!(!n.contains(['#', '¤']), "{n}");
+        // The phonemiser reads the same words.
+        let said = ipa(lang, Mode::Improved, text);
+        assert_eq!(
+            said.split(' ').count(),
+            ipa(lang, Mode::Improved, want).split(' ').count(),
+            "{lang:?} {text}: {said}"
+        );
+    }
+    let v = normalize(
+        p(),
+        "Raised $2 million today",
+        Lang::EnUs,
+        &NormOptions::default(),
+    );
+    let money: Vec<_> = v
+        .spans
+        .iter()
+        .filter(|s| s.kind == SpanKind::Money)
+        .collect();
+    assert_eq!(money.len(), 1);
+    assert_eq!(
+        &"Raised $2 million today"[money[0].src.clone()],
+        "$2 million"
+    );
+}
+
+#[test]
+fn dollars_and_reais_written_with_letters() {
+    for (lang, text, want) in [
+        (Lang::EnUs, "US$50", "fifty U S dollars"),
+        (Lang::EnUs, "US$ 50", "fifty U S dollars"),
+        (Lang::EnUs, "A$1", "one Australian dollar"),
+        (Lang::EnUs, "CA$20", "twenty Canadian dollars"),
+        (Lang::EnUs, "R$ 50", "fifty Brazilian reals"),
+        (Lang::Hi, "US$50", "पचास अमेरिकी डॉलर"),
+        (Lang::PtBr, "R$ 1", "um real"),
+        (Lang::PtBr, "R$ 5", "cinco reais"),
+        (
+            Lang::PtBr,
+            "Custa R$ 1.250,00 hoje.",
+            "Custa mil duzentos e cinquenta reais hoje.",
+        ),
+    ] {
+        assert_eq!(norm(lang, text), want, "{lang:?} {text}");
+    }
+    let i = |t: &str| ipa(Lang::Es, Mode::Improved, t);
+    assert_eq!(i("US$ 50"), i("$50"));
+    // Compatible mode reads the letters, as the reference voice does.
+    assert_eq!(
+        ipa(Lang::PtBr, Mode::Compatible, "R$ 5"),
+        "ˈɛxe dˈolar sˈiŋkʊ"
+    );
+}
+
+/// "1,2,3" was read as nothing in languages with a decimal comma.
+#[test]
+fn a_list_without_spaces_is_read() {
+    for (lang, compatible, improved) in [
+        (Lang::Fr, "œ\u{303} viʁɡyl dˈø tʁwˈa", "ˈœ\u{303} dˈø tʁwˈa"),
+        (Lang::Es, "ˈuno koma ðˈos tɾˈes", "ˈuno ðˈos tɾˈes"),
+        (Lang::De, "ˈaɪns kɔmɑː tsvˈaɪ dɾˈaɪ", "ˈaɪns tsvˈaɪ dʁˈaɪ"),
+    ] {
+        assert_eq!(ipa(lang, Mode::Compatible, "1,2,3"), compatible);
+        assert_eq!(ipa(lang, Mode::Improved, "1,2,3"), improved);
+    }
+    assert_eq!(norm(Lang::Ko, "1.2.3"), "일 점 이 점 삼");
+    assert_eq!(norm(Lang::Bn, "1.234,56"), norm(Lang::Bn, "1,234.56"));
+    // Nothing with digits in it is ever read as nothing.
+    for lang in uccharan::Lang::ALL {
+        for mode in [Mode::Compatible, Mode::Improved] {
+            for text in [
+                "1,2,3",
+                "3,14,15,92",
+                "1,234,5",
+                "1.2.3",
+                "10.0.0.1",
+                "1.234,56",
+                "1:2:3:4",
+            ] {
+                assert!(
+                    !ipa(lang, mode, text).is_empty(),
+                    "{lang:?} {mode:?} {text}"
+                );
+            }
+        }
+    }
+}
+
+/// The Kokoro profile cut the text at the marks inside a number.
+#[test]
+fn kokoro_reads_a_number_as_one() {
+    let k = |lang: Lang, mode: Mode, text: &str| {
+        let mut o = Options::new(lang);
+        o.mode = mode;
+        p().render(text, &o, uccharan::profile::Profile::Kokoro, true)
+    };
+    for mode in [Mode::Compatible, Mode::Improved] {
+        for (lang, text, words) in [
+            (Lang::Hi, "₹1,25,000", "एक लाख पच्चीस हजार रुपये"),
+            (Lang::Hi, "२,५०० लोग", "दो हजार पांच सौ लोग"),
+            (Lang::It, "9.000 persone", "nove mila persone"),
+            (Lang::PtBr, "9.000 pessoas", "nove mil pessoas"),
+        ] {
+            let (n, w) = (k(lang, mode, text), k(lang, mode, words));
+            let plain = |s: &str| s.replace([' ', 'ˈ', 'ˌ'], "").chars().count();
+            assert!(
+                plain(&n).abs_diff(plain(&w)) <= 2,
+                "{lang:?} {text}: {n} / {w}"
+            );
+            assert!(!n.contains([',', '.', ':']), "{lang:?} {text}: {n}");
+        }
+        // Marks between words stay.
+        assert_eq!(
+            k(Lang::Hi, mode, "एक, दो, 3, 4. ठीक!")
+                .matches([',', '.', '!'])
+                .count(),
+            5
+        );
+    }
+    let en = |t: &str| k(Lang::EnUs, Mode::Compatible, t);
+    assert_eq!(en("$2 million"), en("2 million dollars"));
+    assert_eq!(en("₹5 crore."), en("5 crore rupees."));
+    assert_eq!(en("US$50"), en("50 U.S. dollars"));
+}

@@ -372,3 +372,20 @@ def test_vietnamese_tone_numbers():
     assert uccharan.tone_numbers(south, "vi-vn-x-south") == "mˈaː6 mˈaː3"
     with pytest.raises(ValueError):
         uccharan.tone_numbers(ipa, place="start")
+
+
+def test_amounts_and_lists():
+    assert uccharan.normalize("₹5 करोड़", "hi").text == "पांच करोड़ रुपये"
+    assert uccharan.normalize("$2 million", "en-us").text == "two million dollars"
+    assert uccharan.normalize("R$ 1.250,00", "pt-br").text == "mil duzentos e cinquenta reais"
+    assert uccharan.phonemize("1,2,3", "fr") != ""
+    k = uccharan.phonemize("₹1,25,000", "hi", profile="kokoro")
+    assert k == uccharan.phonemize("₹1,25,000", "hi")
+
+
+def test_misaki_drop_in_keeps_numbers_whole():
+    from uccharan.compat.misaki import UccharanG2P
+
+    g2p = UccharanG2P(language="it")
+    assert g2p("9.000 persone")[0] == uccharan.phonemize("9.000 persone", "it", profile="kokoro")
+    assert g2p("uno, due. 3, 4")[0].count(",") == 2

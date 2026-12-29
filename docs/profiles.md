@@ -51,13 +51,17 @@ and `ᵊ` for the reduced vowel before a syllabic consonant.
   and punctuation left where it is written, quotation marks and parentheses included. The profile
   writes uccharan's reading of the language the same way; which letter pairs are one sound comes
   from each language's phoneme inventory, and English words inside the text keep English units.
-  Hindi has no renamed units of its own. Any other language is written by the same rule, though no
+  Hindi has no renamed units of its own. One thing is not copied: `EspeakG2P` cuts the text at every
+  mark, also inside a number, and reads "1,25,000" as one, twenty-five, zero zero zero and the
+  Italian "9.000" as nine, zero zero zero. uccharan reads the number. Any other language is written by the same rule, though no
   Kokoro voice was trained on it.
 - **English**: Kokoro's English was trained on misaki's output, not on espeak-ng. The profile runs
   uccharan's port of misaki's English G2P with misaki 0.9.4's dictionaries (built in) and matches
   misaki on 94.9 % of held-out sentences. A build without the dictionaries falls back to
   converting uccharan's espeak-style English, which stays in the vocabulary but follows a
-  different convention. See [integrations/kokoro.md](integrations/kokoro.md).
+  different convention. Three kinds of amount are written out first, because misaki gets them wrong:
+  "$2 million" ("two dollars million"), rupees and signs with letters such as US$.
+  See [integrations/kokoro.md](integrations/kokoro.md).
 
 - **Mandarin**: Kokoro-82M's Chinese voices (`zf_xiaobei`, `zm_yunxi` …) were trained on misaki's
   Chinese front end, not on espeak-ng: jieba's words, each word read by pypinyin on its own and

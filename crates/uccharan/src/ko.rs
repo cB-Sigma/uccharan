@@ -1196,9 +1196,37 @@ fn int(s: &str) -> Option<u128> {
     t.parse().ok()
 }
 
-/// A number with an optional decimal part, as words (삼 점 일사).
+/// A number with an optional decimal part, as words (삼 점 일사). What is
+/// neither (1.2.3, 10.0.0.1) is read part by part (일 점 이 점 삼).
 #[inline(never)]
 fn decimal_words(s: &str) -> Option<Vec<String>> {
+    let turned = crate::gnorm::turned_marks(s);
+    if let Some(w) = one_decimal(turned.as_deref().unwrap_or(s)) {
+        return Some(w);
+    }
+    if !s
+        .chars()
+        .all(|c| c.is_ascii_digit() || matches!(c, '.' | ',' | ':'))
+    {
+        return None;
+    }
+    let mut w = Vec::new();
+    for part in s.split_inclusive(['.', ',', ':']) {
+        let digits = part.trim_end_matches(['.', ',', ':']);
+        if !digits.is_empty() {
+            w.push(match int(digits) {
+                Some(n) => sino(n),
+                None => digits.bytes().map(|c| SINO[(c - b'0') as usize]).collect(),
+            });
+        }
+        if part.ends_with('.') {
+            w.push("점".into());
+        }
+    }
+    (!w.is_empty()).then_some(w)
+}
+
+fn one_decimal(s: &str) -> Option<Vec<String>> {
     let (a, b) = match s.split_once('.') {
         Some((a, b)) => (a, Some(b)),
         None => (s, None),

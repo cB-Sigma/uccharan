@@ -59,6 +59,7 @@ pub mod rbnf;
 pub mod respell;
 pub mod rules;
 pub mod sat;
+mod scale;
 pub mod sh;
 pub mod soundalike;
 pub mod spoken;
@@ -1322,6 +1323,19 @@ impl Phonemizer {
                         continue;
                     }
                 }
+                // "₹5 करोड़", "$2 million": the currency after the scale word.
+                if natural {
+                    let near: Vec<(&str, bool)> = chunks[ci..]
+                        .iter()
+                        .take(3)
+                        .map(|c| (c.text.as_str(), c.dot))
+                        .collect();
+                    if let Some((used, its)) = self.scaled_money(&near, opt, compat) {
+                        items.extend(its);
+                        skip = used - 1;
+                        continue;
+                    }
+                }
                 let next = chunks.get(ci + 1).map(|c| c.text.as_str());
                 // "3:30 बजे": Hindi clock idioms (साढ़े तीन बजे), read as
                 // normalize() reads them.
@@ -1527,6 +1541,49 @@ impl Phonemizer {
             sentences.push(cur);
         }
         sentences
+    }
+
+    /// An amount before a scale word ([`scale::money`]), in the modes that
+    /// say a currency after its amount.
+    fn scaled_money(
+        &self,
+        near: &[(&str, bool)],
+        opt: &Options,
+        compat: bool,
+    ) -> Option<(usize, Vec<norm::Item>)> {
+        let lang = opt.lang;
+        let chunk = |t: &str| text::Chunk {
+            text: t.to_string(),
+            dot: false,
+            tight: false,
+        };
+        if lang.is_english() || lang.hindi_like() {
+            let l = if lang.is_english() { lang } else { Lang::Hi };
+            return scale::money(near, lang, None, &|t| {
+                norm::expand_with(&chunk(t), l, opt.normalize, !compat)
+            });
+        }
+        if compat {
+            return None;
+        }
+        if let Some(l) = lang.latin() {
+            return scale::money(near, lang, Some(&l.numbers), &|t| {
+                gnorm::expand(&chunk(t), &l.numbers, false, false, true, None)
+            });
+        }
+        let g = lang.indic()?;
+        let written = g.improved_written_numbers;
+        let nums = match &g.numbers_text {
+            Some(t) if written => t,
+            _ => &g.numbers,
+        };
+        scale::money(near, lang, None, &|t| {
+            let mut v = gnorm::expand(&chunk(t), nums, false, false, true, None);
+            if written && g.numbers_text.is_some() {
+                v.iter_mut().for_each(|i| i.generated = false);
+            }
+            v
+        })
     }
 
     /// The data-driven language that should normalise a chunk: the request
@@ -1921,7 +1978,7 @@ impl Phonemizer {
             }
             (!parts.is_empty()).then(|| parts.join(" "))
         };
-        let out = kokoro::phonemize(lex, text, &fallback);
+        let out = kokoro::phonemize(lex, &scale::english_amounts(text), &fallback);
         Some(
             profile::nfd(&out)
                 .chars()

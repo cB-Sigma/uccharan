@@ -1214,7 +1214,7 @@ fn unit(cx: &mut Ctx, sym: &str, plural: bool) -> bool {
 /// Dollars (and the real) written with letters before the sign: the letters,
 /// what English and Hindi say before the word for dollar.
 const DOLLARS: &[(&str, &str, &str)] = &[
-    ("US$", "US", "अमेरिकी"),
+    ("US$", "U S", "अमेरिकी"),
     ("AU$", "Australian", "ऑस्ट्रेलियाई"),
     ("A$", "Australian", "ऑस्ट्रेलियाई"),
     ("CA$", "Canadian", "कनाडाई"),
@@ -1235,7 +1235,7 @@ pub(crate) fn dollar_letters(text: &str) -> Option<(usize, &str)> {
 
 /// The words for the letters of the dollar sign number `k`, put before the
 /// first word for dollar in `items`; the real has its own word.
-fn name_dollars(items: &mut Vec<Item>, k: usize, hindi: bool) {
+pub(crate) fn name_dollars(items: &mut Vec<Item>, k: usize, hindi: bool) {
     let dollar = |i: &Item| matches!(i.text.as_str(), "dollar" | "dollars" | "डॉलर");
     let Some(at) = items.iter().position(dollar) else {
         return;
@@ -1244,7 +1244,7 @@ fn name_dollars(items: &mut Vec<Item>, k: usize, hindi: bool) {
     if sign == "R$" {
         let word = match items[at].text.as_str() {
             "dollar" => "real",
-            "dollars" => "reais",
+            "dollars" => "reals",
             _ => "रियाल",
         };
         items[at] = Item::word(word);

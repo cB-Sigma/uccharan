@@ -5,6 +5,26 @@ All notable changes are listed here. The format follows
 
 ## [Unreleased]
 
+## [1.4.1] - 2026-12-29
+
+### Fixed
+
+- **Money with lakh, crore or million**: ₹5 करोड़ is पाँच करोड़ रुपये, not "five rupees crore"; $2 million is
+  "two million dollars". In English and Hindi in every mode, elsewhere in improved mode and
+  `normalize()` (dos millones de euros, zwei Millionen Euro, ஐந்து கோடி ரூபாய்).
+- **Kokoro profile: numbers with a comma, full stop or colon** were cut apart in Hindi, French,
+  Spanish, Italian and Brazilian Portuguese: ₹1,25,000 was "one rupee, twenty-five, zero zero zero",
+  the Italian 9.000 "nine, zero zero zero". The phonemes of any text with such numbers change.
+  Kokoro English also reads rupees, US$ and "$2 million" properly now, and the Python drop-in for
+  misaki keeps numbers whole too.
+- **"1,2,3" without spaces was read as nothing** in languages with a decimal comma. Compatible mode
+  reads it as espeak-ng does, improved mode as a list.
+- **Digits are never left out.** "1.234,56" was read as nothing in languages with a decimal point (all of
+  South Asia's), and "1.2.3" or "10.0.0.1" in Korean.
+- **R$, US$, A$, CA$, HK$, NZ$ and S$**: R$ 1.250,00 is "mil duzentos e cinquenta reais" in improved mode
+  and `normalize()` (compatible mode keeps espeak-ng's letters); US$50 is "fifty U S dollars". The other
+  dollars are named in English and Hindi only.
+
 ## [1.4.0] - 2026-12-28
 
 ### Added
