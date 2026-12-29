@@ -34,8 +34,8 @@ const list = [];
 const outHas = (page, re) => page.waitForFunction((src) => new RegExp(src).test(document.getElementById("out").textContent), re.source);
 
 try {
-  // ---- desktop, dark ----------------------------------------------------
-  const page = await browser.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: 2, colorScheme: "dark" });
+  // ---- desktop --------------------------------------------------------
+  const page = await browser.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: 2 });
   const errors = [];
   page.on("pageerror", (e) => errors.push(String(e)));
   page.on("console", (m) => { if (m.type() === "error") errors.push(m.text()); });
@@ -68,8 +68,8 @@ try {
   ok((await out.textContent()).startsWith("həlˈoʊ, wˈɜːld."), "default text is phonemized on load");
   ok(/^\d+\.\d+\.\d+$/.test(await page.locator("#version").textContent()), "version is shown");
   ok(/(µs|ms) · \d+ words/.test(await page.locator("#timing").textContent()), "timing is shown");
-  ok((await page.locator("#lang option").count()) === 46, "every language tag is offered");
-  ok(/24 more South Asian languages/.test(await page.locator("h1 + p").textContent()), "the line under the headline names the languages");
+  ok((await page.locator("#lang option").count()) === 76, "every language tag is offered");
+  ok(/24 more South Asian languages/.test(await page.locator(".langs").textContent()), "the page names the languages");
   await snap(1600);
 
   // English: live update while typing, then compatible / improved
@@ -81,7 +81,7 @@ try {
   await outHas(page, /ɹˈɛd/);
   ok(true, "improved mode reads the past tense");
   await snap(1500);
-  if (shots) await page.screenshot({ path: join(shots, "demo-dark.png"), clip: { x: 0, y: 0, width: W, height: H } });
+  if (shots) await page.screenshot({ path: join(shots, "demo.png"), clip: { x: 0, y: 0, width: W, height: H } });
 
   // output profiles
   await page.selectOption("#profile", "piper");
@@ -101,7 +101,7 @@ try {
 
   // Hindi, code mixing
   await page.selectOption("#lang", "hi");
-  await page.waitForFunction(() => document.getElementById("out").textContent.length > 5 && !document.getElementById("hinglish-wrap").hidden);
+  await page.waitForFunction(() => document.getElementById("out").textContent.startsWith("nə") && !document.getElementById("hinglish-wrap").hidden);
   ok(nfd(await out.textContent()).startsWith(nfd("nəmˈʌsteː")), "Hindi data is loaded on demand");
   await typeIn("मैं office जा रहा हूँ।", 4);
   await outHas(page, /ɟˈaː/);
@@ -155,23 +155,14 @@ try {
   ok(true, "number reading can follow the reference");
   await page.selectOption("#normalize", "natural");
 
-  // theme toggle and persistence
-  await page.click("#theme");
-  ok((await page.evaluate(() => document.documentElement.dataset.theme)) === "light", "theme toggles");
-  const bg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
-  ok(bg === "rgb(246, 246, 244)", `light background applied (${bg})`);
-  await page.fill("#text", "Dr. Smith paid $12.50 on 3/14/2024 at 3:30pm.");
-  await outHas(page, /dˈɑːktɚ/);
-  await mode("improved");
-  if (shots) await page.screenshot({ path: join(shots, "demo-light.png"), clip: { x: 0, y: 0, width: W, height: H } });
-  await page.reload();
-  await page.waitForFunction(() => /µs|ms/.test(document.getElementById("timing").textContent));
-  ok((await page.evaluate(() => document.documentElement.dataset.theme)) === "light", "theme choice persists");
+  // the brand's colours and typefaces (docs/assets/brand/brand.md)
+  const look = await page.evaluate(async () => { await document.fonts.ready; return [getComputedStyle(document.body).backgroundColor, document.fonts.check("20px Rozha"), document.fonts.check("20px Gentium")].join(" "); });
+  ok(look === "rgb(26, 18, 51) true true", `colours and fonts applied (${look})`);
   ok(errors.length === 0, `no console errors: ${errors.join(" | ")}`);
   await page.close();
 
   // ---- phone ---------------------------------------------------------------
-  const phone = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, colorScheme: "dark" });
+  const phone = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
   await phone.goto(url);
   await phone.waitForFunction(() => /µs|ms/.test(document.getElementById("timing").textContent));
   const overflow = await phone.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);

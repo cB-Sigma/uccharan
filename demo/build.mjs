@@ -14,12 +14,12 @@ const site = join(here, "_site");
 rmSync(site, { recursive: true, force: true });
 mkdirSync(join(site, "pkg"), { recursive: true });
 for (const f of ["index.html", "style.css", "app.js"]) cpSync(join(here, f), join(site, f));
+cpSync(join(here, "fonts"), join(site, "fonts"), { recursive: true });
 const pkg = join(root, "bindings", "wasm");
 for (const f of ["index.js", "packs.js", "dist", "data"]) cpSync(join(pkg, f), join(site, "pkg", f), { recursive: true });
 // The Japanese dictionary (BSD-3-Clause) is not in the npm package (8 MB): the site serves it.
 cpSync(join(root, "data", "packs", "ja.ucd"), join(site, "pkg", "data", "ja.ucd"));
 const brand = join(root, "docs", "assets", "brand");
-cpSync(join(brand, "logo-mark.svg"), join(site, "logo-mark.svg"));
 cpSync(join(brand, "favicon", "favicon.svg"), join(site, "favicon.svg"));
 cpSync(join(brand, "favicon", "favicon.ico"), join(site, "favicon.ico"));
 cpSync(join(brand, "favicon", "apple-touch-icon.png"), join(site, "apple-touch-icon.png"));

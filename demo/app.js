@@ -280,12 +280,6 @@ els.copy.addEventListener("click", async () => {
   try { await navigator.clipboard.writeText(els.out.innerText); els.copy.textContent = "Copied"; } catch (e) { els.copy.textContent = "Select and copy"; }
   setTimeout(() => { els.copy.textContent = "Copy"; }, 1200);
 });
-$("theme").addEventListener("click", () => {
-  const root = document.documentElement;
-  const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
-  root.dataset.theme = dark ? "light" : "dark";
-  try { localStorage.setItem("uccharan-theme", root.dataset.theme); } catch (e) { /* private mode */ }
-});
 for (const tab of document.querySelectorAll(".tabs button")) {
   tab.addEventListener("click", () => {
     for (const t of document.querySelectorAll(".tabs button")) t.setAttribute("aria-selected", String(t === tab));

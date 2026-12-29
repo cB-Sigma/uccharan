@@ -1,16 +1,17 @@
 # uccharan brand assets
 
-uccharan is a sibling of [bolo](https://github.com/cB-Sigma/bolo-speech) and shares its identity: a blue
-rounded square with flat white shapes, the same voice bars, the same two typefaces and colours.
+The look of a matchbox label: flat fields of vermilion and marigold, rays, and words that hang from
+one line. In Devanagari the letters hang from their headline; here the sounds hang from it too. The
+README, the live demo, the Hugging Face demo and the video share it.
 
 ## The mark
 
 A letter turning into sound: the Devanagari letter उ (the first letter of उच्चारण,
-"pronunciation") followed by three level-meter bars, the same bars that leave the speaker's mouth
-in bolo's mark. Where bolo shows *someone speaking*, uccharan shows *writing becoming speech*.
+"pronunciation") followed by three level-meter bars.
 
-The mark is drawn on a 32-unit grid as flat white shapes with no outlines and always sits in a blue
-rounded square (corner radius 7 of 32). The letter is the outline of उ from Hind SemiBold.
+The mark is drawn on a 32-unit grid as flat shapes with no outlines, an ivory letter and marigold
+bars, and always sits in a vermilion rounded square (corner radius 7 of 32). The letter is the
+outline of उ from Hind SemiBold.
 
 There are two drawings:
 
@@ -21,8 +22,7 @@ There are two drawings:
 How it was chosen: six ideas were drawn and looked at on dark and light at 16, 32, 64 and 256 px
 (`tools/brand` builds the sheet):
 
-1. उ + bars — chosen. Reads as "a Devanagari letter, then sound" at every size and is plainly a
-   relative of bolo.
+1. उ + bars — chosen. Reads as "a Devanagari letter, then sound" at every size.
 2. अ + bars — the first letter of the alphabet says "Hindi" but not "uccharan", and its wider
    shape left no room for the bars below 32 px.
 3. Phoneme slashes around the bars, `/ııı/` — the cleanest at 16 px and a good idea (sound written
@@ -33,14 +33,13 @@ How it was chosen: six ideas were drawn and looked at on dark and light at 16, 3
 
 ## The wordmark
 
-"uccharan" and "उच्चारण" side by side on one baseline, separated by a small dot: the Latin in ink,
-the Devanagari in the secondary text colour, so the name is read first and its meaning second.
+"उच्चारण" and "uccharan" side by side on one baseline, in one colour.
 
-- Latin: Inter SemiBold, tracked in by 3.5 %.
-- Devanagari: Hind SemiBold (Indian Type Foundry), set a little smaller (49 against 56 units) so
-  that its headline sits just above the Latin x-height.
+- Devanagari, and every heading: Rozha One (Indian Type Foundry).
+- Latin, and running text: Hind (Indian Type Foundry), SemiBold for the name.
+- Phonemes: Gentium (SIL). Code: JetBrains Mono.
 
-Both typefaces are licensed under the SIL Open Font License 1.1, which permits this use. The text
+The typefaces are licensed under the SIL Open Font License 1.1, which permits this use. The text
 was shaped with HarfBuzz and converted to outlines, so the SVGs carry no font and render the same
 everywhere. Shaping matters here: उच्चारण contains the conjunct च्च (च + virama + च), which must be
 drawn as a half च joined to a full च under one continuous headline, followed by the vowel sign ा.
@@ -50,12 +49,12 @@ The outlines were checked for exactly that.
 
 | File | Use |
 | --- | --- |
-| `logo-mark.svg` | The mark in its blue tile, for 20 px and up. Works on any background. |
+| `logo-mark.svg` | The mark in its vermilion tile, for 20 px and up. Works on any background. |
 | `logo-mark-small.svg` | The simplified mark for 16 to 20 px. |
 | `logo-mark-mono.svg` | Shapes only, `currentColor`. For single-colour contexts. |
-| `logo-wordmark-dark.svg` | Mark, "uccharan" and "उच्चारण" in light ink, for **dark** backgrounds. Transparent. |
-| `logo-wordmark-light.svg` | The same in dark ink, for **light** backgrounds. Transparent. |
-| `banner-dark.png`, `banner-light.png` | README hero, 1600 × 480 at 2× (3200 × 960 px), rounded corners on a transparent background. |
+| `logo-wordmark-dark.svg` | Mark, "उच्चारण" and "uccharan" in ivory, for **dark** backgrounds. Transparent. |
+| `logo-wordmark-light.svg` | The same in ink, for **light** backgrounds. Transparent. |
+| `banner.png` | README hero, 2400 × 720 px, rounded corners on a transparent background. |
 | `social-preview.png` | 1280 × 640. The repository's social preview and the demo's Open Graph image. |
 | `button-live-demo.png` | "Try the live demo" button for the README. |
 | `favicon/favicon.svg` | Preferred favicon: the small drawing. |
@@ -66,23 +65,20 @@ The outlines were checked for exactly that.
 
 ## Colour
 
-The palette is bolo's.
+One palette, the same on light and dark systems.
 
-| Role | Light surfaces | Dark surfaces |
-| --- | --- | --- |
-| Brand blue (tile, primary buttons) | `#1f62b3` | `#256abf` |
-| Accent blue (lines, motif) | `#2a78d6` | `#3987e5` |
-| Ink | `#0b0b0b` | `#f0efec` |
-| Secondary text | `#63625d` | `#a3a29a` |
-| Page | `#f6f6f4` | `#0d0d0d` |
-| Card | `#fcfcfb` | `#1a1a19` |
-| Hairline | `#e1e0d9` | `#2c2c2a` |
+| Role | Colour |
+| --- | --- |
+| Vermilion (main field, tile) | `#c4321a`, with rays of `#b92d17` |
+| Marigold (borders, phonemes, buttons) | `#f9ae1b` |
+| Ivory (the line, text on vermilion, input card) | `#fff0d2` |
+| Ink (second field, text on marigold and ivory) | `#1a1233` |
 
 ## Rebuilding
 
 ```sh
 pip install fonttools uharfbuzz pillow
-python tools/brand/build.py --fonts DIR     # DIR holds the Inter and Hind .ttf files
+python tools/brand/build.py --fonts DIR     # DIR holds the Rozha One, Hind and Gentium .ttf files
 node tools/brand/render.mjs                 # needs the playwright package and its Chromium
 python tools/brand/build.py --fonts DIR --ico
 ```
