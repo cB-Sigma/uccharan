@@ -28,8 +28,7 @@ async function icon(svg, target, size) {
   await page.close();
   console.log(path.relative(process.cwd(), target));
 }
-await shot("banner-dark.html", path.join(out, "banner-dark.png"), 2000, 600, 1.6);
-await shot("banner-light.html", path.join(out, "banner-light.png"), 2000, 600, 1.6);
+await shot("banner.html", path.join(out, "banner.png"), 2000, 600, 1.2);
 await shot("social-preview.html", path.join(out, "social-preview.png"), 1280, 640, 1);
 await shot("button.html", path.join(out, "button-live-demo.png"), 400, 80, 2, "#b");
 await shot("sheet.html", path.join(work, "sheet.png"), 1100, 1000, 1);

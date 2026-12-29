@@ -1,9 +1,5 @@
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/brand/banner-dark.png">
-    <source media="(prefers-color-scheme: light)" srcset="docs/assets/brand/banner-light.png">
-    <img alt="uccharan · उच्चारण — phonemiser, text normaliser, transliterator and pronunciation engine" src="docs/assets/brand/banner-light.png" width="800">
-  </picture>
+  <img alt="uccharan · उच्चारण: text in, pronunciation out. 73 languages, in Rust, Python, JavaScript, C, Android and iOS" src="docs/assets/brand/banner.png" width="900">
 </p>
 
 <h3 align="center">Phonemiser, text normaliser, transliterator and pronunciation engine.</h3>
@@ -15,15 +11,17 @@
 
 <p align="center">
   <a href="https://github.com/cB-Sigma/uccharan/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/cB-Sigma/uccharan/actions/workflows/ci.yml/badge.svg"></a>
-  <a href="LICENSE"><img alt="Licence: Apache-2.0" src="https://img.shields.io/badge/licence-Apache--2.0-1f62b3"></a>
-  <a href="https://pypi.org/project/uccharan/"><img alt="PyPI" src="https://img.shields.io/pypi/v/uccharan?color=1f62b3"></a>
-  <a href="https://crates.io/crates/uccharan"><img alt="crates.io" src="https://img.shields.io/crates/v/uccharan?color=1f62b3"></a>
-  <a href="https://www.npmjs.com/package/uccharan"><img alt="npm" src="https://img.shields.io/npm/v/uccharan?color=1f62b3"></a>
+  <a href="LICENSE"><img alt="Licence: Apache-2.0" src="https://img.shields.io/badge/licence-Apache--2.0-c4321a"></a>
+  <a href="https://pypi.org/project/uccharan/"><img alt="PyPI" src="https://img.shields.io/pypi/v/uccharan?color=c4321a"></a>
+  <a href="https://crates.io/crates/uccharan"><img alt="crates.io" src="https://img.shields.io/crates/v/uccharan?color=c4321a"></a>
+  <a href="https://www.npmjs.com/package/uccharan"><img alt="npm" src="https://img.shields.io/npm/v/uccharan?color=c4321a"></a>
   <a href="https://doi.org/10.5281/zenodo.25708505"><img alt="DOI" src="https://zenodo.org/badge/DOI/10.5281/zenodo.25708505.svg"></a>
 </p>
 
 <p align="center">
-  <a href="https://cb-sigma.github.io/uccharan/"><img alt="Try the live demo" src="docs/assets/brand/button-live-demo.png" width="257"></a>
+  <a href="https://cb-sigma.github.io/uccharan/"><img alt="Try the live demo" src="docs/assets/brand/button-live-demo.png" width="265"></a>
+  <br>
+  <a href="https://huggingface.co/spaces/codebucketsolutions/uccharan">Hear it speak on Hugging Face</a>
 </p>
 
 <table>
@@ -84,7 +82,7 @@ C: `libuccharan` + `uccharan.h` on each
 </table>
 
 <p align="center">
-  <img alt="A tour of the live demo in improved mode: English, Hindi, Tamil, Marathi, French and German sentences with money, dates, times and phone numbers turned into the words a voice should say, each with a note on what to notice, then romanised Hindi written in Devanagari" src="docs/assets/demo/demo.gif" width="760">
+  <img alt="A tour of the live demo: English, Hindi, French and German typed in and read as phonemes, numbers and money written out as words, and romanised Hindi written in Devanagari" src="docs/assets/demo/demo.gif" width="760">
 </p>
 
 ## Contents

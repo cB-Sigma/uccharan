@@ -373,5 +373,8 @@ above.)
 ## Brand assets
 
 `docs/assets/brand` is original work for this project (Apache-2.0). The
-wordmark's letter outlines come from Inter and Hind, both under the SIL Open
-Font License 1.1; no font file is distributed.
+letter outlines of the wordmark come from Rozha One and Hind, and the words in
+the pictures are set in those and in Gentium, all under the SIL Open Font
+License 1.1. The web page of the live demo (`demo/fonts`, not in any package)
+carries Rozha One, Hind, Gentium and JetBrains Mono as WOFF2 files under the
+same licence; `demo/fonts/README.txt` has their copyright notices.
