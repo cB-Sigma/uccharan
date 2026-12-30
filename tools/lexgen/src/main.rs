@@ -24,6 +24,7 @@ mod g2p;
 mod hi;
 mod ja;
 mod lts;
+mod pack_texts;
 mod spoken;
 mod stress;
 mod th;
@@ -392,6 +393,20 @@ fn main() {
     let args: Vec<String> = std::env::args().collect();
     let cmd = args.get(1).map(String::as_str).unwrap_or("build");
     let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+    // The rule files built into the library: `texts`, or `texts check`.
+    if cmd == "texts" {
+        let path = root.join("crates/uccharan/src/texts.bin");
+        let new = pack_texts::build(&root);
+        if args.get(2).is_some_and(|a| a == "check") {
+            assert!(
+                std::fs::read(&path).unwrap() == new,
+                "texts.bin is out of date: run `cargo run --release -p uccharan-lexgen -- texts`"
+            );
+        } else {
+            std::fs::write(&path, new).unwrap();
+        }
+        return;
+    }
     let text = std::fs::read_to_string(root.join("data/sources/cmudict/cmudict.dict"))
         .expect("cmudict.dict");
     let entries = cmudict::load(&text);

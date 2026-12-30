@@ -48,85 +48,85 @@ pub struct Rbnf {
 
 /// The ordinal rule file of a language, when it has one.
 pub fn ordinal_rules_for(tag: &str) -> Option<&'static str> {
-    Some(match tag {
-        "brx" => include_str!("../lang/numbers/ord-brx.txt"),
-        "ca" => include_str!("../lang/numbers/ord-ca.txt"),
-        "cs" => include_str!("../lang/numbers/ord-cs.txt"),
-        "da" => include_str!("../lang/numbers/ord-da.txt"),
-        "de" => include_str!("../lang/numbers/ord-de.txt"),
-        "doi" => include_str!("../lang/numbers/ord-doi.txt"),
-        "el" => include_str!("../lang/numbers/ord-el.txt"),
-        "es" => include_str!("../lang/numbers/ord-es.txt"),
-        "fi" => include_str!("../lang/numbers/ord-fi.txt"),
-        "fr" | "fr-be" | "fr-ch" => include_str!("../lang/numbers/ord-fr.txt"),
-        "hu" => include_str!("../lang/numbers/ord-hu.txt"),
-        "it" => include_str!("../lang/numbers/ord-it.txt"),
-        "nb" => include_str!("../lang/numbers/ord-nb.txt"),
-        "nl" => include_str!("../lang/numbers/ord-nl.txt"),
-        "pl" => include_str!("../lang/numbers/ord-pl.txt"),
-        "ru" => include_str!("../lang/numbers/ord-ru.txt"),
-        "uk" => include_str!("../lang/numbers/ord-uk.txt"),
-        "lv" => include_str!("../lang/numbers/ord-lv.txt"),
-        "lt" => include_str!("../lang/numbers/ord-lt.txt"),
-        "et" => include_str!("../lang/numbers/ord-et.txt"),
-        "is" => include_str!("../lang/numbers/ord-is.txt"),
-        "pt" | "pt-br" => include_str!("../lang/numbers/ord-pt.txt"),
-        "ro" => include_str!("../lang/numbers/ord-ro.txt"),
+    Some(crate::texts::get(match tag {
+        "brx" => "ord-brx.txt",
+        "ca" => "ord-ca.txt",
+        "cs" => "ord-cs.txt",
+        "da" => "ord-da.txt",
+        "de" => "ord-de.txt",
+        "doi" => "ord-doi.txt",
+        "el" => "ord-el.txt",
+        "es" => "ord-es.txt",
+        "fi" => "ord-fi.txt",
+        "fr" | "fr-be" | "fr-ch" => "ord-fr.txt",
+        "hu" => "ord-hu.txt",
+        "it" => "ord-it.txt",
+        "nb" => "ord-nb.txt",
+        "nl" => "ord-nl.txt",
+        "pl" => "ord-pl.txt",
+        "ru" => "ord-ru.txt",
+        "uk" => "ord-uk.txt",
+        "lv" => "ord-lv.txt",
+        "lt" => "ord-lt.txt",
+        "et" => "ord-et.txt",
+        "is" => "ord-is.txt",
+        "pt" | "pt-br" => "ord-pt.txt",
+        "ro" => "ord-ro.txt",
         "sr" => SR,
         "hr" => HR,
         "bs" => BS,
         "sk" => SK,
         "sl" => SL,
-        "sv" => include_str!("../lang/numbers/ord-sv.txt"),
-        "cy" => include_str!("../lang/numbers/ord-cy.txt"),
-        "ka" => include_str!("../lang/numbers/ord-ka.txt"),
-        "kk" => include_str!("../lang/numbers/ord-kk.txt"),
-        "lb" => include_str!("../lang/numbers/ord-lb.txt"),
-        "tr" => include_str!("../lang/numbers/ord-tr.txt"),
+        "sv" => "ord-sv.txt",
+        "cy" => "ord-cy.txt",
+        "ka" => "ord-ka.txt",
+        "kk" => "ord-kk.txt",
+        "lb" => "ord-lb.txt",
+        "tr" => "ord-tr.txt",
         _ => return None,
-    })
+    }))
 }
 
 /// Serbian, Croatian, Bosnian and Slovak: one CLDR file holds the cardinal and the ordinal rule sets (it
 /// is both the ordinal file and the number rule file).
-const SR: &str = include_str!("../lang/numbers/ord-sr.txt");
-const HR: &str = include_str!("../lang/numbers/ord-hr.txt");
-const BS: &str = include_str!("../lang/numbers/ord-bs.txt");
-const SK: &str = include_str!("../lang/numbers/ord-sk.txt");
-const SL: &str = include_str!("../lang/numbers/ord-sl.txt");
+const SR: &str = "ord-sr.txt";
+const HR: &str = "ord-hr.txt";
+const BS: &str = "ord-bs.txt";
+const SK: &str = "ord-sk.txt";
+const SL: &str = "ord-sl.txt";
 
 /// The rule file of a language, when it has one.
 pub fn rules_for(tag: &str) -> Option<&'static str> {
-    Some(match tag {
+    Some(crate::texts::get(match tag {
         "sr" => SR,
         "hr" => HR,
         "bs" => BS,
         "sk" => SK,
         "sl" => SL,
-        "bn" => include_str!("../lang/numbers/bn.txt"),
-        "fa" => include_str!("../lang/numbers/fa.txt"),
-        "gu" => include_str!("../lang/numbers/gu.txt"),
-        "kn" => include_str!("../lang/numbers/kn.txt"),
-        "kok" => include_str!("../lang/numbers/kok.txt"),
-        "ml" => include_str!("../lang/numbers/ml.txt"),
-        "mr" => include_str!("../lang/numbers/mr.txt"),
-        "ne" => include_str!("../lang/numbers/ne.txt"),
-        "or" => include_str!("../lang/numbers/or.txt"),
-        "pa" => include_str!("../lang/numbers/pa.txt"),
-        "si" => include_str!("../lang/numbers/si.txt"),
-        "ta" => include_str!("../lang/numbers/ta.txt"),
-        "te" => include_str!("../lang/numbers/te.txt"),
-        "ur" => include_str!("../lang/numbers/ur.txt"),
-        "vi" => include_str!("../lang/numbers/vi.txt"),
-        "cy" => include_str!("../lang/numbers/cy.txt"),
-        "lb" => include_str!("../lang/numbers/lb.txt"),
-        "lv" => include_str!("../lang/numbers/lv.txt"),
-        "lt" => include_str!("../lang/numbers/lt.txt"),
-        "et" => include_str!("../lang/numbers/et.txt"),
-        "is" => include_str!("../lang/numbers/is.txt"),
-        "vi-vn-x-south" => include_str!("../lang/numbers/vi-south.txt"),
+        "bn" => "bn.txt",
+        "fa" => "fa.txt",
+        "gu" => "gu.txt",
+        "kn" => "kn.txt",
+        "kok" => "kok.txt",
+        "ml" => "ml.txt",
+        "mr" => "mr.txt",
+        "ne" => "ne.txt",
+        "or" => "or.txt",
+        "pa" => "pa.txt",
+        "si" => "si.txt",
+        "ta" => "ta.txt",
+        "te" => "te.txt",
+        "ur" => "ur.txt",
+        "vi" => "vi.txt",
+        "cy" => "cy.txt",
+        "lb" => "lb.txt",
+        "lv" => "lv.txt",
+        "lt" => "lt.txt",
+        "et" => "et.txt",
+        "is" => "is.txt",
+        "vi-vn-x-south" => "vi-south.txt",
         _ => return None,
-    })
+    }))
 }
 
 impl Rbnf {
