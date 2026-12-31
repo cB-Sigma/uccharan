@@ -4,6 +4,15 @@ import * as uccharan from "../index.js";
 
 const nfd = (s) => s.normalize("NFD");
 
+test("Kokoro Mandarin reads Latin words with the en-us front end, without en-gb", async () => {
+  assert.deepEqual(uccharan.languagesFor("我用Windows。", "cmn", "kokoro"), ["cmn"]);
+  assert.deepEqual(uccharan.languagesFor("我用Windows。", "cmn"), ["cmn", "en-gb"]);
+  assert.equal(await uccharan.phonemize("我用Windows。", { lang: "cmn", profile: "kokoro" }), "wo↓ jʊ↘ŋ wˈɪndOz.");
+  assert.equal(uccharan.isLoaded("cmn"), true);
+  assert.equal(uccharan.isLoaded("en-gb"), false);
+  assert.equal(uccharan.phonemizeSync("我用Windows。", { lang: "cmn", profile: "kokoro" }), "wo↓ jʊ↘ŋ wˈɪndOz.");
+});
+
 test("phonemize loads data lazily", async () => {
   assert.equal(uccharan.isLoaded("en-us"), false);
   assert.equal(await uccharan.phonemize("Hello, world."), "həlˈoʊ, wˈɜːld.");

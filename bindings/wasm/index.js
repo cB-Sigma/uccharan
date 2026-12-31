@@ -188,8 +188,14 @@ export function isLoaded(lang) {
 const HAS_LATIN = /[A-Za-z]/;
 const HAS_DEVANAGARI = /[ऀ-ॿ]/;
 
-/** Languages whose data a request needs (code-mixed text needs both). */
-export function languagesFor(text, lang = "en-us") {
+/**
+ * Languages whose data a request needs (code-mixed text needs both).
+ *
+ * Pass `profile` when deciding how embedded Latin words are read: the
+ * `kokoro` Mandarin front end reads them with the American English Kokoro
+ * data (loaded by `loadKokoro`), not with the en-gb word table.
+ */
+export function languagesFor(text, lang = "en-us", profile = "espeak-ipa") {
   const tag = canonical(lang);
   const need = [tag];
   const english = tag === "en-us" || tag === "en-gb";
@@ -197,7 +203,8 @@ export function languagesFor(text, lang = "en-us") {
   // foreign words with English, and Greek reads Latin words so; Tagalog
   // reads English words with American English).
   const latin = LATIN.has(tag);
-  if (!english && !latin && HAS_LATIN.test(text)) need.push(tag === "tl" ? "en-us" : "en-gb");
+  const kokoroMandarin = profile === "kokoro" && tag === "cmn";
+  if (!english && !latin && !kokoroMandarin && HAS_LATIN.test(text)) need.push(tag === "tl" ? "en-us" : "en-gb");
   if (tag !== "hi" && HAS_DEVANAGARI.test(text)) need.push("hi");
   return need;
 }
@@ -227,7 +234,7 @@ function run(text, o) {
 export async function phonemize(text, options = {}) {
   await init();
   wasmReady = true;
-  await Promise.all(languagesFor(text, options.lang).map((l) => loadLanguage(l)));
+  await Promise.all(languagesFor(text, options.lang, options.profile).map((l) => loadLanguage(l)));
   if (options.profile === "kokoro" && canonical(options.lang ?? "en-us").startsWith("en")) await loadKokoro(options.lang ?? "en-us");
   // Latin words inside Mandarin go through the Kokoro English front end.
   if (options.profile === "kokoro" && canonical(options.lang ?? "en-us") === "cmn" && /[A-Za-z]/.test(text)) await loadKokoro("en-us");
@@ -237,7 +244,7 @@ export async function phonemize(text, options = {}) {
 /** Synchronous variant; the needed languages must already be loaded. */
 export function phonemizeSync(text, options = {}) {
   if (!wasmReady) throw new Error("uccharan is not initialised: await init() and loadLanguage() first");
-  for (const l of languagesFor(text, options.lang)) {
+  for (const l of languagesFor(text, options.lang, options.profile)) {
     if (!wasm.has(l)) throw new Error(`language data for "${l}" is not loaded: await loadLanguage("${l}") first`);
   }
   return run(text, options);
