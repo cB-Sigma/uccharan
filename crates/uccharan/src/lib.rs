@@ -472,6 +472,11 @@ pub struct Options {
     pub keep_language_flags: bool,
     /// Accent used for Latin-script words inside Hindi text.
     pub embedded_english: Lang,
+    /// Chotu-specific Mandarin tone rules for the Kokoro profile (opt-in).
+    /// Applies the deterministic tone sandhi / neutral-second conventions used
+    /// by the Chotu v13 training labels. Off by default so existing Kokoro
+    /// Mandarin voices keep their reference-compatible readings.
+    pub chotu_tone: bool,
 }
 
 impl Options {
@@ -489,6 +494,7 @@ impl Options {
             } else {
                 Lang::EnGb
             },
+            chotu_tone: false,
         }
     }
 }
@@ -1976,6 +1982,26 @@ impl Phonemizer {
         )
     }
 
+    /// Official Chotu mixed-text English token: spell letter acronyms and use
+    /// the project's technical-word IPA before falling back to Kokoro English.
+    fn chotu_english_token(&self, tok: &str) -> Option<String> {
+        let upper = tok.to_ascii_uppercase();
+        if let Some(ipa) = chotu_tech_ipa(&upper) {
+            return Some(ipa.to_string());
+        }
+        if chotu_is_letter_acronym(tok) {
+            let parts: Vec<String> = tok
+                .chars()
+                .filter_map(chotu_letter_ipa)
+                .map(str::to_string)
+                .collect();
+            if parts.len() == tok.chars().count() && !parts.is_empty() {
+                return Some(chotu_join_compact(&parts));
+            }
+        }
+        self.kokoro_english(tok, Lang::EnUs)
+    }
+
     /// One line of output in a profile, as [`profile::render_text`] but with
     /// the Kokoro English front end used for [`profile::Profile::Kokoro`]
     /// when its dictionaries are loaded.
@@ -2003,8 +2029,24 @@ impl Phonemizer {
             // misaki's Chinese front end, as the Kokoro Chinese voices were trained.
             self.want(Lang::Cmn, true);
             let d = self.data[Lang::Cmn.index()].get();
-            let english = |t: &str| self.kokoro_english(t, Lang::EnUs);
-            return profile::nfd(&zh::misaki(text, d, &english))
+            // Official Chotu mixed-text frontends phonemise each English word
+            // separately; doing it as one span changes function-word stress.
+            // Keep the opt-in Chotu mode word-level for mixed text only.
+            let has_han = text.chars().any(zh::is_han);
+            let english = |t: &str| {
+                if opt.chotu_tone && has_han {
+                    let words: Vec<&str> = t.split_whitespace().collect();
+                    let parts: Vec<String> = words
+                        .iter()
+                        .filter_map(|w| self.chotu_english_token(w))
+                        .collect();
+                    if !words.is_empty() && parts.len() == words.len() {
+                        return Some(parts.join(" "));
+                    }
+                }
+                self.kokoro_english(t, Lang::EnUs)
+            };
+            return profile::nfd(&zh::misaki(text, d, &english, opt.chotu_tone))
                 .chars()
                 .filter(|c| profile::KOKORO_VOCAB.iter().any(|v| v.0 == *c))
                 .collect();
@@ -2079,4 +2121,125 @@ impl Phonemizer {
         let _ = threads;
         texts.iter().map(one).collect()
     }
+}
+
+/// Technical acronyms read as words by the official Chotu English frontend.
+fn chotu_tech_ipa(tok: &str) -> Option<&'static str> {
+    match tok {
+        "JSON" => Some("ʤˈAsᵊn"),
+        "ONNX" => Some("ˈɑnɪks"),
+        "CUDA" => Some("kˈudə"),
+        "WASM" => Some("wˈɑzᵊm"),
+        "YAML" => Some("jˈæmᵊl"),
+        "INT" => Some("ˈɪnt"),
+        "UINT" => Some("jˈuˌɪnt"),
+        "NUMPY" => Some("nˈʌmpˌI"),
+        "PYTORCH" => Some("pˈItˌɔɹʧ"),
+        "PYTHON" => Some("pˈIθˌɑn"),
+        "GITHUB" => Some("ɡˈɪthˌʌb"),
+        "GITLAB" => Some("ɡˈɪtlˌæb"),
+        "RUST" => Some("ɹˈʌst"),
+        "LINUX" => Some("lˈɪnəks"),
+        "DOCKER" => Some("dˈɑkɚ"),
+        "MACOS" => Some("mˈækˌOˌɛs"),
+        "IOS" => Some("ˈIˌOˌɛs"),
+        "LORA" => Some("lˈɔɹə"),
+        "DORA" => Some("dˈɔɹə"),
+        "GGUF" => Some("ʤˈiʤˌijˌuˌɛf"),
+        "SAFETENSORS" => Some("sˈAftˌɛnsɚz"),
+        "KUBERNETES" => Some("kˌubɚnˈɛtiz"),
+        "TENSA" => Some("tˈɛnsə"),
+        "TENSOR" => Some("tˈɛnsɚ"),
+        "QWEN" => Some("ʧwˈɛn"),
+        "LLAMA" => Some("lˈɑmə"),
+        "DEEPSEEK" => Some("dˈipsˌik"),
+        "GEMINI" => Some("ʤˈɛmənˌI"),
+        "CLAUDE" => Some("klˈɔd"),
+        "OPENAI" => Some("ˈOpənˌAˌI"),
+        "AWS" => Some("ˈAdˌʌbᵊljˌuˌɛs"),
+        "GCP" => Some("ʤˈisˌipˌi"),
+        "GRPC" => Some("ʤˈiˌɑɹpˌisˌi"),
+        "OAUTH" => Some("ˈOˌɔθ"),
+        "JWT" => Some("ʤˈAdˌʌbᵊljˌutˌi"),
+        "SIMD" => Some("sˈɪmdˌi"),
+        "WEBGPU" => Some("wˈɛbʤˌipˌijˌu"),
+        "TYPESCRIPT" => Some("tˈIpskɹˌɪpt"),
+        "JAVASCRIPT" => Some("ʤˈɑvəskɹˌɪpt"),
+        "POSTGRES" => Some("pˈOstɡɹˌɛs"),
+        "REDIS" => Some("ɹˈɛdɪs"),
+        "KAFKA" => Some("kˈɑfkə"),
+        "FASTAPI" => Some("fˈæstˌApˌiˌI"),
+        "NEXTJS" => Some("nˈɛkstʤˌAˌɛs"),
+        _ => None,
+    }
+}
+
+/// Acronyms the official Chotu frontend spells letter by letter.
+const CHOTU_SPELL_ACRONYMS: &[&str] = &[
+    "AI", "API", "ASR", "CD", "CI", "CLI", "CPU", "CSS", "CSV", "DB", "DNS", "FPS", "GPU", "HTML",
+    "HTTP", "HTTPS", "ID", "IO", "LLM", "ML", "OS", "PDF", "PNG", "PR", "QA", "QPS", "RGB", "RPC",
+    "RTF", "RTT", "SDK", "SQL", "SSH", "SSL", "TCP", "TLS", "TPS", "TTS", "UDP", "UI", "URI",
+    "URL", "UTF", "UX", "WAV", "XML",
+];
+
+fn chotu_is_letter_acronym(tok: &str) -> bool {
+    if tok.len() < 2 || tok.len() > 5 || !tok.chars().all(|c| c.is_ascii_uppercase()) {
+        return false;
+    }
+    if chotu_tech_ipa(tok).is_some() {
+        return false;
+    }
+    if CHOTU_SPELL_ACRONYMS.contains(&tok) {
+        return true;
+    }
+    !tok.chars().any(|c| "AEIOU".contains(c))
+}
+
+fn chotu_letter_ipa(c: char) -> Option<&'static str> {
+    match c {
+        'A' => Some("ˈA"),
+        'B' => Some("bˈi"),
+        'C' => Some("sˈi"),
+        'D' => Some("dˈi"),
+        'E' => Some("ˈi"),
+        'F' => Some("ˈɛf"),
+        'G' => Some("ʤˈi"),
+        'H' => Some("ˈAʧ"),
+        'I' => Some("ˈI"),
+        'J' => Some("ʤˈA"),
+        'K' => Some("kˈA"),
+        'L' => Some("ˈɛl"),
+        'M' => Some("ˈɛm"),
+        'N' => Some("ˈɛn"),
+        'O' => Some("ˈO"),
+        'P' => Some("pˈi"),
+        'Q' => Some("kjˈu"),
+        'R' => Some("ˈɑɹ"),
+        'S' => Some("ˈɛs"),
+        'T' => Some("tˈi"),
+        'U' => Some("jˈu"),
+        'V' => Some("vˈi"),
+        'W' => Some("dˈʌbᵊljˌu"),
+        'X' => Some("ˈɛks"),
+        'Y' => Some("wˈI"),
+        'Z' => Some("zˈi"),
+        _ => None,
+    }
+}
+
+/// Join letter names into one compact acronym; only the first keeps primary stress.
+fn chotu_join_compact(parts: &[String]) -> String {
+    let clean: Vec<&str> = parts
+        .iter()
+        .map(|s| s.trim())
+        .filter(|s| !s.is_empty())
+        .collect();
+    if clean.len() == 1 {
+        return clean[0].to_string();
+    }
+    let mut out = clean[0].to_string();
+    for p in &clean[1..] {
+        out.push_str(&p.replace('ˈ', "ˌ"));
+    }
+    out
 }

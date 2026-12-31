@@ -14,6 +14,8 @@ export interface PhonemizeOptions {
   normalize?: NormalizeMode;
   /** Cleaner, not reference-compatible output. */
   improved?: boolean;
+  /** Experimental Chotu Mandarin training-label tone/number/English rules (default false; Kokoro string profiles). */
+  chotuTone?: boolean;
   /** Detect romanised Hindi (experimental; `lang: "hi"` only). */
   hinglish?: boolean;
   /** Keep clause punctuation in `espeak-ipa` output (default true). */

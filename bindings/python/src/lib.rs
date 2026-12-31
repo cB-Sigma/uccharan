@@ -46,7 +46,7 @@ fn parse_profile(name: &str) -> PyResult<Profile> {
 
 /// One phoneme string for the text in the given profile.
 #[pyfunction]
-#[pyo3(signature = (text, lang, profile, normalize, improved, hinglish, punctuation, flags))]
+#[pyo3(signature = (text, lang, profile, normalize, improved, hinglish, punctuation, flags, chotu_tone=false))]
 #[allow(clippy::too_many_arguments)]
 fn render(
     py: Python<'_>,
@@ -58,19 +58,21 @@ fn render(
     hinglish: bool,
     punctuation: bool,
     flags: bool,
+    chotu_tone: bool,
 ) -> PyResult<String> {
     let opt = options(lang, normalize, improved, hinglish)?;
     let prof = parse_profile(profile)?;
     Ok(py.detach(|| {
         let mut opt = opt;
         opt.keep_language_flags = flags;
+        opt.chotu_tone = chotu_tone;
         engine().render(text, &opt, prof, punctuation)
     }))
 }
 
 /// Batch version of `render`; runs on all cores with the GIL released.
 #[pyfunction]
-#[pyo3(signature = (texts, lang, profile, normalize, improved, hinglish, punctuation))]
+#[pyo3(signature = (texts, lang, profile, normalize, improved, hinglish, punctuation, chotu_tone=false))]
 #[allow(clippy::too_many_arguments)]
 fn render_batch(
     py: Python<'_>,
@@ -81,8 +83,10 @@ fn render_batch(
     improved: bool,
     hinglish: bool,
     punctuation: bool,
+    chotu_tone: bool,
 ) -> PyResult<Vec<String>> {
-    let opt = options(lang, normalize, improved, hinglish)?;
+    let mut opt = options(lang, normalize, improved, hinglish)?;
+    opt.chotu_tone = chotu_tone;
     let prof = parse_profile(profile)?;
     Ok(py.detach(|| {
         let threads = std::thread::available_parallelism()

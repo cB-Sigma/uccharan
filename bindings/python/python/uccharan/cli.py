@@ -89,6 +89,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     ap.add_argument("-p", "--profile", default="espeak-ipa", choices=PROFILES)
     ap.add_argument("--normalize", default="natural", choices=["natural", "espeak", "off"])
     ap.add_argument("--improved", action="store_true", help="cleaner, not reference-compatible output")
+    ap.add_argument("--chotu-tone", action="store_true", help="experimental Chotu Mandarin training-label rules (kokoro profile)")
     ap.add_argument("--hinglish", action="store_true", help="detect romanised Hindi (experimental, lang hi)")
     ap.add_argument("--no-punctuation", action="store_true", help="drop clause punctuation (espeak-ipa)")
     ap.add_argument("--json", action="store_true", help="print one JSON value per input line")
@@ -108,6 +109,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                 args.profile,
                 normalize=args.normalize,
                 improved=args.improved,
+                chotu_tone=args.chotu_tone,
                 hinglish=args.hinglish,
                 punctuation=not args.no_punctuation,
             )

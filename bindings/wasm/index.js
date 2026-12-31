@@ -215,15 +215,16 @@ function run(text, o) {
   const normalize = o.normalize ?? "natural";
   const improved = Boolean(o.improved);
   const hinglish = Boolean(o.hinglish);
+  const chotuTone = Boolean(o.chotuTone);
   if (profile === "piper" || profile === "sherpa-onnx") {
     const sentences = wasm.sentences(text, lang, normalize, improved, hinglish);
     if (profile === "piper") return sentences;
     return sentences.map((s) => Array.from(s, (ch) => ch.codePointAt(0)));
   }
   if (o.wordlists && o.wordlists.length) {
-    return wasm.renderWordlists(text, lang, profile, normalize, improved, hinglish, o.punctuation !== false, Boolean(o.languageFlags), Array.from(o.wordlists));
+    return wasm.renderWordlists(text, lang, profile, normalize, improved, hinglish, o.punctuation !== false, Boolean(o.languageFlags), Array.from(o.wordlists), chotuTone);
   }
-  return wasm.render(text, lang, profile, normalize, improved, hinglish, o.punctuation !== false, Boolean(o.languageFlags));
+  return wasm.render(text, lang, profile, normalize, improved, hinglish, o.punctuation !== false, Boolean(o.languageFlags), chotuTone);
 }
 
 /**

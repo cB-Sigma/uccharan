@@ -45,6 +45,16 @@ and Bodo read as themselves, and written number words in Tamil, Kannada, Telugu 
 it to train new voices, and always drive a voice with the mode it was trained with.
 [What changes, and how to choose](https://github.com/cB-Sigma/uccharan#compatible-or-improved-choosing-a-mode).
 
+### Experimental Chotu Mandarin rules
+
+`phonemize("什么时候", { lang: "cmn", profile: "kokoro", chotuTone: true })` opts
+into the Chotu training-label conventions for Mandarin: third-tone sandhi,
+一/不 sandhi, the official neutral-tone word set, Chotu number readings (200 →
+二百), fused neutral forms such as 什么时候/不知道, and the official mixed-text
+English acronym/tech rules. The option defaults to `false` and is independent of
+`improved`; it applies to the `kokoro` and string profiles. It is experimental
+and not a claim of upstream compatibility.
+
 The WebAssembly core is about 2.3 MiB (about 850 KiB gzipped). It is built for size (opt-level
 "s": 18 % smaller than opt-level 3 and, in Node, within about 10 % of its speed; see
 [the evaluation notes](https://github.com/cB-Sigma/uccharan/blob/main/docs/evaluation.md)). It

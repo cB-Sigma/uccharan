@@ -53,6 +53,17 @@ and Bodo read as themselves, and written number words in Tamil, Kannada, Telugu 
 it to train new voices, and always drive a voice with the mode it was trained with. Numbers and dates are read as speech by default in both modes (`normalize="natural"`); `normalize="espeak"` copies espeak-ng number for number.
 [What changes, and how to choose](https://github.com/cB-Sigma/uccharan#compatible-or-improved-choosing-a-mode).
 
+### Experimental Chotu Mandarin rules
+
+`uccharan.phonemize("什么时候", "cmn", "kokoro", chotu_tone=True)` opts into
+the Chotu training-label conventions for Mandarin (`--chotu-tone` on the
+command line; also accepted by `phonemize_batch`). It applies third-tone and
+一/不 sandhi, the official neutral-tone word set, Chotu number/range readings,
+lexical readings such as 都会 and 朋友们, and the official mixed-text English
+acronym rules for the `kokoro` profile. The option defaults to `False` and is
+independent of `improved`; it is experimental and does not change the default
+Mandarin output.
+
 For code written against `phonemizer`:
 
 ```python

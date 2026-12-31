@@ -3,6 +3,7 @@
 //! (`.cargo/config.toml`).
 
 use uccharan::normalize_api::{normalize, NormOptions};
+use uccharan::profile::Profile;
 use uccharan::{Lang, Mode, Normalize, Options, Phonemizer};
 
 fn compat(p: &Phonemizer, text: &str) -> String {
@@ -19,6 +20,65 @@ fn improved(p: &Phonemizer, text: &str) -> String {
     let mut o = Options::new(Lang::Cmn);
     o.mode = Mode::Improved;
     p.phonemize(text, &o)
+}
+
+#[test]
+fn chotu_tone_opt_in_matches_training_conventions() {
+    let p = Phonemizer::new();
+    let mut o = Options::new(Lang::Cmn);
+    o.chotu_tone = true;
+    let k = |t: &str| p.render(t, &o, Profile::Kokoro, true).replace(' ', "");
+    // Third-tone sandhi, 一 before a fourth tone, and official neutral-second.
+    assert_eq!(k("广场"), "kwa↗ŋꭧʰa↓ŋ");
+    assert_eq!(k("一样"), "i↗ja↘ŋ");
+    assert_eq!(k("认识"), "ɻə↘nʂɨ");
+    assert_eq!(k("太阳"), "tʰai↘jaŋ");
+    // official_python keeps kinship second syllables and 第一/统一 full.
+    assert_eq!(k("妈妈"), "ma→ma→");
+    assert_eq!(k("第一"), "ti↘i→");
+    assert_eq!(k("统一"), "tʰʊ↓ŋi→");
+    // Official English acronym spelling in mixed text.
+    assert!(k("请打开 PDF 文件").contains("pˈidˌiˌɛf"));
+    assert!(k("请用 CPU 和 GPU").contains("sˈipˌijˌu"));
+    // Chotu number readings use 二 (二百/二千), matching the training labels,
+    // and fused jieba-split neutral words keep their neutral final tone.
+    assert!(k("200 grams").contains("ɚ↘pai↓"));
+    assert_eq!(k("什么时候"), "ʂə↗nmɤʂɨ↗xou");
+    assert_eq!(k("不知道"), "pu↘ꭧɨ→tau");
+    // General 时候/知道 suffix words are not neutralised when official keeps
+    // them as one word.
+    assert!(k("有时候").ends_with("xou↘"));
+    assert!(k("小朋友").ends_with("ŋjou↓"));
+    // Lexical readings and numeric ranges where official jieba differs from
+    // Kokoro's isolated readings.
+    assert_eq!(k("朋友们好"), "pʰə↗ŋjoumənxau↓");
+    assert_eq!(k("小朋友们好"), "ɕjau↓pʰə↗ŋjou↓mənxau↓");
+    assert_eq!(k("好朋友们"), "xau↓pʰə↗ŋjoumən");
+    assert_eq!(k("干嘛不骂"), "ka↘nma↗pu↗ma↘");
+    assert_eq!(k("合得来"), "xɤ↗tɤ↗lai↗");
+    assert_eq!(k("都会来"), "tou→xwei↘lai↗");
+    assert_eq!(k("大都会"), "ta↘tu→xwei↘");
+    assert_eq!(k("都会区"), "tu→xwei↘ʨʰy→");
+    assert_eq!(k("都会圈"), "tou→xwei↘ʨʰɥɛ→n");
+    assert_eq!(
+        k("1775-1817"),
+        "i↘ʨʰjɛ→nʨʰi→pai↓ʨʰi→ʂɨ↗u↓i↘ʨʰjɛ→npa→pai↓i↘ʂɨ↗ʨʰi→"
+    );
+    assert_eq!(
+        k("1882--1944"),
+        "i↘ʨʰjɛ→npa→pai↓pa→ʂɨ↗ɚ↘i↘ʨʰjɛ→nʨjou↗pai↓sɨ↘ʂɨ↗sɨ↘"
+    );
+    assert_eq!(k("19-20世纪"), "ʂɨ↗ʨjou↓ɚ↘ʂɨ↗ʂɨ↘ʨi↘");
+    assert_eq!(k("2005-2014"), "ɚ↘ʨʰjɛ→nli↗ŋu↓ɚ↘ʨʰjɛ→nli↗ŋi↘ʂɨ↗sɨ↘");
+    // Default Kokoro path must not change when the option is off.
+    let base = Phonemizer::new();
+    assert_eq!(
+        base.render("广场", &Options::new(Lang::Cmn), Profile::Kokoro, true),
+        "kwa↓ŋꭧʰa↓ŋ"
+    );
+    assert!(base
+        .render("都会来", &Options::new(Lang::Cmn), Profile::Kokoro, true)
+        .contains("tu→xwei↘"));
 }
 
 #[test]

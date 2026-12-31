@@ -857,20 +857,237 @@ fn misaki_syllable(syl: &str, tone: u8, out: &mut String) {
 }
 
 /// Mandarin in the symbols Kokoro's Chinese voices were trained on: the
+/// Neutral-second words from the official Python frontend used to generate
+/// the Chotu v13 training labels (see `bilingual_frontend.py`).
+const CHOTU_NEUTRAL_SECOND: &[&str] = &[
+    "认识", "知道", "时候", "朋友", "东西", "事情", "地方", "什么", "怎么", "喜欢", "明白", "告诉",
+    "意思", "关系", "便宜", "清楚", "舒服", "麻烦", "客气", "玻璃", "衣服", "眼睛", "耳朵", "头发",
+    "名字", "声音", "太阳", "月亮", "先生", "学生", "医生", "我们", "你们", "他们", "她们", "它们",
+];
+
+/// Fused words that the official frontend's jieba split still neutralises the
+/// final neutral-second word for (什么|时候, 不|知道). General suffixes such as
+/// 有时候 / 小时候 are single jieba words in the official output and keep their
+/// full tone, so only these lexical forms are matched.
+const CHOTU_NEUTRAL_SUFFIX: &[&str] = &["什么时候", "不知道"];
+
+/// Words whose 一 keeps its first tone in the official Python frontend.
+const CHOTU_YI_KEEP_FIRST: &[&str] = &[
+    "第一", "第二", "第三", "统一", "之一", "唯一", "单一", "一一",
+];
+
+/// Apply the official Python frontend's deterministic tone rules to words from
+/// `words_of`. This intentionally mirrors `BilingualFrontend._zh_sandhi_tokens`
+/// (third-tone runs, 一/不 sandhi, `_NEUTRAL_SECOND`, `_YI_KEEP_FIRST`) so the
+/// opt-in Chotu mode can reproduce training-label readings.
+fn chotu_tone_rules(words: &mut [Word]) {
+    for w in words.iter_mut() {
+        let neutral = if w.syls.len() == 2 && CHOTU_NEUTRAL_SECOND.contains(&w.text.as_str()) {
+            true
+        } else {
+            w.syls.len() > 2 && CHOTU_NEUTRAL_SUFFIX.contains(&w.text.as_str())
+        };
+        if neutral {
+            if let Some(last) = w.syls.last_mut() {
+                last.set_tone(5);
+            }
+        }
+    }
+
+    // Entries are per syllable, in reading order, carrying their word index so
+    // run-length rules can see jieba-style word boundaries.
+    let mut entries: Vec<(usize, usize, char)> = Vec::new();
+    for (wi, w) in words.iter().enumerate() {
+        for si in 0..w.syls.len() {
+            let ch = w.chars.get(si).copied().unwrap_or(' ');
+            entries.push((wi, si, ch));
+        }
+    }
+    let tone_of = |w: &[Word], e: (usize, usize, char)| w[e.0].syls[e.1].tone();
+
+    // 不 before a fourth tone becomes rising.
+    for k in 0..entries.len().saturating_sub(1) {
+        if entries[k].2 == '不' && tone_of(words, entries[k + 1]) == 4 {
+            let (wi, si, _) = entries[k];
+            words[wi].syls[si].set_tone(2);
+        }
+    }
+    // 一 before a fourth tone becomes rising; otherwise before tones 1–3 it
+    // becomes falling. Counting/ordinal words are kept by the list above.
+    for k in 0..entries.len().saturating_sub(1) {
+        if entries[k].2 != '一' {
+            continue;
+        }
+        let (wi, si, _) = entries[k];
+        if CHOTU_YI_KEEP_FIRST.contains(&words[wi].text.as_str()) {
+            continue;
+        }
+        match tone_of(words, entries[k + 1]) {
+            4 => words[wi].syls[si].set_tone(2),
+            1 | 2 | 3 => words[wi].syls[si].set_tone(4),
+            _ => {}
+        }
+    }
+    // Third-tone runs: the same word-boundary heuristics as the official
+    // frontend, including the three/four-syllable exceptions.
+    let mut i = 0;
+    while i < entries.len() {
+        if tone_of(words, entries[i]) != 3 {
+            i += 1;
+            continue;
+        }
+        let mut j = i;
+        while j < entries.len() && tone_of(words, entries[j]) == 3 {
+            j += 1;
+        }
+        let run = j - i;
+        if run == 2 {
+            let (wi, si, _) = entries[i];
+            words[wi].syls[si].set_tone(2);
+        } else if run >= 3 {
+            for k in i..j - 1 {
+                let (wi, si, _) = entries[k];
+                let wi_next = entries[k + 1].0;
+                let mut keep = false;
+                if run == 3 && k == i && wi != wi_next && wi_next == entries[k + 2].0 {
+                    keep = true;
+                }
+                if run >= 4
+                    && k > i
+                    && k + 2 < j
+                    && wi != wi_next
+                    && wi == entries[k - 1].0
+                    && wi_next == entries[k + 2].0
+                {
+                    keep = true;
+                }
+                if !keep {
+                    words[wi].syls[si].set_tone(2);
+                }
+            }
+        }
+        i = j;
+    }
+}
+
+/// The official frontend's jieba split reads 都 in 都会 as dōu in ordinary
+/// contexts (都会来/都会有), but keeps dū in the noun uses 大都会 and 都会区.
+/// This is a lexical polyphone, not a tone-sandhi rule.
+fn chotu_duhui_rules(t: &Tables<'_>, words: &mut [Word]) {
+    // Pinyin `dou` is the unaspirated [t] of 都 (dōu); `tou` would be [tʰ].
+    let Some(tou) = t.reading_of("dou", 1) else {
+        return;
+    };
+    let mut fixes = Vec::new();
+    for (wi, w) in words.iter().enumerate() {
+        for (ci, &ch) in w.chars.iter().enumerate() {
+            if ch != '都' {
+                continue;
+            }
+            let next = w
+                .chars
+                .get(ci + 1)
+                .copied()
+                .or_else(|| words.get(wi + 1).and_then(|n| n.chars.first()).copied());
+            if !matches!(next, Some('会') | Some('會')) {
+                continue;
+            }
+            let prev = if ci > 0 {
+                w.chars.get(ci - 1).copied()
+            } else {
+                words
+                    .get(wi.wrapping_sub(1))
+                    .and_then(|p| p.chars.last())
+                    .copied()
+            };
+            let after = if ci + 2 < w.chars.len() {
+                w.chars.get(ci + 2).copied()
+            } else if ci + 1 < w.chars.len() {
+                words.get(wi + 1).and_then(|n| n.chars.first()).copied()
+            } else {
+                words
+                    .get(wi + 1)
+                    .and_then(|n| n.chars.get(1))
+                    .copied()
+                    .or_else(|| words.get(wi + 2).and_then(|n| n.chars.first()).copied())
+            };
+            if prev == Some('大') || matches!(after, Some('区') | Some('區')) {
+                continue;
+            }
+            fixes.push((wi, ci));
+        }
+    }
+    for (wi, ci) in fixes {
+        if let Some(syl) = words[wi].syls.get_mut(ci) {
+            syl.id = tou;
+        }
+    }
+}
+
+/// Small lexical readings where the official jieba split differs from the
+/// Kokoro readings: 朋友们 (but not 小朋友们/男朋友们/女朋友们/老朋友们),
+/// 干嘛 (嘛 má), and 合得来 (得 dé).
+fn chotu_lexical_rules(words: &mut [Word]) {
+    let chars: Vec<char> = words.iter().flat_map(|w| w.chars.iter().copied()).collect();
+    let positions: Vec<(usize, usize)> = words
+        .iter()
+        .enumerate()
+        .flat_map(|(wi, w)| (0..w.chars.len()).map(move |si| (wi, si)))
+        .collect();
+    let mut tone_fixes: Vec<(usize, usize, u8)> = Vec::new();
+    for k in 0..chars.len() {
+        if chars[k] == '朋' && chars.get(k + 1) == Some(&'友') && chars.get(k + 2) == Some(&'们')
+        {
+            let prev = k.checked_sub(1).and_then(|p| chars.get(p)).copied();
+            if !matches!(prev, Some('小') | Some('男') | Some('女') | Some('老')) {
+                if let Some(&(wi, si)) = positions.get(k + 1) {
+                    tone_fixes.push((wi, si, 5));
+                }
+            }
+        }
+        if chars[k] == '干' && chars.get(k + 1) == Some(&'嘛') {
+            if let Some(&(wi, si)) = positions.get(k + 1) {
+                tone_fixes.push((wi, si, 2));
+            }
+        }
+        if chars[k] == '合' && chars.get(k + 1) == Some(&'得') && chars.get(k + 2) == Some(&'来')
+        {
+            if let Some(&(wi, si)) = positions.get(k + 1) {
+                tone_fixes.push((wi, si, 2));
+            }
+        }
+    }
+    for (wi, si, tone) in tone_fixes {
+        if let Some(syl) = words[wi].syls.get_mut(si) {
+            syl.set_tone(tone);
+        }
+    }
+}
+
 /// output of misaki's Chinese front end as kokoro builds it for Kokoro-82M
 /// (jieba's words, each word's syllables written together with no tone
 /// sandhi beyond the lexical 一 and 不, words separated by spaces,
 /// punctuation as the Western marks). Numbers are read out first. `english`
 /// reads a stretch of Latin letters (misaki passes the letters through,
 /// which a Kokoro voice cannot say).
-pub fn misaki(text: &str, pack: Option<&Data>, english: &dyn Fn(&str) -> Option<String>) -> String {
+pub fn misaki(
+    text: &str,
+    pack: Option<&Data>,
+    english: &dyn Fn(&str) -> Option<String>,
+    chotu_tone: bool,
+) -> String {
     let Some(t) = pack.and_then(Tables::new) else {
         return String::new();
     };
     let wide: String = text.chars().map(fullwidth).collect();
     let mut s = String::with_capacity(wide.len() + 16);
     let mut at = 0;
-    for p in norm::pieces(&wide, norm::Style::Natural { yao: false }) {
+    let number_style = if chotu_tone {
+        norm::Style::Chotu
+    } else {
+        norm::Style::Natural { yao: false }
+    };
+    for p in norm::pieces(&wide, number_style) {
         s.push_str(&wide[at..p.range.start]);
         s.push_str(&p.words);
         at = p.range.end;
@@ -886,28 +1103,66 @@ pub fn misaki(text: &str, pack: Option<&Data>, english: &dyn Fn(&str) -> Option<
                 .iter()
                 .position(|&x| !is_han(x))
                 .map_or(chars.len(), |k| i + k);
-            // No context rules: misaki reads each word by itself.
-            let words = words_of(&t, &chars[i..end]);
-            for (k, w) in words.iter().enumerate() {
-                if k > 0 {
-                    out.push(' ');
-                }
-                let simp: Vec<u16> = w
-                    .chars
-                    .iter()
-                    .map(|&c| u16::try_from(t.simplified(c) as u32).unwrap_or(0))
-                    .collect();
-                if let Some(r) = t.kokoro_reading(&simp) {
-                    for id in r.chunks_exact(2).map(|b| u16::from_le_bytes([b[0], b[1]])) {
-                        misaki_syllable(t.syllable(id), (id & 7) as u8, &mut out);
+            let mut words = words_of(&t, &chars[i..end]);
+            if chotu_tone {
+                // Start from the readings Kokoro's Chinese voices were trained
+                // on (the ZHKO overrides), then apply the Chotu tone rules.
+                for w in words.iter_mut() {
+                    let simp: Vec<u16> = w
+                        .chars
+                        .iter()
+                        .map(|&c| u16::try_from(t.simplified(c) as u32).unwrap_or(0))
+                        .collect();
+                    if let Some(r) = t.kokoro_reading(&simp) {
+                        let syls: Vec<Syl> = r
+                            .chunks_exact(2)
+                            .map(|b| Syl {
+                                id: u16::from_le_bytes([b[0], b[1]]),
+                                erhua: false,
+                            })
+                            .collect();
+                        if syls.len() == w.chars.len() {
+                            w.syls = syls;
+                        }
                     }
-                    continue;
                 }
-                for syl in &w.syls {
-                    misaki_syllable(t.syllable(syl.id), syl.tone(), &mut out);
-                    if syl.erhua {
-                        // pypinyin reads the suffix as its own syllable.
-                        misaki_syllable("er", 2, &mut out);
+                chotu_duhui_rules(&t, &mut words);
+                chotu_lexical_rules(&mut words);
+                chotu_tone_rules(&mut words);
+                for (k, w) in words.iter().enumerate() {
+                    if k > 0 {
+                        out.push(' ');
+                    }
+                    for syl in &w.syls {
+                        misaki_syllable(t.syllable(syl.id), syl.tone(), &mut out);
+                        if syl.erhua {
+                            misaki_syllable("er", 2, &mut out);
+                        }
+                    }
+                }
+            } else {
+                // No context rules: misaki reads each word by itself.
+                for (k, w) in words.iter().enumerate() {
+                    if k > 0 {
+                        out.push(' ');
+                    }
+                    let simp: Vec<u16> = w
+                        .chars
+                        .iter()
+                        .map(|&c| u16::try_from(t.simplified(c) as u32).unwrap_or(0))
+                        .collect();
+                    if let Some(r) = t.kokoro_reading(&simp) {
+                        for id in r.chunks_exact(2).map(|b| u16::from_le_bytes([b[0], b[1]])) {
+                            misaki_syllable(t.syllable(id), (id & 7) as u8, &mut out);
+                        }
+                        continue;
+                    }
+                    for syl in &w.syls {
+                        misaki_syllable(t.syllable(syl.id), syl.tone(), &mut out);
+                        if syl.erhua {
+                            // pypinyin reads the suffix as its own syllable.
+                            misaki_syllable("er", 2, &mut out);
+                        }
                     }
                 }
             }

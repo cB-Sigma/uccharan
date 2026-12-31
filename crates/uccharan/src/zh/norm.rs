@@ -44,6 +44,9 @@ pub enum Style {
         /// 幺 for the digit 1 in telephone numbers.
         yao: bool,
     },
+    /// Chotu training-label numbers: digit 2 reads 二 (not 两) as in the
+    /// official Python frontend's deterministic number normaliser.
+    Chotu,
     /// The Mandarin reference voice's readings, a word per group
     /// (space-separated).
     Espeak,
@@ -75,6 +78,8 @@ impl Style {
     fn v(self) -> &'static Var {
         if self.yue() {
             &YUE
+        } else if matches!(self, Style::Chotu) {
+            &CHOTU
         } else {
             &CMN
         }
@@ -105,6 +110,17 @@ struct Var {
 
 const CMN: Var = Var {
     liang: '两',
+    scales: ["", "万", "亿", "万亿", "亿亿"],
+    dian: '点',
+    fu: '负',
+    hao: '号',
+    measures: "个只本张次位条件天点岁种斤米块元分辆把份家台双对头匹口所间座栋层道门节句篇首部棵朵片颗粒杯瓶碗盘箱包袋套项批群支枝根架艘封场届周年月小号",
+};
+
+/// Chotu's training labels use 二 for numeric 2 (二百/二千/二万) rather than
+/// the natural-Mandarin 两 used by `CMN`.
+const CHOTU: Var = Var {
+    liang: '二',
     scales: ["", "万", "亿", "万亿", "亿亿"],
     dian: '点',
     fu: '负',
@@ -482,7 +498,10 @@ pub fn pieces(text: &str, style: Style) -> Vec<Piece> {
         if c == b'-' && b.get(i + 1).is_some_and(u8::is_ascii_digit) && !espeak {
             // A minus sign: not after a digit or a letter.
             let prev = text[..i].chars().next_back();
-            if !prev.is_some_and(|p| p.is_ascii_alphanumeric()) {
+            // Chotu dates written with a double dash (1882--1944) are ranges,
+            // not a minus sign on the second number.
+            let double_dash = style == Style::Chotu && prev == Some('-');
+            if !prev.is_some_and(|p| p.is_ascii_alphanumeric()) && !double_dash {
                 let e = digits_at(b, i + 1, true);
                 if !(b.get(e) == Some(&b'-') || b.get(e) == Some(&b'.')) {
                     out.push(Piece {
@@ -611,7 +630,13 @@ pub fn pieces(text: &str, style: Style) -> Vec<Piece> {
                 || (groups == 1 && ds.len() == 11 && ds.starts_with('1'))
                 || (groups == 1 && ds.len() >= 7 && ds.starts_with('0'))
                 || (groups == 1 && ds.len() >= 3 && ds.len() <= 5 && rest.starts_with("号房"));
-            if phone {
+            let chotu_year_range = style == Style::Chotu
+                && groups == 2
+                && text[i..end]
+                    .split(['-', ' '])
+                    .filter(|g| !g.is_empty())
+                    .all(|g| g.len() == 4);
+            if phone && !chotu_year_range {
                 let words: Vec<String> = text[i..end]
                     .split(['-', ' '])
                     .map(|g| digit_words(g, yao))
@@ -674,15 +699,24 @@ pub fn pieces(text: &str, style: Style) -> Vec<Piece> {
             i = end;
             continue;
         }
-        // Ranges: 3-5 → 三到五 (Cantonese writing: 三至五).
+        // Ranges: 3-5 → 三到五 (Cantonese writing: 三至五). The Chotu
+        // training labels keep the written hyphen instead.
         if !espeak && b.get(e) == Some(&b'-') && b.get(e + 1).is_some_and(u8::is_ascii_digit) {
             let f = digits_at(b, e + 1, true);
             let to = if yue && !style.spoken() { "至" } else { "到" };
-            let words = format!(
-                "{}{to}{}",
-                number_words(ds, style),
-                number_words(&text[e + 1..f], style)
-            );
+            let words = if style == Style::Chotu {
+                format!(
+                    "{}-{}",
+                    number_words(ds, style),
+                    number_words(&text[e + 1..f], style)
+                )
+            } else {
+                format!(
+                    "{}{to}{}",
+                    number_words(ds, style),
+                    number_words(&text[e + 1..f], style)
+                )
+            };
             out.push(Piece {
                 range: i..f,
                 words,

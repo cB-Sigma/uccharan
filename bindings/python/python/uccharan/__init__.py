@@ -137,6 +137,7 @@ def phonemize(
     hinglish: bool = ...,
     punctuation: bool = ...,
     language_flags: bool = ...,
+    chotu_tone: bool = ...,
 ) -> str: ...
 @overload
 def phonemize(
@@ -149,6 +150,7 @@ def phonemize(
     hinglish: bool = ...,
     punctuation: bool = ...,
     language_flags: bool = ...,
+    chotu_tone: bool = ...,
 ) -> list[str]: ...
 @overload
 def phonemize(
@@ -161,6 +163,7 @@ def phonemize(
     hinglish: bool = ...,
     punctuation: bool = ...,
     language_flags: bool = ...,
+    chotu_tone: bool = ...,
 ) -> list[list[int]]: ...
 def phonemize(
     text: str,
@@ -172,6 +175,7 @@ def phonemize(
     hinglish: bool = False,
     punctuation: bool = True,
     language_flags: bool = False,
+    chotu_tone: bool = False,
 ) -> Union[str, list[str], list[list[int]]]:
     """Convert text to phonemes.
 
@@ -193,14 +197,17 @@ def phonemize(
     cleaner readings described in docs/improved-mode.md. ``hinglish=True``
     (Hindi only, experimental) detects romanised Hindi. ``language_flags=True``
     brackets words read by another language's rules with ``(en)``/``(hi)``
-    markers in ``espeak-ipa`` output.
+    markers in ``espeak-ipa`` output. ``chotu_tone=True`` opts into the
+    experimental Chotu Mandarin training-label rules for the ``kokoro``
+    profile (third-tone/一/不 sandhi, neutral words, Chotu number and range
+    readings, 都会, and mixed-text English acronyms); it defaults to False.
     """
     _need(lang, profile, text)
     if profile == "piper":
         return _native.sentences(text, lang, normalize, improved, hinglish)
     if profile == "sherpa-onnx":
         return _native.codepoints(text, lang, normalize, improved, hinglish)
-    return _native.render(text, lang, profile, normalize, improved, hinglish, punctuation, language_flags)
+    return _native.render(text, lang, profile, normalize, improved, hinglish, punctuation, language_flags, chotu_tone)
 
 
 def phonemize_batch(
@@ -212,6 +219,7 @@ def phonemize_batch(
     improved: bool = False,
     hinglish: bool = False,
     punctuation: bool = True,
+    chotu_tone: bool = False,
 ) -> list[str]:
     """Phonemize many texts on all CPU cores (the GIL is released).
 
@@ -221,7 +229,7 @@ def phonemize_batch(
     """
     texts = list(texts)
     _need(lang, profile, texts)
-    return _native.render_batch(texts, lang, profile, normalize, improved, hinglish, punctuation)
+    return _native.render_batch(texts, lang, profile, normalize, improved, hinglish, punctuation, chotu_tone)
 
 
 def sentences(text: str, lang: str = "en-us", *, normalize: str = "natural", improved: bool = False, hinglish: bool = False) -> list[str]:

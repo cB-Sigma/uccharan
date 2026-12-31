@@ -15,6 +15,18 @@ def test_version_and_constants():
     assert "hi" in uccharan.LANGUAGES and "sherpa-onnx" in uccharan.PROFILES
 
 
+def test_chotu_tone_is_opt_in():
+    assert uccharan.phonemize("广场", "cmn", "kokoro") == "kwa↓ŋꭧʰa↓ŋ"
+    assert uccharan.phonemize("广场", "cmn", "kokoro", chotu_tone=True) == "kwa↗ŋꭧʰa↓ŋ"
+    assert uccharan.phonemize("什么时候", "cmn", "kokoro", chotu_tone=True) == "ʂə↗nmɤʂɨ↗xou"
+    assert uccharan.phonemize("200 grams", "cmn", "kokoro", chotu_tone=True) == "ɚ↘pai↓ ɡɹˈæmz"
+    assert uccharan.phonemize("都会来", "cmn", "kokoro", chotu_tone=True) == "tou→xwei↘ lai↗"
+    assert uccharan.phonemize_batch(["广场", "什么时候"], "cmn", "kokoro", chotu_tone=True) == [
+        "kwa↗ŋꭧʰa↓ŋ",
+        "ʂə↗nmɤʂɨ↗xou",
+    ]
+
+
 def test_english_basic():
     assert uccharan.phonemize("Hello, world.") == "həlˈoʊ, wˈɜːld."
     assert uccharan.phonemize("Hello, world.", punctuation=False) == "həlˈoʊ wˈɜːld"

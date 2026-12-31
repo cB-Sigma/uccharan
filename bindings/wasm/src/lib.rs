@@ -77,12 +77,14 @@ pub fn render(
     hinglish: bool,
     punctuation: bool,
     flags: bool,
+    chotu_tone: bool,
 ) -> Result<String, JsError> {
     let opt = options(lang_tag, normalize, improved, hinglish)?;
     let prof = Profile::parse(profile_name)
         .ok_or_else(|| JsError::new(&format!("unknown profile \"{profile_name}\"")))?;
     let mut opt = opt;
     opt.keep_language_flags = flags;
+    opt.chotu_tone = chotu_tone;
     Ok(ENGINE.with(|e| e.borrow().render(text, &opt, prof, punctuation)))
 }
 
@@ -219,9 +221,11 @@ pub fn render_wordlists(
     punctuation: bool,
     flags: bool,
     lists: Vec<String>,
+    chotu_tone: bool,
 ) -> Result<String, JsError> {
     let mut opt = options(lang_tag, normalize, improved, hinglish)?;
     opt.keep_language_flags = flags;
+    opt.chotu_tone = chotu_tone;
     let prof = Profile::parse(profile_name)
         .ok_or_else(|| JsError::new(&format!("unknown profile \"{profile_name}\"")))?;
     let lists = parse_lists(&lists)?;
