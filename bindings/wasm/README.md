@@ -45,7 +45,7 @@ and Bodo read as themselves, and written number words in Tamil, Kannada, Telugu 
 it to train new voices, and always drive a voice with the mode it was trained with.
 [What changes, and how to choose](https://github.com/cB-Sigma/uccharan#compatible-or-improved-choosing-a-mode).
 
-The WebAssembly core is about 2.3 MiB (about 850 KiB gzipped). It is built for size (opt-level
+The WebAssembly core is about 2.1 MiB (about 1 MiB gzipped). It is built for size (opt-level
 "s": 18 % smaller than opt-level 3 and, in Node, within about 10 % of its speed; see
 [the evaluation notes](https://github.com/cB-Sigma/uccharan/blob/main/docs/evaluation.md)). It
 includes the readers that cannot

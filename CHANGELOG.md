@@ -17,7 +17,8 @@ All notable changes are listed here. The format follows
 - **The rule files of the languages are built in packed**: the WebAssembly core is 2.2 MB (was 3.1 MB) and
   the Python extension 5.2 MB (was 6.2 MB).
 - In exchange a sentence takes longer, up to about 1.75 times in the languages measured (still about a tenth
-  of a millisecond), and the first call in a language 5 to 55 ms more. See
+  of a millisecond), and the first call in a language 5 to 55 ms more, which makes start-up slower than
+  espeak-ng's in most languages. See
   [the evaluation notes](docs/evaluation.md#smaller-dictionaries-150).
 - **Pack files of this version need this version**: uccharan 1.4 and older cannot read them. Packs of
   older versions can still be read from their bytes with `load_pack`.
