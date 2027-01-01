@@ -951,7 +951,7 @@ project, with respellings such as что = што, конечно = конешн
 `Тому` the dative of Tom, against `тому` in `тому назад`), the optional stress pack, endings that
 fix the stress (`-ация`, `-ение`, `-ировать`; inflectional endings leave it on the stem), and a
 default. The pack (`uccharan.load_pack("stress-ru")`, `loadStress("ru")` in JavaScript, `--pack
-stress-ru.ucd` on the command line; 5.5 MB) holds the stressed vowel of 929 k word forms from
+stress-ru.ucd` on the command line; 2.7 MB) holds the stressed vowel of 929 k word forms from
 English Wiktionary's inflection tables and restores ё where the text writes е (`еще` → ещё). It is
 CC BY-SA 4.0, so it is not part of the Apache-2.0 packages and is never fetched by itself. The
 letters are then read with аканье and иканье (unstressed о а [ɐ] before the stress and at the
@@ -1285,7 +1285,7 @@ symbol uccharan writes for the held-out sentences is in the Piper voice's phonem
 written for uccharan from the Wikipedia pages "Thai language", "Thai script", "Help:IPA/Thai" and
 "Thai numerals" and Smyth, *Thai: An Essential Grammar* (2002); not from espeak-ng. Thai is
 written without spaces between words: with the `th` pack loaded (PyThaiNLP's word list with Thai
-National Corpus frequencies, CC0-1.0; 0.9 MB), a run of Thai letters is cut into words along the
+National Corpus frequencies, CC0-1.0; 0.2 MB), a run of Thai letters is cut into words along the
 cheapest path through the dictionary, never inside a cluster of a consonant and its signs;
 without the pack every syllable is read as a word. Each word is cut into syllables along the
 reading with the fewest unwritten vowels (a written vowel costs least, an unwritten o between two
@@ -1461,7 +1461,7 @@ vowel and [u̯] before a consonant or at the end (вовк, вчора), soft co
 long soft consonants (життя, знання, зілля), regressive voicing without final devoicing (боротьба
 [dʲb], дуб [b]), г before к т as [x] (легко, нігті), дц тц as [ts], and -ться as [tsʲːɐ]. The stress
 comes from a stress mark in the text, the 0.8 k frequent words of `[stress]` (0.3 k written out, the rest left to the rules), the optional pack `stress-uk`
-(361 k forms from Wiktionary, CC BY-SA 4.0, 2.1 MB) and endings. **Compatible mode** follows the
+(361 k forms from Wiktionary, CC BY-SA 4.0, 1.1 MB) and endings. **Compatible mode** follows the
 espeak-ng 1.52 voice the Piper `uk_UA` voices were trained on: its default stress on the second
 syllable from the end (`compat-stress = penult`; its own word list is not copied), dental t̪, β for
 в, iː for і, ɲ ʎ and j before я ю є, no vowel reduction but е before the stress. Numbers follow
@@ -1738,7 +1738,7 @@ reduced stress of listed words, its number words), only its rules for words it d
 
 `cmn` (also `zh`, `zh-cn`, `zh-hans`, `zh-sg`, `zh-tw`, `zh-hant`, `zho`, `chi`): Mandarin in
 simplified or traditional characters, read by its own front end (`crates/uccharan/src/zh/`) from
-the `cmn` pack (2.0 MB, fetched on first use like the other word tables; nothing Mandarin is
+the `cmn` pack (0.8 MB, fetched on first use like the other word tables; nothing Mandarin is
 compiled into the WebAssembly core but the reader). Traditional text is read with the
 pronunciations of mainland Putonghua (its characters are looked up by their simplified forms);
 Taiwanese Guoyu readings (垃圾 lèsè, 和 hàn) are not modelled.
@@ -1789,7 +1789,7 @@ classes the reference can write (1 and 4 together, 2, 3, neutral) 2.4 % wrong ag
 `yue` (also `yue-hk`, `zh-hk`, `zh-yue`, `zh-mo`, `yue-hant`, `yue-hans`, `cantonese`): Hong Kong
 Cantonese in traditional characters (or simplified ones, read by their traditional forms), read
 by the Mandarin front end (`crates/uccharan/src/zh/`: the same segmentation and tables, with
-`jyutping.rs` for the sounds) from the `yue` pack (1.3 MB, fetched on first use like the other word
+`jyutping.rs` for the sounds) from the `yue` pack (0.5 MB, fetched on first use like the other word
 tables; the WebAssembly core gains 20 KB of reader and no table). Nothing comes from espeak-ng's
 data or rules; it was only run as a black box.
 
@@ -1932,13 +1932,13 @@ with its own front end, `crates/uccharan/src/ja/`. Japanese is written without s
 has several readings (on and kun readings, voiced in compounds by rendaku: 人々 ひとびと, 本棚
 ほんだな), so the words and their readings come from a dictionary, not from rules:
 
-1. **Dictionary and segmentation** (`ja/dict.rs`). The `ja` pack (8.4 MB; BSD-3-Clause) is the
+1. **Dictionary and segmentation** (`ja/dict.rs`). The `ja` pack (3.3 MB; BSD-3-Clause) is the
    dictionary of Open JTalk 1.11: NAIST-jdic's 487 k words with their part of speech, word cost,
    pronunciation in katakana and accent type, and its 1,377 × 1,377 connection-cost matrix. Each
    clause is read as a lattice of the dictionary words that start at each letter, plus MeCab-style
    unknown words for runs of kanji, kana and katakana, and the path of least word and connection
    cost wins (Viterbi). The full lattice was kept: a longest-match reader would need no matrix
-   (2.3 MB of the pack) but cannot tell は the particle from は in はし, nor 日本 from the 日 of 日本語.
+   (0.9 MB of the pack) but cannot tell は the particle from は in はし, nor 日本 from the 日 of 日本語.
    The pack is fetched like a word table the first time Japanese is used (Python; Rust with the
    `download` feature) and is not in the npm package (pass its bytes to `loadLanguage("ja", bytes)`
    or serve it as `data/ja.ucd`). It is built by `tools/ja_dict.py`, which downloads the Open JTalk

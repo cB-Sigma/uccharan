@@ -2665,3 +2665,78 @@ first time its words are seen.
   Dakshina word numbers are the favourable case, the Aksharantar native words the unfavourable
   one. Real chat text is closer to the Hinglish set.
 - IndicXlit's figures are published ones, not reproduced here.
+
+## Smaller dictionaries (1.5.0)
+
+The `LEX3` format, the packed tables and the packed rule files change no result: 295,460 outputs (71,121
+sentences of the development sets in compatible and improved mode, in the Kokoro profile and
+normalised) and 12,288 written forms (times, units, signs, money and dates in every language and
+mode) are the same as in 1.4.4. Each dictionary was read back and compared entry by entry.
+
+| | 1.4.4 | 1.5.0 |
+| --- | ---: | ---: |
+| English, both accents | 1.43 MB | 1.03 MB |
+| Kokoro English, both accents | 3.98 MB | 1.37 MB |
+| Japanese | 8.45 MB | 3.25 MB |
+| Mandarin, Cantonese, Thai | 4.14 MB | 1.55 MB |
+| The other 20 languages | 5.62 MB | 4.03 MB |
+| All of these | 23.62 MB | 11.23 MB |
+| WebAssembly core | 3.06 MB | 2.24 MB |
+| Python extension, unpacked | 6.17 MB | 5.21 MB |
+
+The price is time. Microseconds for a sentence of the development sets, first pass, on one server
+core (Python, the better of two or three runs), and milliseconds for the first call in a language:
+
+| | sentence, 1.4.4 | 1.5.0 | first call, 1.4.4 | 1.5.0 |
+| --- | ---: | ---: | ---: | ---: |
+| American English | 44 | 57 | 0.6 | 5.6 |
+| Kokoro American English | 67 | 104 | 3.8 | 20 |
+| Kokoro British English | 64 | 112 | 5.0 | 21 |
+| Hindi | 12 | 13 | 0.0 | 0.1 |
+| German | 44 | 55 | 2.4 | 6.6 |
+| Persian | 17 | 29 | 2.7 | 8.6 |
+| Urdu | 41 | 65 | 1.5 | 6.2 |
+| Mandarin | 16 | 28 | 3.0 | 54 |
+| Cantonese | 65 | 81 | 1.8 | 30 |
+| Thai | 15 | 16 | 1.2 | 22 |
+| Japanese | 65 | 104 | 59 | 112 |
+
+Next to espeak-ng 1.52 (`tools/bench/compare.py --limit 1000 --rounds 5 --threads 1`, both as libraries
+on the same shared 4-vCPU Linux machine; [`compare_lex3.json`](../tools/bench/results/compare_lex3.json)).
+These replace the earlier figures of these languages in the README. Start-up, with the first call, is
+now the slower of the two in most languages.
+
+| | µs a sentence (p50) | espeak-ng | | start and first call, ms | espeak-ng |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `en-us` | 19.2 | 80.1 | 4.2× | 5.5 | 4.2 |
+| `en-gb` | 18.3 | 79.3 | 4.3× | 6.8 | 5.0 |
+| `hi` | 10.5 | 27.2 | 2.6× | 0.8 | 5.0 |
+| `ur` | 54.5 | 183.9 | 3.4× | 18.9 | 5.0 |
+| `sd` | 54.6 | 109.1 | 2.0× | 10.9 | 4.9 |
+| `fa` | 23.3 | 225.5 | 9.7× | 23.3 | 4.9 |
+| `de` | 46.6 | 228.9 | 4.9× | 10.2 | 4.4 |
+| `nl` | 51.5 | 157.4 | 3.1× | 11.1 | 4.0 |
+| `fr` | 71.1 | 256.3 | 3.6× | 9.6 | 5.1 |
+| `it` | 41.9 | 192.0 | 4.6× | 7.9 | 4.6 |
+| `pt-br` | 52.6 | 234.5 | 4.5× | 8.1 | 5.0 |
+| `pt` | 54.4 | 282.7 | 5.2× | 10.3 | 5.1 |
+| `pl` | 56.7 | 128.9 | 2.3× | 10.9 | 5.1 |
+| `tr` | 43.5 | 102.3 | 2.3× | 8.1 | 4.7 |
+| `cs` | 48.4 | 79.1 | 1.6× | 7.1 | 4.5 |
+| `sv` | 38.3 | 118.7 | 3.1× | 7.8 | 5.0 |
+| `ca` | 56.1 | 226.7 | 4.0× | 10.1 | 5.7 |
+| `ro` | 50.7 | 123.2 | 2.4× | 8.0 | 3.8 |
+| `hu` | 42.1 | 480.4 | 11.4× | 9.5 | 5.2 |
+| `fi` | 47.5 | 71.2 | 1.5× | 8.1 | 4.5 |
+| `nb` | 35.8 | 74.7 | 2.1× | 10.5 | 4.7 |
+| `da` | 50.5 | 1014.7 | 20.1× | 14.5 | 5.3 |
+| `cmn` | 19.2 | 54.2 | 2.8× | 15.3 | 5.6 |
+| `yue` | 78.2 | 118.5 | 1.5× | 11.4 | 5.3 |
+| `th` | 14.5 | 36.7 | 2.5× | 8.6 | 5.4 |
+| `bn` | 13.8 | 27.8 | 2.0× | 10.7 | 4.1 |
+| `ta` | 38.3 | 1336.3 | 34.9× | 9.1 | 4.7 |
+| `es` | 46.8 | 98.7 | 2.1× | 5.8 | 5.2 |
+| `ru` | 19.5 | 37.8 | 1.9× | 11.4 | 11.4 |
+| `uk` | 15.5 | 16.9 | 1.1× | 12.0 | 5.6 |
+
+English data with `xz -9e`: 450,204 bytes (603,628 in 1.4.4).

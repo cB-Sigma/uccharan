@@ -13,6 +13,10 @@
 //!
 //! * `LEX2` — the lexicon: word → one or more pronunciations, entropy-coded
 //!   (see [`crate::lex2`]).
+//! * `LEX3` — the same table in about half the space (see [`crate::lex3`]);
+//!   an image has one of the two.
+//! * `zhwd`, `thwd`, … — a section stored packed, opened before its first use
+//!   (see [`crate::lex3::packed`]).
 //! * `LTS2` — the letter-to-sound model: per-letter context tables with
 //!   back-off, trained by `tools/lexgen` from the same permissive lexicon.
 //!   Each table is a hash table: the top bits of a context hash pick a
@@ -58,6 +62,7 @@ pub struct Data {
     bytes: Cow<'static, [u8]>,
     id: usize,
     lex2: Option<crate::lex2::Lex2>,
+    lex3: Option<crate::lex3::Lex3>,
     namc: (usize, usize),
     knwn: (usize, usize),
     ltsm: Option<LtsHeader>,
@@ -73,6 +78,9 @@ pub struct Data {
     reads_rules: bool,
     /// The `IMPR` section.
     improved: Option<std::sync::Arc<Data>>,
+    /// The packed sections that were opened, in the order of
+    /// [`crate::lex3::packed::TAGS`].
+    opened: [std::sync::OnceLock<Option<std::sync::Arc<[u8]>>>; crate::lex3::packed::TAGS.len()],
 }
 
 #[derive(Clone, Copy)]
@@ -178,6 +186,7 @@ impl Data {
             return Err(DataError("too many sections"));
         }
         let mut lex2 = None;
+        let mut lex3 = None;
         let mut namc = (0, 0);
         let mut knwn = (0, 0);
         let mut ltsm = None;
@@ -195,6 +204,14 @@ impl Data {
             }
             match tag {
                 b"LEX2" => lex2 = Some(crate::lex2::Lex2::parse(b, off, len)?),
+                b"LEX3" => {
+                    let l = crate::lex3::Lex3::parse(b, off, len)?;
+                    // An image compiled in is sound, and waits for its use.
+                    if matches!(&bytes, Cow::Owned(_)) && !l.is_sound(b) {
+                        return Err(DataError("bad lexicon model"));
+                    }
+                    lex3 = Some(l);
+                }
                 b"LTS2" => ltsm = Some(Self::parse_lts(b, off, len)?),
                 b"META" => meta = (off, len),
                 b"BLM1" if len > 4 => bloom = (off + 4, len - 4, rd_u32(b, off)?.min(16)),
@@ -227,6 +244,7 @@ impl Data {
             bytes,
             id: NEXT_ID.fetch_add(1, std::sync::atomic::Ordering::Relaxed),
             lex2,
+            lex3,
             namc,
             knwn,
             ltsm,
@@ -236,6 +254,7 @@ impl Data {
             stress_latent,
             reads_rules,
             improved,
+            opened: Default::default(),
         })
     }
 
@@ -363,7 +382,21 @@ impl Data {
 
     /// Number of lexicon entries.
     pub fn len(&self) -> usize {
-        self.lex2.as_ref().map_or(0, |h| h.entries)
+        match (&self.lex3, &self.lex2) {
+            (Some(l), _) => l.entries,
+            (_, Some(l)) => l.entries,
+            _ => 0,
+        }
+    }
+
+    /// Call `f` with every lexicon entry (word, pronunciations joined by
+    /// `|`) in order; false when the lexicon is damaged.
+    pub fn each(&self, f: impl FnMut(&str, &str)) -> bool {
+        match (&self.lex3, &self.lex2) {
+            (Some(l), _) => l.each(&self.bytes, f),
+            (_, Some(l)) => l.each(&self.bytes, |k| self.predict(k), f),
+            _ => true,
+        }
     }
 
     /// True when the image has no lexicon entries.
@@ -396,6 +429,22 @@ impl Data {
     /// read itself, such as the Mandarin tables of `zh` or the Japanese
     /// dictionary's `JMAT`), or `None`.
     pub fn section(&self, tag: &[u8; 4]) -> Option<&[u8]> {
+        if let Some(b) = self.stored(tag) {
+            return Some(b);
+        }
+        let i = crate::lex3::packed::TAGS.iter().position(|t| t == tag)?;
+        let open = || {
+            let packed = self.stored(&tag.map(|b| b.to_ascii_lowercase()))?;
+            // Only an earlier one of the list is asked for.
+            let other = |t: &[u8; 4]| (t != tag).then(|| self.section(t)).flatten();
+            let bytes = crate::lex3::packed::open(tag, packed, other).ok()?;
+            Some(bytes.into())
+        };
+        self.opened[i].get_or_init(open).as_deref()
+    }
+
+    /// The body of a section as it is in the image.
+    pub(crate) fn stored(&self, tag: &[u8; 4]) -> Option<&[u8]> {
         let b: &[u8] = &self.bytes;
         let n = rd_u32(b, 4).ok()? as usize;
         (0..n.min(64)).find_map(|i| {
@@ -451,9 +500,10 @@ impl Data {
         if !self.may_have(key) {
             return false;
         }
-        match self.lex2.as_ref() {
-            Some(l) => l.lookup(&self.bytes, key, out, |k| self.predict(k)),
-            None => false,
+        match (&self.lex3, &self.lex2) {
+            (Some(l), _) => l.lookup(&self.bytes, key, out),
+            (_, Some(l)) => l.lookup(&self.bytes, key, out, |k| self.predict(k)),
+            _ => false,
         }
     }
 
@@ -1056,6 +1106,91 @@ const LTS_BUCKET: usize = 8;
 /// One letter-to-sound table: `(letters to the left, letters to the right, sorted (context hash, output id))`.
 pub type LtsTable = (u8, u8, Vec<(u32, u16)>);
 
+/// The image `bytes` with its lexicon (and that of its `IMPR` section) as
+/// a `LEX3` section wherever that is smaller; everything else is copied.
+pub fn repack(bytes: &[u8]) -> Result<Vec<u8>, DataError> {
+    let data = Data::from_vec(bytes.to_vec())?;
+    let count = rd_u32(bytes, 4)? as usize;
+    let mut sections: Vec<([u8; 4], Vec<u8>)> = Vec::new();
+    for i in 0..count {
+        let at = 8 + i * 12;
+        let tag = [bytes[at], bytes[at + 1], bytes[at + 2], bytes[at + 3]];
+        let off = rd_u32(bytes, at + 4)? as usize;
+        let body = &bytes[off..off + rd_u32(bytes, at + 8)? as usize];
+        match &tag {
+            b"IMPR" => sections.push((tag, repack(body)?)),
+            b"LEX2" => {
+                let mut entries = Vec::new();
+                if !data.each(|k, v| entries.push((k.to_string(), v.to_string()))) {
+                    return Err(DataError("damaged lexicon"));
+                }
+                match smaller(&entries, body.len()) {
+                    Some(new) => sections.push((*b"LEX3", new)),
+                    None => sections.push((tag, body.to_vec())),
+                }
+            }
+            _ => sections.push(packed(&tag, body, &data)),
+        }
+    }
+    Ok(image(&sections))
+}
+
+/// A section and its tag, packed when it can be.
+fn packed(tag: &[u8; 4], body: &[u8], data: &Data) -> ([u8; 4], Vec<u8>) {
+    let small = match tag {
+        b"JMAT" => pack_costs(body),
+        t if crate::lex3::packed::TAGS.contains(t) => {
+            crate::lex3::packed::pack(tag, body, |t| data.section(t))
+        }
+        _ => None,
+    };
+    match small {
+        Some(small) => (tag.map(|b| b.to_ascii_lowercase()), small),
+        None => (*tag, body.to_vec()),
+    }
+}
+
+/// The connection costs of the Japanese dictionary (`JMAT`, one `LEX2` entry
+/// per row) as a packed grid (`jmat`).
+fn pack_costs(body: &[u8]) -> Option<Vec<u8>> {
+    let rows = crate::lex2::Lex2::parse(body, 0, body.len()).ok()?;
+    let mut all: Vec<Vec<u16>> = Vec::new();
+    let number = |c: char| (c as u32).checked_sub(0x10000)?.try_into().ok();
+    let mut sound = true;
+    let read = rows.each(
+        body,
+        |_| String::new(),
+        |_, v| match v.chars().map(number).collect() {
+            Some(row) => all.push(row),
+            None => sound = false,
+        },
+    );
+    (read && sound).then(|| crate::lex3::packed::write_grid(&all))?
+}
+
+/// These sorted entries as a `LEX3` section, when it takes less than `size`.
+fn smaller(entries: &[(String, String)], size: usize) -> Option<Vec<u8>> {
+    crate::lex3::encode(entries, crate::lex3::DEFAULT_BLOCK).filter(|s| s.len() < size)
+}
+
+/// An image of these sections.
+fn image(sections: &[([u8; 4], Vec<u8>)]) -> Vec<u8> {
+    let mut out: Vec<u8> = Vec::new();
+    out.extend(b"UCD1");
+    out.extend((sections.len() as u32).to_le_bytes());
+    let mut off = 8 + sections.len() * 12;
+    for (tag, body) in sections {
+        out.extend(tag);
+        out.extend((off as u32).to_le_bytes());
+        out.extend((body.len() as u32).to_le_bytes());
+        off += body.len();
+    }
+    for (_, body) in sections {
+        out.extend(body);
+    }
+    out
+}
+
 /// Builds a `.ucd` image. Used by `tools/lexgen` and by tests.
 #[derive(Default)]
 pub struct Builder {
@@ -1138,8 +1273,9 @@ impl Builder {
         Ok(ltsm)
     }
 
-    /// Entries per lexicon block (smaller is faster to look up, larger is
-    /// smaller); [`crate::lex2::DEFAULT_BLOCK`] unless set.
+    /// Write a `LEX2` lexicon with this many entries per block (smaller is
+    /// faster to look up, larger is smaller). Unless this is set, the
+    /// lexicon is a `LEX3` section when that is smaller.
     pub fn block_size(&mut self, n: usize) -> &mut Self {
         self.lex_block = n;
         self
@@ -1206,36 +1342,31 @@ impl Builder {
         })?;
         let ltsm = ltsm_only;
 
-        let mut sections: Vec<(&[u8; 4], &[u8])> =
-            vec![(b"LEX2", &lex2), (b"META", self.meta.as_bytes())];
+        // The smaller format, unless the caller chose the block size of the
+        // older one.
+        let new = (self.lex_block == 0)
+            .then(|| smaller(&self.entries, lex2.len()))
+            .flatten();
+        let lexicon = new.map_or((*b"LEX2", lex2), |l| (*b"LEX3", l));
+        let mut sections = vec![lexicon, (*b"META", self.meta.clone().into_bytes())];
         if !ltsm.is_empty() {
-            sections.push((b"LTS2", &ltsm));
+            sections.push((*b"LTS2", ltsm));
         }
-        for (tag, body) in &self.extra {
-            sections.push((tag, body));
+        sections.extend(self.extra.iter().cloned());
+        if self.bloom_bits > 0 && !self.entries.is_empty() {
+            let keys = self.entries.iter().map(|e| e.0.as_str());
+            let filter = bloom_section(keys, self.bloom_bits);
+            if !filter.is_empty() {
+                sections.push((*b"BLM1", filter));
+            }
         }
-        let filter = if self.bloom_bits > 0 && !self.entries.is_empty() {
-            bloom_section(self.entries.iter().map(|e| e.0.as_str()), self.bloom_bits)
-        } else {
-            Vec::new()
-        };
-        if !filter.is_empty() {
-            sections.push((b"BLM1", &filter));
-        }
-        let mut out: Vec<u8> = Vec::new();
-        out.extend(b"UCD1");
-        out.extend((sections.len() as u32).to_le_bytes());
-        let mut off = 8 + sections.len() * 12;
-        for (tag, body) in &sections {
-            out.extend(*tag);
-            out.extend((off as u32).to_le_bytes());
-            out.extend((body.len() as u32).to_le_bytes());
-            off += body.len();
-        }
-        for (_, body) in &sections {
-            out.extend(*body);
-        }
-        Ok(out)
+        // The tables of other modules, packed.
+        let whole = Data::from_vec(image(&sections))?;
+        let sections: Vec<_> = sections
+            .into_iter()
+            .map(|(tag, body)| packed(&tag, &body, &whole))
+            .collect();
+        Ok(image(&sections))
     }
 }
 

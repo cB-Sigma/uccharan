@@ -46,6 +46,7 @@ jobs:
       - name: Compiled language data is up to date
         run: |
           cargo run --release -p uccharan-lexgen -- check
+          cargo run --release -p uccharan-lexgen -- texts check
           cargo run --release -p uccharan-lexgen -- wikipron-check
           cargo run --release -p uccharan-lexgen -- xlit-check
           python3 tools/packs.py --check

@@ -16,6 +16,7 @@
 //! their own cues. Nguni clicks (`c`, `q`, `x`) are read as k, as most
 //! English speakers say them.
 
+use std::sync::OnceLock;
 /// Spelling conventions a name is read with.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 enum Style {
@@ -284,21 +285,23 @@ pub fn looks_african(word: &str) -> bool {
 /// Arabic given names in English transliteration (Wikidata, CC0; see
 /// `data/sources/names/README.md`), lower case, sorted. Names English already
 /// has its own reading for are left out.
-const ARABIC_NAMES: &str = include_str!("en/arabic_names.txt");
+const ARABIC_NAMES: &str = "arabic_names.txt";
 
 /// Words of the names of Eritrean and Ethiopian people on Wikidata (CC0;
 /// see `tools/arabic_names.py`), lower case, sorted; words CMUdict has, the
 /// Arabic list's names and common English words are left out.
-const HORN_NAMES: &str = include_str!("en/horn_names.txt");
+const HORN_NAMES: &str = "horn_names.txt";
 
 /// True when the word (any case) is a listed Arabic given name.
 pub fn arabic_name(word: &str) -> bool {
-    in_list(ARABIC_NAMES, word)
+    static L: OnceLock<&str> = OnceLock::new();
+    in_list(L.get_or_init(|| crate::texts::get(ARABIC_NAMES)), word)
 }
 
 /// True when the word (any case) is a listed Eritrean or Ethiopian name.
 pub fn horn_name(word: &str) -> bool {
-    in_list(HORN_NAMES, word)
+    static L: OnceLock<&str> = OnceLock::new();
+    in_list(L.get_or_init(|| crate::texts::get(HORN_NAMES)), word)
 }
 
 fn in_list(list: &str, word: &str) -> bool {

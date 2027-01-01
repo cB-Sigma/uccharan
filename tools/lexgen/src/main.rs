@@ -24,6 +24,7 @@ mod g2p;
 mod hi;
 mod ja;
 mod lts;
+mod pack_texts;
 mod spoken;
 mod stress;
 mod th;
@@ -185,8 +186,6 @@ fn build_kokoro(root: &Path, british: bool) -> Vec<u8> {
         uccharan::kokoro::MisakiLexicon::image_entries(&read("gold"), &read("silver"))
             .expect("valid JSON");
     let mut b = Builder::new();
-    // The Kokoro front end makes several lookups per word: small blocks.
-    b.block_size(8);
     for (k, v) in entries {
         b.entry(&k, &v);
     }
@@ -392,6 +391,20 @@ fn main() {
     let args: Vec<String> = std::env::args().collect();
     let cmd = args.get(1).map(String::as_str).unwrap_or("build");
     let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+    // The rule files built into the library: `texts`, or `texts check`.
+    if cmd == "texts" {
+        let path = root.join("crates/uccharan/src/texts.bin");
+        let new = pack_texts::build(&root);
+        if args.get(2).is_some_and(|a| a == "check") {
+            assert!(
+                std::fs::read(&path).unwrap() == new,
+                "texts.bin is out of date: run `cargo run --release -p uccharan-lexgen -- texts`"
+            );
+        } else {
+            std::fs::write(&path, new).unwrap();
+        }
+        return;
+    }
     let text = std::fs::read_to_string(root.join("data/sources/cmudict/cmudict.dict"))
         .expect("cmudict.dict");
     let entries = cmudict::load(&text);
@@ -627,6 +640,23 @@ fn main() {
             std::fs::create_dir_all(&dir).unwrap();
             std::fs::write(dir.join("ja.ucd"), &bytes).unwrap();
             println!("ja.ucd: {n} entries, {} bytes", bytes.len());
+        }
+        // lexgen repack FILE...: packs whose sources are not here, in the
+        // smaller lexicon format.
+        "repack" => {
+            for path in &args[2..] {
+                let old = std::fs::read(path).expect("pack");
+                let new = uccharan::data::repack(&old).expect("a pack");
+                let entries = |b: &[u8]| {
+                    let mut all = Vec::new();
+                    let d = uccharan::data::Data::from_vec(b.to_vec()).expect("a pack");
+                    assert!(d.each(|k, v| all.push((k.to_string(), v.to_string()))));
+                    all
+                };
+                assert!(entries(&old) == entries(&new), "{path}: entries differ");
+                std::fs::write(path, &new).expect("write");
+                println!("{path}: {} -> {} bytes", old.len(), new.len());
+            }
         }
         "stress" => {
             // Optional CC BY-SA stress packs (Russian, Ukrainian) from a TSV

@@ -138,7 +138,7 @@ system libraries a static link needs are printed by
 **Language data.** English and Hindi are built in, and so is every language read by rules alone:
 the other Indian languages, Bhojpuri, Maithili and Magahi (which use Hindi's data), Dogri, Bodo,
 Santali, Manipuri and Kashmiri. The word tables of the European languages, Urdu, Sindhi and Persian
-and the Mandarin and Cantonese packs are small packs (46 KB to 2.0 MB) that the Python and npm packages download the first time the
+and the Mandarin and Cantonese packs are small packs (9 KB to 0.8 MB) that the Python and npm packages download the first time the
 language is used, check against a SHA-256 sum and cache. For offline machines:
 
 ```sh
@@ -408,14 +408,14 @@ to write rules or build tables) and **speed** (one thread, both called as librar
 
 | | Phoneme error rate | Speed against espeak-ng |
 | --- | ---: | ---: |
-| English (US, British) | 1.16 %, 1.39 % (3,000 sentences) | 5.3×, 5.2× |
-| Hindi | 0.09 % (3,000 sentences) | 2.8× |
-| 21 other South Asian languages | 0.20 % (Konkani) to 7.21 % (Assamese); 12 of them under 1 % | 1.9× to 37× |
-| Persian | 1.04 % (Tatoeba, 2,000 sentences), 1.44 % (FLORES-200, 1,012) | 16× |
-| 24 European languages and accents (Greek: espeak-ng 1.51) | 0.53 % (Italian) to 5.09 % (Estonian) | 1.7× to 27.1× |
+| English (US, British) | 1.16 %, 1.39 % (3,000 sentences) | 4.2×, 4.3× |
+| Hindi | 0.09 % (3,000 sentences) | 2.6× |
+| 21 other South Asian languages | 0.20 % (Konkani) to 7.21 % (Assamese); 12 of them under 1 % | 1.9× to 35× |
+| Persian | 1.04 % (Tatoeba, 2,000 sentences), 1.44 % (FLORES-200, 1,012) | 9.7× |
+| 24 European languages and accents (Greek: espeak-ng 1.51) | 0.53 % (Italian) to 5.09 % (Estonian) | 1.5× to 20× |
 | Indonesian | 0.83 % (FLORES-200, 1,012 sentences; espeak-ng 1.51) | 2.0× |
 | Malay | 2.97 % (FLORES-200, 1,012 sentences; espeak-ng 1.51; no voice is trained on it) | 1.8× |
-| Russian | 5.69 % as shipped, 1.59 % with the optional CC BY-SA stress pack (2,000 sentences) | 2.1×, 1.7× |
+| Russian | 5.69 % as shipped, 1.59 % with the optional CC BY-SA stress pack (2,000 sentences) | 1.9× (without the pack) |
 | Swahili | 0.79 % (FLORES-200, 1,012 sentences; espeak-ng 1.51) | 2.0× |
 | Georgian | 0.13 % (Tatoeba, 2,000 sentences), 0.41 % (FLORES-200, 1,012) | 1.5× |
 | Kazakh | 0.25 % (Tatoeba, 2,000 sentences), 0.39 % (FLORES-200, 1,012) | 1.3× |
@@ -430,24 +430,28 @@ to write rules or build tables) and **speed** (one thread, both called as librar
 | Slovak | 0.46 % (Tatoeba, 2,000 sentences; 0.21 % without digits) | 1.35× |
 | Slovenian | 0.72 % (Tatoeba, 1,727 sentences) | 1.27× |
 | Korean | 0.13 % (Tatoeba, 2,000 sentences); 0.45 % (FLORES-200, 1,012 sentences; 0.02 % without Latin letters) | 2.6× |
-| Mandarin | 0.41 % (Tatoeba, 2,000 sentences); improved mode: 2.8 % of syllables wrong on a hand-written gold set, against espeak-ng's 10.9 % of tones | 2.7× |
-| Cantonese | 0.26 % (Tatoeba, 2,000 sentences); improved mode: 2.2 % of syllables wrong on a hand-written gold set and 5.9 % on recorded speech (HKCanCor), against espeak-ng's 15.1 % and 14.1 % | 1.8× |
+| Mandarin | 0.41 % (Tatoeba, 2,000 sentences); improved mode: 2.8 % of syllables wrong on a hand-written gold set, against espeak-ng's 10.9 % of tones | 2.8× |
+| Cantonese | 0.26 % (Tatoeba, 2,000 sentences); improved mode: 2.2 % of syllables wrong on a hand-written gold set and 5.9 % on recorded speech (HKCanCor), against espeak-ng's 15.1 % and 14.1 % | 1.5× |
 | Tagalog | no espeak-ng voice to compare with; hand-written gold set: 28 of 30 held-out words, 19 of 19 held-out number rows | — (12 µs per sentence) |
 | Hebrew (against Piper's Hebrew phonemiser, the reading its voice learned) | 15.4 % (rule layer; Tatoeba, 2,000 sentences); see [languages](docs/languages.md#hebrew) | 1.4× (rule layer) |
-| Thai | espeak-ng reads Thai letter by letter (87.5 %, 2,000 sentences; see [languages](docs/languages.md)); hand-written gold set: 29 of 30 held-out words, 19 of 19 held-out number rows | 2.3× |
-| Japanese (espeak-ng 1.51 reads kana only) | 0.34 % on uccharan's kana (2,000 sentences); readings 0.79 % kana error rate against checked furigana | 1.5× |
+| Thai | espeak-ng reads Thai letter by letter (87.5 %, 2,000 sentences; see [languages](docs/languages.md)); hand-written gold set: 29 of 30 held-out words, 19 of 19 held-out number rows | 2.5× |
+| Japanese (espeak-ng 1.51 reads kana only) | 0.34 % on uccharan's kana (2,000 sentences); readings 0.79 % kana error rate against checked furigana | 1.5× in 1.4; a sentence takes about 1.6 times as long since 1.5.0 |
 
-In absolute terms American English takes 11.8 µs per sentence against espeak-ng's 62.1 µs (p50),
-580 k words per second on one thread against 114 k, and starts in 0.65 ms against 4.0 ms. Where
-uccharan does **not** win is size: its library code is larger than espeak-ng's, and its English
-data compresses worse (604 KB against 380 KB with xz).
+In absolute terms American English takes 19 µs per sentence against espeak-ng's 80 µs (p50), and 362 k
+words per second on one thread against 86 k (1.5.0, on a shared server). Where uccharan does **not** win:
+
+- **Start-up.** Since 1.5.0 the smaller dictionaries are made ready when a language is first used, and
+  that takes longer than espeak-ng's start in most languages (American English 5.5 ms against 4.2 ms).
+- **Size.** Its library code is larger than espeak-ng's, and its English data compresses worse (450 KB
+  against 380 KB with xz).
 
 End to end (voice plus Whisper large-v3 as the listener, 200 to 500 held-out sentences per voice)
 the word error rate with uccharan's phonemes is no worse than with the reference front end's for
 every voice tried: eight Piper voices (English, Hindi, Spanish, German, French, Italian) against
 espeak-ng, and one Kokoro speaker each for American English, British English and Hindi. Kokoro English goes through a built-in port
 of misaki, the front end Kokoro was trained on, which gives the same tokens as misaki for 94.9 % of
-held-out sentences at 21 µs per sentence against misaki's 1.88 ms.
+held-out sentences at 21 µs per sentence against misaki's 1.88 ms (measured with 1.4; about 1.5 times
+as long since 1.5.0).
 
 The table for every language (data set, error rate with and without digits, speed, and which open
 voices use those phonemes), how to read it, and per-language notes are in
@@ -581,15 +585,15 @@ and nothing downloads it unless you ask.
 
 | Pack | What it is | Size | Licence | In the packages? |
 | --- | --- | ---: | --- | --- |
-| `en-us`, `en-gb`, `hi` | English lexicons and letter-to-sound models, Hindi exceptions | 0.7 MB, 0.7 MB, 3 KB | Apache-2.0 (includes CMUdict, BSD-2-Clause) | yes (the wheel fetches `en-gb` on first use) |
-| `de`, `nl`, `fr`, `it`, `pt-br`, `pt`, `pl`, `tr`, `cs`, `sv`, `ca`, `ro`, `hu`, `fi`, `nb`, `da`, `ur`, `sd`, `fa`, `he` | word table of the language: a letter-to-sound model and its exceptions (Persian: also the vowelled list of improved mode; Hebrew: its list of frequent words with their points) | 8.5 KB to 1.2 MB each, 5.4 MB together | Apache-2.0 | **fetched the first time the language is used** (wheel, npm package; crate with the `download` feature), or compiled in with the crate's `bundle` feature |
-| `cmn` | Mandarin: segmentation dictionary (jieba's words), character and word readings, the reference voice's readings for compatible mode, the readings Kokoro's Chinese voices were trained on | 2.0 MB | Apache-2.0 (jieba MIT, Unihan Unicode License v3, AOSP PinyinIME Apache-2.0, readings derived from pypinyin MIT) | fetched the first time the language is used, like the word tables, or compiled in with `bundle` |
-| `th` | Thai: segmentation dictionary (64.6 k words with corpus frequencies, PyThaiNLP) and respellings of 123 words | 0.9 MB | CC0-1.0 (word list), Apache-2.0 (respellings) | fetched the first time the language is used, like the word tables, or compiled in with `bundle` |
-| `ja` | Japanese dictionary: Open JTalk's NAIST-jdic with pronunciations and accent types, and its connection costs | 8.4 MB | BSD-3-Clause (NAIST; Nagoya Institute of Technology) | **fetched the first time Japanese is used** (wheel; crate with the `download` feature); not in the npm package (pass its bytes to `loadLanguage("ja", …)` or serve it as `data/ja.ucd`) |
-| `yue` | Cantonese: word list with readings and changed tones, frequencies and character readings (rime-cantonese), the reference voice's readings for compatible mode | 1.3 MB | CC BY 4.0 (rime-cantonese, attribution in `NOTICE`), Unihan Unicode License v3 | fetched the first time the language is used, like the word tables, or compiled in with `bundle` |
-| `kokoro-en-us`, `kokoro-en-gb` | misaki 0.9.4's English dictionaries, for the `kokoro` profile | 1.9 and 2.1 MB | Apache-2.0 | crate and C library yes; wheel and npm fetch them on first use |
-| `wikipron-en-us`, `wikipron-en-gb`, `wikipron-hi` | Wiktionary pronunciations (80.8 k, 81.3 k and 30.4 k words) for improved mode's words outside the built-in lexicon | 0.3 to 0.7 MB | **CC BY-SA 4.0** (Wiktionary contributors, via WikiPron) | **no**: on request only |
-| `stress-ru`, `stress-uk` | the stressed vowel of each Russian (929 k) and Ukrainian (361 k) word form in Wiktionary, for words outside the language file's own list (Ukrainian: improved mode only) | 5.5 and 2.1 MB | **CC BY-SA 4.0** (Wiktionary contributors, via kaikki.org) | **no**: on request only (Russian without it: 5.69 % against espeak-ng, with it 1.59 %) |
+| `en-us`, `en-gb`, `hi` | English lexicons and letter-to-sound models, Hindi exceptions | 0.5 MB, 0.5 MB, 3 KB | Apache-2.0 (includes CMUdict, BSD-2-Clause) | yes (the wheel fetches `en-gb` on first use) |
+| `de`, `nl`, `fr`, `it`, `pt-br`, `pt`, `pl`, `tr`, `cs`, `sv`, `ca`, `ro`, `hu`, `fi`, `nb`, `da`, `ur`, `sd`, `fa`, `he` | word table of the language: a letter-to-sound model and its exceptions (Persian: also the vowelled list of improved mode; Hebrew: its list of frequent words with their points) | 9 KB to 0.5 MB each, 4.0 MB together | Apache-2.0 | **fetched the first time the language is used** (wheel, npm package; crate with the `download` feature), or compiled in with the crate's `bundle` feature |
+| `cmn` | Mandarin: segmentation dictionary (jieba's words), character and word readings, the reference voice's readings for compatible mode, the readings Kokoro's Chinese voices were trained on | 0.8 MB | Apache-2.0 (jieba MIT, Unihan Unicode License v3, AOSP PinyinIME Apache-2.0, readings derived from pypinyin MIT) | fetched the first time the language is used, like the word tables, or compiled in with `bundle` |
+| `th` | Thai: segmentation dictionary (64.6 k words with corpus frequencies, PyThaiNLP) and respellings of 123 words | 0.2 MB | CC0-1.0 (word list), Apache-2.0 (respellings) | fetched the first time the language is used, like the word tables, or compiled in with `bundle` |
+| `ja` | Japanese dictionary: Open JTalk's NAIST-jdic with pronunciations and accent types, and its connection costs | 3.3 MB | BSD-3-Clause (NAIST; Nagoya Institute of Technology) | **fetched the first time Japanese is used** (wheel; crate with the `download` feature); not in the npm package (pass its bytes to `loadLanguage("ja", …)` or serve it as `data/ja.ucd`) |
+| `yue` | Cantonese: word list with readings and changed tones, frequencies and character readings (rime-cantonese), the reference voice's readings for compatible mode | 0.5 MB | CC BY 4.0 (rime-cantonese, attribution in `NOTICE`), Unihan Unicode License v3 | fetched the first time the language is used, like the word tables, or compiled in with `bundle` |
+| `kokoro-en-us`, `kokoro-en-gb` | misaki 0.9.4's English dictionaries, for the `kokoro` profile | 0.7 MB each | Apache-2.0 | crate and C library yes; wheel and npm fetch them on first use |
+| `wikipron-en-us`, `wikipron-en-gb`, `wikipron-hi` | Wiktionary pronunciations (80.8 k, 81.3 k and 30.4 k words) for improved mode's words outside the built-in lexicon | 0.1 to 0.3 MB | **CC BY-SA 4.0** (Wiktionary contributors, via WikiPron) | **no**: on request only |
+| `stress-ru`, `stress-uk` | the stressed vowel of each Russian (929 k) and Ukrainian (361 k) word form in Wiktionary, for words outside the language file's own list (Ukrainian: improved mode only) | 2.7 and 1.1 MB | **CC BY-SA 4.0** (Wiktionary contributors, via kaikki.org) | **no**: on request only (Russian without it: 5.69 % against espeak-ng, with it 1.59 %) |
 | `xlit-hi`, `xlit-mr`, `xlit-bn`, `xlit-ta`, `xlit-te`, `xlit-gu`, `xlit-pa`, `xlit-kn`, `xlit-ml` | transliteration model, spelling lexicon and word counts per language | 3.1 to 8.7 MB, 60 MB together | **CC BY-SA 4.0** (trained on the Dakshina and Aksharantar word pairs; counts from corpora that include Wikipedia text) | **no**: on request only |
 
 No Arabic or Hebrew diacritisation model is published: the text such models are trained on has no

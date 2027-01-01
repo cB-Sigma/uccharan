@@ -296,7 +296,7 @@ fn lexicon() -> &'static Lexicon {
     L.get_or_init(|| {
         let mut exact = HashMap::new();
         let mut folded = HashMap::new();
-        for line in include_str!("words.txt").lines() {
+        for line in crate::texts::get("ar-words.txt").lines() {
             let w = line.trim();
             if w.is_empty() || w.starts_with('#') {
                 continue;

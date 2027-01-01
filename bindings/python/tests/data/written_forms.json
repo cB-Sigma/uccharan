@@ -1,0 +1,3673 @@
+{
+"en-us": {
+"3:00": {
+"plain": "θɹˈiː əklˈɑːk",
+"improved": "θɹˈiː əklˈɑːk",
+"normalize": "three o'clock"
+},
+"9:05 PM": {
+"plain": "nˈaɪn ˈoʊ fˈaɪv pˌiːˈɛm",
+"improved": "nˈaɪn ˈoʊ fˈaɪv pˌiːˈɛm",
+"normalize": "nine oh five P M"
+},
+"17:30": {
+"plain": "sˈɛvəntˌiːn θˈɜːɾi",
+"improved": "sˈɛvəntˌiːn θˈɜːɾi",
+"normalize": "seventeen thirty"
+},
+"5h 20m": {
+"plain": "fˈaɪv ˈaʊɚz twˈɛnti mˈɪnɪts",
+"improved": "fˈaɪv ˈaʊɚz twˈɛnti mˈɪnɪts",
+"normalize": "five hours twenty minutes"
+},
+"10 kg": {
+"plain": "tˈɛn kˈɪləɡɹˌæmz",
+"improved": "tˈɛn kˈɪləɡɹˌæmz",
+"normalize": "ten kilograms"
+},
+"30 km/h": {
+"plain": "θˈɜːɾi kɪlˈɑːmʌɾɚz pˈɜːɹ ˈaʊɚ",
+"improved": "θˈɜːɾi kɪlˈɑːmʌɾɚz pˈɜːɹ ˈaʊɚ",
+"normalize": "thirty kilometers per hour"
+},
+"2.5 GB": {
+"plain": "tˈuː pɔɪnt fˈaɪv ɡˈɪɡəbˌaɪts",
+"improved": "tˈuː pˈɔɪnt fˈaɪv ɡˈɪɡəbˌaɪts",
+"normalize": "two point five gigabytes"
+},
+"-5 °C": {
+"plain": "mˈaɪnəs fˈaɪv dᵻɡɹˈiːz sˈɛlsɪəs",
+"improved": "mˈaɪnəs fˈaɪv dᵻɡɹˈiːz sˈɛlsɪəs",
+"normalize": "minus five degrees Celsius"
+},
+"1/2": {
+"plain": "wˈʌn hˈæf",
+"improved": "wˈʌn hˈæf",
+"normalize": "one half"
+},
+"3-5": {
+"plain": "θɹˈiː tə fˈaɪv",
+"improved": "θɹˈiː tə fˈaɪv",
+"normalize": "three to five"
+},
+"24/7": {
+"plain": "twˈɛnti fˈɔːɹ sˈɛvən",
+"improved": "twˈɛnti fˈɔːɹ sˈɛvən",
+"normalize": "twenty four seven"
+},
+"#1": {
+"plain": "nˈʌmbɚ wˈʌn",
+"improved": "nˈʌmbɚ wˈʌn",
+"normalize": "number one"
+},
+"50%": {
+"plain": "fˈɪfti pɚsˈɛnt",
+"improved": "fˈɪfti pɚsˈɛnt",
+"normalize": "fifty percent"
+},
+"a & b": {
+"plain": "ɐ ænd bˈiː",
+"improved": "ɐ ænd bˈiː",
+"normalize": "a and b"
+},
+"2 + 2 = 4": {
+"plain": "tˈuː plˈʌs tˈuː ˈiːkwəlz fˈɔːɹ",
+"improved": "tˈuː plˈʌs tˈuː ˈiːkwəlz fˈɔːɹ",
+"normalize": "two plus two equals four"
+},
+"$5.99": {
+"plain": "fˈaɪv dˈɑːlɚz ænd nˈaɪnti nˈaɪn sˈɛnts",
+"improved": "fˈaɪv dˈɑːlɚz ænd nˈaɪnti nˈaɪn sˈɛnts",
+"normalize": "five dollars and ninety nine cents"
+},
+"€1,250": {
+"plain": "wˈʌn θˈaʊzənd tˈuː hˈʌndɹɪd fˈɪfti jˈuːɹoʊz",
+"improved": "wˈʌn θˈaʊzənd tˈuː hˈʌndɹɪd fˈɪfti jˈuːɹoʊz",
+"normalize": "one thousand two hundred fifty euros"
+},
+"₹1,25,000": {
+"plain": "wˈʌn hˈʌndɹɪd twˈɛnti fˈaɪv θˈaʊzənd ɹuːpˈiːz",
+"improved": "wˈʌn hˈʌndɹɪd twˈɛnti fˈaɪv θˈaʊzənd ɹuːpˈiːz",
+"normalize": "one lakh twenty five thousand rupees"
+},
+"£3m": {
+"plain": "θɹˈiː mˈɪliən pˈaʊndz",
+"improved": "θɹˈiː mˈɪliən pˈaʊndz",
+"normalize": "three million pounds"
+},
+"2024-01-05": {
+"plain": "dʒˈænjuːˌɛɹi fˈɪfθ twˈɛnti twˈɛnti fˈɔːɹ",
+"improved": "dʒˈænjuːˌɛɹi fˈɪfθ twˈɛnti twˈɛnti fˈɔːɹ",
+"normalize": "January fifth twenty twenty four"
+},
+"05/01/2024": {
+"plain": "mˈeɪ fˈɜːst twˈɛnti twˈɛnti fˈɔːɹ",
+"improved": "mˈeɪ fˈɜːst twˈɛnti twˈɛnti fˈɔːɹ",
+"normalize": "May first twenty twenty four"
+},
+"1984": {
+"plain": "nˈaɪntiːn ˈeɪɾi fˈɔːɹ",
+"improved": "nˈaɪntiːn ˈeɪɾi fˈɔːɹ",
+"normalize": "nineteen eighty four"
+},
+"21": {
+"plain": "twˈɛnti wˈʌn",
+"improved": "twˈɛnti wˈʌn",
+"normalize": "twenty one"
+},
+"1,000,000": {
+"plain": "wˈʌn mˈɪliən",
+"improved": "wˈʌn mˈɪliən",
+"normalize": "one million"
+},
+"3.14": {
+"plain": "θɹˈiː pɔɪnt wˈʌn fˈɔːɹ",
+"improved": "θɹˈiː pˈɔɪnt wˈʌn fˈɔːɹ",
+"normalize": "three point one four"
+},
+"007": {
+"plain": "zˈiəɹoʊ zˈiəɹoʊ sˈɛvən",
+"improved": "zˈiəɹoʊ zˈiəɹoʊ sˈɛvən",
+"normalize": "zero zero seven"
+},
+"+91 98765 43210": {
+"plain": "plˈʌs nˈaɪnti wˈʌn nˈaɪnti ˈeɪt θˈaʊzənd sˈɛvən hˈʌndɹɪd sˈɪksti fˈaɪv fˈɔːɹɾi θɹˈiː θˈaʊzənd tˈuː hˈʌndɹɪd tˈɛn",
+"improved": "plˈʌs nˈaɪnti wˈʌn nˈaɪnti ˈeɪt θˈaʊzənd sˈɛvən hˈʌndɹɪd sˈɪksti fˈaɪv fˈɔːɹɾi θɹˈiː θˈaʊzənd tˈuː hˈʌndɹɪd tˈɛn",
+"normalize": "plus nine one nine eight seven six five four three two one zero"
+},
+"info@example.com": {
+"plain": "ˈɪnfoʊ ˈæɾ ɛɡzˈæmpəl dˈɑːt kˈɑːm",
+"improved": "ˈɪnfoʊ ˈæt ɛɡzˈæmpəl dˈɑːt kˈɑːm",
+"normalize": "info at example dot com"
+},
+"www.example.org": {
+"plain": "dˌʌbəljˌuːdˌʌbəljˌuːdˈʌbəljˌuː dˈɑːt ɛɡzˈæmpəl dˈɑːt ˈɔːɹɡ",
+"improved": "dˌʌbəljˌuːdˌʌbəljˌuːdˈʌbəljˌuː dˈɑːt ɛɡzˈæmpəl dˈɑːt ˈɔːɹɡ",
+"normalize": "w w w dot example dot org"
+},
+"C++": {
+"plain": "sˈiː plˈʌs plˈʌs",
+"improved": "sˈiː plˈʌs plˈʌs",
+"normalize": "C plus plus"
+},
+"Dr. Smith": {
+"plain": "dˈɑːktɚ smˈɪθ",
+"improved": "dˈɑːktɚ smˈɪθ",
+"normalize": "Doctor Smith"
+},
+"FBI": {
+"plain": "ˌɛfbˌiːˈaɪ",
+"improved": "ˌɛfbˌiːˈaɪ",
+"normalize": "F B I"
+},
+"iPhone 15": {
+"plain": "aɪ fˈoʊn fɪftˈiːn",
+"improved": "ˈaɪfoʊn fɪftˈiːn",
+"normalize": "i Phone fifteen"
+},
+"...": {
+"plain": "",
+"improved": "",
+"normalize": "..."
+},
+"\"x\"": {
+"plain": "ˈɛks",
+"improved": "ˈɛks",
+"normalize": "\"x\""
+},
+"(7)": {
+"plain": "sˈɛvən",
+"improved": "sˈɛvən",
+"normalize": "(seven)"
+},
+"10:30–12:00": {
+"plain": "tˈɛn θˈɜːɾi, twˈɛlv əklˈɑːk",
+"improved": "tˈɛn θˈɜːɾi, twˈɛlv əklˈɑːk",
+"normalize": "ten thirty–twelve o'clock"
+},
+"½": {
+"plain": "ɐ hˈæf",
+"improved": "ɐ hˈæf",
+"normalize": "a half"
+},
+"№ 4": {
+"plain": "fˈɔːɹ",
+"improved": "fˈɔːɹ",
+"normalize": " four"
+},
+"50°": {
+"plain": "fˈɪfti dᵻɡɹˈiːz",
+"improved": "fˈɪfti dᵻɡɹˈiːz",
+"normalize": "fifty degrees"
+}
+},
+"hi": {
+"3:00": {
+"plain": "tˈiːn bˈʌɟeː",
+"improved": "tˈiːn bˈʌɟeː",
+"normalize": "तीन बजे"
+},
+"9:05 PM": {
+"plain": "nˈɔː bˈʌɟəkˌəɾ pˈãc mˈɪnəʈ pˌiːˈɛm",
+"improved": "nˈɔː bˈʌɟkˌəɾ pˈaːɲc mˈɪnəʈ pˌiːˈɛm",
+"normalize": "nine oh five P M"
+},
+"17:30": {
+"plain": "sˈʌtɾəh bˈʌɟəkˌəɾ tˈiːs mˈɪnəʈ",
+"improved": "sˈʌtɾəh bˈʌɟkˌəɾ tˈiːs mˈɪnəʈ",
+"normalize": "सत्रह बजकर तीस मिनट"
+},
+"5h 20m": {
+"plain": "pˈãc ˈeɪtʃ bˈiːs mˈiːʈəɾ",
+"improved": "pˈaːɲc ˈeːc bˈiːs mˈiːʈəɾ",
+"normalize": "five hours twenty minutes"
+},
+"10 kg": {
+"plain": "dˈʌs kˌeɪdʒˈiː",
+"improved": "dˈʌs kˌeːɟˈiː",
+"normalize": "ten kg"
+},
+"30 km/h": {
+"plain": "tˈiːs kˌɪloːmˈiːʈəɾ pɾˈʌtɪ ɡʰˈʌɳʈaː",
+"improved": "tˈiːs kˌɪloːmˈiːʈəɾ pɾˈʌtɪ ɡʰˈʌɳʈaː",
+"normalize": "thirty kilometers per hour"
+},
+"2.5 GB": {
+"plain": "dˈoː dˈʌʃəmˌələʋ pˈãc dʒˌiːbˈiː",
+"improved": "dˈoː dˈʌʃəmləʋ pˈaːɲc ɟˌiːbˈiː",
+"normalize": "two point five G B"
+},
+"-5 °C": {
+"plain": "ɾˈɪɳ pˈãc ɖˈɪɡɾi sˈiː",
+"improved": "ɾˈɪɳ pˈaːɲc ɖˈɪɡɾiː sˈiː",
+"normalize": "minus five degrees C"
+},
+"1/2": {
+"plain": "ˈaːdʰaː",
+"improved": "ˈaːdʰaː",
+"normalize": "आधा"
+},
+"3-5": {
+"plain": "tˈiːn seː pˈãc",
+"improved": "tˈiːn seː pˈaːɲc",
+"normalize": "तीन से पांच"
+},
+"24/7": {
+"plain": "cˈɔːbis sˈaːt",
+"improved": "cɔːbˈiːs sˈaːt",
+"normalize": "चौबीस सात"
+},
+"#1": {
+"plain": "ˈeːk",
+"improved": "ˈeːk",
+"normalize": "एक"
+},
+"50%": {
+"plain": "pəcˈaːs pɾˈʌtɪʃˌət",
+"improved": "pəcˈaːs pɾˈʌtɪʃˌət",
+"normalize": "पचास प्रतिशत"
+},
+"a & b": {
+"plain": "ɐ ɔːɾ bˈiː",
+"improved": "ə ɔːɾ bˈiː",
+"normalize": "a और b"
+},
+"2 + 2 = 4": {
+"plain": "dˈoː plˈʌs dˈoː bəɾˈaːbəɾ cˈaːɾ",
+"improved": "dˈoː plˈʌs dˈoː bəɾˈaːbəɾ cˈaːɾ",
+"normalize": "दो प्लस दो बराबर चार"
+},
+"$5.99": {
+"plain": "pˈãc ɖˈɔləɾ nɪɲjˈaːnəbˌeː sˈẽːʈ",
+"improved": "pˈaːɲc ɖˈɔləɾ nɪnjˈaːnʋˌeː sˈeːɳʈ",
+"normalize": "पांच डॉलर निन्यानवे सेंट"
+},
+"€1,250": {
+"plain": "ˈeːk hˈʌɟaːɾ dˈoːsˈɔː pəcˈaːs jˈuːɾoː",
+"improved": "ˈeːk həɟˈaːɾ dˈoː sˈɔː pəcˈaːs jˈuːɾoː",
+"normalize": "एक हजार दो सौ पचास यूरो"
+},
+"₹1,25,000": {
+"plain": "ˈeːk lˈaːkʰ pˈʌcːis hˈʌɟaːɾ ɾˈʊpjˌeː",
+"improved": "ˈeːk lˈaːkʰ pəcːˈiːs həɟˈaːɾ ɾˈʊpjˌeː",
+"normalize": "एक लाख पच्चीस हजार रुपये"
+},
+"£3m": {
+"plain": "tˈiːn mˈɪlɪjˌən paːˈʊɳɖ",
+"improved": "tˈiːn mˈɪlɪjˌən paːˈʊɳɖ",
+"normalize": "तीन मिलियन पाउंड"
+},
+"2024-01-05": {
+"plain": "pˈãc ɟˈʌnəʋɾi dˈoː hˈʌɟaːɾ cˈɔːbis",
+"improved": "pˈaːɲc ɟˈʌnəʋɾiː dˈoː həɟˈaːɾ cɔːbˈiːs",
+"normalize": "पांच जनवरी दो हजार चौबीस"
+},
+"05/01/2024": {
+"plain": "pˈãc ɟˈʌnəʋɾi dˈoː hˈʌɟaːɾ cˈɔːbis",
+"improved": "pˈaːɲc ɟˈʌnəʋɾiː dˈoː həɟˈaːɾ cɔːbˈiːs",
+"normalize": "पांच जनवरी दो हजार चौबीस"
+},
+"1984": {
+"plain": "ˈeːk hˈʌɟaːɾ nˈɔːsˈɔː cɔːɾˈaːsi",
+"improved": "ˈeːk həɟˈaːɾ nˈɔː sˈɔː cɔːɾˈaːsiː",
+"normalize": "एक हजार नौ सौ चौरासी"
+},
+"21": {
+"plain": "ɪkːˈis",
+"improved": "ɪkːˈiːs",
+"normalize": "इक्कीस"
+},
+"1,000,000": {
+"plain": "dˈʌs lˈaːkʰ",
+"improved": "dˈʌs lˈaːkʰ",
+"normalize": "दस लाख"
+},
+"3.14": {
+"plain": "tˈiːn dˈʌʃəmˌələʋ ˈeːk cˈaːɾ",
+"improved": "tˈiːn dˈʌʃəmləʋ ˈeːk cˈaːɾ",
+"normalize": "तीन दशमलव एक चार"
+},
+"007": {
+"plain": "ʃˈuːnjə ʃˈuːnjə sˈaːt",
+"improved": "ʃˈuːnjə ʃˈuːnjə sˈaːt",
+"normalize": "शून्य शून्य सात"
+},
+"+91 98765 43210": {
+"plain": "dʰˈʌn ɪkːjˈaːnəbˌeː ʌtʰːˈaːnəbˌeː hˈʌɟaːɾ sˈaːtsˈɔː pˈɛ̃səʈʰ tɛ̃tˈaːlis hˈʌɟaːɾ dˈoːsˈɔː dˈʌs",
+"improved": "dʰˈʌn ɪkjˈaːnʋˌeː əʈʰːˈaːnʋˌeː həɟˈaːɾ sˈaːt sˈɔː pˈɛːnsəʈʰ tˈɛːntaːlˌiːs həɟˈaːɾ dˈoː sˈɔː dˈʌs",
+"normalize": "प्लस नौ एक नौ आठ सात छह पांच चार तीन दो एक शून्य"
+},
+"info@example.com": {
+"plain": "ˈɪnfəʊ ˈɛːʈ ɪɡzˈɑːmpəl kˈɒm",
+"improved": "ˈɪnfoː ˈɛːʈ ɪɡzˈaːmpəl kˈɔm",
+"normalize": "info ऐट द रेट example डॉट com"
+},
+"www.example.org": {
+"plain": "dˌʌbəljˌuːdˌʌbəljˌuːdˈʌbəljˌuː ɪɡzˈɑːmpəl ˈɔːɡ",
+"improved": "ɖˌəbəljˌuːɖˌəbəljˌuːɖˈəbəljˌuː ɪɡzˈaːmpəl ˈɔːɡ",
+"normalize": "w w w डॉट example डॉट org"
+},
+"C++": {
+"plain": "sˈiː plˈʌs plˈʌs",
+"improved": "sˈiː plˈʌs plˈʌs",
+"normalize": "C plus plus"
+},
+"Dr. Smith": {
+"plain": "dˈɒktɐ smˈɪθ",
+"improved": "ɖˈɔkʈə smˈɪtʰ",
+"normalize": "Doctor Smith"
+},
+"FBI": {
+"plain": "ˌɛfbˌiːˈaɪ",
+"improved": "ˌɛfbˌiːˈaːɪ",
+"normalize": "F B I"
+},
+"iPhone 15": {
+"plain": "aɪ fˈəʊn pˈʌndɾəh",
+"improved": "ˈaːɪfoːn pˈʌndɾəh",
+"normalize": "i Phone fifteen"
+},
+"...": {
+"plain": "",
+"improved": "",
+"normalize": "..."
+},
+"\"x\"": {
+"plain": "ˈɛks",
+"improved": "ˈɛks",
+"normalize": "\"x\""
+},
+"(7)": {
+"plain": "sˈaːt",
+"improved": "sˈaːt",
+"normalize": "(सात)"
+},
+"10:30–12:00": {
+"plain": "dˈʌs bˈʌɟəkˌəɾ tˈiːs mˈɪnəʈ, bˈaːɾəh bˈʌɟeː",
+"improved": "dˈʌs bˈʌɟkˌəɾ tˈiːs mˈɪnəʈ, bˈaːɾəh bˈʌɟeː",
+"normalize": "दस बजकर तीस मिनट–बारह बजे"
+},
+"½": {
+"plain": "",
+"improved": "",
+"normalize": ""
+},
+"№ 4": {
+"plain": "cˈaːɾ",
+"improved": "cˈaːɾ",
+"normalize": " चार"
+},
+"50°": {
+"plain": "pəcˈaːs ɖˈɪɡɾi",
+"improved": "pəcˈaːs ɖˈɪɡɾiː",
+"normalize": "पचास डिग्री"
+},
+"सुबह 9:30 बजे": {
+"plain": "sˈʊbəh sˈaːr.heː nˈɔː bˈʌɟeː",
+"improved": "sˈʊbəh sˈaːɽʰeː nˈɔː bˈʌɟeː",
+"normalize": "सुबह साढ़े नौ बजे"
+},
+"₹500 & 10 kg": {
+"plain": "pˈãcsˈɔː ɾˈʊpjˌeː ɔːɾ dˈʌs kˌeɪdʒˈiː",
+"improved": "pˈaːɲc sˈɔː ɾˈʊpjˌeː ɔːɾ dˈʌs kˌeːɟˈiː",
+"normalize": "पांच सौ रुपये और ten kg"
+},
+"डॉ. शर्मा": {
+"plain": "ɖˈɔkʈəɾ ʃˈʌrmaː",
+"improved": "ɖˈɔkʈəɾ ʃˈʌɾmaː",
+"normalize": "डॉक्टर शर्मा"
+}
+},
+"bn": {
+"3:00": {
+"plain": "tˈin ʃˈunnɔ ʃˈunnɔ",
+"improved": "tˈin sˈunno sˈunno",
+"normalize": "তিন শূন্য শূন্য"
+},
+"9:05 PM": {
+"plain": "nˈɔj ʃˈunnɔ pˈãtʃ pˈiːɛm",
+"improved": "nˈɔj sˈunno pˈãtʃ pˈiːɛm",
+"normalize": "nine oh five P M"
+},
+"17:30": {
+"plain": "ʃˈɔteɾˌo tɾˈiʃ",
+"improved": "ʃˈɔteɾo tɾˈiʃ",
+"normalize": "সতেরো ত্রিশ"
+},
+"5h 20m": {
+"plain": "pˈãtʃ ˈeɪtʃ kˈur. ˈɛm",
+"improved": "pˈãtʃ ˈeɪtʃ kˈuɽi ˈɛm",
+"normalize": "five hours twenty minutes"
+},
+"10 kg": {
+"plain": "dˈɔʃ kˌeɪdʒˈiː",
+"improved": "dˈɔʃ kˌeɪdʒˈiː",
+"normalize": "ten kg"
+},
+"30 km/h": {
+"plain": "tɾˈiʃ kˌeɪˈɛm ˈeɪtʃ",
+"improved": "tɾˈiʃ kˌeɪˈɛm ˈeɪtʃ",
+"normalize": "thirty kilometers per hour"
+},
+"2.5 GB": {
+"plain": "dˈuj dˈɔsomik pˈãtʃ dʒˌiːbˈiː",
+"improved": "dˈuj dˈɔʃomik pˈãtʃ dʒˌiːbˈiː",
+"normalize": "two point five G B"
+},
+"-5 °C": {
+"plain": "bijˈoɡ pˈãtʃ sˈiː",
+"improved": "bˈioɡ pˈãtʃ sˈiː",
+"normalize": "minus five degrees C"
+},
+"1/2": {
+"plain": "ˈæk dˈuj",
+"improved": "ˈæk dˈuj",
+"normalize": "এক দুই"
+},
+"3-5": {
+"plain": "tˈin pˈãtʃ",
+"improved": "tˈin pˈãtʃ",
+"normalize": "তিন পাঁচ"
+},
+"24/7": {
+"plain": "tʃˈobbiʃ ʃˈat",
+"improved": "tʃˈobbiʃ ʃˈat",
+"normalize": "চব্বিশ সাত"
+},
+"#1": {
+"plain": "ˈæk",
+"improved": "ˈæk",
+"normalize": "এক"
+},
+"50%": {
+"plain": "pˈɔ̃tʃˈaʃ ʃɔtkˈɔɾa",
+"improved": "pˈɔntʃaʃ ʃˈɔtkɔɾa",
+"normalize": "পঞ্চাশ শতাংশ"
+},
+"a & b": {
+"plain": "ɐ bˈiː",
+"improved": "ɐ bˈiː",
+"normalize": "a b"
+},
+"2 + 2 = 4": {
+"plain": "dˈuj dˈuj tʃˈaɾ",
+"improved": "dˈuj dˈuj tʃˈaɾ",
+"normalize": "দুই দুই চার"
+},
+"$5.99": {
+"plain": "pˈãtʃ dˈɔsomik nˈɔj nˈɔj",
+"improved": "pˈãtʃ dˈɔʃomik nˈɔj nˈɔj ɖˈolaɾ",
+"normalize": "পাঁচ দশমিক নয় নয় ডলার"
+},
+"€1,250": {
+"plain": "ˈæk hˈajaɾ dˈuʃˈo pˈɔ̃tʃˈaʃ",
+"improved": "ˈæk hˈadʒaɾ dˈuʃˈo pˈɔntʃaʃ ˈiwɾo",
+"normalize": "এক হাজার দুইশো পঞ্চাশ ইউরো"
+},
+"₹1,25,000": {
+"plain": "ˈæk lˈakʰ pˈɔ̃tʃiʃ hˈajaɾ",
+"improved": "ˈæk lˈakʰ pˈõtʃiʃ hˈadʒaɾ ʈˈaka",
+"normalize": "এক লাখ পঁচিশ হাজার টাকা"
+},
+"£3m": {
+"plain": "tˈin ˈɛm",
+"improved": "tˈin ˈɛm pˈaunɖ",
+"normalize": "তিন m পাউন্ড"
+},
+"2024-01-05": {
+"plain": "dˈu hˈajaɾ tʃˈobbiʃ ʃˈunnɔ ˈæk ʃˈunnɔ pˈãtʃ",
+"improved": "pˈãtʃ dʒˈanuaɾi dˈu hˈadʒaɾ tʃˈobbiʃ",
+"normalize": "পাঁচ জানুয়ারি দুই হাজার চব্বিশ"
+},
+"05/01/2024": {
+"plain": "ʃˈunnɔ pˈãtʃ ʃˈunnɔ ˈæk dˈu hˈajaɾ tʃˈobbiʃ",
+"improved": "pˈãtʃ dʒˈanuaɾi dˈu hˈadʒaɾ tʃˈobbiʃ",
+"normalize": "পাঁচ জানুয়ারি দুই হাজার চব্বিশ"
+},
+"1984": {
+"plain": "ˈæk hˈajaɾ nˈɔjʃˈo tʃˈuɾaʃˌi",
+"improved": "ˈæk hˈadʒaɾ nˈɔjʃˈo tʃˈuɾaʃi",
+"normalize": "এক হাজার নয়শো চুরাশি"
+},
+"21": {
+"plain": "ekˈuʃ",
+"improved": "ˈekuʃ",
+"normalize": "একুশ"
+},
+"1,000,000": {
+"plain": "dˈɔʃ lˈakʰ",
+"improved": "dˈɔʃ lˈakʰ",
+"normalize": "দশ লাখ"
+},
+"3.14": {
+"plain": "tˈin dˈɔsomik ˈæk tʃˈaɾ",
+"improved": "tˈin dˈɔʃomik ˈæk tʃˈaɾ",
+"normalize": "তিন দশমিক এক চার"
+},
+"007": {
+"plain": "ʃˈunnɔ ʃˈunnɔ ʃˈat",
+"improved": "sˈunno sˈunno ʃˈat",
+"normalize": "শূন্য শূন্য সাত"
+},
+"+91 98765 43210": {
+"plain": "ˈekanˌɔbbɔˌi ˈaʈanˌɔbbɔˌi hˈajaɾ ʃˈatʃˈo pˈɔ̃jɔʃˌɔʈʈi tˈetallˌiʃ hˈajaɾ dˈuʃˈo dˈɔʃ",
+"improved": "ˈækanobboj ˈaʈanobboj hˈadʒaɾ ʃˈatʃˈo pˈɔ̃jʃoʈʈi tˈetalliʃ hˈadʒaɾ dˈuʃˈo dˈɔʃ",
+"normalize": "plus নয় এক নয় আট সাত ছয় পাঁচ চার তিন দুই এক শূন্য"
+},
+"info@example.com": {
+"plain": "ˈɪnfəʊ ɪɡzˈɑːmpəl kˈɒm",
+"improved": "ˈɪnfəʊ ɪɡzˈɑːmpəl kˈɒm",
+"normalize": "info at example dot com"
+},
+"www.example.org": {
+"plain": "dˌʌbəljˌuːdˌʌbəljˌuːdˈʌbəljˌuː ɪɡzˈɑːmpəl ˈɔːɡ",
+"improved": "dˌʌbəljˌuːdˌʌbəljˌuːdˈʌbəljˌuː ɪɡzˈɑːmpəl ˈɔːɡ",
+"normalize": "w w w dot example dot org"
+},
+"C++": {
+"plain": "sˈiː",
+"improved": "sˈiː",
+"normalize": "C plus plus"
+},
+"Dr. Smith": {
+"plain": "dɹˈaɪv smˈɪθ",
+"improved": "dɹˈaɪv smˈɪθ",
+"normalize": "Doctor Smith"
+},
+"FBI": {
+"plain": "ˈɛfbɪˌaɪ",
+"improved": "ˈɛfbɪˌaɪ",
+"normalize": "F B I"
+},
+"iPhone 15": {
+"plain": "ˈaɪfəʊn pˈɔneɾˌo",
+"improved": "ˈaɪfəʊn pˈoneɾo",
+"normalize": "i Phone fifteen"
+},
+"...": {
+"plain": "",
+"improved": "",
+"normalize": "..."
+},
+"\"x\"": {
+"plain": "ˈɛks",
+"improved": "ˈɛks",
+"normalize": "\"x\""
+},
+"(7)": {
+"plain": "ʃˈat",
+"improved": "ʃˈat",
+"normalize": "(সাত)"
+},
+"10:30–12:00": {
+"plain": "dˈɔʃ tɾˈiʃ, bˈaɾɔ ʃˈunnɔ ʃˈunnɔ",
+"improved": "dˈɔʃ tɾˈiʃ, bˈaɾo sˈunno sˈunno",
+"normalize": "দশ ত্রিশ–বারো শূন্য শূন্য"
+},
+"½": {
+"plain": "",
+"improved": "",
+"normalize": ""
+},
+"№ 4": {
+"plain": "tʃˈaɾ",
+"improved": "tʃˈaɾ",
+"normalize": " চার"
+},
+"50°": {
+"plain": "pˈɔ̃tʃˈaʃ",
+"improved": "pˈɔntʃaʃ",
+"normalize": "পঞ্চাশ"
+}
+},
+"mr": {
+"3:00": {
+"plain": "tˈiːn ʃˈuːnjə ʃˈuːnjə",
+"improved": "tˈiːn ʃˈuːnjə ʃˈuːnjə",
+"normalize": "तीन शून्य शून्य"
+},
+"9:05 PM": {
+"plain": "nˈʌu ʃˈuːnjə pˈaːc pˈiːɛm",
+"improved": "nˈʌu ʃˈuːnjə pˈaːc pˈiːɛm",
+"normalize": "nine oh five P M"
+},
+"17:30": {
+"plain": "sˈʌtɾˌaː tˈiːs",
+"improved": "sˈʌtɾaː tˈiːs",
+"normalize": "सतरा तीस"
+},
+"5h 20m": {
+"plain": "pˈaːc ˈeɪtʃ vˈiːs ˈɛm",
+"improved": "pˈaːc ˈeɪtʃ vˈiːs ˈɛm",
+"normalize": "five hours twenty minutes"
+},
+"10 kg": {
+"plain": "dˈʌhaː kˌeɪdʒˈiː",
+"improved": "dˈʌhaː kˌeɪdʒˈiː",
+"normalize": "ten kg"
+},
+"30 km/h": {
+"plain": "tˈiːs kˌeɪˈɛm ˈeɪtʃ",
+"improved": "tˈiːs kˌeɪˈɛm ˈeɪtʃ",
+"normalize": "thirty kilometers per hour"
+},
+"2.5 GB": {
+"plain": "dˈoːn dəsəmlˈoː pˈaːc dʒˌiːbˈiː",
+"improved": "dˈoːn dəsəmlˈoː pˈaːc dʒˌiːbˈiː",
+"normalize": "two point five G B"
+},
+"-5 °C": {
+"plain": "pˈaːc sˈiː",
+"improved": "pˈaːc sˈiː",
+"normalize": "minus five degrees C"
+},
+"1/2": {
+"plain": "ˈeːk dˈoːn",
+"improved": "ˈeːk dˈoːn",
+"normalize": "एक दोन"
+},
+"3-5": {
+"plain": "tˈiːn pˈaːc",
+"improved": "tˈiːn pˈaːc",
+"normalize": "तीन पाच"
+},
+"24/7": {
+"plain": "coːvˈiːs sˈaːt",
+"improved": "coːvˈiːs sˈaːt",
+"normalize": "चोवीस सात"
+},
+"#1": {
+"plain": "ˈeːk",
+"improved": "ˈeːk",
+"normalize": "एक"
+},
+"50%": {
+"plain": "pənnˈaːs pətˈɪʃət",
+"improved": "pənnˈaːs pətˈɪʃət",
+"normalize": "पन्नास टक्के"
+},
+"a & b": {
+"plain": "ɐ bˈiː",
+"improved": "ɐ bˈiː",
+"normalize": "a b"
+},
+"2 + 2 = 4": {
+"plain": "dˈoːn dˈoːn cˈaːɾ",
+"improved": "dˈoːn dˈoːn cˈaːɾ",
+"normalize": "दोन दोन चार"
+},
+"$5.99": {
+"plain": "pˈaːc dəsəmlˈoː nˈʌu nˈʌu",
+"improved": "pˈaːc dəsəmlˈoː nˈʌu nˈʌu ɖˈɔləɾ",
+"normalize": "पाच दशांश नऊ नऊ डॉलर"
+},
+"€1,250": {
+"plain": "ˈeːk həzˈaːɾ dˈoːnʃˈeː pənnˈaːs",
+"improved": "ˈeːk həzˈaːɾ dˈoːnʃˈeː pənnˈaːs jˈʊɾoː",
+"normalize": "एक हजार दोनशे पन्नास युरो"
+},
+"₹1,25,000": {
+"plain": "ˈeːk lˈaːkʰ pˌəɲcəvˈiːs həzˈaːɾ",
+"improved": "ˈeːk lˈaːkʰ pˌəɲcəvˈiːs həzˈaːɾ ɾˈʊpjeː",
+"normalize": "एक लाख पंचवीस हजार रुपये"
+},
+"£3m": {
+"plain": "tˈiːn ˈɛm",
+"improved": "tˈiːn ˈɛm paːˈuɳɖə",
+"normalize": "तीन m पाऊंड"
+},
+"2024-01-05": {
+"plain": "dˈoːn həzˈaːɾ coːvˈiːs ʃˈuːnjə ˈeːk ʃˈuːnjə pˈaːc",
+"improved": "pˈaːc zˌaːneːvˈaːɾi dˈoːn həzˈaːɾ coːvˈiːs",
+"normalize": "पाच जानेवारी दोन हजार चोवीस"
+},
+"05/01/2024": {
+"plain": "ʃˈuːnjə pˈaːc ʃˈuːnjə ˈeːk dˈoːn həzˈaːɾ coːvˈiːs",
+"improved": "pˈaːc zˌaːneːvˈaːɾi dˈoːn həzˈaːɾ coːvˈiːs",
+"normalize": "पाच जानेवारी दोन हजार चोवीस"
+},
+"1984": {
+"plain": "ˈeːk həzˈaːɾ nˈʌuʃˈeː cˈaʊrjaːˌaĩʃi",
+"improved": "ˈeːk həzˈaːɾ nˈʌuʃˈeː cˈəʊrjaːˌaĩʃi",
+"normalize": "एक हजार नऊशे चौर्‍याऐंशी"
+},
+"21": {
+"plain": "ˌeːkvˈiːs",
+"improved": "ˈeːkvis",
+"normalize": "एकवीस"
+},
+"1,000,000": {
+"plain": "dˈʌhaː lˈaːkʰ",
+"improved": "dˈʌhaː lˈaːkʰ",
+"normalize": "दहा लाख"
+},
+"3.14": {
+"plain": "tˈiːn dəsəmlˈoː ˈeːk cˈaːɾ",
+"improved": "tˈiːn dəsəmlˈoː ˈeːk cˈaːɾ",
+"normalize": "तीन दशांश एक चार"
+},
+"007": {
+"plain": "ʃˈuːnjə ʃˈuːnjə sˈaːt",
+"improved": "ʃˈuːnjə ʃˈuːnjə sˈaːt",
+"normalize": "शून्य शून्य सात"
+},
+"+91 98765 43210": {
+"plain": "eːkːjˈaːɳɳəv ʌʈʰʈʰjˈaːɳɳəv həzˈaːɾ sˈaːtʃˈeː paːsˈʌʂʈ tɾˌeːcaːɭˈiːs həzˈaːɾ dˈoːnʃˈeː dˈʌhaː",
+"improved": "eːkːjˈaːɳɳəv ʌʈʈʰjˈaːɳɳəv həzˈaːɾ sˈaːtʃˈeː paːsˈʌʂʈə tɾˌeːcaːɭˈiːs həzˈaːɾ dˈoːnʃˈeː dˈʌhaː",
+"normalize": "प्लस नऊ एक नऊ आठ सात सहा पाच चार तीन दोन एक शून्य"
+},
+"info@example.com": {
+"plain": "ˈɪnfəʊ ɪɡzˈɑːmpəl kˈɒm",
+"improved": "ˈɪnfəʊ ɪɡzˈɑːmpəl kˈɒm",
+"normalize": "info ऐट द रेट example डॉट com"
+},
+"www.example.org": {
+"plain": "dˌʌbəljˌuːdˌʌbəljˌuːdˈʌbəljˌuː ɪɡzˈɑːmpəl ˈɔːɡ",
+"improved": "dˌʌbəljˌuːdˌʌbəljˌuːdˈʌbəljˌuː ɪɡzˈɑːmpəl ˈɔːɡ",
+"normalize": "w w w डॉट example डॉट org"
+},
+"C++": {
+"plain": "sˈiː",
+"improved": "sˈiː",
+"normalize": "C plus plus"
+},
+"Dr. Smith": {
+"plain": "dɹˈaɪv smˈɪθ",
+"improved": "dɹˈaɪv smˈɪθ",
+"normalize": "Doctor Smith"
+},
+"FBI": {
+"plain": "ˈɛfbɪˌaɪ",
+"improved": "ˈɛfbɪˌaɪ",
+"normalize": "F B I"
+},
+"iPhone 15": {
+"plain": "ˈaɪfəʊn pˈʌndʰəɾˌaː",
+"improved": "ˈaɪfəʊn pˈʌndʰəɾˌaː",
+"normalize": "i Phone fifteen"
+},
+"...": {
+"plain": "",
+"improved": "",
+"normalize": "..."
+},
+"\"x\"": {
+"plain": "ˈɛks",
+"improved": "ˈɛks",
+"normalize": "\"x\""
+},
+"(7)": {
+"plain": "sˈaːt",
+"improved": "sˈaːt",
+"normalize": "(सात)"
+},
+"10:30–12:00": {
+"plain": "dˈʌhaː tˈiːs, bˈaːɾaː ʃˈuːnjə ʃˈuːnjə",
+"improved": "dˈʌhaː tˈiːs, bˈaːɾaː ʃˈuːnjə ʃˈuːnjə",
+"normalize": "दहा तीस–बारा शून्य शून्य"
+},
+"½": {
+"plain": "",
+"improved": "",
+"normalize": ""
+},
+"№ 4": {
+"plain": "cˈaːɾ",
+"improved": "cˈaːɾ",
+"normalize": " चार"
+},
+"50°": {
+"plain": "pənnˈaːs",
+"improved": "pənnˈaːs",
+"normalize": "पन्नास"
+}
+},
+"te": {
+"3:00": {
+"plain": "mˈuːɖu sˌunna sˌunna",
+"improved": "mˈuːɖu sˌunnaː sˌunnaː",
+"normalize": "మూడు సున్నా సున్నా"
+},
+"9:05 PM": {
+"plain": "tˈommidi sˌunna ˌaɪdu pˈiːɛm",
+"improved": "tˈommidi sˌunnaː ˌaɪdu pˈiːɛm",
+"normalize": "nine oh five P M"
+},
+"17:30": {
+"plain": "pˈadihˌeːɖu mˌuppaɪ",
+"improved": "pˈadihˌeːɖu mˌuppaɪ",
+"normalize": "పదిహేడు ముప్పై"
+},
+"5h 20m": {
+"plain": "ˈaɪdu ˈeɪtʃ ˈiraʋaɪ ˈɛm",
+"improved": "ˈaɪdu ˈeɪtʃ ˈiraʋaɪ ˈɛm",
+"normalize": "five hours twenty minutes"
+},
+"10 kg": {
+"plain": "pˈadi kˌeɪdʒˈiː",
+"improved": "pˈadi kˌeɪdʒˈiː",
+"normalize": "ten kg"
+},
+"30 km/h": {
+"plain": "mˈuppaɪ kˌeɪˈɛm ˈeɪtʃ",
+"improved": "mˈuppaɪ kˌeɪˈɛm ˈeɪtʃ",
+"normalize": "thirty kilometers per hour"
+},
+"2.5 GB": {
+"plain": "rˈenɖu dˌaɕaːnɕan ˌaɪdu dʒˌiːbˈiː",
+"improved": "rˈeɳɖu dˌaɕaːnɕam ˌaɪdu dʒˌiːbˈiː",
+"normalize": "two point five G B"
+},
+"-5 °C": {
+"plain": "ˈaɪdu sˈiː",
+"improved": "rˈuɳa ˈaɪdu sˈiː",
+"normalize": "minus five degrees C"
+},
+"1/2": {
+"plain": "ˈokaʈi rˈenɖu",
+"improved": "ˈokaʈi rˈeɳɖu",
+"normalize": "ఒకటి రెండు"
+},
+"3-5": {
+"plain": "mˈuːɖu ˈaɪdu",
+"improved": "mˈuːɖu ˈaɪdu",
+"normalize": "మూడు ఐదు"
+},
+"24/7": {
+"plain": "ˈiraʋˌaɪnaːlˌuɡu ʲˈeːɖu",
+"improved": "ˈiraʋaɪ nˌaːluɡu ˈeːɖu",
+"normalize": "ఇరవై నాలుగు ఏడు"
+},
+"#1": {
+"plain": "ˈokaʈi",
+"improved": "ˈokaʈi",
+"normalize": "ఒకటి"
+},
+"50%": {
+"plain": "jˈaːbʰaɪ ɕˈaːtan",
+"improved": "jˈaːbʰaɪ ɕˈaːtam",
+"normalize": "యాభై శాతం"
+},
+"a & b": {
+"plain": "ɐ bˈiː",
+"improved": "ɐ bˈiː",
+"normalize": "a b"
+},
+"2 + 2 = 4": {
+"plain": "rˈenɖu rˈenɖu nˈaːluɡu",
+"improved": "rˈeɳɖu rˈeɳɖu nˈaːluɡu",
+"normalize": "రెండు రెండు నాలుగు"
+},
+"$5.99": {
+"plain": "ˈaɪdu dˌaɕaːnɕan tˌommidi tˌommidi",
+"improved": "ˈaɪdu dˌaɕaːnɕam tˌommidi tˌommidi ɖˈaːlarlu",
+"normalize": "ఐదు దశాంశం తొమ్మిది తొమ్మిది డాలర్లు"
+},
+"€1,250": {
+"plain": "ˈokaʋˌejji rˌenɖuʋˌandala jˌaːbʰaɪ",
+"improved": "ʋˈejji rˌeɳɖu ʋˌandala jˌaːbʰaɪ jˈuːroːlu",
+"normalize": "వెయ్యి రెండు వందల యాభై యూరోలు"
+},
+"₹1,25,000": {
+"plain": "lˈakʂa ˌiraʋˌaɪaɪdu ʋˌelu",
+"improved": "ˌoka lˌakʂa ˌiraʋaɪ ˌaɪdu ʋˌeːlu rˈuːpaːjˌalu",
+"normalize": "ఒక లక్ష ఇరవై ఐదు వేలు రూపాయలు"
+},
+"£3m": {
+"plain": "mˈuːɖu ˈɛm",
+"improved": "mˈuːɖu ˈɛm pˈaʊɳɖlu",
+"normalize": "మూడు m పౌండ్లు"
+},
+"2024-01-05": {
+"plain": "rˈenɖu ʋˌela ˌiraʋˌaɪnaːlˌuɡu sˈunna ˌokaʈi sˈunna ˌaɪdu",
+"improved": "ˈaɪdu ɟˈanaʋˌari rˈeɳɖu ʋˈeːla ˈiraʋaɪ nˈaːluɡu",
+"normalize": "ఐదు జనవరి రెండు వేల ఇరవై నాలుగు"
+},
+"05/01/2024": {
+"plain": "sˈunna ˌaɪdu sˈunna ˌokaʈi rˈenɖu ʋˌela ˌiraʋˌaɪnaːlˌuɡu",
+"improved": "ˈaɪdu ɟˈanaʋˌari rˈeɳɖu ʋˈeːla ˈiraʋaɪ nˈaːluɡu",
+"normalize": "ఐదు జనవరి రెండు వేల ఇరవై నాలుగు"
+},
+"1984": {
+"plain": "ˈokaʋˌejji tˌommidˌiʋandˌala jˌenabʰˌaɪnaːlˌuɡu",
+"improved": "ʋˈejji tˌommidi ʋˌandala ˌenabʰaɪ nˌaːluɡu",
+"normalize": "వెయ్యి తొమ్మిది వందల ఎనభై నాలుగు"
+},
+"21": {
+"plain": "ˈiraʋˌaɪokˌaʈi",
+"improved": "ˈiraʋaɪ ˌokaʈi",
+"normalize": "ఇరవై ఒకటి"
+},
+"1,000,000": {
+"plain": "pˈadi lˌakʂalu",
+"improved": "pˈadi lˌakʂalu",
+"normalize": "పది లక్షలు"
+},
+"3.14": {
+"plain": "mˈuːɖu dˌaɕaːnɕan ˌokaʈi nˌaːluɡu",
+"improved": "mˈuːɖu dˌaɕaːnɕam ˌokaʈi nˌaːluɡu",
+"normalize": "మూడు దశాంశం ఒకటి నాలుగు"
+},
+"007": {
+"plain": "sˈunna sˌunna ʲˌeːɖu",
+"improved": "sˈunnaː sˌunnaː ˌeːɖu",
+"normalize": "సున్నా సున్నా ఏడు"
+},
+"+91 98765 43210": {
+"plain": "tˈombʰaɪˌokaʈi tˈombʰaɪˌenimˌidi ʋˌela ˌeːɖuʋˌandala ˌaraʋˌaɪaɪdu nˈalubʰˌaɪmuːɖu ʋˌela rˌenɖuʋˌandala pˌadi",
+"improved": "tˈombʰaɪ ˌokaʈi tˈombʰaɪ ˌenimˌidi ʋˌeːla ˌeːɖu ʋˌandala ˌaraʋaɪ ˌaɪdu nˈalabʰaɪ mˌuːɖu ʋˌeːla rˌeɳɖu ʋˌandala pˌadi",
+"normalize": "plus తొమ్మిది ఒకటి తొమ్మిది ఎనిమిది ఏడు ఆరు ఐదు నాలుగు మూడు రెండు ఒకటి సున్నా"
+},
+"info@example.com": {
+"plain": "ˈɪnfəʊ ɪɡzˈɑːmpəl kˈɒm",
+"improved": "ˈɪnfəʊ ɪɡzˈɑːmpəl kˈɒm",
+"normalize": "info at example dot com"
+},
+"www.example.org": {
+"plain": "dˌʌbəljˌuːdˌʌbəljˌuːdˈʌbəljˌuː ɪɡzˈɑːmpəl ˈɔːɡ",
+"improved": "dˌʌbəljˌuːdˌʌbəljˌuːdˈʌbəljˌuː ɪɡzˈɑːmpəl ˈɔːɡ",
+"normalize": "w w w dot example dot org"
+},
+"C++": {
+"plain": "sˈiː",
+"improved": "sˈiː",
+"normalize": "C plus plus"
+},
+"Dr. Smith": {
+"plain": "dɹˈaɪv smˈɪθ",
+"improved": "dɹˈaɪv smˈɪθ",
+"normalize": "Doctor Smith"
+},
+"FBI": {
+"plain": "ˈɛfbɪˌaɪ",
+"improved": "ˈɛfbɪˌaɪ",
+"normalize": "F B I"
+},
+"iPhone 15": {
+"plain": "ˈaɪfəʊn pˈadihˌeːnu",
+"improved": "ˈaɪfəʊn pˈadihˌeːnu",
+"normalize": "i Phone fifteen"
+},
+"...": {
+"plain": "",
+"improved": "",
+"normalize": "..."
+},
+"\"x\"": {
+"plain": "ˈɛks",
+"improved": "ˈɛks",
+"normalize": "\"x\""
+},
+"(7)": {
+"plain": "ʲˈeːɖu",
+"improved": "ˈeːɖu",
+"normalize": "(ఏడు)"
+},
+"10:30–12:00": {
+"plain": "pˈadi mˌuppaɪ, pˈannenɖu sˌunna sˌunna",
+"improved": "pˈadi mˌuppaɪ, pˈanneɳɖu sˌunnaː sˌunnaː",
+"normalize": "పది ముప్పై–పన్నెండు సున్నా సున్నా"
+},
+"½": {
+"plain": "",
+"improved": "",
+"normalize": ""
+},
+"№ 4": {
+"plain": "nˈaːluɡu",
+"improved": "nˈaːluɡu",
+"normalize": " నాలుగు"
+},
+"50°": {
+"plain": "jˈaːbʰaɪ",
+"improved": "jˈaːbʰaɪ",
+"normalize": "యాభై"
+}
+},
+"ta": {
+"3:00": {
+"plain": "mˈuːnrʉ sˌuɻijʌm sˌuɻijʌm",
+"improved": "mˈuːnrʉ pˌuːdʒjʌm pˌuːdʒjʌm",
+"normalize": "மூன்று பூஜ்யம் பூஜ்யம்"
+},
+"9:05 PM": {
+"plain": "ˈonbʌdʉ sˌuɻijʌm ˌaɪndʉ pˈiːɛm",
+"improved": "ˈonbʌdʉ pˌuːdʒjʌm ˌaɪndʉ pˈiːɛm",
+"normalize": "nine oh five P M"
+},
+"17:30": {
+"plain": "pˈʌdinˌeːɻʉ mˌuppʌdʉ",
+"improved": "pˈʌdinˌeːɻʉ mˌuppʌdʉ",
+"normalize": "பதினேழு முப்பது"
+},
+"5h 20m": {
+"plain": "ˈaɪndʉ ˈeɪtʃ ˈiɹʉbˌʌdʉ ˈɛm",
+"improved": "ˈaɪndʉ ˈeɪtʃ ˈiɹʉbˌʌdʉ ˈɛm",
+"normalize": "five hours twenty minutes"
+},
+"10 kg": {
+"plain": "pˈʌttʉ kˌeɪdʒˈiː",
+"improved": "pˈʌttʉ kˌeɪdʒˈiː",
+"normalize": "ten kg"
+},
+"30 km/h": {
+"plain": "mˈuppʌdʉ kˌeɪˈɛm ˈeɪtʃ",
+"improved": "mˈuppʌdʉ kˌeɪˈɛm ˈeɪtʃ",
+"normalize": "thirty kilometers per hour"
+},
+"2.5 GB": {
+"plain": "ˈiɹʌɳɖʉ ˌaɪndʉ dʒˌiːbˈiː",
+"improved": "ˈiɹʌɳɖʉ pˌuɭɭi ˌaɪndʉ dʒˌiːbˈiː",
+"normalize": "two point five G B"
+},
+"-5 °C": {
+"plain": "ˈaɪndʉ sˈiː",
+"improved": "ʲˈedirmʌ ˈaɪndʉ sˈiː",
+"normalize": "minus five degrees C"
+},
+"1/2": {
+"plain": "ˈonrʉ ˈiɹʌɳɖʉ",
+"improved": "ˈonrʉ ˈiɹʌɳɖʉ",
+"normalize": "ஒன்று இரண்டு"
+},
+"3-5": {
+"plain": "mˈuːnrʉ ˈaɪndʉ",
+"improved": "mˈuːnrʉ ˈaɪndʉ",
+"normalize": "மூன்று ஐந்து"
+},
+"24/7": {
+"plain": "ˈiɹʉbˌʌttʉnˌaːnɡʉ ʲˈeːɻʉ",
+"improved": "ˈiɹʉbˌʌttʉ nˌaːnɡʉ ʲˈeːɻʉ",
+"normalize": "இருபத்து நான்கு ஏழு"
+},
+"#1": {
+"plain": "ˈonrʉ",
+"improved": "ˈonrʉ",
+"normalize": "ஒன்று"
+},
+"50%": {
+"plain": "ˈaɪmbʌdʉ",
+"improved": "ˈaɪmbʌdʉ sˈʌdʌvˌiːdʌm",
+"normalize": "ஐம்பது சதவீதம்"
+},
+"a & b": {
+"plain": "ɐ bˈiː",
+"improved": "ɐ bˈiː",
+"normalize": "a b"
+},
+"2 + 2 = 4": {
+"plain": "ˈiɹʌɳɖʉ ˈiɹʌɳɖʉ nˈaːnɡʉ",
+"improved": "ˈiɹʌɳɖʉ ˈiɹʌɳɖʉ nˈaːnɡʉ",
+"normalize": "இரண்டு இரண்டு நான்கு"
+},
+"$5.99": {
+"plain": "ˈaɪndʉ ˌonbʌdʉ ˌonbʌdʉ",
+"improved": "ˈaɪndʉ pˌuɭɭi ˌonbʌdʉ ˌonbʌdʉ ʈˈaːlʌr",
+"normalize": "ஐந்து புள்ளி ஒன்பது ஒன்பது டாலர்"
+},
+"€1,250": {
+"plain": "ˈonrʉ ˌaːjiɹʌm ˌiɹʌɳɖʉ nˌuːrʉ ˌaɪmbʌdʉ",
+"improved": "ˈaːjiɹˌʌttʉ ˌiɹʉnˌʉʈrʉ ˌaɪmbʌdʉ jˈuːɹoː",
+"normalize": "ஆயிரத்து இருநூற்று ஐம்பது யூரோ"
+},
+"₹1,25,000": {
+"plain": "ˈonrʉ lˌʌɖtʃʌm ˌiɹʉbˌʌttʉˌaɪndʉ ˌaːjiɹʌm",
+"improved": "ˈoɹʉ lˌʌɖtʃʌttʉ ˌiɹʉbˌʌttʉ ˌaɪndaːjˌiɹʌm ɹˈuːbaːj",
+"normalize": "ஒரு லட்சத்து இருபத்து ஐந்தாயிரம் ரூபாய்"
+},
+"£3m": {
+"plain": "mˈuːnrʉ ˈɛm",
+"improved": "mˈuːnrʉ ˈɛm pˈʌvʉɳɖʉ",
+"normalize": "மூன்று m பவுண்டு"
+},
+"2024-01-05": {
+"plain": "ˈiɹʌɳɖʉ ˌaːjiɹʌm ˌiɹʉbˌʌttʉnˌaːnɡʉ sˈuɻijʌm ˌonrʉ sˈuɻijʌm ˌaɪndʉ",
+"improved": "ˈaɪndʉ dʒˈʌnʌvˌʌɹi ˈiɹʌɳɖˌaːjiɹˌʌttʉ ˈiɹʉbˌʌttʉ nˈaːnɡʉ",
+"normalize": "ஐந்து ஜனவரி இரண்டாயிரத்து இருபத்து நான்கு"
+},
+"05/01/2024": {
+"plain": "sˈuɻijʌm ˌaɪndʉ sˈuɻijʌm ˌonrʉ ˈiɹʌɳɖʉ ˌaːjiɹʌm ˌiɹʉbˌʌttʉnˌaːnɡʉ",
+"improved": "ˈaɪndʉ dʒˈʌnʌvˌʌɹi ˈiɹʌɳɖˌaːjiɹˌʌttʉ ˈiɹʉbˌʌttʉ nˈaːnɡʉ",
+"normalize": "ஐந்து ஜனவரி இரண்டாயிரத்து இருபத்து நான்கு"
+},
+"1984": {
+"plain": "ˈonrʉ ˌaːjiɹʌm ˌonbʌdʉ nˌuːrʉ ʲˌeɳbʌttˌʉnaːnɡʉ",
+"improved": "ˈaːjiɹˌʌttʉ tˌoɭɭaːjiɹˌʌttʉ ʲˌeɳbʌttʉ nˌaːnɡʉ",
+"normalize": "ஆயிரத்து தொள்ளாயிரத்து எண்பத்து நான்கு"
+},
+"21": {
+"plain": "ˈiɹʉbˌʌttʉˌonrʉ",
+"improved": "ˈiɹʉbˌʌttʉ ˌonrʉ",
+"normalize": "இருபத்து ஒன்று"
+},
+"1,000,000": {
+"plain": "pˈʌttʉ lˌʌɖtʃʌm",
+"improved": "pˈʌttʉ lˌʌɖtʃʌm",
+"normalize": "பத்து லட்சம்"
+},
+"3.14": {
+"plain": "mˈuːnrʉ ˌonrʉ nˌaːnɡʉ",
+"improved": "mˈuːnrʉ pˌuɭɭi ˌonrʉ nˌaːnɡʉ",
+"normalize": "மூன்று புள்ளி ஒன்று நான்கு"
+},
+"007": {
+"plain": "sˈuɻijʌm sˌuɻijʌm ʲˌeːɻʉ",
+"improved": "pˈuːdʒjʌm pˌuːdʒjʌm ʲˌeːɻʉ",
+"normalize": "பூஜ்யம் பூஜ்யம் ஏழு"
+},
+"+91 98765 43210": {
+"plain": "tˈoɳɳʉʈrˌʉonrʉ tˈoɳɳʉʈrˌʉʲeʈʈʉ ˌaːjiɹʌm ʲˌeːɻʉ nˌuːrʉ ˌarʉbˌʌttʉˌaɪndʉ nˈaːrpʌttˌʉmʉnrʉ ˌaːjiɹʌm ˌiɹʌɳɖʉ nˌuːrʉ pˌʌttʉ",
+"improved": "tˈoɳɳʉʈrʉ ˌonrʉ tˈoɳɳʉʈrʉ ʲˌeʈʈaːjiɹˌʌttʉ ʲˌeɻʉnˌʉʈrʉ ˌarʉbˌʌttʉ ˌaɪndʉ nˈaːrpʌttʉ mˌuːnraːjiɹˌʌttʉ ˌiɹʉnˌʉʈrʉ pˌʌttʉ",
+"normalize": "plus ஒன்பது ஒன்று ஒன்பது எட்டு ஏழு ஆறு ஐந்து நான்கு மூன்று இரண்டு ஒன்று பூஜ்யம்"
+},
+"info@example.com": {
+"plain": "ˈɪnfəʊ ɪɡzˈɑːmpəl kˈɒm",
+"improved": "ˈɪnfəʊ ɪɡzˈɑːmpəl kˈɒm",
+"normalize": "info at example dot com"
+},
+"www.example.org": {
+"plain": "dˌʌbəljˌuːdˌʌbəljˌuːdˈʌbəljˌuː ɪɡzˈɑːmpəl ˈɔːɡ",
+"improved": "dˌʌbəljˌuːdˌʌbəljˌuːdˈʌbəljˌuː ɪɡzˈɑːmpəl ˈɔːɡ",
+"normalize": "w w w dot example dot org"
+},
+"C++": {
+"plain": "sˈiː",
+"improved": "sˈiː",
+"normalize": "C plus plus"
+},
+"Dr. Smith": {
+"plain": "dɹˈaɪv smˈɪθ",
+"improved": "dɹˈaɪv smˈɪθ",
+"normalize": "Doctor Smith"
+},
+"FBI": {
+"plain": "ˈɛfbɪˌaɪ",
+"improved": "ˈɛfbɪˌaɪ",
+"normalize": "F B I"
+},
+"iPhone 15": {
+"plain": "ˈaɪfəʊn pˈʌdinˌaɪndʉ",
+"improved": "ˈaɪfəʊn pˈʌdinˌaɪndʉ",
+"normalize": "i Phone fifteen"
+},
+"...": {
+"plain": "",
+"improved": "",
+"normalize": "..."
+},
+"\"x\"": {
+"plain": "ˈɛks",
+"improved": "ˈɛks",
+"normalize": "\"x\""
+},
+"(7)": {
+"plain": "ʲˈeːɻʉ",
+"improved": "ʲˈeːɻʉ",
+"normalize": "(ஏழு)"
+},
+"10:30–12:00": {
+"plain": "pˈʌttʉ mˌuppʌdʉ, pˈʌnniɹˌʌɳɖʉ sˌuɻijʌm sˌuɻijʌm",
+"improved": "pˈʌttʉ mˌuppʌdʉ, pˈʌnniɹˌʌɳɖʉ pˌuːdʒjʌm pˌuːdʒjʌm",
+"normalize": "பத்து முப்பது–பன்னிரண்டு பூஜ்யம் பூஜ்யம்"
+},
+"½": {
+"plain": "",
+"improved": "",
+"normalize": ""
+},
+"№ 4": {
+"plain": "nˈaːnɡʉ",
+"improved": "nˈaːnɡʉ",
+"normalize": " நான்கு"
+},
+"50°": {
+"plain": "ˈaɪmbʌdʉ",
+"improved": "ˈaɪmbʌdʉ",
+"normalize": "ஐம்பது"
+}
+},
+"es": {
+"3:00": {
+"plain": "tɾˈes θˈeɾo θˈeɾo",
+"improved": "tɾˈes ˈoɾas",
+"normalize": "tres horas"
+},
+"9:05 PM": {
+"plain": "nwˈeβe θˈeɾo θˈinko pˌeˈɛme",
+"improved": "nwˈeβe θˈeɾo θˈinko pˌeˈeme",
+"normalize": "nueve cero cinco PM"
+},
+"17:30": {
+"plain": "djˌeθisjˈete tɾˈeɪnta",
+"improved": "djˌeθisjˈete tɾˈeinta",
+"normalize": "diecisiete treinta"
+},
+"5h 20m": {
+"plain": "θˈinko ˈatʃe βˈeɪnte ˈɛme",
+"improved": "θˈinko ˈoɾas βˈeinte ˈeme",
+"normalize": "cinco horas veinte m"
+},
+"10 kg": {
+"plain": "djˈɛθ kˌiloɣɾˈamo",
+"improved": "djˈeθ kˌiloɣɾˈamo",
+"normalize": "diez kg"
+},
+"30 km/h": {
+"plain": "tɾˈeɪnta kˌaˈɛme ˈatʃe",
+"improved": "tɾˈeinta kˌaˈeme ˈatʃe",
+"normalize": "treinta km/h"
+},
+"2.5 GB": {
+"plain": "dˈos punto θˈinko xˌeβˈe",
+"improved": "dˈos koma θˈinko xˌeβˈe",
+"normalize": "dos coma cinco GB"
+},
+"-5 °C": {
+"plain": "θˈinko θˈe",
+"improved": "θˈinko θˈe",
+"normalize": "cinco °C"
+},
+"1/2": {
+"plain": "ˈuno ðˈos",
+"improved": "ˈuno ðˈos",
+"normalize": "uno dos"
+},
+"3-5": {
+"plain": "tɾˈes θˈinko",
+"improved": "tɾˈes θˈinko",
+"normalize": "tres cinco"
+},
+"24/7": {
+"plain": "bˌeɪntikwˈatɾo sjˈete",
+"improved": "bˌeintikwˈatɾo sjˈete",
+"normalize": "veinticuatro siete"
+},
+"#1": {
+"plain": "ˈuno",
+"improved": "ˈuno",
+"normalize": "uno"
+},
+"50%": {
+"plain": "θinkwˈɛnta poɾ θjˈɛnto",
+"improved": "θinkwˈenta poɾ θjˈento",
+"normalize": "cincuenta por ciento"
+},
+"a & b": {
+"plain": "a βˈe",
+"improved": "a βˈe",
+"normalize": "a & b"
+},
+"2 + 2 = 4": {
+"plain": "dˈos ðˈos kwˈatɾo",
+"improved": "dˈos ðˈos kwˈatɾo",
+"normalize": "dos + dos = cuatro"
+},
+"$5.99": {
+"plain": "dˈolaɾ θˈinko punto noβˌɛntainwˈeβe",
+"improved": "θˈinko koma noβˌentainwˈeβe ðˈolaɾes",
+"normalize": "dólar cinco coma noventa y nueve"
+},
+"€1,250": {
+"plain": "ˈeʊɾo ˈuno komaðosθjˈentos θinkwˈɛnta",
+"improved": "ˈun ˈeuɾo",
+"normalize": "euro uno coma doscientos cincuenta"
+},
+"₹1,25,000": {
+"plain": "ˈuno koma βˌeɪntiθˈinko θˈeɾoθˈeɾo θˈeɾo",
+"improved": "ˈuno βˌeintiθˈinko θˈeɾo θˈeɾo θˈeɾo",
+"normalize": "uno veinticinco cero cero cero"
+},
+"£3m": {
+"plain": "lˈiβɾas tɾˈes ˈɛme",
+"improved": "tɾˈes lˈiβɾas ˈeme",
+"normalize": "libras tres m"
+},
+"2024-01-05": {
+"plain": "dˈos mˈil βˌeɪntikwˈatɾo θˈeɾo ˈuno θˈeɾo θˈinko",
+"improved": "θˈinko ðe enˈeɾo ðe ðˈos mˈil βˌeintikwˈatɾo",
+"normalize": "cinco de enero de dos mil veinticuatro"
+},
+"05/01/2024": {
+"plain": "θˈeɾo θˈinko θˈeɾo ˈuno ðˈos mˈil βˌeɪntikwˈatɾo",
+"improved": "θˈinko ðe enˈeɾo ðe ðˈos mˈil βˌeintikwˈatɾo",
+"normalize": "cinco de enero de dos mil veinticuatro"
+},
+"1984": {
+"plain": "mˈil nˌoβeθjˈɛntos otʃˌɛntaikwˈatɾo",
+"improved": "mˈil nˌoβeθjˈentos otʃˌentaikwˈatɾo",
+"normalize": "mil novecientos ochenta y cuatro"
+},
+"21": {
+"plain": "bˌeɪntiˈuno",
+"improved": "bˌeintiˈuno",
+"normalize": "veintiuno"
+},
+"1,000,000": {
+"plain": "ˈuno komaθˈeɾoθˈeɾoθˈeɾo θˈeɾoθˈeɾo θˈeɾo",
+"improved": "ˈuno θˈeɾo θˈeɾo θˈeɾo θˈeɾo θˈeɾo θˈeɾo",
+"normalize": "uno cero cero cero cero cero cero"
+},
+"3.14": {
+"plain": "tɾˈes punto katˈoɾθe",
+"improved": "tɾˈes koma katˈoɾθe",
+"normalize": "tres coma catorce"
+},
+"007": {
+"plain": "θˈeɾoθˈeɾo sjˈete",
+"improved": "θˈeɾo θˈeɾo sjˈete",
+"normalize": "cero cero siete"
+},
+"+91 98765 43210": {
+"plain": "noβˌɛntaiˈuno noβˌɛntaiˈotʃo mˈil sˌeteθjˈɛntos sɛsˌɛntaiθˈinko kwaɾˌɛntaitɾˈes mˈil ðosθjˈentos ðjˈɛθ",
+"improved": "noβˌentaiˈuno noβˌentaiˈotʃo mˈil sˌeteθjˈentos sesˌentaiθˈinko kwaɾˌentaitɾˈes mˈil ðosθjˈentos ðjˈeθ",
+"normalize": "plus nueve uno nueve ocho siete seis cinco cuatro tres dos uno cero"
+},
+"info@example.com": {
+"plain": "ˈinfo eksˈample kˈom",
+"improved": "ˈiɱfo eksˈample kˈom",
+"normalize": "info at example dot com"
+},
+"www.example.org": {
+"plain": "ˌuβeðˌoβleˌuβeðˌoβleˌuβeðˈoβle eksˈample ˈoɾɡ",
+"improved": "ˌuβeðˌoβleˌuβeðˌoβleˌuβeðˈoβle eksˈample ˈoɾɡ",
+"normalize": "w w w dot example dot org"
+},
+"C++": {
+"plain": "θˈe",
+"improved": "θˈe",
+"normalize": "C++"
+},
+"Dr. Smith": {
+"plain": "dˌeˈere smˈit",
+"improved": "dˌeˈere zmˈit",
+"normalize": "Dr. Smith"
+},
+"FBI": {
+"plain": "ˌefeβˌeˈi",
+"improved": "ˌefeβˌeˈi",
+"normalize": "FBI"
+},
+"iPhone 15": {
+"plain": "ipˈone kˈinθe",
+"improved": "ipˈone kˈinθe",
+"normalize": "iPhone quince"
+},
+"...": {
+"plain": "",
+"improved": "",
+"normalize": "..."
+},
+"\"x\"": {
+"plain": "ˈekis",
+"improved": "ˈekis",
+"normalize": "\"x\""
+},
+"(7)": {
+"plain": "sjˈete",
+"improved": "sjˈete",
+"normalize": "(siete)"
+},
+"10:30–12:00": {
+"plain": "djˈɛθ tɾˈeɪnta, dˈoθe θˈeɾo θˈeɾo",
+"improved": "djˈeθ tɾˈeinta, dˈoθe ˈoɾas",
+"normalize": "diez treinta–doce horas"
+},
+"½": {
+"plain": "",
+"improved": "",
+"normalize": "½"
+},
+"№ 4": {
+"plain": "kwˈatɾo",
+"improved": "kwˈatɾo",
+"normalize": "№ cuatro"
+},
+"50°": {
+"plain": "θinkwˈɛnta",
+"improved": "θinkwˈenta",
+"normalize": "cincuenta"
+}
+},
+"el": {
+"3:00": {
+"plain": "trˈia miðˈen miðˈen",
+"improved": "trˈis",
+"normalize": "τρεις"
+},
+"9:05 PM": {
+"plain": "enˈea miðˈen pˈente pˈiːɛm",
+"improved": "enˈea miðˈen pˈende pˈiːɛm",
+"normalize": "εννέα μηδέν πέντε P M"
+},
+"17:30": {
+"plain": "ðˌekaeptˈa triˈanda",
+"improved": "ðˌekaeptˈa triˈanda",
+"normalize": "δεκαεπτά τριάντα"
+},
+"5h 20m": {
+"plain": "pˈente ˈeɪtʃ ˈikosˌi ˈɛm",
+"improved": "pˈende ˈeɪtʃ ˈikosˌi ˈɛm",
+"normalize": "πέντε h είκοσι m"
+},
+"10 kg": {
+"plain": "ðˈeka kˌeɪdʒˈiː",
+"improved": "ðˈeka kˌeɪdʒˈiː",
+"normalize": "δέκα kg"
+},
+"30 km/h": {
+"plain": "triˈanda kˌeɪˈɛm ˈeɪtʃ",
+"improved": "triˈanda kˌeɪˈɛm ˈeɪtʃ",
+"normalize": "τριάντα kilometers per hour"
+},
+"2.5 GB": {
+"plain": "ðˈio pˈente dʒˌiːbˈiː",
+"improved": "ðˈio kˈoma pˈende dʒˌiːbˈiː",
+"normalize": "δύο κόμμα πέντε G B"
+},
+"-5 °C": {
+"plain": "mˈion pˈente sˈiː",
+"improved": "mˈion pˈende sˈiː",
+"normalize": "μείον πέντε degrees C"
+},
+"1/2": {
+"plain": "ˈena ðˈio",
+"improved": "ˈena ðˈio",
+"normalize": "ένα δύο"
+},
+"3-5": {
+"plain": "trˈia pˈente",
+"improved": "trˈia pˈende",
+"normalize": "τρία πέντε"
+},
+"24/7": {
+"plain": "ˌikositˈeserˌa eptˈa",
+"improved": "ˌikosˌitˈeserˌa eptˈa",
+"normalize": "είκοσι τέσσερα επτά"
+},
+"#1": {
+"plain": "ˈena",
+"improved": "ˈena",
+"normalize": "ένα"
+},
+"50%": {
+"plain": "penˈinda tˌisekatˈo",
+"improved": "penˈinda tˌisekatˈo",
+"normalize": "πενήντα τοις εκατό"
+},
+"a & b": {
+"plain": "ɐ bˈiː",
+"improved": "ɐ bˈiː",
+"normalize": "a & b"
+},
+"2 + 2 = 4": {
+"plain": "ðˈio ðˈio tˈeserˌa",
+"improved": "ðˈio ðˈio tˈeserˌa",
+"normalize": "δύο + δύο = τέσσερα"
+},
+"$5.99": {
+"plain": "ðolˈaria pˈente ˌenenˌindaenˈea",
+"improved": "pˈende kˈoma ˌenenˌindaenˈea ðolˈariˌa",
+"normalize": "δολάρια πέντε κόμμα εννέα εννέα"
+},
+"€1,250": {
+"plain": "evrˈo ˈena kˈoma ðˈio pˈente miðˈen",
+"improved": "ˈena kˈoma ðˈio pˈende miðˈen evrˈo",
+"normalize": "ευρώ ένα κόμμα δύο πέντε μηδέν"
+},
+"₹1,25,000": {
+"plain": "ˈena kˈoma ðˈio pˈente miðˈenmiðˈen miðˈen",
+"improved": "ˈena ˌikosˌipˈende miðˈen miðˈen miðˈen",
+"normalize": "ένα είκοσι πέντε μηδέν μηδέν μηδέν"
+},
+"£3m": {
+"plain": "lˈires trˈia ˈɛm",
+"improved": "trˈiz lˈires ˈɛm",
+"normalize": "λίρες τρία m"
+},
+"2024-01-05": {
+"plain": "ðˈio çiʎˈaðes ˌikositˈeserˌa miðˈen ˈena miðˈen pˈente",
+"improved": "pˈende ˌianˌuarˈiu ðˈio çiʎˈaðes ˌikosˌitˈeserˌa",
+"normalize": "πέντε Ιανουαρίου δύο χιλιάδες είκοσι τέσσερα"
+},
+"05/01/2024": {
+"plain": "miðˈen pˈente miðˈen ˈena ðˈio çiʎˈaðes ˌikositˈeserˌa",
+"improved": "pˈende ˌianˌuarˈiu ðˈio çiʎˈaðes ˌikosˌitˈeserˌa",
+"normalize": "πέντε Ιανουαρίου δύο χιλιάδες είκοσι τέσσερα"
+},
+"1984": {
+"plain": "çˈiʎa ˌeɲakˈoʂa oɡdˌondatˈeserˌa",
+"improved": "çˈiʎa ˌeɲakˈosça oɣðˌondatˈeserˌa",
+"normalize": "χίλια εννιακόσια ογδόντα τέσσερα"
+},
+"21": {
+"plain": "ˌikosiˈena",
+"improved": "ˌikosˌiˈena",
+"normalize": "είκοσι ένα"
+},
+"1,000,000": {
+"plain": "ˈena kˈoma miðˈen miðˈen miðˈen miðˈenmiðˈen miðˈen",
+"improved": "ˈena miðˈen miðˈen miðˈen miðˈen miðˈen miðˈen",
+"normalize": "ένα μηδέν μηδέν μηδέν μηδέν μηδέν μηδέν"
+},
+"3.14": {
+"plain": "trˈia ðˌekatˈeserˌa",
+"improved": "trˈia kˈoma ðˌekatˈeserˌa",
+"normalize": "τρία κόμμα ένα τέσσερα"
+},
+"007": {
+"plain": "miðˈenmiðˈen eptˈa",
+"improved": "miðˈen miðˈen eptˈa",
+"normalize": "μηδέν μηδέν επτά"
+},
+"+91 98765 43210": {
+"plain": "ˌenenˌindaˈena ˌenenˌindaoktˈo çiʎˈaðes ˌeptakˈoʂa eksˌindapˈente sarˌandatrˈis çiʎˈaðes ðʲakˈoʂa ðˈeka",
+"improved": "ˌenenˌindaˈena ˌenenˌindaoktˈo çiʎˈaðes ˌeptakˈosça eksˌindapˈende sarˌandatrˈis çiʎˈaðes ðʝakˈosça ðˈeka",
+"normalize": "plus εννέα ένα εννέα οκτώ επτά έξι πέντε τέσσερα τρία δύο ένα μηδέν"
+},
+"info@example.com": {
+"plain": "ˈɪnfəʊ ɪɡzˈɑːmpəl kˈɒm",
+"improved": "ˈɪnfəʊ ɪɡzˈɑːmpəl kˈɒm",
+"normalize": "info at example dot com"
+},
+"www.example.org": {
+"plain": "dˌʌbəljˌuːdˌʌbəljˌuːdˈʌbəljˌuː ɪɡzˈɑːmpəl ˈɔːɡ",
+"improved": "dˌʌbəljˌuːdˌʌbəljˌuːdˈʌbəljˌuː ɪɡzˈɑːmpəl ˈɔːɡ",
+"normalize": "w w w dot example dot org"
+},
+"C++": {
+"plain": "sˈiː",
+"improved": "sˈiː",
+"normalize": "C plus plus"
+},
+"Dr. Smith": {
+"plain": "dɹˈaɪv smˈɪθ",
+"improved": "dɹˈaɪv smˈɪθ",
+"normalize": "Doctor Smith"
+},
+"FBI": {
+"plain": "ˈɛfbɪˌaɪ",
+"improved": "ˈɛfbɪˌaɪ",
+"normalize": "F B I"
+},
+"iPhone 15": {
+"plain": "ˈaɪfəʊn ðˌekapˈente",
+"improved": "ˈaɪfəʊn ðˌekapˈende",
+"normalize": "i Phone δεκαπέντε"
+},
+"...": {
+"plain": "",
+"improved": "",
+"normalize": "..."
+},
+"\"x\"": {
+"plain": "ˈɛks",
+"improved": "ˈɛks",
+"normalize": "\"x\""
+},
+"(7)": {
+"plain": "eptˈa",
+"improved": "eptˈa",
+"normalize": "(επτά)"
+},
+"10:30–12:00": {
+"plain": "ðˈeka triˈanda, ðˈoðekˌa miðˈen miðˈen",
+"improved": "ðˈeka triˈanda, ðˈoðekˌa",
+"normalize": "δέκα τριάντα–δώδεκα"
+},
+"½": {
+"plain": "",
+"improved": "",
+"normalize": "½"
+},
+"№ 4": {
+"plain": "tˈeserˌa",
+"improved": "tˈeserˌa",
+"normalize": "№ τέσσερα"
+},
+"50°": {
+"plain": "penˈinda",
+"improved": "penˈinda",
+"normalize": "πενήντα"
+}
+},
+"id": {
+"3:00": {
+"plain": "tˈiɡa nˈol nˈol",
+"improved": "tˈiɡa",
+"normalize": "tiga"
+},
+"9:05 PM": {
+"plain": "səmbˈilan nˈol lˈima pˌeˈɛm",
+"improved": "səmbˈilan nˈol lˈima pˌeˈɛm",
+"normalize": "sembilan nol lima PM"
+},
+"17:30": {
+"plain": "tˈudʒuhbəlas tˈiɡapˌuluh",
+"improved": "tˌudʒuhbəlˈas tˌiɡapˈuluh",
+"normalize": "tujuh belas tiga puluh"
+},
+"5h 20m": {
+"plain": "lˈima hˈa dˈuapˌuluh ˈɛm",
+"improved": "lˈima hˈa dˌuapˈuluh ˈɛm",
+"normalize": "lima h dua puluh m"
+},
+"10 kg": {
+"plain": "səpˈuluh kˌaɡˈe",
+"improved": "səpˈuluh kilˈoɡram",
+"normalize": "sepuluh kilogram"
+},
+"30 km/h": {
+"plain": "tˈiɡapˌuluh kˌaˈɛm hˈa",
+"improved": "tˌiɡapˈuluh kˌaˈɛm hˈa",
+"normalize": "tiga puluh km/h"
+},
+"2.5 GB": {
+"plain": "dˈua lˈima ɡˌebˈe",
+"improved": "dˈua kˌoma lˈima ɡˌebˈe",
+"normalize": "dua koma lima GB"
+},
+"-5 °C": {
+"plain": "mˈinus lˈima tʃˈe",
+"improved": "mˈinus lˈima tʃˈe",
+"normalize": "minus lima °C"
+},
+"1/2": {
+"plain": "sˈatu dˈua",
+"improved": "sˈatu dˈua",
+"normalize": "satu dua"
+},
+"3-5": {
+"plain": "tˈiɡa lˈima",
+"improved": "tˈiɡa lˈima",
+"normalize": "tiga lima"
+},
+"24/7": {
+"plain": "dˈuapˌuluhˈəmpat tˈudʒuh",
+"improved": "dˌuapˌuluhəmpˈat tˈudʒuh",
+"normalize": "dua puluh empat tujuh"
+},
+"#1": {
+"plain": "sˈatu",
+"improved": "sˈatu",
+"normalize": "satu"
+},
+"50%": {
+"plain": "lˈimapˌuluh pˈɛrsən",
+"improved": "lˌimapˈuluh pərsˈen",
+"normalize": "lima puluh persen"
+},
+"a & b": {
+"plain": "ˈa bˈe",
+"improved": "ˈa bˈe",
+"normalize": "a & b"
+},
+"2 + 2 = 4": {
+"plain": "dˈua dˈua ˈəmpat",
+"improved": "dˈua dˈua əmpˈat",
+"normalize": "dua + dua = empat"
+},
+"$5.99": {
+"plain": "dˈolar lˈima səmbˈilanpˌuluhsəmbˈilan",
+"improved": "lˈima kˌoma səmbˈilan səmbˈilan dˈolar",
+"normalize": "dolar lima koma sembilan sembilan"
+},
+"€1,250": {
+"plain": "əˈuro sˈatu kˌoma dˈua lˈima nˈol",
+"improved": "sˈatu kˌoma dˈua lˈima nˈol əˈuro",
+"normalize": "euro satu koma dua lima nol"
+},
+"₹1,25,000": {
+"plain": "sˈatu kˌoma dˈua lˈima nˈolnˈol nˈol",
+"improved": "sˈatu dˌuapˌuluhlˈima nˈol nˈol nˈol",
+"normalize": "satu dua puluh lima nol nol nol"
+},
+"£3m": {
+"plain": "pˈound tˈiɡa ˈɛm",
+"improved": "tˈiɡa pˈound ˈɛm",
+"normalize": "pound tiga m"
+},
+"2024-01-05": {
+"plain": "dˈua rˈibu dˈuapˌuluhˈəmpat nˈol sˈatu nˈol lˈima",
+"improved": "lˈima dʒˌanuˈari dˈua rˈibu dˌuapˌuluhəmpˈat",
+"normalize": "lima Januari dua ribu dua puluh empat"
+},
+"05/01/2024": {
+"plain": "nˈol lˈima nˈol sˈatu dˈua rˈibu dˈuapˌuluhˈəmpat",
+"improved": "lˈima dʒˌanuˈari dˈua rˈibu dˌuapˌuluhəmpˈat",
+"normalize": "lima Januari dua ribu dua puluh empat"
+},
+"1984": {
+"plain": "sərˈibu səmbˈilan rˈatus dəlˈapanpˌuluhˈəmpat",
+"improved": "sərˈibu səmbˈilan rˈatus dəlˌapanpˌuluhəmpˈat",
+"normalize": "seribu sembilan ratus delapan puluh empat"
+},
+"21": {
+"plain": "dˈuapˌuluhsˈatu",
+"improved": "dˌuapˌuluhsˈatu",
+"normalize": "dua puluh satu"
+},
+"1,000,000": {
+"plain": "sˈatu kˌoma nˈol nˈol nˈol nˈolnˈol nˈol",
+"improved": "sˈatu nˈol nˈol nˈol nˈol nˈol nˈol",
+"normalize": "satu nol nol nol nol nol nol"
+},
+"3.14": {
+"plain": "tˈiɡa ˈəmpatbəlas",
+"improved": "tˈiɡa əmpˌatbəlˈas",
+"normalize": "tiga empat belas"
+},
+"007": {
+"plain": "nˈolnˈol tˈudʒuh",
+"improved": "nˈol nˈol tˈudʒuh",
+"normalize": "nol nol tujuh"
+},
+"+91 98765 43210": {
+"plain": "səmbˈilanpˌuluhsˈatu səmbˈilanpˌuluhdəlˈapan rˈibu tˈudʒuh rˈatus ˈənampˌuluhlˈima ˈəmpatpˌuluhtˈiɡa rˈibu dˈua rˈatus səpˈuluh",
+"improved": "səmbˌilanpˌuluhsˈatu səmbˌilanpˌuluhdəlˈapan rˈibu tˈudʒuh rˈatus ənˌampˌuluhlˈima əmpˌatpˌuluhtˈiɡa rˈibu dˈua rˈatus səpˈuluh",
+"normalize": "plus sembilan satu sembilan delapan tujuh enam lima empat tiga dua satu nol"
+},
+"info@example.com": {
+"plain": "ˈinfo əksˈamplə tʃˈom",
+"improved": "ˈinfo əʔsˈample tʃˈom",
+"normalize": "info at example dot com"
+},
+"www.example.org": {
+"plain": "wˌewˌewˈe əksˈamplə ˈɔrɡ",
+"improved": "wˌewˌewˈe əʔsˈample ˈorɡ",
+"normalize": "w w w dot example dot org"
+},
+"C++": {
+"plain": "tʃˈe",
+"improved": "tʃˈe",
+"normalize": "C++"
+},
+"Dr. Smith": {
+"plain": "dˌeˈɛr smˈith",
+"improved": "dˈoʔtor smˈith",
+"normalize": "Doktor Smith"
+},
+"FBI": {
+"plain": "ˌɛfbˌeˈi",
+"improved": "ˌɛfbˌeˈi",
+"normalize": "FBI"
+},
+"iPhone 15": {
+"plain": "iphˈonə lˈimabəlas",
+"improved": "iphˈone lˌimabəlˈas",
+"normalize": "iPhone lima belas"
+},
+"...": {
+"plain": "",
+"improved": "",
+"normalize": "..."
+},
+"\"x\"": {
+"plain": "ˈɛks",
+"improved": "ˈɛʔs",
+"normalize": "\"x\""
+},
+"(7)": {
+"plain": "tˈudʒuh",
+"improved": "tˈudʒuh",
+"normalize": "(tujuh)"
+},
+"10:30–12:00": {
+"plain": "səpˈuluh tˈiɡapˌuluh, dˈuabəlas nˈol nˈol",
+"improved": "səpˈuluh tˌiɡapˈuluh, dˌuabəlˈas",
+"normalize": "sepuluh tiga puluh–dua belas"
+},
+"½": {
+"plain": "",
+"improved": "",
+"normalize": "½"
+},
+"№ 4": {
+"plain": "ˈəmpat",
+"improved": "əmpˈat",
+"normalize": "№ empat"
+},
+"50°": {
+"plain": "lˈimapˌuluh",
+"improved": "lˌimapˈuluh",
+"normalize": "lima puluh"
+}
+},
+"sw": {
+"3:00": {
+"plain": "tˈatu sifˈuri sifˈuri",
+"improved": "sˈaa tˈisa",
+"normalize": "saa tisa"
+},
+"9:05 PM": {
+"plain": "tˈisa sifˈuri tˈano pˌiˈem",
+"improved": "sˈaa tˈatu na dakˈika tˈano pˌiˈem",
+"normalize": "saa tatu na dakika tano PM"
+},
+"17:30": {
+"plain": "kˈuminasˈaba θˌelaθˈini",
+"improved": "sˈaa kˈumi na mˈoɟa na nˈusu",
+"normalize": "saa kumi na moja na nusu"
+},
+"5h 20m": {
+"plain": "tˈano ˈetʃi ˌiʃirˈini ˈem",
+"improved": "tˈano ˈetʃi ˌiʃirˈini ˈem",
+"normalize": "tano h ishirini m"
+},
+"10 kg": {
+"plain": "kˈumi kˌeɟˈi",
+"improved": "kˌiloɡrˈamu kˈumi",
+"normalize": "kilogramu kumi"
+},
+"30 km/h": {
+"plain": "θˌelaθˈini kˌeˈem ˈetʃi",
+"improved": "θˌelaθˈini kˌeˈem ˈetʃi",
+"normalize": "thelathini km/h"
+},
+"2.5 GB": {
+"plain": "mbˈili nˌukta tˈano ɟˌibˈi",
+"improved": "mbˈili nˌukta tˈano ɟˌibˈi",
+"normalize": "mbili nukta tano GB"
+},
+"-5 °C": {
+"plain": "tˈano sˈi",
+"improved": "hˈasi tˈano sˈi",
+"normalize": "tano °C"
+},
+"1/2": {
+"plain": "mˈoɟa mbˈili",
+"improved": "mˈoɟa mbˈili",
+"normalize": "moja mbili"
+},
+"3-5": {
+"plain": "tˈatu tˈano",
+"improved": "tˈatu tˈano",
+"normalize": "tatu tano"
+},
+"24/7": {
+"plain": "ˌiʃirˈininaˈn̩ne sˈaba",
+"improved": "ˌiʃirˌininaˈn̩ne sˈaba",
+"normalize": "ishirini na nne saba"
+},
+"#1": {
+"plain": "mˈoɟa",
+"improved": "mˈoɟa",
+"normalize": "moja"
+},
+"50%": {
+"plain": "ˌasilimˈia hamsˈini",
+"improved": "ˌasilimˈia hamsˈini",
+"normalize": "asilimia hamsini"
+},
+"a & b": {
+"plain": "ˈa bˈi",
+"improved": "ˈa bˈi",
+"normalize": "a & b"
+},
+"2 + 2 = 4": {
+"plain": "mbˈili mbˈili ˈn̩ne",
+"improved": "mbˈili mbˈili ˈn̩ne",
+"normalize": "mbili + mbili = nne"
+},
+"$5.99": {
+"plain": "dˈola tˈano nˌukta tˈisa tˈisa",
+"improved": "tˈano dˈola tisˌininatˈisa",
+"normalize": "tano dola tisini na tisa"
+},
+"€1,250": {
+"plain": "jˈuro ˈelfu mˈoɟa mˈia mbˈili hamsˈini",
+"improved": "jˈuro ˈelfu mˈoɟa mˈia mbˈili hamsˈini",
+"normalize": "yuro elfu moja mia mbili hamsini"
+},
+"₹1,25,000": {
+"plain": "ˈelfu mˈia mˈoɟa ˌiʃirˈininatˈano",
+"improved": "ˈelfu mˈia mˈoɟa ˌiʃirˌininatˈano",
+"normalize": "elfu mia moja ishirini na tano"
+},
+"£3m": {
+"plain": "paˈuni tˈatu ˈem",
+"improved": "paˈuni tˈatu ˈem",
+"normalize": "pauni tatu m"
+},
+"2024-01-05": {
+"plain": "ˈelfu mbˈili ˌiʃirˈininaˈn̩ne sifˈuri mˈoɟa sifˈuri tˈano",
+"improved": "tarˈehe tˈano ɟˌanuˈari ˈelfu mbˈili ˌiʃirˌininaˈn̩ne",
+"normalize": "tarehe tano Januari elfu mbili ishirini na nne"
+},
+"05/01/2024": {
+"plain": "sifˈuri tˈano sifˈuri mˈoɟa ˈelfu mbˈili ˌiʃirˈininaˈn̩ne",
+"improved": "tarˈehe tˈano ɟˌanuˈari ˈelfu mbˈili ˌiʃirˌininaˈn̩ne",
+"normalize": "tarehe tano Januari elfu mbili ishirini na nne"
+},
+"1984": {
+"plain": "ˈelfu mˈoɟa mˈia tˈisa θˌemanˈininaˈn̩ne",
+"improved": "ˈelfu mˈoɟa mˈia tˈisa θˌemanˌininaˈn̩ne",
+"normalize": "elfu moja mia tisa themanini na nne"
+},
+"21": {
+"plain": "ˌiʃirˈininamˈoɟa",
+"improved": "ˌiʃirˌininamˈoɟa",
+"normalize": "ishirini na moja"
+},
+"1,000,000": {
+"plain": "mˌiliˈoni mˈoɟa",
+"improved": "mˌiliˈoni mˈoɟa",
+"normalize": "milioni moja"
+},
+"3.14": {
+"plain": "tˈatu nˌukta mˈoɟa ˈn̩ne",
+"improved": "tˈatu nˌukta mˈoɟa ˈn̩ne",
+"normalize": "tatu nukta moja nne"
+},
+"007": {
+"plain": "sifˈurisifˈuri sˈaba",
+"improved": "sifˈuri sifˈuri sˈaba",
+"normalize": "sifuri sifuri saba"
+},
+"+91 98765 43210": {
+"plain": "tisˈininamˈoɟa ˈelfu tisˈininanˈane mˈia sˈaba sitˈininatˈano ˈelfu ˌarobaˈininatˈatu mˈia mbˈili kˈumi",
+"improved": "tisˌininamˈoɟa ˈelfu tisˌininanˈane mˈia sˈaba sitˌininatˈano ˈelfu ˌarobaˌininatˈatu mˈia mbˈili kˈumi",
+"normalize": "plus tisa moja tisa nane saba sita tano nne tatu mbili moja sifuri"
+},
+"info@example.com": {
+"plain": "ˈinfo eksˈample kˈom",
+"improved": "ˈinfo eksˈample kˈom",
+"normalize": "info at example dot com"
+},
+"www.example.org": {
+"plain": "dˌabuljudˌabuljudˈabulju eksˈample ˈorɡ",
+"improved": "dˌabuljudˌabuljudˈabulju eksˈample ˈorɡ",
+"normalize": "w w w dot example dot org"
+},
+"C++": {
+"plain": "sˈi",
+"improved": "sˈi",
+"normalize": "C++"
+},
+"Dr. Smith": {
+"plain": "dˌiˈar smˈiθ",
+"improved": "dˌiˈar smˈiθ",
+"normalize": "Dr. Smith"
+},
+"FBI": {
+"plain": "ˌefbˌiˈai",
+"improved": "ˌefbˌiˈai",
+"normalize": "FBI"
+},
+"iPhone 15": {
+"plain": "iphˈone kˈuminatˈano",
+"improved": "iphˈone kˌuminatˈano",
+"normalize": "iPhone kumi na tano"
+},
+"...": {
+"plain": "",
+"improved": "",
+"normalize": "..."
+},
+"\"x\"": {
+"plain": "ˈeks",
+"improved": "ˈeks",
+"normalize": "\"x\""
+},
+"(7)": {
+"plain": "sˈaba",
+"improved": "sˈaba",
+"normalize": "(saba)"
+},
+"10:30–12:00": {
+"plain": "kˈumi θˌelaθˈini, kˈuminambˈili sifˈuri sifˈuri",
+"improved": "sˈaa ˈn̩ne na nˈusu, sˈaa sˈita",
+"normalize": "saa nne na nusu–saa sita"
+},
+"½": {
+"plain": "",
+"improved": "",
+"normalize": "½"
+},
+"№ 4": {
+"plain": "ˈn̩ne",
+"improved": "ˈn̩ne",
+"normalize": "№ nne"
+},
+"50°": {
+"plain": "hamsˈini",
+"improved": "hamsˈini",
+"normalize": "hamsini"
+}
+},
+"ru": {
+"3:00": {
+"plain": "trʲˈɪ nˈoɭ nˈoɭ",
+"improved": "trʲˈi",
+"normalize": "три"
+},
+"9:05 PM": {
+"plain": "dʲˈevʲʌtʲ nˈoɭ pʲˈɑtʲ pˈiːɛm",
+"improved": "dʲˈevʲɪtʲ nˈolʲ pʲˈatʲ pˈiːɛm",
+"normalize": "девять ноль пять P M"
+},
+"17:30": {
+"plain": "sʲimnˈɑttsʌtʲ trʲˈittsʌtʲ",
+"improved": "sʲɪmnˈatsətʲ trʲˈitsətʲ",
+"normalize": "семнадцать тридцать"
+},
+"5h 20m": {
+"plain": "pʲˈɑtʲ ˈeɪtʃ dvˈɑttsʌtʲ ˈɛm",
+"improved": "pʲˈatʲ ˈeɪtʃ dvˈatsətʲ ˈɛm",
+"normalize": "пять h двадцать m"
+},
+"10 kg": {
+"plain": "dʲˈesʲʌtʲ kˌeɪdʒˈiː",
+"improved": "dʲˈesʲɪtʲ kˌeɪdʒˈiː",
+"normalize": "десять kg"
+},
+"30 km/h": {
+"plain": "trʲˈittsʌtʲ kˌeɪˈɛm ˈeɪtʃ",
+"improved": "trʲˈitsətʲ kˌeɪˈɛm ˈeɪtʃ",
+"normalize": "тридцать kilometers per hour"
+},
+"2.5 GB": {
+"plain": "dvˈɑ pʲˈɑtʲ dʒˌiːbˈiː",
+"improved": "dvˈa zəpʲɪtˈajə pʲˈatʲ dʒˌiːbˈiː",
+"normalize": "два запятая пять G B"
+},
+"-5 °C": {
+"plain": "mʲˈinus pʲˈɑtʲ sˈiː",
+"improved": "mʲˈinʊs pʲˈatʲ sˈiː",
+"normalize": "минус пять degrees C"
+},
+"1/2": {
+"plain": "ʌdʲˈin dvˈɑ",
+"improved": "ɐdʲˈin dvˈa",
+"normalize": "один два"
+},
+"3-5": {
+"plain": "trʲˈɪ pʲˈɑtʲ",
+"improved": "trʲˈi pʲˈatʲ",
+"normalize": "три пять"
+},
+"24/7": {
+"plain": "dvˈɑttsʌtʲ tʃʲitˈyrʲi sʲˈemʲ",
+"improved": "dvˈatsətʲ tɕɪtˈɨrʲɪ sʲˈemʲ",
+"normalize": "двадцать четыре семь"
+},
+"#1": {
+"plain": "ʌdʲˈin",
+"improved": "ɐdʲˈin",
+"normalize": "один"
+},
+"50%": {
+"plain": "pʲʌdʲdʲisʲˈɑt prʌtsˈɛntʌf",
+"improved": "pʲɪdʲdʲɪsʲˈat prɐtsˈɛntəf",
+"normalize": "пятьдесят процентов"
+},
+"a & b": {
+"plain": "ɐ bˈiː",
+"improved": "ɐ bˈiː",
+"normalize": "a & b"
+},
+"2 + 2 = 4": {
+"plain": "dvˈɑ dvˈɑ tʃʲitˈyrʲi",
+"improved": "dvˈa dvˈa tɕɪtˈɨrʲɪ",
+"normalize": "два + два = четыре"
+},
+"$5.99": {
+"plain": "dˈoɭɭʌr pʲˈɑtʲ dʲivʲanˈostʌ dʲˈevʲʌtʲ",
+"improved": "pʲˈatʲ zəpʲɪtˈajə dʲɪvʲɪnˈostə dʲˈevʲɪtʲ dˈoɫərəf",
+"normalize": "доллар пять запятая девяносто девять"
+},
+"€1,250": {
+"plain": "jˈevrʌ ʌdʲˈin zʌpʲatˈɑja dvˈɑ pʲˈɑtʲ nˈoɭ",
+"improved": "ɐdʲˈin zəpʲɪtˈajə dvˈa pʲˈatʲ nˈolʲ jˈevrə",
+"normalize": "евро один запятая два пять ноль"
+},
+"₹1,25,000": {
+"plain": "rˈupʲija ʌdʲˈin zʌpʲatˈɑja dvˈɑttsʌtʲ pʲˈɑtʲ nˈoɭ nˈoɭ nˈoɭ",
+"improved": "ɐdnˈa rˈupʲɪjə",
+"normalize": "рупия один двадцать пять ноль ноль ноль"
+},
+"£3m": {
+"plain": "fˈunt trʲˈɪ ˈɛm",
+"improved": "trʲˈi fˈuntə ˈɛm",
+"normalize": "фунт три m"
+},
+"2024-01-05": {
+"plain": "dvʲˈe tˈysʲʌtʃʲɪ dvˈɑttsʌtʲ tʃʲitˈyrʲi nˈoɭ ʌdʲˈin nˈoɭ pʲˈɑtʲ",
+"improved": "pʲˈatəjə jɪnvɐrʲˈa dvʲˈe tˈɨsʲɪtɕɪ dvˈatsətʲ tɕɪtvʲˈertəvə ɡˈodə",
+"normalize": "пятое января две тысячи двадцать четвертого года"
+},
+"05/01/2024": {
+"plain": "nˈoɭ pʲˈɑtʲ nˈoɭ ʌdʲˈin dvʲˈe tˈysʲʌtʃʲɪ dvˈɑttsʌtʲ tʃʲitˈyrʲi",
+"improved": "pʲˈatəjə jɪnvɐrʲˈa dvʲˈe tˈɨsʲɪtɕɪ dvˈatsətʲ tɕɪtvʲˈertəvə ɡˈodə",
+"normalize": "пятое января две тысячи двадцать четвертого года"
+},
+"1984": {
+"plain": "ʌdnˈɑ tˈysʲʌtʃʲa dʲivʲatʲsˈot vˈosʲimʲdʲisʲʌt tʃʲitˈyrʲi",
+"improved": "ɐdnˈa tˈɨsʲɪtɕə dʲɪvʲɪtʲsˈot vˈosʲɪmʲdʲɪsʲɪt tɕɪtˈɨrʲɪ",
+"normalize": "одна тысяча девятьсот восемьдесят четыре"
+},
+"21": {
+"plain": "dvˈɑttsʌtʲ ʌdʲˈin",
+"improved": "dvˈatsətʲ ɐdʲˈin",
+"normalize": "двадцать один"
+},
+"1,000,000": {
+"plain": "ʌdʲˈin zʌpʲatˈɑjanˈoɭnˈoɭnˈoɭ nˈoɭ nˈoɭ nˈoɭ",
+"improved": "ɐdʲˈin nˈolʲ nˈolʲ nˈolʲ nˈolʲ nˈolʲ nˈolʲ",
+"normalize": "один ноль ноль ноль ноль ноль ноль"
+},
+"3.14": {
+"plain": "trʲˈɪ tʃʲitˈyrnʌttsʌtʲ",
+"improved": "trʲˈi zəpʲɪtˈajə tɕɪtˈɨrnətsətʲ",
+"normalize": "три запятая четырнадцать"
+},
+"007": {
+"plain": "nˈoɭ nˈoɭ sʲˈemʲ",
+"improved": "nˈolʲ nˈolʲ sʲˈemʲ",
+"normalize": "ноль ноль семь"
+},
+"+91 98765 43210": {
+"plain": "dʲivʲanˈostʌ ʌdʲˈin dʲivʲanˈostʌ vˈosʲimʲ tˈysʲʌtʃʲ sʲimʲsˈot ʃyʑdʲdʲisʲˈɑt pʲˈɑtʲ sˈorʌk trʲˈɪ tˈysʲʌtʃʲɪ dvʲˈesʲtʲɪ dʲˈesʲʌtʲ",
+"improved": "dʲɪvʲɪnˈostə ɐdʲˈin dʲɪvʲɪnˈostə vˈosʲɪmʲ tˈɨsʲɪtɕ sʲɪmʲsˈot ʂɨzʲdʲdʲɪsʲˈat pʲˈatʲ sˈorək trʲˈi tˈɨsʲɪtɕɪ dvʲˈesʲtʲɪ dʲˈesʲɪtʲ",
+"normalize": "plus девять один девять восемь семь шесть пять четыре три два один ноль"
+},
+"info@example.com": {
+"plain": "ˈɪnfəʊ ɪɡzˈɑːmpəl kˈɒm",
+"improved": "ˈɪnfəʊ ɪɡzˈɑːmpəl kˈɒm",
+"normalize": "info at example dot com"
+},
+"www.example.org": {
+"plain": "dˌʌbəljˌuːdˌʌbəljˌuːdˈʌbəljˌuː ɪɡzˈɑːmpəl ˈɔːɡ",
+"improved": "dˌʌbəljˌuːdˌʌbəljˌuːdˈʌbəljˌuː ɪɡzˈɑːmpəl ˈɔːɡ",
+"normalize": "w w w dot example dot org"
+},
+"C++": {
+"plain": "sˈiː",
+"improved": "sˈiː",
+"normalize": "C plus plus"
+},
+"Dr. Smith": {
+"plain": "dɹˈaɪv smˈɪθ",
+"improved": "dɹˈaɪv smˈɪθ",
+"normalize": "Doctor Smith"
+},
+"FBI": {
+"plain": "ˈɛfbɪˌaɪ",
+"improved": "ˈɛfbɪˌaɪ",
+"normalize": "F B I"
+},
+"iPhone 15": {
+"plain": "ˈaɪfəʊn pʲatnˈɑttsʌtʲ",
+"improved": "ˈaɪfəʊn pʲɪtnˈatsətʲ",
+"normalize": "i Phone пятнадцать"
+},
+"...": {
+"plain": "",
+"improved": "",
+"normalize": "..."
+},
+"\"x\"": {
+"plain": "ˈɛks",
+"improved": "ˈɛks",
+"normalize": "\"x\""
+},
+"(7)": {
+"plain": "sʲˈemʲ",
+"improved": "sʲˈemʲ",
+"normalize": "(семь)"
+},
+"10:30–12:00": {
+"plain": "dʲˈesʲʌtʲ trʲˈittsʌtʲ, dvʲinˈɑttsʌtʲ nˈoɭ nˈoɭ",
+"improved": "dʲˈesʲɪtʲ trʲˈitsətʲ, dvʲɪnˈatsətʲ",
+"normalize": "десять тридцать–двенадцать"
+},
+"½": {
+"plain": "",
+"improved": "",
+"normalize": "½"
+},
+"№ 4": {
+"plain": "tʃʲitˈyrʲi",
+"improved": "tɕɪtˈɨrʲɪ",
+"normalize": "№ четыре"
+},
+"50°": {
+"plain": "pʲʌdʲdʲisʲˈɑt",
+"improved": "pʲɪdʲdʲɪsʲˈat",
+"normalize": "пятьдесят"
+},
+"в 9:30 утра": {
+"plain": "v dʲˈevʲʌtʲ trʲˈittsʌtʲ utrˈɑ",
+"improved": "v dʲˈevʲɪtʲ trʲˈitsətʲ ʊtrˈa",
+"normalize": "в девять тридцать утра"
+},
+"5 кг": {
+"plain": "pʲˈɑtʲ kˌɑɡˈɛ",
+"improved": "pʲˈatʲ kˌaɡˈɛ",
+"normalize": "пять кг"
+}
+},
+"uk": {
+"3:00": {
+"plain": "t̪rˈɪ nˈuʎ nˈuʎ",
+"improved": "trˈɪ",
+"normalize": "три"
+},
+"9:05 PM": {
+"plain": "dˈɛβjat nˈuʎ pjˈat pˈiːɛm",
+"improved": "dˈɛu̯jɐtʲ nˈulʲ pjˈatʲ pˈiːɛm",
+"normalize": "девʼять нуль пʼять P M"
+},
+"17:30": {
+"plain": "siːmnˈattsjat t̪rˈɪttsjat",
+"improved": "sʲimnˈatsʲɐtʲ trˈɪtsʲɐtʲ",
+"normalize": "сімнадцять тридцять"
+},
+"5h 20m": {
+"plain": "pjˈat ˈeɪtʃ dβˈattsjat ˈɛm",
+"improved": "pjˈatʲ ˈeɪtʃ dʋˈatsʲɐtʲ ˈɛm",
+"normalize": "пʼять h двадцять m"
+},
+"10 kg": {
+"plain": "dˈɛsjat kˌeɪdʒˈiː",
+"improved": "dˈɛsʲɐtʲ kˌeɪdʒˈiː",
+"normalize": "десять kg"
+},
+"30 km/h": {
+"plain": "t̪rˈɪttsjat kˌeɪˈɛm ˈeɪtʃ",
+"improved": "trˈɪtsʲɐtʲ kˌeɪˈɛm ˈeɪtʃ",
+"normalize": "тридцять kilometers per hour"
+},
+"2.5 GB": {
+"plain": "dβˈa pjˈat dʒˌiːbˈiː",
+"improved": "dʋˈa kɔmˈa pjˈatʲ dʒˌiːbˈiː",
+"normalize": "два кома пʼять G B"
+},
+"-5 °C": {
+"plain": "mˈiːnus pjˈat sˈiː",
+"improved": "mʲˈinus pjˈatʲ sˈiː",
+"normalize": "мінус пʼять degrees C"
+},
+"1/2": {
+"plain": "ˈodɪn dβˈa",
+"improved": "ɔdˈɪn dʋˈa",
+"normalize": "один два"
+},
+"3-5": {
+"plain": "t̪rˈɪ pjˈat",
+"improved": "trˈɪ pjˈatʲ",
+"normalize": "три пʼять"
+},
+"24/7": {
+"plain": "dβˈattsjat tʃot̪ˈɪrɪ sˈiːm",
+"improved": "dʋˈatsʲɐtʲ tʃɔtˈɪrɪ sʲˈim",
+"normalize": "двадцять чотири сім"
+},
+"#1": {
+"plain": "ˈodɪn",
+"improved": "ɔdˈɪn",
+"normalize": "один"
+},
+"50%": {
+"plain": "pjad̪dˈɛsjad̪ βiːtsˈot̪kiːβ",
+"improved": "pjɐddesʲˈat ʋʲidsˈɔtkʲiu̯",
+"normalize": "пʼятдесят відсотків"
+},
+"a & b": {
+"plain": "ɐ bˈiː",
+"improved": "ɐ bˈiː",
+"normalize": "a & b"
+},
+"2 + 2 = 4": {
+"plain": "dβˈa dβˈa tʃot̪ˈɪrɪ",
+"improved": "dʋˈa dʋˈa tʃɔtˈɪrɪ",
+"normalize": "два + два = чотири"
+},
+"$5.99": {
+"plain": "dˈolar pjˈat dɛβjanˈost̪o dˈɛβjat",
+"improved": "pjˈatʲ kɔmˈa deu̯jɐnˈɔstɔ dˈɛu̯jɐtʲ dˈɔlɐrʲiu̯",
+"normalize": "долар пʼять кома девʼяносто девʼять"
+},
+"€1,250": {
+"plain": "jˈɛβro ˈodɪn kˈoma dβˈa pjˈat nˈuʎ",
+"improved": "ɔdˈɪn kɔmˈa dʋˈa pjˈatʲ nˈulʲ jˈɛu̯rɔ",
+"normalize": "євро один кома два пʼять нуль"
+},
+"₹1,25,000": {
+"plain": "rupˈiːja ˈodɪn kˈoma dβˈattsjat pjˈat nˈuʎ nˈuʎ nˈuʎ",
+"improved": "ɔdnˈa rˈupʲijɐ",
+"normalize": "рупія один двадцять пʼять нуль нуль нуль"
+},
+"£3m": {
+"plain": "fˈunt̪ t̪rˈɪ ˈɛm",
+"improved": "trˈɪ fˈuntɪ ˈɛm",
+"normalize": "фунт три m"
+},
+"2024-01-05": {
+"plain": "dβˈiː t̪ɪsjˈatʃiː dβˈattsjat tʃot̪ˈɪrɪ nˈuʎ ˈodɪn nˈuʎ pjˈat",
+"improved": "pjˈate sʲˈitʃnʲɐ dʋʲˈi tˈɪsʲɐtʃi dʋˈatsʲɐtʲ tʃetʋˈɛrtɔɦɔ rˈɔku",
+"normalize": "пʼяте січня дві тисячі двадцять четвертого року"
+},
+"05/01/2024": {
+"plain": "nˈuʎ pjˈat nˈuʎ ˈodɪn dβˈiː t̪ɪsjˈatʃiː dβˈattsjat tʃot̪ˈɪrɪ",
+"improved": "pjˈate sʲˈitʃnʲɐ dʋʲˈi tˈɪsʲɐtʃi dʋˈatsʲɐtʲ tʃetʋˈɛrtɔɦɔ rˈɔku",
+"normalize": "пʼяте січня дві тисячі двадцять четвертого року"
+},
+"1984": {
+"plain": "ˈodna t̪ɪsjˈatʃa dɛβjˈat̪sod̪ βiːsiːmdˈɛsjat̪ tʃot̪ˈɪrɪ",
+"improved": "ɔdnˈa tˈɪsʲɐtʃɐ deu̯jɐtsˈɔt ʋʲisʲimdesʲˈat tʃɔtˈɪrɪ",
+"normalize": "одна тисяча девʼятсот вісімдесят чотири"
+},
+"21": {
+"plain": "dβˈattsjat ˈodɪn",
+"improved": "dʋˈatsʲɐtʲ ɔdˈɪn",
+"normalize": "двадцять один"
+},
+"1,000,000": {
+"plain": "ˈodɪn kˈomanˈuʎnˈuʎnˈuʎ nˈuʎ nˈuʎ nˈuʎ",
+"improved": "ɔdˈɪn nˈulʲ nˈulʲ nˈulʲ nˈulʲ nˈulʲ nˈulʲ",
+"normalize": "один нуль нуль нуль нуль нуль нуль"
+},
+"3.14": {
+"plain": "t̪rˈɪ tʃot̪ɪrnˈattsjat",
+"improved": "trˈɪ kɔmˈa tʃɔtɪrnˈatsʲɐtʲ",
+"normalize": "три кома чотирнадцять"
+},
+"007": {
+"plain": "nˈuʎ nˈuʎ sˈiːm",
+"improved": "nˈulʲ nˈulʲ sʲˈim",
+"normalize": "нуль нуль сім"
+},
+"+91 98765 43210": {
+"plain": "dɛβjanˈost̪o ˈodɪn dɛβjanˈost̪o βˈiːsiːm t̪ˈɪsjatʃ sˈiːmsot̪ ʃiːzd̪dˈɛsjat̪ pjˈat sˈorok t̪rˈɪ t̪ɪsjˈatʃiː dβˈiːst̪iː dˈɛsjat",
+"improved": "deu̯jɐnˈɔstɔ ɔdˈɪn deu̯jɐnˈɔstɔ ʋʲˈisʲim tˈɪsʲɐtʃ sʲimsˈɔt ʃizddesʲˈat pjˈatʲ sˈɔrɔk trˈɪ tˈɪsʲɐtʃi dʋʲˈistʲi dˈɛsʲɐtʲ",
+"normalize": "plus девʼять один девʼять вісім сім шість пʼять чотири три два один нуль"
+},
+"info@example.com": {
+"plain": "ˈɪnfəʊ ɪɡzˈɑːmpəl kˈɒm",
+"improved": "ˈɪnfəʊ ɪɡzˈɑːmpəl kˈɒm",
+"normalize": "info at example dot com"
+},
+"www.example.org": {
+"plain": "dˌʌbəljˌuːdˌʌbəljˌuːdˈʌbəljˌuː ɪɡzˈɑːmpəl ˈɔːɡ",
+"improved": "dˌʌbəljˌuːdˌʌbəljˌuːdˈʌbəljˌuː ɪɡzˈɑːmpəl ˈɔːɡ",
+"normalize": "w w w dot example dot org"
+},
+"C++": {
+"plain": "sˈiː",
+"improved": "sˈiː",
+"normalize": "C plus plus"
+},
+"Dr. Smith": {
+"plain": "dɹˈaɪv smˈɪθ",
+"improved": "dɹˈaɪv smˈɪθ",
+"normalize": "Doctor Smith"
+},
+"FBI": {
+"plain": "ˈɛfbɪˌaɪ",
+"improved": "ˈɛfbɪˌaɪ",
+"normalize": "F B I"
+},
+"iPhone 15": {
+"plain": "ˈaɪfəʊn pjat̪nˈattsjat",
+"improved": "ˈaɪfəʊn pjɐtnˈatsʲɐtʲ",
+"normalize": "i Phone пʼятнадцять"
+},
+"...": {
+"plain": "",
+"improved": "",
+"normalize": "..."
+},
+"\"x\"": {
+"plain": "ˈɛks",
+"improved": "ˈɛks",
+"normalize": "\"x\""
+},
+"(7)": {
+"plain": "sˈiːm",
+"improved": "sʲˈim",
+"normalize": "(сім)"
+},
+"10:30–12:00": {
+"plain": "dˈɛsjat t̪rˈɪttsjat, dβanˈattsjat nˈuʎ nˈuʎ",
+"improved": "dˈɛsʲɐtʲ trˈɪtsʲɐtʲ, dʋɐnˈatsʲɐtʲ",
+"normalize": "десять тридцять–дванадцять"
+},
+"½": {
+"plain": "",
+"improved": "",
+"normalize": "½"
+},
+"№ 4": {
+"plain": "tʃot̪ˈɪrɪ",
+"improved": "tʃɔtˈɪrɪ",
+"normalize": "№ чотири"
+},
+"50°": {
+"plain": "pjad̪dˈɛsjat̪",
+"improved": "pjɐddesʲˈat",
+"normalize": "пʼятдесят"
+}
+},
+"vi": {
+"3:00": {
+"plain": "bˈaː xˌo1ŋ xˌo1ŋ",
+"improved": "ɓˈaː˧ zˈəː˨˩",
+"normalize": "ba giờ"
+},
+"9:05 PM": {
+"plain": "tʃiɜn xˌo1ŋ nˈam pˌeˈɛməː2",
+"improved": "cˈi˨˦n zˈəː˨˩ nˈa˧m fˈu˨˦t pˌeˈɛməː˨˩",
+"normalize": "chín giờ năm phút PM"
+},
+"17:30": {
+"plain": "mˈyə2jbˈaɪ4 bˈaː mˈyə7j",
+"improved": "mˈɨə˨˩j ɓˈa˧˩˨j zˈəː˨˩ ɓˈaː˧ mˈɨə˧j fˈu˨˦t",
+"normalize": "mười bảy giờ ba mươi phút"
+},
+"5h 20m": {
+"plain": "nˈam hˈaɜt hˈaːɪ mˈyə7j ˈɛməː2",
+"improved": "nˈa˧m zˈəː˨˩ hˈaː˧j mˈɨə˧j ˈɛməː˨˩",
+"normalize": "năm giờ hai mươi m"
+},
+"10 kg": {
+"plain": "mˈyə2j kˌaːðˈe7",
+"improved": "mˈɨə˨˩j kˌaːðˈe7",
+"normalize": "mười kg"
+},
+"30 km/h": {
+"plain": "bˈaː mˈyə7j kˌaːˈɛməː2 hˈaɜt",
+"improved": "ɓˈaː˧ mˈɨə˧j kˌaːˈɛməː˨˩ hˈa˨˦tʰ",
+"normalize": "ba mươi km/h"
+},
+"2.5 GB": {
+"plain": "hˈaːɪ nˈam ðˌe7bˈe",
+"improved": "hˈaː˧j fˈə˧˩˨j nˈa˧m ðˌe7ɓˈe",
+"normalize": "hai phẩy năm GB"
+},
+"-5 °C": {
+"plain": "tʃˈy2 nˈam sˈe",
+"improved": "ˈə˧m nˈa˧m sˈe",
+"normalize": "âm năm °C"
+},
+"1/2": {
+"plain": "mˈo6t̪ hˈaːɪ",
+"improved": "mˈo˨˩ʔt hˈaː˧j",
+"normalize": "một hai"
+},
+"3-5": {
+"plain": "bˈaː nˈam",
+"improved": "ɓˈaː˧ nˈa˧m",
+"normalize": "ba năm"
+},
+"24/7": {
+"plain": "hˈaːɪ mˈyə7jbˈoɜn bˈaɪ4",
+"improved": "hˈaː˧j mˈɨə˧j tˈɨ˧ ɓˈa˧˩˨j",
+"normalize": "hai mươi tư bảy"
+},
+"#1": {
+"plain": "mˈo6t̪",
+"improved": "mˈo˨˩ʔt",
+"normalize": "một"
+},
+"50%": {
+"plain": "nˈam mˈyə7j fˈə2ntʃˈa7m",
+"improved": "nˈa˧m mˈɨə˧j fˈə˨˩n cˈa˧m",
+"normalize": "năm mươi phần trăm"
+},
+"a & b": {
+"plain": "ˈaː bˈe",
+"improved": "ˈaː˧ ɓˈe",
+"normalize": "a & b"
+},
+"2 + 2 = 4": {
+"plain": "hˈaːɪ hˈaːɪ bˈoɜn",
+"improved": "hˈaː˧j hˈaː˧j ɓˈo˨˦n",
+"normalize": "hai + hai = bốn"
+},
+"$5.99": {
+"plain": "ɗˈo nˈam tʃiɜn mˈyə7jtʃiɜn",
+"improved": "nˈa˧m fˈə˧˩˨j cˈi˨˦n cˈi˨˦n ɗˈo˧ lˈaː˧",
+"normalize": "đô năm phẩy chín chín"
+},
+"€1,250": {
+"plain": "ɤˈyəː2 mˈo6t̪ fˌəɪ4 hˈaːɪ nˈam xˌo1ŋ",
+"improved": "mˈo˨˩ʔt fˈə˧˩˨j hˈaː˧j nˈa˧m xˌo˧ŋ ɤˈɨəː˨˩",
+"normalize": "euro một phẩy hai năm không"
+},
+"₹1,25,000": {
+"plain": "mˈo6t̪ fˌəɪ4 hˈaːɪ nˈam xˌo1ŋxˌo1ŋ xˌo1ŋ",
+"improved": "mˈo˨˩ʔt hˈaː˧j mˈɨə˧j lˈa˧m xˌo˧ŋ xˌo˧ŋ xˌo˧ŋ",
+"normalize": "một hai mươi lăm không không không"
+},
+"£3m": {
+"plain": "bˈaː ˈɛməː2",
+"improved": "ɓˈaː˧ ˈɛməː˨˩",
+"normalize": "ba m"
+},
+"2024-01-05": {
+"plain": "hˈaːɪ ŋˈaː2n xˌo1ŋtʃˈam hˈaːɪ mˈyə7jbˈoɜn xˌo1ŋ mˈo6t̪ xˌo1ŋ nˈam",
+"improved": "ŋˈa˨˩j nˈa˧m tʰˈaː˨˦ŋ mˈo˨˩ʔt nˈa˧m hˈaː˧j ŋˈi˨˩n xˌo˧ŋ cˈa˧m hˈaː˧j mˈɨə˧j tˈɨ˧",
+"normalize": "ngày năm tháng một năm hai nghìn không trăm hai mươi tư"
+},
+"05/01/2024": {
+"plain": "xˌo1ŋ nˈam xˌo1ŋ mˈo6t̪ hˈaːɪ ŋˈaː2n xˌo1ŋtʃˈam hˈaːɪ mˈyə7jbˈoɜn",
+"improved": "ŋˈa˨˩j nˈa˧m tʰˈaː˨˦ŋ mˈo˨˩ʔt nˈa˧m hˈaː˧j ŋˈi˨˩n xˌo˧ŋ cˈa˧m hˈaː˧j mˈɨə˧j tˈɨ˧",
+"normalize": "ngày năm tháng một năm hai nghìn không trăm hai mươi tư"
+},
+"1984": {
+"plain": "mˈo6t̪ ŋˈaː2n tʃiɜntʃˈam t̪ˈaːɜm mˈyə7jbˈoɜn",
+"improved": "mˈo˨˩ʔt ŋˈi˨˩n cˈi˨˦n cˈa˧m tˈaː˨˦m mˈɨə˧j tˈɨ˧",
+"normalize": "một nghìn chín trăm tám mươi tư"
+},
+"21": {
+"plain": "hˈaːɪ mˈyə7j mˈoɜt̪",
+"improved": "hˈaː˧j mˈɨə˧j mˈo˨˦t",
+"normalize": "hai mươi mốt"
+},
+"1,000,000": {
+"plain": "mˈo6t̪ fˌəɪ4 xˌo1ŋ xˌo1ŋ xˌo1ŋ xˌo1ŋxˌo1ŋ xˌo1ŋ",
+"improved": "mˈo˨˩ʔt xˌo˧ŋ xˌo˧ŋ xˌo˧ŋ xˌo˧ŋ xˌo˧ŋ xˌo˧ŋ",
+"normalize": "một không không không không không không"
+},
+"3.14": {
+"plain": "bˈaː mˈyə2jbˈoɜn",
+"improved": "ɓˈaː˧ fˈə˧˩˨j mˈo˨˩ʔt ɓˈo˨˦n",
+"normalize": "ba phẩy một bốn"
+},
+"007": {
+"plain": "xˌo1ŋxˌo1ŋ bˈaɪ4",
+"improved": "xˌo˧ŋ xˌo˧ŋ ɓˈa˧˩˨j",
+"normalize": "không không bảy"
+},
+"+91 98765 43210": {
+"plain": "tʃiɜn mˈyə7j mˈoɜt̪ tʃiɜn mˈyə7jt̪ˈaːɜm ŋˈaː2n bˈaɪ4tʃˈam sˈaʊɜ mˈyə7j lˈa7m bˈoɜn mˈyə7jbˈaː ŋˈaː2n hˈaːɪtʃˈam mˈyə2j",
+"improved": "cˈi˨˦n mˈɨə˧j mˈo˨˦t cˈi˨˦n mˈɨə˧j tˈaː˨˦m ŋˈi˨˩n ɓˈa˧˩˨j cˈa˧m sˈa˨˦w mˈɨə˧j lˈa˧m ɓˈo˨˦n mˈɨə˧j ɓˈaː˧ ŋˈi˨˩n hˈaː˧j cˈa˧m mˈɨə˨˩j",
+"normalize": "plus chín một chín tám bảy sáu năm bốn ba hai một không"
+},
+"info@example.com": {
+"plain": "ˈɪnfəʊ ɪɡzˈɑːmpəl kˈɔm",
+"improved": "ˈɪnfəʊ ɪɡzˈɑːmpəl kˈɔ˧m",
+"normalize": "info at example dot com"
+},
+"www.example.org": {
+"plain": "vˌekˌɛɜpvˌekˌɛɜpvˈekˌɛɜp ɪɡzˈɑːmpəl ˈɔːɡ",
+"improved": "vˌekˌɛ˨˦pvˌekˌɛ˨˦pvˈekˌɛ˨˦p ɪɡzˈɑːmpəl ˈɔːɡ",
+"normalize": "w w w dot example dot org"
+},
+"C++": {
+"plain": "sˈe",
+"improved": "sˈe",
+"normalize": "C++"
+},
+"Dr. Smith": {
+"plain": "dˌeˈɛʐəː2 smˈɪθ",
+"improved": "dˌeˈɛʐəː˨˩ smˈɪθ",
+"normalize": "Dr. Smith"
+},
+"FBI": {
+"plain": "ˌɛɜpbˌeˈi",
+"improved": "ˌɛ˨˦pɓˌeˈi",
+"normalize": "FBI"
+},
+"iPhone 15": {
+"plain": "ˈaɪfəʊn mˈyə2jnˈam",
+"improved": "ˈaɪfəʊn mˈɨə˨˩j lˈa˧m",
+"normalize": "iPhone mười lăm"
+},
+"...": {
+"plain": "",
+"improved": "",
+"normalize": "..."
+},
+"\"x\"": {
+"plain": "ˈiɜc",
+"improved": "ˈi˨˦c",
+"normalize": "\"x\""
+},
+"(7)": {
+"plain": "bˈaɪ4",
+"improved": "ɓˈa˧˩˨j",
+"normalize": "(bảy)"
+},
+"10:30–12:00": {
+"plain": "mˈyə2j bˈaː mˈyə7j, mˈyə2jhˈaːɪ xˌo1ŋ xˌo1ŋ",
+"improved": "mˈɨə˨˩j zˈəː˨˩ ɓˈaː˧ mˈɨə˧j fˈu˨˦t, mˈɨə˨˩j hˈaː˧j zˈəː˨˩",
+"normalize": "mười giờ ba mươi phút–mười hai giờ"
+},
+"½": {
+"plain": "",
+"improved": "",
+"normalize": "½"
+},
+"№ 4": {
+"plain": "bˈoɜn",
+"improved": "ɓˈo˨˦n",
+"normalize": "№ bốn"
+},
+"50°": {
+"plain": "nˈam mˈyə7j",
+"improved": "nˈa˧m mˈɨə˧j",
+"normalize": "năm mươi"
+}
+},
+"ko": {
+"3:00": {
+"plain": "sˈɐm jˈʌŋ jˈʌŋ",
+"improved": "seɕi",
+"normalize": "세시"
+},
+"9:05 PM": {
+"plain": "ɡˈu ˈo pˌiːˈɛm",
+"improved": "ahopɕ͈i obun pˌiːˈɛm",
+"normalize": "아홉시 오분 P M"
+},
+"17:30": {
+"plain": "sˈiptʃhˈir sˈɐm sˈip",
+"improved": "jʌɾilɡopɕ͈i samɕipp͈un",
+"normalize": "열일곱시 삼십분"
+},
+"5h 20m": {
+"plain": "ˈo ˈeɪtʃ ˈi sˈip ˈɛm",
+"improved": "o ɕiɡan iɕim mitʰʌ",
+"normalize": "오 시간 이십 미터"
+},
+"10 kg": {
+"plain": "sˈip kˌeɪdʒˈiː",
+"improved": "ɕip kˌeɪdʒˈiː",
+"normalize": "십 kg"
+},
+"30 km/h": {
+"plain": "sˈɐm sˈip kˌeɪˈɛm slˈaʃ ˈeɪtʃ",
+"improved": "samɕip kˌeɪˈɛm ˈeɪtʃ",
+"normalize": "삼십 kilometers per hour"
+},
+"2.5 GB": {
+"plain": "ˈi ˈo dʒˌiːbˈiː",
+"improved": "i tɕʌm o dʒˌiːbˈiː",
+"normalize": "이 점 오 G B"
+},
+"-5 °C": {
+"plain": "ˈo sˈiː",
+"improved": "mainʌsɯ o to sˈiː",
+"normalize": "마이너스 오 degrees C"
+},
+"1/2": {
+"plain": "ˈir slˈaʃ ˈi",
+"improved": "ibuni il",
+"normalize": "이분의 일"
+},
+"3-5": {
+"plain": "sˈɐm ˈo",
+"improved": "samesʌ o",
+"normalize": "삼에서 오"
+},
+"24/7": {
+"plain": "ˈi sˈipsˈɐ slˈaʃ tʃhˈir",
+"improved": "tɕʰilbuni iɕips͈a",
+"normalize": "칠분의 이십사"
+},
+"#1": {
+"plain": "hˈaʃ ˈir",
+"improved": "il",
+"normalize": "일"
+},
+"50%": {
+"plain": "ˈo sˈip pəsˈɛnt",
+"improved": "oɕip pʰʌsentʰɯ",
+"normalize": "오십 퍼센트"
+},
+"a & b": {
+"plain": "ˈeɪ ˈampəsˌand bˈiː",
+"improved": "ˈeɪ ɛndɯ bˈiː",
+"normalize": "a 앤드 b"
+},
+"2 + 2 = 4": {
+"plain": "ˈi plˈʌs ˈi ˈiːkwəlz sˈɐ",
+"improved": "i pʰɯllʌsɯ i sa",
+"normalize": "이 플러스 이 사"
+},
+"$5.99": {
+"plain": "ˈo ɡˈu ɡˈu",
+"improved": "o tɕʌm kuɡu tallʌ",
+"normalize": "오 점 구구 달러"
+},
+"€1,250": {
+"plain": "tʃhˈʌn ˈipˈɛq ˈo sˈip",
+"improved": "tɕʰʌnibɛɡoɕip juɾo",
+"normalize": "천이백오십 유로"
+},
+"₹1,25,000": {
+"plain": "sˈipˈi mˈɐn ˈo tʃhˈʌn",
+"improved": "ɕibiman otɕʰʌn",
+"normalize": "십이만 오천"
+},
+"£3m": {
+"plain": "sˈɐm ˈɛm",
+"improved": "sam pʰaundɯ",
+"normalize": "삼 파운드"
+},
+"2024-01-05": {
+"plain": "ˈi tʃhˈʌn ˈi sˈipsˈɐ jˈʌŋ ˈir jˈʌŋ ˈo",
+"improved": "itɕʰʌniɕips͈anjʌn iɾwʌl oil",
+"normalize": "이천이십사년 일월 오일"
+},
+"05/01/2024": {
+"plain": "jˈʌŋ ˈo slˈaʃ jˈʌŋ ˈir slˈaʃ ˈi tʃhˈʌn ˈi sˈipsˈɐ",
+"improved": "koŋo koŋil itɕʰʌniɕips͈a",
+"normalize": "공오 공일 이천이십사"
+},
+"1984": {
+"plain": "tʃhˈʌn ɡˈupˈɛq phˈɐr sˈipsˈɐ",
+"improved": "tɕʰʌnɡubɛkpʰalɕ͈ips͈a",
+"normalize": "천구백팔십사"
+},
+"21": {
+"plain": "ˈi sˈipˈir",
+"improved": "iɕibil",
+"normalize": "이십일"
+},
+"1,000,000": {
+"plain": "pˈɛq mˈɐn",
+"improved": "pɛŋman",
+"normalize": "백만"
+},
+"3.14": {
+"plain": "sˈɐm ˈir sˈɐ",
+"improved": "sam tɕʌm ils͈a",
+"normalize": "삼 점 일사"
+},
+"007": {
+"plain": "jˈʌŋjˈʌŋ tʃhˈir",
+"improved": "koŋɡoŋtɕʰil",
+"normalize": "공공칠"
+},
+"+91 98765 43210": {
+"plain": "plˈʌs ɡˈu sˈipˈir ɡˈu mˈɐn phˈɐr tʃhˈʌn tʃhˈirpˈɛq jˈuq sˈipˈo sˈɐ mˈɐn sˈɐm tʃhˈʌn ˈipˈɛq sˈip",
+"improved": "pʰɯllʌsɯ kuɕibil kuman pʰaltɕʰʌntɕʰilbɛɡjukɕ͈ibo saman samtɕʰʌnibɛkɕ͈ip",
+"normalize": "plus 구 일 구 팔 칠 육 오 사 삼 이 일 영"
+},
+"info@example.com": {
+"plain": "ˈɪnfəʊ ˈatsaɪn ɪɡzˈɑːmpəl kˈɒm",
+"improved": "ˈɪnfəʊ kolbɛŋi ɪɡzˈɑːmpəl kˈɒm",
+"normalize": "info at example dot com"
+},
+"www.example.org": {
+"plain": "dˌʌbəljˌuːdˌʌbəljˌuːdˈʌbəljˌuː ɪɡzˈɑːmpəl ˈɔːɡ",
+"improved": "dˌʌbəljˌuːdˌʌbəljˌuːdˈʌbəljˌuː ɪɡzˈɑːmpəl ˈɔːɡ",
+"normalize": "w w w dot example dot org"
+},
+"C++": {
+"plain": "sˈiː plˈʌs plˈʌs",
+"improved": "sˈiː pʰɯllʌsɯ pʰɯllʌsɯ",
+"normalize": "C plus plus"
+},
+"Dr. Smith": {
+"plain": "dˈɒktɐ smˈɪθ",
+"improved": "dˈɒktɐ smˈɪθ",
+"normalize": "Doctor Smith"
+},
+"FBI": {
+"plain": "ˌɛfbˌiːˈaɪ",
+"improved": "ˌɛfbˌiːˈaɪ",
+"normalize": "F B I"
+},
+"iPhone 15": {
+"plain": "aɪ fˈəʊn sˈipˈo",
+"improved": "ˈaɪfəʊn ɕibo",
+"normalize": "i Phone 십오"
+},
+"...": {
+"plain": "",
+"improved": "",
+"normalize": "..."
+},
+"\"x\"": {
+"plain": "ˈɛks",
+"improved": "ˈɛks",
+"normalize": "\"x\""
+},
+"(7)": {
+"plain": "tʃhˈir",
+"improved": "tɕʰil",
+"normalize": "(칠)"
+},
+"10:30–12:00": {
+"plain": "sˈip sˈɐm sˈip, sˈipˈi jˈʌŋ jˈʌŋ",
+"improved": "jʌlɕi samɕipp͈un, jʌlt͈uɕi",
+"normalize": "열시 삼십분–열두시"
+},
+"½": {
+"plain": "",
+"improved": "",
+"normalize": ""
+},
+"№ 4": {
+"plain": "sˈɐ",
+"improved": "sa",
+"normalize": " 사"
+},
+"50°": {
+"plain": "ˈo sˈip",
+"improved": "oɕipt͈o",
+"normalize": "오십도"
+},
+"오전 9:30": {
+"plain": "odʑˈʌn ɡˈu sˈɐm sˈip",
+"improved": "odʑʌn ahopɕ͈i samɕipp͈un",
+"normalize": "오전 아홉시 삼십분"
+},
+"5kg": {
+"plain": "ˈo kˌeɪdʒˈiː",
+"improved": "o kʰilloɡɯɾɛm",
+"normalize": "오 킬로그램"
+}
+},
+"sr": {
+"3:00": {
+"plain": "trˈi nˈulɐ nˈulɐ",
+"improved": "trˈi sˈata",
+"normalize": "tri sata"
+},
+"9:05 PM": {
+"plain": "dˈɛvɛt nˈulɐ pˈɛt pˈəmˌə",
+"improved": "dˈevet nˈula pˈet pˈəmə",
+"normalize": "devet nula pet PM"
+},
+"17:30": {
+"plain": "sˈɛdɐmnˌɐɛst trˈidɛsɛt",
+"improved": "sedˈamnaest trˈideset",
+"normalize": "sedamnaest trideset"
+},
+"5h 20m": {
+"plain": "pˈɛt x dvˈadɛsɛt m",
+"improved": "pˈet x dvˈadeset m",
+"normalize": "pet h dvadeset m"
+},
+"10 kg": {
+"plain": "dˈɛsɛt kˈəɡˌə",
+"improved": "dˈeset kˈiloɡrama",
+"normalize": "deset kilograma"
+},
+"30 km/h": {
+"plain": "trˈidɛsɛt kˈəmˌə x",
+"improved": "trˈideset kˈəmə x",
+"normalize": "trideset km/h"
+},
+"2.5 GB": {
+"plain": "dvˈa tˈatʃkɐ pˈɛd ɡˈəbˌə",
+"improved": "dvˈa zˈares pˈed ɡˈəbə",
+"normalize": "dva zarez pet GB"
+},
+"-5 °C": {
+"plain": "mˈinʊs pˈɛt ts",
+"improved": "mˈinus pˈet ts",
+"normalize": "minus pet °C"
+},
+"1/2": {
+"plain": "jˈedɐn dvˈa",
+"improved": "jˈedan dvˈa",
+"normalize": "jedan dva"
+},
+"3-5": {
+"plain": "trˈi pˈɛt",
+"improved": "trˈi pˈet",
+"normalize": "tri pet"
+},
+"24/7": {
+"plain": "dvˌɐdɛsɛttʃˈɛtɪrɪ sˈɛdɐm",
+"improved": "dvˈadeset tʃˈetiri sˈedam",
+"normalize": "dvadeset četiri sedam"
+},
+"#1": {
+"plain": "jˈedɐn",
+"improved": "jˈedan",
+"normalize": "jedan"
+},
+"50%": {
+"plain": "pˈɛdɛsɛt pˈosto",
+"improved": "pedˈeset pˈosto",
+"normalize": "pedeset posto"
+},
+"a & b": {
+"plain": "ɐ b",
+"improved": "a b",
+"normalize": "a & b"
+},
+"2 + 2 = 4": {
+"plain": "dvˈa dvˈa tʃˈɛtɪrɪ",
+"improved": "dvˈa dvˈa tʃˈetiri",
+"normalize": "dva + dva = četiri"
+},
+"$5.99": {
+"plain": "dˈolɑr pˈɛt tˈatʃkɐ dˌɛvɛdˌɛsɛddˈɛvɛt",
+"improved": "pˈed zˈarez devedˈesed dˈeved dˈolara",
+"normalize": "dolar pet zarez devedeset devet"
+},
+"€1,250": {
+"plain": "ˈɛvro jˈedɐn zˈaɾɛzdvˈɛstˈa pˈɛdɛsɛt",
+"improved": "jˈedan zˈarez dvˈesta pedˈeset ˈevro",
+"normalize": "evro jedan zarez dvesta pedeset"
+},
+"₹1,25,000": {
+"plain": "rˈupɪjɐ jˈedɐn zˈaɾɛz dvˌɐdɛsɛtpˈɛt nˈulɐnˈulɐ nˈulɐ",
+"improved": "jˈedna rˈupɪjɐ",
+"normalize": "rupija jedan dvadeset pet nula nula nula"
+},
+"£3m": {
+"plain": "fˈuntɐ trˈi m",
+"improved": "trˈi fˈunte m",
+"normalize": "funta tri m"
+},
+"2024-01-05": {
+"plain": "dvˈɛ hˈiʎˌɐdɛ dvˌɐdɛsɛttʃˈɛtɪrɪ nˈulɐ jˈedɐn nˈulɐ pˈɛt",
+"improved": "pˈeti jˈanuar dvˈe xˈiʎade dvˈadeset tʃˈetvr̩te",
+"normalize": "peti januar dve hiljade dvadeset četvrte"
+},
+"05/01/2024": {
+"plain": "nˈulɐ pˈɛt nˈulɐ jˈedɐn dvˈɛ hˈiʎˌɐdɛ dvˌɐdɛsɛttʃˈɛtɪrɪ",
+"improved": "pˈeti jˈanuar dvˈe xˈiʎade dvˈadeset tʃˈetvr̩te",
+"normalize": "peti januar dve hiljade dvadeset četvrte"
+},
+"1984": {
+"plain": "hˈiʎˌɐdʊ dˈɛvɛtstˈɔ ˌosɐmdˌɛsɛttʃˈɛtɪrɪ",
+"improved": "xˈiʎada dˈevetsto osamdˈeset tʃˈetiri",
+"normalize": "hiljada devetsto osamdeset četiri"
+},
+"21": {
+"plain": "dvˌɐdɛsɛtjˈedɐn",
+"improved": "dvˈadeset jˈedan",
+"normalize": "dvadeset jedan"
+},
+"1,000,000": {
+"plain": "jˈedɐn zˈaɾɛznˈulɐnˈulɐnˈulɐ nˈulɐnˈulɐ nˈulɐ",
+"improved": "jˈedan nˈula nˈula nˈula nˈula nˈula nˈula",
+"normalize": "jedan nula nula nula nula nula nula"
+},
+"3.14": {
+"plain": "trˈi tˈatʃkɐ tʃˈɛtr̩nˌɐɛst",
+"improved": "trˈi tʃˈetr̩naest",
+"normalize": "tri četrnaest"
+},
+"007": {
+"plain": "nˈulɐnˈulɐ sˈɛdɐm",
+"improved": "nˈula nˈula sˈedam",
+"normalize": "nula nula sedam"
+},
+"+91 98765 43210": {
+"plain": "dˌɛvɛdˌɛsɛtjˈedɐn dˌɛvɛdˌɛsɛtˈosɐm hˈiʎˌɐdɐ sˈɛdɐmstˈɔ ʃˌɛzdɛsɛtpˈɛt tʃˌɛtr̩dˌɛsɛttrˈi hˈiʎˌɐdɛ dvˈɛstˈa dˈɛsɛt",
+"improved": "devedˈeset jˈedan devedˈeset ˈosam xˈiʎada sˈedamsto ʃezdˈeset pˈet tʃˈetr̩deset trˈi xˈiʎade dvˈesta dˈeset",
+"normalize": "plus devet jedan devet osam sedam šest pet četiri tri dva jedan nula"
+},
+"info@example.com": {
+"plain": "ˈinfo ˈɛksɐmplɛ tsˈom",
+"improved": "ˈinfo ˈeksample tsˈom",
+"normalize": "info at example dot com"
+},
+"www.example.org": {
+"plain": "dˈuplo vˈədˌʊplo vˌədˌʊplo vˌə ˈɛksɐmplɛ ˈorɡ",
+"improved": "dˈuplo vˈəduplo vəduplo və ˈeksample ˈorɡ",
+"normalize": "w w w dot example dot org"
+},
+"C++": {
+"plain": "ts",
+"improved": "ts",
+"normalize": "C++"
+},
+"Dr. Smith": {
+"plain": "dr smˈith",
+"improved": "dˈoktor smˈitx",
+"normalize": "Doktor Smith"
+},
+"FBI": {
+"plain": "fˈəbˌəˌɪ",
+"improved": "fˈəbəi",
+"normalize": "FBI"
+},
+"iPhone 15": {
+"plain": "ˈiphonɛ pˈɛtnɐɛst",
+"improved": "ˈipxone pˈetnaest",
+"normalize": "iPhone petnaest"
+},
+"...": {
+"plain": "",
+"improved": "",
+"normalize": "..."
+},
+"\"x\"": {
+"plain": "ks",
+"improved": "ks",
+"normalize": "\"x\""
+},
+"(7)": {
+"plain": "sˈɛdɐm",
+"improved": "sˈedam",
+"normalize": "(sedam)"
+},
+"10:30–12:00": {
+"plain": "dˈɛsɛt trˈidɛsɛt, dvˈanɐɛst nˈulɐ nˈulɐ",
+"improved": "dˈeset trˈideset, dvˈanaest sˈata",
+"normalize": "deset trideset–dvanaest sata"
+},
+"½": {
+"plain": "",
+"improved": "",
+"normalize": "½"
+},
+"№ 4": {
+"plain": "tʃˈɛtɪrɪ",
+"improved": "tʃˈetiri",
+"normalize": "№ četiri"
+},
+"50°": {
+"plain": "pˈɛdɛsɛt",
+"improved": "pedˈeset",
+"normalize": "pedeset"
+}
+},
+"ka": {
+"3:00": {
+"plain": "sˈami nˈuli nˈuli",
+"improved": "sˈami sˈaatʰi",
+"normalize": "სამი საათი"
+},
+"9:05 PM": {
+"plain": "tsʰxrˈa nˈuli xˈutʰi pˈiːɛm",
+"improved": "tsʰχrˈa sˈaatʰi da χˈutʰi tsʼˈutʰi pˈiːɛm",
+"normalize": "ცხრა საათი და ხუთი წუთი P M"
+},
+"17:30": {
+"plain": "tʃvˈidmeti ˈotsʰdaˈatʰi",
+"improved": "tʃʰvˈidmetʼi sˈaatʰi da ˌotsʰdaˈatʰi tsʼˈutʰi",
+"normalize": "ჩვიდმეტი საათი და ოცდაათი წუთი"
+},
+"5h 20m": {
+"plain": "xˈutʰi ˈeɪtʃ ˈotsʰi ˈɛm",
+"improved": "χˈutʰi ˈeɪtʃ ˈotsʰi ˈɛm",
+"normalize": "ხუთი h ოცი m"
+},
+"10 kg": {
+"plain": "ˈatʰi kˌeɪdʒˈiː",
+"improved": "ˈatʰi kˌeɪdʒˈiː",
+"normalize": "ათი kg"
+},
+"30 km/h": {
+"plain": "ˈotsʰdaˈatʰi kˌeɪˈɛm ˈeɪtʃ",
+"improved": "ˌotsʰdaˈatʰi kˌeɪˈɛm ˈeɪtʃ",
+"normalize": "ოცდაათი kilometers per hour"
+},
+"2.5 GB": {
+"plain": "ˈori mtʰˌeli xˈutʰimeˈatʰedi dʒˌiːbˈiː",
+"improved": "ˈori mtʰˈeli χˈutʰimˈeatʰedi dʒˌiːbˈiː",
+"normalize": "ორი მთელი ხუთი მეათედი G B"
+},
+"-5 °C": {
+"plain": "xˈutʰi sˈiː",
+"improved": "mˈinus χˈutʰi sˈiː",
+"normalize": "ხუთი degrees C"
+},
+"1/2": {
+"plain": "ˈertʰi ˈori",
+"improved": "ˈertʰi ˈori",
+"normalize": "ერთი ორი"
+},
+"3-5": {
+"plain": "sˈami xˈutʰi",
+"improved": "sˈami χˈutʰi",
+"normalize": "სამი ხუთი"
+},
+"24/7": {
+"plain": "ˈotsʰdaˈotʰxi ʃvˈidi",
+"improved": "ˌotsʰdaˈotʰχi ʃvˈidi",
+"normalize": "ოცდაოთხი შვიდი"
+},
+"#1": {
+"plain": "ˈertʰi",
+"improved": "ˈertʰi",
+"normalize": "ერთი"
+},
+"50%": {
+"plain": "ˈormotsdaˈatʰi prˈotsʰenti",
+"improved": "ˌormotsʰdaˈatʰi pʼrˈotsʰentʼi",
+"normalize": "ორმოცდაათი პროცენტი"
+},
+"a & b": {
+"plain": "ɐ bˈiː",
+"improved": "ɐ bˈiː",
+"normalize": "a & b"
+},
+"2 + 2 = 4": {
+"plain": "ˈori ˈori ˈotʰxi",
+"improved": "ˈori ˈori ˈotʰχi",
+"normalize": "ორი + ორი = ოთხი"
+},
+"$5.99": {
+"plain": "dˈolari xˈutʰi mtʰˌeli ˈotʰxmotsdatsʰxrˈametimeˈasedi",
+"improved": "χˈutʰi mtʰˈeli ˌotʰχmotsʰdatsʰχrˈametʼimˈeasedi dˈolari",
+"normalize": "დოლარი ხუთი მთელი ოთხმოცდაცხრამეტი მეასედი"
+},
+"€1,250": {
+"plain": "ˈevro ˈatʰas ˈoras ˈormotsdaˈatʰi",
+"improved": "ˈertʰi mtʰˈeli ˈoras ˌormotsʰdaˈatʰimˈeatʰasˌedi ˈevro",
+"normalize": "ევრო ერთი მთელი ორას ორმოცდაათი მეათასედი"
+},
+"₹1,25,000": {
+"plain": "as ˈotsʰdaxˈutʰi ˈatʰasi",
+"improved": "ˈertʰi ˌotsʰdaχˈutʰi nˈuli nˈuli nˈuli",
+"normalize": "ერთი ოცდახუთი ნული ნული ნული"
+},
+"£3m": {
+"plain": "pʰˈunti sˈami ˈɛm",
+"improved": "sˈami pʰˈuntʼi ˈɛm",
+"normalize": "ფუნტი სამი m"
+},
+"2024-01-05": {
+"plain": "ˈori ˈatʰas ˈotsʰdaˈotʰxi nˈuli ˈertʰi nˈuli xˈutʰi",
+"improved": "ˈori ˈatʰas ˌotsʰdaˈotʰχi tsʼlˈis χˈutʰi ˈianvˌari",
+"normalize": "ორი ათას ოცდაოთხი წლის ხუთი იანვარი"
+},
+"05/01/2024": {
+"plain": "nˈuli xˈutʰi nˈuli ˈertʰi ˈori ˈatʰas ˈotsʰdaˈotʰxi",
+"improved": "ˈori ˈatʰas ˌotsʰdaˈotʰχi tsʼlˈis χˈutʰi ˈianvˌari",
+"normalize": "ორი ათას ოცდაოთხი წლის ხუთი იანვარი"
+},
+"1984": {
+"plain": "ˈatʰas tsʰxrˈaas ˈotʰxmotsdaˈotʰxi",
+"improved": "ˈatʰas tsʰχrˈaas ˌotʰχmotsʰdaˈotʰχi",
+"normalize": "ათას ცხრაას ოთხმოცდაოთხი"
+},
+"21": {
+"plain": "ˈotsʰdaˈertʰi",
+"improved": "ˌotsʰdaˈertʰi",
+"normalize": "ოცდაერთი"
+},
+"1,000,000": {
+"plain": "ˈertʰi mˈiliˌoni",
+"improved": "ˈertʰi nˈuli nˈuli nˈuli nˈuli nˈuli nˈuli",
+"normalize": "ერთი ნული ნული ნული ნული ნული ნული"
+},
+"3.14": {
+"plain": "sˈami mtʰˌeli tʰˈotʰxmetimeˈasedi",
+"improved": "sˈami mtʰˈeli tʰˈotʰχmetʼimˈeasedi",
+"normalize": "სამი მთელი თოთხმეტი მეასედი"
+},
+"007": {
+"plain": "nˈulinˈuli ʃvˈidi",
+"improved": "nˈuli nˈuli ʃvˈidi",
+"normalize": "ნული ნული შვიდი"
+},
+"+91 98765 43210": {
+"plain": "ˈotʰxmotsdatʰˈertʰmeti ˈotʰxmotsdatʰvrˈameti ˈatʰas ʃvˈidas sˈamotsdaxˈutʰi ˈormotsdasˈami ˈatʰas ˈoras ˈatʰi",
+"improved": "ˌotʰχmotsʰdatʰˈertʰmetʼi ˌotʰχmotsʰdatʰvrˈametʼi ˈatʰas ʃvˈidas sˌamotsʰdaχˈutʰi ˌormotsʰdasˈami ˈatʰas ˈoras ˈatʰi",
+"normalize": "plus ცხრა ერთი ცხრა რვა შვიდი ექვსი ხუთი ოთხი სამი ორი ერთი ნული"
+},
+"info@example.com": {
+"plain": "ˈɪnfəʊ ɪɡzˈɑːmpəl kˈɒm",
+"improved": "ˈɪnfəʊ ɪɡzˈɑːmpəl kˈɒm",
+"normalize": "info at example dot com"
+},
+"www.example.org": {
+"plain": "dˌʌbəljˌuːdˌʌbəljˌuːdˈʌbəljˌuː ɪɡzˈɑːmpəl ˈɔːɡ",
+"improved": "dˌʌbəljˌuːdˌʌbəljˌuːdˈʌbəljˌuː ɪɡzˈɑːmpəl ˈɔːɡ",
+"normalize": "w w w dot example dot org"
+},
+"C++": {
+"plain": "sˈiː",
+"improved": "sˈiː",
+"normalize": "C plus plus"
+},
+"Dr. Smith": {
+"plain": "dɹˈaɪv smˈɪθ",
+"improved": "dɹˈaɪv smˈɪθ",
+"normalize": "Doctor Smith"
+},
+"FBI": {
+"plain": "ˈɛfbɪˌaɪ",
+"improved": "ˈɛfbɪˌaɪ",
+"normalize": "F B I"
+},
+"iPhone 15": {
+"plain": "ˈaɪfəʊn tʰxˈutʰmeti",
+"improved": "ˈaɪfəʊn tʰχˈutʰmetʼi",
+"normalize": "i Phone თხუთმეტი"
+},
+"...": {
+"plain": "",
+"improved": "",
+"normalize": "..."
+},
+"\"x\"": {
+"plain": "ˈɛks",
+"improved": "ˈɛks",
+"normalize": "\"x\""
+},
+"(7)": {
+"plain": "ʃvˈidi",
+"improved": "ʃvˈidi",
+"normalize": "(შვიდი)"
+},
+"10:30–12:00": {
+"plain": "ˈatʰi ˈotsʰdaˈatʰi, tʰˈormeti nˈuli nˈuli",
+"improved": "ˈatʰi sˈaatʰi da ˌotsʰdaˈatʰi tsʼˈutʰi, tʰˈormetʼi sˈaatʰi",
+"normalize": "ათი საათი და ოცდაათი წუთი–თორმეტი საათი"
+},
+"½": {
+"plain": "",
+"improved": "",
+"normalize": "½"
+},
+"№ 4": {
+"plain": "ˈotʰxi",
+"improved": "ˈotʰχi",
+"normalize": "№ ოთხი"
+},
+"50°": {
+"plain": "ˈormotsdaˈatʰi",
+"improved": "ˌormotsʰdaˈatʰi",
+"normalize": "ორმოცდაათი"
+}
+},
+"lt": {
+"3:00": {
+"plain": "triːs nˈuɭis nˈuɭis",
+"improved": "tʲrʲˈiːs",
+"normalize": "trys"
+},
+"9:05 PM": {
+"plain": "dʲeviːnʲˈɪ nˈuɭis pʲenkˈɪ pʲˌeeˈem",
+"improved": "dʲevʲˈiːnʲi nˈulʲis pʲˈenʲkʲi pʲˌeːˈem",
+"normalize": "devyni nulis penki PM"
+},
+"17:30": {
+"plain": "ʂeptʲiːnʲˈoːɭika trʲˈɪsdʲeɕimt",
+"improved": "sʲeptʲiːnʲoːlʲˈɪka tʲrʲisʲdʲˈeʃʲimt",
+"normalize": "septyniolika trisdešimt"
+},
+"5h 20m": {
+"plain": "pʲenkˈɪ hˈa dvʲˈɪdʲeɕimt ˈem",
+"improved": "pʲˈenʲkʲi hˈa dvʲidʲˈeʃʲimt ˈem",
+"normalize": "penki h dvidešimt m"
+},
+"10 kg": {
+"plain": "dʲˈeɕimt kˌaɡˈee",
+"improved": "dʲˈeʃʲimt kʲiloːɡrˈamuː",
+"normalize": "dešimt kilogramų"
+},
+"30 km/h": {
+"plain": "trʲˈɪsdʲeɕimt kˌaˈem hˈa",
+"improved": "tʲrʲisʲdʲˈeʃʲimt kˌaˈem hˈa",
+"normalize": "trisdešimt km/h"
+},
+"2.5 GB": {
+"plain": "du tˈaʃkas pʲenkˈɪ ɡˌeebʲˈee",
+"improved": "dˈu kablʲˈelʲis pʲˈenʲkʲi ɡˌeːbʲˈeː",
+"normalize": "du kablelis penki GB"
+},
+"-5 °C": {
+"plain": "mˈɪnus pʲenkˈɪ tsʲˈee",
+"improved": "mʲˈɪnus pʲˈenʲkʲi tsʲˈeː",
+"normalize": "minus penki °C"
+},
+"1/2": {
+"plain": "vʲˈienas du",
+"improved": "vʲˈienas dˈu",
+"normalize": "vienas du"
+},
+"3-5": {
+"plain": "triːs pʲenkˈɪ",
+"improved": "tʲrʲˈiːs pʲˈenʲkʲi",
+"normalize": "trys penki"
+},
+"24/7": {
+"plain": "dvʲˈɪdʲeɕimtkʲeturˈɪ ʂeptʲiːnʲˈɪ",
+"improved": "dvʲidʲˈeʃʲimt kʲetˈurʲi sʲeptʲˈiːnʲi",
+"normalize": "dvidešimt keturi septyni"
+},
+"#1": {
+"plain": "vʲˈienas",
+"improved": "vʲˈienas",
+"normalize": "vienas"
+},
+"50%": {
+"plain": "pʲˈɛŋkʲeʑdʲeɕimt prˈɔtsentai",
+"improved": "pʲenʲkʲesʲdʲˈeʃʲimt proːtsʲˈentuː",
+"normalize": "penkiasdešimt procentų"
+},
+"a & b": {
+"plain": "ˈa bʲˈee",
+"improved": "ˈa bʲˈeː",
+"normalize": "a & b"
+},
+"2 + 2 = 4": {
+"plain": "du du kʲeturˈɪ",
+"improved": "dˈu dˈu kʲetˈurʲi",
+"normalize": "du + du = keturi"
+},
+"$5.99": {
+"plain": "dˈoːɭerʲis pʲenkˈɪ tˈaʃkas dʲevʲˈiːnʲeʑdʲeɕimtdʲeviːnʲˈɪ",
+"improved": "pʲˈenʲkʲi kablʲˈelʲis dʲevʲiːnʲesʲdʲˈeʃʲimt dʲevʲˈiːnʲi doːlʲerʲˈei",
+"normalize": "doleris penki kablelis devyniasdešimt devyni"
+},
+"€1,250": {
+"plain": "ˈɛuras vʲˈienas kabɭˈeɭisduɕimtai pʲˈɛŋkʲeʑdʲeɕimt",
+"improved": "vʲˈienas kablʲˈelʲis dˈu ʃʲˈɪmtai pʲenʲkʲesʲdʲˈeʃʲimt eˈuras",
+"normalize": "euras vienas kablelis du šimtai penkiasdešimt"
+},
+"₹1,25,000": {
+"plain": "vʲˈienas kabɭˈeɭis dvʲˈɪdʲeɕimtpʲenkˈɪ nˈuɭisnˈuɭis nˈuɭis",
+"improved": "vʲˈienas dvʲidʲˈeʃʲimt pʲˈenʲkʲi nˈulʲis nˈulʲis nˈulʲis",
+"normalize": "vienas dvidešimt penki nulis nulis nulis"
+},
+"£3m": {
+"plain": "svˈaras triːs ˈem",
+"improved": "tʲrʲˈiːs svˈarai ˈem",
+"normalize": "svaras trys m"
+},
+"2024-01-05": {
+"plain": "du tˈuːkstantɕei dvʲˈɪdʲeɕimtkʲeturˈɪ nˈuɭis vʲˈienas nˈuɭis pʲenkˈɪ",
+"improved": "dˈu tuːkstanʲtʃʲˈei dvʲidʲˈeʃʲimt kʲetʲvʲˈɪrtuː mʲˈetuː sˈausʲʲoː pʲˈenʲktaː dʲˈienaː",
+"normalize": "du tūkstančiai dvidešimt ketvirtų metų sausio penktą dieną"
+},
+"05/01/2024": {
+"plain": "nˈuɭis pʲenkˈɪ nˈuɭis vʲˈienas du tˈuːkstantɕei dvʲˈɪdʲeɕimtkʲeturˈɪ",
+"improved": "dˈu tuːkstanʲtʃʲˈei dvʲidʲˈeʃʲimt kʲetʲvʲˈɪrtuː mʲˈetuː sˈausʲʲoː pʲˈenʲktaː dʲˈienaː",
+"normalize": "du tūkstančiai dvidešimt ketvirtų metų sausio penktą dieną"
+},
+"1984": {
+"plain": "tˈuːkstantʲis dʲeviːnʲˈɪɕimtai aʃtˈʊonʲeʑdʲeɕimtkʲeturˈɪ",
+"improved": "tuːkstˈanʲtʲis dʲevʲˈiːnʲi ʃʲˈɪmtai aʃtuonʲesʲdʲˈeʃʲimt kʲetˈurʲi",
+"normalize": "tūkstantis devyni šimtai aštuoniasdešimt keturi"
+},
+"21": {
+"plain": "dvʲˈɪdʲeɕimtvʲˈienas",
+"improved": "dvʲidʲˈeʃʲimt vʲˈienas",
+"normalize": "dvidešimt vienas"
+},
+"1,000,000": {
+"plain": "vʲˈienas kabɭˈeɭisnˈuɭisnˈuɭisnˈuɭis nˈuɭisnˈuɭis nˈuɭis",
+"improved": "vʲˈienas nˈulʲis nˈulʲis nˈulʲis nˈulʲis nˈulʲis nˈulʲis",
+"normalize": "vienas nulis nulis nulis nulis nulis nulis"
+},
+"3.14": {
+"plain": "triːs tˈaʃkas kʲeturʲˈoːɭika",
+"improved": "tʲrʲˈiːs kablʲˈelʲis kʲeturʲoːlʲˈɪka",
+"normalize": "trys kablelis keturiolika"
+},
+"007": {
+"plain": "nˈuɭisnˈuɭis ʂeptʲiːnʲˈɪ",
+"improved": "nˈulʲis nˈulʲis sʲeptʲˈiːnʲi",
+"normalize": "nulis nulis septyni"
+},
+"+91 98765 43210": {
+"plain": "dʲevʲˈiːnʲeʑdʲeɕimtvʲˈienas dʲevʲˈiːnʲeʑdʲeɕimtaʃtuonʲˈɪ tˈuːkstantɕei ʂeptʲiːnʲˈɪɕimtai ɕˈeɑɕeʑdʲeɕimtpʲenkˈɪ kʲˈeɑturʲeʑdʲeɕimttriːs tˈuːkstantɕei duɕimtai dʲˈeɕimt",
+"improved": "dʲevʲiːnʲesʲdʲˈeʃʲimt vʲˈienas dʲevʲiːnʲesʲdʲˈeʃʲimt aʃtˈuonʲi tuːkstanʲtʃʲˈei sʲeptʲˈiːnʲi ʃʲˈɪmtai ʃʲeʃʲesʲdʲˈeʃʲimt pʲˈenʲkʲi kʲeturʲesʲdʲˈeʃʲimt tʲrʲˈiːs tuːkstanʲtʃʲˈei dˈu ʃʲˈɪmtai dʲˈeʃʲimt",
+"normalize": "plus devyni vienas devyni aštuoni septyni šeši penki keturi trys du vienas nulis"
+},
+"info@example.com": {
+"plain": "ˈɪnfoː eksˈampɭe tsˈoːm",
+"improved": "ˈɪnfoː eksˈamplʲe tsˈoːm",
+"normalize": "info at example dot com"
+},
+"www.example.org": {
+"plain": "dʲvʲˌiɡubaveedʲvʲˌiɡubaveedʲvʲˈiɡubavee eksˈampɭe ˈoːrk",
+"improved": "dʲvʲˌiɡubaveːdʲvʲˌiɡubaveːdʲvʲˈiɡubaveː eksˈamplʲe ˈoːrk",
+"normalize": "w w w dot example dot org"
+},
+"C++": {
+"plain": "tsʲˈee",
+"improved": "tsʲˈeː",
+"normalize": "C++"
+},
+"Dr. Smith": {
+"plain": "dʲˌeeˈer ʂmʲˈɪth",
+"improved": "daktˈaras sʲmʲˈɪth",
+"normalize": "Daktaras Smith"
+},
+"FBI": {
+"plain": "ˌefbʲˌeeˈi",
+"improved": "ˌefbʲˌeːˈi",
+"normalize": "FBI"
+},
+"iPhone 15": {
+"plain": "iphˈoːnʲe pʲenkʲˈoːɭika",
+"improved": "iphˈoːnʲe pʲenʲkʲoːlʲˈɪka",
+"normalize": "iPhone penkiolika"
+},
+"...": {
+"plain": "",
+"improved": "",
+"normalize": "..."
+},
+"\"x\"": {
+"plain": "ˈiks",
+"improved": "ˈiks",
+"normalize": "\"x\""
+},
+"(7)": {
+"plain": "ʂeptʲiːnʲˈɪ",
+"improved": "sʲeptʲˈiːnʲi",
+"normalize": "(septyni)"
+},
+"10:30–12:00": {
+"plain": "dʲˈeɕimt trʲˈɪsdʲeɕimt, dvʲˈiːɭika nˈuɭis nˈuɭis",
+"improved": "dʲˈeʃʲimt tʲrʲisʲdʲˈeʃʲimt, dvʲiːlʲˈɪka",
+"normalize": "dešimt trisdešimt–dvylika"
+},
+"½": {
+"plain": "",
+"improved": "",
+"normalize": "½"
+},
+"№ 4": {
+"plain": "kʲeturˈɪ",
+"improved": "kʲetˈurʲi",
+"normalize": "№ keturi"
+},
+"50°": {
+"plain": "pʲˈɛŋkʲeʑdʲeɕimt",
+"improved": "pʲenʲkʲesʲdʲˈeʃʲimt",
+"normalize": "penkiasdešimt"
+}
+},
+"is": {
+"3:00": {
+"plain": "θr#ˈiːrr# nˈutl# nˈutl#",
+"improved": "θrˈiːr",
+"normalize": "þrír"
+},
+"9:05 PM": {
+"plain": "nˈiːy nˈutl# fˈɪm pjˈɛːˌɛm",
+"improved": "nˈiːy nˈutl̥ fˈɪm pjˈɛːˌɛm",
+"normalize": "níu núll fimm PM"
+},
+"17:30": {
+"plain": "sˈøyːdjaʊn θr#jˈaʊːtiˌy",
+"improved": "sˈøyːdjaʊn θrjˈaʊːdiy",
+"normalize": "sautján þrjátíu"
+},
+"5h 20m": {
+"plain": "fˈɪm h tˈyhdyɣˌy m",
+"improved": "fˈɪm h tˈyhdyɣy m",
+"normalize": "fimm h tuttugu m"
+},
+"10 kg": {
+"plain": "tˈiːy kˈaʊːɡjˌɛː",
+"improved": "tˈiːy cˈiːloʊ",
+"normalize": "tíu kíló"
+},
+"30 km/h": {
+"plain": "θr#jˈaʊːtiˌy kˈaʊːˌɛm h",
+"improved": "θrjˈaʊːdiy kˈaʊːˌɛm h",
+"normalize": "þrjátíu km/h"
+},
+"2.5 GB": {
+"plain": "dʋˈeɪːrr# pˈuŋ#hɡdyrr# fˈɪm ɡjˈɛːbjˌɛː",
+"improved": "tʋˈeɪːr kˈɔmma fˈɪm ɡjˈɛːbjˌɛː",
+"normalize": "tveir komma fimm GB"
+},
+"-5 °C": {
+"plain": "fˈɪm k",
+"improved": "mˈiːnys fˈɪm k",
+"normalize": "fimm °C"
+},
+"1/2": {
+"plain": "ˈeɪdn dʋˈeɪːrr#",
+"improved": "ˈeɪdn tʋˈeɪːr",
+"normalize": "einn tveir"
+},
+"3-5": {
+"plain": "θr#ˈiːrr# fˈɪm",
+"improved": "θrˈiːr fˈɪm",
+"normalize": "þrír fimm"
+},
+"24/7": {
+"plain": "tˈyhdyɣˌyɔːɣfjˈoʊːɾrɪrr# sjˈœː",
+"improved": "tˈyhdyɣy ɔːx fjˈoʊːrɪr sjˈœː",
+"normalize": "tuttugu og fjórir sjö"
+},
+"#1": {
+"plain": "ˈeɪdn",
+"improved": "ˈeɪdn",
+"normalize": "einn"
+},
+"50%": {
+"plain": "fˈɪmtiˌy pəsˈɛnt",
+"improved": "fˈɪmmdiy prˈoʊːsɛn̥d",
+"normalize": "fimmtíu prósent"
+},
+"a & b": {
+"plain": "ˈaː b",
+"improved": "ˈaː b",
+"normalize": "a & b"
+},
+"2 + 2 = 4": {
+"plain": "dʋˈeɪːrr# dʋˈeɪːrr# fjˈoʊːɾrɪrr#",
+"improved": "tʋˈeɪːr tʋˈeɪːr fjˈoʊːrɪr",
+"normalize": "tveir + tveir = fjórir"
+},
+"$5.99": {
+"plain": "dˈɔllar fˈɪm pˈuŋ#hɡdyrr# nˈiːytˌiyɔːɣnˈiːy",
+"improved": "fˈɪm kˈɔmma nˈiːydˌiy ɔːx nˈiːy dˈɔdlarar",
+"normalize": "dollar fimm komma níutíu og níu"
+},
+"€1,250": {
+"plain": "ˈɛʋəryr ˈeɪdn kˌɔmmatʋˈœː hˈyndəryðɔːɣ fˈɪmtiˌy",
+"improved": "ˈeɪːn ˈɛʋra",
+"normalize": "evrur einn komma tvö hundruð og fimmtíu"
+},
+"₹1,25,000": {
+"plain": "ˈeɪdn kˌɔmma tˈyhdyɣˌyɔːɣfˈɪm nˈutl#nˈutl# nˈutl#",
+"improved": "ˈeɪdn tˈyhdyɣy ɔːx fˈɪm nˈutl̥ nˈutl̥ nˈutl̥",
+"normalize": "einn tuttugu og fimm núll núll núll"
+},
+"£3m": {
+"plain": "θr#ˈiːrr# m",
+"improved": "θrˈiːr m",
+"normalize": "þrír m"
+},
+"2024-01-05": {
+"plain": "tʋˈœː θˈuːsynd tˈyhdyɣˌyɔːɣfjˈoʊːɾrɪrr# nˈutl# ˈeɪdn nˈutl# fˈɪm",
+"improved": "fˈɪmmdɪ jˈaːnuar tʋˈœː θˈuːsynd tˈyhdyɣy ɔːx fjˈœːɣyr",
+"normalize": "fimmti janúar tvö þúsund tuttugu og fjögur"
+},
+"05/01/2024": {
+"plain": "nˈutl# fˈɪm nˈutl# ˈeɪdn tʋˈœː θˈuːsynd tˈyhdyɣˌyɔːɣfjˈoʊːɾrɪrr#",
+"improved": "fˈɪmmdɪ jˈaːnuar tʋˈœː θˈuːsynd tˈyhdyɣy ɔːx fjˈœːɣyr",
+"normalize": "fimmti janúar tvö þúsund tuttugu og fjögur"
+},
+"1984": {
+"plain": "ˈeɪhd θˈuːsynd nˈiːy hˈyndəryðɔːɣ ˈaʊhdatˌiyɔːɣfjˈoʊːɾrɪrr#",
+"improved": "ˈeɪhd θˈuːsynd nˈiːy hˈyndryð ˈaʊhdadˌiy ɔːx fjˈoʊːrɪr",
+"normalize": "eitt þúsund níu hundruð áttatíu og fjórir"
+},
+"21": {
+"plain": "tˈyhdyɣˌyɔːɣˈeɪdn",
+"improved": "tˈyhdyɣy ɔːx ˈeɪdn",
+"normalize": "tuttugu og einn"
+},
+"1,000,000": {
+"plain": "ˈeɪdn kˌɔmmanˈutl#nˈutl#nˈutl# nˈutl#nˈutl# nˈutl#",
+"improved": "ˈeɪdn nˈutl̥ nˈutl̥ nˈutl̥ nˈutl̥ nˈutl̥ nˈutl̥",
+"normalize": "einn núll núll núll núll núll núll"
+},
+"3.14": {
+"plain": "θr#ˈiːrr# pˈuŋ#hɡdyrr# fjˈoʊrr#taʊn",
+"improved": "θrˈiːr kˈɔmma fjˈoʊr̥daʊn",
+"normalize": "þrír komma fjórtán"
+},
+"007": {
+"plain": "nˈutl#nˈutl# sjˈœː",
+"improved": "nˈutl̥ nˈutl̥ sjˈœː",
+"normalize": "núll núll sjö"
+},
+"+91 98765 43210": {
+"plain": "nˈiːytˌiyɔːɣˈeɪdn nˈiːytˌiyɔːɣˈaʊhda θˈuːsynd sjˈœː hˈyndəryðɔːɣ sˈɛxsdiˌyɔːɣfˈɪm fjˈœːɾrytˌiyɔːɣθr#jˈuː θˈuːsynd tʋˈœː hˈyndəryðɔːɣ tˈiːy",
+"improved": "nˈiːydˌiy ɔːx ˈeɪdn nˈiːydˌiy ɔːx ˈaʊhda θˈuːsynd sjˈœː hˈyndryð sˈɛksdiy ɔːx fˈɪm fjˈœːrydˌiy ɔːx θrjˈuː θˈuːsynd tʋˈœː hˈyndryð ɔːx tˈiːy",
+"normalize": "plus níu einn níu átta sjö sex fimm fjórir þrír tveir einn núll"
+},
+"info@example.com": {
+"plain": "ˈɪnfɔ ˈɛːksam#blɛ kˈɔːm",
+"improved": "ˈɪnfɔ ˈɛːksam̥blɛ kˈɔːm",
+"normalize": "info at example dot com"
+},
+"www.example.org": {
+"plain": "tʋˈœːʋaldʋˌaftʋˌœːʋaldʋˌaftʋˌœːʋaldʋˌaf ˈɛːksam#blɛ ˈɔrx",
+"improved": "tʋˈœːʋaldʋˌaftʋˌœːʋaldʋˌaftʋˌœːʋaldʋˌaf ˈɛːksam̥blɛ ˈɔrx",
+"normalize": "w w w dot example dot org"
+},
+"C++": {
+"plain": "k",
+"improved": "k",
+"normalize": "C++"
+},
+"Dr. Smith": {
+"plain": "djˈɛːˌɛrr# smˈɪdh",
+"improved": "djˈɛːˌɛr̥ smˈɪdh",
+"normalize": "Dr. Smith"
+},
+"FBI": {
+"plain": "ˈɛfbjˌɛːˌɪː",
+"improved": "ˈɛfbjˌɛːˌɪː",
+"normalize": "FBI"
+},
+"iPhone 15": {
+"plain": "ˈɪbhɔnɛ fˈɪmtaʊn",
+"improved": "ˈɪbhɔnɛ fˈɪmmdaʊn",
+"normalize": "iPhone fimmtán"
+},
+"...": {
+"plain": "",
+"improved": "",
+"normalize": "..."
+},
+"\"x\"": {
+"plain": "ks",
+"improved": "ks",
+"normalize": "\"x\""
+},
+"(7)": {
+"plain": "sjˈœː",
+"improved": "sjˈœː",
+"normalize": "(sjö)"
+},
+"10:30–12:00": {
+"plain": "tˈiːy θr#jˈaʊːtiˌy, tˈoʊl#f nˈutl# nˈutl#",
+"improved": "tˈiːy θrjˈaʊːdiy, tˈoʊlf",
+"normalize": "tíu þrjátíu–tólf"
+},
+"½": {
+"plain": "",
+"improved": "",
+"normalize": "½"
+},
+"№ 4": {
+"plain": "fjˈoʊːɾrɪrr#",
+"improved": "fjˈoʊːrɪr",
+"normalize": "№ fjórir"
+},
+"50°": {
+"plain": "fˈɪmtiˌy",
+"improved": "fˈɪmmdiy",
+"normalize": "fimmtíu"
+}
+}
+}

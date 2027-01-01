@@ -45,15 +45,15 @@ and Bodo read as themselves, and written number words in Tamil, Kannada, Telugu 
 it to train new voices, and always drive a voice with the mode it was trained with.
 [What changes, and how to choose](https://github.com/cB-Sigma/uccharan#compatible-or-improved-choosing-a-mode).
 
-The WebAssembly core is about 2.3 MiB (about 850 KiB gzipped). It is built for size (opt-level
+The WebAssembly core is about 2.1 MiB (about 1 MiB gzipped). It is built for size (opt-level
 "s": 18 % smaller than opt-level 3 and, in Node, within about 10 % of its speed; see
 [the evaluation notes](https://github.com/cB-Sigma/uccharan/blob/main/docs/evaluation.md)). It
 includes the readers that cannot
 be packs, such as Korean with its table of Hangul readings for Chinese characters (大韓民國 is read
 as 대한민국, as in every other binding). Language data is fetched the first
-time a language is used (`data/en-us.ucd` and `data/en-gb.ucd` about 0.7 MB each, `data/hi.ucd`
-3 KB, the Urdu, Sindhi, Persian and European word tables 46 KB to 1.2 MB each; `data/kokoro-en-*.ucd`,
-misaki's dictionaries for the Kokoro profile, about 2 MB each) and checked against the SHA-256
+time a language is used (`data/en-us.ucd` and `data/en-gb.ucd` about 0.5 MB each, `data/hi.ucd`
+3 KB, the Urdu, Sindhi, Persian and European word tables 9 KB to 0.5 MB each; `data/kokoro-en-*.ucd`,
+misaki's dictionaries for the Kokoro profile, about 0.7 MB each) and checked against the SHA-256
 sums the package was built with; point `init({ dataBaseUrl })` elsewhere to host it yourself.
 After `await init()` and `await loadLanguage(...)`, `phonemizeSync` runs without awaiting.
 

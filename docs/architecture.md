@@ -39,12 +39,16 @@ library) and `crates/uccharan-data/data/*.ucd` (the word tables of the other lan
 found at first use, see `packs.rs`, or compiled in through the `uccharan-data` crate with the
 `bundle` feature) are small read-only images (`data.rs`):
 
-- a lexicon (`LEX2`, `lex2.rs`): the sorted word → pronunciation table, front-coded in blocks of
-  8 entries and entropy-coded with canonical Huffman codes, used in place (no parsing at load
-  time). A pronunciation is stored as an edit of the letter-to-sound prediction for the word when
-  that is shorter. A lookup is a binary search over four-byte block fences followed by a scan of at
-  most one block. Entries that the letter-to-sound tables reproduce exactly are left out; the build
-  checks that every word still comes out identical;
+- a lexicon (`LEX3`, `lex3/`): the sorted word → pronunciation table in blocks of 16 words, read in
+  place. A range coder writes every letter of a word after the letters before it, and every phoneme
+  after the letters it stands for, with fixed frequencies for each such context, so a block can be
+  read without the others. Which letter a phoneme stands for is not stored: writer and reader follow
+  the word with the same small table of scores. A lookup is a binary search over six-byte block
+  fences, then the keys of one block up to the word and the pronunciations of half a block at most.
+  Everything is integer arithmetic, and the tables (some milliseconds to read) are read when the
+  language is first used. Entries that the letter-to-sound tables reproduce exactly are left out;
+  the build checks that every word still comes out identical. The older `LEX2` section (`lex2.rs`,
+  Huffman codes without contexts) is still read, and written where it is the smaller one;
 - a set of the left-out words (`KNWN`, `known.rs`: a Golomb-coded set, about 1 false hit in 1 024),
   so that morphology and the name path still know them as words;
 - letter-to-sound tables for English (`LTS2`): for each letter and a window of neighbouring
@@ -56,7 +60,7 @@ found at first use, see `packs.rs`, or compiled in through the `uccharan-data` c
 - metadata (language, format version, source).
 
 The images are built by `tools/lexgen` from `data/sources` and are reproducible byte for byte.
-English is about 0.7 MB per accent; Hindi is 3 KB because Hindi is almost entirely rules. Lookups
+English is about 0.5 MB per accent; Hindi is 3 KB because Hindi is almost entirely rules. Lookups
 go through a small per-thread cache of recent answers (4 096 words).
 
 By default the Rust crate and the C library compile every image in (`embed-*` cargo features).
@@ -77,15 +81,26 @@ word and a native-script candidate sound. The packs are built by `lexgen xlit`.
 
 ## The Japanese dictionary pack
 
-`ja.ucd` is a `.ucd` image like a word table, read by `ja/dict.rs`: its `LEX2` section maps each
+`ja.ucd` is a `.ucd` image like a word table, read by `ja/dict.rs`: its `LEX3` section maps each
 surface form to its dictionary entries (context id, word cost, accent type, accent chain rule,
-pronunciation in katakana stored as the part the surface does not already spell), behind a
-`BLM1` key filter; `JMAT` is the connection-cost matrix as a second `LEX2` body (one row per
-right context id, costs divided by 8, entropy-coded); `JPOS` the parts of speech of the context
-ids, `JCHN` the accent chain rules, `JUNK` the unknown-word classes. The matrix is expanded once,
-at first use, into 3.8 MB of 16-bit costs (about 50 ms). The pack is built by `lexgen ja` from the
+pronunciation in katakana), behind a `BLM1` key filter. The entries have a model of their own
+(`lex3/words.rs`): a pronunciation is written character by character of the word, which makes the
+kana nearly certain. `jmat` is the connection-cost matrix (costs divided by 8), each row as its
+differences from the most similar row before it; `jpos` the parts of speech of the context ids,
+`JCHN` the accent chain rules, `JUNK` the unknown-word classes. The matrix is expanded once, at
+first use, into 3.8 MB of 16-bit costs (about 100 ms with the rest of the pack). The pack is built by `lexgen ja` from the
 Open JTalk dictionary (`tools/ja_dict.py`); it is a pack and not compiled in, so the WebAssembly
 core carries only the code (about 80 KB).
+
+## Packed tables
+
+The word tables of Mandarin, Cantonese and Thai are searched by prefix, many times a sentence, so
+they are not read from a `LEX3` section. They are stored packed with the same coder
+(`lex3/packed.rs`; the section's tag in lower case) and opened at their first use, which gives back
+the same bytes: about 55 ms for Mandarin, 30 ms for Cantonese and 20 ms for Thai on a server core.
+
+The rule files of all languages are built in as one packed file (`texts.bin`, `squeeze.rs`), and a
+language's files are unpacked when it is first used.
 
 ## Model packs
 

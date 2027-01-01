@@ -53,15 +53,15 @@ it to train new voices, and always drive a voice with the mode it was trained wi
 
 ### Language data
 
-English (0.7 MB per accent), Hindi (3 KB) and misaki's dictionaries for the Kokoro profile (2 MB
+English (0.5 MB per accent), Hindi (3 KB) and misaki's dictionaries for the Kokoro profile (0.7 MB
 per accent) are compiled in through the default features. The languages read by rules alone
-(Spanish, the Indic scripts) need no data. The other languages have a **word table** (46 KB to
-1.2 MB each: `de`, `nl`, `fr`, `it`, `pt-br`, `pt`, `pl`, `tr`, `cs`, `sv`, `ca`, `ro`, `hu`, `fi`,
+(Spanish, the Indic scripts) need no data. The other languages have a **word table** (9 KB to
+0.5 MB each: `de`, `nl`, `fr`, `it`, `pt-br`, `pt`, `pl`, `tr`, `cs`, `sv`, `ca`, `ro`, `hu`, `fi`,
 `nb`, `da`, `ur`, `sd`, `fa`), which is not in this crate. Choose how your program gets them:
 
 | | |
 | --- | --- |
-| `features = ["bundle"]` | every word table compiled in (from the `uccharan-data` crate, 3.5 MB); `embed-de`, `embed-fr` … compile in single ones |
+| `features = ["bundle"]` | every word table compiled in (from the `uccharan-data` crate, 5.6 MB); `embed-de`, `embed-fr` … compile in single ones |
 | `features = ["download"]` | a table is fetched from the GitHub release of this version the first time its language is used, checked against the SHA-256 sum compiled into the crate, and cached in `~/.cache/uccharan/<version>/`; `UCCHARAN_OFFLINE=1` forbids it |
 | neither | the table is read from the directory named by `UCCHARAN_DATA_DIR`, or from the cache; the `.ucd` files are attached to each [GitHub release](https://github.com/cB-Sigma/uccharan/releases) |
 

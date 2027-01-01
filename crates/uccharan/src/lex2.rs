@@ -286,6 +286,30 @@ impl Lex2 {
         false
     }
 
+    /// Call `f` with every word and its pronunciation(s), in order; false
+    /// when the section is damaged.
+    pub fn each(
+        &self,
+        b: &[u8],
+        predict: impl Fn(&str) -> String,
+        mut f: impl FnMut(&str, &str),
+    ) -> bool {
+        let bits = &b[self.stream..self.stream + self.stream_len];
+        let mut block = |i: usize| {
+            let mut pos = rd(b, self.index + i * 8).ok()? as usize;
+            let (mut buf, mut n) = ([0u8; 255], 0);
+            for _ in 0..self.block.min(self.entries - i * self.block) {
+                self.read_key(bits, &mut pos, &mut buf, &mut n)?;
+                let key = std::str::from_utf8(&buf[..n]).ok()?;
+                let mut out = String::new();
+                self.read_value(bits, &mut pos, Some((&mut out, Some(&predict), key)))?;
+                f(key, &out);
+            }
+            Some(())
+        };
+        (0..self.blocks).all(|i| block(i).is_some())
+    }
+
     fn read_key(
         &self,
         bits: &[u8],
