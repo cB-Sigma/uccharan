@@ -5,6 +5,19 @@ All notable changes are listed here. The format follows
 
 ## [Unreleased]
 
+## [1.4.4] - 2027-01-01
+
+### Fixed
+
+- **Kokoro English: "&", "+" and "=" were left out** when written apart ("salt & pepper"). They are said
+  now, "&" and "+" as misaki says them.
+- **Kokoro English: times on the hour** were read digit by digit: "3:00 PM" is "three P M" and "3:00"
+  "three o'clock", not "three zero zero"; "10:05" is "ten oh five".
+- **"9am" and "9 am"** were read as the word "am" in every English profile; now as the letters. "3:00 PM"
+  has no "o'clock" any more, and "9:00-17:00" and "3pm-5pm" are read as ranges.
+- **Lengths of time in English**: "5h 20m" is "five hours twenty minutes" (was "five h twenty meters"),
+  also "2h30", "45 min" and "3 hrs". "20m" alone is still meters, "30s" the thirties.
+
 ## [1.4.3] - 2027-01-01
 
 ### Fixed

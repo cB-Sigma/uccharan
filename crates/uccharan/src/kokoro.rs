@@ -919,6 +919,8 @@ fn tag_tokens(toks: &mut [Tok], tagged: impl Fn(&str) -> bool) {
                 "-" | "–" | "—" | "--" | ";" | ":" => ":",
                 "," => ",",
                 "." | "!" | "?" | "..." | "…" => ".",
+                // Said as words (`special_case`; "=" by the fallback).
+                "&" | "+" | "@" | "%" | "=" => "SYM",
                 _ => "NFP",
             }
         } else if text.chars().next().is_some_and(|c| c.is_ascii_digit())

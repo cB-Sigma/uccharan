@@ -1214,6 +1214,156 @@ fn unit(cx: &mut Ctx, sym: &str, plural: bool) -> bool {
     true
 }
 
+/// The unit of time of a letter or an abbreviation after a number (0 hours,
+/// 1 minutes, 2 seconds), and whether it is the letter alone.
+fn time_unit(s: &str) -> Option<(usize, bool)> {
+    Some(match s {
+        "h" => (0, true),
+        "hr" | "hrs" => (0, false),
+        "m" => (1, true),
+        "min" | "mins" => (1, false),
+        "s" => (2, true),
+        "sec" | "secs" => (2, false),
+        _ => return None,
+    })
+}
+
+/// "5h", "2h30m", "2h30", "45min": numbers and their units, largest first.
+fn time_parts(s: &str) -> Option<Vec<(&str, usize, bool)>> {
+    let mut out: Vec<(&str, usize, bool)> = Vec::new();
+    let mut rest = s;
+    while !rest.is_empty() {
+        let n = rest.bytes().take_while(u8::is_ascii_digit).count();
+        let w = rest[n..].bytes().take_while(u8::is_ascii_lowercase).count();
+        if n == 0 || n > 4 {
+            return None;
+        }
+        let (u, letter) = match out.last() {
+            Some(&(_, 0, _)) if w == 0 && n == 2 && rest.len() == 2 => (1, false),
+            _ => time_unit(&rest[n..n + w])?,
+        };
+        if out.last().is_some_and(|l| l.1 >= u) {
+            return None;
+        }
+        out.push((&rest[..n], u, letter));
+        rest = &rest[n + w..];
+    }
+    (!out.is_empty()).then_some(out)
+}
+
+/// A length of time in English ("5h 20m", "45 min"): what the chunk `t`
+/// between `prev` and `next` is, as numbers and the words of their units
+/// (without a number for a unit written apart from it). "20m" alone is
+/// meters and "30s" the thirties, so a lone m or s needs a neighbour.
+pub(crate) fn duration<'a>(
+    prev: Option<&str>,
+    t: &'a str,
+    next: Option<&str>,
+) -> Option<Vec<(&'a str, &'static str)>> {
+    const WORDS: [(&str, &str); 3] = [
+        ("hour", "hours"),
+        ("minute", "minutes"),
+        ("second", "seconds"),
+    ];
+    let word = |n: &str, u: usize| {
+        if n == "1" {
+            WORDS[u].0
+        } else {
+            WORDS[u].1
+        }
+    };
+    if let Some((u, letter)) = time_unit(t) {
+        let n = prev.filter(|p| !p.is_empty() && p.bytes().all(|b| b.is_ascii_digit()))?;
+        return (!letter || u == 0).then(|| vec![("", word(n, u))]);
+    }
+    let parts = time_parts(t)?;
+    if let [(_, u, true)] = parts[..] {
+        let before = prev.and_then(|p| match p {
+            "h" | "hr" | "hrs" | "hour" | "hours" => Some(0),
+            "min" | "mins" | "minute" | "minutes" => Some(1),
+            _ => time_parts(p)?.last().map(|x| x.1),
+        });
+        let after = next.and_then(time_parts).map(|p| p[0].1);
+        if u > 0 && before.is_none_or(|b| b >= u) && after.is_none_or(|a| a <= u) {
+            return None;
+        }
+    }
+    Some(parts.iter().map(|&(n, u, _)| (n, word(n, u))).collect())
+}
+
+/// The English chunk `t` between `prev` and `next` when it is part of a time
+/// that the chunk alone does not show: a length of time ([`duration`]), "9am"
+/// and the am of "9 am" (the letters, not the word), the time before AM, PM or
+/// o'clock ("3:00 PM" without an o'clock of its own), "9:00-17:00". `read`
+/// reads a number or a clock time.
+pub(crate) fn english_time(
+    prev: Option<&str>,
+    t: &str,
+    next: Option<&str>,
+    read: &dyn Fn(&str) -> Vec<Item>,
+) -> Option<Vec<Item>> {
+    if let Some(parts) = duration(prev, t, next) {
+        let mut out = Vec::new();
+        for (n, unit) in parts {
+            if !n.is_empty() {
+                out.extend(read(n));
+            }
+            out.push(Item::word(unit));
+        }
+        return Some(out);
+    }
+    let hour = |s: &str| {
+        let ok = (1..=2).contains(&s.len()) && s.bytes().all(|b| b.is_ascii_digit());
+        s.parse::<u32>().ok().filter(|_| ok)
+    };
+    let clock = |s: &str| {
+        let (h, m) = s.split_once(':')?;
+        let minutes = m.len() == 2 && hour(m).is_some_and(|m| m < 60);
+        hour(h).filter(|&h| h <= 24 && minutes)
+    };
+    let morning = |h: Option<u32>| h.is_some_and(|h| (1..=12).contains(&h));
+    // "9am", "10:05am"
+    let on_time = |s: &str| morning(hour(s).or_else(|| clock(s)));
+    // 9:00 before AM is nine, not nine o'clock.
+    let whole = |s: &str| match s.strip_suffix(":00") {
+        Some(h) if morning(hour(h)) => read(h.trim_start_matches('0')),
+        _ => read(s),
+    };
+    if let Some(n) = t.strip_suffix("am").filter(|n| on_time(n)) {
+        let mut out = whole(n);
+        out.push(Item::spell("AM"));
+        return Some(out);
+    }
+    if t == "am" && prev.is_some_and(on_time) {
+        return Some(vec![Item::spell("AM")]);
+    }
+    if clock(t).is_some() {
+        let after = next.unwrap_or("").to_ascii_lowercase();
+        let half = matches!(
+            after.as_str(),
+            "am" | "pm" | "a.m" | "p.m" | "a.m." | "p.m."
+        );
+        return (half && t.ends_with(":00") && on_time(t)
+            || after == "o'clock" && t.ends_with(":00"))
+        .then(|| read(t[..t.len() - 3].trim_start_matches('0')));
+    }
+    // "9:00-17:00", "3pm-5pm"
+    let (a, b) = t.split_once(['-', '–'])?;
+    let half = |s: &str| {
+        s.strip_suffix("am")
+            .or(s.strip_suffix("pm"))
+            .is_some_and(on_time)
+    };
+    let time = |s: &str| clock(s).is_some() || half(s);
+    (time(a) && time(b)).then(|| {
+        let one = |s: &str| english_time(None, s, None, read).unwrap_or_else(|| read(s));
+        let mut out = one(a);
+        out.push(Item::word("to"));
+        out.extend(one(b));
+        out
+    })
+}
+
 /// Dollars (and the real) written with letters before the sign: the letters,
 /// what English and Hindi say before the word for dollar.
 const DOLLARS: &[(&str, &str, &str)] = &[

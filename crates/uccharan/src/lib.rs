@@ -1501,6 +1501,21 @@ impl Phonemizer {
                         opt.lang
                     };
                     let start = items.len();
+                    if opt.lang.is_english() && opt.normalize == Normalize::Natural {
+                        let prev = ci.checked_sub(1).map(|k| chunks[k].text.as_str());
+                        let time = norm::english_time(prev, &chunk.text, next, &|t| {
+                            let c = text::Chunk {
+                                text: t.to_string(),
+                                dot: false,
+                                tight: false,
+                            };
+                            norm::expand_with(&c, nl, opt.normalize, !compat)
+                        });
+                        if let Some(time) = time {
+                            items.extend(time);
+                            continue;
+                        }
+                    }
                     items.extend(norm::expand_with(chunk, nl, opt.normalize, !compat));
                     if !compat && matches!(opt.lang, Lang::Bho | Lang::Mai | Lang::Mag) {
                         bho::adapt_numbers(&mut items[start..], opt.lang);
@@ -1967,7 +1982,7 @@ impl Phonemizer {
             }
             (!parts.is_empty()).then(|| parts.join(" "))
         };
-        let out = kokoro::phonemize(lex, &scale::english_amounts(text), &fallback);
+        let out = kokoro::phonemize(lex, &scale::english_text(text), &fallback);
         Some(
             profile::nfd(&out)
                 .chars()
@@ -1989,7 +2004,7 @@ impl Phonemizer {
         if let Some(lex) = self.misaki_lexicon(Lang::EnUs) {
             let d = self.data[Lang::Cmn.index()].get();
             zh::misaki(text, d, &|t| {
-                kokoro::phonemize(lex, &scale::english_amounts(t), &fallback);
+                kokoro::phonemize(lex, &scale::english_text(t), &fallback);
                 None
             });
         }

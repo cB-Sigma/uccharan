@@ -1036,6 +1036,22 @@ impl Cx<'_> {
                 return (1, self.piece(src, w, SpanKind::Decimal, dl, Some(t)));
             }
         }
+        // "5h 20m", "9am", "3:00 PM".
+        if dl.is_english() {
+            let prev = (!self.prev.is_empty()).then_some(self.prev.as_str());
+            let time = crate::norm::english_time(prev, t, next, &|t| {
+                let c = Chunk {
+                    text: t.to_string(),
+                    dot: false,
+                    tight: false,
+                };
+                self.expand(&c, dl)
+            });
+            if let Some(items) = time {
+                let out = self.join(&items, dl);
+                return (1, self.piece(src, out, SpanKind::Time, dl, None));
+            }
+        }
         // "January 5": the day of the month is an ordinal.
         if dl.is_english() {
             let day = crate::norm::day_after_month(&self.prev, t)
