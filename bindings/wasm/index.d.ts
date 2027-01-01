@@ -47,7 +47,7 @@ export function hasMisaki(lang: Lang | string): boolean;
 /** True when the language's data is loaded. */
 export function isLoaded(lang: Lang | string): boolean;
 /** Languages whose data a request needs (code-mixed text needs two). */
-export function languagesFor(text: string, lang?: Lang | string): Lang[];
+export function languagesFor(text: string, lang?: Lang | string, profile?: Profile): Lang[];
 
 /** Convert text to phonemes, loading language data on first use. */
 export function phonemize(text: string, options: PhonemizeOptions & { profile: "piper" }): Promise<string[]>;

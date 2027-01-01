@@ -5,6 +5,20 @@ All notable changes are listed here. The format follows
 
 ## [Unreleased]
 
+## [1.4.3] - 2027-01-01
+
+### Fixed
+
+- **JavaScript, English words in Mandarin for Kokoro**: words that Kokoro's dictionary does not list
+  ("Schwarzenegger") were read with a British accent, the others with an American one. They are American
+  now, as in Python and Rust. The British table (0.7 MB) is no longer downloaded for this, and the
+  American one only when such a word occurs. The needless download was found by @eed-cn (#8).
+  `languagesFor` takes the profile as an optional third argument.
+
+### Added
+
+- Rust: `Phonemizer::kokoro_needs_english`, for callers that load data themselves.
+
 ## [1.4.2] - 2026-12-29
 
 ### Fixed
