@@ -526,7 +526,7 @@ pub(crate) fn english_text(text: &str) -> std::borrow::Cow<'_, str> {
 /// Clock times and lengths of time written out, when there are any: "3:00 PM"
 /// is 3 PM, "3:00" 3 o'clock, "10:05" 10 oh 5, "9am" 9 A.M (misaki says
 /// "three zero zero", "ten zero five" and the word "am"), "5h 20m" 5 hours 20
-/// minutes.
+/// minutes, "10 kg" 10 kilograms, "1/2" one half, "#1" number 1.
 fn english_times(text: &str) -> Option<String> {
     let mut clocks = String::with_capacity(text.len() + 16);
     let (mut at, mut prev) = (0, ' ');
@@ -551,25 +551,47 @@ fn english_times(text: &str) -> Option<String> {
             }
         }
     }
+    // Marks around a token; signs that belong to what follows them stay.
     let edge = |c: char| !c.is_alphanumeric();
+    let front = |c: char| edge(c) && !"#°$£€₹¥-".contains(c);
     let tokens: Vec<&str> = clocks.split(' ').collect();
     let said: Vec<String> = (0..tokens.len())
         .map(|k| {
-            let core = tokens[k].trim_matches(edge);
+            let core = tokens[k].trim_start_matches(front).trim_end_matches(edge);
             // The neighbours, with no comma or other mark between.
             let prev = k.checked_sub(1).map(|i| tokens[i]);
-            let prev = prev.map(|t| t.trim_start_matches(edge));
+            let prev = prev.map(|t| t.trim_start_matches(front));
             let next = tokens.get(k + 1).filter(|_| tokens[k].ends_with(core));
             let next = next.map(|t| t.trim_end_matches(edge));
-            let Some(parts) = norm::duration(prev, core, next) else {
-                return tokens[k].to_string();
+            let items = norm::english_chunk(prev, core, next, &|n| vec![Item::word(n)]);
+            let words = match items {
+                Some(items) => items
+                    .into_iter()
+                    .map(|i| i.text)
+                    .collect::<Vec<_>>()
+                    .join(" "),
+                None => match span(core) {
+                    Some((a, b)) => format!("{a} to {b}"),
+                    None => return tokens[k].to_string(),
+                },
             };
-            let words: Vec<String> = parts.iter().map(|(n, u)| format!("{n} {u}")).collect();
-            tokens[k].replacen(core, words.join(" ").trim_start(), 1)
+            tokens[k].replacen(core, &words, 1)
         })
         .collect();
     let out = said.join(" ");
     (out != text).then_some(out)
+}
+
+/// "3-5" in "3-5 days": two numbers, the smaller first.
+fn span(s: &str) -> Option<(u32, u32)> {
+    let (a, b) = s.split_once(['-', '–'])?;
+    let number = |s: &str| {
+        let plain = (1..=3).contains(&s.len()) && s.bytes().all(|b| b.is_ascii_digit());
+        s.parse::<u32>()
+            .ok()
+            .filter(|_| plain && !s.starts_with('0'))
+    };
+    Some((number(a)?, number(b)?)).filter(|(a, b)| a < b)
 }
 
 /// The clock time at the start of `s` as misaki should read it, and its
@@ -763,7 +785,17 @@ mod tests {
             ),
             // Read by misaki, or not a time.
             ("at 3:30, 9 a.m. or 10:05:30", "at 3:30, 9 a.m. or 10:05:30"),
-            ("3:1, 3:000, 20m, 30s, $5 am", "3:1, 3:000, 20m, 30s, $5 am"),
+            ("3:1, 3:000, 30s, $5 am", "3:1, 3:000, 30s, $5 am"),
+            (
+                "10 kg, 60 km/h and 2.5GB",
+                "10 kilograms, 60 kilometers per hour and 2.5 gigabytes",
+            ),
+            (
+                "1 1/2 cups, 1/2 and 24/7",
+                "1 and a half cups, one half and 24 7",
+            ),
+            ("(#1) in 3-5 days", "(number 1) in 3 to 5 days"),
+            ("$20 m, 555-1234, 2-1, C#", "$20 m, 555-1234, 2-1, C#"),
             ("I am 9", "I am 9"),
         ] {
             assert_eq!(english_text(text), want, "{text}");

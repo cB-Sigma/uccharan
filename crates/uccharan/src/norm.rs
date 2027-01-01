@@ -1291,12 +1291,103 @@ pub(crate) fn duration<'a>(
     Some(parts.iter().map(|&(n, u, _)| (n, word(n, u))).collect())
 }
 
-/// The English chunk `t` between `prev` and `next` when it is part of a time
-/// that the chunk alone does not show: a length of time ([`duration`]), "9am"
+/// English units of measure after a number, as they are written (the
+/// unambiguous ones, and m, g and l): one, several.
+fn english_unit(s: &str) -> Option<(&'static str, &'static str)> {
+    Some(match s {
+        "km" | "KM" => ("kilometer", "kilometers"),
+        "m" => ("meter", "meters"),
+        "cm" => ("centimeter", "centimeters"),
+        "mm" => ("millimeter", "millimeters"),
+        "mi" => ("mile", "miles"),
+        "ft" => ("foot", "feet"),
+        "kg" | "KG" | "Kg" => ("kilogram", "kilograms"),
+        "g" => ("gram", "grams"),
+        "mg" => ("milligram", "milligrams"),
+        "lb" | "lbs" => ("pound", "pounds"),
+        "oz" => ("ounce", "ounces"),
+        "l" | "L" => ("liter", "liters"),
+        "ml" | "mL" => ("milliliter", "milliliters"),
+        "mph" => ("mile per hour", "miles per hour"),
+        "km/h" | "kmh" | "kph" | "kmph" => ("kilometer per hour", "kilometers per hour"),
+        "m/s" => ("meter per second", "meters per second"),
+        "°C" => ("degree Celsius", "degrees Celsius"),
+        "°F" => ("degree Fahrenheit", "degrees Fahrenheit"),
+        "Hz" => ("hertz", "hertz"),
+        "kHz" => ("kilohertz", "kilohertz"),
+        "MHz" => ("megahertz", "megahertz"),
+        "GHz" => ("gigahertz", "gigahertz"),
+        "KB" | "kB" => ("kilobyte", "kilobytes"),
+        "MB" => ("megabyte", "megabytes"),
+        "GB" => ("gigabyte", "gigabytes"),
+        "TB" => ("terabyte", "terabytes"),
+        "MB/s" => ("megabyte per second", "megabytes per second"),
+        "GB/s" => ("gigabyte per second", "gigabytes per second"),
+        "kW" => ("kilowatt", "kilowatts"),
+        "kWh" => ("kilowatt hour", "kilowatt hours"),
+        "ms" => ("millisecond", "milliseconds"),
+        _ => return None,
+    })
+}
+
+/// A measure, a fraction or a number sign in English: "10 kg" (the unit
+/// apart from its number) and "10kg", "1/2", the 1/2 of "1 1/2", "#1", and
+/// three pairs of numbers that are neither dates nor fractions.
+fn english_measure(
+    prev: Option<&str>,
+    t: &str,
+    read: &dyn Fn(&str) -> Vec<Item>,
+) -> Option<Vec<Item>> {
+    // 10, 1,000, 2.5, 10-15, -5
+    let number = |s: &str| {
+        let s = s.trim_start_matches(['-', '−']);
+        s.starts_with(|c: char| c.is_ascii_digit())
+            && s.ends_with(|c: char| c.is_ascii_digit())
+            && s.chars().all(|c| c.is_ascii_digit() || ",.-–".contains(c))
+    };
+    let words = |s: &str| s.split(' ').map(Item::word).collect::<Vec<Item>>();
+    let unit = |n: &str, u: (&str, &str)| words(if n == "1" { u.0 } else { u.1 });
+    if let Some(u) = english_unit(t) {
+        return prev.filter(|p| number(p)).map(|p| unit(p, u));
+    }
+    if let Some(n) = t.strip_prefix('#') {
+        let short = (1..=3).contains(&n.len()) && n.bytes().all(|b| b.is_ascii_digit());
+        return short.then(|| [words("number"), read(n)].concat());
+    }
+    if let Some((a, b)) = t.split_once('/') {
+        if matches!(t, "24/7" | "50/50" | "9/11") {
+            return Some([read(a), read(b)].concat());
+        }
+        let (alone, after) = match t {
+            "1/2" => ("one half", "a half"),
+            "1/3" => ("one third", "a third"),
+            "2/3" => ("two thirds", "two thirds"),
+            "1/4" => ("one quarter", "a quarter"),
+            "3/4" => ("three quarters", "three quarters"),
+            _ => ("", ""),
+        };
+        if !alone.is_empty() {
+            let whole = prev.is_some_and(|p| {
+                (1..=3).contains(&p.len()) && p.bytes().all(|b| b.is_ascii_digit())
+            });
+            return Some(if whole {
+                [words("and"), words(after)].concat()
+            } else {
+                words(alone)
+            });
+        }
+    }
+    let at = t.find(|c: char| !(c.is_ascii_digit() || ",.-–".contains(c)))?;
+    let (n, u) = (&t[..at], english_unit(&t[at..])?);
+    number(n).then(|| [read(n), unit(n, u)].concat())
+}
+
+/// The English chunk `t` between `prev` and `next` when it is a measure
+/// ([`english_measure`]) or part of a time that the chunk alone does not show: a length of time ([`duration`]), "9am"
 /// and the am of "9 am" (the letters, not the word), the time before AM, PM or
 /// o'clock ("3:00 PM" without an o'clock of its own), "9:00-17:00". `read`
 /// reads a number or a clock time.
-pub(crate) fn english_time(
+pub(crate) fn english_chunk(
     prev: Option<&str>,
     t: &str,
     next: Option<&str>,
@@ -1311,6 +1402,9 @@ pub(crate) fn english_time(
             out.push(Item::word(unit));
         }
         return Some(out);
+    }
+    if let Some(items) = english_measure(prev, t, read) {
+        return Some(items);
     }
     let hour = |s: &str| {
         let ok = (1..=2).contains(&s.len()) && s.bytes().all(|b| b.is_ascii_digit());
@@ -1356,7 +1450,7 @@ pub(crate) fn english_time(
     };
     let time = |s: &str| clock(s).is_some() || half(s);
     (time(a) && time(b)).then(|| {
-        let one = |s: &str| english_time(None, s, None, read).unwrap_or_else(|| read(s));
+        let one = |s: &str| english_chunk(None, s, None, read).unwrap_or_else(|| read(s));
         let mut out = one(a);
         out.push(Item::word("to"));
         out.extend(one(b));

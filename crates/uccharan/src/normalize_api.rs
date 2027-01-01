@@ -1039,7 +1039,7 @@ impl Cx<'_> {
         // "5h 20m", "9am", "3:00 PM".
         if dl.is_english() {
             let prev = (!self.prev.is_empty()).then_some(self.prev.as_str());
-            let time = crate::norm::english_time(prev, t, next, &|t| {
+            let time = crate::norm::english_chunk(prev, t, next, &|t| {
                 let c = Chunk {
                     text: t.to_string(),
                     dot: false,
@@ -1049,7 +1049,17 @@ impl Cx<'_> {
             });
             if let Some(items) = time {
                 let out = self.join(&items, dl);
-                return (1, self.piece(src, out, SpanKind::Time, dl, None));
+                let digits = |s: &str| s.bytes().all(|b| b.is_ascii_digit());
+                let kind = if t.contains(':') || t.ends_with("am") || t.ends_with("pm") {
+                    SpanKind::Time
+                } else if matches!(t, "24/7" | "50/50" | "9/11") || t.starts_with('#') {
+                    SpanKind::Number
+                } else if t.split('/').all(digits) {
+                    SpanKind::Fraction
+                } else {
+                    SpanKind::Measure
+                };
+                return (1, self.piece(src, out, kind, dl, Some(t)));
             }
         }
         // "January 5": the day of the month is an ordinal.

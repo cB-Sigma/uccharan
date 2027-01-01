@@ -1005,6 +1005,41 @@ fn signs_are_said_in_improved_mode() {
     assert_eq!(c("$5"), c("5"));
 }
 
+/// English measures, fractions and number signs.
+#[test]
+fn english_measures() {
+    for (text, want) in [
+        ("The bag weighs 10 kg.", "The bag weighs ten kilograms."),
+        ("1 kg and 10kg", "one kilogram and ten kilograms"),
+        ("10-15 kg", "ten to fifteen kilograms"),
+        ("-5 °C", "minus five degrees Celsius"),
+        ("2.4 GHz", "two point four gigahertz"),
+        ("10 MB/s", "ten megabytes per second"),
+        ("1 1/2 cups", "one and a half cups"),
+        ("1/2 cup", "one half cup"),
+        ("open 24/7", "open twenty four seven"),
+        ("We are #1!", "We are number one!"),
+        // No unit without a number, and no measure after a price.
+        ("a kg of it", "a kg of it"),
+        ("a $20 m deal", "a twenty dollars m deal"),
+        ("#hashtag", "hash hashtag"),
+    ] {
+        let n = normalize(p(), text, Lang::EnUs, &NormOptions::default());
+        assert_eq!(n.text, want, "{text}");
+    }
+    let o = Options::new(Lang::EnUs);
+    let kokoro = |t: &str| p().render(t, &o, uccharan::profile::Profile::Kokoro, true);
+    for (a, b) in [
+        ("30 mph", "30 miles per hour"),
+        ("5 mm", "5 millimeters"),
+        ("1/2 cup", "one half cup"),
+        ("#1", "number 1"),
+        ("3-5 days", "3 to 5 days"),
+    ] {
+        assert_eq!(kokoro(a), kokoro(b), "{a}");
+    }
+}
+
 /// English times of day and lengths of time, in both modes.
 #[test]
 fn english_times() {

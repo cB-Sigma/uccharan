@@ -1503,7 +1503,7 @@ impl Phonemizer {
                     let start = items.len();
                     if opt.lang.is_english() && opt.normalize == Normalize::Natural {
                         let prev = ci.checked_sub(1).map(|k| chunks[k].text.as_str());
-                        let time = norm::english_time(prev, &chunk.text, next, &|t| {
+                        let time = norm::english_chunk(prev, &chunk.text, next, &|t| {
                             let c = text::Chunk {
                                 text: t.to_string(),
                                 dot: false,

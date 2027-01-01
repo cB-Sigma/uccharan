@@ -260,6 +260,14 @@ fn span_kinds() {
     assert_eq!(find("3/4"), Some(SpanKind::Fraction));
     assert_eq!(find("1984"), Some(SpanKind::Year));
     assert_eq!(find("Pay"), Some(SpanKind::Text));
+    let k = kinds("9am, 3:00 PM, 5h, 10 kg, 1 1/2, 24/7 #1", Lang::EnUs);
+    let find = |w: &str| k.iter().find(|x| x.0 == w).map(|x| x.1);
+    assert_eq!(find("9am"), Some(SpanKind::Time));
+    assert_eq!(find("3:00"), Some(SpanKind::Time));
+    assert_eq!(find("5h"), Some(SpanKind::Measure));
+    assert_eq!(find("kg"), Some(SpanKind::Measure));
+    assert_eq!(find("1/2"), Some(SpanKind::Fraction));
+    assert_eq!(find("24/7"), Some(SpanKind::Number));
     let k = kinds("मेरा office है", Lang::Hi);
     assert_eq!(k[1], ("office".into(), SpanKind::Latin));
 }
