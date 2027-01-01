@@ -35,12 +35,16 @@ fn pair<C: Coder, const N: usize>(c: &mut C, contexts: [u32; N], want: u16) -> O
     Some((high as u16) << 8 | c.code(&low, want as u8)? as u16)
 }
 
-/// A count below 2^32, one byte after the other.
+/// The most entries of a table, so that a damaged count ends soon.
+const MOST: usize = 1 << 22;
+
+/// A count, one byte after the other.
 fn count<C: Coder>(c: &mut C, want: usize) -> Option<usize> {
-    (0..4).rev().try_fold(0usize, |v, k| {
+    let n = (0..3).rev().try_fold(0usize, |v, k| {
         let b = c.code(&[mix(40, k)], (want >> (k * 8)) as u8)?;
         Some(v << 8 | b as usize)
-    })
+    })?;
+    (n <= MOST).then_some(n)
 }
 
 #[inline(always)]
@@ -173,7 +177,7 @@ fn code_row<C: Coder>(
 pub fn read_grid(b: &[u8]) -> Result<(Vec<u16>, usize), DataError> {
     read(b, |c| {
         let (rows, width) = (count(c, 0)?, count(c, 0)?);
-        if rows > 1 << 15 || width > 1 << 15 {
+        if rows > 1 << 15 || rows * width > MOST {
             return None;
         }
         // Looked up once: there are millions of numbers.
@@ -654,6 +658,40 @@ mod tests {
         assert_eq!((all, width), (rows.concat(), 30));
         for cut in 0..b.len() {
             let _ = read_grid(&b[..cut]);
+        }
+    }
+
+    #[test]
+    fn tables_open_to_their_bytes_and_damage_is_an_error() {
+        let dir = concat!(env!("CARGO_MANIFEST_DIR"), "/../uccharan-data/data/");
+        let mut r = 1u32;
+        for (file, tags) in [
+            ("cmn", &[*b"ZHCH", *b"ZHWD", *b"ZHKO"][..]),
+            ("yue", &[*b"ZHCH", *b"ZHWD"]),
+            ("th", &[*b"THWD", *b"THIX"]),
+        ] {
+            // Not there in the published crate.
+            let Ok(image) = std::fs::read(format!("{dir}{file}.ucd")) else {
+                continue;
+            };
+            let data = crate::data::Data::from_vec(image).unwrap();
+            for tag in tags {
+                let plain = data.section(tag).expect("a section");
+                let small = tag.map(|b| b.to_ascii_lowercase());
+                let small = data.stored(&small).expect("stored packed");
+                let again = pack(tag, plain, |t| data.section(t)).expect("packs");
+                assert_eq!(again, small, "{file}");
+                for _ in 0..if cfg!(debug_assertions) { 2 } else { 12 } {
+                    if small.is_empty() {
+                        break;
+                    }
+                    let mut b = small.to_vec();
+                    r = r.wrapping_mul(1_664_525).wrapping_add(1_013_904_223);
+                    let at = (r >> 8) as usize % b.len();
+                    b[at] ^= 1 + (r >> 4) as u8 % 255;
+                    let _ = open(tag, &b, |t| data.section(t));
+                }
+            }
         }
     }
 }

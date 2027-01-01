@@ -5,6 +5,23 @@ All notable changes are listed here. The format follows
 
 ## [Unreleased]
 
+## [1.5.0] - 2027-01-01
+
+### Changed
+
+- **The dictionaries take half the space, and no pronunciation changes.** All of them together are
+  11.2 MB (were 23.6 MB): Kokoro English 0.7 MB per accent (was 2 MB), English 0.5 MB (0.7 MB),
+  Japanese 3.3 MB (8.4 MB), Mandarin 0.8 MB (2.0 MB), Thai 0.2 MB (0.9 MB), Persian 0.5 MB (1.2 MB). They are
+  still read in place, except the Mandarin, Cantonese and Thai word tables, which are unpacked at
+  their first use.
+- **The rule files of the languages are built in packed**: the WebAssembly core is 2.2 MB (was 3.1 MB) and
+  the Python extension 5.2 MB (was 6.2 MB).
+- In exchange a sentence takes longer, up to about 1.75 times in the languages measured (still about a tenth
+  of a millisecond), and the first call in a language 5 to 55 ms more. See
+  [the evaluation notes](docs/evaluation.md#smaller-dictionaries-150).
+- **Pack files of this version need this version**: uccharan 1.4 and older cannot read them. Packs of
+  older versions can still be read from their bytes with `load_pack`.
+
 ## [1.4.4] - 2027-01-01
 
 ### Fixed

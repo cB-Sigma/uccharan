@@ -2172,7 +2172,7 @@ fn hanja_table() -> &'static [(char, char)] {
     static T: OnceLock<Vec<(char, char)>> = OnceLock::new();
     T.get_or_init(|| {
         let mut v = Vec::new();
-        for line in include_str!("../lang/ko-hanja.txt").lines() {
+        for line in crate::texts::get("ko-hanja.txt").lines() {
             if line.starts_with('#') {
                 continue;
             }

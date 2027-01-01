@@ -92,8 +92,8 @@ English for Kokoro uses a port of misaki with misaki 0.9.4's dictionaries; `load
 loads another copy.
 
 The wheel (about 2 MB) carries American English, Hindi (which Bhojpuri, Maithili and Magahi use too) and the languages read by rules alone.
-British English, the word tables of the other languages (`de`, `fr`, `it`, `ur`, `fa` …, 46 KB to
-1.2 MB each) and the Kokoro English data are language packs: downloaded from the GitHub release
+British English, the word tables of the other languages (`de`, `fr`, `it`, `ur`, `fa` …, 9 KB to
+0.5 MB each) and the Kokoro English data are language packs: downloaded from the GitHub release
 of the same version the first time their language is used, checked against SHA-256 sums inside
 the wheel, and cached in `~/.cache/uccharan`. When a pack cannot be had, the call raises
 `uccharan.packs.PackError` naming the pack and its URL; a language is never read without its

@@ -7,8 +7,8 @@
     },
     Pack {
         name: "cmn",
-        sha256: "8b21790a82950ff4917780a753d9e04e6b8d0fce36fb75bb7c35062ed921f136",
-        size: 831692,
+        sha256: "e60bea4f339029343111f09fb624d7874ed602ec6e93c5e5e217bde9bf8943d6",
+        size: 831683,
     },
     Pack {
         name: "cs",
@@ -122,8 +122,8 @@
     },
     Pack {
         name: "th",
-        sha256: "37378a4862254d1c66deb47a68ad2566d582e38ebfc06e86a85ddc15b76b8eea",
-        size: 199995,
+        sha256: "94ec1efd8cc3afc0e21d361812409ae762fec37a1318c5a7e5212a07019d08f5",
+        size: 199991,
     },
     Pack {
         name: "tr",
@@ -137,13 +137,13 @@
     },
     Pack {
         name: "yue",
-        sha256: "a52165b346e3a8dd1bf0d51e032521df436ba5815becd81b43d23524315180ab",
-        size: 519727,
+        sha256: "4e2432ce23354eb2e407f3dd6ffd075f6567a454086bbcc32d52dcecf08801a4",
+        size: 519720,
     },
     Pack {
         name: "ja",
-        sha256: "db68f66850db1a43668eb6aa4bf358baf1b2c3e8751d20e0dcd1121ab68aaeb8",
-        size: 3252164,
+        sha256: "e04e515dd3f3d1e00bfb8220391ff6818ceacbd9d8d6d5857b9aa12062ef7db7",
+        size: 3252154,
     },
     Pack {
         name: "stress-ru",

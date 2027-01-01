@@ -2665,3 +2665,38 @@ first time its words are seen.
   Dakshina word numbers are the favourable case, the Aksharantar native words the unfavourable
   one. Real chat text is closer to the Hinglish set.
 - IndicXlit's figures are published ones, not reproduced here.
+
+## Smaller dictionaries (1.5.0)
+
+The `LEX3` format, the packed tables and the packed rule files change no result: 295,460 outputs (71,121
+sentences of the development sets in compatible and improved mode, in the Kokoro profile and
+normalised) and 12,288 written forms (times, units, signs, money and dates in every language and
+mode) are the same as in 1.4.4. Each dictionary was read back and compared entry by entry.
+
+| | 1.4.4 | 1.5.0 |
+| --- | ---: | ---: |
+| English, both accents | 1.43 MB | 1.03 MB |
+| Kokoro English, both accents | 3.98 MB | 1.37 MB |
+| Japanese | 8.45 MB | 3.25 MB |
+| Mandarin, Cantonese, Thai | 4.14 MB | 1.55 MB |
+| The other 20 languages | 5.62 MB | 4.03 MB |
+| All of these | 23.62 MB | 11.23 MB |
+| WebAssembly core | 3.06 MB | 2.24 MB |
+| Python extension, unpacked | 6.17 MB | 5.21 MB |
+
+The price is time. Microseconds for a sentence of the development sets, first pass, on one server
+core (Python, the better of two or three runs), and milliseconds for the first call in a language:
+
+| | sentence, 1.4.4 | 1.5.0 | first call, 1.4.4 | 1.5.0 |
+| --- | ---: | ---: | ---: | ---: |
+| American English | 44 | 57 | 0.6 | 5.6 |
+| Kokoro American English | 67 | 104 | 3.8 | 20 |
+| Kokoro British English | 64 | 112 | 5.0 | 21 |
+| Hindi | 12 | 13 | 0.0 | 0.1 |
+| German | 44 | 55 | 2.4 | 6.6 |
+| Persian | 17 | 29 | 2.7 | 8.6 |
+| Urdu | 41 | 65 | 1.5 | 6.2 |
+| Mandarin | 16 | 28 | 3.0 | 54 |
+| Cantonese | 65 | 81 | 1.8 | 30 |
+| Thai | 15 | 16 | 1.2 | 22 |
+| Japanese | 65 | 104 | 59 | 112 |

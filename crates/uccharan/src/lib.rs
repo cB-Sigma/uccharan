@@ -64,7 +64,11 @@ mod scale;
 pub mod sh;
 pub mod soundalike;
 pub mod spoken;
+#[doc(hidden)]
+pub mod squeeze;
 pub mod text;
+#[doc(hidden)]
+pub mod texts;
 pub mod th;
 pub mod tl;
 pub mod translit;
@@ -112,7 +116,8 @@ macro_rules! languages {
                 match self { $( Lang::$v => $script, )* }
             }
 
-            fn file(self) -> Option<&'static str> {
+            /// The name of the language file ([`texts`]).
+            fn file_name(self) -> Option<&'static str> {
                 match self { $( Lang::$v => $file, )* }
             }
         }
@@ -129,37 +134,37 @@ languages! {
     /// Hindi in Devanagari (espeak voice `hi`).
     Hi "hi" ["hi-in", "h", "hin"] Devanagari, None;
     /// Bengali (espeak voice `bn`).
-    Bn "bn" ["bn-in", "bn-bd", "ben"] Brahmic(0x0980), Some(include_str!("../lang/bn.lang"));
+    Bn "bn" ["bn-in", "bn-bd", "ben"] Brahmic(0x0980), Some("bn.lang");
     /// Marathi in Devanagari (espeak voice `mr`).
-    Mr "mr" ["mr-in", "mar"] Devanagari, Some(include_str!("../lang/mr.lang"));
+    Mr "mr" ["mr-in", "mar"] Devanagari, Some("mr.lang");
     /// Telugu (espeak voice `te`).
-    Te "te" ["te-in", "tel"] Brahmic(0x0c00), Some(include_str!("../lang/te.lang"));
+    Te "te" ["te-in", "tel"] Brahmic(0x0c00), Some("te.lang");
     /// Nepali (espeak voice `ne`).
-    Ne "ne" ["ne-np", "nep"] Devanagari, Some(include_str!("../lang/ne.lang"));
+    Ne "ne" ["ne-np", "nep"] Devanagari, Some("ne.lang");
     /// Kannada (espeak voice `kn`).
-    Kn "kn" ["kn-in", "kan"] Brahmic(0x0c80), Some(include_str!("../lang/kn.lang"));
+    Kn "kn" ["kn-in", "kan"] Brahmic(0x0c80), Some("kn.lang");
     /// Tamil (espeak voice `ta`).
-    Ta "ta" ["ta-in", "tam"] Brahmic(0x0b80), Some(include_str!("../lang/ta.lang"));
+    Ta "ta" ["ta-in", "tam"] Brahmic(0x0b80), Some("ta.lang");
     /// Malayalam (espeak voice `ml`).
-    Ml "ml" ["ml-in", "mal"] Brahmic(0x0d00), Some(include_str!("../lang/ml.lang"));
+    Ml "ml" ["ml-in", "mal"] Brahmic(0x0d00), Some("ml.lang");
     /// Assamese (espeak voice `as`).
-    As "as" ["as-in", "asm"] Brahmic(0x0980), Some(include_str!("../lang/as.lang"));
+    As "as" ["as-in", "asm"] Brahmic(0x0980), Some("as.lang");
     /// Gujarati (espeak voice `gu`).
-    Gu "gu" ["gu-in", "guj"] Brahmic(0x0a80), Some(include_str!("../lang/gu.lang"));
+    Gu "gu" ["gu-in", "guj"] Brahmic(0x0a80), Some("gu.lang");
     /// Odia (espeak voice `or`).
-    Or "or" ["or-in", "ori", "ory", "odia", "oriya"] Brahmic(0x0b00), Some(include_str!("../lang/or.lang"));
+    Or "or" ["or-in", "ori", "ory", "odia", "oriya"] Brahmic(0x0b00), Some("or.lang");
     /// Konkani in Devanagari (espeak voice `kok`).
-    Kok "kok" ["kok-in", "gom", "konkani"] Devanagari, Some(include_str!("../lang/kok.lang"));
+    Kok "kok" ["kok-in", "gom", "konkani"] Devanagari, Some("kok.lang");
     /// Sinhala (espeak voice `si`).
-    Si "si" ["si-lk", "sin", "sinhala"] Brahmic(0x0d80), Some(include_str!("../lang/si.lang"));
+    Si "si" ["si-lk", "sin", "sinhala"] Brahmic(0x0d80), Some("si.lang");
     /// Sanskrit in Devanagari (no espeak voice: compatible mode is the `hi` reading).
-    Sa "sa" ["sa-in", "san", "sanskrit"] Devanagari, Some(include_str!("../lang/sa.lang"));
+    Sa "sa" ["sa-in", "san", "sanskrit"] Devanagari, Some("sa.lang");
     /// Urdu in Perso-Arabic script (espeak voice `ur`).
-    Ur "ur" ["ur-pk", "ur-in", "urd", "urdu"] Brahmic(0x0600), Some(include_str!("../lang/ur.lang"));
+    Ur "ur" ["ur-pk", "ur-in", "urd", "urdu"] Brahmic(0x0600), Some("ur.lang");
     /// Sindhi in Perso-Arabic script (espeak voice `sd`).
-    Sd "sd" ["sd-pk", "snd", "sindhi"] Brahmic(0x0600), Some(include_str!("../lang/sd.lang"));
+    Sd "sd" ["sd-pk", "snd", "sindhi"] Brahmic(0x0600), Some("sd.lang");
     /// Punjabi in Gurmukhi (espeak voice `pa`).
-    Pa "pa" ["pa-in", "pan", "pa-guru"] Brahmic(0x0a00), Some(include_str!("../lang/pa.lang"));
+    Pa "pa" ["pa-in", "pan", "pa-guru"] Brahmic(0x0a00), Some("pa.lang");
     /// Bhojpuri in Devanagari or Kaithi (no espeak voice: compatible mode is the `hi` reading).
     Bho "bho" ["bho-in", "bhojpuri"] Devanagari, None;
     /// Maithili in Devanagari or Kaithi (no espeak voice: compatible mode is the `hi` reading).
@@ -167,79 +172,79 @@ languages! {
     /// Magahi in Devanagari or Kaithi (no espeak voice: compatible mode is the `hi` reading).
     Mag "mag" ["mag-in", "magahi"] Devanagari, None;
     /// Dogri in Devanagari (no espeak voice: compatible mode is the `hi` reading).
-    Doi "doi" ["doi-in", "dgo", "dogri"] Devanagari, Some(include_str!("../lang/doi.lang"));
+    Doi "doi" ["doi-in", "dgo", "dogri"] Devanagari, Some("doi.lang");
     /// Bodo (Boro) in Devanagari (no espeak voice: compatible mode is the `hi` reading).
-    Brx "brx" ["brx-in", "bodo", "boro"] Devanagari, Some(include_str!("../lang/brx.lang"));
+    Brx "brx" ["brx-in", "bodo", "boro"] Devanagari, Some("brx.lang");
     /// Santali in Ol Chiki (no espeak voice, and espeak-ng cannot read the
     /// script: both modes give the improved reading).
-    Sat "sat" ["sat-in", "sat-olck", "santali"] Brahmic(0x1c00), Some(include_str!("../lang/sat.lang"));
+    Sat "sat" ["sat-in", "sat-olck", "santali"] Brahmic(0x1c00), Some("sat.lang");
     /// Manipuri (Meitei) in Meetei Mayek or Bengali script (no espeak voice,
     /// and espeak-ng cannot read Meetei Mayek: both modes give the improved
     /// reading).
-    Mni "mni" ["mni-in", "mni-mtei", "mni-beng", "manipuri", "meitei", "meetei"] Brahmic(0xabc0), Some(include_str!("../lang/mni.lang"));
+    Mni "mni" ["mni-in", "mni-mtei", "mni-beng", "manipuri", "meitei", "meetei"] Brahmic(0xabc0), Some("mni.lang");
     /// Kashmiri in Perso-Arabic script or Devanagari (no espeak voice: both
     /// modes give the improved reading).
-    Ks "ks" ["ks-in", "ks-arab", "ks-deva", "kas", "kashmiri", "koshur"] Brahmic(0x0600), Some(include_str!("../lang/ks.lang"));
+    Ks "ks" ["ks-in", "ks-arab", "ks-deva", "kas", "kashmiri", "koshur"] Brahmic(0x0600), Some("ks.lang");
     /// Persian (Iran) in Perso-Arabic script (espeak voice `fa`).
-    Fa "fa" ["fa-ir", "fas", "per", "pes", "persian", "farsi"] Brahmic(0x0600), Some(include_str!("../lang/fa.lang"));
+    Fa "fa" ["fa-ir", "fas", "per", "pes", "persian", "farsi"] Brahmic(0x0600), Some("fa.lang");
     /// Spanish (espeak voice `es`).
-    Es "es" ["es-es", "spa", "spanish"] Latin, Some(include_str!("../lang/es.lang"));
+    Es "es" ["es-es", "spa", "spanish"] Latin, Some("es.lang");
     /// German (espeak voice `de`).
-    De "de" ["de-de", "deu", "ger", "german"] Latin, Some(include_str!("../lang/de.lang"));
+    De "de" ["de-de", "deu", "ger", "german"] Latin, Some("de.lang");
     /// Dutch (espeak voice `nl`).
-    Nl "nl" ["nl-nl", "nl-be", "nld", "dut", "dutch"] Latin, Some(include_str!("../lang/nl.lang"));
+    Nl "nl" ["nl-nl", "nl-be", "nld", "dut", "dutch"] Latin, Some("nl.lang");
     /// French (espeak voice `fr`).
-    Fr "fr" ["fr-fr", "fra", "fre", "french"] Latin, Some(include_str!("../lang/fr.lang"));
+    Fr "fr" ["fr-fr", "fra", "fre", "french"] Latin, Some("fr.lang");
     /// Italian (espeak voice `it`).
-    It "it" ["it-it", "ita", "italian"] Latin, Some(include_str!("../lang/it.lang"));
+    It "it" ["it-it", "ita", "italian"] Latin, Some("it.lang");
     /// Portuguese (Brazil) (espeak voice `pt-br`).
-    PtBr "pt-br" ["por-br", "brazilian"] Latin, Some(include_str!("../lang/pt-br.lang"));
+    PtBr "pt-br" ["por-br", "brazilian"] Latin, Some("pt-br.lang");
     /// Portuguese (Portugal) (espeak voice `pt`).
-    Pt "pt" ["pt-pt", "por", "portuguese"] Latin, Some(include_str!("../lang/pt.lang"));
+    Pt "pt" ["pt-pt", "por", "portuguese"] Latin, Some("pt.lang");
     /// Polish (espeak voice `pl`).
-    Pl "pl" ["pl-pl", "pol", "polish"] Latin, Some(include_str!("../lang/pl.lang"));
+    Pl "pl" ["pl-pl", "pol", "polish"] Latin, Some("pl.lang");
     /// Turkish (espeak voice `tr`).
-    Tr "tr" ["tr-tr", "tur", "turkish"] Latin, Some(include_str!("../lang/tr.lang"));
+    Tr "tr" ["tr-tr", "tur", "turkish"] Latin, Some("tr.lang");
     /// Czech (espeak voice `cs`).
-    Cs "cs" ["cs-cz", "ces", "cze", "czech"] Latin, Some(include_str!("../lang/cs.lang"));
+    Cs "cs" ["cs-cz", "ces", "cze", "czech"] Latin, Some("cs.lang");
     /// Swedish (espeak voice `sv`).
-    Sv "sv" ["sv-se", "swe", "swedish"] Latin, Some(include_str!("../lang/sv.lang"));
+    Sv "sv" ["sv-se", "swe", "swedish"] Latin, Some("sv.lang");
     /// Catalan (espeak voice `ca`).
-    Ca "ca" ["ca-es", "cat", "catalan"] Latin, Some(include_str!("../lang/ca.lang"));
+    Ca "ca" ["ca-es", "cat", "catalan"] Latin, Some("ca.lang");
     /// Romanian (espeak voice `ro`).
-    Ro "ro" ["ro-ro", "ron", "rum", "romanian"] Latin, Some(include_str!("../lang/ro.lang"));
+    Ro "ro" ["ro-ro", "ron", "rum", "romanian"] Latin, Some("ro.lang");
     /// Hungarian (espeak voice `hu`).
-    Hu "hu" ["hu-hu", "hun", "hungarian"] Latin, Some(include_str!("../lang/hu.lang"));
+    Hu "hu" ["hu-hu", "hun", "hungarian"] Latin, Some("hu.lang");
     /// Finnish (espeak voice `fi`).
-    Fi "fi" ["fi-fi", "fin", "finnish"] Latin, Some(include_str!("../lang/fi.lang"));
+    Fi "fi" ["fi-fi", "fin", "finnish"] Latin, Some("fi.lang");
     /// Norwegian Bokmål (espeak voice `nb`).
-    Nb "nb" ["nb-no", "no", "nob", "nor", "norwegian"] Latin, Some(include_str!("../lang/nb.lang"));
+    Nb "nb" ["nb-no", "no", "nob", "nor", "norwegian"] Latin, Some("nb.lang");
     /// Danish (espeak voice `da`).
-    Da "da" ["da-dk", "dan", "danish"] Latin, Some(include_str!("../lang/da.lang"));
+    Da "da" ["da-dk", "dan", "danish"] Latin, Some("da.lang");
     /// French as spoken in Belgium (espeak voice `fr-be`; read with the French word table).
-    FrBe "fr-be" ["fr-be-x-be"] Latin, Some(include_str!("../lang/fr-be.lang"));
+    FrBe "fr-be" ["fr-be-x-be"] Latin, Some("fr-be.lang");
     /// French as spoken in Switzerland (espeak voice `fr-ch`; read with the French word table).
-    FrCh "fr-ch" ["fr-ch-x-ch"] Latin, Some(include_str!("../lang/fr-ch.lang"));
+    FrCh "fr-ch" ["fr-ch-x-ch"] Latin, Some("fr-ch.lang");
     /// Modern Greek in the Greek alphabet (espeak voice `el`).
-    El "el" ["el-gr", "ell", "gre", "greek"] Greek, Some(include_str!("../lang/el.lang"));
+    El "el" ["el-gr", "ell", "gre", "greek"] Greek, Some("el.lang");
     /// Indonesian (espeak voice `id`).
-    Id "id" ["id-id", "ind", "indonesian"] Latin, Some(concat!(include_str!("../lang/id.lang"), "\n", include_str!("../lang/id-ms-words.lang")));
+    Id "id" ["id-id", "ind", "indonesian"] Latin, Some("id.lang+id-ms-words.lang");
     /// Malay (espeak voice `ms`; shares its word list with Indonesian).
-    Ms "ms" ["ms-my", "msa", "zsm", "may", "malay"] Latin, Some(concat!(include_str!("../lang/ms.lang"), "\n", include_str!("../lang/id-ms-words.lang")));
+    Ms "ms" ["ms-my", "msa", "zsm", "may", "malay"] Latin, Some("ms.lang+id-ms-words.lang");
     /// Russian (espeak voice `ru`).
-    Ru "ru" ["ru-ru", "rus", "russian"] Cyrillic, Some(include_str!("../lang/ru.lang"));
+    Ru "ru" ["ru-ru", "rus", "russian"] Cyrillic, Some("ru.lang");
     /// Swahili (espeak voice `sw`).
-    Sw "sw" ["sw-ke", "sw-tz", "sw-cd", "swa", "swh", "swahili", "kiswahili"] Latin, Some(include_str!("../lang/sw.lang"));
+    Sw "sw" ["sw-ke", "sw-tz", "sw-cd", "swa", "swh", "swahili", "kiswahili"] Latin, Some("sw.lang");
     /// Modern Standard Arabic (espeak voice `ar`), with or without its
     /// short-vowel marks (see [`ar`]).
     Ar "ar" ["ara", "arb", "ar-sa", "arabic"] Brahmic(0x0600), None;
     /// Vietnamese, Northern (Hanoi) standard (espeak voice `vi`).
-    Vi "vi" ["vi-vn", "vie", "vietnamese"] Latin, Some(include_str!("../lang/vi.lang"));
+    Vi "vi" ["vi-vn", "vie", "vietnamese"] Latin, Some("vi.lang");
     /// Vietnamese, Southern (Saigon) variety (espeak voice `vi-vn-x-south`;
     /// read with the Vietnamese rules and its own).
-    ViSouth "vi-vn-x-south" ["vi-south", "vi-x-south"] Latin, Some(include_str!("../lang/vi-vn-x-south.lang"));
+    ViSouth "vi-vn-x-south" ["vi-south", "vi-x-south"] Latin, Some("vi-vn-x-south.lang");
     /// Ukrainian (espeak voice `uk`).
-    Uk "uk" ["uk-ua", "ukr", "ukrainian"] Cyrillic, Some(include_str!("../lang/uk.lang"));
+    Uk "uk" ["uk-ua", "ukr", "ukrainian"] Cyrillic, Some("uk.lang");
     /// Korean in Hangul (espeak voice `ko`), read by its own front end.
     Ko "ko" ["ko-kr", "kor", "korean"] Brahmic(0xac00), None;
     /// Mandarin Chinese in simplified or traditional characters (espeak
@@ -250,15 +255,15 @@ languages! {
     Yue "yue" ["yue-hk", "zh-hk", "zh-yue", "yue-hant", "yue-hans", "zh-mo", "cantonese"] Han, None;
     /// Tagalog (Filipino). espeak-ng has no voice for it: both modes give
     /// the language file's reading.
-    Tl "tl" ["tgl", "fil", "tl-ph", "fil-ph", "tagalog", "filipino"] Latin, Some(include_str!("../lang/tl.lang"));
+    Tl "tl" ["tgl", "fil", "tl-ph", "fil-ph", "tagalog", "filipino"] Latin, Some("tl.lang");
     /// Georgian in Mkhedruli (espeak voice `ka`).
-    Ka "ka" ["ka-ge", "kat", "geo", "georgian"] Georgian, Some(include_str!("../lang/ka.lang"));
+    Ka "ka" ["ka-ge", "kat", "geo", "georgian"] Georgian, Some("ka.lang");
     /// Kazakh in Cyrillic (espeak voice `kk`).
-    Kk "kk" ["kk-kz", "kaz", "kazakh"] Cyrillic, Some(include_str!("../lang/kk.lang"));
+    Kk "kk" ["kk-kz", "kaz", "kazakh"] Cyrillic, Some("kk.lang");
     /// Welsh (espeak voice `cy`).
-    Cy "cy" ["cy-gb", "cym", "wel", "welsh"] Latin, Some(include_str!("../lang/cy.lang"));
+    Cy "cy" ["cy-gb", "cym", "wel", "welsh"] Latin, Some("cy.lang");
     /// Luxembourgish (espeak voice `lb`).
-    Lb "lb" ["lb-lu", "ltz", "luxembourgish", "letzeburgesch"] Latin, Some(include_str!("../lang/lb.lang"));
+    Lb "lb" ["lb-lu", "ltz", "luxembourgish", "letzeburgesch"] Latin, Some("lb.lang");
     /// Modern Hebrew, with or without its vowel points (see [`he`]).
     He "he" ["heb", "iw", "he-il", "hebrew"] Brahmic(0x0590), None;
     /// Thai, read by its own front end; its segmentation dictionary is the
@@ -270,25 +275,25 @@ languages! {
     /// [`ja`]).
     Ja "ja" ["jpn", "ja-jp", "japanese"] Brahmic(0x3040), None;
     /// Latvian (espeak voice `lv`).
-    Lv "lv" ["lv-lv", "lav", "lvs", "latvian"] Latin, Some(include_str!("../lang/lv.lang"));
+    Lv "lv" ["lv-lv", "lav", "lvs", "latvian"] Latin, Some("lv.lang");
     /// Lithuanian (espeak voice `lt`).
-    Lt "lt" ["lt-lt", "lit", "lithuanian"] Latin, Some(include_str!("../lang/lt.lang"));
+    Lt "lt" ["lt-lt", "lit", "lithuanian"] Latin, Some("lt.lang");
     /// Estonian (espeak voice `et`).
-    Et "et" ["et-ee", "est", "ekk", "estonian"] Latin, Some(include_str!("../lang/et.lang"));
+    Et "et" ["et-ee", "est", "ekk", "estonian"] Latin, Some("et.lang");
     /// Icelandic (espeak voice `is`).
-    Is "is" ["is-is", "isl", "ice", "icelandic"] Latin, Some(include_str!("../lang/is.lang"));
+    Is "is" ["is-is", "isl", "ice", "icelandic"] Latin, Some("is.lang");
     /// Serbian in Cyrillic or Latin script (espeak voice `sr`; rules shared
     /// with Croatian and Bosnian, see [`sh`]).
-    Sr "sr" ["srp", "sr-rs", "sr-latn", "sr-cyrl", "sr-latn-rs", "sr-cyrl-rs", "sr-me", "serbian"] Latin, Some(concat!(include_str!("../lang/sh.lang"), "\n", include_str!("../lang/sr.lang")));
+    Sr "sr" ["srp", "sr-rs", "sr-latn", "sr-cyrl", "sr-latn-rs", "sr-cyrl-rs", "sr-me", "serbian"] Latin, Some("sh.lang+sr.lang");
     /// Croatian (espeak voice `hr`; Serbian's rules with its own, see [`sh`]).
-    Hr "hr" ["hrv", "hr-hr", "croatian"] Latin, Some(concat!(include_str!("../lang/sh.lang"), "\n", include_str!("../lang/hr.lang")));
+    Hr "hr" ["hrv", "hr-hr", "croatian"] Latin, Some("sh.lang+hr.lang");
     /// Bosnian in Latin or Cyrillic script (espeak voice `bs`; Serbian's
     /// rules with its own, see [`sh`]).
-    Bs "bs" ["bos", "bs-ba", "bs-latn", "bs-cyrl", "bosnian"] Latin, Some(concat!(include_str!("../lang/sh.lang"), "\n", include_str!("../lang/bs.lang")));
+    Bs "bs" ["bos", "bs-ba", "bs-latn", "bs-cyrl", "bosnian"] Latin, Some("sh.lang+bs.lang");
     /// Slovak (espeak voice `sk`).
-    Sk "sk" ["slk", "slo", "sk-sk", "slovak"] Latin, Some(include_str!("../lang/sk.lang"));
+    Sk "sk" ["slk", "slo", "sk-sk", "slovak"] Latin, Some("sk.lang");
     /// Slovenian (espeak voice `sl`).
-    Sl "sl" ["slv", "sl-si", "slovenian", "slovene"] Latin, Some(include_str!("../lang/sl.lang"));
+    Sl "sl" ["slv", "sl-si", "slovenian", "slovene"] Latin, Some("sl.lang");
 }
 
 impl Lang {
@@ -297,6 +302,10 @@ impl Lang {
     pub fn unknown_message(tag: &str) -> String {
         let tags: Vec<&str> = Lang::ALL.iter().map(|l| l.tag()).collect();
         format!("unknown language {tag:?} (expected {})", tags.join(", "))
+    }
+
+    fn file(self) -> Option<&'static str> {
+        self.file_name().map(texts::get)
     }
 
     /// True for the English accents.
@@ -374,8 +383,9 @@ impl Lang {
         if self.alphabetic() {
             return None;
         }
-        let text = self.file()?;
+        let name = self.file_name()?;
         Some(CELLS[self.index()].get_or_init(|| {
+            let text = texts::get(name);
             indic::Indic::from_text(text)
                 .unwrap_or_else(|e| panic!("lang/{}.lang: {e}", self.tag()))
         }))
@@ -401,8 +411,9 @@ impl Lang {
         if !self.alphabetic() {
             return None;
         }
-        let text = self.file()?;
+        let name = self.file_name()?;
         Some(CELLS[self.index()].get_or_init(|| {
+            let text = texts::get(name);
             // An accent's file is read after its base language's (the base
             // text is kept once in the library).
             let full;
@@ -756,7 +767,7 @@ impl Phonemizer {
     pub fn has(&self, lang: Lang) -> bool {
         let l = Self::data_lang(lang);
         self.data[l.index()].get().is_some()
-            || ((lang.file().is_some() || matches!(lang, Lang::Ar | Lang::Ko))
+            || ((lang.file_name().is_some() || matches!(lang, Lang::Ar | Lang::Ko))
                 && packs::pack(l.tag()).is_none())
     }
 
