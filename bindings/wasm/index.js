@@ -188,8 +188,13 @@ export function isLoaded(lang) {
 const HAS_LATIN = /[A-Za-z]/;
 const HAS_DEVANAGARI = /[ऀ-ॿ]/;
 
-/** Languages whose data a request needs (code-mixed text needs both). */
-export function languagesFor(text, lang = "en-us") {
+/**
+ * Languages whose data a request needs (code-mixed text needs both). With
+ * `profile` "kokoro", Mandarin reads Latin words with the American Kokoro
+ * dictionary (`loadKokoro`) and not with `en-gb`; `phonemize` also loads
+ * `en-us` when a word is not in that dictionary.
+ */
+export function languagesFor(text, lang = "en-us", profile = "espeak-ipa") {
   const tag = canonical(lang);
   const need = [tag];
   const english = tag === "en-us" || tag === "en-gb";
@@ -197,7 +202,8 @@ export function languagesFor(text, lang = "en-us") {
   // foreign words with English, and Greek reads Latin words so; Tagalog
   // reads English words with American English).
   const latin = LATIN.has(tag);
-  if (!english && !latin && HAS_LATIN.test(text)) need.push(tag === "tl" ? "en-us" : "en-gb");
+  const kokoroMandarin = profile === "kokoro" && tag === "cmn";
+  if (!english && !latin && !kokoroMandarin && HAS_LATIN.test(text)) need.push(tag === "tl" ? "en-us" : "en-gb");
   if (tag !== "hi" && HAS_DEVANAGARI.test(text)) need.push("hi");
   return need;
 }
@@ -227,17 +233,23 @@ function run(text, o) {
 export async function phonemize(text, options = {}) {
   await init();
   wasmReady = true;
-  await Promise.all(languagesFor(text, options.lang).map((l) => loadLanguage(l)));
+  await Promise.all(languagesFor(text, options.lang, options.profile).map((l) => loadLanguage(l)));
   if (options.profile === "kokoro" && canonical(options.lang ?? "en-us").startsWith("en")) await loadKokoro(options.lang ?? "en-us");
   // Latin words inside Mandarin go through the Kokoro English front end.
-  if (options.profile === "kokoro" && canonical(options.lang ?? "en-us") === "cmn" && /[A-Za-z]/.test(text)) await loadKokoro("en-us");
+  if (options.profile === "kokoro" && canonical(options.lang ?? "en-us") === "cmn" && /[A-Za-z]/.test(text)) {
+    await loadKokoro("en-us");
+    if (wasm.kokoroNeedsEnglish(text)) await loadLanguage("en-us");
+  }
   return run(text, options);
 }
 
 /** Synchronous variant; the needed languages must already be loaded. */
 export function phonemizeSync(text, options = {}) {
   if (!wasmReady) throw new Error("uccharan is not initialised: await init() and loadLanguage() first");
-  for (const l of languagesFor(text, options.lang)) {
+  const need = languagesFor(text, options.lang, options.profile);
+  // (A page that loaded en-gb for this, as it had to before 1.4.3, goes on working.)
+  if (options.profile === "kokoro" && need[0] === "cmn" && !wasm.has("en-gb") && wasm.kokoroNeedsEnglish(text)) need.push("en-us");
+  for (const l of need) {
     if (!wasm.has(l)) throw new Error(`language data for "${l}" is not loaded: await loadLanguage("${l}") first`);
   }
   return run(text, options);

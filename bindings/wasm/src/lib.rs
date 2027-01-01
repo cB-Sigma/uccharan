@@ -126,6 +126,11 @@ pub fn sentences(
 }
 
 /// Kokoro input ids for a token string.
+#[wasm_bindgen(js_name = kokoroNeedsEnglish)]
+pub fn kokoro_needs_english(text: &str) -> bool {
+    ENGINE.with(|e| e.borrow().kokoro_needs_english(text))
+}
+
 #[wasm_bindgen(js_name = kokoroIds)]
 pub fn kokoro_ids(tokens: &str) -> Vec<i32> {
     profile::kokoro_ids(tokens)

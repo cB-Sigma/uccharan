@@ -1976,6 +1976,26 @@ impl Phonemizer {
         )
     }
 
+    /// True when Mandarin `text` has an English word that the American
+    /// Kokoro dictionary does not list, so that the Kokoro profile reads it
+    /// with the `en-us` data. (For callers that load data themselves; false
+    /// while the Mandarin data or that dictionary is not loaded.)
+    pub fn kokoro_needs_english(&self, text: &str) -> bool {
+        let missing = std::cell::Cell::new(false);
+        let fallback = |_: &str| {
+            missing.set(true);
+            None
+        };
+        if let Some(lex) = self.misaki_lexicon(Lang::EnUs) {
+            let d = self.data[Lang::Cmn.index()].get();
+            zh::misaki(text, d, &|t| {
+                kokoro::phonemize(lex, &scale::english_amounts(t), &fallback);
+                None
+            });
+        }
+        missing.get()
+    }
+
     /// One line of output in a profile, as [`profile::render_text`] but with
     /// the Kokoro English front end used for [`profile::Profile::Kokoro`]
     /// when its dictionaries are loaded.

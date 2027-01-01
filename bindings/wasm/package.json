@@ -1,6 +1,6 @@
 {
   "name": "uccharan",
-  "version": "1.4.2",
+  "version": "1.4.3",
   "description": "Phonemiser, text normaliser, transliterator and pronunciation engine for text-to-speech and speech recognition: 73 languages, Apache-2.0.",
   "license": "Apache-2.0",
   "author": "Abhinav Gautam <abhinav@codebuckets.in>",
@@ -56,7 +56,7 @@
   },
   "scripts": {
     "build": "node build.mjs",
-    "test": "node --test test/node.test.mjs test/textnorm.test.mjs test/soundalike.test.mjs test/translit.test.mjs"
+    "test": "node --test test/node.test.mjs test/kokoro-mandarin.test.mjs test/textnorm.test.mjs test/soundalike.test.mjs test/translit.test.mjs"
   },
   "publishConfig": {
     "access": "public",
