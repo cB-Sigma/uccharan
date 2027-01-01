@@ -185,8 +185,6 @@ fn build_kokoro(root: &Path, british: bool) -> Vec<u8> {
         uccharan::kokoro::MisakiLexicon::image_entries(&read("gold"), &read("silver"))
             .expect("valid JSON");
     let mut b = Builder::new();
-    // The Kokoro front end makes several lookups per word: small blocks.
-    b.block_size(8);
     for (k, v) in entries {
         b.entry(&k, &v);
     }
@@ -627,6 +625,23 @@ fn main() {
             std::fs::create_dir_all(&dir).unwrap();
             std::fs::write(dir.join("ja.ucd"), &bytes).unwrap();
             println!("ja.ucd: {n} entries, {} bytes", bytes.len());
+        }
+        // lexgen repack FILE...: packs whose sources are not here, in the
+        // smaller lexicon format.
+        "repack" => {
+            for path in &args[2..] {
+                let old = std::fs::read(path).expect("pack");
+                let new = uccharan::data::repack(&old).expect("a pack");
+                let entries = |b: &[u8]| {
+                    let mut all = Vec::new();
+                    let d = uccharan::data::Data::from_vec(b.to_vec()).expect("a pack");
+                    assert!(d.each(|k, v| all.push((k.to_string(), v.to_string()))));
+                    all
+                };
+                assert!(entries(&old) == entries(&new), "{path}: entries differ");
+                std::fs::write(path, &new).expect("write");
+                println!("{path}: {} -> {} bytes", old.len(), new.len());
+            }
         }
         "stress" => {
             // Optional CC BY-SA stress packs (Russian, Ukrainian) from a TSV

@@ -46,6 +46,7 @@ pub mod ks;
 pub mod langdef;
 pub mod latin;
 pub mod lex2;
+pub mod lex3;
 pub mod minijson;
 pub mod mni;
 pub mod model;
