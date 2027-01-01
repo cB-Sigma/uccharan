@@ -13,11 +13,13 @@
 //! ```text
 //! u8 version (1), u8 words per block, u16 0, u32 words, u32 blocks, u32 length of the model,
 //! model (range-coded: symbols, letters, alignment scores, context tables),
-//! u32 offset of every 16th block, u16 offset from it * blocks, u32 fence * blocks, blocks
+//! u32 offset of every 16th block, u16 offset from it * blocks, fence * blocks, blocks
 //!
-//! A block holds the keys of its words, then their pronunciations. Its fence
-//! is the first four bytes of its first key (big-endian, zero-padded), which
-//! the block leaves out.
+//! A block is three range-coded parts: the keys of its words, the
+//! pronunciations of the first half of them, and those of the second half,
+//! after the lengths of the first two parts (u8, or 255 and u16). Its fence
+//! is the first six bytes of its first key (zero-padded), which the block
+//! leaves out.
 //! ```
 
 use crate::data::DataError;
@@ -31,6 +33,8 @@ const VERSION: u8 = 1;
 /// Longest key in bytes, and longest pronunciation in symbols.
 const MAX_KEY: usize = 255;
 const MAX_VALUE: usize = 4096;
+/// Bytes of a fence.
+const FENCE: usize = 6;
 /// Blocks per absolute offset.
 const SUPER: usize = 16;
 /// Frequencies of a context add up to `1 << TOTAL`.
@@ -845,20 +849,43 @@ fn code_value<C: Coder>(
     }
 }
 
-fn fence_of(key: &[u8]) -> u32 {
-    let mut f = [0u8; 4];
-    for (d, s) in f.iter_mut().zip(key) {
-        *d = *s;
-    }
-    u32::from_be_bytes(f)
+/// The first bytes of a key as a number that sorts as the key does.
+fn fence_of(key: &[u8]) -> u64 {
+    (0..FENCE).fold(0, |f, i| f << 8 | key.get(i).copied().unwrap_or(0) as u64)
 }
 
 /// The start of a key that a fence holds, and whether that is all of it.
-fn fence_key(fence: u32, keys: &mut Vec<u8>) -> bool {
-    let f = fence.to_be_bytes();
-    let n = f.iter().position(|&b| b == 0).unwrap_or(4);
-    keys.extend_from_slice(&f[..n]);
-    n < 4
+fn fence_key(fence: u64, keys: &mut Vec<u8>) -> bool {
+    for i in (0..FENCE).rev() {
+        match (fence >> (i * 8)) as u8 {
+            0 => return true,
+            b => keys.push(b),
+        }
+    }
+    false
+}
+
+/// The length of a part of a block.
+fn put_len(out: &mut Vec<u8>, n: usize) -> Option<()> {
+    match n {
+        0..=254 => out.push(n as u8),
+        _ => {
+            out.push(255);
+            out.extend(u16::try_from(n).ok()?.to_le_bytes());
+        }
+    }
+    Some(())
+}
+
+fn get_len(b: &mut &[u8]) -> Option<usize> {
+    let (&n, rest) = b.split_first()?;
+    *b = rest;
+    if n < 255 {
+        return Some(n as usize);
+    }
+    let (n, rest) = b.split_at_checked(2)?;
+    *b = rest;
+    Some(u16::from_le_bytes([n[0], n[1]]) as usize)
 }
 
 // --- the section -----------------------------------------------------------
@@ -905,7 +932,7 @@ impl Lex3 {
         }
         let offsets = supers + blocks.div_ceil(SUPER) * 4;
         let fences = offsets + blocks * 2;
-        let stream = fences + blocks * 4;
+        let stream = fences + blocks * FENCE;
         if stream > end {
             return Err(SHORT);
         }
@@ -923,8 +950,9 @@ impl Lex3 {
         })
     }
 
-    fn fence(&self, b: &[u8], i: usize) -> u32 {
-        rd32(b, self.fences + i * 4).unwrap_or(0)
+    fn fence(&self, b: &[u8], i: usize) -> u64 {
+        let at = self.fences + i * FENCE;
+        b.get(at..at + FENCE).map_or(0, fence_of)
     }
 
     fn start(&self, b: &[u8], i: usize) -> Option<usize> {
@@ -936,12 +964,20 @@ impl Lex3 {
         Some(self.stream + far + u16::from_le_bytes([near[0], near[1]]) as usize)
     }
 
-    fn open<'a>(&'a self, b: &'a [u8], i: usize) -> Option<Decode<'a>> {
-        let bytes = b.get(self.start(b, i)?..self.start(b, i + 1)?)?;
-        Some(Decode {
+    /// The three parts of block `i`.
+    fn parts<'a>(&self, b: &'a [u8], i: usize) -> Option<[&'a [u8]; 3]> {
+        let mut bytes = b.get(self.start(b, i)?..self.start(b, i + 1)?)?;
+        let (keys, first) = (get_len(&mut bytes)?, get_len(&mut bytes)?);
+        let (keys, rest) = bytes.split_at_checked(keys)?;
+        let (first, second) = rest.split_at_checked(first)?;
+        Some([keys, first, second])
+    }
+
+    fn decode<'a>(&'a self, part: &'a [u8]) -> Decode<'a> {
+        Decode {
             tables: &self.shared.1,
-            r: Reader::new(bytes),
-        })
+            r: Reader::new(part),
+        }
     }
 
     /// The block that has `key` if any has.
@@ -963,7 +999,7 @@ impl Lex3 {
         let first = |i: usize| {
             let mut k = Vec::with_capacity(64);
             if !fence_key(want, &mut k) {
-                code_letters(&mut self.open(b, i)?, &mut k, 0, &[])?;
+                code_letters(&mut self.decode(self.parts(b, i)?[0]), &mut k, 0, &[])?;
             }
             Some(k.as_slice() <= key)
         };
@@ -972,24 +1008,30 @@ impl Lex3 {
     }
 
     /// The keys of block `i`, one after the other in `keys`, each ending at
-    /// its place in `ends`.
+    /// its place in `ends`, up to the first that is not before `stop`.
+    /// Returns how many there are.
     #[inline]
     fn keys(
         &self,
         b: &[u8],
         i: usize,
-        c: &mut Decode,
+        part: &[u8],
+        stop: Option<&[u8]>,
         keys: &mut Vec<u8>,
         ends: &mut [usize; MAX_BLOCK],
     ) -> Option<usize> {
         let n = self.block.min(self.entries - i * self.block);
+        let mut c = self.decode(part);
         if !fence_key(self.fence(b, i), keys) {
-            code_letters(c, keys, 0, &[])?;
+            code_letters(&mut c, keys, 0, &[])?;
         }
         ends[0] = keys.len();
         let (mut prev, mut shared) = (0, 0);
         for k in 1..n {
-            shared = code_key(c, keys, prev, shared, &[])?;
+            if stop.is_some_and(|s| &keys[prev..] >= s) {
+                return Some(k);
+            }
+            shared = code_key(&mut c, keys, prev, shared, &[])?;
             prev = ends[k - 1];
             ends[k] = keys.len();
         }
@@ -1004,15 +1046,25 @@ impl Lex3 {
 
     fn find(&self, b: &[u8], key: &[u8], out: &mut String) -> Option<()> {
         let i = self.locate(b, key)?;
-        let mut c = self.open(b, i)?;
+        let parts = self.parts(b, i)?;
         let mut keys = Vec::with_capacity(512);
         let mut ends = [0; MAX_BLOCK];
-        let n = self.keys(b, i, &mut c, &mut keys, &mut ends)?;
+        let n = self.keys(b, i, parts[0], Some(key), &mut keys, &mut ends)?;
         let from = |k: usize| if k == 0 { 0 } else { ends[k - 1] };
-        let hit = (0..n).find(|&k| &keys[from(k)..ends[k]] == key)?;
+        let hit = n - 1;
+        if &keys[from(hit)..ends[hit]] != key {
+            return None;
+        }
+        let half = self.half();
+        let (first, part) = if hit < half {
+            (0, parts[1])
+        } else {
+            (half, parts[2])
+        };
+        let mut c = self.decode(part);
         let model = &self.shared.0;
         let (mut word, mut value) = (Word::with_capacity(32), Vec::with_capacity(32));
-        for k in 0..=hit {
+        for k in first..=hit {
             model.word(&keys[from(k)..ends[k]], &mut word)?;
             code_value(&mut c, model, &word, &[], &mut value)?;
         }
@@ -1023,16 +1075,25 @@ impl Lex3 {
         Some(())
     }
 
+    /// How many words the second part of a block is for.
+    fn half(&self) -> usize {
+        self.block.div_ceil(2)
+    }
+
     /// Call `f` with every word and its pronunciation(s), in order; false
     /// when the section is damaged.
     pub fn each(&self, b: &[u8], mut f: impl FnMut(&str, &str)) -> bool {
         let mut block = |i: usize| {
-            let mut c = self.open(b, i)?;
+            let parts = self.parts(b, i)?;
             let (mut keys, mut ends) = (Vec::new(), [0; MAX_BLOCK]);
-            let n = self.keys(b, i, &mut c, &mut keys, &mut ends)?;
+            let n = self.keys(b, i, parts[0], None, &mut keys, &mut ends)?;
             let model = &self.shared.0;
             let (mut word, mut value, mut from) = (Word::new(), Vec::new(), 0);
-            for &end in &ends[..n] {
+            let mut c = self.decode(parts[1]);
+            for (k, &end) in ends[..n].iter().enumerate() {
+                if k == self.half() {
+                    c = self.decode(parts[2]);
+                }
                 let key = &keys[from..end];
                 from = end;
                 model.word(key, &mut word)?;
@@ -1049,12 +1110,7 @@ impl Lex3 {
     }
 }
 
-fn code_block<C: Coder>(
-    c: &mut C,
-    m: &Model,
-    entries: &[(String, String)],
-    values: &[Vec<u8>],
-) -> Option<()> {
+fn code_keys<C: Coder>(c: &mut C, entries: &[(String, String)]) -> Option<()> {
     let mut keys = Vec::new();
     let (mut prev, mut shared) = (0, 0);
     for (i, (k, _)) in entries.iter().enumerate() {
@@ -1066,6 +1122,15 @@ fn code_block<C: Coder>(
         }
         prev = start;
     }
+    Some(())
+}
+
+fn code_values<C: Coder>(
+    c: &mut C,
+    m: &Model,
+    entries: &[(String, String)],
+    values: &[Vec<u8>],
+) -> Option<()> {
     let (mut word, mut out) = (Word::new(), Vec::new());
     for ((k, _), v) in entries.iter().zip(values) {
         m.word(k.as_bytes(), &mut word)?;
@@ -1089,7 +1154,8 @@ pub fn encode(entries: &[(String, String)], block: usize) -> Option<Vec<u8>> {
     let blocks = || entries.chunks(block).zip(values.chunks(block));
     let mut count = Count::default();
     for (e, v) in blocks() {
-        code_block(&mut count, &model, e, v)?;
+        code_keys(&mut count, e)?;
+        code_values(&mut count, &model, e, v)?;
     }
     let tables = count.tables();
     let image = model.write(&tables);
@@ -1103,13 +1169,24 @@ pub fn encode(entries: &[(String, String)], block: usize) -> Option<Vec<u8>> {
             supers.extend((base as u32).to_le_bytes());
         }
         offsets.extend(u16::try_from(stream.len() - base).ok()?.to_le_bytes());
-        fences.extend(fence_of(e[0].0.as_bytes()).to_le_bytes());
-        let mut c = Encode {
-            tables: &tables,
-            w: Writer::new(),
+        fences.extend(&fence_of(e[0].0.as_bytes()).to_be_bytes()[8 - FENCE..]);
+        let part = |write: &dyn Fn(&mut Encode) -> Option<()>| {
+            let mut c = Encode {
+                tables: &tables,
+                w: Writer::new(),
+            };
+            write(&mut c)?;
+            Some(c.w.finish())
         };
-        code_block(&mut c, &model, e, v)?;
-        stream.extend(c.w.finish());
+        let half = block.div_ceil(2).min(e.len());
+        let keys = part(&|c| code_keys(c, e))?;
+        let first = part(&|c| code_values(c, &model, &e[..half], &v[..half]))?;
+        let second = part(&|c| code_values(c, &model, &e[half..], &v[half..]))?;
+        put_len(&mut stream, keys.len())?;
+        put_len(&mut stream, first.len())?;
+        for p in [keys, first, second] {
+            stream.extend(p);
+        }
     }
     let mut out = vec![VERSION, block as u8, 0, 0];
     for n in [entries.len(), entries.len().div_ceil(block), image.len()] {
