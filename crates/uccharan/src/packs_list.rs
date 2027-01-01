@@ -7,8 +7,8 @@
     },
     Pack {
         name: "cmn",
-        sha256: "bca97b7bfb7119107dac57d24ae41645f8a6c6152e361688fc47dc7d32b8e176",
-        size: 1934126,
+        sha256: "8b21790a82950ff4917780a753d9e04e6b8d0fce36fb75bb7c35062ed921f136",
+        size: 831692,
     },
     Pack {
         name: "cs",
@@ -122,8 +122,8 @@
     },
     Pack {
         name: "th",
-        sha256: "6edbf39b12c0e0ba7af81f223ddb8f1b916ef0b98e37006262a9566f3c26b115",
-        size: 894708,
+        sha256: "37378a4862254d1c66deb47a68ad2566d582e38ebfc06e86a85ddc15b76b8eea",
+        size: 199995,
     },
     Pack {
         name: "tr",
@@ -137,38 +137,38 @@
     },
     Pack {
         name: "yue",
-        sha256: "0c3ccd39ce1329b2edfdb54d0dc24d2e40db4c8586a02b58d6f380818fa6d535",
-        size: 1248465,
+        sha256: "a52165b346e3a8dd1bf0d51e032521df436ba5815becd81b43d23524315180ab",
+        size: 519727,
     },
     Pack {
         name: "ja",
-        sha256: "5f37d145cdd39bbaf6515a262755305074f3b8aca3035fcc0b637edf963d7a06",
-        size: 8446227,
+        sha256: "db68f66850db1a43668eb6aa4bf358baf1b2c3e8751d20e0dcd1121ab68aaeb8",
+        size: 3252164,
     },
     Pack {
         name: "stress-ru",
-        sha256: "20eb24d983ce75ffe6bef09a872d777ae74a4f3ec5987ae241e750e512530daa",
-        size: 5523390,
+        sha256: "c7a027ce279e25fd91e4a46caa287f0a8f7e784fd18cd8e2ad04bdda72fe030b",
+        size: 2735082,
     },
     Pack {
         name: "stress-uk",
-        sha256: "53d85a232af9da0391529742a3648e15175e043f8285dfd4f9cc4f64d1607b89",
-        size: 2139316,
+        sha256: "4518604c109db398e63f008c41a9ca39b4d4ce9cacbb459e6766e1244ea2dcf9",
+        size: 1086144,
     },
     Pack {
         name: "wikipron-en-gb",
-        sha256: "04683c84c64aa3daefe99ab66582e541995cc3cfa2d2e58193c36bf0fdaefb61",
-        size: 728103,
+        sha256: "ebc915fc95d39df685f310fed83796d0061ebb600f80d05901020309fc36de8b",
+        size: 296987,
     },
     Pack {
         name: "wikipron-en-us",
-        sha256: "8bd3db37d343c862a93b8350d9b6525a3989ed8e679be79ceb761ebcb612dacf",
-        size: 741599,
+        sha256: "5674401d566d57292f6d79d3af73fed0a0c494e4d27e89e6ef1b3cc7143bc5d2",
+        size: 301009,
     },
     Pack {
         name: "wikipron-hi",
-        sha256: "8f5d330038f296d4e712d3a17a0837268bd2a91033d7b029d8fad0952b10a889",
-        size: 321723,
+        sha256: "a9d2127f2f70791a4a34ec752d0beac516ed617108d29352aee7327e1104426e",
+        size: 98648,
     },
     Pack {
         name: "xlit-bn",

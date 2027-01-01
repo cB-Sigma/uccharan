@@ -15,6 +15,8 @@
 //!   (see [`crate::lex2`]).
 //! * `LEX3` — the same table in about half the space (see [`crate::lex3`]);
 //!   an image has one of the two.
+//! * `zhwd`, `thwd`, … — a section stored packed, opened before its first use
+//!   (see [`crate::lex3::packed`]).
 //! * `LTS2` — the letter-to-sound model: per-letter context tables with
 //!   back-off, trained by `tools/lexgen` from the same permissive lexicon.
 //!   Each table is a hash table: the top bits of a context hash pick a
@@ -76,6 +78,9 @@ pub struct Data {
     reads_rules: bool,
     /// The `IMPR` section.
     improved: Option<std::sync::Arc<Data>>,
+    /// The packed sections that were opened, in the order of
+    /// [`crate::lex3::packed::TAGS`].
+    opened: [std::sync::OnceLock<Option<std::sync::Arc<[u8]>>>; crate::lex3::packed::TAGS.len()],
 }
 
 #[derive(Clone, Copy)]
@@ -199,7 +204,14 @@ impl Data {
             }
             match tag {
                 b"LEX2" => lex2 = Some(crate::lex2::Lex2::parse(b, off, len)?),
-                b"LEX3" => lex3 = Some(crate::lex3::Lex3::parse(b, off, len)?),
+                b"LEX3" => {
+                    let l = crate::lex3::Lex3::parse(b, off, len)?;
+                    // An image compiled in is sound, and waits for its use.
+                    if matches!(&bytes, Cow::Owned(_)) && !l.is_sound(b) {
+                        return Err(DataError("bad lexicon model"));
+                    }
+                    lex3 = Some(l);
+                }
                 b"LTS2" => ltsm = Some(Self::parse_lts(b, off, len)?),
                 b"META" => meta = (off, len),
                 b"BLM1" if len > 4 => bloom = (off + 4, len - 4, rd_u32(b, off)?.min(16)),
@@ -242,6 +254,7 @@ impl Data {
             stress_latent,
             reads_rules,
             improved,
+            opened: Default::default(),
         })
     }
 
@@ -416,6 +429,22 @@ impl Data {
     /// read itself, such as the Mandarin tables of `zh` or the Japanese
     /// dictionary's `JMAT`), or `None`.
     pub fn section(&self, tag: &[u8; 4]) -> Option<&[u8]> {
+        if let Some(b) = self.stored(tag) {
+            return Some(b);
+        }
+        let i = crate::lex3::packed::TAGS.iter().position(|t| t == tag)?;
+        let open = || {
+            let packed = self.stored(&tag.map(|b| b.to_ascii_lowercase()))?;
+            // Only an earlier one of the list is asked for.
+            let other = |t: &[u8; 4]| (t != tag).then(|| self.section(t)).flatten();
+            let bytes = crate::lex3::packed::open(tag, packed, other).ok()?;
+            Some(bytes.into())
+        };
+        self.opened[i].get_or_init(open).as_deref()
+    }
+
+    /// The body of a section as it is in the image.
+    pub(crate) fn stored(&self, tag: &[u8; 4]) -> Option<&[u8]> {
         let b: &[u8] = &self.bytes;
         let n = rd_u32(b, 4).ok()? as usize;
         (0..n.min(64)).find_map(|i| {
@@ -1100,10 +1129,43 @@ pub fn repack(bytes: &[u8]) -> Result<Vec<u8>, DataError> {
                     None => sections.push((tag, body.to_vec())),
                 }
             }
-            _ => sections.push((tag, body.to_vec())),
+            _ => sections.push(packed(&tag, body, &data)),
         }
     }
     Ok(image(&sections))
+}
+
+/// A section and its tag, packed when it can be.
+fn packed(tag: &[u8; 4], body: &[u8], data: &Data) -> ([u8; 4], Vec<u8>) {
+    let small = match tag {
+        b"JMAT" => pack_costs(body),
+        t if crate::lex3::packed::TAGS.contains(t) => {
+            crate::lex3::packed::pack(tag, body, |t| data.section(t))
+        }
+        _ => None,
+    };
+    match small {
+        Some(small) => (tag.map(|b| b.to_ascii_lowercase()), small),
+        None => (*tag, body.to_vec()),
+    }
+}
+
+/// The connection costs of the Japanese dictionary (`JMAT`, one `LEX2` entry
+/// per row) as a packed grid (`jmat`).
+fn pack_costs(body: &[u8]) -> Option<Vec<u8>> {
+    let rows = crate::lex2::Lex2::parse(body, 0, body.len()).ok()?;
+    let mut all: Vec<Vec<u16>> = Vec::new();
+    let number = |c: char| (c as u32).checked_sub(0x10000)?.try_into().ok();
+    let mut sound = true;
+    let read = rows.each(
+        body,
+        |_| String::new(),
+        |_, v| match v.chars().map(number).collect() {
+            Some(row) => all.push(row),
+            None => sound = false,
+        },
+    );
+    (read && sound).then(|| crate::lex3::packed::write_grid(&all))?
 }
 
 /// These sorted entries as a `LEX3` section, when it takes less than `size`.
@@ -1298,6 +1360,12 @@ impl Builder {
                 sections.push((*b"BLM1", filter));
             }
         }
+        // The tables of other modules, packed.
+        let whole = Data::from_vec(image(&sections))?;
+        let sections: Vec<_> = sections
+            .into_iter()
+            .map(|(tag, body)| packed(&tag, &body, &whole))
+            .collect();
         Ok(image(&sections))
     }
 }

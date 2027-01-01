@@ -154,16 +154,26 @@ impl Dict {
         let scale = meta_num("jmat-scale")? as i32;
         let min = meta_num("jmat-min")? as i32;
         let cost_shift = meta_num("cost-shift")? as u32;
-        let jmat = data.section(b"JMAT").ok_or("ja pack: no JMAT")?;
-        let lex = crate::lex2::Lex2::parse(jmat, 0, jmat.len()).map_err(|e| e.to_string())?;
         let mut mat = vec![0i16; nr * nl];
-        let mut row = String::new();
-        for r in 0..nr {
-            if !lex.lookup(jmat, &format!("{r:04}"), &mut row, |_| String::new()) {
-                return Err(format!("ja pack: matrix row {r} missing"));
+        if let Some(grid) = data.stored(b"jmat") {
+            let (costs, width) = crate::lex3::packed::read_grid(grid).map_err(|e| e.to_string())?;
+            if width != nl || costs.len() != mat.len() {
+                return Err("ja pack: bad matrix size".into());
             }
-            for (l, c) in row.chars().take(nl).enumerate() {
-                mat[r * nl + l] = (c as i32 - 0x10000 + min) as i16;
+            for (m, c) in mat.iter_mut().zip(costs) {
+                *m = (c as i32 + min) as i16;
+            }
+        } else {
+            let jmat = data.section(b"JMAT").ok_or("ja pack: no JMAT")?;
+            let lex = crate::lex2::Lex2::parse(jmat, 0, jmat.len()).map_err(|e| e.to_string())?;
+            let mut row = String::new();
+            for r in 0..nr {
+                if !lex.lookup(jmat, &format!("{r:04}"), &mut row, |_| String::new()) {
+                    return Err(format!("ja pack: matrix row {r} missing"));
+                }
+                for (l, c) in row.chars().take(nl).enumerate() {
+                    mat[r * nl + l] = (c as i32 - 0x10000 + min) as i16;
+                }
             }
         }
         let text = |tag: &[u8; 4]| -> Result<&str, String> {

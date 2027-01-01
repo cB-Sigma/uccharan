@@ -11,8 +11,8 @@
 //! All arithmetic is on integers.
 //!
 //! ```text
-//! u8 version (1), u8 words per block, u16 0, u32 words, u32 blocks, u32 length of the model,
-//! model (range-coded: symbols, letters, alignment scores, context tables),
+//! u8 version (1), u8 words per block, u8 kind, u8 0, u32 words, u32 blocks, u32 length of the
+//! model, model (range-coded: symbols, letters, alignment scores, context tables),
 //! u32 offset of every 16th block, u16 offset from it * blocks, fence * blocks, blocks
 //!
 //! A block is three range-coded parts: the keys of its words, the
@@ -21,10 +21,18 @@
 //! is the first six bytes of its first key (zero-padded), which the block
 //! leaves out.
 //! ```
+//!
+//! Kind 0 is for pronunciations as said above. Kind 1 is for the entries of
+//! the Japanese dictionary ([`words`]); its model is the context tables alone.
+
+mod coder;
+pub mod packed;
+mod words;
 
 use crate::data::DataError;
-use std::collections::{BTreeMap, HashMap};
-use std::sync::Arc;
+use coder::*;
+use std::collections::BTreeMap;
+use std::sync::{Arc, OnceLock};
 
 /// Words per block unless the builder asks for another number.
 pub const DEFAULT_BLOCK: usize = 16;
@@ -37,22 +45,12 @@ const MAX_VALUE: usize = 4096;
 const FENCE: usize = 6;
 /// Blocks per absolute offset.
 const SUPER: usize = 16;
-/// Frequencies of a context add up to `1 << TOTAL`.
-const TOTAL: u32 = 15;
 /// Letters with an alignment score of their own (classes 1..=62; 0 is the
 /// end of the word, 63 any other letter).
 const LETTERS: usize = 62;
 const CLASSES: usize = 64;
 /// Longest shared start that is stored.
 const MAX_SHARED: usize = 63;
-/// The low bits of a hash that name a context.
-const CONTEXT: u32 = 0xff_ffff;
-/// The stored frequencies: about half an octave apart.
-const FREQ: [u32; 32] = [
-    1, 2, 3, 4, 6, 8, 11, 16, 23, 32, 45, 64, 91, 128, 181, 256, 362, 512, 724, 1024, 1448, 2048,
-    2896, 4096, 5793, 8192, 11585, 16384, 23170, 32768, 46341, 65535,
-];
-
 /// What a symbol of a pronunciation does to the place in the word.
 const CONSONANT: u8 = 0;
 const VOWEL: u8 = 1;
@@ -65,14 +63,6 @@ const UNITS: &[&str] = &[
     "aɪ", "aʊ", "oʊ", "ɔɪ", "tʃ", "dʒ", "əʊ", "iː", "uː", "ɑː", "ɔː", "ɜː",
 ];
 
-#[inline(always)]
-fn mix(a: u32, b: u32) -> u32 {
-    let mut x = (a.rotate_left(5) ^ b.wrapping_mul(0x9e37_79b1)).wrapping_mul(0x85eb_ca6b);
-    x ^= x >> 15;
-    x = x.wrapping_mul(0xc2b2_ae3d);
-    x ^ (x >> 13)
-}
-
 /// The roots of the three families of contexts.
 fn root(family: u32) -> u32 {
     mix(family, 999)
@@ -80,389 +70,6 @@ fn root(family: u32) -> u32 {
 const SHARED: u32 = 1;
 const KEY: u32 = 2;
 const VALUE: u32 = 3;
-
-// --- the range coder -------------------------------------------------------
-
-struct Writer {
-    low: u64,
-    range: u32,
-    cache: u8,
-    pending: usize,
-    out: Vec<u8>,
-}
-
-impl Writer {
-    fn new() -> Self {
-        Writer {
-            low: 0,
-            range: u32::MAX,
-            cache: 0,
-            pending: 1,
-            out: Vec::new(),
-        }
-    }
-
-    fn shift(&mut self) {
-        if self.low < 0xff00_0000 || self.low > 0xffff_ffff {
-            let carry = (self.low >> 32) as u8;
-            self.out.push(self.cache.wrapping_add(carry));
-            for _ in 1..self.pending {
-                self.out.push(0xffu8.wrapping_add(carry));
-            }
-            self.pending = 0;
-            self.cache = (self.low >> 24) as u8;
-        }
-        self.pending += 1;
-        self.low = (self.low & 0x00ff_ffff) << 8;
-    }
-
-    /// The part `start..start + size` of `1 << bits`.
-    fn put(&mut self, start: u32, size: u32, bits: u32) {
-        let r = self.range >> bits;
-        self.low += r as u64 * start as u64;
-        self.range = if start + size == 1 << bits {
-            self.range - r * start
-        } else {
-            r * size
-        };
-        while self.range < 1 << 24 {
-            self.range <<= 8;
-            self.shift();
-        }
-    }
-
-    /// The bytes, without the zeros at the end that a reader makes up.
-    fn finish(mut self) -> Vec<u8> {
-        let high = self.low + self.range as u64 - 1;
-        let end = (0..32)
-            .rev()
-            .map(|k| high >> k << k)
-            .find(|&v| v >= self.low);
-        self.low = end.unwrap_or(high);
-        for _ in 0..5 {
-            self.shift();
-        }
-        self.out.remove(0);
-        while self.out.last() == Some(&0) {
-            self.out.pop();
-        }
-        self.out
-    }
-}
-
-struct Reader<'a> {
-    bytes: &'a [u8],
-    at: usize,
-    range: u32,
-    code: u32,
-}
-
-impl<'a> Reader<'a> {
-    #[inline]
-    fn new(bytes: &'a [u8]) -> Self {
-        let mut r = Reader {
-            bytes,
-            at: 0,
-            range: u32::MAX,
-            code: 0,
-        };
-        for _ in 0..4 {
-            r.code = r.code << 8 | r.next();
-        }
-        r
-    }
-
-    #[inline(always)]
-    fn next(&mut self) -> u32 {
-        let v = self.bytes.get(self.at).copied().unwrap_or(0);
-        self.at += 1;
-        v as u32
-    }
-
-    #[inline(always)]
-    fn take(&mut self, low: u32, size: u32) {
-        self.code = self.code.wrapping_sub(low);
-        self.range = size.max(1);
-        while self.range < 1 << 24 {
-            self.range <<= 8;
-            self.code = self.code << 8 | self.next();
-        }
-    }
-}
-
-/// Numbers of the model section, each bit with a probability that follows
-/// what was read before.
-struct Adaptive(Vec<u16>);
-
-impl Adaptive {
-    fn new() -> Self {
-        Adaptive(vec![1 << 11; 128 << 8])
-    }
-
-    fn learn(p: &mut u16, one: bool) {
-        *p = if one {
-            *p + ((4096 - *p) >> 4)
-        } else {
-            *p - (*p >> 4)
-        }
-        .clamp(32, 4064);
-    }
-
-    fn put(&mut self, w: &mut Writer, context: usize, bits: u32, v: u32) {
-        let mut node = 1usize;
-        for k in (0..bits).rev() {
-            let one = v >> k & 1 == 1;
-            let p = &mut self.0[context << 8 | node];
-            let size = *p as u32;
-            if one {
-                w.put(0, size, 12);
-            } else {
-                w.put(size, 4096 - size, 12);
-            }
-            Self::learn(p, one);
-            node = node * 2 + one as usize;
-        }
-    }
-
-    fn get(&mut self, r: &mut Reader, context: usize, bits: u32) -> u32 {
-        let mut node = 1usize;
-        for _ in 0..bits {
-            let p = &mut self.0[context << 8 | node];
-            let cut = (r.range >> 12) * *p as u32;
-            let one = r.code < cut;
-            if one {
-                r.take(0, cut);
-            } else {
-                r.take(cut, r.range - cut);
-            }
-            Self::learn(p, one);
-            node = node * 2 + one as usize;
-        }
-        node as u32 - (1 << bits)
-    }
-}
-
-// --- the contexts ----------------------------------------------------------
-
-/// A context and the symbols seen in it with their frequencies (an index
-/// into [`FREQ`]), most frequent first.
-type Table = (u32, Vec<(u8, u8)>);
-
-#[derive(Default)]
-struct Tables {
-    /// Where each table starts in `cells`.
-    starts: Vec<u32>,
-    /// `end of the symbol's share << 8 | symbol`; a table ends with the
-    /// cell whose end is `1 << TOTAL`.
-    cells: Vec<u32>,
-    /// context → table, open addressing (`u32::MAX`: free)
-    slots: Vec<(u32, u32)>,
-    /// One bit per low bits of a context that some table has.
-    seen: Vec<u64>,
-}
-
-const SEEN_WORDS: usize = 4096;
-
-impl Tables {
-    fn new(tables: &[Table]) -> Self {
-        let mut t = Tables {
-            slots: vec![(u32::MAX, 0); (tables.len() * 2).next_power_of_two()],
-            seen: vec![0; SEEN_WORDS],
-            ..Tables::default()
-        };
-        for (i, (context, symbols)) in tables.iter().enumerate() {
-            t.starts.push(t.cells.len() as u32);
-            let total: u32 = symbols.iter().map(|s| FREQ[s.1 as usize & 31]).sum();
-            let room = (1u32 << TOTAL) - symbols.len() as u32;
-            let share = |s: &(u8, u8)| {
-                1 + (FREQ[s.1 as usize & 31] as u64 * room as u64 / total as u64) as u32
-            };
-            // What rounding leaves goes to the most frequent symbol.
-            let mut end = (1 << TOTAL) - symbols.iter().map(share).sum::<u32>();
-            for s in symbols {
-                end += share(s);
-                t.cells.push(end << 8 | s.0 as u32);
-            }
-            t.seen[(context >> 6) as usize % SEEN_WORDS] |= 1 << (context & 63);
-            let mut at = t.slot(*context);
-            while t.slots[at].0 != u32::MAX {
-                at = (at + 1) % t.slots.len();
-            }
-            t.slots[at] = (*context, i as u32);
-        }
-        t
-    }
-
-    #[inline(always)]
-    fn slot(&self, context: u32) -> usize {
-        (context.wrapping_mul(0x9e37_79b1) >> 8) as usize & (self.slots.len() - 1)
-    }
-
-    #[inline(always)]
-    fn find(&self, context: u32) -> Option<usize> {
-        if self.seen[(context >> 6) as usize % SEEN_WORDS] >> (context & 63) & 1 == 0 {
-            return None;
-        }
-        let mut at = self.slot(context);
-        loop {
-            let (c, table) = self.slots[at];
-            if c == context {
-                return Some(table as usize);
-            }
-            if c == u32::MAX {
-                return None;
-            }
-            at = (at + 1) & (self.slots.len() - 1);
-        }
-    }
-
-    /// The cells from the start of the table of the longest context that
-    /// has one.
-    #[inline(always)]
-    fn pick(&self, contexts: &[u32]) -> Option<&[u32]> {
-        let t = contexts.iter().find_map(|c| self.find(c & CONTEXT))?;
-        self.cells.get(self.starts[t] as usize..)
-    }
-}
-
-/// One place where a symbol is counted, written or read; the contexts go
-/// from the longest to the one that always has a table.
-trait Coder {
-    fn code(&mut self, contexts: &[u32], symbol: u8) -> Option<u8>;
-}
-
-struct Decode<'a> {
-    tables: &'a Tables,
-    r: Reader<'a>,
-}
-
-impl Coder for Decode<'_> {
-    #[inline(always)]
-    fn code(&mut self, contexts: &[u32], _: u8) -> Option<u8> {
-        let r = self.r.range >> TOTAL;
-        let mut low = 0;
-        for &cell in self.tables.pick(contexts)? {
-            let end = cell >> 8;
-            if end == 1 << TOTAL {
-                self.r.take(low, self.r.range - low);
-                return Some(cell as u8);
-            }
-            let high = r * end;
-            if self.r.code < high {
-                self.r.take(low, high - low);
-                return Some(cell as u8);
-            }
-            low = high;
-        }
-        None
-    }
-}
-
-struct Encode<'a> {
-    tables: &'a Tables,
-    w: Writer,
-}
-
-impl Coder for Encode<'_> {
-    fn code(&mut self, contexts: &[u32], symbol: u8) -> Option<u8> {
-        let mut start = 0;
-        for &cell in self.tables.pick(contexts)? {
-            let end = cell >> 8;
-            if cell as u8 == symbol {
-                self.w.put(start, end - start, TOTAL);
-                return Some(symbol);
-            }
-            if end == 1 << TOTAL {
-                return None;
-            }
-            start = end;
-        }
-        None
-    }
-}
-
-type Counts = BTreeMap<u8, u32>;
-
-/// How often each symbol follows each chain of contexts.
-#[derive(Default)]
-struct Count(HashMap<Vec<u32>, Counts>);
-
-impl Coder for Count {
-    fn code(&mut self, contexts: &[u32], symbol: u8) -> Option<u8> {
-        let chain = contexts.iter().map(|c| c & CONTEXT).collect();
-        *self.0.entry(chain).or_default().entry(symbol).or_insert(0) += 1;
-        Some(symbol)
-    }
-}
-
-fn add(to: &mut Counts, from: &Counts) {
-    for (s, n) in from {
-        *to.entry(*s).or_insert(0) += n;
-    }
-}
-
-/// The bits that `counts` take with the frequencies of `model`.
-fn bits(counts: &Counts, model: &Counts) -> f64 {
-    let total: u32 = model.values().sum();
-    counts
-        .iter()
-        .map(|(s, &n)| n as f64 * (total as f64 / model[s] as f64).log2())
-        .sum()
-}
-
-impl Count {
-    /// The tables that are worth their place: a context gets its own when
-    /// that saves more than the table takes, else it uses the next shorter.
-    fn tables(&self) -> Vec<Table> {
-        let longest = self.0.keys().map(Vec::len).max().unwrap_or(0);
-        let mut all: Vec<HashMap<&[u32], Counts>> = vec![HashMap::new(); longest + 1];
-        let mut left = all.clone();
-        for (chain, counts) in &self.0 {
-            for cut in 0..chain.len() {
-                add(
-                    all[chain.len() - cut].entry(&chain[cut..]).or_default(),
-                    counts,
-                );
-            }
-            add(left[chain.len()].entry(chain).or_default(), counts);
-        }
-        let mut own = std::collections::HashSet::new();
-        for len in (1..=longest).rev() {
-            for (chain, counts) in std::mem::take(&mut left[len]) {
-                let cost = bits(&counts, &counts) + 13.0 + 9.0 * counts.len() as f64;
-                if len > 1 && cost >= bits(&counts, &all[len - 1][&chain[1..]]) {
-                    add(left[len - 1].entry(&chain[1..]).or_default(), &counts);
-                } else {
-                    own.insert(chain[0]);
-                }
-            }
-        }
-        // What each table gets, now that the set is known (two contexts may
-        // share a name, which costs a little but reads back the same).
-        let mut used: BTreeMap<u32, Counts> = BTreeMap::new();
-        for (chain, counts) in &self.0 {
-            if let Some(c) = chain.iter().find(|c| own.contains(c)) {
-                add(used.entry(*c).or_default(), counts);
-            }
-        }
-        used.into_iter()
-            .map(|(context, counts)| {
-                let total = counts.values().map(|&n| n as u64).sum::<u64>().max(60_000);
-                let mut symbols: Vec<(u8, u8)> = counts
-                    .iter()
-                    .map(|(s, &n)| {
-                        let n = (n as u64 * 60_000 / total).max(1) as f64;
-                        let off = |i: &usize| (n / FREQ[*i] as f64).ln().abs();
-                        let near = (0..32).min_by(|a, b| off(a).total_cmp(&off(b)));
-                        (*s, near.unwrap_or(0) as u8)
-                    })
-                    .collect();
-                symbols.sort_by_key(|&(s, f)| (std::cmp::Reverse(f), s));
-                (context, symbols)
-            })
-            .collect()
-    }
-}
 
 // --- the model -------------------------------------------------------------
 
@@ -648,43 +255,22 @@ impl Model {
     fn write(&self, tables: &[Table]) -> Vec<u8> {
         let mut w = Writer::new();
         let mut a = Adaptive::new();
-        let wide = |a: &mut Adaptive, w: &mut Writer, v: u32| {
-            for (k, shift) in [(0, 16), (1, 8), (2, 0)] {
-                a.put(w, k, 8, v >> shift & 255);
-            }
-        };
         a.put(&mut w, 3, 8, self.symbols.len() as u32);
         for s in &self.symbols {
             a.put(&mut w, 4, 2, s.class as u32);
             a.put(&mut w, 5, 8, s.text.chars().count() as u32);
             for c in s.text.chars() {
-                wide(&mut a, &mut w, c as u32);
+                a.put_wide(&mut w, c as u32);
             }
         }
         a.put(&mut w, 3, 8, self.letters.len() as u32);
         for &c in &self.letters {
-            wide(&mut a, &mut w, c as u32);
+            a.put_wide(&mut w, c as u32);
         }
         for (i, &s) in self.scores.iter().enumerate() {
             a.put(&mut w, 64 + i % CLASSES, 8, s as u8 as u32);
         }
-        wide(&mut a, &mut w, tables.len() as u32);
-        let mut last = 0;
-        for (context, symbols) in tables {
-            let gap = context - last;
-            last = *context;
-            for (k, shift) in [(6, 16), (7, 8), (8, 0)] {
-                a.put(&mut w, k, 8, gap >> shift & 255);
-            }
-            let (mut f0, mut s0) = (31usize, 0usize);
-            for (i, &(s, f)) in symbols.iter().enumerate() {
-                a.put(&mut w, 9 + i.min(3), 1, 1);
-                a.put(&mut w, 16 + f0 / 2, 5, f as u32);
-                a.put(&mut w, 32 + s0 / 8, 8, s as u32);
-                (f0, s0) = (f as usize, s as usize);
-            }
-            a.put(&mut w, 9 + symbols.len().min(3), 1, 0);
-        }
+        write_tables(&mut a, &mut w, tables);
         w.finish()
     }
 
@@ -692,15 +278,12 @@ impl Model {
         const BAD: DataError = DataError("bad lexicon model");
         let mut r = Reader::new(bytes);
         let mut a = Adaptive::new();
-        fn wide(a: &mut Adaptive, r: &mut Reader) -> u32 {
-            (0..3).fold(0, |v, k| v << 8 | a.get(r, k, 8))
-        }
         let mut symbols = Vec::new();
         for _ in 0..a.get(&mut r, 3, 8) {
             let class = a.get(&mut r, 4, 2) as u8;
             let mut text = String::new();
             for _ in 0..a.get(&mut r, 5, 8) {
-                text.push(char::from_u32(wide(&mut a, &mut r)).ok_or(BAD)?);
+                text.push(char::from_u32(a.get_wide(&mut r)).ok_or(BAD)?);
             }
             symbols.push(Symbol { text, class });
         }
@@ -710,39 +293,12 @@ impl Model {
         }
         let mut letters = Vec::new();
         for _ in 0..n {
-            letters.push(char::from_u32(wide(&mut a, &mut r)).ok_or(BAD)?);
+            letters.push(char::from_u32(a.get_wide(&mut r)).ok_or(BAD)?);
         }
         let scores = (0..symbols.len() * CLASSES)
             .map(|i| a.get(&mut r, 64 + i % CLASSES, 8) as u8 as i8)
             .collect();
-        let count = wide(&mut a, &mut r) as usize;
-        // Every table takes more than a bit.
-        if count > bytes.len() * 8 {
-            return Err(BAD);
-        }
-        let mut tables: Vec<Table> = Vec::with_capacity(count);
-        let mut last = 0u32;
-        let mut cells = 0;
-        for _ in 0..count {
-            let gap = (6..9).fold(0, |v, k| v << 8 | a.get(&mut r, k, 8));
-            last += gap;
-            let mut t = Vec::new();
-            let (mut f0, mut s0) = (31usize, 0usize);
-            while a.get(&mut r, 9 + t.len().min(3), 1) == 1 {
-                let f = a.get(&mut r, 16 + f0 / 2, 5) as u8;
-                let s = a.get(&mut r, 32 + s0 / 8, 8) as u8;
-                (f0, s0) = (f as usize, s as usize);
-                t.push((s, f));
-                if t.len() > 256 {
-                    return Err(BAD);
-                }
-            }
-            cells += t.len();
-            if t.is_empty() || last > CONTEXT || cells > bytes.len() * 64 {
-                return Err(BAD);
-            }
-            tables.push((last, t));
-        }
+        let tables = read_tables(&mut a, &mut r, bytes.len())?;
         let mut m = Model {
             symbols,
             letters,
@@ -902,7 +458,47 @@ pub struct Lex3 {
     fences: usize,
     stream: usize,
     end: usize,
-    shared: Arc<(Model, Tables)>,
+    /// Where the model is, and the model once it was read.
+    model: (usize, usize),
+    kind: u8,
+    shared: Arc<OnceLock<Option<(Values, Tables)>>>,
+}
+
+/// How the values are written.
+enum Values {
+    Sounds(Box<Model>),
+    Words,
+}
+
+impl Values {
+    /// Decode the next value, the one of `key`, as text.
+    #[inline]
+    fn read(&self, c: &mut Decode, key: &[u8], out: &mut String, tmp: &mut Scratch) -> Option<()> {
+        match self {
+            Values::Sounds(m) => {
+                m.word(key, &mut tmp.word)?;
+                code_value(c, m, &tmp.word, &[], &mut tmp.value)?;
+                out.clear();
+                for &s in &tmp.value {
+                    out.push_str(&m.symbols[s as usize].text);
+                }
+                Some(())
+            }
+            Values::Words => {
+                tmp.chars.clear();
+                tmp.chars.extend(std::str::from_utf8(key).ok()?.chars());
+                words::code(c, &tmp.chars, &[], out)
+            }
+        }
+    }
+}
+
+/// Buffers that the values of a block share.
+#[derive(Default)]
+struct Scratch {
+    word: Word,
+    value: Vec<u8>,
+    chars: Vec<char>,
 }
 
 fn rd32(b: &[u8], at: usize) -> Option<u32> {
@@ -936,7 +532,9 @@ impl Lex3 {
         if stream > end {
             return Err(SHORT);
         }
-        let (model, tables) = Model::read(&b[off + 16..supers])?;
+        if head[2] > 1 {
+            return Err(DataError("lexicon of a newer version of uccharan"));
+        }
         Ok(Lex3 {
             entries,
             block,
@@ -946,8 +544,35 @@ impl Lex3 {
             fences,
             stream,
             end,
-            shared: Arc::new((model, Tables::new(&tables))),
+            model: (off + 16, supers),
+            kind: head[2],
+            shared: Arc::default(),
         })
+    }
+
+    /// The model, read on first use (it takes some milliseconds).
+    #[inline]
+    fn shared(&self, b: &[u8]) -> Option<&(Values, Tables)> {
+        let read = || {
+            let image = b.get(self.model.0..self.model.1)?;
+            let (values, tables) = if self.kind == 0 {
+                let (m, t) = Model::read(image).ok()?;
+                (Values::Sounds(Box::new(m)), t)
+            } else {
+                let (mut r, mut a) = (Reader::new(image), Adaptive::new());
+                (
+                    Values::Words,
+                    read_tables(&mut a, &mut r, image.len()).ok()?,
+                )
+            };
+            Some((values, Tables::new(&tables)))
+        };
+        self.shared.get_or_init(read).as_ref()
+    }
+
+    /// Whether the model can be read (a lexicon without one has no words).
+    pub fn is_sound(&self, b: &[u8]) -> bool {
+        self.shared(b).is_some()
     }
 
     fn fence(&self, b: &[u8], i: usize) -> u64 {
@@ -973,11 +598,11 @@ impl Lex3 {
         Some([keys, first, second])
     }
 
-    fn decode<'a>(&'a self, part: &'a [u8]) -> Decode<'a> {
-        Decode {
-            tables: &self.shared.1,
+    fn decode<'a>(&'a self, b: &[u8], part: &'a [u8]) -> Option<Decode<'a>> {
+        Some(Decode {
+            tables: &self.shared(b)?.1,
             r: Reader::new(part),
-        }
+        })
     }
 
     /// The block that has `key` if any has.
@@ -999,7 +624,7 @@ impl Lex3 {
         let first = |i: usize| {
             let mut k = Vec::with_capacity(64);
             if !fence_key(want, &mut k) {
-                code_letters(&mut self.decode(self.parts(b, i)?[0]), &mut k, 0, &[])?;
+                code_letters(&mut self.decode(b, self.parts(b, i)?[0])?, &mut k, 0, &[])?;
             }
             Some(k.as_slice() <= key)
         };
@@ -1021,7 +646,7 @@ impl Lex3 {
         ends: &mut [usize; MAX_BLOCK],
     ) -> Option<usize> {
         let n = self.block.min(self.entries - i * self.block);
-        let mut c = self.decode(part);
+        let mut c = self.decode(b, part)?;
         if !fence_key(self.fence(b, i), keys) {
             code_letters(&mut c, keys, 0, &[])?;
         }
@@ -1061,16 +686,12 @@ impl Lex3 {
         } else {
             (half, parts[2])
         };
-        let mut c = self.decode(part);
-        let model = &self.shared.0;
-        let (mut word, mut value) = (Word::with_capacity(32), Vec::with_capacity(32));
+        let mut c = self.decode(b, part)?;
+        let mut tmp = Scratch::default();
         for k in first..=hit {
-            model.word(&keys[from(k)..ends[k]], &mut word)?;
-            code_value(&mut c, model, &word, &[], &mut value)?;
-        }
-        out.clear();
-        for &s in &value {
-            out.push_str(&model.symbols[s as usize].text);
+            self.shared(b)?
+                .0
+                .read(&mut c, &keys[from(k)..ends[k]], out, &mut tmp)?;
         }
         Some(())
     }
@@ -1087,21 +708,15 @@ impl Lex3 {
             let parts = self.parts(b, i)?;
             let (mut keys, mut ends) = (Vec::new(), [0; MAX_BLOCK]);
             let n = self.keys(b, i, parts[0], None, &mut keys, &mut ends)?;
-            let model = &self.shared.0;
-            let (mut word, mut value, mut from) = (Word::new(), Vec::new(), 0);
-            let mut c = self.decode(parts[1]);
+            let (mut tmp, mut text, mut from) = (Scratch::default(), String::new(), 0);
+            let mut c = self.decode(b, parts[1])?;
             for (k, &end) in ends[..n].iter().enumerate() {
                 if k == self.half() {
-                    c = self.decode(parts[2]);
+                    c = self.decode(b, parts[2])?;
                 }
                 let key = &keys[from..end];
                 from = end;
-                model.word(key, &mut word)?;
-                code_value(&mut c, model, &word, &[], &mut value)?;
-                let text: String = value
-                    .iter()
-                    .map(|&s| model.symbols[s as usize].text.as_str())
-                    .collect();
+                self.shared(b)?.0.read(&mut c, key, &mut text, &mut tmp)?;
                 f(std::str::from_utf8(key).ok()?, &text);
             }
             Some(())
@@ -1125,16 +740,35 @@ fn code_keys<C: Coder>(c: &mut C, entries: &[(String, String)]) -> Option<()> {
     Some(())
 }
 
+/// The values to write.
+enum Wanted {
+    Sounds(Box<Model>, Vec<Vec<u8>>),
+    Words(Vec<Vec<words::Entry>>),
+}
+
+/// The values of `entries`, which start at number `at`.
 fn code_values<C: Coder>(
     c: &mut C,
-    m: &Model,
+    wanted: &Wanted,
     entries: &[(String, String)],
-    values: &[Vec<u8>],
+    at: usize,
 ) -> Option<()> {
-    let (mut word, mut out) = (Word::new(), Vec::new());
-    for ((k, _), v) in entries.iter().zip(values) {
-        m.word(k.as_bytes(), &mut word)?;
-        code_value(c, m, &word, v, &mut out)?;
+    let mut tmp = Scratch::default();
+    for (i, (k, v)) in entries.iter().enumerate() {
+        match wanted {
+            Wanted::Sounds(m, values) => {
+                m.word(k.as_bytes(), &mut tmp.word)?;
+                code_value(c, m, &tmp.word, &values[at + i], &mut tmp.value)?;
+            }
+            Wanted::Words(values) => {
+                let chars: Vec<char> = k.chars().collect();
+                let mut text = String::new();
+                words::code(c, &chars, &values[at + i], &mut text)?;
+                if text != *v {
+                    return None;
+                }
+            }
+        }
     }
     Some(())
 }
@@ -1147,23 +781,36 @@ pub fn encode(entries: &[(String, String)], block: usize) -> Option<Vec<u8>> {
     if !(1..=MAX_BLOCK).contains(&block) || !entries.iter().all(|e| plain(&e.0)) {
         return None;
     }
-    let (model, values) = Model::learn(entries)?;
-    if values.iter().any(|v| v.len() >= MAX_VALUE) {
-        return None;
+    let (kind, wanted) = match Model::learn(entries) {
+        Some((m, values)) => (0, Wanted::Sounds(Box::new(m), values)),
+        None => (1, Wanted::Words(words::learn(entries)?)),
+    };
+    if let Wanted::Sounds(_, values) = &wanted {
+        if values.iter().any(|v| v.len() >= MAX_VALUE) {
+            return None;
+        }
     }
-    let blocks = || entries.chunks(block).zip(values.chunks(block));
+    // Japanese text asks for far more words than it has: smaller blocks.
+    let block = if kind == 1 { block.div_ceil(2) } else { block };
     let mut count = Count::default();
-    for (e, v) in blocks() {
+    for (i, e) in entries.chunks(block).enumerate() {
         code_keys(&mut count, e)?;
-        code_values(&mut count, &model, e, v)?;
+        code_values(&mut count, &wanted, e, i * block)?;
     }
     let tables = count.tables();
-    let image = model.write(&tables);
+    let image = match &wanted {
+        Wanted::Sounds(m, _) => m.write(&tables),
+        Wanted::Words(_) => {
+            let (mut w, mut a) = (Writer::new(), Adaptive::new());
+            write_tables(&mut a, &mut w, &tables);
+            w.finish()
+        }
+    };
     let tables = Tables::new(&tables);
     let (mut supers, mut offsets, mut fences) = (Vec::new(), Vec::new(), Vec::new());
     let mut stream: Vec<u8> = Vec::new();
     let mut base = 0;
-    for (i, (e, v)) in blocks().enumerate() {
+    for (i, e) in entries.chunks(block).enumerate() {
         if i % SUPER == 0 {
             base = stream.len();
             supers.extend((base as u32).to_le_bytes());
@@ -1180,15 +827,15 @@ pub fn encode(entries: &[(String, String)], block: usize) -> Option<Vec<u8>> {
         };
         let half = block.div_ceil(2).min(e.len());
         let keys = part(&|c| code_keys(c, e))?;
-        let first = part(&|c| code_values(c, &model, &e[..half], &v[..half]))?;
-        let second = part(&|c| code_values(c, &model, &e[half..], &v[half..]))?;
+        let first = part(&|c| code_values(c, &wanted, &e[..half], i * block))?;
+        let second = part(&|c| code_values(c, &wanted, &e[half..], i * block + half))?;
         put_len(&mut stream, keys.len())?;
         put_len(&mut stream, first.len())?;
         for p in [keys, first, second] {
             stream.extend(p);
         }
     }
-    let mut out = vec![VERSION, block as u8, 0, 0];
+    let mut out = vec![VERSION, block as u8, kind, 0];
     for n in [entries.len(), entries.len().div_ceil(block), image.len()] {
         out.extend((n as u32).to_le_bytes());
     }

@@ -136,7 +136,7 @@ pub fn build(dir: &Path) -> (Vec<u8>, usize) {
             b.entry(k, &v.join("|"));
         }
     }
-    b.block_size(8).key_filter(10);
+    b.key_filter(10);
     // Connection costs.
     let m = read("matrix.def");
     let mut lines = m.lines();
