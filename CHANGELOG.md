@@ -5,6 +5,24 @@ All notable changes are listed here. The format follows
 
 ## [Unreleased]
 
+## [1.4.4] - 2027-01-01
+
+### Fixed
+
+- **Kokoro English: "&", "+" and "=" were left out** when written apart ("salt & pepper"). They are said
+  now, "&" and "+" as misaki says them.
+- **Kokoro English: times on the hour** were read digit by digit: "3:00 PM" is "three P M" and "3:00"
+  "three o'clock", not "three zero zero"; "10:05" is "ten oh five".
+- **"9am" and "9 am"** were read as the word "am" in every English profile; now as the letters. "3:00 PM"
+  has no "o'clock" any more, and "9:00-17:00" and "3pm-5pm" are read as ranges.
+- **Lengths of time in English**: "5h 20m" is "five hours twenty minutes" (was "five h twenty meters"),
+  also "2h30", "45 min" and "3 hrs". "20m" alone is still meters, "30s" the thirties.
+- **English units apart from their number**: "10 kg" is "ten kilograms" as "10kg" was (not "K G"), also
+  km, cm, mm, ml, oz, mph, GHz, MB/s and others, and all of them in Kokoro, which said the letters.
+- **English fractions and signs**: "1 1/2 cups" is "one and a half cups" (was "one one half"), "24/7"
+  "twenty four seven" (was "July twenty fourth"), "#1" "number one" (was "hash one"; Kokoro left the sign
+  out). Kokoro says "1/2" as "one half" and "3-5 days" as "three to five days".
+
 ## [1.4.3] - 2027-01-01
 
 ### Fixed

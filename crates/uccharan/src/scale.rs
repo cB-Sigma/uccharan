@@ -511,6 +511,136 @@ pub(crate) fn money(
     Some((used, out))
 }
 
+/// English text for Kokoro with what misaki's reader does not know written
+/// out: amounts ([`english_amounts`]) and times ([`english_times`]).
+pub(crate) fn english_text(text: &str) -> std::borrow::Cow<'_, str> {
+    if !text.bytes().any(|b| b.is_ascii_digit()) {
+        return text.into();
+    }
+    match english_times(&english_amounts(text)) {
+        Some(t) => t.into(),
+        None => english_amounts(text),
+    }
+}
+
+/// Clock times and lengths of time written out, when there are any: "3:00 PM"
+/// is 3 PM, "3:00" 3 o'clock, "10:05" 10 oh 5, "9am" 9 A.M (misaki says
+/// "three zero zero", "ten zero five" and the word "am"), "5h 20m" 5 hours 20
+/// minutes, "10 kg" 10 kilograms, "1/2" one half, "#1" number 1.
+fn english_times(text: &str) -> Option<String> {
+    let mut clocks = String::with_capacity(text.len() + 16);
+    let (mut at, mut prev) = (0, ' ');
+    while let Some(c) = text[at..].chars().next() {
+        let starts = c.is_ascii_digit() && !prev.is_alphanumeric() && !".:,/$£€#-".contains(prev);
+        match starts.then(|| clock(&text[at..])).flatten() {
+            Some((said, used)) => {
+                clocks.push_str(&said);
+                at += used;
+                // "9:00-17:00"
+                let dash = text[at..].chars().next().filter(|d| "-–".contains(*d));
+                if let Some(d) = dash.filter(|d| clock(&text[at + d.len_utf8()..]).is_some()) {
+                    clocks.push_str(" to ");
+                    at += d.len_utf8();
+                }
+                prev = ' ';
+            }
+            None => {
+                clocks.push(c);
+                at += c.len_utf8();
+                prev = c;
+            }
+        }
+    }
+    // Marks around a token; signs that belong to what follows them stay.
+    let edge = |c: char| !c.is_alphanumeric();
+    let front = |c: char| edge(c) && !"#°$£€₹¥-".contains(c);
+    let tokens: Vec<&str> = clocks.split(' ').collect();
+    let said: Vec<String> = (0..tokens.len())
+        .map(|k| {
+            let core = tokens[k].trim_start_matches(front).trim_end_matches(edge);
+            // The neighbours, with no comma or other mark between.
+            let prev = k.checked_sub(1).map(|i| tokens[i]);
+            let prev = prev.map(|t| t.trim_start_matches(front));
+            let next = tokens.get(k + 1).filter(|_| tokens[k].ends_with(core));
+            let next = next.map(|t| t.trim_end_matches(edge));
+            let items = norm::english_chunk(prev, core, next, &|n| vec![Item::word(n)]);
+            let words = match items {
+                Some(items) => items
+                    .into_iter()
+                    .map(|i| i.text)
+                    .collect::<Vec<_>>()
+                    .join(" "),
+                None => match span(core) {
+                    Some((a, b)) => format!("{a} to {b}"),
+                    None => return tokens[k].to_string(),
+                },
+            };
+            tokens[k].replacen(core, &words, 1)
+        })
+        .collect();
+    let out = said.join(" ");
+    (out != text).then_some(out)
+}
+
+/// "3-5" in "3-5 days": two numbers, the smaller first.
+fn span(s: &str) -> Option<(u32, u32)> {
+    let (a, b) = s.split_once(['-', '–'])?;
+    let number = |s: &str| {
+        let plain = (1..=3).contains(&s.len()) && s.bytes().all(|b| b.is_ascii_digit());
+        s.parse::<u32>()
+            .ok()
+            .filter(|_| plain && !s.starts_with('0'))
+    };
+    Some((number(a)?, number(b)?)).filter(|(a, b)| a < b)
+}
+
+/// The clock time at the start of `s` as misaki should read it, and its
+/// length in `s`; none for a time that misaki reads well ("3:30").
+fn clock(s: &str) -> Option<(String, usize)> {
+    let digits = |s: &str| s.bytes().take_while(u8::is_ascii_digit).count();
+    let h = digits(s);
+    let hour: u32 = s[..h].parse().ok().filter(|_| h <= 2)?;
+    let mut used = h;
+    let mut minutes = None;
+    if let Some(m) = s[h..].strip_prefix(':') {
+        if digits(m) != 2 || m[2..].starts_with(':') || hour > 24 {
+            return None;
+        }
+        minutes = m[..2].parse::<u32>().ok().filter(|&m| m < 60);
+        minutes?;
+        used += 3;
+    }
+    // "am", "pm" after it; the dotted forms misaki reads itself.
+    let rest = &s[used..];
+    let word = rest
+        .strip_prefix([' ', '\u{a0}', '\u{202f}'])
+        .unwrap_or(rest);
+    let letters = word.bytes().take_while(u8::is_ascii_alphabetic).count();
+    let half = match &word[..letters] {
+        "am" | "AM" | "Am" => Some("A.M"),
+        "pm" | "PM" | "Pm" => Some("PM"),
+        "a" | "p" | "A" | "P" if word[1..].to_ascii_lowercase().starts_with(".m") => Some(""),
+        _ => None,
+    }
+    .filter(|_| (1..=12).contains(&hour));
+    if half.is_none() && word.starts_with("o'clock") {
+        return (minutes == Some(0)).then(|| (hour.to_string(), used));
+    }
+    let time = match (minutes, half) {
+        (None, Some(x)) if !x.is_empty() => hour.to_string(),
+        (Some(0), Some(_)) => hour.to_string(),
+        (Some(0), None) if (1..=12).contains(&hour) => format!("{hour} o'clock"),
+        (Some(0), None) if hour > 12 => format!("{hour} hundred"),
+        (Some(m @ 1..=9), _) if hour > 0 => format!("{hour} oh {m}"),
+        (Some(m), Some(x)) if !x.is_empty() => format!("{hour} {m}"),
+        _ => return None,
+    };
+    Some(match half {
+        Some(x) if !x.is_empty() => (format!("{time} {x}"), s.len() - word.len() + letters),
+        _ => (time, used),
+    })
+}
+
 /// English text for Kokoro with the amounts that misaki's reader does not know
 /// written out: a scale word after the amount ("$2 million": 2 million
 /// dollars), rupees, and the dollars of [`norm::dollar_letters`]. misaki says
@@ -635,6 +765,41 @@ mod tests {
         assert_eq!(units("2,5", 1_000_000, true), 2_500_000);
         assert_eq!(units("1,250.5", 1_000, false), 1_250_500);
         assert_eq!(units("५", 100_000, false), 500_000);
+    }
+
+    #[test]
+    fn english_times_for_kokoro() {
+        for (text, want) in [
+            ("at 3:00 PM.", "at 3 PM."),
+            ("from 9:00 to 17:00", "from 9 o'clock to 17 hundred"),
+            ("10:05am, 09:00 AM", "10 oh 5 A.M, 9 A.M"),
+            (
+                "3pm-5pm or 9:00 AM–5:30 PM",
+                "3 PM to 5 PM or 9 A.M to 5 30 PM",
+            ),
+            ("3:00 o'clock", "3 o'clock"),
+            ("took 5h 20m.", "took 5 hours 20 minutes."),
+            (
+                "(1h) 2h30 and 45 min",
+                "(1 hour) 2 hours 30 minutes and 45 minutes",
+            ),
+            // Read by misaki, or not a time.
+            ("at 3:30, 9 a.m. or 10:05:30", "at 3:30, 9 a.m. or 10:05:30"),
+            ("3:1, 3:000, 30s, $5 am", "3:1, 3:000, 30s, $5 am"),
+            (
+                "10 kg, 60 km/h and 2.5GB",
+                "10 kilograms, 60 kilometers per hour and 2.5 gigabytes",
+            ),
+            (
+                "1 1/2 cups, 1/2 and 24/7",
+                "1 and a half cups, one half and 24 7",
+            ),
+            ("(#1) in 3-5 days", "(number 1) in 3 to 5 days"),
+            ("$20 m, 555-1234, 2-1, C#", "$20 m, 555-1234, 2-1, C#"),
+            ("I am 9", "I am 9"),
+        ] {
+            assert_eq!(english_text(text), want, "{text}");
+        }
     }
 
     #[test]

@@ -1004,3 +1004,73 @@ fn signs_are_said_in_improved_mode() {
     let c = |t: &str| ipa(Lang::Ta, Mode::Compatible, t);
     assert_eq!(c("$5"), c("5"));
 }
+
+/// English measures, fractions and number signs.
+#[test]
+fn english_measures() {
+    for (text, want) in [
+        ("The bag weighs 10 kg.", "The bag weighs ten kilograms."),
+        ("1 kg and 10kg", "one kilogram and ten kilograms"),
+        ("10-15 kg", "ten to fifteen kilograms"),
+        ("-5 °C", "minus five degrees Celsius"),
+        ("2.4 GHz", "two point four gigahertz"),
+        ("10 MB/s", "ten megabytes per second"),
+        ("1 1/2 cups", "one and a half cups"),
+        ("1/2 cup", "one half cup"),
+        ("open 24/7", "open twenty four seven"),
+        ("We are #1!", "We are number one!"),
+        // No unit without a number, and no measure after a price.
+        ("a kg of it", "a kg of it"),
+        ("a $20 m deal", "a twenty dollars m deal"),
+        ("#hashtag", "hash hashtag"),
+    ] {
+        let n = normalize(p(), text, Lang::EnUs, &NormOptions::default());
+        assert_eq!(n.text, want, "{text}");
+    }
+    let o = Options::new(Lang::EnUs);
+    let kokoro = |t: &str| p().render(t, &o, uccharan::profile::Profile::Kokoro, true);
+    for (a, b) in [
+        ("30 mph", "30 miles per hour"),
+        ("5 mm", "5 millimeters"),
+        ("1/2 cup", "one half cup"),
+        ("#1", "number 1"),
+        ("3-5 days", "3 to 5 days"),
+    ] {
+        assert_eq!(kokoro(a), kokoro(b), "{a}");
+    }
+}
+
+/// English times of day and lengths of time, in both modes.
+#[test]
+fn english_times() {
+    for (text, want) in [
+        ("at 3:00 PM", "at three P M"),
+        ("at 9am.", "at nine A M."),
+        ("at 9 am", "at nine A M"),
+        ("09:00 AM", "nine A M"),
+        ("at 3:00", "at three o'clock"),
+        ("3:00 o'clock", "three o'clock"),
+        ("9:00-17:00", "nine o'clock to seventeen hundred"),
+        ("It took 5h 20m.", "It took five hours twenty minutes."),
+        ("1h 1m", "one hour one minute"),
+        ("5m 30s", "five minutes thirty seconds"),
+        ("45 min", "forty five minutes"),
+        // Not times.
+        ("a 20m pool", "a twenty meters pool"),
+        ("the 30s", "the thirties"),
+        ("I am 9", "I am nine"),
+    ] {
+        let n = normalize(p(), text, Lang::EnUs, &NormOptions::default());
+        assert_eq!(n.text, want, "{text}");
+    }
+    assert_eq!(
+        ipa(Lang::EnUs, Mode::Compatible, "9am"),
+        ipa(Lang::EnUs, Mode::Compatible, "9 a.m")
+    );
+    let o = Options::new(Lang::EnUs);
+    let kokoro = |t: &str| p().render(t, &o, uccharan::profile::Profile::Kokoro, true);
+    assert_eq!(kokoro("salt & pepper"), "sˈɔlt ænd pˈɛpəɹ");
+    assert_eq!(kokoro("2 + 2 = 4"), "tˈu plˈʌs tˈu ˈikwᵊlz fˈɔɹ");
+    assert_eq!(kokoro("at 3:00 PM"), kokoro("at 3 PM"));
+    assert_eq!(kokoro("9am"), "nˈIn ˌAˈɛm");
+}

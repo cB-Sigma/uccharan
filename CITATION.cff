@@ -9,7 +9,7 @@ abstract: >-
 authors:
   - given-names: "Abhinav"
     family-names: "Gautam"
-version: "1.4.3"
+version: "1.4.4"
 date-released: "2027-01-01"
 doi: 10.5281/zenodo.25708505
 license: Apache-2.0
