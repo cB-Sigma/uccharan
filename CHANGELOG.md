@@ -5,6 +5,22 @@ All notable changes are listed here. The format follows
 
 ## [Unreleased]
 
+## [1.5.1] - 2027-01-02
+
+### Added
+
+- **Almost 200 names, brands and technical words of today** that the English dictionary did not have and the
+  letter rules misread: Kubernetes, JSON, PyTorch, Zelenskyy, Mbappé, Paytm, Ozempic, Varanasi and others.
+  Improved mode uses them, and the Kokoro profile for words that misaki's dictionaries do not have. The
+  default mode still reads such words as espeak-ng's rules do.
+
+### Changed
+
+- **Quicker first use**: the dictionaries' tables open in less than half the time, and the rule files too.
+  The first sentence in American English, Hindi, Spanish and Russian comes sooner than with espeak-ng.
+- Every other output is as in 1.5.0. Pack files of 1.5.1 need 1.5.1; those of 1.5.0 can still be read from their
+  bytes with `load_pack`.
+
 ## [1.5.0] - 2027-01-01
 
 ### Changed

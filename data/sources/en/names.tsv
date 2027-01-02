@@ -1,5 +1,6 @@
 # Names, brands and loanwords whose usual pronunciation the letter-to-sound
-# rules (or the first CMUdict variant) miss. Used by the improved mode only.
+# rules (or the first CMUdict variant) miss. Used by the improved mode, and by
+# the Kokoro profile for words that misaki's dictionaries do not have.
 # Hand-written for uccharan (Apache-2.0) from general knowledge of how the
 # bearers say them. Columns: word, en-US, en-GB (empty: derived from en-US by
 # the accent rules in tools/lexgen).
@@ -67,3 +68,207 @@ samosa	səmˈoʊsə
 biryani	bɪɹjˈɑːni
 paneer	pənˈɪɹ	pənˈiə
 chai	tʃˈaɪ
+# Software and computing.
+kubernetes	kˌuːbɚnˈɛɾiːz	kˌuːbənˈɛtiːz
+nginx	ˌɛndʒɪnˈɛks
+postgresql	pˈoʊstɡɹɛskjuːˌɛl
+postgres	pˈoʊstɡɹɛs
+mysql	mˌaɪɛskjuːˈɛl
+sqlite	ˌɛskjuːˈɛlaɪt
+mongodb	mˈɑːŋɡoʊdˌiːbˌiː
+terraform	tˈɛɹəfˌɔːɹm
+ansible	ˈænsɪbəl
+centos	sˈɛntoʊˌɛs
+zsh	zˈiːʃɛl	zˈɛdʃɛl
+gradle	ɡɹˈeɪdəl
+vite	vˈiːt
+eslint	ˌiːˈɛslɪnt
+nodejs	nˈoʊddʒˌeɪˌɛs
+typescript	tˈaɪpskɹɪpt
+rustacean	ɹʌstˈeɪʃən
+clojure	klˈoʊʒɚ
+numpy	nˈʌmpaɪ
+scipy	sˈaɪpaɪ
+pytorch	pˈaɪtɔːɹtʃ
+keras	kˈɛɹəs
+conda	kˈɑːndə
+openai	ˌoʊpənˌeɪˈaɪ
+chatgpt	tʃˌætdʒˌiːpˌiːtˈiː
+anthropic	ænθɹˈɑːpɪk
+qwen	kwˈɛn
+dalle	dˈɑːli
+ollama	oʊlˈɑːmə
+weaviate	wˈiːvieɪt
+cuda	kˈuːdə
+ryzen	ɹˈaɪzən
+radeon	ɹˈeɪdiːɑːn
+geforce	dʒˈiːfˌɔːɹs
+mediatek	mˈiːdiətˌɛk
+lenovo	lənˈoʊvoʊ
+logitech	lˈɑːdʒɪtˌɛk
+synology	sɪnˈɑːlədʒi
+ubiquiti	juːbˈɪkwɪɾi
+fortinet	fˈɔːɹtɪnˌɛt
+cloudflare	klˈaʊdflɛɹ
+aws	ˌeɪdˌʌbəljˌuːˈɛs
+oauth	ˈoʊˌɔːθ
+regex	ɹˈɛdʒɛks
+async	ˈeɪsɪŋk
+gui	ɡˈuːi
+cli	sˌiːˌɛlˈaɪ
+ipados	ˌaɪpædoʊˈɛs
+watchos	wˈɑːtʃoʊˌɛs
+# Companies and brands.
+airpods	ˈɛɹpɑːdz
+cortana	kɔːɹtˈɑːnə
+wechat	wˈiːtʃæt
+weibo	wˈeɪboʊ
+douyin	dˈoʊjɪn
+baidu	bˈaɪduː
+alibaba	ˌɑːlibˈɑːbɑː
+tencent	tˈɛnsɛnt
+temu	tˈiːmuː
+aliexpress	ˌɑːliɪkspɹˈɛs
+shopee	ʃˈɑːpi
+gojek	ɡˈoʊdʒɛk
+zomato	zəmˈɑːtoʊ
+paytm	pˌeɪtˌiːˈɛm
+phonepe	fˈoʊnpeɪ
+zerodha	zɪɹˈoʊdə
+wipro	wˈɪpɹoʊ
+jio	dʒˈiːoʊ
+bajaj	bədʒˈɑːdʒ
+icici	ˌaɪsˌiːˌaɪsˌiːˈaɪ
+aadhaar	ˈɑːdɑːɹ
+upi	jˌuːpˌiːˈaɪ
+koenigsegg	kˈoʊnɪɡsˌɛɡ
+polestar	pˈoʊlstɑːɹ
+balenciaga	bəlˌɛnsiˈɑːɡə
+louboutin	lˌuːbuːtˈæn
+moschino	mɔːskˈiːnoʊ
+bvlgari	bˈʊlɡəɹi
+hublot	juːblˈoʊ
+clicquot	klˈiːkoʊ
+hoegaarden	hˈuːɡɑːɹdən
+# People.
+zelenskyy	zəlˈɛnski
+zelensky	zəlˈɛnski
+lavrov	lævɹˈɔːf
+navalny	nəvˈɑːlni
+lukashenko	lˌuːkəʃˈɛŋkoʊ
+erdogan	ˈɛɹdəwɑːn
+macron	məkɹˈoʊn	mækɹˈɒn
+sunak	sˈuːnæk
+ardern	ɑːɹdˈɜːn
+adityanath	ˌɑːdɪtjənˈɑːt
+kejriwal	kˈeɪdʒɹiwˌɑːl
+jaishankar	dʒˌaɪʃˈʌŋkɚ
+sitharaman	sɪtˌɑːɹɑːmˈɑːn
+mamdani	mɑːmdˈɑːni
+ramaswamy	ɹˌɑːməswˈɑːmi
+kamala	kˈɑːmələ
+buttigieg	bˈuːɾɪdʒˌɛdʒ	bˈuːtɪdʒˌɛdʒ
+bezos	bˈeɪzoʊs
+nadella	nədˈɛlə
+lecun	ləkˈʌn
+bengio	bˈɛndʒioʊ
+hassabis	həsˈɑːbɪs
+sutskever	sˈʊtskəvɚ
+karpathy	kɑːɹpˈɑːθi
+amodei	ˌɑːmoʊdˈeɪ
+torvalds	tˈɔːɹvɔːldz
+dijkstra	dˈaɪkstɹə
+laplace	ləplˈɑːs
+huygens	hˈaɪɡənz
+schrodinger	ʃɹˈoʊdɪŋɚ
+kierkegaard	kˈɪɹkəɡˌɑːɹd
+chalamet	ʃˌæləmˈeɪ
+zendaya	zəndˈeɪə
+mbappe	ɛmbˈɑːpeɪ
+modric	mˈoʊdɹɪtʃ
+benzema	bˌɛnzəmˈɑː
+vinicius	vɪnˈiːsiəs
+griezmann	ɡɹˈiːzmɑːn
+ibrahimovic	ˌiːbɹəhˈiːməvɪtʃ
+sabalenka	sˌæbəlˈɛŋkə
+dhoni	dˈoʊni
+bumrah	bˈʊmɹɑː
+jadeja	dʒədˈeɪdʒə
+tendulkar	tɛndˈuːlkɚ
+sehwag	sˈeɪwɑːɡ
+rahane	ɹəhˈɑːneɪ
+pujara	puːdʒˈɑːɹə
+# Places.
+kharkiv	hˈɑːɹkiːv
+odesa	oʊdˈɛsə
+donetsk	dənˈɛtsk
+zaporizhzhia	zˌæpəɹˈiːʒə
+rafah	ɹˈɑːfə
+lodz	wˈuːdʒ
+brno	bˈɜːnoʊ
+xi'an	ʃˌiːˈɑːn
+hangzhou	hˌɑːŋdʒˈoʊ
+busan	bˈuːsɑːn
+phuket	puːkˈɛt
+danang	dənˈæŋ
+yogyakarta	jˌoʊɡjəkˈɑːɹtə
+kathmandu	kˌætmændˈuː
+pokhara	pˈoʊkəɹə
+thimphu	tˈɪmpuː
+varanasi	vəɹˈɑːnəsi
+guwahati	ɡˌuːwəhˈɑːti
+indore	ɪndˈɔːɹ
+nagpur	nˈɑːɡpʊɹ
+visakhapatnam	vɪʃˌɑːkəpˈʌtnəm
+thiruvananthapuram	tˌɪɹuːvənˌʌntəpˈʊɹəm
+kochi	kˈoʊtʃi
+mysuru	maɪsˈuːɹuː
+coimbatore	kˌɔɪmbətˈɔːɹ
+tiruchirappalli	tˌɪɹuːtʃɪɹˈɑːpəli
+cholmondeley	tʃˈʌmli
+abuja	əbˈuːdʒə
+# Medicines and science.
+omicron	ˈoʊmɪkɹˌɑːn	ˈɒmɪkɹˌɒn
+moderna	mədˈɜːnə
+astrazeneca	ˌæstɹəzˈɛnəkə
+remdesivir	ɹɛmdˈɛsɪvˌɪɹ
+ivermectin	ˌaɪvɚmˈɛktɪn
+hydroxychloroquine	haɪdɹˌɑːksɪklˈɔːɹəkwˌiːn
+ozempic	oʊzˈɛmpɪk
+wegovy	wɪɡˈoʊvi
+semaglutide	sˌɛməɡlˈuːtaɪd
+tirzepatide	tɜːzˈɛpətaɪd
+mounjaro	maʊndʒˈɑːɹoʊ
+paracetamol	pˌæɹəsˈiːɾəmˌɑːl	pˌæɹəsˈiːtəmˌɒl
+metformin	mɛtfˈɔːɹmɪn
+atorvastatin	ətˌɔːɹvəstˈætɪn
+adalimumab	ˌædəlˈɪmjuːmæb
+# Food and culture.
+acai	ˌɑːsaɪˈiː
+sriracha	sɪɹˈɑːtʃə
+ramen	ɹˈɑːmən
+matcha	mˈɑːtʃə
+bibimbap	bˈiːbɪmbˌɑːp
+tteokbokki	tʌkbˈoʊki
+gochujang	ɡˈoʊtʃuːdʒˌɑːŋ
+bruschetta	bɹuːskˈɛɾə	bɹuːskˈɛtə
+macchiato	mˌɑːkiˈɑːɾoʊ	mˌækiˈɑːtəʊ
+tzatziki	tsɑːtsˈiːki
+shawarma	ʃəwˈɑːɹmə
+masala	məsˈɑːlə
+idli	ˈɪdli
+sambar	sˈɑːmbɑːɹ
+lassi	lˈʌsi
+jalebi	dʒəlˈeɪbi
+ethereum	iθˈiːɹiəm
+defi	dˈiːfˌaɪ
+metaverse	mˈɛɾəvˌɜːs	mˈɛtəvˌɜːs
+emoji	ɪmˈoʊdʒi
+bokeh	bˈoʊkeɪ
+cosplay	kˈɑːzpleɪ	kˈɒzpleɪ
+hygge	hˈuːɡə
+uccharan	ˌʊtʃˈɑːɹən
+pichai	pɪtʃˈaɪ
+json	dʒˈeɪsən
+yaml	jˈæməl
+toml	tˈɑːməl	tˈɒməl

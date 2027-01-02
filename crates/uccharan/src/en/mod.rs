@@ -299,9 +299,21 @@ impl<'a> English<'a> {
         self.data.name_model()
     }
 
+    /// The reading of `w` (lower case) in the list of names and brands.
+    pub fn named(&self, w: &str) -> Option<String> {
+        let listed = |w: &str| match w.is_ascii() {
+            true => self.entry(&format!("^{w}")),
+            false => self.entry(&format!("^{}", fold_accents(w))),
+        };
+        listed(w).or_else(|| {
+            let stem = w.strip_suffix("'s").or_else(|| w.strip_suffix("’s"))?;
+            listed(stem).map(|p| self.add_s(&p))
+        })
+    }
+
     /// True when `w` (lower case) has an entry in the lexicon or the names list.
     pub fn knows(&self, w: &str) -> bool {
-        self.entry(w).is_some() || self.entry(&format!("^{w}")).is_some()
+        self.entry(w).is_some() || self.named(w).is_some()
     }
 
     fn entry(&self, key: &str) -> Option<String> {
@@ -727,10 +739,7 @@ impl<'a> English<'a> {
             }
             if !compat {
                 let texts: Vec<&str> = items.iter().map(|x| x.text.as_str()).collect();
-                let named = self.entry(&format!("^{w}")).or_else(|| {
-                    w.strip_suffix("'s")
-                        .and_then(|stem| self.entry(&format!("^{stem}")).map(|p| self.add_s(&p)))
-                });
+                let named = self.named(w);
                 let picked = if named.is_some() { named } else { None };
                 let picked = if picked.is_some() {
                     picked
@@ -849,7 +858,7 @@ impl<'a> English<'a> {
 
 /// `w` with its accented letters as their base letters ("café" cafe,
 /// "nguyễn" nguyen; letters of other Latin alphabets too: "ø" o, "ß" ss).
-fn fold_accents(w: &str) -> String {
+pub(crate) fn fold_accents(w: &str) -> String {
     let mut out = String::with_capacity(w.len());
     for c in w.chars() {
         match crate::text::base_letter(c).filter(|_| !c.is_ascii()) {

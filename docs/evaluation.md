@@ -2740,3 +2740,19 @@ now the slower of the two in most languages.
 | `uk` | 15.5 | 16.9 | 1.1× | 12.0 | 5.6 |
 
 English data with `xz -9e`: 450,204 bytes (603,628 in 1.4.4).
+
+Start-up again in 1.5.1, whose tables are quicker to open (`compare.py --limit 200 --rounds 5`, the same
+machine; [`start_1_5_1.json`](../tools/bench/results/start_1_5_1.json)), in ms with the first call:
+
+| | 1.5.1 | espeak-ng |
+| --- | ---: | ---: |
+| `en-us` | 3.5 | 4.6 |
+| `hi` | 0.9 | 3.8 |
+| `fa` | 11.1 | 4.6 |
+| `de` | 9.0 | 4.1 |
+| `fr` | 5.5 | 4.0 |
+| `es` | 2.7 | 3.8 |
+| `pl` | 5.3 | 3.7 |
+| `cmn` | 8.0 | 5.1 |
+| `ru` | 5.9 | 10.5 |
+| `ta` | 4.3 | 4.1 |

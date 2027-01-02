@@ -296,6 +296,19 @@ const BRANDS: &[&str] = &[
     "openstreetmap",
     "postgresql",
     "mysql",
+    "sqlite",
+    "mongodb",
+    "pytorch",
+    "openai",
+    "chatgpt",
+    "nodejs",
+    "ipados",
+    "watchos",
+    "airpods",
+    "geforce",
+    "mediatek",
+    "phonepe",
+    "aliexpress",
 ];
 
 impl Ctx {

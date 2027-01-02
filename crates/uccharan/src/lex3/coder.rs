@@ -218,12 +218,17 @@ pub(super) const SEEN_WORDS: usize = 4096;
 
 impl Tables {
     pub(super) fn new(tables: &[Table]) -> Self {
+        Self::build(tables.len(), tables.iter().map(|t| (t.0, &t.1[..])))
+    }
+
+    /// The tables of `n` contexts, in order.
+    fn build<'a>(n: usize, tables: impl Iterator<Item = (u32, &'a [(u8, u8)])>) -> Self {
         let mut t = Tables {
-            slots: vec![(u32::MAX, 0); (tables.len() * 2).next_power_of_two()],
+            slots: vec![(u32::MAX, 0); (n * 2).next_power_of_two()],
             seen: vec![0; SEEN_WORDS],
             ..Tables::default()
         };
-        for (i, (context, symbols)) in tables.iter().enumerate() {
+        for (i, (context, symbols)) in tables.enumerate() {
             t.starts.push(t.cells.len() as u32);
             let total: u32 = symbols.iter().map(|s| FREQ[s.1 as usize & 31]).sum();
             let room = (1u32 << TOTAL) - symbols.len() as u32;
@@ -237,11 +242,11 @@ impl Tables {
                 t.cells.push(end << 8 | s.0 as u32);
             }
             t.seen[(context >> 6) as usize % SEEN_WORDS] |= 1 << (context & 63);
-            let mut at = t.slot(*context);
+            let mut at = t.slot(context);
             while t.slots[at].0 != u32::MAX {
                 at = (at + 1) % t.slots.len();
             }
-            t.slots[at] = (*context, i as u32);
+            t.slots[at] = (context, i as u32);
         }
         t
     }
@@ -483,4 +488,122 @@ pub(super) fn read_tables(
         tables.push((last, t));
     }
     Ok(tables)
+}
+
+/// The contexts of the numbers of a model: a score of a letter class, how
+/// many symbols a table has, a frequency after the one before it, and a
+/// symbol after the one before it.
+fn number_contexts(kind: u32, a: u32, b: u32) -> [u32; 3] {
+    let x = mix(mix(90 + kind, 999), a);
+    [mix(x, b), x, mix(90 + kind, 999)]
+}
+
+/// The scores and tables of a model, each number with the fixed frequencies
+/// of its context: quicker to read than [`write_tables`], and as small.
+pub(super) fn write_numbers(scores: &[i8], classes: usize, tables: &[Table]) -> Option<Vec<u8>> {
+    let code = |c: &mut dyn Coder| -> Option<()> {
+        for (i, &s) in scores.iter().enumerate() {
+            c.code(&number_contexts(0, (i % classes) as u32, 0), s as u8)?;
+        }
+        for (_, cells) in tables {
+            for part in [cells.len() >> 8, cells.len() & 255] {
+                c.code(&number_contexts(1, 0, 0), part as u8)?;
+            }
+            let (mut f0, mut s0) = (31, 0);
+            for (k, &(s, f)) in cells.iter().enumerate() {
+                c.code(&number_contexts(2, f0, k.min(3) as u32), f)?;
+                c.code(&number_contexts(3, s0 / 8, s0), s)?;
+                (f0, s0) = (f as u32, s as u32);
+            }
+        }
+        Some(())
+    };
+    let mut count = Count::default();
+    code(&mut count)?;
+    let own = count.tables();
+    let (mut w, mut a) = (Writer::new(), Adaptive::new());
+    write_tables(&mut a, &mut w, &own);
+    let head = w.finish();
+    let mut e = Encode {
+        tables: &Tables::new(&own),
+        w: Writer::new(),
+    };
+    code(&mut e)?;
+    let mut out = Vec::new();
+    for n in [head.len(), tables.len()] {
+        out.extend((n as u32).to_le_bytes());
+    }
+    out.extend(head);
+    let mut last = 0;
+    for (context, _) in tables {
+        let gap = context - last;
+        last = *context;
+        // The gaps are as good as random: plain bytes.
+        out.extend((gap.min(0xffff) as u16).to_le_bytes());
+        if gap >= 0xffff {
+            out.extend(gap.to_le_bytes());
+        }
+    }
+    out.extend(e.w.finish());
+    Some(out)
+}
+
+/// What [`write_numbers`] wrote: `scores` scores, and the tables.
+pub(super) fn read_numbers(b: &[u8], scores: usize, classes: usize) -> Option<(Vec<i8>, Tables)> {
+    let u32_at = |at: usize| {
+        let s = b.get(at..at + 4)?;
+        Some(u32::from_le_bytes([s[0], s[1], s[2], s[3]]))
+    };
+    let (head, count) = (u32_at(0)? as usize, u32_at(4)? as usize);
+    let mut at = head.checked_add(8)?;
+    let own = b.get(8..at)?;
+    // Every table has a gap of two bytes.
+    if count > b.len() {
+        return None;
+    }
+    let own = read_tables(&mut Adaptive::new(), &mut Reader::new(own), head).ok()?;
+    let own = Tables::new(&own);
+    let mut contexts = Vec::with_capacity(count);
+    let mut last = 0u32;
+    for _ in 0..count {
+        let s = b.get(at..at + 2)?;
+        let mut gap = u16::from_le_bytes([s[0], s[1]]) as u32;
+        at += 2;
+        if gap == 0xffff {
+            gap = u32_at(at)?;
+            at += 4;
+        }
+        last = last.checked_add(gap).filter(|&c| c <= CONTEXT)?;
+        contexts.push(last);
+    }
+    let mut c = Decode {
+        tables: &own,
+        r: Reader::new(&b[at..]),
+    };
+    let scores = (0..scores)
+        .map(|i| Some(c.code(&number_contexts(0, (i % classes) as u32, 0), 0)? as i8))
+        .collect::<Option<Vec<i8>>>()?;
+    let mut cells: Vec<(u8, u8)> = Vec::new();
+    let mut ends = Vec::with_capacity(count);
+    for _ in 0..count {
+        let high = c.code(&number_contexts(1, 0, 0), 0)? as usize;
+        let n = high << 8 | c.code(&number_contexts(1, 0, 0), 0)? as usize;
+        if !(1..=256).contains(&n) || cells.len() > b.len() * 64 {
+            return None;
+        }
+        let (mut f0, mut s0) = (31, 0);
+        for k in 0..n {
+            let f = c.code(&number_contexts(2, f0, k.min(3) as u32), 0)?;
+            let s = c.code(&number_contexts(3, s0 / 8, s0), 0)?;
+            (f0, s0) = (f as u32, s as u32);
+            cells.push((s, f));
+        }
+        ends.push(cells.len());
+    }
+    let starts = std::iter::once(0).chain(ends.iter().copied());
+    let each = contexts
+        .iter()
+        .zip(starts.zip(&ends))
+        .map(|(&c, (from, &to))| (c, &cells[from..to]));
+    Some((scores, Tables::build(count, each)))
 }

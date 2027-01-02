@@ -1980,6 +1980,11 @@ impl Phonemizer {
         let mut opt = Options::new(lang);
         opt.normalize = Normalize::EspeakLike;
         let fallback = |word: &str| -> Option<String> {
+            // Names and brands of today, which neither misaki nor espeak-ng knows.
+            let name = word.to_lowercase();
+            if let Some(ipa) = self.english(lang).and_then(|e| e.named(&name)) {
+                return Some(kokoro::espeak_style_to_misaki(&ipa, lang == Lang::EnGb));
+            }
             let mut parts: Vec<String> = Vec::new();
             for s in self.analyze(word, &opt) {
                 for c in s.clauses {
@@ -1994,7 +1999,30 @@ impl Phonemizer {
             }
             (!parts.is_empty()).then(|| parts.join(" "))
         };
-        let out = kokoro::phonemize(lex, &scale::english_text(text), &fallback);
+        let text = scale::english_text(text);
+        // misaki spells a word in capitals and drops accents: JSON and Mbappé
+        // are asked for as they are listed.
+        let listed = |word: &str| {
+            let core = word.trim_matches(|c: char| !c.is_alphanumeric());
+            let capitals = core.len() > 2 && core.chars().all(char::is_uppercase);
+            if !(capitals || !core.is_ascii()) {
+                return None;
+            }
+            let plain = en::fold_accents(&core.to_lowercase());
+            self.english(lang)?.named(&plain)?;
+            Some(word.replacen(core, &plain, 1))
+        };
+        let words: Vec<_> = text.split(' ').map(|w| (w, listed(w))).collect();
+        let text = match words.iter().any(|w| w.1.is_some()) {
+            true => words
+                .iter()
+                .map(|(w, l)| l.as_deref().unwrap_or(w))
+                .collect::<Vec<_>>()
+                .join(" ")
+                .into(),
+            false => text,
+        };
+        let out = kokoro::phonemize(lex, &text, &fallback);
         Some(
             profile::nfd(&out)
                 .chars()
