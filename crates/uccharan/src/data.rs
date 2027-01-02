@@ -1119,12 +1119,18 @@ pub fn repack(bytes: &[u8]) -> Result<Vec<u8>, DataError> {
         let body = &bytes[off..off + rd_u32(bytes, at + 8)? as usize];
         match &tag {
             b"IMPR" => sections.push((tag, repack(body)?)),
-            b"LEX2" => {
+            b"LEX2" | b"LEX3" => {
                 let mut entries = Vec::new();
                 if !data.each(|k, v| entries.push((k.to_string(), v.to_string()))) {
                     return Err(DataError("damaged lexicon"));
                 }
-                match smaller(&entries, body.len()) {
+                // (An older `LEX3` section is written again whatever its size.)
+                let size = if tag == *b"LEX2" {
+                    body.len()
+                } else {
+                    usize::MAX
+                };
+                match smaller(&entries, size) {
                     Some(new) => sections.push((*b"LEX3", new)),
                     None => sections.push((tag, body.to_vec())),
                 }

@@ -7,21 +7,10 @@ use std::path::Path;
 
 use uccharan::squeeze::{learn, split, unpack, Coder, Model, Token, MAX, MIN};
 
-/// The files whose text every other file may copy from.
-const BASE: &[&str] = &[
-    "es.lang",
-    "sk.lang",
-    "de.lang",
-    "ru.lang",
-    "hi.txt",
-    "bn.lang",
-    "mr.lang",
-    "ta.lang",
-    "el.lang",
-    "ord-es.txt",
-    "ord-ru.txt",
-    "sh.lang",
-];
+/// The files whose text every other file may copy from. They are unpacked
+/// before any other, so a few are enough: twelve saved 5 KB more and made the
+/// first use of a language 2 ms slower.
+const BASE: &[&str] = &["sk.lang", "hi.txt", "ta.lang", "ord-es.txt"];
 
 struct Writer {
     low: u64,

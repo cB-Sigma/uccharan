@@ -299,6 +299,14 @@ impl<'a> English<'a> {
         self.data.name_model()
     }
 
+    /// The reading of `w` (lower case) in the list of names and brands.
+    pub fn named(&self, w: &str) -> Option<String> {
+        self.entry(&format!("^{w}")).or_else(|| {
+            let stem = w.strip_suffix("'s").or_else(|| w.strip_suffix("’s"))?;
+            self.entry(&format!("^{stem}")).map(|p| self.add_s(&p))
+        })
+    }
+
     /// True when `w` (lower case) has an entry in the lexicon or the names list.
     pub fn knows(&self, w: &str) -> bool {
         self.entry(w).is_some() || self.entry(&format!("^{w}")).is_some()
@@ -727,10 +735,7 @@ impl<'a> English<'a> {
             }
             if !compat {
                 let texts: Vec<&str> = items.iter().map(|x| x.text.as_str()).collect();
-                let named = self.entry(&format!("^{w}")).or_else(|| {
-                    w.strip_suffix("'s")
-                        .and_then(|stem| self.entry(&format!("^{stem}")).map(|p| self.add_s(&p)))
-                });
+                let named = self.named(w);
                 let picked = if named.is_some() { named } else { None };
                 let picked = if picked.is_some() {
                     picked

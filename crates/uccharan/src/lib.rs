@@ -1980,6 +1980,11 @@ impl Phonemizer {
         let mut opt = Options::new(lang);
         opt.normalize = Normalize::EspeakLike;
         let fallback = |word: &str| -> Option<String> {
+            // Names and brands of today, which neither misaki nor espeak-ng knows.
+            let name = word.to_lowercase();
+            if let Some(ipa) = self.english(lang).and_then(|e| e.named(&name)) {
+                return Some(kokoro::espeak_style_to_misaki(&ipa, lang == Lang::EnGb));
+            }
             let mut parts: Vec<String> = Vec::new();
             for s in self.analyze(word, &opt) {
                 for c in s.clauses {

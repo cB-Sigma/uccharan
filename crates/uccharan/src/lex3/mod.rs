@@ -11,8 +11,8 @@
 //! All arithmetic is on integers.
 //!
 //! ```text
-//! u8 version (1), u8 words per block, u8 kind, u8 0, u32 words, u32 blocks, u32 length of the
-//! model, model (range-coded: symbols, letters, alignment scores, context tables),
+//! u8 version (2), u8 words per block, u8 kind, u8 0, u32 words, u32 blocks, u32 length of the
+//! model, model (u32 length of the symbols and letters, these, alignment scores and context tables),
 //! u32 offset of every 16th block, u16 offset from it * blocks, fence * blocks, blocks
 //!
 //! A block is three range-coded parts: the keys of its words, the
@@ -37,7 +37,9 @@ use std::sync::{Arc, OnceLock};
 /// Words per block unless the builder asks for another number.
 pub const DEFAULT_BLOCK: usize = 16;
 const MAX_BLOCK: usize = 64;
-const VERSION: u8 = 1;
+/// Version 1, of uccharan 1.5.0, had the whole model in one adaptive stream,
+/// which took longer to read.
+const VERSION: u8 = 2;
 /// Longest key in bytes, and longest pronunciation in symbols.
 const MAX_KEY: usize = 255;
 const MAX_VALUE: usize = 4096;
@@ -252,7 +254,7 @@ impl Model {
         Some((m, values))
     }
 
-    fn write(&self, tables: &[Table]) -> Vec<u8> {
+    fn write(&self, tables: &[Table]) -> Option<Vec<u8>> {
         let mut w = Writer::new();
         let mut a = Adaptive::new();
         a.put(&mut w, 3, 8, self.symbols.len() as u32);
@@ -267,15 +269,25 @@ impl Model {
         for &c in &self.letters {
             a.put_wide(&mut w, c as u32);
         }
-        for (i, &s) in self.scores.iter().enumerate() {
-            a.put(&mut w, 64 + i % CLASSES, 8, s as u8 as u32);
-        }
-        write_tables(&mut a, &mut w, tables);
-        w.finish()
+        let head = w.finish();
+        let mut out = (head.len() as u32).to_le_bytes().to_vec();
+        out.extend(head);
+        out.extend(write_numbers(&self.scores, CLASSES, tables)?);
+        Some(out)
     }
 
-    fn read(bytes: &[u8]) -> Result<(Model, Vec<Table>), DataError> {
+    fn read(image: &[u8], version: u8) -> Result<(Model, Tables), DataError> {
         const BAD: DataError = DataError("bad lexicon model");
+        // Version 2: the symbols and letters, then the numbers.
+        let (bytes, numbers) = match version {
+            1 => (image, None),
+            _ => {
+                let (n, rest) = image.split_at_checked(4).ok_or(BAD)?;
+                let n = u32::from_le_bytes([n[0], n[1], n[2], n[3]]) as usize;
+                let (head, rest) = rest.split_at_checked(n).ok_or(BAD)?;
+                (head, Some(rest))
+            }
+        };
         let mut r = Reader::new(bytes);
         let mut a = Adaptive::new();
         let mut symbols = Vec::new();
@@ -295,10 +307,17 @@ impl Model {
         for _ in 0..n {
             letters.push(char::from_u32(a.get_wide(&mut r)).ok_or(BAD)?);
         }
-        let scores = (0..symbols.len() * CLASSES)
-            .map(|i| a.get(&mut r, 64 + i % CLASSES, 8) as u8 as i8)
-            .collect();
-        let tables = read_tables(&mut a, &mut r, bytes.len())?;
+        let count = symbols.len() * CLASSES;
+        let (scores, tables) = match numbers {
+            Some(b) => read_numbers(b, count, CLASSES).ok_or(BAD)?,
+            None => {
+                let scores = (0..count)
+                    .map(|i| a.get(&mut r, 64 + i % CLASSES, 8) as u8 as i8)
+                    .collect();
+                let tables = read_tables(&mut a, &mut r, bytes.len())?;
+                (scores, Tables::new(&tables))
+            }
+        };
         let mut m = Model {
             symbols,
             letters,
@@ -461,6 +480,7 @@ pub struct Lex3 {
     /// Where the model is, and the model once it was read.
     model: (usize, usize),
     kind: u8,
+    version: u8,
     shared: Arc<OnceLock<Option<(Values, Tables)>>>,
 }
 
@@ -512,7 +532,7 @@ impl Lex3 {
         const SHORT: DataError = DataError("truncated");
         let end = off + len;
         let head = b.get(off..off + 16).filter(|_| len >= 16).ok_or(SHORT)?;
-        if head[0] != VERSION {
+        if !(1..=VERSION).contains(&head[0]) {
             return Err(DataError("lexicon of a newer version of uccharan"));
         }
         let block = head[1] as usize;
@@ -546,6 +566,7 @@ impl Lex3 {
             end,
             model: (off + 16, supers),
             kind: head[2],
+            version: head[0],
             shared: Arc::default(),
         })
     }
@@ -555,17 +576,18 @@ impl Lex3 {
     fn shared(&self, b: &[u8]) -> Option<&(Values, Tables)> {
         let read = || {
             let image = b.get(self.model.0..self.model.1)?;
-            let (values, tables) = if self.kind == 0 {
-                let (m, t) = Model::read(image).ok()?;
-                (Values::Sounds(Box::new(m)), t)
-            } else {
-                let (mut r, mut a) = (Reader::new(image), Adaptive::new());
-                (
-                    Values::Words,
-                    read_tables(&mut a, &mut r, image.len()).ok()?,
-                )
-            };
-            Some((values, Tables::new(&tables)))
+            Some(match (self.kind, self.version) {
+                (0, v) => {
+                    let (m, t) = Model::read(image, v).ok()?;
+                    (Values::Sounds(Box::new(m)), t)
+                }
+                (_, 1) => {
+                    let (mut r, mut a) = (Reader::new(image), Adaptive::new());
+                    let tables = read_tables(&mut a, &mut r, image.len()).ok()?;
+                    (Values::Words, Tables::new(&tables))
+                }
+                _ => (Values::Words, read_numbers(image, 0, CLASSES)?.1),
+            })
         };
         self.shared.get_or_init(read).as_ref()
     }
@@ -799,12 +821,8 @@ pub fn encode(entries: &[(String, String)], block: usize) -> Option<Vec<u8>> {
     }
     let tables = count.tables();
     let image = match &wanted {
-        Wanted::Sounds(m, _) => m.write(&tables),
-        Wanted::Words(_) => {
-            let (mut w, mut a) = (Writer::new(), Adaptive::new());
-            write_tables(&mut a, &mut w, &tables);
-            w.finish()
-        }
+        Wanted::Sounds(m, _) => m.write(&tables)?,
+        Wanted::Words(_) => write_numbers(&[], CLASSES, &tables)?,
     };
     let tables = Tables::new(&tables);
     let (mut supers, mut offsets, mut fences) = (Vec::new(), Vec::new(), Vec::new());
