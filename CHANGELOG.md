@@ -17,7 +17,7 @@ All notable changes are listed here. The format follows
 ### Changed
 
 - **Quicker first use**: the dictionaries' tables open in less than half the time, and the rule files too.
-  The first sentence in American English, Spanish and Tamil comes sooner than with espeak-ng again.
+  The first sentence in American English, Hindi, Spanish and Russian comes sooner than with espeak-ng.
 - Every other output is as in 1.5.0. Pack files of 1.5.1 need 1.5.1; those of 1.5.0 can still be read from their
   bytes with `load_pack`.
 
