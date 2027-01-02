@@ -1999,7 +1999,30 @@ impl Phonemizer {
             }
             (!parts.is_empty()).then(|| parts.join(" "))
         };
-        let out = kokoro::phonemize(lex, &scale::english_text(text), &fallback);
+        let text = scale::english_text(text);
+        // misaki spells a word in capitals and drops accents: JSON and Mbappé
+        // are asked for as they are listed.
+        let listed = |word: &str| {
+            let core = word.trim_matches(|c: char| !c.is_alphanumeric());
+            let capitals = core.len() > 2 && core.chars().all(char::is_uppercase);
+            if !(capitals || !core.is_ascii()) {
+                return None;
+            }
+            let plain = en::fold_accents(&core.to_lowercase());
+            self.english(lang)?.named(&plain)?;
+            Some(word.replacen(core, &plain, 1))
+        };
+        let words: Vec<_> = text.split(' ').map(|w| (w, listed(w))).collect();
+        let text = match words.iter().any(|w| w.1.is_some()) {
+            true => words
+                .iter()
+                .map(|(w, l)| l.as_deref().unwrap_or(w))
+                .collect::<Vec<_>>()
+                .join(" ")
+                .into(),
+            false => text,
+        };
+        let out = kokoro::phonemize(lex, &text, &fallback);
         Some(
             profile::nfd(&out)
                 .chars()

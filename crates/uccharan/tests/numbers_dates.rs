@@ -1074,3 +1074,25 @@ fn english_times() {
     assert_eq!(kokoro("at 3:00 PM"), kokoro("at 3 PM"));
     assert_eq!(kokoro("9am"), "nˈIn ˌAˈɛm");
 }
+
+/// Names and brands of today: improved mode and the Kokoro profile.
+#[test]
+fn names_of_today() {
+    let o = Options::new(Lang::EnUs);
+    let kokoro = |t: &str| p().render(t, &o, uccharan::profile::Profile::Kokoro, true);
+    for (word, ipa, tokens) in [
+        ("Kubernetes", "kˌuːbɚnˈɛɾiːz", "kˌubəɹnˈɛTiz"),
+        ("JSON", "dʒˈeɪsən", "ʤˈAsən"),
+        ("Bezos's", "bˈeɪzoʊsᵻz", "bˈAzOsᵻz"),
+        ("Mbappé", "ɛmbˈɑːpeɪ", "ɛmbˈɑpA"),
+        ("PyTorch", "pˈaɪtɔːɹtʃ", "pˈItɔɹʧ"),
+    ] {
+        assert_eq!(self::ipa(Lang::EnUs, Mode::Improved, word), ipa, "{word}");
+        assert_eq!(kokoro(word), tokens, "{word}");
+    }
+    // The default mode reads them as espeak-ng's rules do.
+    assert_eq!(
+        ipa(Lang::EnUs, Mode::Compatible, "Kubernetes"),
+        "kˈuːbɜːnts"
+    );
+}

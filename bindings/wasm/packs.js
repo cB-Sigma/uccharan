@@ -21,12 +21,12 @@ export const PACKS = Object.freeze({
   "size": 321443
  },
  "en-gb": {
-  "sha256": "2bea955b0b3e19432277bed0b3099dff6a7abc3a6036b5ee9245988d4368886e",
-  "size": 511391
+  "sha256": "f1726e9a7e8266e115515d7f9c661e6a5eaac662147380cb7c3b6203b9d9dc3f",
+  "size": 511323
  },
  "en-us": {
-  "sha256": "f30f8bf4e3cacd0cd78beed7b517a18320dfc93e1131a4ddb3aebcd30711eaab",
-  "size": 522402
+  "sha256": "1feaa770e29928f8bc95a2653093852febd108a9697901b575a8aba5f5cd6fae",
+  "size": 522333
  },
  "fa": {
   "sha256": "bc3b17b8ee54f2abe2bdf4ee55314d986f8db6ed85b465bd4281fcef8f6cdbea",

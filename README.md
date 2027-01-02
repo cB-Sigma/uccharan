@@ -440,8 +440,9 @@ to write rules or build tables) and **speed** (one thread, both called as librar
 In absolute terms American English takes 19 µs per sentence against espeak-ng's 80 µs (p50), and 362 k
 words per second on one thread against 86 k (1.5.0, on a shared server). Where uccharan does **not** win:
 
-- **Start-up.** Since 1.5.0 the smaller dictionaries are made ready when a language is first used, and
-  that takes longer than espeak-ng's start in most languages (American English 5.5 ms against 4.2 ms).
+- **Start-up**, in languages with a large dictionary: a first sentence in Persian takes 11.1 ms against
+  4.6 ms, in German 9.0 ms against 4.1 ms. American English (3.5 ms against 4.6 ms) and Hindi (0.9 ms against
+  3.8 ms) start sooner (1.5.1).
 - **Size.** Its library code is larger than espeak-ng's, and its English data compresses worse (450 KB
   against 380 KB with xz).
 
